@@ -13558,6 +13558,53 @@ body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
 
 #setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
 
+
+body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 12px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-end .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
+body.theme-aeonsend #ae-board .ae-note.is-strike { border-color: var(--nem); }
+body.theme-aeonsend #ae-board > .ae-nd-slot { position: relative; z-index: 1; }
+body.theme-aeonsend #ae-board .ae-nd { margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-nd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-h b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-nd-h span { font-size: 12px; color: var(--ae-mut); font-weight: 600; text-align: right; }
+body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-d .ae-chip { flex: 1 1 0; padding: 0 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 6px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-chip-in { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; font-size: 13px; }
+body.theme-aeonsend #ae-board .ae-chip-in b { font: var(--ae-num-w) 18px/1 var(--ae-num); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-chip-in .ae-ico { width: 16px; height: 16px; }
+body.theme-aeonsend #ae-board .ae-chip:disabled { opacity: .5; }
+body.theme-aeonsend #ae-board .ae-res { margin-top: 8px; padding: 0 2px 8px; }
+body.theme-aeonsend #ae-board .ae-res:empty { display: none; }
+body.theme-aeonsend #ae-board .ae-res-l { margin: 0 0 6px; font-size: 12px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-res-b { display: flex; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-rb { flex: 1 1 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-gold); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; }
+body.theme-aeonsend #ae-board .ae-rb .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-rb-l { border-color: var(--ae-danger); color: var(--ae-danger); }
+
+body.theme-aeonsend #ae-board .ae-banner { display: block; padding: 6px 12px; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-banner b { display: block; font: var(--ae-disp-w) 18px/1.15 var(--ae-disp); color: var(--ae-gold); }
+body.theme-aeonsend #ae-board .ae-banner.ae-lose b { color: var(--ae-danger); }
+body.theme-aeonsend #ae-board .ae-banner span { font-size: 14px; font-weight: 600; }
+
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-flash { animation: ae-flash 700ms ease-out 2; }
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-portrait { animation: ae-lunge 700ms ease-out; }
+@keyframes ae-lunge { 30% { transform: scale(1.08) translateY(4px); } }
+body.theme-aeonsend #ae-board .ae-ctr-n.is-pop { animation: ae-hpop 600ms ease-out; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i { animation: ae-shuf 620ms ease-in-out both; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(2n) { animation-delay: 70ms; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(3n) { animation-delay: 140ms; }
+@keyframes ae-shuf { 0% { transform: none; opacity: .3; } 35% { transform: translateY(-7px) rotate(-10deg); opacity: 1; } 70% { transform: translateY(2px) rotate(6deg); } 100% { transform: none; opacity: 1; } }
+
+
+body.theme-aeonsend #ae-board .ae-tcard, body.theme-aeonsend #ae-board .ae-b-draw { flex: none; }
+body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 auto; }
+body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
+
 </style>
 </head>
 <body>
@@ -23250,6 +23297,13 @@ window.SocialUI = (function () {
 
   const BASIC_BY_PLAYERS = { 1: [1, 3, 7], 2: [3, 5, 7], 3: [5, 6, 7], 4: [8, 7, 7] };
 
+  function slug(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function letters(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
   function buildMages() {
     return MAGE_SRC.map((row) => {
       const [name, set, codes, ability, charges, startingHand, startingDeck] = row;
@@ -23268,12 +23322,19 @@ window.SocialUI = (function () {
         }
         return b;
       });
-      return { set: set, name: name, ability: ability, charges: charges, startingHand: startingHand, startingDeck: startingDeck, breaches: breaches };
+      return { id: slug(set) + '-' + slug(name), set: set, name: name, ability: ability, charges: charges, startingHand: startingHand, startingDeck: startingDeck, breaches: breaches };
     });
   }
 
   const MAGES = buildMages();
-  const NEMESES = NEMESIS_SRC.map((r) => ({ name: r[0], set: r[1], hp: r[2], dl: r[3] }));
+  const NEMESES = NEMESIS_SRC.map((r) => ({ id: slug(r[0]), name: r[0], set: r[1], hp: r[2], dl: r[3] }));
+  const NEMESIS_ALIASES = {
+    carapace: 'Carapace Queen', mask: 'Crooked Mask', gluttons: 'Prince of Gluttons',
+    umbra: 'Umbra Titan', maggoth: 'Maggoth', rageborne: 'Rageborne', fenrix: 'Fenrix',
+    'gate-witch': 'Gate Witch', 'magus-of-cloaks': 'Magus of Cloaks', 'hollow-crown': 'Hollow Crown',
+    'ageless-walker': 'Ageless Walker', 'knight-of-shackles': 'Knight of Shackles', bladius: 'Bladius',
+    'prince-of-gluttons': 'Prince of Gluttons', 'crooked-mask': 'Crooked Mask', 'umbra-titan': 'Umbra Titan'
+  };
 
   const listeners = new Set();
   const rngs = new Map();
@@ -23360,8 +23421,18 @@ window.SocialUI = (function () {
   function findMage(ref) {
     if (!ref) return null;
     if (typeof ref === 'string') {
-      const hits = MAGES.filter((m) => m.name.toLowerCase() === ref.toLowerCase());
-      return hits.length === 1 ? hits[0] : null;
+      const key = ref.trim();
+      const byId = MAGES.find((m) => m.id === key || m.id === slug(key));
+      if (byId) return byId;
+      const named = MAGES.filter((m) => m.name.toLowerCase() === key.toLowerCase());
+      if (named.length === 1) return named[0];
+      const art = letters(key);
+      const byArt = MAGES.filter((m) => letters(m.name) === art || m.id.replace(/-/g, '') === art);
+      return byArt.length === 1 ? byArt[0] : null;
+    }
+    if (ref.id) {
+      const byId = MAGES.find((m) => m.id === ref.id);
+      if (byId) return byId;
     }
     const set = ref.set ? String(ref.set) : '';
     const name = ref.name ? String(ref.name) : '';
@@ -23370,8 +23441,15 @@ window.SocialUI = (function () {
   function findNemesis(ref) {
     if (!ref) return null;
     if (typeof ref === 'string') {
-      const hits = NEMESES.filter((n) => n.name.toLowerCase() === ref.toLowerCase());
-      return hits.length === 1 ? hits[0] : null;
+      const key = ref.trim();
+      const alias = NEMESIS_ALIASES[slug(key)] || NEMESIS_ALIASES[key.toLowerCase()];
+      if (alias) return NEMESES.find((n) => n.name === alias) || null;
+      const byId = NEMESES.find((n) => n.id === slug(key) || n.name.toLowerCase() === key.toLowerCase());
+      return byId || null;
+    }
+    if (ref.id) {
+      const byId = findNemesis(ref.id);
+      if (byId) return byId;
     }
     const name = ref.name ? String(ref.name) : '';
     const set = ref.set ? String(ref.set) : '';
@@ -23437,7 +23515,7 @@ window.SocialUI = (function () {
   }
   function makeMage(seat, playerName, src, life) {
     return {
-      seat: seat, player: playerName, set: src.set, name: src.name, ability: src.ability,
+      seat: seat, player: playerName, id: src.id, set: src.set, name: src.name, ability: src.ability,
       charges: 0, chargesMax: src.charges, abilityUses: 0,
       life: life, lifeStart: life, lifeMax: life, exhausted: false,
       startingHand: src.startingHand, startingDeck: src.startingDeck,
@@ -23482,7 +23560,59 @@ window.SocialUI = (function () {
     if (typeof rng === 'function') rngs.set(id, rng);
   }
 
+  function isSetupCall(arg) {
+    if (!arg || typeof arg !== 'object' || Array.isArray(arg)) return false;
+    if (Array.isArray(arg.players) && arg.playerCount == null && !Array.isArray(arg.mages)) return false;
+    return arg.playerCount != null || (Array.isArray(arg.mages) && (arg.nemesis != null || arg.difficulty != null));
+  }
+  function setupError(message) {
+    const err = new Error(message);
+    err.code = 'aeonsend';
+    throw err;
+  }
+  function createFromPicks(opts) {
+    const n = opts.playerCount != null ? Number(opts.playerCount) : (Array.isArray(opts.mages) ? opts.mages.length : NaN);
+    if (!Number.isInteger(n) || n < 1 || n > 4) setupError('playerCount must be 1, 2, 3, or 4');
+    if (!Array.isArray(opts.mages) || opts.mages.length !== n) {
+      setupError('Aeon\'s End needs ' + n + ' mage' + (n === 1 ? '' : 's') + ' for ' + n + ' player' + (n === 1 ? '' : 's') + ', got ' + (Array.isArray(opts.mages) ? opts.mages.length : 0));
+    }
+    const srcs = opts.mages.map((id) => {
+      const mage = findMage(id);
+      if (!mage) setupError('Unknown mage: ' + id);
+      return mage;
+    });
+    if (opts.nemesis == null || opts.nemesis === '') setupError('Pick a nemesis');
+    const nem = findNemesis(opts.nemesis);
+    if (!nem) setupError('Unknown nemesis: ' + opts.nemesis);
+    const difficulty = opts.difficulty != null ? opts.difficulty : (opts.version || 'Normal');
+    if (DIFFICULTIES.indexOf(difficulty) < 0) setupError('Unknown difficulty: ' + difficulty);
+    const names = Array.isArray(opts.names) ? opts.names : (Array.isArray(opts.players) ? opts.players : []);
+    const players = srcs.map((src, i) => {
+      const raw = names[i];
+      if (raw && typeof raw === 'object') return Object.assign({}, raw, { mage: { set: src.set, name: src.name } });
+      return { name: raw ? String(raw) : ('Player ' + (i + 1)), mage: { set: src.set, name: src.name } };
+    });
+    const made = createGamePlayers(players, {
+      version: difficulty,
+      difficulty: difficulty,
+      nemesis: { set: nem.set, name: nem.name },
+      mages: srcs.map((src) => ({ set: src.set, name: src.name })),
+      turnOrder: opts.turnOrder,
+      houseRules: opts.houseRules,
+      supplyLabel: opts.supplyLabel,
+      order: opts.order,
+      rng: opts.rng,
+      id: opts.id,
+      startTime: opts.startTime
+    });
+    if (!made.ok) setupError(made.error || 'Could not start Aeon\'s End');
+    return made.state;
+  }
   function createGame(players, opts) {
+    if (isSetupCall(players)) return createFromPicks(players);
+    return createGamePlayers(players, opts);
+  }
+  function createGamePlayers(players, opts) {
     const options = opts || {};
     const list = Array.isArray(players) ? players : [];
     if (list.length < 1 || list.length > 4) return fail(null, 'Aeon\'s End needs 1 to 4 mages');
@@ -23606,6 +23736,7 @@ window.SocialUI = (function () {
       turns: { total: ae.turns.total, nemesis: ae.turns.nemesis, perSeat: ae.turns.perSeat.slice() },
       houseRules: clone(ae.houseRules),
       expedition: ae.expedition,
+      outcomeReason: ae.outcomeReason || ae.reason || null,
       mages: ae.mages.map((m) => ({
         seat: m.seat, player: m.player, set: m.set, name: m.name,
         lifeStart: m.lifeStart, lifeEnd: m.life, exhausted: !!m.exhausted,
@@ -23642,6 +23773,7 @@ window.SocialUI = (function () {
     ae.result = result;
     ae.reason = reason;
     ae.detail = detail || null;
+    ae.outcomeReason = detail || reason;
     state.endTime = state.endTime || new Date().toISOString();
     syncPublic(state);
     emit(state, 'game-over', { result: result, reason: reason, detail: detail || null });
@@ -24150,7 +24282,8 @@ window.SocialUI = (function () {
     return act(state, (s) => {
       const ae = s.aeonsend;
       ae._endCheck = true;
-      if (ae.current && ae.current.kind === 'nemesis') {
+      const nemesisTurn = !!(ae.current && ae.current.kind === 'nemesis');
+      if (nemesisTurn) {
         if (ae.nemesis.name === 'Rageborne' && ae.trackCounters && ae.counters.fury >= 4) {
           ae.counters.fury = Math.max(0, ae.counters.fury - (ae.expert ? 1 : 3));
         }
@@ -24165,10 +24298,30 @@ window.SocialUI = (function () {
           if (typeof ae.counters.clawDeck === 'number') ae.counters.clawDeck -= 1;
         }
       }
+      let reshuffled = false;
+      if (!ae.deck.length && ae.discard.length) {
+        ae.deck = shuffle(ae.discard, rngOf(s, {}));
+        ae.discard = [];
+        ae.turnRound += 1;
+        reshuffled = true;
+        emit(s, 'reshuffle', { round: ae.turnRound });
+      }
       if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
         ae._deckCleared = true;
       }
-      emit(s, 'end-turn', { current: ae.current });
+      emit(s, 'end-turn', { current: ae.current, reshuffled: reshuffled, round: ae.turnRound });
+      return null;
+    });
+  }
+  function declareOutcome(state, result, reason) {
+    if (result !== 'players' && result !== 'nemesis') {
+      throw new Error('declareOutcome result must be "players" or "nemesis"');
+    }
+    const why = reason == null || String(reason).trim() === '' ? 'manual' : String(reason);
+    return act(state, (s) => {
+      s.aeonsend.outcomeReason = why;
+      endGame(s, result, why, null);
+      s.aeonsend.outcomeReason = why;
       return null;
     });
   }
@@ -24417,7 +24570,7 @@ window.SocialUI = (function () {
     swarm: swarm, placeNest: placeNest, damageNest: damageNest,
     focusNemesisBreach: focusNemesisBreach, openNemesisBreach: openNemesisBreach, rewindNemesisBreach: rewindNemesisBreach,
     setCounter: setCounter, setSupplyEmpty: setSupplyEmpty, emptyClawDeck: emptyClawDeck,
-    outcome: outcome, finish: finish, abandon: abandon, winnersFromRecord: winnersFromRecord,
+    outcome: outcome, declareOutcome: declareOutcome, finish: finish, abandon: abandon, winnersFromRecord: winnersFromRecord,
     installDockUndo: installDockUndo, attach: attach, on: on, off: off,
     publicRecord: publicAe
   };
@@ -43467,6 +43620,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    Logic: Scoring's window.AeonsEndLogic (v3/aeonsend/CONTRACT.md). The open game IS the contract state: the engine creates it at Start,
    finishes it on Log and owns dock Undo. The UI calls contract functions only, writes each result back into the open game and saves it
    the way the engine does (TallyItSessions.saveCurrentSession). Setup cards read createGame previews, so no catalog is copied here.
+   Start: the Setup picks go to createGame(picks) (scoring/aeonsend 3a0167b). Turn flow: End turn = endTurn (strike, reshuffle, deck cleared), then Draw.
+   The win/lose row is declareOutcome; the automatic outcomes carry their reason code (aeonsend.outcomeReason).
    Engine contact points (all public): ScoreTracker.getState(), window.TallyItSessions, window.TallyDockUndo.notify.
    Animations: transform and opacity only, finite, all off under prefers-reduced-motion (aeonsend.css). Zero emoji. */
 (function (global) {
@@ -43511,14 +43666,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     check: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
   };
   var ROT = { R: 0, D: 90, L: 180, U: 270 };
+  // outcome copy by reason code (CONTRACT: meta.aeonsend.outcomeReason). Unknown codes fall back to the result.
   var REASON = {
     nemesis_hp_zero: function (N) { return N + ' falls. Gravehold stands.'; },
     nemesis_deck_cleared: function (N) { return N + '\u2019s deck is spent. Gravehold stands.'; },
     nemesis_special_win: function (N) { return 'Mages win against ' + N + '.'; },
     gravehold_zero: function () { return 'Gravehold has fallen.'; },
     all_exhausted: function () { return 'Every mage is exhausted. Gravehold has fallen.'; },
-    nemesis_special_loss: function (N) { return N + ' wins.'; }
+    carapace_swarm: function () { return 'The swarm overruns Gravehold.'; },
+    maggoth_top_row: function () { return 'The nest fills its top row. Gravehold has fallen.'; },
+    umbra_tokens: function () { return 'The last token is gone. Gravehold has fallen.'; },
+    manual_players: function (N) { return 'Mages win against ' + N + '.'; },
+    manual_nemesis: function (N) { return N + ' wins.'; },
+    players: function (N) { return 'Mages win against ' + N + '.'; },
+    nemesis: function (N) { return N + ' wins.'; }
   };
+  function reasonText(res, N) {
+    var f = REASON[res.code] || (res.code === 'manual' ? REASON['manual_' + res.result] : null) || REASON[res.result];
+    return f(N);
+  }
+
 
   // ---------------- catalog previews (contract only: createGame on a scratch seat) ----------------
   var cache = { mages: null, nems: null };
@@ -43527,7 +43694,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var nem0 = (list(A.NEMESES)[0] || {}).name;
     cache.mages = list(A.MAGES).map(function (m) { return m && m.name; }).filter(function (n) { return MAGE_ART.indexOf(artKey(n)) >= 0; }).map(function (n) {
       var r = A.createGame([{ name: 'Seat', mage: n }], { mages: [n], nemesis: nem0 }); var x = r && r.ok && r.state.aeonsend.mages[0];
-      return x ? { key: artKey(n), name: n, ability: x.ability, charges: x.chargesMax, breaches: x.breaches } : null;
+      var src = list(A.MAGES).filter(function (m) { return m && m.name === n; })[0] || {};
+      return x ? { key: artKey(n), id: src.id || n, name: n, ability: x.ability, charges: x.chargesMax, breaches: x.breaches } : null;
     }).filter(Boolean);
     return cache.mages;
   }
@@ -43535,7 +43703,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (cache.nems) return cache.nems; var A = api(); if (!A) return []; var mg = (mageCards()[0] || {}).name;
     cache.nems = list(A.NEMESES).map(function (n) { return n && n.name; }).filter(function (n) { return !!LOOK[n]; }).map(function (n) {
       var r = A.createGame([{ name: 'Seat', mage: mg }], { mages: [mg], nemesis: n }); var x = r && r.ok && r.state.aeonsend;
-      return x ? { key: LOOK[n].key, name: n, set: x.nemesis.set, hp: x.nemesis.hpStart } : null;
+      var src = list(A.NEMESES).filter(function (q) { return q && q.name === n; })[0] || {};
+      return x ? { key: LOOK[n].key, id: src.id || n, name: n, set: x.nemesis.set, hp: x.nemesis.hpStart } : null;
     }).filter(Boolean);
     return cache.nems;
   }
@@ -43547,7 +43716,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // doom: seat whose next hit exhausts them; the table picks the breach to destroy (damageMage opts.destroySlot).
   var S = null, X = null, doom = null, gameId = null, fx = null;
   function openGame() { var st = global.ScoreTracker && global.ScoreTracker.getState ? global.ScoreTracker.getState() : null; return st && st.currentGame && st.currentGame.type === KEY ? st.currentGame : null; }
-  function result() { var o = api().outcome(S); return o.over ? { result: o.result, reason: o.reason } : null; }
+  function result() { var o = api().outcome(S); return o.over ? { result: o.result, reason: o.reason, code: (S.aeonsend && S.aeonsend.outcomeReason) || o.detail || o.reason } : null; }
   function save(g) {
     try { var T = global.TallyItSessions; if (T && T.saveCurrentSession) T.saveCurrentSession(g); else global.localStorage.setItem('gst_active', JSON.stringify(g)); } catch (_) {}
   }
@@ -43558,34 +43727,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     Object.assign(g, next); save(g);
     S = g; X = g.aeonsend; return g;
   }
-  function commit(r, effect) {
+  var note = null; // one-line notice after End turn (strike, reshuffle); cleared by the next action
+  function commit(r, effect, msg) {
     if (!r || !r.ok || !r.state) return false;
     var was = !!result(); if (!adopt(r.state)) return false;
-    fx = effect || null; doom = null;
+    fx = effect || null; doom = null; note = msg || null;
     if (!was && result()) fx = 'result';
     render();
     if (global.TallyDockUndo) global.TallyDockUndo.notify(KEY);
     return true;
   }
-  // Setup picks: the engine starts every game with default mages and Rageborne; the table's picks are applied once, before turn 1,
-  // and that setup is the start of the game (it is not an undo step).
-  function applyPicks(g) {
-    var A = api(), s = g, seats = s.aeonsend.mages, changed = false, r;
-    var picks = s.players.map(function (p) { var m = mageByKey(pending.mages[p.name]); return m ? m.name : null; });
-    for (var i = 0; i < seats.length; i++) if (picks[i] && picks[i] !== seats[i].name) { r = A.selectMage(s, i + 1, picks[i]); if (r && r.ok) { s = r.state; changed = true; } }
-    var nem = nemByKey(pending.nemesis);
-    if (nem && nem.name !== s.aeonsend.nemesis.name) { r = A.selectNemesis(s, nem.name); if (r && r.ok) { s = r.state; changed = true; } }
-    if (changed) { s.undoStack = []; adopt(s); }
+  // Setup picks go straight into createGame(picks). The engine's Start still builds a default-mages game first (engine.js is Scoring's),
+  // so the fresh picks state replaces it whole: new game, empty undo, nothing to patch or clear afterwards.
+  var KEEP = ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'];
+  function startFromPicks(g) {
+    var A = api(), nem = nemByKey(pending.nemesis); if (!nem || !g.players || !g.players.length) return;
+    var mages = g.players.map(function (p) { return mageByKey(pending.mages[typeof p === 'string' ? p : p && p.name]); });
+    if (mages.some(function (m) { return !m; })) return;
+    var st;
+    try {
+      st = A.createGame({ playerCount: mages.length, mages: mages.map(function (m) { return m.id; }), nemesis: nem.id, difficulty: pending.difficulty,
+        names: g.players, id: g.id, startTime: g.startTime, houseRules: g.houseRules || undefined });
+    } catch (e) { return; }
+    KEEP.forEach(function (k) { if (g[k] != null && st[k] == null) st[k] = g[k]; });
+    adopt(st);
   }
   function ensure(g) {
     var A = api(); if (!A || !g || !g.aeonsend) return null;
     if (gameId !== g.id) {
       gameId = g.id; doom = null;
-      var fresh = g.aeonsend.turns.total === 0 && !(g.undoStack && g.undoStack.length);
-      if (fresh && (pending.nemesis || Object.keys(pending.mages).length)) applyPicks(g);
+      if (g.aeonsend.turns.total === 0 && (pending.nemesis || Object.keys(pending.mages).length)) startFromPicks(g);
       resetSetup();
     }
-    S = g; X = g.aeonsend;
+    var cur = openGame() || g; S = cur; X = cur.aeonsend;
     return S;
   }
 
@@ -43649,17 +43823,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     else if (cur.kind === 'nemesis') card = '<span class="tc-k">Turn ' + X.turns.total + '</span><b>' + esc(N.length > 12 ? 'Nemesis' : N) + '</b>';
     else { var m = X.mages[cur.seat - 1]; card = '<span class="tc-k">Turn ' + X.turns.total + (cur.card === 'W' ? ' \u00b7 Wild' : '') + '</span><b>' + esc(m.name) + '</b><span class="tc-s">' + esc(m.player) + '</span>'; }
     var cls = 'ae-tcard' + (cur && cur.kind === 'nemesis' ? ' is-nem' : '') + (cur ? '' : ' is-idle');
-    var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result();
+    var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result(), ending = needsEnd();
     return '<section class="ae-turn ae-turn-deck" aria-label="Turn order deck">' +
       '<button type="button" class="' + cls + '" data-act="chooser" aria-live="polite" aria-label="' + esc(cur ? 'Turn ' + X.turns.total + ': ' + (cur.kind === 'nemesis' ? 'the nemesis' : X.mages[cur.seat - 1].name) + '. Tap to correct whose turn it is.' : 'No turn drawn yet') + '">' + card + '</button>' +
-      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta">' + left + ' \u00b7 ' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></div>' +
-      '<button type="button" class="ae-b ae-b-draw ae-b-ic" data-act="draw" aria-label="Draw the next turn order card"' + (over ? ' disabled' : '') + '>' + I.draw + '</button></section>';
+      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Round ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
+      (ending ? '<button type="button" class="ae-b ae-b-draw ae-b-end" data-act="endturn" aria-label="End turn ' + X.turns.total + '"' + (over ? ' disabled' : '') + '>' + I.check + 'End turn</button>'
+        : '<button type="button" class="ae-b ae-b-draw ae-b-ic" data-act="draw" aria-label="Draw the next turn order card"' + (over ? ' disabled' : '') + '>' + I.draw + '</button>') + '</section>' + noteHTML();
+  }
+  // the turn on the table is over once End turn ran for it (the marker rides in the state, so undo and resume keep it right)
+  function needsEnd() { return !!X.current && X.current.kind !== 'pending' && X.uiTurnEnded !== X.turns.total; }
+  function noteHTML() { return note ? '<p class="ae-note' + (note.strike ? ' is-strike' : '') + '" role="status">' + esc(note.text) + '</p>' : ''; }
+  // nemesis deck: draws, what is in play, and the empty-deck rule. Clearing it with nothing in play ends the game (endTurn / drawNemesisCard).
+  function ndeckHTML() {
+    var D = X.nemesisDeck || { remaining: 0, start: 0 }, P = X.inPlay || { minions: 0, powers: 0 }, over = !!result(), empty = D.remaining <= 0;
+    var kinds = [['attack', 'Attack'], ['minion', 'Minion'], ['power', 'Power']].map(function (k) {
+      return '<button type="button" class="ae-chip" data-act="ndraw" data-kind="' + k[0] + '" aria-label="Draw a nemesis ' + k[0] + ' card"' + (over ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('');
+    function inp(k, label, n) { return '<button type="button" class="ae-chip ae-chip-in" data-act="inplay" data-k="' + k + '" aria-label="' + label + ', ' + n + ' in play"' + (n <= 0 || over ? ' disabled' : '') + '><b>' + n + '</b>' + I.minus + '<span>' + label + '</span></button>'; }
+    return '<section class="ae-nd" aria-label="Nemesis deck"><div class="ae-nd-h"><b>Nemesis deck</b><span>' + (empty ? 'Empty: the next draw unleashes' : D.remaining + ' of ' + D.start + ' left') + '</span></div><div class="ae-nd-d" role="group" aria-label="Draw a nemesis card">' + kinds + '</div>' +
+      '<div class="ae-nd-p" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
+      (X.nemesis.name === 'Carapace Queen' ? '<button type="button" class="ae-chip ae-chip-in ae-chip-sw" data-act="swarm" aria-label="Swarm: the husks act, at 13 or more Gravehold falls"' + (over ? ' disabled' : '') + '><span>Swarm</span></button>' : '') + '</div></section>';
   }
   function ctrDef() { return CTR[X.nemesis.name] || null; }
   function ctrVal(c) { if (!c) return 0; if (c.nest) return (X.nest || []).reduce(function (a, r) { return a + r.minions.length; }, 0); return +X.counters[c.key] || 0; }
   function heroUI() {
     var c = ctrDef(), k = c && c.key, v = ctrVal(c), N = X.nemesis.name, hp = X.nemesis.hp, max = X.nemesis.hpMax || X.nemesis.hpStart, res = result();
-    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status">' + esc((REASON[res.reason] || REASON.nemesis_special_loss)(N)) + '</p>' : '';
+    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p>' : '';
     c = c || {};
     var ctr = k ? '<div class="ae-ctr" role="group" aria-label="' + esc(c.label) + '"><p><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></p><div class="ae-ctr-row">' +
           btn(I.minus, c.label + ' minus 1', 'ae-b-ic', 'ctr', ' data-d="-1"' + (v <= 0 || res ? ' disabled' : '')) + '<output class="ae-ctr-n" aria-live="polite">' + v + '</output>' +
@@ -43692,6 +43880,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       '</div>';
     }).join('');
   }
+  // the D1 win/lose row: the table calls it (declareOutcome); the automatic outcomes need no tap
+  function resHTML() {
+    if (result()) return '';
+    return '<p class="ae-res-l">End the game</p><div class="ae-res-b"><button type="button" class="ae-rb" data-act="declare" data-r="players">' + I.check + 'Mages win</button>' +
+      '<button type="button" class="ae-rb ae-rb-l" data-act="declare" data-r="nemesis">Mages lose</button></div>';
+  }
   // ---------------- score screen ----------------
   var mountedNem = null;
   function shell() {
@@ -43703,7 +43897,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         '<section class="ae-hero" aria-label="Nemesis"><div class="ae-art" aria-hidden="true"><img class="ae-portrait" src="' + ART + 'nem_' + key + '.svg" alt="" decoding="async" /></div><div class="ae-scrim" aria-hidden="true"></div>' +
           particles(L.fx, 12) + '<div class="ae-flash" aria-hidden="true"></div><div class="ae-burst" aria-hidden="true"></div><div class="ae-hero-ui"></div></section>' +
         '<section class="ae-gh" aria-label="Gravehold"><div class="ae-gh-art" aria-hidden="true"></div><div class="ae-crack" aria-hidden="true"><svg viewBox="0 0 374 56" preserveAspectRatio="none"><path d="M120 0l14 18-9 10 18 12-6 16M240 56l-10-16 12-9-16-14 8-17"/></svg></div><div class="ae-gh-ui"></div></section>' +
-        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section></div>';
+        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section><div class="ae-nd-slot"></div><section class="ae-res" aria-label="End the game"></section></div>';
       mountedNem = key;
     }
     return doc.getElementById('ae-board');
@@ -43720,13 +43914,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var gh = $('.ae-gh', b); gh.setAttribute('aria-label', 'Gravehold, ' + X.gravehold.life + ' of ' + X.gravehold.start + ' life');
     $('.ae-gh-ui', b).innerHTML = ghUI();
     $('.ae-turn-slot', b).innerHTML = turnRow();
+    $('.ae-nd-slot', b).innerHTML = ndeckHTML();
     $('.ae-mages', b).innerHTML = magesUI();
+    $('.ae-res', b).innerHTML = resHTML();
     play(b, prevQ);
   }
   function re(el, c) { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function play(b, prevQ) {
     var e = fx; fx = null; if (!e) return;
-    if (e === 'hit') re($('.ae-hero', b), 'is-hit');
+    if (e.indexOf('+') > 0) { e.split('+').forEach(function (x) { fx = x; play(b, prevQ); }); return; }
+    if (e === 'strike') { re($('.ae-hero', b), 'is-strike'); re($('.ae-ctr-n', b), 'is-pop'); }
+    else if (e === 'shuffle') re($('.ae-tdeck', b), 'is-shuffle');
+    else if (e === 'result') { var h = $('.ae-hero', b); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'nearest' }); }
+    else if (e === 'hit') re($('.ae-hero', b), 'is-hit');
     else if (e === 'gh') re($('.ae-gh', b), 'is-hit');
     else if (e === 'reveal') re($('.ae-tcard', b), 'is-reveal');
     else if (e.indexOf('pop:') === 0) { var p = $$('.ae-mage[data-seat="' + e.slice(4) + '"] .ae-pips i.on', b).pop(); re(p, 'is-pop'); }
@@ -43774,7 +43974,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (doom === seat) return commit(A.damageMage(S, seat, 1, { destroySlot: slot }));
       return commit(A.focusBreach(S, seat, slot), 'br:' + seat + ':' + t.dataset.slot);
     }
-    if (act === 'draw') { chooser = false; return commit(A.drawTurnCard(S), 'reveal'); }
+    if (act === 'draw') { chooser = false; var d = A.drawTurnCard(S); return commit(d, d && d.reshuffled ? 'reveal+shuffle' : 'reveal', d && d.reshuffled ? { text: 'Turn deck reshuffled. Round ' + d.state.aeonsend.turnRound + '.' } : null); }
+    if (act === 'endturn') return endTurn();
+    if (act === 'swarm') return commit(A.swarm(S), 'gh');
+    if (act === 'ndraw') return commit(A.drawNemesisCard(S, { kind: t.dataset.kind }));
+    if (act === 'inplay') { var P = X.inPlay || {}, c = {}; c[t.dataset.k] = Math.max(0, (P[t.dataset.k] || 0) - 1); return commit(A.setInPlay(S, c)); }
+    if (act === 'declare') { var o; try { o = A.declareOutcome(S, t.dataset.r, 'manual'); } catch (_) { return; } return commit(o, 'result'); }
     if (act === 'choose') return commit(A.chooseTurnPlayer(S, seat), 'reveal');
     if (act === 'chooser') { if (!X.current || X.current.kind === 'pending' || result()) return; chooser = true; chooserErr = ''; return render(); }
     if (act === 'override-cancel') { chooser = false; return render(); }
@@ -43785,6 +43990,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  // End turn: endTurn closes the turn (Rageborne strikes at 4+ Fury, the deck reshuffles at round end, an empty nemesis deck with nothing in play wins)
+  function endTurn() {
+    var A = api(), pre = X, nem = pre.current && pre.current.kind === 'nemesis', fury = +(pre.counters && pre.counters.fury) || 0;
+    var r = A.endTurn(S); if (!r || !r.ok || !r.state) return false;
+    var ae = r.state.aeonsend, strike = nem && pre.nemesis.name === 'Rageborne' && (+ae.counters.fury || 0) < fury, shuf = (ae.turnRound || 1) > (pre.turnRound || 1), eff = [], msg = null;
+    ae.uiTurnEnded = ae.turns.total;
+    if (strike) { eff.push('strike'); msg = { strike: true, text: pre.nemesis.name + ' strikes. Fury ' + fury + ' to ' + ae.counters.fury + '. Resolve the strike.' }; }
+    if (shuf) { eff.push('shuffle'); msg = msg ? { strike: true, text: msg.text + ' Turn deck reshuffled: round ' + ae.turnRound + '.' } : { text: 'Turn deck reshuffled. Round ' + ae.turnRound + '.' }; }
+    return commit(r, eff.join('+') || null, msg);
+  }
   function mount(g) {
     hook(); if (!api() || !g) return false;
     var view = doc.getElementById('view-active'); if (!view) return false;
@@ -43793,7 +44008,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!ensure(g)) return false;
     render(); return true;
   }
-  function unmount() { var h = doc.getElementById('ae-shell'); if (h) h.innerHTML = ''; mountedNem = null; chooser = false; doom = null; }
+  function unmount() { var h = doc.getElementById('ae-shell'); if (h) h.innerHTML = ''; mountedNem = null; chooser = false; doom = null; note = null; }
 
   // ---------------- Setup (RULES §1 UI order: players -> each player picks a mage -> nemesis + difficulty -> Start) ----------------
   var pending = { mages: {}, nemesis: null, difficulty: 'Normal', error: '' };
@@ -43890,7 +44105,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var hooked = false;
   function hook() {
     var A = api(); if (hooked || !A || !A.on) return; hooked = true;
-    A.on(function (ev) { if (ev && ev.type === 'undo') global.setTimeout(function () { var g = openGame(); if (g && S && g.id === gameId && doc.getElementById('ae-board')) { S = g; X = g.aeonsend; doom = null; chooser = false; render(); } }, 0); });
+    A.on(function (ev) { if (ev && ev.type === 'undo') global.setTimeout(function () { var g = openGame(); if (g && S && g.id === gameId && doc.getElementById('ae-board')) { S = g; X = g.aeonsend; doom = null; chooser = false; note = null; render(); } }, 0); });
   }
   hook();
 
