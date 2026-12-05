@@ -781,3 +781,22 @@ assert 'game_tracker.html' in _ps_index and 'l.search || l.hash' in _ps_index an
 assert not _emoji.search(_ps_index), 'emoji in index.html'
 (D/'index.html').write_text(_ps_index)
 print('public page ok index.html', len(_ps_index))
+
+# ---- v38 per-game feedback (UI). Rand 2026-12-05: T2's icon in T3's spot (floating above the dock / Ready bar), option A sheet,
+# header-menu entry (game_key 'app'), option A Admin inbox. Contract: backend/v38-feedback @ ea0cce5. One CSS block last in <head>,
+# one module before </body>. Nothing shows unless the user is signed in and submit_game_feedback exists. ----
+_v38_css = (V/'v38_feedback.css').read_text()
+_v38_js = (V/'v38_feedback.js').read_text(); assert 'global.TallyItV38Feedback' in _v38_js
+for _n, _t in [('css', _v38_css), ('js', _v38_js)]:
+    assert not _emoji.search(_t), 'emoji in v38 ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v38_css, flags=re.S)): raise SystemExit('v38_feedback.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v38-feedback-css"' not in html:
+    _v38_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v38_css)
+    _v38_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v38_css_out)
+    html = html.replace('</head>', '<style id="v38-feedback-css">\n' + _v38_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v38-feedback">\n' + _v38_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v38-feedback"') == 1 and html.count('id="v38-feedback-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v38 feedback ok', len(html))
