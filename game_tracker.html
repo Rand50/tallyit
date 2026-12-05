@@ -38997,6 +38997,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const label = model.gameKey === 'spoons' ? 'Last one standing' : model.winnerNames.length > 1 ? 'Winners (tied)' : 'Winner';
     return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
   }
+  // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
+  function aeOutcome(rec) {
+    const meta = (rec && rec.meta) || {}, a = meta.aeonsend;
+    if (!a || (meta.result !== 'players' && meta.result !== 'nemesis')) return null;
+    const mages = (a.mages || []).map((m) => ({ player: m.player || '', mage: m.name || '' }));
+    return { win: meta.result === 'players', nemesis: (a.nemesis && a.nemesis.name) || 'The nemesis', mages };
+  }
+  function aeBanner(ae) {
+    const v = ae.win ? `The mages defeated ${ae.nemesis}` : `${ae.nemesis} defeated the mages`;
+    return `<div class="v26-hist-winner v26-hist-ae-${ae.win ? 'win' : 'loss'}" data-ae-result="${ae.win ? 'players' : 'nemesis'}">${IC.crown}<div><div class="v26-hist-winner-k">${ae.win ? 'Victory' : 'Defeat'}</div><div class="v26-hist-winner-v">${esc(v)}</div></div></div>`;
+  }
+  function aeTeam(ae) {
+    const row = (won, name, sub, right, kind) => `<li class="v26-hist-st${won ? ' is-winner' : ''}" data-ae-side="${kind}">
+          <span class="v26-hist-place" aria-label="${won ? 'Won' : 'Lost'}">${won ? IC.crown : '&ndash;'}</span>
+          <span class="v26-hist-st-name"><span class="v26-hist-pname">${esc(name)}</span>${sub ? `<span class="v26-hist-members">${esc(sub)}</span>` : ''}</span>
+          <span class="v26-hist-st-right"><span class="v26-hist-ord">${right}</span></span>
+        </li>`;
+    const mages = ae.mages.map((m) => row(ae.win, m.player || m.mage, m.player ? m.mage : '', ae.win ? 'Victor' : 'Defeated', 'mage')).join('');
+    const nem = row(!ae.win, ae.nemesis, 'Nemesis', ae.win ? 'Defeated' : 'Victor', 'nemesis');
+    return `<section class="v26-hist-sec" aria-label="Result">
+      <div class="v26-hist-sec-h"><h3>Result</h3><span class="v26-hist-hint">Co-op: one result for the team</span></div>
+      <ol class="v26-hist-standings v26-hist-ae">${ae.win ? mages + nem : nem + mages}</ol>
+    </section>`;
+  }
   let LINKS = {};
   const linkBadge = (name, userId) => { const l = LINKS[String(name || '').trim().toLowerCase()] || (userId ? 'Linked' : ''); return l ? `<span class="v26-hist-link" title="Linked account">${IC.link}<span>${esc(l)}</span></span>` : ''; };
   function playerLabel(p) {
@@ -39080,9 +39104,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
-    return headerCard(model, d) + winnerBanner(model)
+    const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
+    return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
-      + standings(model) + main
+      + (ae ? aeTeam(ae) : standings(model)) + main
       + (!d.canEdit ? `<p class="v26-hist-ro">${IC.lock}<span>${d.creatorGone ? 'Read-only. The player who recorded this game deleted their account.' : 'Read-only' + (d.record && (d.record.createdByName) ? '. Only ' + esc(d.record.createdByName) + ' can edit this game.' : '. Only the player who recorded this game can edit it.')}</span></p>` : '')
       + footerArea(d);
   }
