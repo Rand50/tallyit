@@ -29,6 +29,7 @@ const ASSETS = [
   './assets/games/7wonders.svg',
   './assets/games/qwirkle.svg',
   './assets/games/spoons.svg',
+  './assets/games/aeonsend.svg',
   './assets/games/custom.svg'
 ];
 

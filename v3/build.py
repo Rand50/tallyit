@@ -367,6 +367,7 @@ assert sp_markup.startswith('<div id="sp-shell"') and sp_markup.count('id="sp-sh
 for _id in ['sp-btn-home', 'sp-btn-end', 'sp-btn-history', 'sp-btn-finish', 'sp-round', 'sp-prompt', 'sp-winner', 'sp-win-name', 'sp-list', 'sp-history', 'sp-history-list']:
     assert sp_markup.count('id="%s"' % _id) == 1, 'missing in #sp-shell: ' + _id
 sp_logic = (V/'spoons_scoring.js').read_text(); assert 'global.TallyItSpoons' in sp_logic
+ae_logic = (V/'aeonsend_logic.js').read_text(); assert 'global.AeonsEndLogic' in ae_logic
 sp_js = (V/'spoons.js').read_text(); assert 'global.SpoonsUI' in sp_js
 for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art', (V/'assets/games/spoons.svg').read_text())]:
     assert not _emoji.search(_t), 'emoji in spoons ' + _n
@@ -379,7 +380,7 @@ assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'"
 auto_update_js = (V/'auto_update.js').read_text(); assert 'TallyItAutoUpdate' in auto_update_js and not _emoji.search(auto_update_js)
 html = (V/'shell.html').read_text()
 html = html.replace('__AUTO_UPDATE_JS__', auto_update_js)
-html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js)
+html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js).replace('__AE_LOGIC__', ae_logic)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

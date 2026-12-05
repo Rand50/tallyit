@@ -65,6 +65,8 @@ off(fn) -> void
 
 `opts` on `createGame`: `version` (`Normal`|`Beginner`|`Expert`|`Extinction`), `nemesis` (`{ set, name }` or name), `mages`, `turnOrder`, `houseRules`, `supplyLabel`, `order` (exact deck, top at index 0), `rng`, `id`, `startTime`.
 
+Difficulty sets starting life first (Beginner 12/35, Extinction 8/25, otherwise 10/30). `houseRules.startMageLife` or `startGravehold` replaces that only when the number is not the schema default (10 or 30), or when `houseRules.forceLife` is true.
+
 Default decks (current rules): 1 mage `solo4` (4×`P1` + `N1` + `N2`), 2 `2p`, 3 `3p_wild`, 4 `4p_pairs`. Toggles: `solo3`, `3p_old`, `4p_old`. A round is one pass through that deck. The next draw after the deck empties shuffles the discard into the new deck.
 
 `opts.seat` on `drawTurnCard` resolves a 4-player pair choice in the same call. Otherwise `needsChoice` is true and `chooseTurnPlayer` commits it. 3-player wild (`3p_wild`) gives the turn to `wildHolder` and passes the token left. `3p_old` asks who takes the wild turn.

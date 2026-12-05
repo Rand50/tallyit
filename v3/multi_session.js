@@ -44,6 +44,7 @@
     rummikub:    'Rummikub',
     qwirkle:     'Qwirkle',
     spoons:      'Spoons',
+    aeonsend:    "Aeon's End",
     other:       'Custom'
   };
 

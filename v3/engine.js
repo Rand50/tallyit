@@ -34,6 +34,8 @@
       versions: ['Standard (play it out)', 'Short game (to 300)'], target: (v) => (/300/.test(v || '') ? 300 : null), detailedLabel: 'Turn' },
     { id: 'spoons', name: 'Spoons', img: 'assets/games/spoons.svg', art: 'assets/games/spoons.svg', icon: 'S', minPlayers: 2, maxPlayers: 12,
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
+    { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
+      versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -73,6 +75,8 @@
   // v25 Spoons
   const SPL = () => global.TallyItSpoons || null;
   const isSp = () => !!(currentGame && currentGame.type === 'spoons' && SPL());
+  const AEL = () => global.AeonsEndLogic || null;
+  const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -560,6 +564,20 @@
     if (g.id === 'ohhell' && OHL()) ohStartGame();
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
+    if (g.id === 'aeonsend' && AEL()) {
+      const defaults = ['Adelheim', 'Brama', 'Jian', 'Kadir'];
+      const made = AEL().createGame(currentGame.players, {
+        id: currentGame.id, version: currentGame.version, startTime: currentGame.startTime,
+        houseRules: currentGame.houseRules || null,
+        mages: currentGame.players.map((_, i) => defaults[i] || 'Adelheim')
+      });
+      if (made && made.ok && made.state) {
+        ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'].forEach((k) => {
+          if (currentGame[k] != null) made.state[k] = currentGame[k];
+        });
+        currentGame = made.state;
+      }
+    }
     if (v22o && g.id === 'rummikub' && v22o.scoringMode && RKL()) { currentGame.rkScoringMode = v22o.scoringMode === 'classic' ? 'classic' : 'points_up'; RKL().rkNormalize(currentGame); }
     scoringPlayer = null; padMode = 'simple'; f7 = null;
     currentGame.v20Recorded = true;
@@ -691,6 +709,11 @@
 
   function computeWinner(game) {
     const g = gameById(game.type);
+    if (game && (game.type === 'aeonsend' || game.game_type === 'aeonsend')) {
+      const result = game.meta && game.meta.result;
+      if (result === 'players') return (game.players || []).map((p) => p.name).filter(Boolean).join(', ');
+      return '';
+    }
     if (game.type === 'spoons' && Array.isArray(game.winnerNames)) return game.winnerNames.join(', ');
     if (!game.players.length) return '';
     const scores = game.players.map((p) => p.score);
@@ -723,6 +746,10 @@
       if (isCarc()) ['undoStack', 'carcLog', '_carcCoalesce'].forEach((k) => delete finished[k]);
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
+      if (isAe()) {
+        const rec = AEL().finish(currentGame);
+        if (rec && rec.record) finished = rec.record;
+      }
       finished.winner = computeWinner(finished);
       if (finished.type === 'hearts' || finished.type === 'ohhell') ['htDraft', 'htMoon', 'ohDraft', 'ohDraftRound', 'ohTrump', 'currentCards', 'currentDealerIndex', 'currentTrump', 'currentRoundIndex'].forEach((k) => delete finished[k]);
     }
@@ -3637,7 +3664,7 @@
       const payload = sc.buildSharedGamePayload(fin, user);
       const game = {
         ...fin, client_game_id: fin.id, group_id: payload.group_id || null,
-        winner: (fin.type === 'nertz' || fin.type === 'rummikub' || fin.type === '7wonders') ? fin.winner : ((payload.winner_names || []).join(', ') || fin.winner),
+        winner: (fin.type === 'nertz' || fin.type === 'rummikub' || fin.type === '7wonders' || fin.type === 'aeonsend') ? fin.winner : ((payload.winner_names || []).join(', ') || fin.winner),
         meta: { ...(fin.meta || {}), variation_key: fin.v22VariationKey || null, variation_name: fin.v22VariationName || null }, // v26: persist the variation so History detail can show it
         players: fin.players.map((p, i) => ({ ...p, user_id: (payload.participants[i] || {}).user_id || null, is_winner: !!(payload.participants[i] || {}).is_winner, meta: (payload.participants[i] || {}).meta || {} })),
         summary: payload.summary
@@ -3707,6 +3734,18 @@
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
+    reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
+      const A = AEL();
+      if (!A || !currentGame) return false;
+      const r = A.undo(currentGame);
+      if (!r || r.ok !== true || !r.state) return false;
+      const next = r.state;
+      Object.keys(currentGame).forEach((k) => { if (!Object.prototype.hasOwnProperty.call(next, k)) delete currentGame[k]; });
+      Object.assign(currentGame, next);
+      persistActive();
+      try { renderActive(); } catch (_) {}
+      return true;
+    });
     reg('other', () => (Array.isArray(currentGame.customUndo) && currentGame.customUndo.length > 0) || currentGame.rounds.length > 0, () => undoLastRound() != null);
   }
   registerDockGames();
@@ -3731,7 +3770,7 @@
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
 })(window);

@@ -87,7 +87,8 @@
       oh_hell: 'ohhell', 'oh-hell': 'ohhell',
       custom: 'other',
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
-      phase_10: 'phase10', 'phase-10': 'phase10'
+      phase_10: 'phase10', 'phase-10': 'phase10',
+      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend'
     };
     return aliases[k] || k;
   }
@@ -334,6 +335,33 @@
         defaultValue: true,
         hint: 'Count down the 108-tile bag as players draw.',
         diff: (v) => v ? 'Tiles-in-bag counter on.' : 'Tiles-in-bag counter off.'
+      }
+    ],
+
+    aeonsend: [
+      {
+        key: 'startMageLife', label: 'Starting Mage Life', type: 'number',
+        defaultValue: 10, min: 1, max: 30, step: 1, unit: 'life',
+        hint: 'Each mage starts here. Beginner is 12, Extinction is 8. This is also the cap.',
+        diff: (v, d) => `Mages start at ${v} life (instead of ${d}).`
+      },
+      {
+        key: 'startGravehold', label: 'Starting Gravehold Life', type: 'number',
+        defaultValue: 30, min: 1, max: 50, step: 1, unit: 'life',
+        hint: 'Gravehold starts here. Beginner is 35, Extinction is 25. This is also the cap.',
+        diff: (v, d) => `Gravehold starts at ${v} life (instead of ${d}).`
+      },
+      {
+        key: 'trackNemesisCounters', label: 'Track Nemesis Counters', type: 'boolean',
+        defaultValue: true,
+        hint: 'Off hides Fury, husks, tokens, and the other nemesis tracks.',
+        diff: (v) => v ? 'Nemesis counters are tracked in the app.' : 'Nemesis counters stay on the cards.'
+      },
+      {
+        key: 'soloMages', label: 'Mages When Playing Alone', type: 'number',
+        defaultValue: 1, min: 1, max: 2, step: 1, unit: 'mages',
+        hint: '1 is true solo (exhaustion is not a loss). 2 uses the two-player turn deck and the normal all-exhausted loss.',
+        diff: (v) => Number(v) === 2 ? 'One player runs two mages (all-exhausted loss applies).' : 'True solo: one mage does not lose when exhausted.'
       }
     ],
 

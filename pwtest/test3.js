@@ -106,10 +106,10 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   // ---- Choose game
   await page.click('#nav-new');
   const cards = await page.$$eval('#game-grid .game-card .overlay', (e) => e.map((x) => x.textContent.trim()));
-  check('choose game shows all 11 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(['7 Wonders', 'Carcassonne', 'Catan', 'Custom', 'Flip 7', 'Hearts', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Spoons']), cards);
+  check('choose game shows all 12 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(['7 Wonders', "Aeon's End", 'Carcassonne', 'Catan', 'Custom', 'Flip 7', 'Hearts', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Spoons']), cards);
   await page.waitForFunction(() => [...document.querySelectorAll('#game-grid .game-art')].every((i) => i.complete));
   const art = await page.$$eval('#game-grid .game-card', (e) => e.map((x) => { const i = x.querySelector('img.game-art'); return i && i.complete && i.naturalWidth > 0 && ['cover','contain'].includes(getComputedStyle(i).objectFit) ? 1 : 0; }).join(''));
-  check('box art loaded (cover) on all 11 game tiles', art === '11111111111', art);
+  check('box art loaded (cover) on all 12 game tiles', art === '111111111111', art);
   await toSetup(page);
   for (const n of ['Rand', 'Alex', 'Sam']) { await toSetup(page); await page.fill('#new-player-name', n); await page.press('#new-player-name', 'Enter'); }
   check('3 players added (Enter once each)', (await st()).players.length === 3, (await st()).players);
@@ -784,7 +784,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   check('v12 choose game: Flip 7 uses assets/games/flip7.svg, loaded, cover-fit (no contain blur backdrop)', nzCard('flip7').src === 'assets/games/flip7.svg' && nzCard('flip7').ok && nzCard('flip7').fit === 'cover' && !nzCard('flip7').bg, nzCard('flip7'));
   { const fs = require('fs'); const svg = fs.readFileSync(path.join(ROOT, 'assets/games/flip7.svg'), 'utf8');
     check('v13 Flip 7 tile: official full-bleed cover art (420x520 SVG wrapping a base64 JPEG data URI, no hand-drawn vectors)', /width="420" height="520"/.test(svg) && /href="data:image\/jpeg;base64,/.test(svg) && !/<path|<text|<rect/.test(svg) && svg.length > 50000, svg.length); }
-  check('v11 choose game: zero broken images on all 11 tiles', tiles.length === 11 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
+  check('v11 choose game: zero broken images on all 12 tiles', tiles.length === 12 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
   check('v11 choose game: neutral shell (no theme-nertz)', !(await nzThemeOn()) && neutral(await theme(N)));
   await N.evaluate(() => document.getElementById('game-grid').scrollIntoView({ block: 'start' })); await settle(N);
   await N.screenshot({ path: path.join(__dirname, 'v13-choose-game.png') });
@@ -987,7 +987,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     check('v14: obsidian ink shell (#0c0d10)', hp.bodyBg === 'rgb(12, 13, 16)', hp.bodyBg);
     // v24.2: Home (and its quick-pick pills) is gone; Play's game grid is the landing page
     const noHome = await H.evaluate(() => ({ home: !!document.getElementById('view-home'), navHome: !!document.getElementById('nav-home'), pills: document.querySelectorAll('.home-quick-chip').length, tiles: document.querySelectorAll('#game-grid .game-card').length }));
-    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 11 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 11, noHome);
+    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 12 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 12, noHome);
     let pillOk = '';
     for (const id of ['catan', 'carcassonne', 'flip7', 'nertz', 'hearts']) {
       await H.click(`#game-grid .game-card[data-game="${id}"]`); await H.waitForTimeout(120);
@@ -2142,7 +2142,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     await P.click('#nav-new'); await w();
     const ch = await P.evaluate(() => ({ step: window.ScoreTracker.getSetup().step, header: document.querySelectorAll('.v21-stepper, .v21-step').length, cues: document.querySelectorAll('#game-grid .game-card .v21-tile-cue').length,
       sub: document.querySelector('.v21-choose-sub') ? document.querySelector('.v21-choose-sub').textContent.trim() : '', players: getComputedStyle(document.getElementById('v21-setup-step')).display }));
-    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 11 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 11 && ch.sub === '' && ch.players === 'none', ch);
+    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 12 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 12 && ch.sub === '' && ch.players === 'none', ch);
     for (const n of ['Ann', 'Ben', 'Cy']) { await pick('flip7'); await P.fill('#new-player-name', n); await P.press('#new-player-name', 'Enter'); }
     await P.click('#btn-v21-change-game'); await w();
     check('v21 Change Game returns to the tile grid (step choose)', (await P.evaluate(() => window.ScoreTracker.getSetup().step)) === 'choose' && await vis('#game-grid'));
@@ -2371,7 +2371,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     check('v22 Request a Game submits via TallyItV22Backend (signed in: requester id captured, local fallback works)', sub.ok && sub.row && sub.row.requester_id === 'user-test-123', sub);
     await P.evaluate(() => window.closeRequestGameModal()); await w(100);
     await P.click('#btn-v22-game-search-clear'); await w(100);
-    check('v22 Game Search clear restores all 11 games, hides empty state + clear button', (await gridVis(P)).length === 11 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
+    check('v22 Game Search clear restores all 12 games, hides empty state + clear button', (await gridVis(P)).length === 12 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
 
     // ---- v23 themed Setup for all 9 games
     const T9 = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'other'];
