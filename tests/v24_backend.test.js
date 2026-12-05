@@ -35,11 +35,16 @@ t('bad args rejected locally', async () => {
   assert.strictEqual((await h.api.linkGameParticipant('g1', '', 'u2')).code, 'bad_request');
   assert.strictEqual((await h.api.claimGameParticipant('nope')).code, 'invalid_token');
 });
-t('signed out blocked except preview', async () => {
-  const h = make({ user: null, rpc: (n) => ({ data: { ok: true, status: 'open', participant_name: 'Zach H' } }) });
+t('signed out: claim and preview blocked locally (v39 lockdown), no RPC', async () => {
+  const h = make({ user: null, rpc: () => assert.fail('no rpc while signed out') });
   assert.strictEqual((await h.api.claimGameParticipant(TOK)).code, 'not_signed_in');
+  assert.strictEqual((await h.api.previewParticipantClaim('https://tallyit.fun/?claim=' + TOK)).code, 'not_signed_in');
+  assert.strictEqual(h.calls.length, 0);
+});
+t('signed in: preview sends the token', async () => {
+  const h = make({ rpc: (n) => ({ data: { ok: true, status: 'open', participant_name: 'Zach H' } }) });
   const p = await h.api.previewParticipantClaim('https://tallyit.fun/?claim=' + TOK);
-  assert.strictEqual(p.status, 'open'); assert.strictEqual(h.calls.length, 1); assert.strictEqual(h.calls[0].args.p_token, TOK);
+  assert.strictEqual(p.status, 'open'); assert.strictEqual(h.calls.length, 1); assert.strictEqual(h.calls[0].name, 'preview_participant_claim'); assert.strictEqual(h.calls[0].args.p_token, TOK);
 });
 t('missing migration -> unavailable, then skips RPC for 30s', async () => {
   const h = make({ rpc: () => ({ error: { code: 'PGRST202', message: 'Could not find the function public.link_game_participant' } }) });

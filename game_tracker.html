@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v37-public-pages-2026-12-05">
+<meta name="score-tracker-build" content="v38-auth-lockdown-2026-12-05">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -13275,9 +13275,28 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 .v30-fd-sk .l { height: 12px; margin-top: 12px; }
 
 </style>
+<style id="auth-gate-css">
+/* TallyIt auth gate (UI): Keep-games card + sign-in card notices. Same obsidian card as the sign-in card (#login-view).
+   Scale: 12 / 14 / 16 / 18px type, 12px control radius, 16px surface radius, 44px taps. No blur, no gradients on controls. */
+#ag-keep { position: fixed; inset: 0; z-index: 2000; display: flex; align-items: center; justify-content: center;
+  padding: calc(16px + var(--tt-sat, 0px)) 16px calc(16px + var(--tt-sab, 0px)); overflow-y: auto;
+  background: var(--bg); }
+#ag-keep .ag-card { max-width: 420px; padding: 24px 20px 20px; }
+#ag-keep .ag-title { margin: 0; text-align: center; font-size: 18px; font-weight: 700; line-height: 1.3; color: var(--text); outline: none; }
+#ag-keep .ag-body { margin: 8px 0 20px; text-align: center; font-size: 16px; font-weight: 400; line-height: 1.45; color: var(--text); }
+#ag-keep .ag-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#ag-keep .auth-btn { min-height: 44px; margin: 0; padding: 0 12px; font-size: 16px; font-weight: 600; border-radius: 12px; }
+#ag-keep .ag-btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border-strong); }
+#ag-keep .ag-btn-secondary:hover { background: var(--surface2); }
+#ag-keep .auth-btn:focus-visible { outline: 2px solid var(--accent-brass, var(--accent)); outline-offset: 2px; }
+#ag-keep .ag-fine { margin: 12px 0 0; text-align: center; font-size: 14px; line-height: 1.4; color: var(--muted); }
+#login-msg[data-tone="notice"] { color: var(--text); }
+@media (prefers-reduced-motion: reduce) { #ag-keep .auth-btn { transition: none; } }
+
+</style>
 </head>
 <body>
-<!-- Build: v37-public-pages-2026-12-05 -->
+<!-- Build: v38-auth-lockdown-2026-12-05 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -13396,7 +13415,7 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v37-public-pages-2026-12-05</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v38-auth-lockdown-2026-12-05</div>
         </div>
       </div>
     </div>
@@ -15865,6 +15884,207 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
     </div>
   </section>
 </div>
+<script id="auth-gate">
+/* TallyIt auth gate (UI, Dec 5 2026; Rand: "No one should be able to see/use the app unless they sign in.")
+ * window.TallyItAuthGate: local game ownership + the server-verified marker the auth script (auth.html) uses.
+ *
+ *   ownerId()                 -> user id whose local games are visible right now, or null (signed out: nothing shows)
+ *   prepareOwner(uid)         -> { legacy: {inProgress, finished, total} | null }
+ *                                Moves the live local game keys to the signed-in owner. Another account's games are
+ *                                moved into that account's stash (never deleted); this account's stash is restored.
+ *                                Untagged leftovers (pre-gate guest games) go to the unowned stash and are offered once.
+ *   keepLegacy(uid)           folds the unowned stash into uid's games (pendingSync so History syncs them)
+ *   dismissLegacy(uid)        "Not mine": the unowned stash stays on the device, out of this account; not asked again
+ *   askKeep(counts)           -> Promise<'keep'|'dismiss'>  (Keep-games card, role=dialog)
+ *   signedOut()               hides every local game (ownerId() -> null)
+ *   markVerified(uid) / clearVerified() / withinGrace(uid)   30-day offline grace for a session the server verified here
+ *
+ * Live keys (read/written by engine.js and multi_session.js, unchanged names): gst_active, gst_cache,
+ * tallyit_active_sessions_v1, tallyit_focused_session_id_v1.  Owner marker: tallyit_local_owner_v1.
+ * Stash: tallyit_local_stash_v1:<uid> and tallyit_local_stash_v1:__unowned (JSON map of live key -> raw value).
+ */
+(function (global) {
+  'use strict';
+  const OWNER_KEY = 'tallyit_local_owner_v1';
+  const STASH_PREFIX = 'tallyit_local_stash_v1:';
+  const UNOWNED = '__unowned';
+  const DISMISS_PREFIX = 'tallyit_keep_dismissed_v1:';
+  const VERIFIED_KEY = 'tallyit_auth_verified_v1';
+  const GRACE_MS = 30 * 24 * 60 * 60 * 1000;
+  const K_ACTIVE = 'gst_active', K_CACHE = 'gst_cache', K_SESS = 'tallyit_active_sessions_v1', K_FOCUS = 'tallyit_focused_session_id_v1';
+  const LIVE_KEYS = [K_ACTIVE, K_CACHE, K_SESS, K_FOCUS];
+  let activeOwner = null;
+
+  const ls = () => { try { return global.localStorage || null; } catch (_) { return null; } };
+  function get(k) { try { const s = ls(); return s ? s.getItem(k) : null; } catch (_) { return null; } }
+  function set(k, v) { try { const s = ls(); if (s) s.setItem(k, v); return true; } catch (e) { console.warn('[auth-gate] write failed', k, e); return false; } }
+  function del(k) { try { const s = ls(); if (s) s.removeItem(k); } catch (_) {} }
+  function parse(raw, fb) { try { const v = JSON.parse(raw); return v == null ? fb : v; } catch (_) { return fb; } }
+
+  function readLive() { const o = {}; LIVE_KEYS.forEach((k) => { const v = get(k); if (v != null) o[k] = v; }); return o; }
+  function writeLive(snap) { LIVE_KEYS.forEach((k) => { if (snap && snap[k] != null) set(k, snap[k]); else del(k); }); }
+  function readStash(uid) { return parse(get(STASH_PREFIX + uid), null); }
+  function writeStash(uid, snap) { if (isEmpty(snap)) { del(STASH_PREFIX + uid); return true; } return set(STASH_PREFIX + uid, JSON.stringify(snap)); }
+
+  function sessionsOf(snap) { const a = parse(snap && snap[K_SESS], []); return Array.isArray(a) ? a.filter((s) => s && s.id && s.snapshot) : []; }
+  function cacheOf(snap) { const c = parse(snap && snap[K_CACHE], null); return c && typeof c === 'object' ? c : null; }
+  function activeOf(snap) { const g = parse(snap && snap[K_ACTIVE], null); return g && Array.isArray(g.players) ? g : null; }
+  function counts(snap) {
+    const sess = sessionsOf(snap), act = activeOf(snap), c = cacheOf(snap);
+    const actId = act && String(act.sessionId || act.id || '');
+    const inProgress = sess.length + (act && !sess.some((s) => s.id === actId) ? 1 : 0);
+    const finished = c && Array.isArray(c.history) ? c.history.length : 0;
+    return { inProgress, finished, total: inProgress + finished };
+  }
+  function isEmpty(snap) {
+    if (!snap) return true;
+    const c = cacheOf(snap);
+    return counts(snap).total === 0 && !(c && Array.isArray(c.players) && c.players.length);
+  }
+  const hKey = (g) => g && (g.id || g.endTime || JSON.stringify(g));
+  // Union of two snapshots for one owner: nothing is dropped; `base` wins on the same id.
+  function merge(base, extra, uid, forcePending) {
+    base = base || {}; extra = extra || {};
+    const out = {};
+    const seen = new Set(), sess = [];
+    sessionsOf(base).concat(sessionsOf(extra)).forEach((s) => { if (seen.has(s.id)) return; seen.add(s.id); if (uid && !s.ownerId) s.ownerId = uid; sess.push(s); });
+    if (sess.length) out[K_SESS] = JSON.stringify(sess);
+    const focus = base[K_FOCUS] || extra[K_FOCUS]; if (focus) out[K_FOCUS] = focus;
+    const act = base[K_ACTIVE] || extra[K_ACTIVE]; if (act) out[K_ACTIVE] = act;
+    const cb = cacheOf(base), ce = cacheOf(extra);
+    if (cb || ce) {
+      const pl = [], ps = new Set();
+      [...((cb && cb.players) || []), ...((ce && ce.players) || [])].forEach((n) => { n = String(n || '').trim(); if (n && !ps.has(n.toLowerCase())) { ps.add(n.toLowerCase()); pl.push(n); } });
+      const hm = new Map();
+      ((ce && ce.history) || []).forEach((g) => g && hm.set(hKey(g), g));
+      ((cb && cb.history) || []).forEach((g) => g && hm.set(hKey(g), g));
+      const hist = [...hm.values()].sort((a, b) => (Date.parse(b.endTime || b.startTime || 0) || 0) - (Date.parse(a.endTime || a.startTime || 0) || 0));
+      const pending = !!forcePending || !!(cb && cb.pendingSync) || !!(ce && ce.pendingSync);
+      out[K_CACHE] = JSON.stringify({ userId: uid || (cb && cb.userId) || (ce && ce.userId) || null, players: pl, history: hist, pendingSync: pending, updatedAt: new Date().toISOString() });
+    }
+    return out;
+  }
+  function tag(snap, uid) {
+    if (!snap || !uid) return snap;
+    const sess = sessionsOf(snap);
+    if (sess.length && sess.some((s) => !s.ownerId)) { sess.forEach((s) => { if (!s.ownerId) s.ownerId = uid; }); snap[K_SESS] = JSON.stringify(sess); }
+    const c = cacheOf(snap);
+    if (c && !c.userId) { c.userId = uid; snap[K_CACHE] = JSON.stringify(c); }
+    return snap;
+  }
+  // Stash a set under an owner, merging with anything already stashed for them (never overwrite games).
+  function stashInto(owner, snap) {
+    if (isEmpty(snap)) return true;
+    const prev = readStash(owner);
+    const next = prev ? merge(prev, snap, owner === UNOWNED ? null : owner, false) : (owner === UNOWNED ? snap : tag(Object.assign({}, snap), owner));
+    return writeStash(owner, next);
+  }
+  // Who owns the live keys when there is no marker yet (first run after this update)?
+  function inferOwner(live) {
+    const c = cacheOf(live);
+    if (c && c.userId) return String(c.userId);
+    const tagged = sessionsOf(live).map((s) => s.ownerId).filter(Boolean);
+    return tagged.length ? String(tagged[0]) : null;
+  }
+
+  function prepareOwner(uid) {
+    uid = String(uid || '');
+    if (!uid) return { legacy: null };
+    const marker = get(OWNER_KEY);
+    const live = readLive();
+    let next = null;
+    if (marker === uid) {
+      next = live;
+    } else {
+      const prevOwner = marker || (isEmpty(live) ? null : (inferOwner(live) || UNOWNED));
+      if (prevOwner === uid) next = live; // this account's own games from before the gate
+      else {
+        if (prevOwner && !stashInto(prevOwner, live)) { activeOwner = null; return { legacy: null, error: 'stash_failed' }; } // keep live keys untouched if the stash could not be written
+        const mine = readStash(uid);
+        next = mine || {};
+        del(STASH_PREFIX + uid);
+      }
+    }
+    writeLive(tag(next, uid));
+    set(OWNER_KEY, uid);
+    activeOwner = uid;
+    return { legacy: pendingLegacy(uid) };
+  }
+  function pendingLegacy(uid) {
+    if (!uid || get(DISMISS_PREFIX + uid)) return null;
+    const s = readStash(UNOWNED);
+    if (!s) return null;
+    const n = counts(s);
+    return n.total > 0 ? n : null;
+  }
+  function keepLegacy(uid) {
+    const s = readStash(UNOWNED);
+    if (!s || !uid) return false;
+    const live = merge(readLive(), s, uid, true);
+    writeLive(tag(live, uid));
+    del(STASH_PREFIX + UNOWNED);
+    return true;
+  }
+  function dismissLegacy(uid) { if (uid) set(DISMISS_PREFIX + uid, new Date().toISOString()); }
+
+  // ---------- Server-verified marker (offline grace) ----------
+  function markVerified(uid) { if (uid) set(VERIFIED_KEY, JSON.stringify({ userId: String(uid), at: Date.now() })); }
+  function clearVerified() { del(VERIFIED_KEY); }
+  function lastVerified() { const v = parse(get(VERIFIED_KEY), null); return v && v.userId && Number(v.at) ? v : null; }
+  function withinGrace(uid) { const v = lastVerified(); return !!(v && uid && v.userId === String(uid) && Date.now() - Number(v.at) >= 0 && Date.now() - Number(v.at) < GRACE_MS); }
+
+  // ---------- Keep-games card ----------
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+  function keepCopy(n) {
+    const parts = [];
+    if (n.inProgress) parts.push(plural(n.inProgress, 'game in progress', 'games in progress'));
+    if (n.finished) parts.push(plural(n.finished, 'finished game', 'finished games'));
+    return {
+      title: 'Keep ' + (n.total === 1 ? 'this game' : 'these ' + n.total + ' games') + '?',
+      body: 'This device has ' + parts.join(' and ') + ' scored without an account. Add ' + (n.total === 1 ? 'it' : 'them') + ' to your History?',
+      keep: n.total === 1 ? 'Keep game' : 'Keep ' + n.total + ' games',
+      fine: 'Not mine leaves ' + (n.total === 1 ? 'it' : 'them') + ' on this device, out of your account.'
+    };
+  }
+  const CREST = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="5" x2="6" y2="19"/><line x1="11" y1="5" x2="11" y2="19"/><line x1="16" y1="5" x2="16" y2="19"/><line x1="4" y1="17" x2="20" y2="7"/></svg>';
+  let pendingAsk = null;
+  function closeKeep() { const el = global.document && global.document.getElementById('ag-keep'); if (el) el.remove(); pendingAsk = null; }
+  function askKeep(n) {
+    const doc = global.document;
+    closeKeep();
+    return new Promise((resolve) => {
+      const c = keepCopy(n);
+      const el = doc.createElement('section');
+      el.id = 'ag-keep';
+      el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'ag-keep-title'); el.setAttribute('aria-describedby', 'ag-keep-body');
+      el.innerHTML = '<div class="auth-card ag-card"><div class="auth-crest" aria-hidden="true">' + CREST + '</div>' +
+        '<h1 class="ag-title" id="ag-keep-title" tabindex="-1"></h1><p class="ag-body" id="ag-keep-body"></p>' +
+        '<div class="ag-actions"><button type="button" class="auth-btn ag-btn-secondary" data-ag="dismiss">Not mine</button>' +
+        '<button type="button" class="auth-btn auth-btn-primary ag-btn-primary" data-ag="keep"></button></div><p class="ag-fine"></p></div>';
+      el.querySelector('.ag-title').textContent = c.title;
+      el.querySelector('.ag-body').textContent = c.body;
+      el.querySelector('[data-ag="keep"]').textContent = c.keep;
+      el.querySelector('.ag-fine').textContent = c.fine;
+      const done = (v) => { if (!pendingAsk) return; pendingAsk = null; el.remove(); resolve(v); };
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-ag]'); if (b) done(b.getAttribute('data-ag')); });
+      pendingAsk = { resolve: done };
+      doc.body.appendChild(el);
+      try { el.querySelector('.ag-title').focus({ preventScroll: true }); } catch (_) {}
+    });
+  }
+  function cancelAsk() { if (pendingAsk) pendingAsk.resolve('cancel'); closeKeep(); }
+
+  global.TallyItAuthGate = {
+    ownerId: () => activeOwner,
+    prepareOwner, keepLegacy, dismissLegacy, pendingLegacy, askKeep, cancelAsk,
+    signedOut: () => { activeOwner = null; cancelAsk(); },
+    markVerified, clearVerified, withinGrace, lastVerified,
+    GRACE_MS, LIVE_KEYS: LIVE_KEYS.slice(), OWNER_KEY, STASH_PREFIX, VERIFIED_KEY,
+    _counts: counts, _keepCopy: keepCopy
+  };
+})(window);
+
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <!-- Social layer: SocialScoring (players, payloads, leaderboards), SocialAPI (Supabase + local fallback), SocialUI (templates) -->
@@ -23422,7 +23642,7 @@ window.SocialUI = (function () {
  *   linkGameParticipant(gameId, participant, friendUserId)   creator links a friend (participant = row id or name)
  *   unlinkGameParticipant(gameId, participant)               creator or the linked player
  *   createParticipantClaim(gameId, participant)              -> { ok, token, url, participant_name, expires_at }
- *   previewParticipantClaim(token)                           works signed out
+ *   previewParticipantClaim(token)                           signed-in only (v39 lockdown: claim previews need sign-in)
  *   claimGameParticipant(token)                              signed-in player links themself
  *   suggestMyUnlinkedGames({ force })                        -> { ok, suggestions: [...] } (30s cache, hides dismissed)
  *   claimSuggestedParticipant(participantId)                 one-tap "That was me"
@@ -23586,7 +23806,8 @@ window.SocialUI = (function () {
   async function previewParticipantClaim(token) {
     const t = parseClaimToken(token);
     if (!t) return { ok: false, code: 'invalid_token', error: 'This claim link is not valid.' };
-    return jsonRpc('preview_participant_claim', { p_token: t }, { requireUser: false });
+    // v39 lockdown: the RPC is no longer granted to anon. A ?claim= link waits in gst_v24_pending_claim until sign-in, then previews.
+    return jsonRpc('preview_participant_claim', { p_token: t }, { requireUser: true });
   }
 
   async function claimGameParticipant(token) {
@@ -25199,8 +25420,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
     if (!snapshot.startTime) snapshot.startTime = startedAt;
 
+    const owner = gateOwner();
+    const ownerId = (existingSession && existingSession.ownerId) || (isEnvelope && input.ownerId) || (owner.gated && owner.id) || undefined;
     return {
       id,
+      ...(ownerId ? { ownerId } : {}),
       gameKey,
       gameName,
       versionLabel: varMeta.versionLabel,
@@ -25214,8 +25438,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     };
   }
 
+  // ---------------- Owner (auth gate) ----------------
+  // With window.TallyItAuthGate loaded (the app), a session is visible only to the signed-in owner it is tagged with
+  // (untagged = the owner of the live keys); signed out, nothing is visible. Hidden sessions are never dropped on write.
+  // Without the gate (Node tests, tools) every session is visible, as before.
+  function gateOwner() {
+    const g = global && global.TallyItAuthGate;
+    if (!g || typeof g.ownerId !== 'function') return { gated: false, id: null };
+    try { return { gated: true, id: g.ownerId() || null }; } catch (_) { return { gated: true, id: null }; }
+  }
+  function isVisible(s, o) {
+    o = o || gateOwner();
+    if (!o.gated) return true;
+    if (!o.id) return false;
+    return !s.ownerId || s.ownerId === o.id;
+  }
+
   // ---------------- Storage Read / Write ----------------
-  function readRawSessions() {
+  function readAllRawSessions() {
     const st = getStorage();
     try {
       const raw = st.getItem(STORAGE_KEY_SESSIONS);
@@ -25227,17 +25467,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function readRawSessions() {
+    const o = gateOwner();
+    return readAllRawSessions().filter((s) => isVisible(s, o));
+  }
+
   function writeRawSessions(list) {
     const st = getStorage();
-    const sorted = (Array.isArray(list) ? list : [])
-      .filter((s) => s && s.id && s.snapshot)
+    const o = gateOwner();
+    const mine = (Array.isArray(list) ? list : []).filter((s) => s && s.id && s.snapshot);
+    if (o.gated && o.id) mine.forEach((s) => { if (!s.ownerId) s.ownerId = o.id; });
+    const ids = new Set(mine.map((s) => s.id));
+    const hidden = readAllRawSessions().filter((s) => !isVisible(s, o) && !ids.has(s.id));
+    const sorted = mine.concat(hidden)
       .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
     try {
       st.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(sorted));
     } catch (e) {
       console.warn('[TallyItSessions] write failed', e);
     }
-    return sorted;
+    return sorted.filter((s) => isVisible(s, o));
   }
 
   function readFocusedId() {
@@ -25332,7 +25581,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!fid) return null;
     const exists = readRawSessions().some((s) => s.id === fid);
     if (!exists) {
-      writeFocusedId(null);
+      // signed out (gate, no owner): hide the pointer but keep it for the owner
+      const o = gateOwner();
+      if (!o.gated || o.id) writeFocusedId(null);
       return null;
     }
     return fid;
@@ -25529,7 +25780,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function clearAllSessions() {
     const st = getStorage();
     try {
-      st.removeItem(STORAGE_KEY_SESSIONS);
+      const o = gateOwner();
+      const hidden = o.gated ? readAllRawSessions().filter((x) => !isVisible(x, o)) : [];
+      if (hidden.length) st.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(hidden)); else st.removeItem(STORAGE_KEY_SESSIONS);
       st.removeItem(STORAGE_KEY_FOCUSED);
       st.removeItem(LEGACY_ACTIVE_KEY);
     } catch (_) {}
@@ -25566,6 +25819,172 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
 <!-- App engine: defines window.onAuthReady / window.onAuthSignedOut before auth init -->
 <script id="score-engine">
+/* Sign-in guard. App views stay closed until UI's auth gate calls setVerified(true).
+   Browser: window.TallyAuthGuard. Node: module.exports (same object).
+   Contract: v3/auth_guard/CONTRACT.md */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.TallyAuthGuard = api;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  const SIGN_IN = 'login-view';
+  const GUARDED = ['new', 'active', 'history', 'social', 'admin'];
+  const ALLOWED = ['login-view', 'callback', 'recovery'];
+  const GUARDED_SET = new Set(GUARDED);
+  const ALLOWED_SET = new Set(ALLOWED);
+  // showView names and deep-link names that mean one canonical view.
+  const ALIAS = {
+    home: 'new', play: 'new', setup: 'new', picker: 'new', games: 'new',
+    tracker: 'active', scoring: 'active', game: 'active',
+    friends: 'social', feed: 'social',
+    login: 'login-view', signin: 'login-view', 'sign-in': 'login-view', auth: 'login-view',
+    'magic-link': 'callback', magiclink: 'callback', oauth: 'callback',
+    'password-reset': 'recovery', reset: 'recovery', 'reset-password': 'recovery'
+  };
+  const AUTH_URL = /access_token|refresh_token|error_description|error_code|provider_token|token_type|expires_in|expires_at|[?&#](code|error)=|type=(magiclink|recovery|signup)/i;
+
+  let verified = false;
+  let pendingView = null;
+  let last = null;
+  let router = null;
+  let busy = false;
+  const listeners = [];
+
+  function canonical(name) {
+    const n = String(name == null ? '' : name).trim().toLowerCase();
+    if (!n) return '';
+    return ALIAS[n] || n;
+  }
+  function isGuarded(name) { return GUARDED_SET.has(name); }
+  function isAllowed(name) { return ALLOWED_SET.has(name); }
+
+  function gate(view) {
+    const c = canonical(view);
+    if (isAllowed(c)) {
+      last = SIGN_IN;
+      return { allow: true, auth: true, view: SIGN_IN, unknown: false, stay: false };
+    }
+    if (isGuarded(c)) {
+      if (!verified) {
+        pendingView = c;
+        last = SIGN_IN;
+        return { allow: false, auth: false, view: SIGN_IN, unknown: false, stay: false, pending: c };
+      }
+      pendingView = null;
+      last = c;
+      return { allow: true, auth: false, view: c, unknown: false, stay: false };
+    }
+    if (!verified) {
+      last = SIGN_IN;
+      return { allow: false, auth: false, view: SIGN_IN, unknown: true, stay: false };
+    }
+    return { allow: false, auth: false, view: c, unknown: true, stay: true };
+  }
+
+  function permit(view) {
+    const c = canonical(view);
+    if (isAllowed(c)) return true;
+    if (!verified) return false;
+    return isGuarded(c);
+  }
+
+  function emit() {
+    const list = listeners.slice();
+    for (let i = 0; i < list.length; i++) {
+      try { list[i](verified); } catch (_) {}
+    }
+  }
+
+  function setVerified(value) {
+    const next = !!value;
+    const changed = next !== verified;
+    verified = next;
+    if (changed) emit();
+    if (!router || busy) return verified;
+    busy = true;
+    try {
+      if (!verified) {
+        if (last && last !== SIGN_IN && isGuarded(last)) pendingView = null;
+        router(SIGN_IN);
+      } else if (changed && last === SIGN_IN && pendingView) {
+        const nextView = pendingView;
+        pendingView = null;
+        router(nextView);
+      }
+    } finally {
+      busy = false;
+    }
+    return verified;
+  }
+
+  function isVerified() { return verified === true; }
+
+  function onChange(fn) {
+    if (typeof fn !== 'function') return function () {};
+    listeners.push(fn);
+    return function () {
+      const i = listeners.indexOf(fn);
+      if (i >= 0) listeners.splice(i, 1);
+    };
+  }
+
+  function pending() { return pendingView; }
+  function takePending() { const p = pendingView; pendingView = null; return p; }
+  function bind(fn) { router = typeof fn === 'function' ? fn : null; }
+
+  function hashName(hash) {
+    const h = String(hash || '');
+    if (!h || h.charAt(0) !== '#') return '';
+    const body = h.slice(1);
+    if (!body || /[=&]/.test(body)) return '';
+    const name = body.replace(/^\/+|\/+$/g, '');
+    if (!/^[A-Za-z0-9_-]+$/.test(name)) return '';
+    return name;
+  }
+
+  function viewFromLocation(loc) {
+    if (!loc) return null;
+    const search = String(loc.search || '');
+    const hash = String(loc.hash || '');
+    if (AUTH_URL.test(search + hash)) return null;
+    let qname = '';
+    try {
+      const q = new URLSearchParams(search.replace(/^\?/, ''));
+      qname = q.get('view') || q.get('screen') || '';
+    } catch (_) { qname = ''; }
+    function named(raw) {
+      const c = canonical(raw);
+      return isGuarded(c) ? c : null;
+    }
+    return named(qname) || named(hashName(hash));
+  }
+
+  function boot(loc) {
+    const v = viewFromLocation(loc);
+    if (v && router) router(v);
+    return v;
+  }
+
+  return {
+    setVerified: setVerified,
+    isVerified: isVerified,
+    onChange: onChange,
+    gate: gate,
+    permit: permit,
+    pending: pending,
+    takePending: takePending,
+    bind: bind,
+    boot: boot,
+    viewFromLocation: viewFromLocation,
+    SIGN_IN: SIGN_IN,
+    GUARDED: GUARDED.slice(),
+    ALLOWED: ALLOWED.slice()
+  };
+});
+
 /* TallyIt dock undo hook (window.TallyDockUndo).
    UI's 4th dock slot calls canUndo(gameKey) / undo(gameKey).
    gameKey is the open game's type, the same string stored on the tracker state.
@@ -25910,10 +26329,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentUser = user; initializedUserId = user.id;
     selfPlayer = provisionalSelf(user); selfIncluded = true; setupFriends = []; setupGroup = null;
     currentGame = loadActive();
-    showView('new');
+    const authG = global.TallyAuthGuard;
+    if (!authG || typeof authG.isVerified !== 'function') {
+      showView('new');
+    } else {
+      const queuedView = typeof authG.pending === 'function' ? authG.pending() : null;
+      if (authG.isVerified() === true) {
+        if (queuedView) showView(queuedView);
+        else if (currentView === 'new' || currentView === 'login-view') showView('new');
+        else showView(currentView);
+      } else if (!queuedView) showView('new');
+    }
     const socialReady = socialInit(user);
     await loadData();
-    if (initializedUserId === user.id) showView(currentView);
+    if (initializedUserId === user.id) {
+      if (!authG || typeof authG.isVerified !== 'function') showView(currentView);
+      else if (authG.isVerified() === true) {
+        const still = typeof authG.pending === 'function' ? authG.pending() : null;
+        showView(still || currentView);
+      }
+    }
     if (V20() && V20().onAuthChange) { try { V20().onAuthChange(user); } catch (_) {} }
     await socialReady;
   }
@@ -25929,6 +26364,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
     ['gen-leaderboard', 'gen-pad', 'leaderboard', 'score-form', 'history-list', 'recent-list', 'player-chips', 'f7-board', 'f7-drawer', 'cc-list',
       'soc-friends-list', 'soc-pending-list', 'soc-groups-list', 'setup-group-presets', 'setup-friend-picks', 'soc-group-friend-picks', 'soc-group-guest-chips'].forEach((id) => { const el = byId(id); if (el) el.innerHTML = ''; });
+    try {
+      if (global.TallyAuthGuard && typeof global.TallyAuthGuard.setVerified === 'function') global.TallyAuthGuard.setVerified(false);
+    } catch (_) {}
   }
 
   // ---------------- Theme + navigation ----------------
@@ -25965,7 +26403,59 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : '#0c0d10');
   }
+  // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
+  function presentSignIn() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (as) {
+      as.hidden = true;
+      as.classList.add('auth-hidden', 'hidden');
+      if (as.style && as.style.setProperty) as.style.setProperty('display', 'none', 'important');
+    }
+    if (lv) {
+      lv.hidden = false;
+      lv.classList.remove('auth-hidden', 'hidden');
+      lv.classList.add('active');
+      if (lv.style) lv.style.display = 'flex';
+    }
+    try {
+      document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    } catch (_) {}
+    currentView = 'login-view';
+  }
+  function presentAppShell() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (lv) {
+      lv.hidden = true;
+      lv.classList.add('auth-hidden');
+      lv.classList.remove('active');
+      if (lv.style && lv.style.setProperty) lv.style.setProperty('display', 'none', 'important');
+    }
+    if (as) {
+      as.hidden = false;
+      as.classList.remove('auth-hidden', 'hidden');
+      if (as.style) as.style.display = 'block';
+    }
+  }
+  function presentAdmin() {
+    if (typeof global.openAdminScreen === 'function') { global.openAdminScreen(); return; }
+    presentAppShell();
+    currentView = 'admin';
+    const scr = byId('admin-screen');
+    document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr || el.id === 'admin-screen'));
+    document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    if (scr) { scr.hidden = false; scr.classList.remove('hidden'); scr.classList.add('active'); }
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
   function showView(v) {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.gate === 'function') {
+      const d = guard.gate(v);
+      if (d && (d.auth || (d.allow === false && !d.stay))) { presentSignIn(); return; }
+      if (d && d.allow === false && d.stay) return;
+      if (d && d.view === 'admin') { presentAdmin(); return; }
+      if (d && d.view) v = d.view;
+    }
     if (v === 'home') v = 'new';
     if (!byId('view-' + v)) v = 'new';
     if (v === 'new' && !v21HoldStep) v21Step = 'choose';
@@ -25973,6 +26463,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (v === 'new' && currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
     // v21: the Tracker tab with nothing focused reopens the most recent open game
     if (v === 'active' && !currentGame && SESS()) { const hg = v21HomeGame(); if (hg) { resumeGame(hg.id); return; } }
+    presentAppShell();
     currentView = v;
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
     document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.toggle('active', b.id === 'nav-' + v));
@@ -29361,6 +29852,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ScoreTracker: { GAMES, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
+
+  if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
+    global.TallyAuthGuard.bind(function (view) { showView(view); });
+    try {
+      if (global.location && typeof global.TallyAuthGuard.boot === 'function') global.TallyAuthGuard.boot(global.location);
+    } catch (_) {}
+  }
 })(window);
 
 </script>
@@ -31239,6 +31737,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     show(trig, adminOk);
   }
   function openAdminScreen() {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.permit === 'function' && !guard.permit('admin')) {
+      if (typeof global.showView === 'function') global.showView('admin');
+      return;
+    }
     if (!adminOk) return;
     const scr = $('admin-screen'); if (!scr) return;
     doc.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr));
@@ -34513,6 +35016,29 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return 'https://tallyit.fun/game_tracker.html';
   })();
 
+  // Auth gate: any 401 from a data call (REST / Storage / Functions) with a user token re-checks the session and,
+  // when the server says it is gone, signs out locally. See onDataUnauthorized().
+  const nativeFetch = window.fetch.bind(window);
+  function bearerOf(input, init) {
+    try {
+      const h = (init && init.headers) || (input && input.headers) || null;
+      if (!h) return '';
+      if (typeof h.get === 'function') return h.get('Authorization') || h.get('authorization') || '';
+      if (Array.isArray(h)) { const e = h.find((x) => String(x[0]).toLowerCase() === 'authorization'); return e ? String(e[1]) : ''; }
+      return h.Authorization || h.authorization || '';
+    } catch (_) { return ''; }
+  }
+  function gatedFetch(input, init) {
+    return nativeFetch(input, init).then((res) => {
+      try {
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        const bearer = bearerOf(input, init);
+        if (res && res.status === 401 && /\/(rest|storage|functions|graphql)\/v1\//.test(url) && bearer && bearer !== 'Bearer ' + SUPABASE_ANON_KEY) onDataUnauthorized();
+      } catch (_) {}
+      return res;
+    });
+  }
+
   if (!window.supabase || typeof window.supabase.createClient !== 'function') {
     const showOffline = () => {
       const lv = document.getElementById('login-view'), as = document.getElementById('app-shell');
@@ -34529,9 +35055,41 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true
-    }
+    },
+    global: { fetch: gatedFetch }
   });
   window.sb = sb;
+  const GATE = () => window.TallyItAuthGate || null;
+  const VERIFY_BUDGET_MS = 6000;
+  const MSG_OFFLINE = "You're offline. Connect to the internet to sign in.";
+  const MSG_CANT_CHECK = "We couldn't check your sign-in. Check your connection, then sign in again.";
+  const MSG_ENDED = 'Your sign-in has ended. Sign in again to keep playing.';
+  const MSG_CHECKING = 'Checking your sign-in…';
+  let gen = 0;            // bumps on every admit / sign-out so a stale check never opens the app
+  let shownUserId = null; // user whose app is on screen
+  let gateMode = null;    // 'online' (server verified this load) | 'grace' (offline, verified on this device in the last 30 days)
+  let checkingTimer = null;
+  // Scoring's engine-side view guard (scoring/auth-guard): window.TallyAuthGuard.setVerified(bool). Optional: a no-op until it lands.
+  // Scoring's view guard (v3/auth_guard/CONTRACT.md). true only after getUser() confirmed the session, or for an offline-grace
+  // session the server verified on this device before; false on sign-out, an invalid token, or an account switch.
+  let guardWant = false, guardSelf = false, guardBound = false;
+  function guardSet(v) {
+    guardWant = !!v;
+    try {
+      const G = window.TallyAuthGuard;
+      if (G && typeof G.setVerified === 'function') { guardSelf = true; try { G.setVerified(guardWant); } finally { guardSelf = false; } }
+    } catch (_) {}
+  }
+  // Keep our state in line with the guard: if anything else drops the flag (engine sign-out reset), the shown user is gone,
+  // so the next auth event is verified again instead of being treated as a no-op.
+  function guardBind() {
+    if (guardBound) return;
+    const G = window.TallyAuthGuard;
+    if (!G || typeof G.onChange !== 'function') return;
+    guardBound = true;
+    G.onChange((on) => { if (!guardSelf && !on && shownUserId) { shownUserId = null; gateMode = null; } });
+    if (G.isVerified() !== guardWant) guardSet(guardWant);
+  }
 
   let currentUser = null;
   let readyUserId = null;
@@ -34685,6 +35243,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     } else {
       const shouldNotifySignedOut = wasSignedIn || eventName === 'SIGNED_OUT';
+      shownUserId = null;
+      gateMode = null;
+      guardSet(false);
+      if (GATE()) GATE().signedOut();
       currentUser = null;
       readyUserId = null;
       wasSignedIn = false;
@@ -34749,12 +35311,157 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   async function signOut() {
+    gen++;
+    if (GATE()) GATE().clearVerified();
     try {
-      await sb.auth.signOut();
+      const r = await withTimeout(sb.auth.signOut(), 4000);
+      if (r === TIMEOUT || (r && r.error)) await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000);
     } catch (err) {
       console.error('signOut error:', err);
+      try { await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000); } catch (_) {}
     }
     applySession(null, 'SIGNED_OUT');
+  }
+
+  // ---------------- Auth gate: verify with the server before any app view ----------------
+  const TIMEOUT = { timeout: true };
+  function withTimeout(p, ms) {
+    let t;
+    return Promise.race([Promise.resolve(p), new Promise((r) => { t = setTimeout(() => r(TIMEOUT), Math.max(0, ms)); })]).finally(() => clearTimeout(t));
+  }
+  const isOffline = () => { try { return window.navigator && window.navigator.onLine === false; } catch (_) { return false; } };
+  // 'invalid' = the server answered and the session is not good; 'network' = we could not reach a verdict.
+  function classify(error) {
+    if (!error) return 'ok';
+    const st = Number(error.status) || 0, name = String(error.name || ''), msg = String(error.message || '');
+    if (name === 'AuthSessionMissingError' || name === 'AuthInvalidJwtError' || name === 'AuthInvalidTokenResponseError') return 'invalid';
+    if (name === 'AuthRetryableFetchError' || st === 0 || st === 408 || st === 429 || st >= 500) return /session.*missing/i.test(msg) ? 'invalid' : 'network';
+    if (st >= 400) return 'invalid';
+    return /fetch|network|load failed|timed? ?out|offline/i.test(msg) ? 'network' : 'invalid';
+  }
+  function readStoredSession() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-[a-z0-9]+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.user && v.user.id) return v; }
+      }
+    } catch (_) {}
+    return null;
+  }
+  function stopChecking() { if (checkingTimer) { clearTimeout(checkingTimer); checkingTimer = null; } }
+  // Never a blank screen: if the check takes more than a moment, the sign-in card shows "Checking your sign-in…".
+  function startChecking() {
+    stopChecking();
+    checkingTimer = setTimeout(() => {
+      checkingTimer = null;
+      if (shownUserId) return;
+      showSignedOutUI(); setBusy(true); setMsg(MSG_CHECKING, 'notice');
+    }, 700);
+  }
+  function showCard(msg, tone) {
+    stopChecking();
+    shownUserId = null; gateMode = null;
+    guardSet(false);
+    if (GATE()) GATE().signedOut();
+    setBusy(false);
+    showSignedOutUI();
+    setMsg(msg || '', msg ? (tone || 'notice') : '');
+  }
+  async function verifyWithServer(session, deadline) {
+    if (isOffline()) return 'network';
+    let r;
+    try { r = await withTimeout(sb.auth.getUser(), deadline - Date.now()); } catch (e) { return classify(e); }
+    if (r === TIMEOUT) return 'network';
+    const { data, error } = r || {};
+    if (error) return classify(error);
+    if (!data || !data.user) return 'invalid';
+    if (session && session.user && data.user.id !== session.user.id) return 'invalid';
+    return 'ok';
+  }
+  async function endSession(msg) {
+    gen++;
+    if (GATE()) GATE().clearVerified();
+    try { await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000); } catch (_) {}
+    applySession(null, 'SIGNED_OUT');
+    showCard(msg, 'notice');
+  }
+  // Offline / no verdict: open the app only for a session the server verified on this device in the last 30 days.
+  function tryGrace(session, myGen) {
+    const uid = session && session.user && session.user.id;
+    if (uid && GATE() && GATE().withinGrace(uid)) { gateMode = 'grace'; return enterApp(session, 'OFFLINE_GRACE', myGen); }
+    showCard(isOffline() ? MSG_OFFLINE : MSG_CANT_CHECK, 'notice');
+    return null;
+  }
+  async function admit(session, eventName, deadline) {
+    const myGen = ++gen;
+    deadline = deadline || (Date.now() + VERIFY_BUDGET_MS);
+    if (!shownUserId) startChecking();
+    const verdict = await verifyWithServer(session, deadline);
+    if (myGen !== gen) return;
+    if (verdict === 'ok') {
+      if (GATE()) GATE().markVerified(session.user.id);
+      gateMode = 'online';
+      return enterApp(session, eventName, myGen);
+    }
+    if (verdict === 'invalid') return endSession(MSG_ENDED);
+    return tryGrace(session, myGen);
+  }
+  // Local games move to the signed-in owner (another account's stay hidden), the Keep-games card runs once, then the app opens.
+  async function enterApp(session, eventName, myGen) {
+    stopChecking();
+    const uid = session.user.id;
+    if (shownUserId === uid) { currentUser = session.user; return; }
+    if (shownUserId && shownUserId !== uid) { shownUserId = null; guardSet(false); } // account switch: close the old account's views first
+    const g = GATE();
+    if (g) {
+      const prep = g.prepareOwner(uid);
+      if (prep && prep.legacy) {
+        const { loginView, appShell } = getEls();
+        if (appShell) { appShell.hidden = true; appShell.classList.add('auth-hidden', 'hidden'); appShell.style.setProperty('display', 'none', 'important'); }
+        if (loginView) { loginView.hidden = true; loginView.classList.add('auth-hidden'); loginView.style.setProperty('display', 'none', 'important'); }
+        const choice = await g.askKeep(prep.legacy);
+        if (myGen !== gen) return;
+        if (choice === 'keep') g.keepLegacy(uid);
+        else if (choice === 'dismiss') g.dismissLegacy(uid);
+        else return;
+      }
+    }
+    if (myGen !== gen) return;
+    shownUserId = uid;
+    guardSet(true);
+    applySession(session, eventName);
+  }
+  // A data call came back 401 while signed in: ask the server once; sign out locally only if it confirms.
+  let unauthCheck = null;
+  function onDataUnauthorized() {
+    if (!shownUserId || unauthCheck) return;
+    const uid = shownUserId;
+    unauthCheck = (async () => {
+      await new Promise((r) => setTimeout(r, 0));
+      const verdict = await verifyWithServer({ user: { id: uid } }, Date.now() + VERIFY_BUDGET_MS);
+      if (verdict === 'invalid' && shownUserId === uid) await endSession(MSG_ENDED);
+    })().finally(() => { setTimeout(() => { unauthCheck = null; }, 3000); });
+  }
+  async function runGate() {
+    const deadline = Date.now() + VERIFY_BUDGET_MS;
+    if (isOffline()) { // getSession() can hang offline (expired token refresh retries); decide from storage now
+      const stored = readStoredSession();
+      if (stored) return tryGrace(stored, ++gen);
+      return showCard(MSG_OFFLINE, 'notice');
+    }
+    startChecking();
+    let r;
+    try { r = await withTimeout(sb.auth.getSession(), deadline - Date.now()); } catch (e) { r = { data: { session: null }, error: e }; }
+    if (r === TIMEOUT) { const stored = readStoredSession(); return stored ? tryGrace(stored, ++gen) : showCard(MSG_CANT_CHECK, 'notice'); }
+    const { data, error } = r || {};
+    const session = data && data.session;
+    if (error) {
+      if (classify(error) === 'invalid') return endSession(MSG_ENDED);
+      const stored = readStoredSession();
+      return stored ? tryGrace(stored, ++gen) : showCard(MSG_CANT_CHECK, 'notice');
+    }
+    if (!session) { stopChecking(); applySession(null, 'INITIAL_SESSION'); return null; }
+    return admit(session, 'INITIAL_SESSION', deadline);
   }
 
   async function getUser() {
@@ -34800,6 +35507,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   async function initAuth() {
+    guardBind();
     persistPendingFriendInviteFromUrl();
     hideBothInitially();
     bindEvents();
@@ -34815,29 +35523,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     })();
 
+    // Auth gate: no event opens the app on its own. INITIAL_SESSION is handled by runGate(); a session read from storage
+    // (SIGNED_IN on recovery) is verified with the server first; TOKEN_REFRESHED is a server answer, so it counts as verified.
     sb.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT') {
-        applySession(null, 'SIGNED_OUT');
-      } else if (session) {
-        applySession(session, event);
-      }
+      setTimeout(() => { // never call Supabase inside the callback (auth lock)
+        if (event === 'SIGNED_OUT') { gen++; stopChecking(); applySession(null, 'SIGNED_OUT'); return; }
+        if (!session || !session.user || event === 'INITIAL_SESSION') return;
+        const uid = session.user.id;
+        if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+          if (GATE()) GATE().markVerified(uid);
+          if (shownUserId === uid) { gateMode = 'online'; currentUser = session.user; return; }
+        }
+        if (shownUserId === uid && gateMode === 'online') { currentUser = session.user; return; }
+        admit(session, event);
+      }, 0);
+    });
+    // Back online: re-check (a grace session gets verified; a card that said "offline" gets a fresh start).
+    window.addEventListener('online', () => {
+      if (gateMode === 'grace' && shownUserId) { const uid = shownUserId; verifyWithServer({ user: { id: uid } }, Date.now() + VERIFY_BUDGET_MS).then((v) => { if (v === 'ok') { gateMode = 'online'; if (GATE()) GATE().markVerified(uid); } else if (v === 'invalid' && shownUserId === uid) endSession(MSG_ENDED); }); }
+      else if (!shownUserId) { const m = getEls().msgEl; if (m && (m.textContent === MSG_OFFLINE || m.textContent === MSG_CANT_CHECK)) { setMsg('', ''); runGate(); } }
     });
 
     try {
-      const { data: { session }, error } = await sb.auth.getSession();
-      if (error) {
-        applySession(null, 'INIT_ERROR');
-        setMsg(error.message || 'Unable to verify session.', 'error');
-        return;
-      }
-      applySession(session, 'INITIAL_SESSION');
-      if (!session && urlError) {
+      await runGate();
+      if (!shownUserId && urlError) {
         readAndCleanAuthUrlParams();
         setMsg(urlError, 'error');
       }
     } catch (err) {
-      applySession(null, 'INIT_ERROR');
-      setMsg((err && err.message) || 'Unable to verify session.', 'error');
+      showCard((err && err.message) || MSG_CANT_CHECK, 'error');
     }
   }
 

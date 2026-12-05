@@ -8,7 +8,7 @@
  *   linkGameParticipant(gameId, participant, friendUserId)   creator links a friend (participant = row id or name)
  *   unlinkGameParticipant(gameId, participant)               creator or the linked player
  *   createParticipantClaim(gameId, participant)              -> { ok, token, url, participant_name, expires_at }
- *   previewParticipantClaim(token)                           works signed out
+ *   previewParticipantClaim(token)                           signed-in only (v39 lockdown: claim previews need sign-in)
  *   claimGameParticipant(token)                              signed-in player links themself
  *   suggestMyUnlinkedGames({ force })                        -> { ok, suggestions: [...] } (30s cache, hides dismissed)
  *   claimSuggestedParticipant(participantId)                 one-tap "That was me"
@@ -172,7 +172,8 @@
   async function previewParticipantClaim(token) {
     const t = parseClaimToken(token);
     if (!t) return { ok: false, code: 'invalid_token', error: 'This claim link is not valid.' };
-    return jsonRpc('preview_participant_claim', { p_token: t }, { requireUser: false });
+    // v39 lockdown: the RPC is no longer granted to anon. A ?claim= link waits in gst_v24_pending_claim until sign-in, then previews.
+    return jsonRpc('preview_participant_claim', { p_token: t }, { requireUser: true });
   }
 
   async function claimGameParticipant(token) {

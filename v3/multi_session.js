@@ -270,8 +270,11 @@
 
     if (!snapshot.startTime) snapshot.startTime = startedAt;
 
+    const owner = gateOwner();
+    const ownerId = (existingSession && existingSession.ownerId) || (isEnvelope && input.ownerId) || (owner.gated && owner.id) || undefined;
     return {
       id,
+      ...(ownerId ? { ownerId } : {}),
       gameKey,
       gameName,
       versionLabel: varMeta.versionLabel,
@@ -285,8 +288,24 @@
     };
   }
 
+  // ---------------- Owner (auth gate) ----------------
+  // With window.TallyItAuthGate loaded (the app), a session is visible only to the signed-in owner it is tagged with
+  // (untagged = the owner of the live keys); signed out, nothing is visible. Hidden sessions are never dropped on write.
+  // Without the gate (Node tests, tools) every session is visible, as before.
+  function gateOwner() {
+    const g = global && global.TallyItAuthGate;
+    if (!g || typeof g.ownerId !== 'function') return { gated: false, id: null };
+    try { return { gated: true, id: g.ownerId() || null }; } catch (_) { return { gated: true, id: null }; }
+  }
+  function isVisible(s, o) {
+    o = o || gateOwner();
+    if (!o.gated) return true;
+    if (!o.id) return false;
+    return !s.ownerId || s.ownerId === o.id;
+  }
+
   // ---------------- Storage Read / Write ----------------
-  function readRawSessions() {
+  function readAllRawSessions() {
     const st = getStorage();
     try {
       const raw = st.getItem(STORAGE_KEY_SESSIONS);
@@ -298,17 +317,26 @@
     }
   }
 
+  function readRawSessions() {
+    const o = gateOwner();
+    return readAllRawSessions().filter((s) => isVisible(s, o));
+  }
+
   function writeRawSessions(list) {
     const st = getStorage();
-    const sorted = (Array.isArray(list) ? list : [])
-      .filter((s) => s && s.id && s.snapshot)
+    const o = gateOwner();
+    const mine = (Array.isArray(list) ? list : []).filter((s) => s && s.id && s.snapshot);
+    if (o.gated && o.id) mine.forEach((s) => { if (!s.ownerId) s.ownerId = o.id; });
+    const ids = new Set(mine.map((s) => s.id));
+    const hidden = readAllRawSessions().filter((s) => !isVisible(s, o) && !ids.has(s.id));
+    const sorted = mine.concat(hidden)
       .sort((a, b) => Date.parse(b.updatedAt || 0) - Date.parse(a.updatedAt || 0));
     try {
       st.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(sorted));
     } catch (e) {
       console.warn('[TallyItSessions] write failed', e);
     }
-    return sorted;
+    return sorted.filter((s) => isVisible(s, o));
   }
 
   function readFocusedId() {
@@ -403,7 +431,9 @@
     if (!fid) return null;
     const exists = readRawSessions().some((s) => s.id === fid);
     if (!exists) {
-      writeFocusedId(null);
+      // signed out (gate, no owner): hide the pointer but keep it for the owner
+      const o = gateOwner();
+      if (!o.gated || o.id) writeFocusedId(null);
       return null;
     }
     return fid;
@@ -600,7 +630,9 @@
   function clearAllSessions() {
     const st = getStorage();
     try {
-      st.removeItem(STORAGE_KEY_SESSIONS);
+      const o = gateOwner();
+      const hidden = o.gated ? readAllRawSessions().filter((x) => !isVisible(x, o)) : [];
+      if (hidden.length) st.setItem(STORAGE_KEY_SESSIONS, JSON.stringify(hidden)); else st.removeItem(STORAGE_KEY_SESSIONS);
       st.removeItem(STORAGE_KEY_FOCUSED);
       st.removeItem(LEGACY_ACTIVE_KEY);
     } catch (_) {}
