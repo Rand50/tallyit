@@ -3,6 +3,8 @@
    Logic: Scoring's window.AeonsEndLogic (v3/aeonsend/CONTRACT.md). The open game IS the contract state: the engine creates it at Start,
    finishes it on Log and owns dock Undo. The UI calls contract functions only, writes each result back into the open game and saves it
    the way the engine does (TallyItSessions.saveCurrentSession). Setup cards read createGame previews, so no catalog is copied here.
+   Start: the Setup picks go to createGame(picks) (scoring/aeonsend 3a0167b). Turn flow: End turn = endTurn (strike, reshuffle, deck cleared), then Draw.
+   The win/lose row is declareOutcome; the automatic outcomes carry their reason code (aeonsend.outcomeReason).
    Engine contact points (all public): ScoreTracker.getState(), window.TallyItSessions, window.TallyDockUndo.notify.
    Animations: transform and opacity only, finite, all off under prefers-reduced-motion (aeonsend.css). Zero emoji. */
 (function (global) {
@@ -47,14 +49,26 @@
     check: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
   };
   var ROT = { R: 0, D: 90, L: 180, U: 270 };
+  // outcome copy by reason code (CONTRACT: meta.aeonsend.outcomeReason). Unknown codes fall back to the result.
   var REASON = {
     nemesis_hp_zero: function (N) { return N + ' falls. Gravehold stands.'; },
     nemesis_deck_cleared: function (N) { return N + '\u2019s deck is spent. Gravehold stands.'; },
     nemesis_special_win: function (N) { return 'Mages win against ' + N + '.'; },
     gravehold_zero: function () { return 'Gravehold has fallen.'; },
     all_exhausted: function () { return 'Every mage is exhausted. Gravehold has fallen.'; },
-    nemesis_special_loss: function (N) { return N + ' wins.'; }
+    carapace_swarm: function () { return 'The swarm overruns Gravehold.'; },
+    maggoth_top_row: function () { return 'The nest fills its top row. Gravehold has fallen.'; },
+    umbra_tokens: function () { return 'The last token is gone. Gravehold has fallen.'; },
+    manual_players: function (N) { return 'Mages win against ' + N + '.'; },
+    manual_nemesis: function (N) { return N + ' wins.'; },
+    players: function (N) { return 'Mages win against ' + N + '.'; },
+    nemesis: function (N) { return N + ' wins.'; }
   };
+  function reasonText(res, N) {
+    var f = REASON[res.code] || (res.code === 'manual' ? REASON['manual_' + res.result] : null) || REASON[res.result];
+    return f(N);
+  }
+
 
   // ---------------- catalog previews (contract only: createGame on a scratch seat) ----------------
   var cache = { mages: null, nems: null };
@@ -63,7 +77,8 @@
     var nem0 = (list(A.NEMESES)[0] || {}).name;
     cache.mages = list(A.MAGES).map(function (m) { return m && m.name; }).filter(function (n) { return MAGE_ART.indexOf(artKey(n)) >= 0; }).map(function (n) {
       var r = A.createGame([{ name: 'Seat', mage: n }], { mages: [n], nemesis: nem0 }); var x = r && r.ok && r.state.aeonsend.mages[0];
-      return x ? { key: artKey(n), name: n, ability: x.ability, charges: x.chargesMax, breaches: x.breaches } : null;
+      var src = list(A.MAGES).filter(function (m) { return m && m.name === n; })[0] || {};
+      return x ? { key: artKey(n), id: src.id || n, name: n, ability: x.ability, charges: x.chargesMax, breaches: x.breaches } : null;
     }).filter(Boolean);
     return cache.mages;
   }
@@ -71,7 +86,8 @@
     if (cache.nems) return cache.nems; var A = api(); if (!A) return []; var mg = (mageCards()[0] || {}).name;
     cache.nems = list(A.NEMESES).map(function (n) { return n && n.name; }).filter(function (n) { return !!LOOK[n]; }).map(function (n) {
       var r = A.createGame([{ name: 'Seat', mage: mg }], { mages: [mg], nemesis: n }); var x = r && r.ok && r.state.aeonsend;
-      return x ? { key: LOOK[n].key, name: n, set: x.nemesis.set, hp: x.nemesis.hpStart } : null;
+      var src = list(A.NEMESES).filter(function (q) { return q && q.name === n; })[0] || {};
+      return x ? { key: LOOK[n].key, id: src.id || n, name: n, set: x.nemesis.set, hp: x.nemesis.hpStart } : null;
     }).filter(Boolean);
     return cache.nems;
   }
@@ -83,7 +99,7 @@
   // doom: seat whose next hit exhausts them; the table picks the breach to destroy (damageMage opts.destroySlot).
   var S = null, X = null, doom = null, gameId = null, fx = null;
   function openGame() { var st = global.ScoreTracker && global.ScoreTracker.getState ? global.ScoreTracker.getState() : null; return st && st.currentGame && st.currentGame.type === KEY ? st.currentGame : null; }
-  function result() { var o = api().outcome(S); return o.over ? { result: o.result, reason: o.reason } : null; }
+  function result() { var o = api().outcome(S); return o.over ? { result: o.result, reason: o.reason, code: (S.aeonsend && S.aeonsend.outcomeReason) || o.detail || o.reason } : null; }
   function save(g) {
     try { var T = global.TallyItSessions; if (T && T.saveCurrentSession) T.saveCurrentSession(g); else global.localStorage.setItem('gst_active', JSON.stringify(g)); } catch (_) {}
   }
@@ -94,34 +110,39 @@
     Object.assign(g, next); save(g);
     S = g; X = g.aeonsend; return g;
   }
-  function commit(r, effect) {
+  var note = null; // one-line notice after End turn (strike, reshuffle); cleared by the next action
+  function commit(r, effect, msg) {
     if (!r || !r.ok || !r.state) return false;
     var was = !!result(); if (!adopt(r.state)) return false;
-    fx = effect || null; doom = null;
+    fx = effect || null; doom = null; note = msg || null;
     if (!was && result()) fx = 'result';
     render();
     if (global.TallyDockUndo) global.TallyDockUndo.notify(KEY);
     return true;
   }
-  // Setup picks: the engine starts every game with default mages and Rageborne; the table's picks are applied once, before turn 1,
-  // and that setup is the start of the game (it is not an undo step).
-  function applyPicks(g) {
-    var A = api(), s = g, seats = s.aeonsend.mages, changed = false, r;
-    var picks = s.players.map(function (p) { var m = mageByKey(pending.mages[p.name]); return m ? m.name : null; });
-    for (var i = 0; i < seats.length; i++) if (picks[i] && picks[i] !== seats[i].name) { r = A.selectMage(s, i + 1, picks[i]); if (r && r.ok) { s = r.state; changed = true; } }
-    var nem = nemByKey(pending.nemesis);
-    if (nem && nem.name !== s.aeonsend.nemesis.name) { r = A.selectNemesis(s, nem.name); if (r && r.ok) { s = r.state; changed = true; } }
-    if (changed) { s.undoStack = []; adopt(s); }
+  // Setup picks go straight into createGame(picks). The engine's Start still builds a default-mages game first (engine.js is Scoring's),
+  // so the fresh picks state replaces it whole: new game, empty undo, nothing to patch or clear afterwards.
+  var KEEP = ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'];
+  function startFromPicks(g) {
+    var A = api(), nem = nemByKey(pending.nemesis); if (!nem || !g.players || !g.players.length) return;
+    var mages = g.players.map(function (p) { return mageByKey(pending.mages[typeof p === 'string' ? p : p && p.name]); });
+    if (mages.some(function (m) { return !m; })) return;
+    var st;
+    try {
+      st = A.createGame({ playerCount: mages.length, mages: mages.map(function (m) { return m.id; }), nemesis: nem.id, difficulty: pending.difficulty,
+        names: g.players, id: g.id, startTime: g.startTime, houseRules: g.houseRules || undefined });
+    } catch (e) { return; }
+    KEEP.forEach(function (k) { if (g[k] != null && st[k] == null) st[k] = g[k]; });
+    adopt(st);
   }
   function ensure(g) {
     var A = api(); if (!A || !g || !g.aeonsend) return null;
     if (gameId !== g.id) {
       gameId = g.id; doom = null;
-      var fresh = g.aeonsend.turns.total === 0 && !(g.undoStack && g.undoStack.length);
-      if (fresh && (pending.nemesis || Object.keys(pending.mages).length)) applyPicks(g);
+      if (g.aeonsend.turns.total === 0 && (pending.nemesis || Object.keys(pending.mages).length)) startFromPicks(g);
       resetSetup();
     }
-    S = g; X = g.aeonsend;
+    var cur = openGame() || g; S = cur; X = cur.aeonsend;
     return S;
   }
 
@@ -185,17 +206,31 @@
     else if (cur.kind === 'nemesis') card = '<span class="tc-k">Turn ' + X.turns.total + '</span><b>' + esc(N.length > 12 ? 'Nemesis' : N) + '</b>';
     else { var m = X.mages[cur.seat - 1]; card = '<span class="tc-k">Turn ' + X.turns.total + (cur.card === 'W' ? ' \u00b7 Wild' : '') + '</span><b>' + esc(m.name) + '</b><span class="tc-s">' + esc(m.player) + '</span>'; }
     var cls = 'ae-tcard' + (cur && cur.kind === 'nemesis' ? ' is-nem' : '') + (cur ? '' : ' is-idle');
-    var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result();
+    var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result(), ending = needsEnd();
     return '<section class="ae-turn ae-turn-deck" aria-label="Turn order deck">' +
       '<button type="button" class="' + cls + '" data-act="chooser" aria-live="polite" aria-label="' + esc(cur ? 'Turn ' + X.turns.total + ': ' + (cur.kind === 'nemesis' ? 'the nemesis' : X.mages[cur.seat - 1].name) + '. Tap to correct whose turn it is.' : 'No turn drawn yet') + '">' + card + '</button>' +
-      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta">' + left + ' \u00b7 ' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></div>' +
-      '<button type="button" class="ae-b ae-b-draw ae-b-ic" data-act="draw" aria-label="Draw the next turn order card"' + (over ? ' disabled' : '') + '>' + I.draw + '</button></section>';
+      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Round ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
+      (ending ? '<button type="button" class="ae-b ae-b-draw ae-b-end" data-act="endturn" aria-label="End turn ' + X.turns.total + '"' + (over ? ' disabled' : '') + '>' + I.check + 'End turn</button>'
+        : '<button type="button" class="ae-b ae-b-draw ae-b-ic" data-act="draw" aria-label="Draw the next turn order card"' + (over ? ' disabled' : '') + '>' + I.draw + '</button>') + '</section>' + noteHTML();
+  }
+  // the turn on the table is over once End turn ran for it (the marker rides in the state, so undo and resume keep it right)
+  function needsEnd() { return !!X.current && X.current.kind !== 'pending' && X.uiTurnEnded !== X.turns.total; }
+  function noteHTML() { return note ? '<p class="ae-note' + (note.strike ? ' is-strike' : '') + '" role="status">' + esc(note.text) + '</p>' : ''; }
+  // nemesis deck: draws, what is in play, and the empty-deck rule. Clearing it with nothing in play ends the game (endTurn / drawNemesisCard).
+  function ndeckHTML() {
+    var D = X.nemesisDeck || { remaining: 0, start: 0 }, P = X.inPlay || { minions: 0, powers: 0 }, over = !!result(), empty = D.remaining <= 0;
+    var kinds = [['attack', 'Attack'], ['minion', 'Minion'], ['power', 'Power']].map(function (k) {
+      return '<button type="button" class="ae-chip" data-act="ndraw" data-kind="' + k[0] + '" aria-label="Draw a nemesis ' + k[0] + ' card"' + (over ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('');
+    function inp(k, label, n) { return '<button type="button" class="ae-chip ae-chip-in" data-act="inplay" data-k="' + k + '" aria-label="' + label + ', ' + n + ' in play"' + (n <= 0 || over ? ' disabled' : '') + '><b>' + n + '</b>' + I.minus + '<span>' + label + '</span></button>'; }
+    return '<section class="ae-nd" aria-label="Nemesis deck"><div class="ae-nd-h"><b>Nemesis deck</b><span>' + (empty ? 'Empty: the next draw unleashes' : D.remaining + ' of ' + D.start + ' left') + '</span></div><div class="ae-nd-d" role="group" aria-label="Draw a nemesis card">' + kinds + '</div>' +
+      '<div class="ae-nd-p" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
+      (X.nemesis.name === 'Carapace Queen' ? '<button type="button" class="ae-chip ae-chip-in ae-chip-sw" data-act="swarm" aria-label="Swarm: the husks act, at 13 or more Gravehold falls"' + (over ? ' disabled' : '') + '><span>Swarm</span></button>' : '') + '</div></section>';
   }
   function ctrDef() { return CTR[X.nemesis.name] || null; }
   function ctrVal(c) { if (!c) return 0; if (c.nest) return (X.nest || []).reduce(function (a, r) { return a + r.minions.length; }, 0); return +X.counters[c.key] || 0; }
   function heroUI() {
     var c = ctrDef(), k = c && c.key, v = ctrVal(c), N = X.nemesis.name, hp = X.nemesis.hp, max = X.nemesis.hpMax || X.nemesis.hpStart, res = result();
-    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status">' + esc((REASON[res.reason] || REASON.nemesis_special_loss)(N)) + '</p>' : '';
+    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p>' : '';
     c = c || {};
     var ctr = k ? '<div class="ae-ctr" role="group" aria-label="' + esc(c.label) + '"><p><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></p><div class="ae-ctr-row">' +
           btn(I.minus, c.label + ' minus 1', 'ae-b-ic', 'ctr', ' data-d="-1"' + (v <= 0 || res ? ' disabled' : '')) + '<output class="ae-ctr-n" aria-live="polite">' + v + '</output>' +
@@ -228,6 +263,12 @@
       '</div>';
     }).join('');
   }
+  // the D1 win/lose row: the table calls it (declareOutcome); the automatic outcomes need no tap
+  function resHTML() {
+    if (result()) return '';
+    return '<p class="ae-res-l">End the game</p><div class="ae-res-b"><button type="button" class="ae-rb" data-act="declare" data-r="players">' + I.check + 'Mages win</button>' +
+      '<button type="button" class="ae-rb ae-rb-l" data-act="declare" data-r="nemesis">Mages lose</button></div>';
+  }
   // ---------------- score screen ----------------
   var mountedNem = null;
   function shell() {
@@ -239,7 +280,7 @@
         '<section class="ae-hero" aria-label="Nemesis"><div class="ae-art" aria-hidden="true"><img class="ae-portrait" src="' + ART + 'nem_' + key + '.svg" alt="" decoding="async" /></div><div class="ae-scrim" aria-hidden="true"></div>' +
           particles(L.fx, 12) + '<div class="ae-flash" aria-hidden="true"></div><div class="ae-burst" aria-hidden="true"></div><div class="ae-hero-ui"></div></section>' +
         '<section class="ae-gh" aria-label="Gravehold"><div class="ae-gh-art" aria-hidden="true"></div><div class="ae-crack" aria-hidden="true"><svg viewBox="0 0 374 56" preserveAspectRatio="none"><path d="M120 0l14 18-9 10 18 12-6 16M240 56l-10-16 12-9-16-14 8-17"/></svg></div><div class="ae-gh-ui"></div></section>' +
-        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section></div>';
+        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section><div class="ae-nd-slot"></div><section class="ae-res" aria-label="End the game"></section></div>';
       mountedNem = key;
     }
     return doc.getElementById('ae-board');
@@ -256,13 +297,19 @@
     var gh = $('.ae-gh', b); gh.setAttribute('aria-label', 'Gravehold, ' + X.gravehold.life + ' of ' + X.gravehold.start + ' life');
     $('.ae-gh-ui', b).innerHTML = ghUI();
     $('.ae-turn-slot', b).innerHTML = turnRow();
+    $('.ae-nd-slot', b).innerHTML = ndeckHTML();
     $('.ae-mages', b).innerHTML = magesUI();
+    $('.ae-res', b).innerHTML = resHTML();
     play(b, prevQ);
   }
   function re(el, c) { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
   function play(b, prevQ) {
     var e = fx; fx = null; if (!e) return;
-    if (e === 'hit') re($('.ae-hero', b), 'is-hit');
+    if (e.indexOf('+') > 0) { e.split('+').forEach(function (x) { fx = x; play(b, prevQ); }); return; }
+    if (e === 'strike') { re($('.ae-hero', b), 'is-strike'); re($('.ae-ctr-n', b), 'is-pop'); }
+    else if (e === 'shuffle') re($('.ae-tdeck', b), 'is-shuffle');
+    else if (e === 'result') { var h = $('.ae-hero', b); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'nearest' }); }
+    else if (e === 'hit') re($('.ae-hero', b), 'is-hit');
     else if (e === 'gh') re($('.ae-gh', b), 'is-hit');
     else if (e === 'reveal') re($('.ae-tcard', b), 'is-reveal');
     else if (e.indexOf('pop:') === 0) { var p = $$('.ae-mage[data-seat="' + e.slice(4) + '"] .ae-pips i.on', b).pop(); re(p, 'is-pop'); }
@@ -310,7 +357,12 @@
       if (doom === seat) return commit(A.damageMage(S, seat, 1, { destroySlot: slot }));
       return commit(A.focusBreach(S, seat, slot), 'br:' + seat + ':' + t.dataset.slot);
     }
-    if (act === 'draw') { chooser = false; return commit(A.drawTurnCard(S), 'reveal'); }
+    if (act === 'draw') { chooser = false; var d = A.drawTurnCard(S); return commit(d, d && d.reshuffled ? 'reveal+shuffle' : 'reveal', d && d.reshuffled ? { text: 'Turn deck reshuffled. Round ' + d.state.aeonsend.turnRound + '.' } : null); }
+    if (act === 'endturn') return endTurn();
+    if (act === 'swarm') return commit(A.swarm(S), 'gh');
+    if (act === 'ndraw') return commit(A.drawNemesisCard(S, { kind: t.dataset.kind }));
+    if (act === 'inplay') { var P = X.inPlay || {}, c = {}; c[t.dataset.k] = Math.max(0, (P[t.dataset.k] || 0) - 1); return commit(A.setInPlay(S, c)); }
+    if (act === 'declare') { var o; try { o = A.declareOutcome(S, t.dataset.r, 'manual'); } catch (_) { return; } return commit(o, 'result'); }
     if (act === 'choose') return commit(A.chooseTurnPlayer(S, seat), 'reveal');
     if (act === 'chooser') { if (!X.current || X.current.kind === 'pending' || result()) return; chooser = true; chooserErr = ''; return render(); }
     if (act === 'override-cancel') { chooser = false; return render(); }
@@ -321,6 +373,16 @@
     }
   }
 
+  // End turn: endTurn closes the turn (Rageborne strikes at 4+ Fury, the deck reshuffles at round end, an empty nemesis deck with nothing in play wins)
+  function endTurn() {
+    var A = api(), pre = X, nem = pre.current && pre.current.kind === 'nemesis', fury = +(pre.counters && pre.counters.fury) || 0;
+    var r = A.endTurn(S); if (!r || !r.ok || !r.state) return false;
+    var ae = r.state.aeonsend, strike = nem && pre.nemesis.name === 'Rageborne' && (+ae.counters.fury || 0) < fury, shuf = (ae.turnRound || 1) > (pre.turnRound || 1), eff = [], msg = null;
+    ae.uiTurnEnded = ae.turns.total;
+    if (strike) { eff.push('strike'); msg = { strike: true, text: pre.nemesis.name + ' strikes. Fury ' + fury + ' to ' + ae.counters.fury + '. Resolve the strike.' }; }
+    if (shuf) { eff.push('shuffle'); msg = msg ? { strike: true, text: msg.text + ' Turn deck reshuffled: round ' + ae.turnRound + '.' } : { text: 'Turn deck reshuffled. Round ' + ae.turnRound + '.' }; }
+    return commit(r, eff.join('+') || null, msg);
+  }
   function mount(g) {
     hook(); if (!api() || !g) return false;
     var view = doc.getElementById('view-active'); if (!view) return false;
@@ -329,7 +391,7 @@
     if (!ensure(g)) return false;
     render(); return true;
   }
-  function unmount() { var h = doc.getElementById('ae-shell'); if (h) h.innerHTML = ''; mountedNem = null; chooser = false; doom = null; }
+  function unmount() { var h = doc.getElementById('ae-shell'); if (h) h.innerHTML = ''; mountedNem = null; chooser = false; doom = null; note = null; }
 
   // ---------------- Setup (RULES §1 UI order: players -> each player picks a mage -> nemesis + difficulty -> Start) ----------------
   var pending = { mages: {}, nemesis: null, difficulty: 'Normal', error: '' };
@@ -426,7 +488,7 @@
   var hooked = false;
   function hook() {
     var A = api(); if (hooked || !A || !A.on) return; hooked = true;
-    A.on(function (ev) { if (ev && ev.type === 'undo') global.setTimeout(function () { var g = openGame(); if (g && S && g.id === gameId && doc.getElementById('ae-board')) { S = g; X = g.aeonsend; doom = null; chooser = false; render(); } }, 0); });
+    A.on(function (ev) { if (ev && ev.type === 'undo') global.setTimeout(function () { var g = openGame(); if (g && S && g.id === gameId && doc.getElementById('ae-board')) { S = g; X = g.aeonsend; doom = null; chooser = false; note = null; render(); } }, 0); });
   }
   hook();
 

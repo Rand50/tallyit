@@ -288,3 +288,50 @@ body.theme-aeonsend #ae-board .ae-hero { height: 170px; }
 body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
 /* Cinzel caps run wide: the game name fits next to Change Game at 16px instead of cutting to "Aeon's ..." */
 #setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+
+/* ---------- turn flow (endTurn), nemesis deck, outcome row (3a0167b) ---------- */
+body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 12px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-end .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
+body.theme-aeonsend #ae-board .ae-note.is-strike { border-color: var(--nem); }
+body.theme-aeonsend #ae-board > .ae-nd-slot { position: relative; z-index: 1; }
+body.theme-aeonsend #ae-board .ae-nd { margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-nd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-h b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-nd-h span { font-size: 12px; color: var(--ae-mut); font-weight: 600; text-align: right; }
+body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-d .ae-chip { flex: 1 1 0; padding: 0 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 6px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-chip-in { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; font-size: 13px; }
+body.theme-aeonsend #ae-board .ae-chip-in b { font: var(--ae-num-w) 18px/1 var(--ae-num); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-chip-in .ae-ico { width: 16px; height: 16px; }
+body.theme-aeonsend #ae-board .ae-chip:disabled { opacity: .5; }
+body.theme-aeonsend #ae-board .ae-res { margin-top: 8px; padding: 0 2px 8px; }
+body.theme-aeonsend #ae-board .ae-res:empty { display: none; }
+body.theme-aeonsend #ae-board .ae-res-l { margin: 0 0 6px; font-size: 12px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-res-b { display: flex; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-rb { flex: 1 1 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-gold); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; }
+body.theme-aeonsend #ae-board .ae-rb .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-rb-l { border-color: var(--ae-danger); color: var(--ae-danger); }
+/* banner: verdict word, then the reason */
+body.theme-aeonsend #ae-board .ae-banner { display: block; padding: 6px 12px; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-banner b { display: block; font: var(--ae-disp-w) 18px/1.15 var(--ae-disp); color: var(--ae-gold); }
+body.theme-aeonsend #ae-board .ae-banner.ae-lose b { color: var(--ae-danger); }
+body.theme-aeonsend #ae-board .ae-banner span { font-size: 14px; font-weight: 600; }
+/* Rageborne strike: two flashes and a lunge; reshuffle: the deck slots jump and settle */
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-flash { animation: ae-flash 700ms ease-out 2; }
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-portrait { animation: ae-lunge 700ms ease-out; }
+@keyframes ae-lunge { 30% { transform: scale(1.08) translateY(4px); } }
+body.theme-aeonsend #ae-board .ae-ctr-n.is-pop { animation: ae-hpop 600ms ease-out; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i { animation: ae-shuf 620ms ease-in-out both; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(2n) { animation-delay: 70ms; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(3n) { animation-delay: 140ms; }
+@keyframes ae-shuf { 0% { transform: none; opacity: .3; } 35% { transform: translateY(-7px) rotate(-10deg); opacity: 1; } 70% { transform: translateY(2px) rotate(6deg); } 100% { transform: none; opacity: 1; } }
+
+/* turn row: the card and the button keep their size, the deck column takes the rest and wraps its two meta lines */
+body.theme-aeonsend #ae-board .ae-tcard, body.theme-aeonsend #ae-board .ae-b-draw { flex: none; }
+body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 auto; }
+body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* an ended game grows the hero to fit the verdict and its reason */
+body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
