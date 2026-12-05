@@ -15,7 +15,7 @@
   var RESUME_KEY = 'tallyit_resume_delete';
   var RESUME_AT = 'tallyit_resume_delete_at';
   var RESUME_TTL = 15 * 60 * 1000;
-  var THEMES = ['theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons'];
+  var THEMES = ['theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend'];
   var COPY = {
     forbidden: "This account can't be deleted in the app.",
     failed: "Couldn't delete your account. Nothing was changed. Check your connection and try again.",
