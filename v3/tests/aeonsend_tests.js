@@ -358,5 +358,112 @@ t('Beginner life and record has no skin', () => {
   assert.ok(!('skin' in rec.meta.aeonsend));
 });
 
+t('createGame(picks) is ready for each player count and rejects bad ids', () => {
+  [1, 2, 3, 4].forEach((n) => {
+    const ids = ['core-brama', 'core-jian', 'core-kadir', 'core-lash'].slice(0, n);
+    const nem = n === 4 ? 'fenrix' : 'rageborne';
+    const s = AE.createGame({ playerCount: n, mages: ids, nemesis: nem, difficulty: 'Normal', rng: () => 0.3 });
+    assert.strictEqual(s.type, 'aeonsend');
+    assert.strictEqual(s.aeonsend.mages.length, n);
+    assert.strictEqual(s.aeonsend.gravehold.life, 30);
+    assert.ok(s.aeonsend.mages.every((m) => m.life === 10 && m.charges === 0 && m.breaches.length === 4));
+    const nemRow = AE.NEMESES.find((x) => x.id === nem);
+    assert.strictEqual(s.aeonsend.nemesis.name, nemRow.name);
+    assert.strictEqual(s.aeonsend.nemesis.hp, nemRow.hp);
+    assert.strictEqual(s.aeonsend.deck.length + s.aeonsend.discard.length, AE.turnOrderCards(n).length);
+    assert.strictEqual(s.aeonsend.deck.length, AE.turnOrderCards(n).length);
+    if (n === 4) assert.strictEqual(s.aeonsend.counters.tokens, 0);
+    if (n === 1) assert.strictEqual(s.aeonsend.trueSolo, true);
+  });
+  const old = AE.createGame(['Ann', 'Bo'], { mages: ['Brama', 'Jian'], nemesis: 'Rageborne' });
+  assert.strictEqual(old.ok, true);
+  assert.throws(() => AE.createGame({ playerCount: 2, mages: ['no-such-mage', 'core-brama'], nemesis: 'rageborne' }), /Unknown mage/);
+  assert.throws(() => AE.createGame({ playerCount: 2, mages: ['core-brama'], nemesis: 'rageborne' }), /2 mages/);
+  assert.throws(() => AE.createGame({ playerCount: 5, mages: ['core-brama'], nemesis: 'rageborne' }), /playerCount/);
+  assert.throws(() => AE.createGame({ playerCount: 1, mages: ['core-kadir'], nemesis: 'not-a-nemesis' }), /Unknown nemesis/);
+});
+
+t('endTurn strikes Rageborne, reshuffles a finished round, auto-wins a cleared deck, and undoes as one step', () => {
+  let s = AE.createGame({ playerCount: 2, mages: ['core-brama', 'core-jian'], nemesis: 'rageborne', difficulty: 'Normal', order: ['P1', 'P2', 'N1', 'P1', 'P2', 'N2'] });
+  const seen = [];
+  const sub = AE.on((ev) => seen.push(ev.type));
+  for (let i = 0; i < 6; i++) s = must(AE.drawTurnCard(s));
+  assert.strictEqual(s.aeonsend.deck.length, 0);
+  s.aeonsend.current = { kind: 'nemesis', card: 'N2' };
+  s.aeonsend.counters.fury = 4;
+  seen.length = 0;
+  const closed = AE.endTurn(s);
+  assert.strictEqual(closed.ok, true, closed.error);
+  s = closed.state;
+  assert.strictEqual(s.aeonsend.counters.fury, 1);
+  assert.strictEqual(s.aeonsend.turnRound, 2);
+  assert.strictEqual(s.aeonsend.discard.length, 0);
+  assert.strictEqual(s.aeonsend.deck.length, 6);
+  assert.ok(seen.indexOf('end-turn') >= 0);
+  assert.ok(seen.indexOf('reshuffle') >= 0);
+  const back = must(AE.undo(s));
+  assert.strictEqual(back.aeonsend.turnRound, 1);
+  assert.strictEqual(back.aeonsend.deck.length, 0);
+  assert.strictEqual(back.aeonsend.counters.fury, 4);
+  AE.off(sub);
+
+  let cleared = AE.createGame({ playerCount: 1, mages: ['core-kadir'], nemesis: 'rageborne', difficulty: 'Normal' });
+  cleared.aeonsend.nemesisDeck.remaining = 0;
+  cleared.aeonsend.inPlay = { minions: 0, powers: 0 };
+  cleared = must(AE.endTurn(cleared));
+  assert.strictEqual(cleared.aeonsend.result, 'players');
+  assert.strictEqual(cleared.aeonsend.outcomeReason, 'nemesis_deck_cleared');
+  const undone = must(AE.undo(cleared));
+  assert.strictEqual(undone.aeonsend.over, false);
+  assert.strictEqual(undone.aeonsend.result, null);
+});
+
+t('declareOutcome both ways, saved reason, undo, and every automatic trigger reason', () => {
+  let s = AE.createGame({ playerCount: 2, mages: ['brama', 'jian'], nemesis: 'Rageborne', difficulty: 'Normal', names: ['Ann', 'Bo'] });
+  assert.throws(() => AE.declareOutcome(s, 'draw', 'nope'), /players/);
+  const win = AE.declareOutcome(s, 'players', 'called');
+  assert.strictEqual(win.ok, true, win.error);
+  const rec = AE.finish(win.state).record;
+  assert.strictEqual(rec.meta.result, 'players');
+  assert.strictEqual(rec.meta.reason, 'called');
+  assert.strictEqual(rec.meta.aeonsend.outcomeReason, 'called');
+  assert.strictEqual(rec.winner, 'Ann, Bo');
+  const back = must(AE.undo(win.state));
+  assert.strictEqual(back.aeonsend.over, false);
+
+  const loss = AE.declareOutcome(s, 'nemesis', 'table');
+  const lossRec = AE.finish(loss.state).record;
+  assert.strictEqual(lossRec.meta.result, 'nemesis');
+  assert.strictEqual(lossRec.winner, '');
+  assert.strictEqual(lossRec.meta.aeonsend.outcomeReason, 'table');
+
+  function reasonOf(state) { return state.aeonsend.outcomeReason; }
+  let hp = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'rageborne', difficulty: 'Normal' });
+  hp = must(AE.damageNemesis(hp, hp.aeonsend.nemesis.hp));
+  assert.strictEqual(reasonOf(hp), 'nemesis_hp_zero');
+  let gh = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'rageborne', difficulty: 'Normal' });
+  gh = must(AE.damageGravehold(gh, 30));
+  assert.strictEqual(reasonOf(gh), 'gravehold_zero');
+  let ex = AE.createGame({ playerCount: 2, mages: ['brama', 'jian'], nemesis: 'rageborne', difficulty: 'Normal' });
+  ex = must(AE.damageMage(ex, 1, 10));
+  ex = must(AE.damageMage(ex, 2, 10));
+  assert.strictEqual(reasonOf(ex), 'all_exhausted');
+  let cara = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'carapace-queen', difficulty: 'Normal' });
+  cara = must(AE.setCounter(cara, 'husks', 13));
+  cara = must(AE.swarm(cara));
+  assert.strictEqual(reasonOf(cara), 'carapace_swarm');
+  let mag = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'maggoth', difficulty: 'Normal' });
+  let guard = 0;
+  while (!mag.aeonsend.over && guard < 40) { mag = must(AE.placeNest(mag, 'maggot')); guard++; }
+  assert.strictEqual(reasonOf(mag), 'maggoth_top_row');
+  let umbra = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'umbra', difficulty: 'Normal' });
+  umbra = must(AE.setCounter(umbra, 'tokens', 0));
+  assert.strictEqual(reasonOf(umbra), 'umbra_tokens');
+  let deck = AE.createGame({ playerCount: 1, mages: ['kadir'], nemesis: 'rageborne', difficulty: 'Normal' });
+  deck.aeonsend.nemesisDeck.remaining = 0;
+  deck = must(AE.endTurn(deck));
+  assert.strictEqual(reasonOf(deck), 'nemesis_deck_cleared');
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);

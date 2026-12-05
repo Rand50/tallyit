@@ -99,6 +99,13 @@
 
   const BASIC_BY_PLAYERS = { 1: [1, 3, 7], 2: [3, 5, 7], 3: [5, 6, 7], 4: [8, 7, 7] };
 
+  function slug(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function letters(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
   function buildMages() {
     return MAGE_SRC.map((row) => {
       const [name, set, codes, ability, charges, startingHand, startingDeck] = row;
@@ -117,12 +124,19 @@
         }
         return b;
       });
-      return { set: set, name: name, ability: ability, charges: charges, startingHand: startingHand, startingDeck: startingDeck, breaches: breaches };
+      return { id: slug(set) + '-' + slug(name), set: set, name: name, ability: ability, charges: charges, startingHand: startingHand, startingDeck: startingDeck, breaches: breaches };
     });
   }
 
   const MAGES = buildMages();
-  const NEMESES = NEMESIS_SRC.map((r) => ({ name: r[0], set: r[1], hp: r[2], dl: r[3] }));
+  const NEMESES = NEMESIS_SRC.map((r) => ({ id: slug(r[0]), name: r[0], set: r[1], hp: r[2], dl: r[3] }));
+  const NEMESIS_ALIASES = {
+    carapace: 'Carapace Queen', mask: 'Crooked Mask', gluttons: 'Prince of Gluttons',
+    umbra: 'Umbra Titan', maggoth: 'Maggoth', rageborne: 'Rageborne', fenrix: 'Fenrix',
+    'gate-witch': 'Gate Witch', 'magus-of-cloaks': 'Magus of Cloaks', 'hollow-crown': 'Hollow Crown',
+    'ageless-walker': 'Ageless Walker', 'knight-of-shackles': 'Knight of Shackles', bladius: 'Bladius',
+    'prince-of-gluttons': 'Prince of Gluttons', 'crooked-mask': 'Crooked Mask', 'umbra-titan': 'Umbra Titan'
+  };
 
   const listeners = new Set();
   const rngs = new Map();
@@ -209,8 +223,18 @@
   function findMage(ref) {
     if (!ref) return null;
     if (typeof ref === 'string') {
-      const hits = MAGES.filter((m) => m.name.toLowerCase() === ref.toLowerCase());
-      return hits.length === 1 ? hits[0] : null;
+      const key = ref.trim();
+      const byId = MAGES.find((m) => m.id === key || m.id === slug(key));
+      if (byId) return byId;
+      const named = MAGES.filter((m) => m.name.toLowerCase() === key.toLowerCase());
+      if (named.length === 1) return named[0];
+      const art = letters(key);
+      const byArt = MAGES.filter((m) => letters(m.name) === art || m.id.replace(/-/g, '') === art);
+      return byArt.length === 1 ? byArt[0] : null;
+    }
+    if (ref.id) {
+      const byId = MAGES.find((m) => m.id === ref.id);
+      if (byId) return byId;
     }
     const set = ref.set ? String(ref.set) : '';
     const name = ref.name ? String(ref.name) : '';
@@ -219,8 +243,15 @@
   function findNemesis(ref) {
     if (!ref) return null;
     if (typeof ref === 'string') {
-      const hits = NEMESES.filter((n) => n.name.toLowerCase() === ref.toLowerCase());
-      return hits.length === 1 ? hits[0] : null;
+      const key = ref.trim();
+      const alias = NEMESIS_ALIASES[slug(key)] || NEMESIS_ALIASES[key.toLowerCase()];
+      if (alias) return NEMESES.find((n) => n.name === alias) || null;
+      const byId = NEMESES.find((n) => n.id === slug(key) || n.name.toLowerCase() === key.toLowerCase());
+      return byId || null;
+    }
+    if (ref.id) {
+      const byId = findNemesis(ref.id);
+      if (byId) return byId;
     }
     const name = ref.name ? String(ref.name) : '';
     const set = ref.set ? String(ref.set) : '';
@@ -286,7 +317,7 @@
   }
   function makeMage(seat, playerName, src, life) {
     return {
-      seat: seat, player: playerName, set: src.set, name: src.name, ability: src.ability,
+      seat: seat, player: playerName, id: src.id, set: src.set, name: src.name, ability: src.ability,
       charges: 0, chargesMax: src.charges, abilityUses: 0,
       life: life, lifeStart: life, lifeMax: life, exhausted: false,
       startingHand: src.startingHand, startingDeck: src.startingDeck,
@@ -331,7 +362,59 @@
     if (typeof rng === 'function') rngs.set(id, rng);
   }
 
+  function isSetupCall(arg) {
+    if (!arg || typeof arg !== 'object' || Array.isArray(arg)) return false;
+    if (Array.isArray(arg.players) && arg.playerCount == null && !Array.isArray(arg.mages)) return false;
+    return arg.playerCount != null || (Array.isArray(arg.mages) && (arg.nemesis != null || arg.difficulty != null));
+  }
+  function setupError(message) {
+    const err = new Error(message);
+    err.code = 'aeonsend';
+    throw err;
+  }
+  function createFromPicks(opts) {
+    const n = opts.playerCount != null ? Number(opts.playerCount) : (Array.isArray(opts.mages) ? opts.mages.length : NaN);
+    if (!Number.isInteger(n) || n < 1 || n > 4) setupError('playerCount must be 1, 2, 3, or 4');
+    if (!Array.isArray(opts.mages) || opts.mages.length !== n) {
+      setupError('Aeon\'s End needs ' + n + ' mage' + (n === 1 ? '' : 's') + ' for ' + n + ' player' + (n === 1 ? '' : 's') + ', got ' + (Array.isArray(opts.mages) ? opts.mages.length : 0));
+    }
+    const srcs = opts.mages.map((id) => {
+      const mage = findMage(id);
+      if (!mage) setupError('Unknown mage: ' + id);
+      return mage;
+    });
+    if (opts.nemesis == null || opts.nemesis === '') setupError('Pick a nemesis');
+    const nem = findNemesis(opts.nemesis);
+    if (!nem) setupError('Unknown nemesis: ' + opts.nemesis);
+    const difficulty = opts.difficulty != null ? opts.difficulty : (opts.version || 'Normal');
+    if (DIFFICULTIES.indexOf(difficulty) < 0) setupError('Unknown difficulty: ' + difficulty);
+    const names = Array.isArray(opts.names) ? opts.names : (Array.isArray(opts.players) ? opts.players : []);
+    const players = srcs.map((src, i) => {
+      const raw = names[i];
+      if (raw && typeof raw === 'object') return Object.assign({}, raw, { mage: { set: src.set, name: src.name } });
+      return { name: raw ? String(raw) : ('Player ' + (i + 1)), mage: { set: src.set, name: src.name } };
+    });
+    const made = createGamePlayers(players, {
+      version: difficulty,
+      difficulty: difficulty,
+      nemesis: { set: nem.set, name: nem.name },
+      mages: srcs.map((src) => ({ set: src.set, name: src.name })),
+      turnOrder: opts.turnOrder,
+      houseRules: opts.houseRules,
+      supplyLabel: opts.supplyLabel,
+      order: opts.order,
+      rng: opts.rng,
+      id: opts.id,
+      startTime: opts.startTime
+    });
+    if (!made.ok) setupError(made.error || 'Could not start Aeon\'s End');
+    return made.state;
+  }
   function createGame(players, opts) {
+    if (isSetupCall(players)) return createFromPicks(players);
+    return createGamePlayers(players, opts);
+  }
+  function createGamePlayers(players, opts) {
     const options = opts || {};
     const list = Array.isArray(players) ? players : [];
     if (list.length < 1 || list.length > 4) return fail(null, 'Aeon\'s End needs 1 to 4 mages');
@@ -455,6 +538,7 @@
       turns: { total: ae.turns.total, nemesis: ae.turns.nemesis, perSeat: ae.turns.perSeat.slice() },
       houseRules: clone(ae.houseRules),
       expedition: ae.expedition,
+      outcomeReason: ae.outcomeReason || ae.reason || null,
       mages: ae.mages.map((m) => ({
         seat: m.seat, player: m.player, set: m.set, name: m.name,
         lifeStart: m.lifeStart, lifeEnd: m.life, exhausted: !!m.exhausted,
@@ -491,6 +575,7 @@
     ae.result = result;
     ae.reason = reason;
     ae.detail = detail || null;
+    ae.outcomeReason = detail || reason;
     state.endTime = state.endTime || new Date().toISOString();
     syncPublic(state);
     emit(state, 'game-over', { result: result, reason: reason, detail: detail || null });
@@ -999,7 +1084,8 @@
     return act(state, (s) => {
       const ae = s.aeonsend;
       ae._endCheck = true;
-      if (ae.current && ae.current.kind === 'nemesis') {
+      const nemesisTurn = !!(ae.current && ae.current.kind === 'nemesis');
+      if (nemesisTurn) {
         if (ae.nemesis.name === 'Rageborne' && ae.trackCounters && ae.counters.fury >= 4) {
           ae.counters.fury = Math.max(0, ae.counters.fury - (ae.expert ? 1 : 3));
         }
@@ -1014,10 +1100,30 @@
           if (typeof ae.counters.clawDeck === 'number') ae.counters.clawDeck -= 1;
         }
       }
+      let reshuffled = false;
+      if (!ae.deck.length && ae.discard.length) {
+        ae.deck = shuffle(ae.discard, rngOf(s, {}));
+        ae.discard = [];
+        ae.turnRound += 1;
+        reshuffled = true;
+        emit(s, 'reshuffle', { round: ae.turnRound });
+      }
       if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
         ae._deckCleared = true;
       }
-      emit(s, 'end-turn', { current: ae.current });
+      emit(s, 'end-turn', { current: ae.current, reshuffled: reshuffled, round: ae.turnRound });
+      return null;
+    });
+  }
+  function declareOutcome(state, result, reason) {
+    if (result !== 'players' && result !== 'nemesis') {
+      throw new Error('declareOutcome result must be "players" or "nemesis"');
+    }
+    const why = reason == null || String(reason).trim() === '' ? 'manual' : String(reason);
+    return act(state, (s) => {
+      s.aeonsend.outcomeReason = why;
+      endGame(s, result, why, null);
+      s.aeonsend.outcomeReason = why;
       return null;
     });
   }
@@ -1266,7 +1372,7 @@
     swarm: swarm, placeNest: placeNest, damageNest: damageNest,
     focusNemesisBreach: focusNemesisBreach, openNemesisBreach: openNemesisBreach, rewindNemesisBreach: rewindNemesisBreach,
     setCounter: setCounter, setSupplyEmpty: setSupplyEmpty, emptyClawDeck: emptyClawDeck,
-    outcome: outcome, finish: finish, abandon: abandon, winnersFromRecord: winnersFromRecord,
+    outcome: outcome, declareOutcome: declareOutcome, finish: finish, abandon: abandon, winnersFromRecord: winnersFromRecord,
     installDockUndo: installDockUndo, attach: attach, on: on, off: off,
     publicRecord: publicAe
   };
