@@ -41,6 +41,7 @@ One owner per module and per shared file in a given task. Shared files (`v3/engi
 | `docs/DECISIONS.md` | Dated Rand and team decisions |
 | `docs/CONTRIBUTING.md` | Branch, PR, CI, and deploy flow |
 | `auth.html` | Build input. Public Supabase URL and publishable anon key. `build.py` inlines it |
+| `v3/auth_gate.js`, `v3/auth_gate.css` | Auth gate (ui/auth-gate): verified-sign-in marker and 30-day offline grace, owner-namespaced local games (`tallyit_local_owner_v1`, `tallyit_local_stash_v1:<uid>`), Keep-these-games card `#ag-keep`. `auth.html` runs the gate (`runGate`, `getUser` with a 6s budget) before `onAuthReady`; `build.py` injects both before the Supabase CDN tag. Suite: `pwtest/auth_gate.js` |
 | `pwtest/` | `test3.js` app suite, `device262.js` / `lib262.js` device harness, screenshots |
 
 Live games and keys (2026-11-28): `catan`, `7wonders` (canonical key, do not rename to `seven_wonders`), `flip7`, `carcassonne`, `nertz`, `rummikub`, `hearts`, `ohhell`, `qwirkle`, `spoons`, `other` (Custom). Keep `GAMES` in `v3/engine.js`, `GAMES_META` in `v3/social_scoring.js`, house-rules schemas, variations catalog aliases, Setup theme keys, `body.theme-*` lists (including sign-out cleanup), record tools, and `v3/build.py` in sync.
