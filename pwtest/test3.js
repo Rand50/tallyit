@@ -2083,7 +2083,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
             admin: vis(document.getElementById('btn-open-admin')), fs: vis(document.getElementById('btn-menu-fullscreen')), signout: vis(document.getElementById('btn-signout')), left: r.left, right: r.right,
             items: [...menu.querySelectorAll('[role="menuitem"]')].filter(vis).map((b) => b.textContent.trim()), emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(menu.innerText) }; });
         check('v20.1 header menu opens top-right inside viewport with status line (Synced + admin email)', m.open && m.exp === 'true' && m.sync === 'Synced' && m.email === 'randw50@gmail.com' && m.left >= 0 && m.right <= 390, m);
-        check('v20.1 header menu items: Admin Stats, Full Screen, Sign out (zero emojis)', m.admin && m.fs && m.signout && m.items.join('|') === 'Admin Stats|Full Screen|Sign out' && !m.emoji, m.items);
+        check('v20.1 header menu items: Admin Stats, Full Screen, Sign out, then the Privacy Policy and Terms of Service links (zero emojis)', m.admin && m.fs && m.signout && m.items.join('|') === 'Admin Stats|Full Screen|Sign out|Privacy Policy|Terms of Service' && !m.emoji, m.items);
         await pg.screenshot({ path: path.join(__dirname, 'v20_1-header-menu.png') });
         await pg.mouse.click(120, 500); await pg.waitForTimeout(150);
         check('v20.1 header menu closes on outside tap', await pg.evaluate(() => document.getElementById('v20-header-menu').hidden && document.getElementById('btn-header-menu').getAttribute('aria-expanded') === 'false'));
@@ -2110,7 +2110,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
       check('v20.1 standalone PWA: Full Screen button hidden, only the Menu button remains on the right', !h.keys.includes('fs') && h.keys.includes('menu') && h.actionCount === 1 && h.overlaps.length === 0 && h.leafOverlaps.length === 0, { keys: h.keys, n: h.actionCount });
       await pg.click('#btn-header-menu'); await pg.waitForTimeout(150);
       const items = await pg.evaluate(() => [...document.querySelectorAll('#v20-header-menu [role="menuitem"]')].filter((b) => !b.hidden && getComputedStyle(b).display !== 'none').map((b) => b.textContent.trim()).join('|'));
-      check('v20.1 standalone PWA: menu shows Admin Stats + Sign out, no Full Screen item', items === 'Admin Stats|Sign out', items);
+      check('v20.1 standalone PWA: menu shows Admin Stats + Sign out + Privacy Policy and Terms of Service links, no Full Screen item', items === 'Admin Stats|Sign out|Privacy Policy|Terms of Service', items);
       check('v20.1 standalone: zero console errors / page errors', errs.length === 0, errs);
       await c.close();
     }

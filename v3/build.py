@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v36-polish-2026-12-04'
+BUILD = 'v37-public-pages-2026-12-05'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -687,3 +687,97 @@ if 'id="v30-notes-css"' not in html:
 assert html.count('id="v30-notes"') == 1 and html.count('id="v30-notes-css"') == 1 and html.count('id="v30-feed"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v30 notes ok', len(html))
+
+# ---- Public pages for Google brand verification (UI, Rand 2026-12-05): the landing page at the site root (index.html), privacy.html and terms.html.
+# Sources live in v3/site/: index.html (landing + root redirect), legal.html (privacy/terms template), site.css (inlined), and Backend's final
+# privacy-policy.md and terms-of-service.md (text used as written). Plain static HTML, so Google's checker reads it without running JS. ----
+import html as _ps_html
+_PS = V/'site'
+_ps_css = (_PS/'site.css').read_text().strip()
+if re.search(r'backdrop-filter\s*:\s*(?!none)|gradient\(', re.sub(r'/\*.*?\*/', '', _ps_css, flags=re.S)): raise SystemExit('site.css: no blur, no gradients')
+
+def _ps_inline(t):
+    # escape first, then the few inline forms the policy text uses: `code`, **bold**, _italic_, [text](url), bare URLs and emails
+    t = _ps_html.escape(t, quote=False)
+    keep = []
+    def stash(s):
+        keep.append(s); return '\x00%d\x00' % (len(keep) - 1)
+    t = re.sub(r'`([^`]+)`', lambda m: stash('<code>' + m.group(1) + '</code>'), t)
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: stash('<a href="' + m.group(2).replace('"', '%22') + '">' + m.group(1) + '</a>'), t)
+    t = re.sub(r'(?<![\w/])(https://[^\s<)]+[^\s<).,;:])', lambda m: stash('<a href="' + m.group(1) + '">' + m.group(1) + '</a>'), t)
+    t = re.sub(r'(?<![\w.])([\w.+-]+@[\w-]+\.[\w.]+\w)', lambda m: stash('<a href="mailto:' + m.group(1) + '">' + m.group(1) + '</a>'), t)
+    t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
+    t = re.sub(r'(?<![\w])_(.+?)_(?![\w])', r'<em>\1</em>', t)
+    while '\x00' in t:
+        t = re.sub(r'\x00(\d+)\x00', lambda m: keep[int(m.group(1))], t)
+    return t
+
+def _ps_markdown(md):
+    # Small Markdown subset: #/## headings, a line that is only **bold** and introduces a list becomes <h3>, an _italic_ first line is the effective date,
+    # "- " lists with one level of two-space nesting, blank-line paragraphs.
+    out, para, stack = [], [], []  # stack: list depth currently open (0, 1 or 2)
+    def flush_para():
+        if para:
+            out.append('<p>' + _ps_inline(' '.join(para)) + '</p>'); para.clear()
+    def close_lists(to=0):
+        while len(stack) > to:
+            out.append('</li></ul>'); stack.pop()
+    title = None
+    lines = md.splitlines()
+    def next_is_list(i):
+        for nxt in lines[i + 1:]:
+            if nxt.strip(): return bool(re.match(r'^ *- ', nxt))
+        return False
+    for i, line in enumerate(lines):
+        s = line.rstrip()
+        m = re.match(r'^( *)- (.*)$', s)
+        if m:
+            flush_para()
+            depth = len(m.group(1)) // 2 + 1
+            if depth > len(stack):
+                while len(stack) < depth:
+                    out.append('<ul><li>'); stack.append(1)
+            else:
+                close_lists(depth); out.append('</li><li>')
+            out.append(_ps_inline(m.group(2)))
+            continue
+        if not s.strip():
+            flush_para(); close_lists(); continue
+        close_lists()
+        if s.startswith('# '):
+            flush_para(); title = s[2:].strip(); out.append('<h1>' + _ps_inline(title) + '</h1>'); continue
+        if s.startswith('## '):
+            flush_para(); out.append('<h2>' + _ps_inline(s[3:].strip()) + '</h2>'); continue
+        if re.fullmatch(r'\*\*[^*]+\*\*', s.strip()) and not para and next_is_list(i):
+            out.append('<h3>' + _ps_inline(s.strip()[2:-2]) + '</h3>'); continue
+        if re.fullmatch(r'_[^_]+_', s.strip()) and not para:
+            out.append('<p class="ps-eff">' + _ps_inline(s.strip()[1:-1]) + '</p>'); continue
+        para.append(s.strip())
+    flush_para(); close_lists()
+    body = '\n'.join(out).replace('<ul><li></li><li>', '<ul><li>')
+    return title, body
+
+def _ps_footer(current):
+    items = [('privacy.html', 'Privacy Policy'), ('terms.html', 'Terms of Service'), ('mailto:randw50@gmail.com', 'randw50@gmail.com')]
+    lis = ''.join('<li><a href="%s"%s>%s</a></li>' % (h, ' aria-current="page"' if h == current else '', t) for h, t in items)
+    return ('<footer class="ps-col ps-foot">\n  <ul>' + lis + '</ul>\n</footer>')
+
+_ps_tpl = (_PS/'legal.html').read_text()
+for _src, _out, _desc in [('privacy-policy.md', 'privacy.html', 'What TallyIt collects when you sign in and keep score, how it is used, and how to delete your data.'),
+                          ('terms-of-service.md', 'terms.html', 'The terms for using TallyIt, the free score keeper for board and card games.')]:
+    _md = (_PS/_src).read_text()
+    for _ph in ('[CONTACT EMAIL]', '[DATE OF PUBLISHING]', '[STATE]'):
+        assert _ph not in _md, _src + ' still has the placeholder ' + _ph
+    _title, _body = _ps_markdown(_md)
+    _page = (_ps_tpl.replace('__SITE_CSS__', _ps_css).replace('__TITLE__', _ps_html.escape(_title.replace('TallyIt ', '', 1)))
+             .replace('__DESC__', _desc).replace('__FILE__', _out[:-5]).replace('__SRC__', _src)
+             .replace('__FOOTER__', _ps_footer(_out)).replace('__BODY__', _body))
+    assert '__' not in re.sub(r'<!--.*?-->', '', _page, flags=re.S).replace('__psShouldEnter', ''), 'unfilled placeholder in ' + _out
+    assert not _emoji.search(_page), 'emoji in ' + _out
+    (D/_out).write_text(_page)
+    print('public page ok', _out, len(_page))
+_ps_index = (_PS/'index.html').read_text().replace('__SITE_CSS__', _ps_css).replace('__FOOTER__', _ps_footer(''))
+assert 'game_tracker.html' in _ps_index and 'l.search || l.hash' in _ps_index and 'privacy.html' in _ps_index and 'terms.html' in _ps_index
+assert not _emoji.search(_ps_index), 'emoji in index.html'
+(D/'index.html').write_text(_ps_index)
+print('public page ok index.html', len(_ps_index))
