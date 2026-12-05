@@ -13,8 +13,8 @@
    Works with local history records (players + rounds[{prev,deltas,...}]) and
    normalized shared rows (social_auth normalizeGameRow output). Records with
    no usable round data fall back to final scores only.
-   Covers all 11 games: flip7, 7wonders, carcassonne, catan, ohhell, hearts,
-   nertz, rummikub, qwirkle, spoons, other.
+   Covers flip7, 7wonders, carcassonne, catan, ohhell, hearts,
+   nertz, rummikub, qwirkle, spoons, aeonsend, other.
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -30,10 +30,12 @@
     rummikub:    { name: 'Rummikub',    low: true,  unit: 'Round' },
     qwirkle:     { name: 'Qwirkle',     low: false, unit: 'Turn' },
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
+    aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
-    oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan' };
+    oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
+    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -427,7 +429,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -452,6 +454,11 @@
   }
   function computePlacements(rec, gk, scores, extra) {
     const rows = scores.map((s, i) => ({ index: i, score: s }));
+    if (gk === 'aeonsend') {
+      const win = !!(rec.meta && rec.meta.result === 'players');
+      rows.forEach((r) => { r.place = win ? 1 : 0; r.isWinner = win; });
+      return rows;
+    }
     if (gk === 'spoons') {
       const elim = extra.eliminations || [];
       const n = rows.length;
@@ -917,7 +924,27 @@
         if (r.dealerName === oldNames[i]) r.dealerName = nm;
       });
       if (rec.meta && rec.meta.spoons && Array.isArray(rec.meta.spoons.eliminations)) rec.meta.spoons.eliminations.forEach((e) => { if (e.player === oldNames[i]) e.player = nm; });
+      if (gk === 'aeonsend' && rec.meta && rec.meta.aeonsend && Array.isArray(rec.meta.aeonsend.mages)) {
+        const mage = rec.meta.aeonsend.mages[i];
+        if (mage) mage.player = nm;
+      }
     });
+    if (gk === 'aeonsend' && rec.meta && rec.meta.aeonsend && Array.isArray(rec.meta.aeonsend.mages)) {
+      rec.meta.aeonsend.mages.forEach((mage, i) => {
+        if (!mage) return;
+        mage.lifeEnd = num(rec.players[i] && rec.players[i].score);
+        mage.exhausted = mage.lifeEnd <= 0;
+        if (rec.players[i]) mage.player = playerName(rec, rec.players[i]);
+      });
+      if (rec.meta.result === 'players') {
+        rec.winner = rec.players.map((p) => playerName(rec, p)).join(', ');
+        rec.winnerNames = rec.players.map((p) => playerName(rec, p));
+      } else if (rec.meta.result === 'nemesis') {
+        rec.winner = '';
+        rec.winnerNames = [];
+        rec.players.forEach((p) => { p.isWinner = false; });
+      }
+    }
     if (gk === 'spoons') {
       rec.meta = rec.meta || {};
       rec.meta.spoons = { ...(rec.meta.spoons || {}), placements: rec.players.map((p) => ({ name: p.name, place: p.place })) };

@@ -35,6 +35,7 @@
     rummikub:    { id: 'rummikub',    name: 'Rummikub',     low: true  },
     qwirkle:     { id: 'qwirkle',     name: 'Qwirkle',      low: false },
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
+    aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -356,9 +357,28 @@
     return null;
   }
 
+  function aeonsEndResult(game) {
+    if (!game) return null;
+    const t = String(game.type || game.game_type || '').toLowerCase();
+    if (t !== 'aeonsend' && t !== 'aeons-end' && t !== "aeon's end" && t !== 'aeons_end') return null;
+    const meta = (game.meta && typeof game.meta === 'object') ? game.meta : null;
+    const result = meta && meta.result;
+    if (result === 'players' || result === 'nemesis') return result;
+    return 'unset';
+  }
+
   function computeWinnersForGame(game) {
     const players = Array.isArray(game && game.players) ? game.players : [];
     if (!players.length) return { winnerIndices: new Set(), winnerNames: [] };
+
+    const ae = aeonsEndResult(game);
+    if (ae === 'players') {
+      return {
+        winnerIndices: new Set(players.map((_, i) => i)),
+        winnerNames: players.map((p) => extractProfileName(p) || 'Player')
+      };
+    }
+    if (ae === 'nemesis' || ae === 'unset') return { winnerIndices: new Set(), winnerNames: [] };
 
     const meta = gameMeta(game.type || game.game_type);
     const scores = players.map((p) => Number(p.score) || 0);
@@ -575,6 +595,12 @@
 
     let winnerNames;
     let winnerText;
+    const aeShared = aeonsEndResult({ type: gameType, meta: (raw.meta && typeof raw.meta === 'object') ? raw.meta : (summary.meta || null) });
+    if (aeShared) {
+      const win = aeShared === 'players';
+      players.forEach((pl) => { pl.isWinner = win; });
+    }
+
     if (isSevenWondersType(gameType)) {
       const SW = sevenWondersApi();
       const complete = !!(SW && typeof SW.swTopTieCoinsComplete === 'function' && SW.swTopTieCoinsComplete(players));
@@ -591,6 +617,9 @@
         winnerNames = players.filter((p) => p.isWinner).map((p) => p.name);
         winnerText = winnerNames.join(', ');
       }
+    } else if (aeShared) {
+      winnerNames = aeShared === 'players' ? players.map((p) => p.name) : [];
+      winnerText = winnerNames.join(', ');
     } else {
       winnerNames = Array.isArray(raw.winner_names) && raw.winner_names.length
         ? raw.winner_names
@@ -881,16 +910,18 @@
       const is7 = isSevenWondersType(game.type);
       const SW = sevenWondersApi();
       const complete = !is7 || !!(SW && typeof SW.swTopTieCoinsComplete === 'function' && SW.swTopTieCoinsComplete(players));
-      const hasExplicitWinners = players.some((p) => p.isWinner === true);
+      const aeResult = aeonsEndResult(game);
+      const nemesisLoss = aeResult === 'nemesis' || aeResult === 'unset';
+      const hasExplicitWinners = !nemesisLoss && players.some((p) => p.isWinner === true);
       // Incomplete 7 Wonders ties keep stored flags. Do not fill a missing
-      // winner by sharing the score tie.
-      const fallbackWinners = (!hasExplicitWinners && complete) ? computeWinnersForGame(game).winnerIndices : null;
+      // winner by sharing the score tie. An Aeon's End loss never falls back to life.
+      const fallbackWinners = (!hasExplicitWinners && complete && !nemesisLoss && aeResult !== 'players') ? computeWinnersForGame(game).winnerIndices : null;
 
       // Team rows (e.g. Nertz partners) credit every member; dedupe so a person counts once per game.
       const credited = new Set();
       players.forEach((p, idx) => {
         const score = Number(p.score) || 0;
-        const won = fallbackWinners ? fallbackWinners.has(idx) : Boolean(p.isWinner);
+        const won = nemesisLoss ? false : (aeResult === 'players' ? true : (fallbackWinners ? fallbackWinners.has(idx) : Boolean(p.isWinner)));
         const targets = Array.isArray(p.members) && p.members.length ? p.members : [p];
         targets.forEach((m) => {
           const mp = normalizeParticipant(m, {}) || { name: cleanName(m && m.name) || 'Player', userId: null };
@@ -910,14 +941,15 @@
 
           bucket.gamesPlayed += 1;
           if (won) bucket.wins += 1;
-          bucket.totalScore += score;
-
-          if (bucket.bestScore === null) {
-            bucket.bestScore = score;
-          } else if (isLowFilter || (gameTypeFilter && meta.low)) {
-            bucket.bestScore = Math.min(bucket.bestScore, score);
-          } else {
-            bucket.bestScore = Math.max(bucket.bestScore, score);
+          if (!aeResult) {
+            bucket.totalScore += score;
+            if (bucket.bestScore === null) {
+              bucket.bestScore = score;
+            } else if (isLowFilter || (gameTypeFilter && meta.low)) {
+              bucket.bestScore = Math.min(bucket.bestScore, score);
+            } else {
+              bucket.bestScore = Math.max(bucket.bestScore, score);
+            }
           }
 
           bucket.recentForm.push(won ? 'W' : 'L');

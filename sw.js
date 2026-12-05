@@ -31,6 +31,22 @@ const ASSETS = [
   './assets/games/7wonders.svg',
   './assets/games/qwirkle.svg',
   './assets/games/spoons.svg',
+  './assets/games/aeonsend.svg',
+  './assets/aeonsend/bg_gravehold.svg',
+  './assets/aeonsend/mage_adelheim.svg',
+  './assets/aeonsend/mage_brama.svg',
+  './assets/aeonsend/mage_jian.svg',
+  './assets/aeonsend/mage_kadir.svg',
+  './assets/aeonsend/mage_lash.svg',
+  './assets/aeonsend/mage_mist.svg',
+  './assets/aeonsend/mage_phaedraxa.svg',
+  './assets/aeonsend/mage_xaxos.svg',
+  './assets/aeonsend/nem_carapace.svg',
+  './assets/aeonsend/nem_gluttons.svg',
+  './assets/aeonsend/nem_maggoth.svg',
+  './assets/aeonsend/nem_mask.svg',
+  './assets/aeonsend/nem_rageborne.svg',
+  './assets/aeonsend/nem_umbra.svg',
   './assets/games/custom.svg'
 ];
 

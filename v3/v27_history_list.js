@@ -11,8 +11,8 @@
    ========================================================================= */
 (function (global) {
   'use strict';
-  const doc = global.document;
-  if (!doc || global.TallyItV27HistoryList) return;
+  const doc = global.document || null;
+  if (global.TallyItV27HistoryList) return;
 
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const RT = () => global.TallyItRecordTools || null;
@@ -74,6 +74,15 @@
   function editedOf(g) { return !!(g && ((g.meta && g.meta.edited && g.meta.edited.at) || g.edited_at || g.editedAt || (g.meta && g.meta.edited_at))); }
 
   function fallbackModel(g, gk) {
+    if (gk === 'aeonsend') {
+      const result = g.meta && g.meta.result;
+      const ps = (g.players || []).map((p, i) => ({
+        index: i, name: p.name, score: Number(p.score) || 0, members: p.members,
+        place: result === 'players' ? 1 : 0, isWinner: result === 'players'
+      }));
+      const meta = metaOf(gk);
+      return { gameKey: gk, gameName: meta.name && meta.name !== gk ? meta.name : "Aeon's End", version: g.version || null, players: ps };
+    }
     const low = !!(g.low != null ? g.low : g.meta && g.meta.low != null ? g.meta.low : metaOf(gk).low);
     const ps = (g.players || []).map((p, i) => ({ index: i, name: p.name, score: Number(p.score) || 0, members: p.members }));
     ps.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
@@ -437,7 +446,11 @@
     render, openFilters: openSheet, closeFilters: closeSheet, clearFilters: clearAll,
     getFilters: () => JSON.parse(JSON.stringify(F)),
     setFilters(o) { Object.assign(F, o || {}); saveF(); rerender(); },
-    _sectionOf: sectionOf, _dayLabel: dayLabel, _cardHtml: cardHtml
+    _sectionOf: sectionOf, _dayLabel: dayLabel, _cardHtml: cardHtml, fallbackModel: fallbackModel
   };
+  if (!doc) {
+    if (typeof module !== 'undefined' && module.exports) module.exports = global.TallyItV27HistoryList;
+    return;
+  }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })(typeof window !== 'undefined' ? window : globalThis);
