@@ -124,6 +124,17 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - While a newer build is waiting, `v3/auto_update.js` sets the text to `Build <BUILD>. Update ready: applies when you are idle.` and `data-update="ready"`. It never adds a banner, toast or badge (§5 rule 19).
 - It is the only place the build is shown in the UI. Release & QA checks it at every sweep size after a deploy: it must equal the live `CACHE_NAME`.
 
+### 1.11 Feedback button, sheet and inbox (v38)
+
+- **Where:** every game's Setup and score screen get one floating icon button (speech bubble, 20px, 1.75px stroke) with `aria-label="Send feedback"`. Its right edge lines up with the right edge of the dock tray (score) or of the Ready bar (Setup), and it sits 8px above that bar. It is 44px tall and 44px wide (icon only). It is themed with the game's Log-sheet palette (surface, ink, line, accent), so it matches the Log sheet. It has no pulse, badge or dot. `v3/v38_feedback.js`, `v3/v38_feedback.css`.
+- **First use:** the first time a signed-in user sees it, it shows the label "Feedback" next to the icon for 4 seconds, then collapses to the icon. The label also collapses on the first scroll or tap. The flag is stored per user in `localStorage` (`tt-fb-hint-v1:<user id>`). If the label would cover a control on that screen, it stays as an icon and the label waits for a screen with room.
+- **Never over a control:** while a button, field or row is under it (long screens at the top of the scroll, for example the Catan tally), it is hidden and not tappable. It fades back (120ms) once the page has been still for 160ms and the space is clear. The page gets just enough extra room at the bottom (`--tt-fb-pad`) for its last row to scroll clear of the expanded button plus an 8px gap. That room is 0 where the last row already clears, such as Carcassonne, so those screens do not change. The bottom of every scroll always has the button showing and nothing under it.
+- **Hidden** while any sheet is open (`html.tt-sheet-open`, including the Log sheet and its own sheet), while the on-screen keyboard is up (`visualViewport` is more than 120px shorter than the window), on Play, Friends, History and Admin, and when signed out or when `submit_game_feedback` does not exist (PGRST202/42883; it checks again after 30 seconds).
+- **App-wide entry:** "Send feedback" in the three-dot header menu on every tab (game key `app`).
+- **Sheet:** uses the option A Log-sheet look (`.v30-ls`, `--ls-*`). It has a title ("Feedback on Catan", or "Feedback on TallyIt" from the menu), an optional 1–5 star rating (tap the chosen star again to clear it), a message box with an "N characters left" counter (500 characters, an emoji counts as 1), and Send feedback / Cancel. The states are sending (`aria-busy`), sent, rate-limited (10 in 24 hours; it says when you can send again and keeps your text) and error (keeps your text, offers Try again). An unsent note is kept when you close the sheet.
+- **Admin inbox:** a Feedback tile on Admin Stats opens a full-height panel. It has a game filter (with counts and average rating), All / New / Read / Done tabs with counts, 20 notes per page with Show more, and a detail view with stars, message, From / Game / Sent / Build / Device, New / Mark read / Mark done, and a private note.
+- **Adding a game:** add one line to `GAMES` in `v3/v38_feedback.js` (`key: [name, surf, ink, muted, line, field, acc, accInk, headFont]`, copied from the game's `--ls-*` tokens). The Setup and score detection, padding and sheet need no other change. A game without a line still works with the neutral app palette.
+
 ---
 
 ## 2. Safe area and the 112px line
@@ -258,6 +269,7 @@ Use with the tallyit-add-game skill and `docs/TEAM.md` → *Adding a game*.
 - [ ] Any new sheet has `role="dialog" aria-modal="true"` or is added to `SHEETS`. Native dialogs are replaced by `#tt-dlg` (§1.5).
 - [ ] The Play tile uses official or approved art. The 6-column desktop grid still holds (§1.8).
 - [ ] Accent text is at least 4.5:1 in Setup and scoring (rule 13).
+- [ ] One line in `GAMES` in `v3/v38_feedback.js` (name + Log-sheet palette) so the Feedback button and sheet wear the game's colours (§1.11).
 - [ ] Device sweep at all four sizes (§6). Anti-slop pass or fail for each rule (§5). Screenshots attached to the report.
 - [ ] Rand approves the look before release. Only Release & QA merges, bumps `BUILD` and `CACHE_NAME`, and deploys.
 
