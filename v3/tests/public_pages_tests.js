@@ -35,13 +35,17 @@ ok('Supabase session saved', run({ storage: { [SB]: '{"access_token":"x"}' } }) 
 ok('logged out shows landing', run({}) === null);
 ok('PKCE verifier alone is not a session', run({ storage: { [SB + '-code-verifier']: 'v' } }) === null);
 ok('other app keys are not a session', run({ storage: { gst_cache: '{}' } }) === null);
+// Rand 2026-12-05 1:38 PM: no one uses the app without signing in, so local TallyIt game data alone must not skip the landing page
+const snap = '[{"id":"s1","updatedAt":"2026-12-05T12:00:00Z","snapshot":{"type":"catan","players":[{"name":"Rand"}]}}]';
+ok('local in-progress games without a session show the landing', run({ storage: { tallyit_active_sessions_v1: snap, gst_active: '{"type":"hearts","players":[{"name":"A"}]}', tallyit_spoons_active: '{"players":["A"]}' } }) === null);
+ok('local history without a session shows the landing', run({ storage: { gst_cache: '{"userId":null,"players":["Rand"],"history":[{"id":"h1"}]}' } }) === null);
 ok('empty session value is not a session', run({ storage: { [SB]: '' } }) === null);
 ok('blocked storage shows landing', run({ storageThrows: true }) === null);
 
 // Static content Google's checker reads without JS
 const body = index.split('<body>')[1];
 ok('description in static HTML', /keeps score for board and card games/.test(body) && /logged to your profile/.test(body));
-ok('logo', /<img class="ps-logo" src="assets\/icons\/icon-192.png" alt="TallyIt logo"/.test(body));
+ok('logo uses the 512px icon (sharp at 3x for 72px)', /<img class="ps-logo" src="assets\/icons\/icon-512.png" alt="TallyIt logo" width="72" height="72"/.test(body));
 ok('Open TallyIt button', /<a class="ps-btn ps-btn-primary" id="ps-open" href="game_tracker.html">Open TallyIt<\/a>/.test(body));
 ok('footer Privacy and Terms', /<footer[\s\S]*href="privacy.html"[\s\S]*href="terms.html"[\s\S]*<\/footer>/.test(index));
 ok('no noscript refresh at the root', !/http-equiv="refresh"/i.test(index));
