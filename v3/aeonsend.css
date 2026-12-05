@@ -335,3 +335,8 @@ body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; fl
 body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* an ended game grows the hero to fit the verdict and its reason */
 body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
+/* post-outcome lock: every tracker is disabled until Undo; one line under the verdict points to Log in the dock */
+body.theme-aeonsend #ae-board .ae-hint { margin: 6px 2px 0; font-size: 13px; font-weight: 600; color: var(--ae-ink); line-height: 1.3; }
+body.theme-aeonsend #ae-board.is-win .ae-br[aria-disabled="true"], body.theme-aeonsend #ae-board.is-lose .ae-br[aria-disabled="true"] { opacity: .6; }
+body.theme-aeonsend #ae-board .ae-tcard:disabled { cursor: default; }
+body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
