@@ -26,7 +26,8 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
       if (diff) await tap(`#ae-setup .ae-seg-b[data-key="${diff}"]`);
     };
     const next = async () => { if (await P.$('#ae-board [data-act="endturn"]')) await tap('#ae-board [data-act="endturn"]'); await tap('#ae-board [data-act="draw"]'); };
-    const start = async () => { await P.click('#btn-v21-start-scoring'); await L.sleep(900); };
+    const start = async () => { await P.evaluate(() => document.getElementById('btn-v21-start-scoring').click()); await L.sleep(900); };
+    const gate = () => P.evaluate(() => ({ v: document.querySelector('#app-shell .view.active').id, dis: document.getElementById('btn-v21-start-scoring').disabled, meta: document.getElementById('v21-cta-meta').textContent, alerts: window.__aeAlerts || 0 }));
     // ---- Play tile ----
     await P.evaluate(() => window.showView('new')); await L.sleep(500);
     const tile = await P.evaluate(async () => {
@@ -50,19 +51,21 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     check(T('Setup: nemesis picker has the 6 mocked nemeses, Maggoth included; difficulty Beginner/Normal/Expert/Extinction'), so.nems.join() === 'Rageborne,Carapace Queen,Crooked Mask,Prince of Gluttons,Umbra Titan,Maggoth' && so.diff.join() === 'Beginner,Normal,Expert,Extinction', so);
     await shot('setup_1_players', true);
     await start();
-    const blocked = await P.evaluate(() => ({ v: document.querySelector('#app-shell .view.active').id, err: (document.querySelector('#ae-setup .ae-err') || {}).textContent }));
-    check(T('Start is held until every player has a mage, with a specific message'), blocked.v === 'view-new' && /^Pick a mage for /.test(blocked.err || ''), blocked);
+    const blocked = await gate();
+    check(T('Start is disabled until every player has a mage (no engine alert), the line beside it says how many are left'), blocked.v === 'view-new' && blocked.dis === true && /2 mages to pick/.test(blocked.meta), blocked);
     await tap('#ae-setup .ae-mcard[data-key="kadir"]');
     const taken = await P.evaluate(() => { const k = document.querySelector('#ae-setup .ae-mcard[data-key="kadir"]'); return k && k.disabled && /Taken/.test(k.textContent); });
     check(T('a picked mage shows Taken and cannot be picked twice'), taken, taken);
     await tap('#ae-setup .ae-mcard[data-key="brama"]');
     await shot('setup_2_mages', true);
     await start();
-    const b2 = await P.evaluate(() => (document.querySelector('#ae-setup .ae-err') || {}).textContent);
-    check(T('Start is held until a nemesis is picked'), b2 === 'Pick a nemesis.', b2);
+    const b2 = await gate();
+    check(T('Start stays disabled until a nemesis is picked ("Pick a nemesis")'), b2.v === 'view-new' && b2.dis === true && b2.meta === 'Pick a nemesis', b2);
     await tap('#ae-setup .ae-ncard[data-key="rageborne"]');
     const meta = await P.evaluate(() => document.getElementById('v21-cta-meta').textContent);
     check(T('Start bar summary names the matchup'), meta === '2 mages vs Rageborne', meta);
+    const pk = await P.evaluate(() => ({ p: window.AeonsEndUI.pending(), dis: document.getElementById('btn-v21-start-scoring').disabled }));
+    check(T('AeonsEndUI.pending() is the CONTRACT shape: mages by player name -> mage id, nemesis id, difficulty; Start enabled'), JSON.stringify(pk.p) === JSON.stringify({ mages: { Rand: 'core-kadir', Audrey: 'core-brama' }, nemesis: 'rageborne', difficulty: 'Normal' }) && pk.dis === false, pk);
     await shot('setup_3_nemesis', true);
     await start();
     // ---- Score: default state ----

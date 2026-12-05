@@ -42,6 +42,13 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       if (s.pending) { await tap('#ae-board .ae-turn-pick .ae-chip'); s = await S(); }
       await play(s.current, s); return S();
     };
+    // controls on the board that still accept input (buttons not disabled, breaches not aria-disabled)
+    const live = () => P.evaluate(() => [...document.querySelectorAll('#ae-board button, #ae-board [data-act]')].filter((e) => !e.disabled && e.getAttribute('aria-disabled') !== 'true' && e.checkVisibility()).map((e) => e.dataset.act || e.className));
+    const lockCheck = async (tag) => {
+      const l = await live(), h = await P.evaluate(() => ({ hint: (document.querySelector('#ae-board .ae-hint') || {}).textContent, end: !!document.querySelector('#ae-board [data-act="endturn"], #ae-board [data-act="draw"]'), log: !document.getElementById('v262-log').disabled, undo: !document.getElementById('v262-undo').disabled }));
+      check(T(`${tag}: lock - no tracker accepts input (HP, life, charges, breaches, nemesis deck, counters, turn card), End turn and Draw gone`), l.length === 0 && !h.end, l);
+      check(T(`${tag}: a line under the banner points to Log; dock Log and Undo stay enabled`), h.hint === 'Tap Log below to record it. Undo reopens the game.' && h.log && h.undo, h);
+    };
     const endIt = async () => { if (await P.$('#ae-board [data-act="endturn"]')) await tap('#ae-board [data-act="endturn"]'); await L.sleep(300); return S(); };
 
     // ================= PLAYED-THROUGH WIN: Kadir + Brama vs Rageborne, three rounds =================
@@ -80,8 +87,14 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T(`the game used real turns: ${s.turns.total} turns, ${s.turns.nemesis} nemesis turns, round ${s.turnRound}`), s.turns.total >= 8 && s.turns.nemesis >= 2, s.turns);
     check(T('at least one Rageborne strike and one reshuffle happened on the way (Fury dropped by 3)'), seen.strike >= 1 && seen.furyDrop && seen.reshuffle >= 1, seen);
     check(T('Victory banner: "Victory" + reason, win class on the board, hit steps hidden'), win && /ae-win/.test(win.cls) && win.k === 'Victory' && win.t === 'Rageborne falls. Gravehold stands.', win);
-    check(T('after the game ends the declare row is gone and Draw / End turn are disabled'), await P.evaluate(() => !document.querySelector('#ae-board .ae-rb') && [...document.querySelectorAll('#ae-board .ae-b-draw')].every((x) => x.disabled)), null);
+    check(T('after the game ends the declare row is gone'), await P.evaluate(() => !document.querySelector('#ae-board .ae-rb')), null);
+    await lockCheck('played-through win');
     await shot('win_end_victory', true);
+    await P.click('#v262-undo'); await L.sleep(500);
+    const un = await live(); s = await S();
+    check(T('Undo of the win reopens the game: trackers accept input again (HP steps, life, breaches, End turn or Draw)'), !s.over && un.includes('hit') && un.includes('life') && un.includes('breach') && (un.includes('draw') || un.includes('endturn')) && un.includes('ndraw') && !(await P.$('#ae-board .ae-hint')), un);
+    await clicks('#ae-board [data-act="hit"][data-n="5"]', 3); await L.sleep(1200); s = await S();
+    check(T('the same winning hit again ends it again'), s.over && s.result === 'players', [s.result]);
     await P.click('#v262-log'); await L.sleep(600);
     await P.evaluate(() => { const bt = [...document.querySelectorAll('#v21-end-game-modal button')].find((x) => x.checkVisibility() && /^Log game/.test(x.textContent.trim())); bt && bt.click(); }); await L.sleep(1200);
     const hist = await P.evaluate(() => { const h = window.ScoreTracker.getState().history.find((x) => x.type === 'aeonsend'); return h && { winner: h.winner, result: h.meta && h.meta.result, reason: h.meta && h.meta.aeonsend && h.meta.aeonsend.outcomeReason, turns: h.meta.aeonsend.turns.total }; });
@@ -108,9 +121,26 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T('played through to a loss: Gravehold falls (gravehold_zero)'), s.over && s.result === 'nemesis' && s.reason === 'gravehold_zero' && s.gravehold.life === 0, [s.result, s.reason, s.gravehold.life]);
     check(T(`the loss used real turns: ${s.turns.total} turns, round ${s.turnRound}`), s.turns.total >= 6, s.turns);
     check(T('Defeat banner: "Defeat" + "Gravehold has fallen.", lose class'), lose && /ae-lose/.test(lose.cls) && lose.k === 'Defeat' && lose.t === 'Gravehold has fallen.', lose);
+    await lockCheck('played-through loss');
     await shot('loss_end_defeat', true);
     await P.click('#v262-undo'); await L.sleep(500); s = await S();
     check(T('dock Undo takes the loss back (game open again, Gravehold 1)'), !s.over && s.gravehold.life === 1 && !(await banner()), [s.over, s.gravehold.life]);
+    const un2 = await live();
+    check(T('after undoing the loss every tracker is live again'), un2.includes('gh') && (un2.includes('charge') || un2.includes('use')) && un2.includes('ctr') && un2.includes('ndraw'), un2);
+    // ================= Fenrix and Bladius losses: their own reason codes and copy =================
+    for (const [nem, how, code, text] of [['fenrix', 'claw', 'fenrix_claw_deck', 'Fenrix\u2019s claw deck is empty, so the mages lose.'], ['bladius', 'draw', 'bladius_cannot_draw', 'Bladius cannot draw a card, so the mages lose.']]) {
+      const r = await P.evaluate(([nem, how]) => {
+        const A = window.AeonsEndLogic, g = window.ScoreTracker.getState().currentGame;
+        let st = A.createGame({ playerCount: 2, mages: ['core-kadir', 'core-brama'], nemesis: nem, difficulty: 'Normal', names: g.players, id: g.id, startTime: g.startTime });
+        if (how === 'claw') st = A.emptyClawDeck(st).state;
+        else { let k = 0; while (st.aeonsend.nemesisDeck.remaining > 1 && k++ < 60) st = A.drawNemesisCard(st, { kind: 'attack' }).state; st = A.drawNemesisCard(st, { kind: 'minion' }).state; st = A.drawNemesisCard(st, { kind: 'attack' }).state; }
+        Object.keys(g).forEach((k) => delete g[k]); Object.assign(g, st); window.AeonsEndUI.mount(g);
+        const o = A.outcome(g); return { o, code: g.aeonsend.outcomeReason, meta: g.meta && g.meta.reason };
+      }, [nem, how]); await L.sleep(1200);
+      const bn2 = await banner();
+      check(T(`${code}: Defeat banner with its own copy "${text}" (reason ${r.o.reason})`), r.o.result === 'nemesis' && r.code === code && bn2 && bn2.k === 'Defeat' && bn2.t === text, [r, bn2]);
+      if (nem === 'fenrix') await shot('loss_end_fenrix');
+    }
 
     // ================= DECK-CLEARED WIN (automatic): draw the whole nemesis deck, nothing in play =================
     await setup(['Audrey'], ['kadir', 'brama'], 'rageborne', 'Normal');
