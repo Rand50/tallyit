@@ -1,0 +1,2246 @@
+{
+ "captured_at": "2026-12-05T14:34:29.321783-05:00",
+ "project": "local harness (b)",
+ "method": "tests/v39_matrix_json.py via psql",
+ "source": "tests/v39_privilege_matrix.sql + tests/v39_privilege_matrix_extra.sql",
+ "functions": [
+  {
+   "fn": "_v24_apply_link(uuid,text,uuid,uuid,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "0f217ebcfa99a739a2bef7c28dcf8102"
+  },
+  {
+   "fn": "_v24_are_friends(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "2d6710c53f500f361ec702ca37ef7b3d"
+  },
+  {
+   "fn": "_v24_games_apply_links()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "7038343e97b4853b4ad829fd4f7fc63c"
+  },
+  {
+   "fn": "_v24_my_name_keys(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d5cc951c16d1dad46152c3a4fcc6b042"
+  },
+  {
+   "fn": "_v24_name_key(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d21235a31768c1be731ef93b2e5c8104"
+  },
+  {
+   "fn": "_v24_participant_apply_link()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "33cf1c8b8f25c3dc098b498135fd38e3"
+  },
+  {
+   "fn": "_v24_payload_strip_user(jsonb,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "cd65d41ef659558bb269df079fd8fe93"
+  },
+  {
+   "fn": "_v24_payload_with_links(jsonb,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "3cc78d1b06c9b9275a0a1bb0de36a1f2"
+  },
+  {
+   "fn": "_v24_resolve_participant(uuid,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "5c9744bfa055d68c2da5b10d698c635a"
+  },
+  {
+   "fn": "_v24_try_uuid(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "07f98b93faf737f0f04e38aaa4a8f80a"
+  },
+  {
+   "fn": "_v25_like(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "a60ea3ed4237d352536e2ea172a50ef2"
+  },
+  {
+   "fn": "_v25_limit(integer)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "29811111472650c1b2ee48843a3bec81"
+  },
+  {
+   "fn": "_v25_offset(integer)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "5a6f9f0cb28c0ec9a5c8de36fb10d0be"
+  },
+  {
+   "fn": "_v25_order(text,text,text[],text,text,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "289a2d19839ae745a84ef01e20f27eb3"
+  },
+  {
+   "fn": "_v25_page(text,text,text,integer,integer)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "dd8a3a7db45ffb6d325d3e341fb613f4"
+  },
+  {
+   "fn": "_v25_since(text,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "5d9812131d7e10b23445d0bbaffa9a8e"
+  },
+  {
+   "fn": "_v26_fav_key(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "3a2d6943f1175166c3beb672b2378fc4"
+  },
+  {
+   "fn": "_v26_favs_json(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "9f01d521894e9b3c89c22021f133889b"
+  },
+  {
+   "fn": "_v26_game_json(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "a6b6afd06640ecd69a31137a2ba3796e"
+  },
+  {
+   "fn": "_v26_games_guard_edit_cols()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "21a1f89dfe5203833f642ea99874d579"
+  },
+  {
+   "fn": "_v26_sanitize_payload_users(jsonb,uuid[])",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "04e175aceccb7e3f1917280f07004607"
+  },
+  {
+   "fn": "_v27_can_set_test_flag()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": true,
+   "public_grant": false,
+   "body_md5": "40bc4497d48675ffa6bdbc400ee2ddaa"
+  },
+  {
+   "fn": "_v27_is_test_only_game(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "9c75ef512224fe75eb24f4861e14db7f"
+  },
+  {
+   "fn": "_v27_is_test_only_group(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "fad83838c37264e6a8cc259b5bd8cf5f"
+  },
+  {
+   "fn": "_v27_is_test_user(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "9ae35cfd2edb9670d8f3e6f8053f8a91"
+  },
+  {
+   "fn": "_v27_protect_is_test_account()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "3075752ca03e95fc3ddc583af8d73ca4"
+  },
+  {
+   "fn": "_v29_anonymize_user(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d7380dbf8835ea57dc454febd6a86e26"
+  },
+  {
+   "fn": "_v29_payload_anon(jsonb,text,text[],boolean)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "ef15ead1d7dc239b141db9b1af207c3b"
+  },
+  {
+   "fn": "_v29_profiles_before_delete()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "99f0bba7193aa71c3642a5311f224a93"
+  },
+  {
+   "fn": "_v29_recent_sign_in(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "a70e583988c33f4e5e37696d31ef611d"
+  },
+  {
+   "fn": "_v30_can_read_note_game(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "3c399a17bf3ee0e972f0652f10b78d02"
+  },
+  {
+   "fn": "_v30_can_view_game_note(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "e928a6c6a950af7cd2cb019d1fcf129e"
+  },
+  {
+   "fn": "_v30_clear_user_notes(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "49befc63e19801d35b503633f8050e86"
+  },
+  {
+   "fn": "_v30_feed_item(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "fb08b464aa605369af6e0ac535639e29"
+  },
+  {
+   "fn": "_v30_game_notes_trash()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "b6a90722b2c91940fffae79af1bd6490"
+  },
+  {
+   "fn": "_v30_game_players(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "96cfd5d4663c019d781cec935e111f4d"
+  },
+  {
+   "fn": "_v30_game_summary(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "6a314fed020a1dd59cc02018884c09af"
+  },
+  {
+   "fn": "_v30_games_guard_posted()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "f72824402a2263cc4fa4668c989bb6a7"
+  },
+  {
+   "fn": "_v30_games_sync_seat_posted()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "89db387648f5e20123482cfceba373f8"
+  },
+  {
+   "fn": "_v30_is_game_recorder(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "2df69bd4b4c7c252eb6a8b4441f2439e"
+  },
+  {
+   "fn": "_v30_note_excerpt(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "2b90f9f7af1ec4b4b2edafc5a32deafe"
+  },
+  {
+   "fn": "_v30_object_meta_ok(text,jsonb)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "86f0eb893c08d636a3152968e0518713"
+  },
+  {
+   "fn": "_v30_path_game(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "0cd2aafdb0dd51b8489b06d65f7133f7"
+  },
+  {
+   "fn": "_v30_photo_name_ok(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "eeca193323d361165cc380287560ec84"
+  },
+  {
+   "fn": "_v30_post_audience(uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "403ea1d49d944facc5a94244606cd376"
+  },
+  {
+   "fn": "_v30_seat_posted_at()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "98af8fdf68a6afea1862398d2f8dbad1"
+  },
+  {
+   "fn": "_v30_strip_user_ids(jsonb)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "1a16ab75bd331a18b5d103f5ab06dd52"
+  },
+  {
+   "fn": "admin_drilldown(text,text,integer,integer,text,text,jsonb)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "b60fe2665f8e85d4dd3f82daad065a47"
+  },
+  {
+   "fn": "admin_get_shared_game(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "abe078f4f349811aee2e8271808bde7e"
+  },
+  {
+   "fn": "admin_list_community_variations(text,integer,integer,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "389c666213b7fe1e7ff0033d15a0f512"
+  },
+  {
+   "fn": "admin_list_daily_plays(text,integer,integer,text,text,integer)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "bd74c20292642346905ffab5b853165b"
+  },
+  {
+   "fn": "admin_list_friendships(text,integer,integer,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "1eecaafbc7c895968129a6c798c2a375"
+  },
+  {
+   "fn": "admin_list_game_breakdown(text,integer,integer,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "db07b09ca2e2192eb7e70e20e0967cef"
+  },
+  {
+   "fn": "admin_list_game_requests(text,integer,integer,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "1f2769ccf19375710b5a4560e2802cf7"
+  },
+  {
+   "fn": "admin_list_groups(text,integer,integer,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "62b03c5886051f981e81deefdb7cf635"
+  },
+  {
+   "fn": "admin_list_plays(text,integer,integer,text,text,text,text,text,date)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "9afd3811acc82e9cc230865b3111a78b"
+  },
+  {
+   "fn": "admin_list_shared_games(text,integer,integer,text,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "0c1126d75aa4feef147efb94d15b0d3a"
+  },
+  {
+   "fn": "admin_list_users(text,integer,integer,text,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d106fc5c7f8646ee5b1ec6363117ab58"
+  },
+  {
+   "fn": "admin_list_variation_breakdown(text,integer,integer,text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "03640494217e42187f06a0795eb087b1"
+  },
+  {
+   "fn": "can_view_game(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "dd704cac5a40a579a315022dafb244b7"
+  },
+  {
+   "fn": "can_view_profile(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "7c4fbeb005e5d3ac57f02be96395084a"
+  },
+  {
+   "fn": "claim_game_participant(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "cb0f3bb3dbd4888856546866227f17b6"
+  },
+  {
+   "fn": "claim_suggested_participant(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "cf41ab0e6e27b12c12f4c98db3a3b3d6"
+  },
+  {
+   "fn": "create_participant_claim(uuid,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "32831cb8dc421abb2f7030eab04eff80"
+  },
+  {
+   "fn": "delete_my_account_prepare(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "22ded9be810f98f89c3b80c3a9f28d11"
+  },
+  {
+   "fn": "derive_display_name(jsonb,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "5f1063a71811b9370727fe5c1f6cb0fa"
+  },
+  {
+   "fn": "dismiss_built_notification(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "90a828ff8de622ae74e502d25c211782"
+  },
+  {
+   "fn": "ensure_my_profile(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d1a465c25728968555d1228f5de54f74"
+  },
+  {
+   "fn": "export_my_data()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "baaaae8d5d7bec509e6025e059207ab6"
+  },
+  {
+   "fn": "generate_friend_code(text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "8ef2e1ededbc0bfc34aeb0bf0117cf93"
+  },
+  {
+   "fn": "get_admin_stats()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "8faba6b096c83e6871dbec0fd17db8a3"
+  },
+  {
+   "fn": "get_game_detail(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "18a90411f864f508bc2da49c078bb4b0"
+  },
+  {
+   "fn": "get_game_note(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "639aae268d245301f9456379c644ebbb"
+  },
+  {
+   "fn": "get_my_built_notifications()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "ee7945f241badcc152963cc3e18f53aa"
+  },
+  {
+   "fn": "get_my_favorites()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "72a854e34fd4445628fdf047b4b67b9b"
+  },
+  {
+   "fn": "get_variation_popularity(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "da523e0cdb1c5ca35a4f89087fba39ad"
+  },
+  {
+   "fn": "handle_new_user_profile()",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "05a1c82d24f0ccf3f7955012268150b5"
+  },
+  {
+   "fn": "has_note(games)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "aa5ed1ab265c3ec6434ef43ed8f9f097"
+  },
+  {
+   "fn": "has_photo(games)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "9303c7c0332b421021ff0683fe084e1d"
+  },
+  {
+   "fn": "is_admin()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "fc1b28f85ff2cb04d08421d957cf1dac"
+  },
+  {
+   "fn": "is_game_participant(uuid,uuid)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "a36af7f3f649c57dcdd16bb1c2f273b9"
+  },
+  {
+   "fn": "is_group_member(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "39892dd5a1bb46ca93dde356a3da6985"
+  },
+  {
+   "fn": "is_group_owner(uuid,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d4a8d0c91ac7eb82a7b56dc3431bce07"
+  },
+  {
+   "fn": "link_game_participant(uuid,text,uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "b326c6e56d2c8f9d16683f31743487aa"
+  },
+  {
+   "fn": "list_community_variations(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "ff898134a7b98f730a85b4aa91f388be"
+  },
+  {
+   "fn": "list_feed_games(timestamp with time zone,uuid,integer)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "8e6a672d1cf1fb1acb5aad0e47a84696"
+  },
+  {
+   "fn": "list_friend_games(uuid,timestamp with time zone,uuid,integer)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "86e88cc192e76c7e05f1a73756496f0b"
+  },
+  {
+   "fn": "list_my_friends()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "113aa22157b9118b9367aa2aafb597c3"
+  },
+  {
+   "fn": "lookup_profile(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "8ca11a2336e9858881c83747653be70d"
+  },
+  {
+   "fn": "moderate_community_variation(uuid,boolean)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "ae6c7dc7e55a34f52ac4fd2cefd8b495"
+  },
+  {
+   "fn": "preview_participant_claim(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "ec232a6a63085df876b0d8866cea8256"
+  },
+  {
+   "fn": "publish_custom_variation(text,text,text,jsonb,jsonb,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "0db4e04e88f1d974db8f16197e585836"
+  },
+  {
+   "fn": "record_game_play(text,text,integer)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "e120b017dd2d6d33d9f97027e8d39e19"
+  },
+  {
+   "fn": "remove_friend(uuid)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "4105d2ddb2f3c49f3b4e5235a5af8816"
+  },
+  {
+   "fn": "respond_friend_request(uuid,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "46e68efa218ba250d4e2fe7bd3ce4633"
+  },
+  {
+   "fn": "send_friend_request(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "36f2cc9a7e7c70822fbfd00afa90a9b6"
+  },
+  {
+   "fn": "set_game_posted(uuid,boolean)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "e759e61639856ab60d9527f5f7dbbc8e"
+  },
+  {
+   "fn": "set_my_favorites(text[])",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "0878a396377799254f12f20c1616bae3"
+  },
+  {
+   "fn": "submit_game_request(text,text,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "451269a53cd23022101b6922648a629e"
+  },
+  {
+   "fn": "suggest_my_unlinked_games()",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "c7a97e10710f183622761c1ed5a541b7"
+  },
+  {
+   "fn": "sweep_photos_forget_trash(text[])",
+   "anon": false,
+   "authenticated": false,
+   "service_role": true,
+   "public_grant": false,
+   "body_md5": "bdd82d1c3fc5b7066cb66a3950c8f1c1"
+  },
+  {
+   "fn": "sweep_photos_list_orphans(integer,text,integer)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": true,
+   "public_grant": false,
+   "body_md5": "f88b4583c0ac3da248da2cf506e90fc1"
+  },
+  {
+   "fn": "sweep_photos_list_trash(integer,text)",
+   "anon": false,
+   "authenticated": false,
+   "service_role": true,
+   "public_grant": false,
+   "body_md5": "05be09a935dc00be71870767cb7eadc7"
+  },
+  {
+   "fn": "sweep_photos_referenced(text[])",
+   "anon": false,
+   "authenticated": false,
+   "service_role": true,
+   "public_grant": false,
+   "body_md5": "5407e5a860f818f546afb717727042d4"
+  },
+  {
+   "fn": "toggle_favorite(text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "5f74ad0a24d6d8bed6f54fb9b6b69b07"
+  },
+  {
+   "fn": "unlink_game_participant(uuid,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "b5575b63a2f617e3fe90c7371cd6d6ed"
+  },
+  {
+   "fn": "update_game_note(uuid,text,text,timestamp with time zone,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "60f5d211e539bf3d03396c17bcb514e0"
+  },
+  {
+   "fn": "update_game_record(uuid,jsonb,timestamp with time zone)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "d8f86fac915d433c2dbef484d9eb045b"
+  },
+  {
+   "fn": "update_game_request_status(uuid,text)",
+   "anon": false,
+   "authenticated": true,
+   "service_role": false,
+   "public_grant": false,
+   "body_md5": "4a7583172993374905f6fa34843dbd1a"
+  }
+ ],
+ "community_variations_and_default_acl": [
+  {
+   "what": "default_acl",
+   "value": "postgres=X/postgres in public for postgres type f"
+  },
+  {
+   "what": "default_acl",
+   "value": "postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin in public for supabase_admin type f"
+  },
+  {
+   "what": "default_acl",
+   "value": "postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres in public for postgres type r"
+  },
+  {
+   "what": "default_acl",
+   "value": "postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin in public for supabase_admin type r"
+  },
+  {
+   "what": "default_acl",
+   "value": "postgres=rwU/postgres in public for postgres type S"
+  },
+  {
+   "what": "default_acl",
+   "value": "postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin in public for supabase_admin type S"
+  },
+  {
+   "what": "policy community_variations_admin_delete",
+   "value": "authenticated | is_admin()"
+  },
+  {
+   "what": "policy community_variations_admin_update",
+   "value": "authenticated | is_admin()"
+  },
+  {
+   "what": "policy community_variations_public_select",
+   "value": "authenticated | ((is_hidden = false) OR is_admin())"
+  },
+  {
+   "what": "table_acl",
+   "value": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres"
+  }
+ ],
+ "extra_readonly": {
+  "function_owner_secdef_acl": [
+   {
+    "fn": "_v24_apply_link(uuid,text,uuid,uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_are_friends(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_games_apply_links()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v24_my_name_keys(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "TABLE(name_key text, reason text)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_name_key(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_participant_apply_link()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v24_payload_strip_user(jsonb,uuid)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_payload_with_links(jsonb,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_resolve_participant(uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v24_try_uuid(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "uuid",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_like(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_limit(integer)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "integer",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_offset(integer)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "integer",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_order(text,text,text[],text,text,text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_page(text,text,text,integer,integer)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v25_since(text,text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v26_fav_key(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v26_favs_json(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v26_game_json(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v26_games_guard_edit_cols()",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v26_sanitize_payload_users(jsonb,uuid[])",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v27_can_set_test_flag()",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v27_is_test_only_game(uuid)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v27_is_test_only_group(uuid)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v27_is_test_user(uuid)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v27_protect_is_test_account()",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v29_anonymize_user(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v29_payload_anon(jsonb,text,text[],boolean)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v29_profiles_before_delete()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v29_recent_sign_in(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_can_read_note_game(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_can_view_game_note(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_clear_user_notes(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "text[]",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_feed_item(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_game_notes_trash()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v30_game_players(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "TABLE(pid uuid)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_game_summary(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_games_guard_posted()",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v30_games_sync_seat_posted()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v30_is_game_recorder(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_note_excerpt(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_object_meta_ok(text,jsonb)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_path_game(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "uuid",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_photo_name_ok(text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_post_audience(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "TABLE(pid uuid)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "_v30_seat_posted_at()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "_v30_strip_user_ids(jsonb)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_drilldown(text,text,integer,integer,text,text,jsonb)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_get_shared_game(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_community_variations(text,integer,integer,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_daily_plays(text,integer,integer,text,text,integer)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_friendships(text,integer,integer,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_game_breakdown(text,integer,integer,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_game_requests(text,integer,integer,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_groups(text,integer,integer,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_plays(text,integer,integer,text,text,text,text,text,date)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_shared_games(text,integer,integer,text,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_users(text,integer,integer,text,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "admin_list_variation_breakdown(text,integer,integer,text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "can_view_game(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "can_view_profile(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "claim_game_participant(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "claim_suggested_participant(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "create_participant_claim(uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "delete_my_account_prepare(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "derive_display_name(jsonb,text)",
+    "owner": "postgres",
+    "secdef": false,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "dismiss_built_notification(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "ensure_my_profile(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "profiles",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "export_my_data()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "generate_friend_code(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "text",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_admin_stats()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_game_detail(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_game_note(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_my_built_notifications()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(id uuid, game_name text, website_url text, status text, created_at timestamp with time zone, updated_at timestamp with time zone)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_my_favorites()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "get_variation_popularity(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(game_key text, variation_key text, play_count bigint)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "handle_new_user_profile()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "trigger",
+    "is_trigger_fn": true
+   },
+   {
+    "fn": "has_note(games)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "has_photo(games)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "is_admin()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "is_game_participant(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "is_group_member(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "is_group_owner(uuid,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "boolean",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "link_game_participant(uuid,text,uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "list_community_variations(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(id uuid, game_key text, slug text, name text, tagline text, differences jsonb, scoring_overrides jsonb, author_id uuid, author_name text, is_hidden boolean, created_at timestamp with time zone)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "list_feed_games(timestamp with time zone,uuid,integer)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "list_friend_games(uuid,timestamp with time zone,uuid,integer)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "list_my_friends()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(friendship_id uuid, requester_id uuid, addressee_id uuid, status text, created_at timestamp with time zone, updated_at timestamp with time zone, other_user_id uuid, display_name text, friend_code text)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "lookup_profile(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(id uuid, display_name text, friend_code text)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "moderate_community_variation(uuid,boolean)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "preview_participant_claim(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "publish_custom_variation(text,text,text,jsonb,jsonb,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "record_game_play(text,text,integer)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "remove_friend(uuid)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "respond_friend_request(uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "send_friend_request(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "set_game_posted(uuid,boolean)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "set_my_favorites(text[])",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "submit_game_request(text,text,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "suggest_my_unlinked_games()",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "TABLE(game_id uuid, participant_id uuid, participant_name text, game_type text, version text, ended_at timestamp with time zone, creator_id uuid, creator_name text, score numeric, is_winner boolean, match_reason text)",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "sweep_photos_forget_trash(text[])",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,service_role=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "sweep_photos_list_orphans(integer,text,integer)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,service_role=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "sweep_photos_list_trash(integer,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,service_role=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "sweep_photos_referenced(text[])",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,service_role=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "toggle_favorite(text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "unlink_game_participant(uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "update_game_note(uuid,text,text,timestamp with time zone,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "update_game_record(uuid,jsonb,timestamp with time zone)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   },
+   {
+    "fn": "update_game_request_status(uuid,text)",
+    "owner": "postgres",
+    "secdef": true,
+    "acl": "postgres=X/postgres,authenticated=X/postgres",
+    "returns": "jsonb",
+    "is_trigger_fn": false
+   }
+  ],
+  "tables_anon_privs_rls": [
+   {
+    "relname": "community_variations",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "friendships",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_notes",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,service_role=rDxtm/postgres,authenticated=r/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_participant_links",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=rDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_participants",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_photo_trash",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,service_role=rdDxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": false,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_play_events",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "game_requests",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "games",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "group_members",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "groups",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "participant_claims",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=rDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "profiles",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "score_history",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=Dxtm/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   },
+   {
+    "relname": "user_favorites",
+    "relkind": "r",
+    "rls": true,
+    "force_rls": false,
+    "acl": "postgres=arwdDxtm/postgres,service_role=Dxtm/postgres,authenticated=r/postgres",
+    "anon_select": false,
+    "anon_insert": false,
+    "anon_update": false,
+    "anon_delete": false,
+    "anon_truncate": false,
+    "anon_references": false,
+    "anon_trigger": false,
+    "auth_select": true,
+    "anon_policies": 0,
+    "public_role_policies": 0
+   }
+  ],
+  "counts": [
+   {
+    "anon_users": 0,
+    "total_users": 0,
+    "policies_anon_or_public": 0,
+    "anon_usage_schemas": "auth,storage,public,net"
+   }
+  ],
+  "policies_anon_or_public": [],
+  "net_schema_and_roles": [
+   {
+    "kind": "net_fn",
+    "obj": "net._await_response(bigint)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net._encode_url_with_params_array(text,text[])",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net._http_collect_response(bigint,boolean)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net._urlencode_string(character varying)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.check_worker_is_up()",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.http_collect_response(bigint,boolean)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.http_delete(text,jsonb,jsonb,integer,jsonb)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.http_get(text,jsonb,jsonb,integer)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.http_post(text,jsonb,jsonb,jsonb,integer)",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.wait_until_running()",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.wake()",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "net_fn",
+    "obj": "net.worker_restart()",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "role",
+    "obj": "anon bypassrls=false",
+    "anon": false,
+    "authenticated": true
+   },
+   {
+    "kind": "role",
+    "obj": "authenticated bypassrls=false",
+    "anon": false,
+    "authenticated": true
+   },
+   {
+    "kind": "role",
+    "obj": "service_role bypassrls=false",
+    "anon": false,
+    "authenticated": true
+   },
+   {
+    "kind": "svc_table",
+    "obj": "community_variations",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "friendships",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_notes",
+    "anon": true,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_participant_links",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_participants",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_photo_trash",
+    "anon": true,
+    "authenticated": true
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_play_events",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "game_requests",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "games",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "group_members",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "groups",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "participant_claims",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "profiles",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "score_history",
+    "anon": false,
+    "authenticated": false
+   },
+   {
+    "kind": "svc_table",
+    "obj": "user_favorites",
+    "anon": false,
+    "authenticated": false
+   }
+  ]
+ }
+}

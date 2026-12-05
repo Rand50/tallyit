@@ -1,269 +1,208 @@
-# v39 auth lockdown (anon cannot execute any public function)
+# v39 auth lockdown: revoke-only, built against the live privilege state
 
-Branch `backend/auth-lockdown` (base main 2c6698e = live SQL through v31). Built 2026-12-05 for Rand's rule
-(1:38 PM ET): nobody uses the app unless signed in. Source: UI's audit `/workspace/auth-audit/REPORT.md`
-(six anon-callable functions). **Nothing here has touched live.** Live SQL needs Rand's own words, through
-Manager. Release & QA is the only operator.
+Branch `backend/auth-lockdown`. **Not applied.** Only Release & QA applies SQL to live, and only after Rand gives the go in his own words through Manager.
 
-## What it does
+Rand's rule (Dec 5, 2026, 1:38 PM ET): nobody uses the app unless they are signed in.
 
-After `supabase_v39_auth_lockdown.sql`, the `anon` role (the publishable key with no session) can execute **no**
-function in schema `public` and cannot read `community_variations`. Over `/rest/v1/rpc/<fn>` that is HTTP 401
-with SQLSTATE 42501 "permission denied for function <fn>" (PostgREST maps 42501 to 401 for the anon role).
-`authenticated` and `service_role` keep exactly the access they have today. No data changes. No new RPC.
+**This replaces the first v39 draft (b05139c) and the v40 draft, which was never pushed.** Release & QA's read-only capture of live (Dec 5, ~2:16 PM ET) showed two problems with the first draft:
+- It would have **widened** live access. It granted `authenticated` EXECUTE on 8 owner-only helpers, including `_v24_apply_link`, which would have reopened the seat hijack that live already blocks. It also granted `service_role` EXECUTE on 29 functions.
+- Its rollback would have given anon 29 functions that anon never had.
 
-## Why 57 functions, not six
-
-Supabase's default privileges grant EXECUTE on every function the migration role creates in `public` to
-`anon`, `authenticated` and `service_role`. `revoke ... from public` (the house style) does not remove that direct
-anon grant. So besides the six audited functions and six more the repo granted to anon on purpose, 45 functions
-were reachable by anon only through the defaults (checked by building the whole chain on PG17 with
-`tests/supabase_default_privs_stub.sql`, which mirrors those defaults; the harness asserts the counts).
-**Live must be confirmed read-only first:** `tests/v39_privilege_matrix.sql` (SELECT only).
-
-## The six audited functions
-
-| Function (exact signature) | Before | After | Anon | Why |
-|---|---|---|---|---|
-| `submit_game_request(text,text,text)` | anon+authenticated+service_role | authenticated+service_role | closed | No signed-out UI (v22_backend.js:219, v20_backend.js:279 run in the signed-in app). Body accepted a signed-out caller and stored a guest email; guard added. |
-| `record_game_play(text,text,integer)` | anon+authenticated+service_role | authenticated+service_role | closed | Anon could insert play events (user_id null) and inflate popularity. Guard added. |
-| `get_variation_popularity(text)` | anon+authenticated+service_role | authenticated+service_role | closed | Play counts readable by anyone. TABLE return cannot carry an error, so the body gets a one-line `where (select auth.uid()) is not null` (no rows when signed out). |
-| `publish_custom_variation(text,text,text,jsonb,jsonb,text)` | anon+authenticated+service_role | authenticated+service_role | closed | Anon could publish a public community variation (spam/abuse). Guard added; author name now always comes from a real profile or the typed name. |
-| `list_community_variations(text)` | anon+authenticated+service_role | authenticated+service_role | closed | Returned author_id and names of every visible variation to anyone. Same one-line WHERE guard as get_variation_popularity. |
-| `preview_participant_claim(text)` | anon+authenticated+service_role | authenticated+service_role | closed | Only caller is the signed-in claim sheet (engine.js:2867 lookupClaim, :2914 v24HandlePendingClaim requires currentUser). A ?claim= link is stored before sign-in and previewed after it, so nothing needs anon. Guard added (code and error not_signed_in). |
-
-Body changes are minimal and proven by diff (everything else in each body is byte-identical to v20/v22/v24):
-
-### submit_game_request
-```diff
---- prior
-+++ v39
-+  -- v39: signed-in only (Rand, 2026-12-05).
-+  if auth.uid() is null then
-+    return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'message', 'Sign in first.');
-+  end if;
-```
-### record_game_play
-```diff
---- prior
-+++ v39
-+  -- v39: signed-in only (Rand, 2026-12-05).
-+  if auth.uid() is null then
-+    return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'message', 'Sign in first.');
-+  end if;
-```
-### get_variation_popularity
-```diff
---- prior
-+++ v39
--  where (nullif(lower(trim(coalesce(p_game_key, ''))), '') is null
-+  where (select auth.uid()) is not null  -- v39: signed-in only
-    and (nullif(lower(trim(coalesce(p_game_key, ''))), '') is null
-```
-### publish_custom_variation
-```diff
---- prior
-+++ v39
-+  -- v39: signed-in only (Rand, 2026-12-05).
-+  if auth.uid() is null then
-+    return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'message', 'Sign in first.');
-+  end if;
-```
-### list_community_variations
-```diff
---- prior
-+++ v39
--  where cv.is_hidden = false
-+  where (select auth.uid()) is not null  -- v39: signed-in only
-    and cv.is_hidden = false
-```
-### preview_participant_claim
-```diff
---- prior
-+++ v39
-+  -- v39: signed-in only (Rand, 2026-12-05).
-+  if auth.uid() is null then
-+    return jsonb_build_object('ok', false, 'code', 'not_signed_in', 'error', 'not_signed_in', 'message', 'Sign in first.');
-+  end if;
-```
-
-## Six more granted to anon on purpose in the repo (closed)
-
-| Function (exact signature) | Before | After | Anon | Why |
-|---|---|---|---|---|
-| `is_admin()` | anon+authenticated+service_role | authenticated+service_role | closed | Only called after getAuthUser() (v20_backend.js:411-436, account_deletion.js:134-138). Returns false for anon anyway; closed for a clean matrix. Body untouched. |
-| `get_my_favorites()` | anon+authenticated+service_role | authenticated+service_role | closed | Already returns not_signed_in; anon grant removed. Body untouched. |
-| `set_my_favorites(text[])` | anon+authenticated+service_role | authenticated+service_role | closed | Already returns not_signed_in; anon grant removed. Body untouched. |
-| `toggle_favorite(text)` | anon+authenticated+service_role | authenticated+service_role | closed | Already returns not_signed_in; anon grant removed. Body untouched. |
-| `get_game_detail(uuid)` | anon+authenticated+service_role | authenticated+service_role | closed | Already returns not_signed_in; anon grant removed. Body untouched. |
-| `update_game_record(uuid,jsonb,timestamp with time zone)` | anon+authenticated+service_role | authenticated+service_role | closed | Already returns not_signed_in; anon grant removed. Body untouched. |
-
-## Default-privilege exposures the audit did not list (closed; bodies untouched)
-
-All 45 have no explicit anon grant in the repo. Revoke from PUBLIC and anon, re-grant to authenticated and
-service_role (so their state does not depend on the defaults). Safe because every client call is signed in
-(repo scan below), the only RLS policy that applied to anon was `community_variations_public_select`
-(fixed in D), and firing a trigger does not check EXECUTE (harness proves a role without EXECUTE still fires one).
-
-| Function (exact signature) | Returns | Before | After |
-|---|---|---|---|
-| `claim_game_participant(text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `claim_suggested_participant(uuid)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `create_participant_claim(uuid,text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `dismiss_built_notification(uuid)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `ensure_my_profile(text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | profiles | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `get_admin_stats()` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `get_my_built_notifications()` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | TABLE(id uuid, game_name text, website_u | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `link_game_participant(uuid,text,uuid)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `list_my_friends()` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | TABLE(friendship_id uuid, requester_id u | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `lookup_profile(text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | TABLE(id uuid, display_name text, friend | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `moderate_community_variation(uuid,boolean)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `remove_friend(uuid)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `respond_friend_request(uuid,text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `send_friend_request(text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `suggest_my_unlinked_games()` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | TABLE(game_id uuid, participant_id uuid, | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `unlink_game_participant(uuid,text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `update_game_request_status(uuid,text)` (C1: RPC the signed-in client calls; body already checks auth.uid() or is_admin()) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_apply_link(uuid,text,uuid,uuid,text)` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_are_friends(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_my_name_keys(uuid)` (C2: internal helper / RLS-policy function) | TABLE(name_key text, reason text) | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_name_key(text)` (C2: internal helper / RLS-policy function) | text | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v24_payload_strip_user(jsonb,uuid)` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v24_payload_with_links(jsonb,uuid)` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_resolve_participant(uuid,text)` (C2: internal helper / RLS-policy function) | text | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v24_try_uuid(text)` (C2: internal helper / RLS-policy function) | uuid | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v26_fav_key(text)` (C2: internal helper / RLS-policy function) | text | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v26_favs_json(uuid)` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v26_game_json(uuid,uuid)` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v26_sanitize_payload_users(jsonb,uuid[])` (C2: internal helper / RLS-policy function) | jsonb | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v30_can_view_game_note(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v30_is_game_recorder(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v30_path_game(text)` (C2: internal helper / RLS-policy function) | uuid | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `_v30_photo_name_ok(text)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege), authenticated, service_role | authenticated, service_role |
-| `can_view_game(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `can_view_profile(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `derive_display_name(jsonb,text)` (C2: internal helper / RLS-policy function) | text | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `generate_friend_code(text)` (C2: internal helper / RLS-policy function) | text | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `is_game_participant(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `is_group_member(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `is_group_owner(uuid,uuid)` (C2: internal helper / RLS-policy function) | boolean | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v24_games_apply_links()` (C3: trigger function) | trigger | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v24_participant_apply_link()` (C3: trigger function) | trigger | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v26_games_guard_edit_cols()` (C3: trigger function) | trigger | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `_v30_games_guard_posted()` (C3: trigger function) | trigger | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-| `handle_new_user_profile()` (C3: trigger function) | trigger | anon (default privilege) + PUBLIC, authenticated, service_role | authenticated, service_role |
-
-### D. community_variations
-`community_variations_public_select` moves from `to anon, authenticated` to `to authenticated` (same USING clause,
-`is_hidden = false or public.is_admin()`), and anon loses table SELECT. Rollback restores both.
-
-## Kept for anon: nothing (justification)
-
-Claim and invite flows capture the link before sign-in and use it after: `?claim=` is saved by
-`capturePendingClaimFromUrl` (v3/v24_backend.js:240) and previewed only in `v24HandlePendingClaim`, which returns unless
-`currentUser` is set (v3/engine.js:2912), and in the `lookupClaim` sheet inside the signed-in app (engine.js:2867).
-`?addFriend=` is handled after sign-in (auth.html:530-544). Sign-in itself uses Supabase Auth, not a public RPC; the
-new-user profile trigger `handle_new_user_profile` fires as the auth service and does not need anon EXECUTE.
-Every `client.rpc(...)` in auth.html, social-auth.js and v3/*.js runs behind a session (scan of all call sites).
-
-## Client impact
-
-- Signed-in flows: none (harness: every function the client calls still works as `authenticated`).
-- Calls made with no session now fail with 42501 (supabase-js error `{code:'42501', message:'permission denied for function ...'}`),
-  where they used to succeed (six audited) or return not_signed_in (favorites, detail, update). None of the adapters
-  treat 42501 as "migration missing" (v22_backend.js:53-62 matches 42P01, 42883, 42703, PGRST202, PGRST205 and
-  "does not exist"), so no latch into local-only mode. The adapters for record_game_play and submit_game_request fall
-  back to local results on any error.
-- UI (optional, cosmetic): `previewParticipantClaim` passes `requireUser:false` (v24_backend.js:175) and its header says
-  "works signed out". Switch to `requireUser:true` and fix the comment so a signed-out call returns `not_signed_in`
-  locally instead of a network 401. Nothing else needs to change. UI's session-verification fix from the audit is
-  independent and still wanted.
-- Old scenario files that assert anon behavior: v24 T6 (anon preview) now fails by design; v26 and v28 anon blocks
-  are covered below.
-
-## Findings the audit missed (not all closed by v39)
-
-1. **45 default-privilege exposures** (above): closed here.
-2. **Internal SECURITY DEFINER helpers with no auth check were callable by anon and still are by any signed-in user**:
-   `_v24_apply_link(game, name_key, user, linked_by, via)` (a signed-in stranger linked themself into another user's
-   game seat in the harness, see the NOTE line in the output), `_v26_game_json(game, uid)` (full game JSON for any
-   game and user id), `_v26_favs_json(uid)`, `_v24_my_name_keys(uid)` (name keys derived from the account email),
-   `_v24_payload_with_links`, `_v24_resolve_participant`, `_v24_are_friends`. Each needs a guessable uuid, so the
-   risk is modest, but they should not be RPCs. v39 closes anon only. **Recommend v40:** revoke EXECUTE from
-   `authenticated` on exactly these seven; call-graph check shows their only callers are SECURITY DEFINER functions
-   (run as the owner) and none is used in an RLS policy. Keep authenticated on the policy functions
-   (`can_view_game`, `can_view_profile`, `is_group_member`, `is_group_owner`, `_v30_can_view_game_note`,
-   `_v30_is_game_recorder`, `_v30_path_game`, `_v30_photo_name_ok`, `is_admin`).
-3. **anon holds all table privileges on all 15 public tables** through the same defaults; only RLS (no anon policy
-   except community_variations, now removed) protects them. Recommend v40: `revoke all on all tables in schema public from anon`
-   plus a default-privilege revoke for tables and sequences.
-4. **Anonymous sign-ins:** if "Allow anonymous sign-ins" is on in Supabase Auth, anonymous users get the `authenticated`
-   role and pass every `auth.uid()` guard. Needs a dashboard check by Rand or Release & QA (off is expected).
-5. Future functions: optional `supabase_v39_auth_lockdown_defaults.sql` (+ rollback) stops new functions from
-   auto-granting to anon (`alter default privileges for role postgres in schema public revoke execute on functions from anon`).
-   Needs its own approval. It cannot remove Postgres's PUBLIC default, so keep "revoke all ... from public" in every
-   migration; v39's assertion block and `v39_privilege_matrix.sql` catch a miss.
+The repo's migration chain does not reproduce live's grants, so live is the reference. A copy of the capture is in `tests/fixtures/v39_live_privilege_matrix_pre.json`.
 
 ## Files
 
-| File | Purpose |
+| File | Run as | What it does |
+|---|---|---|
+| `supabase_v39_auth_lockdown.sql` | postgres (normal migration) | Takes access away only. Its only GRANTs are the 4 in section 3. |
+| `supabase_v39_auth_lockdown_rollback.sql` | postgres | Restores exactly the live snapshot. |
+| `supabase_v39_auth_lockdown_privileged.sql` | **supabase_admin only**, optional, needs a separate go | Changes supabase_admin's default privileges and pg_net access. Refuses to run as postgres. |
+| `supabase_v39_auth_lockdown_privileged_rollback.sql` | supabase_admin | Exact restore of what the privileged file changed. |
+| `tests/run_v39_sql.sh` (needs `chmod +x`) | local only | PG17 harness, stock and `SAFEUPDATE=1`. |
+| `tests/v39_privilege_matrix.sql` + `tests/v39_privilege_matrix_extra.sql` | read-only, safe on live | The same queries QA used for the capture. |
+| `tests/v39_matrix_json.py` | local or QA | Runs both matrix files and writes JSON in the same shape as `privilege_matrix_pre.json`. |
+| `tests/v39_widening_diff.py` | local or QA | `equal` / `nowiden` diff against the live snapshot. |
+| `tests/v39_live_seed.py` | local only | Sets a local database to the live privilege state. |
+| `tests/fixtures/v39_after_privilege_matrix_local.json` | n/a | The local after-state, for QA to diff. |
+
+Removed from the branch: the old `supabase_v39_auth_lockdown_defaults.sql` and its rollback (replaced by the privileged file). The v40 files were never pushed.
+
+## What the migration does
+
+### Section 0: precheck
+
+- All 28 functions must exist.
+- Each of the 3 bodies it replaces must have exactly the live md5 or the guarded md5. Otherwise it stops with P0001 and changes nothing.
+
+### Section 1: body guards
+
+Three functions get an `auth.uid() is null` → `not_signed_in` guard: `record_game_play`, `get_variation_popularity` and `preview_participant_claim`. Their live bodies match the repo exactly (md5 verified).
+
+The other three audited functions are **not** re-bodied: `submit_game_request`, `publish_custom_variation` and `list_community_variations`.
+- Their live md5 differs from the repo (v22). So do 3 non-audited v22 functions: `dismiss_built_notification`, `get_my_built_notifications` and `moderate_community_variation`.
+- Replacing those bodies from the repo would overwrite unknown live code, and the rollback could not restore it.
+- The revoke in section 2 already stops every anon call to them.
+- To add their guards later, QA needs to run this read-only on live and share the output:
+  `select p.oid::regprocedure, pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('submit_game_request','publish_custom_variation','list_community_variations');`
+
+### Section 2: the 28 anon-callable functions on live
+
+Each gets `REVOKE EXECUTE ... FROM PUBLIC, anon`, by full signature.
+
+- **12 had an explicit anon grant.** `authenticated` keeps its own explicit grant on these:
+  - `get_game_detail(uuid)`, `get_my_favorites()`, `get_variation_popularity(text)`, `is_admin()`
+  - `list_community_variations(text)`, `preview_participant_claim(text)`
+  - `publish_custom_variation(text,text,text,jsonb,jsonb,text)`, `record_game_play(text,text,integer)`
+  - `set_my_favorites(text[])`, `submit_game_request(text,text,text)`, `toggle_favorite(text)`
+  - `update_game_record(uuid,jsonb,timestamp with time zone)`
+- **16 were open through PUBLIC.** On live their ACL was NULL, which means the built-in default (PUBLIC + owner):
+  - Trigger functions (5): `_v24_games_apply_links()`, `_v24_participant_apply_link()`, `_v26_games_guard_edit_cols()`, `_v30_games_guard_posted()`, `handle_new_user_profile()`
+  - Helpers: `_v24_name_key(text)`, `_v24_payload_strip_user(jsonb,uuid)`, `_v24_try_uuid(text)`, `_v26_fav_key(text)`, `derive_display_name(jsonb,text)`, `generate_friend_code(text)`, `is_game_participant(uuid,uuid)`
+  - RLS policy helpers: `can_view_game(uuid,uuid)`, `can_view_profile(uuid,uuid)`, `is_group_member(uuid,uuid)`, `is_group_owner(uuid,uuid)`
+
+### Section 3: the only GRANTs (signed-in access kept, never widened)
+
+For the 16 PUBLIC functions, PUBLIC was authenticated's only path. Revoking it would break four RLS policy helpers, because policy expressions run as the querying role and need EXECUTE even on SECURITY DEFINER functions.
+
+| Function | Used by |
 |---|---|
-| `supabase_v39_auth_lockdown.sql` | the migration (idempotent, ends with an assertion that fails the transaction if anon can still execute anything) |
-| `supabase_v39_auth_lockdown_rollback.sql` | exact prior grants (PUBLIC included), six prior bodies verbatim, prior policy and anon SELECT |
-| `supabase_v39_auth_lockdown_defaults.sql` / `_rollback.sql` | OPTIONAL: future functions stop auto-granting to anon |
-| `tests/v39_privilege_matrix.sql` | READ-ONLY matrix: run on live before and after |
-| `tests/run_v39_sql.sh`, `tests/v39_common.sql`, `tests/v39_before_scenarios.sql`, `tests/v39_after_scenarios.sql`, `tests/supabase_default_privs_stub.sql` | PG17 harness (stock and `SAFEUPDATE=1`, port 54349) |
+| `can_view_game(uuid,uuid)` | `games_select_shared`, `game_participants_select_shared` |
+| `can_view_profile(uuid,uuid)` | `profiles_select_visible` |
+| `is_group_member(uuid,uuid)` | `games_insert_creator`, `groups_select_member`, `group_members_select_member` |
+| `is_group_owner(uuid,uuid)` | `group_members_insert_owner` / `_delete_self_or_owner` / `_select_member`, `groups_update_owner` |
 
-Needs `chmod +x tests/run_v39_sql.sh` (the push tool cannot set the exec bit; `bash tests/run_v39_sql.sh` works as is).
+`authenticated` is granted EXECUTE on exactly these four. That is the same effective access it has on live today. The widening diff reports these as "explicit grant replacing the PUBLIC path" and the harness requires exactly 4.
 
-## Release & QA dry-run plan (nothing below has been run on live)
+Nothing is granted for the other 12:
+- **Trigger functions** fire without EXECUTE. The harness proves this: a role with no EXECUTE inserts into `auth.users`, and `handle_new_user_profile` creates the profile with a friend code. Signed-in game inserts, updates and seat inserts fire the 4 games/participant triggers.
+- **The other 7 helpers** are only called from SECURITY DEFINER functions owned by postgres. Call graph:
+  - `generate_friend_code` and `derive_display_name` ← `ensure_my_profile`, `handle_new_user_profile`
+  - `is_game_participant` ← `can_view_game`
+  - `_v26_fav_key` ← `set_my_favorites`, `toggle_favorite`
+  - `_v24_name_key`, `_v24_try_uuid` and `_v24_payload_strip_user` ← the v24/v26/v29 definer RPCs, plus two INVOKER helpers (`_v29_payload_anon`, `_v26_sanitize_payload_users`). Those two are postgres-only on live, so they only ever run as postgres.
+- **No client code calls any of the 16.** Searched `game_tracker.html`, `auth.html`, `index.html`, `social-auth.js`, `sw.js`, `v3/`, `supabase/functions/`: no `rpc('<name>')`. The generic `client.rpc(name, …)` wrappers are only fed the names in the rpc list.
+- **service_role** loses the PUBLIC path on all 16. That narrows access. It bypasses RLS, and the edge functions call only `sweep_photos_*` and the auth admin API.
 
-0. **Read-only baseline.** Run `tests/v39_privilege_matrix.sql` on live, save the output (this is the exact prior
-   state). Expect anon = t on 57 functions (the list in this brief). If live differs, send the differing names to
-   Backend before applying (the migration's assertion will also name any function it cannot close). Check Auth setting
-   "Allow anonymous sign-ins" is off (finding 4).
-1. **REST baseline** with the publishable key and no session: `POST /rest/v1/rpc/get_variation_popularity` (read-only)
-   returns 200 today; after apply it must be 401 with code 42501. Do not call the writing RPCs as anon before the
-   apply.
-2. **Dry run in a transaction:** `BEGIN; \i supabase_v39_auth_lockdown.sql;` run the matrix (every anon = f, authenticated and
-   service_role unchanged, PUBLIC = f), `select count(*) from pg_policies where tablename='community_variations' and
-   roles = '{authenticated}'` = 1; `ROLLBACK;` then run the matrix again and compare with step 0 (must be identical).
-3. **Apply for real** (single transaction; the assertion aborts it if anything is still open), run the matrix, then
-   re-apply once (no-op).
-4. **REST after:** anon key and no session: `rpc/get_variation_popularity`, `rpc/list_community_variations`,
-   `rpc/preview_participant_claim`, `rpc/is_admin` and `GET /rest/v1/community_variations` all 401 (42501). As the QA
-   test account (authenticated): `rpc/get_variation_popularity`, `rpc/list_community_variations`, `rpc/is_admin`,
-   `rpc/get_my_favorites`, `rpc/preview_participant_claim` with a bad token (`invalid_token`) all 200 with the
-   expected body. The writing RPCs (`submit_game_request`, `record_game_play`, `publish_custom_variation`) are
-   unchanged for signed-in callers and are proven by the harness; call them live only with the QA account, if at all.
-5. **App smoke (signed in, iPhone):** open Play and finish a game, Friends, History, a ?claim= link, community variations
-   list, Settings (delete-account availability check uses is_admin). Admin screen for the admin account.
-6. **Rollback** (only with Rand's words): `supabase_v39_auth_lockdown_rollback.sql`, then the matrix must equal step 0.
-   If step 0 differs from the repo's assumed state, restore from your saved matrix instead.
+### Section 4: anon has no table privileges
 
-## Tests (local PG17 with pg-safeupdate; no live access)
+- `REVOKE ALL ON ALL TABLES` (and sequences) in public `FROM anon`.
+  - Live gave anon `TRUNCATE/REFERENCES/TRIGGER/MAINTAIN` on 12 tables, plus SELECT on `community_variations`.
+- The `community_variations_public_select` policy is narrowed to `authenticated`.
+- No client reads that table directly; only the RPCs do.
 
-`bash tests/run_v39_sql.sh` and `SAFEUPDATE=1 bash tests/run_v39_sql.sh`:
+### Section 5: score_history
 
-- A: before scenarios 14 PASS / 0 FAIL: anon can call all six audited functions (including publishing a variation) and
-  read the audit-missed helpers; 57 of 109 public functions anon-executable, 16 of them through PUBLIC.
-- B: v39 applied 3x (fingerprint identical); scope check (only function ACLs, six bodies, one policy, one table ACL change);
-  matrix check (anon 57 to 0, authenticated and service_role unchanged on all 109, bodies changed only for the six);
-  after scenarios 57 PASS / 0 FAIL: anon 42501 on 21 named calls and on all 99 callable public functions,
-  authenticated works for the six audited and the others, guards return not_signed_in / no rows, triggers fire
-  without EXECUTE.
-- C/D: rollback (x2) restores the schema fingerprint and the whole privilege matrix including every body md5; re-apply is identical.
-- G: the optional defaults file and its rollback.
-- E regression, with v39 vs without: v25, v27, v29, v30, v30 friend games, v30 jpg thumbs, v30 feed, v30.1, v31 outputs
-  identical (0 differing lines). Three expected differences, all explained: v24 `T6 preview=open` is gone (anon claim
-  preview refused, by design); v26 "anon SELECT user_favorites denied" flips only because that block runs as the
-  authenticated role in the converted copy; v28 "create_participant_claim grants: anon=no" FAILS without v39 under live-like
-  default privileges and PASSES with v39.
-- F: static safeupdate scan of all four v39 SQL files.
-- Order with v38 (feedback): v38 then v39 and v39 then v38 both apply cleanly and leave anon with 0 executable functions (manual check on the v38 branch's SQL, ea0cce5; not part of the harness because v38 is not on main).
-- Not tested locally: PostgREST itself (the HTTP 401 mapping above is from PostgREST's documented 42501 handling) and live Supabase.
+**Decision: tighten, not drop.** The table is still in use:
+- the legacy sync in `game_tracker.html` (select/upsert of the caller's own row, about lines 25859/25882)
+- `social-auth.js:1146` and `v3/social_auth.js:1387` (select own history)
+- `v3/engine.js:242/265`
+- `pwtest/test3.js`
+- the v29 account deletion (`delete ... where user_id = p_uid`)
+
+The live row count is unknown, so dropping it would risk data loss.
+
+What the migration does:
+- Removes the live policy `"allow all"` (`FOR ALL TO public USING (true) WITH CHECK (true)`). That policy let any signed-in user read and overwrite every row.
+- Ensures owner-only policies for authenticated. It creates `score_history_v39_{select,insert,update,delete}_own` with `user_id = (select auth.uid())` only where the repo's `score_history_*_own` policy is missing. Live may or may not have those; the capture only lists anon/public policies.
+- Changes no data.
+
+### Section 6: assertions
+
+After the migration:
+- anon executes 0 public functions.
+- The 4 policy helpers are still executable by authenticated.
+- The 8 owner-only helpers are not executable by any client role.
+- No relation in public grants anything to anon or PUBLIC.
+- No public policy names anon or PUBLIC.
+
+### Not touched
+
+- The 8 owner-only helpers: `_v24_apply_link`, `_v24_are_friends`, `_v24_my_name_keys`, `_v24_payload_with_links`, `_v24_resolve_participant`, `_v26_favs_json`, `_v26_game_json`, `_v26_sanitize_payload_users`. They are postgres-only on live and get no grants.
+- Every other authenticated / service_role grant.
+- Storage (the 3 `game_photos_*` policies are still authenticated-only).
+- postgres's default privileges.
+
+## Optional privileged file (supabase_admin)
+
+### Default privileges
+
+In the live capture, the only public-schema default that gives anon anything is **supabase_admin's**: functions `anon=X`, tables `anon=arwdDxtm`, sequences `anon=rwU`. postgres's defaults stay as they are, as briefed:
+- functions: postgres only
+- sequences: postgres only
+- tables: `anon=Dxtm`
+
+The file revokes anon from supabase_admin's three defaults.
+
+`ALTER DEFAULT PRIVILEGES FOR ROLE supabase_admin` requires membership in supabase_admin. On hosted Supabase the postgres role is not a member, so this cannot run in the normal migration. The file checks `pg_has_role(current_user,'supabase_admin','MEMBER')` and stops with 42501 otherwise. If we cannot get that role, skip the file; the main migration does not depend on it.
+
+Limits:
+- It only affects objects supabase_admin creates later.
+- It cannot remove PostgreSQL's global EXECUTE-to-PUBLIC default for new functions.
+- postgres's table default still gives anon `Dxtm` on new tables, so new-table migrations must keep revoking anon (v38 does).
+
+### pg_net
+
+Live lets anon and authenticated EXECUTE all `net.*` functions. Nothing needs that:
+- No client code, policy, or function running as those roles calls `net.*`.
+- The repo's only caller is the v31 nightly cron command (`supabase_v31_photo_sweep_cron.sql`), which pg_cron runs as postgres.
+- PostgREST exposes only `public, graphql_public`.
+
+The file revokes anon/authenticated EXECUTE on `net.http_get`, `net.http_post` and `net.http_delete`. Supabase grants those explicitly (`extensions.grant_pg_net_access`, grantor supabase_admin). If live reaches them through PUBLIC instead, the revoke is a no-op and the file prints a NOTICE. The other `net.*` internals are left alone.
+
+## Harness results (`tests/run_v39_sql.sh`, PG17, both modes green)
+
+Every database is the main chain plus `tests/v39_live_seed.py`, which applies the live snapshot: function/table ACLs, the two anon/public policies, the public defaults of postgres and supabase_admin, and a pg_net stand-in.
+
+| Section | Result (stock and `SAFEUPDATE=1`) |
+|---|---|
+| A: before vs live snapshot | `equal: 0 differences`. The only exclusion is the body md5 of the 6 v22 functions whose live text we don't have. The diff tool's self-test catches an injected `_v24_apply_link` grant. BEFORE scenarios 10/10. |
+| B: v39 applied ×3 | Fingerprint identical. Scope check: only the 28 functions, 2 policies and 12 table ACLs change. **After vs live: 0 widenings, exactly 4 explicit grants replacing a PUBLIC path, 44 narrowings.** AFTER scenarios 50/50. |
+| C: rollback ×2 | `equal: 0 differences` vs live. Fingerprint equals before. |
+| D: v39 → rollback → v39 | Identical. |
+| S: score_history without repo policies | v39 creates the 4 `score_history_v39_*`. Rollback restores exactly `"allow all"`. |
+| P: precheck | Refuses an unexpected `record_game_play` body and changes nothing. |
+| G: privileged file | Refused for a non-supabase_admin role. As supabase_admin ×2 it works on defaults, new objects and pg_net. Rollback ×2 is exact. |
+| O: with v38 | v38 → v39 and v39 → v38: anon has 0 functions and 0 table privileges. |
+| E: regression (v24–v31 suites) | Unchanged, except v24 T6: a signed-out claim preview now returns `not_signed_in`. |
+| F: safeupdate scan | Clean. |
+
+AFTER scenarios cover:
+- the anon 42501 sweep over all 28
+- triggers firing without EXECUTE (sign-up, game insert/update, seats)
+- RLS helper policies (group, games, seats, profiles)
+- friends: lookup, request, accept, list
+- feed and friend games
+- claim: create, preview, claim, suggested claim
+- favorites
+- the guarded bodies
+- score_history owner-only behaviour
+- anon 42501 on every table (select/insert/truncate)
+- storage unchanged
+
+## Release & QA plan
+
+1. **Baseline (read-only).** Re-run the capture (`tests/v39_privilege_matrix.sql` + `tests/v39_privilege_matrix_extra.sql`, or `python3 tests/v39_matrix_json.py "<psql cmd>"`). Diff it with `python3 tests/v39_widening_diff.py <capture> tests/fixtures/v39_live_privilege_matrix_pre.json equal`; it must show 0 differences. If live changed, stop and report back.
+2. **Also read-only:** `select policyname, roles, cmd from pg_policies where tablename='score_history';` This tells us whether the repo's owner policies exist on live.
+3. **Dry run.** `BEGIN; \i supabase_v39_auth_lockdown.sql; <capture queries>; ROLLBACK;` The file's own assertions must pass. Save the in-transaction capture as JSON and run `v39_widening_diff.py <live_pre.json> <dry_run.json> nowiden --expect-explicit 4`; it must show 0 widenings.
+4. **Apply** with Rand's own words: `\i supabase_v39_auth_lockdown.sql`. Then capture again and run `nowiden --expect-explicit 4`.
+5. **REST checks:**
+   - With the publishable key and no session, `/rest/v1/rpc/is_admin` and `/rest/v1/community_variations` → 401.
+   - Signed in: the feed, a group game save, a claim link and favorites all work.
+   - The legacy sync no longer logs score_history errors for the user's own row.
+6. **Optional privileged file:** only if someone can run SQL as supabase_admin, and with a separate go.
 
 ## Rollback
 
-`supabase_v39_auth_lockdown_rollback.sql` (idempotent) restores the exact prior grants and bodies. It re-opens anon access on purpose
-and needs Rand's own words. Nothing in v39 is destructive; no data changes.
+`supabase_v39_auth_lockdown_rollback.sql` (as postgres) restores exactly the captured live state:
+- the 3 prior bodies (md5-checked)
+- the 12 anon grants
+- PUBLIC on the 16 functions, and no explicit authenticated grant on the 4
+- anon's table privileges (including MAINTAIN, PG17 as on live)
+- the policy roles on `community_variations`
+- `"allow all"` on score_history, removing only the `score_history_v39_*` policies
+
+It re-opens anon access on purpose, so run it only with Rand's own words. The harness diffs it against the snapshot with 0 differences.
+
+One cosmetic difference: on live the 16 PUBLIC functions had a NULL ACL. After rollback the same privileges are stored explicitly (`=X/postgres,postgres=X/postgres`), and effective access is identical.
+
+`supabase_v39_auth_lockdown_privileged_rollback.sql` (as supabase_admin) restores supabase_admin's anon defaults and the pg_net grants.
