@@ -511,12 +511,37 @@
     if (players[i] === undefined) return;
     deselected.delete(players[i]); players.splice(i, 1); renderSetupPlayers(); saveData();
   }
+  // AeonsEndUI.pending() is { mages: { [playerName]: mageId } or mageId[], nemesis, difficulty }.
+  // Missing mage or nemesis is a hard stop: Start does not invent a default table.
+  function aeonsEndPicks(chosen, version) {
+    const ui = global.AeonsEndUI;
+    const pending = ui && typeof ui.pending === 'function' ? ui.pending() : null;
+    if (!pending || pending.nemesis == null || pending.nemesis === '' || !pending.mages) return null;
+    const mages = Array.isArray(pending.mages) ? pending.mages.slice() : chosen.map((p) => pending.mages[p.name]);
+    if (!mages.length || mages.length !== chosen.length || mages.some((id) => id == null || id === '')) return null;
+    return {
+      playerCount: chosen.length,
+      mages: mages,
+      nemesis: pending.nemesis,
+      difficulty: pending.difficulty || version || 'Normal',
+      names: chosen.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      })
+    };
+  }
   function startGame() {
     const chosen = setupParticipants();
     if (!chosen.length) { alert('Add and select at least one player'); return null; }
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
+    if (selectedGame === 'aeonsend') {
+      if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
+      if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
+    }
     if (currentGame) {
       // v21: starting another game never replaces the open one; it stays in In Progress
       const S = SESS();
@@ -564,19 +589,23 @@
     if (g.id === 'ohhell' && OHL()) ohStartGame();
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
-    if (g.id === 'aeonsend' && AEL()) {
-      const defaults = ['Adelheim', 'Brama', 'Jian', 'Kadir'];
-      const made = AEL().createGame(currentGame.players, {
-        id: currentGame.id, version: currentGame.version, startTime: currentGame.startTime,
-        houseRules: currentGame.houseRules || null,
-        mages: currentGame.players.map((_, i) => defaults[i] || 'Adelheim')
-      });
-      if (made && made.ok && made.state) {
-        ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'].forEach((k) => {
-          if (currentGame[k] != null) made.state[k] = currentGame[k];
-        });
-        currentGame = made.state;
+    if (g.id === 'aeonsend') {
+      const picks = aeonsEndPicks(chosen, version);
+      if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
+      let started;
+      try {
+        started = AEL().createGame(Object.assign({}, picks, {
+          id: currentGame.id, startTime: currentGame.startTime, houseRules: currentGame.houseRules || undefined
+        }));
+      } catch (e) {
+        alert((e && e.message) || 'Could not start Aeon\'s End.');
+        currentGame = null;
+        return null;
       }
+      ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'].forEach((k) => {
+        if (currentGame[k] != null) started[k] = currentGame[k];
+      });
+      currentGame = started;
     }
     if (v22o && g.id === 'rummikub' && v22o.scoringMode && RKL()) { currentGame.rkScoringMode = v22o.scoringMode === 'classic' ? 'classic' : 'points_up'; RKL().rkNormalize(currentGame); }
     scoringPlayer = null; padMode = 'simple'; f7 = null;

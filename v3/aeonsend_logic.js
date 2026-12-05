@@ -482,7 +482,7 @@
     };
     const state = {
       id: options.id || ('aeonsend_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6)),
-      type: GAME_KEY, gameName: "Aeon's End", version: version, target: null, low: false,
+      type: GAME_KEY, gameName: "Aeon's End", version: version, target: null, low: false, phase: 'turn',
       startTime: options.startTime || new Date().toISOString(), endTime: null, winner: null,
       players: seats, rounds: [], undoStack: [], aeonsend: ae, meta: { mode: 'coop' }
     };
@@ -587,7 +587,7 @@
     if (!ae.trueSolo && ae.mages.length && ae.mages.every((m) => m.exhausted)) return endGame(state, 'nemesis', 'all_exhausted');
     if (ae.nemesis.name !== 'Hollow Crown' && ae.nemesis.hp <= 0) return endGame(state, 'players', 'nemesis_hp_zero');
     if (ae.trackCounters && ae.nemesis.name === 'Umbra Titan' && ae.counters.tokens <= 0) return endGame(state, 'nemesis', 'nemesis_special_loss', 'umbra_tokens');
-    if (ae.nemesis.name === 'Fenrix' && ae.counters.clawDeck === 0) return endGame(state, 'nemesis', 'nemesis_special_loss', 'fenrix_claw_deck');
+    if (ae.nemesis.name === 'Fenrix' && ae.counters.clawDeck === 0) return endGame(state, 'nemesis', 'fenrix_claw_deck', 'fenrix_claw_deck');
     if (ae.nemesis.name === 'Prince of Gluttons' && ae.counters.supplyPiles === 0) return endGame(state, 'nemesis', 'nemesis_special_loss', 'prince_supply');
     const iv = (ae.nemesisBreaches || []).find((b) => b.slot === 'IV');
     if (iv && iv.status === 'open') return endGame(state, 'nemesis', 'nemesis_special_loss', 'knight_breach_iv');
@@ -601,6 +601,7 @@
     if (state.aeonsend.over) return fail(state, 'Game is over');
     const next = cloneData(state);
     pushUndo(next, state);
+    next.phase = 'turn';
     const extra = {};
     const error = fn(next, extra);
     if (error) return fail(state, error);
@@ -1111,6 +1112,7 @@
       if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
         ae._deckCleared = true;
       }
+      s.phase = 'ended';
       emit(s, 'end-turn', { current: ae.current, reshuffled: reshuffled, round: ae.turnRound });
       return null;
     });
@@ -1133,7 +1135,7 @@
       const ae = s.aeonsend;
       if (ae.nemesisDeck.remaining <= 0) {
         if (ae.nemesis.name === 'Bladius') {
-          endGame(s, 'nemesis', 'nemesis_special_loss', 'bladius_cannot_draw');
+          endGame(s, 'nemesis', 'bladius_cannot_draw', 'bladius_cannot_draw');
           return null;
         }
         for (let i = 0; i < 3 && !ae.over; i++) doUnleash(s, options);

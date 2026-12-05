@@ -465,5 +465,55 @@ t('declareOutcome both ways, saved reason, undo, and every automatic trigger rea
   assert.strictEqual(reasonOf(deck), 'nemesis_deck_cleared');
 });
 
+t('phase is ended after endTurn, cleared by the next action, and undo restores it', () => {
+  let s = AE.createGame({ playerCount: 2, mages: ['core-brama', 'core-jian'], nemesis: 'rageborne', difficulty: 'Normal', order: ['P1', 'N1', 'P2', 'P2', 'N2', 'P1'] });
+  assert.strictEqual(s.phase, 'turn');
+  s = must(AE.drawTurnCard(s));
+  s = must(AE.endTurn(s));
+  assert.strictEqual(s.phase, 'ended');
+  const saved = JSON.parse(JSON.stringify(s));
+  assert.strictEqual(saved.phase, 'ended');
+  s = must(AE.drawTurnCard(s));
+  assert.strictEqual(s.phase, 'turn');
+  s = must(AE.undo(s));
+  assert.strictEqual(s.phase, 'ended');
+  s = must(AE.endTurn(s));
+  s = must(AE.damageGravehold(s, 1));
+  assert.strictEqual(s.phase, 'turn');
+  s = must(AE.undo(s));
+  assert.strictEqual(s.phase, 'ended');
+});
+
+t('Fenrix and Bladius losses use their spec reasons and undo', () => {
+  let fen = AE.createGame({ playerCount: 1, mages: ['core-kadir'], nemesis: 'fenrix', difficulty: 'Normal' });
+  fen = must(AE.emptyClawDeck(fen));
+  assert.strictEqual(fen.aeonsend.reason, 'fenrix_claw_deck');
+  assert.strictEqual(fen.aeonsend.outcomeReason, 'fenrix_claw_deck');
+  assert.strictEqual(AE.outcome(fen).reason, 'fenrix_claw_deck');
+  const fenRec = AE.finish(fen).record;
+  assert.strictEqual(fenRec.meta.reason, 'fenrix_claw_deck');
+  assert.strictEqual(fenRec.meta.aeonsend.outcomeReason, 'fenrix_claw_deck');
+  assert.strictEqual(fenRec.meta.result, 'nemesis');
+  const fenBack = must(AE.undo(fen));
+  assert.strictEqual(fenBack.aeonsend.over, false);
+  assert.notStrictEqual(fenBack.aeonsend.counters.clawDeck, 0);
+
+  let blad = AE.createGame({ playerCount: 1, mages: ['core-kadir'], nemesis: 'bladius', difficulty: 'Normal' });
+  blad = must(AE.setInPlay(blad, { minions: 1, powers: 0 }));
+  const left = blad.aeonsend.nemesisDeck.remaining;
+  for (let i = 0; i < left; i++) blad = must(AE.drawNemesisCard(blad, { kind: 'attack' }));
+  assert.strictEqual(blad.aeonsend.over, false);
+  blad = must(AE.drawNemesisCard(blad));
+  assert.strictEqual(blad.aeonsend.reason, 'bladius_cannot_draw');
+  assert.strictEqual(blad.aeonsend.outcomeReason, 'bladius_cannot_draw');
+  assert.strictEqual(AE.outcome(blad).reason, 'bladius_cannot_draw');
+  const bladRec = AE.finish(blad).record;
+  assert.strictEqual(bladRec.meta.reason, 'bladius_cannot_draw');
+  assert.strictEqual(bladRec.meta.aeonsend.outcomeReason, 'bladius_cannot_draw');
+  const bladBack = must(AE.undo(blad));
+  assert.strictEqual(bladBack.aeonsend.over, false);
+  assert.strictEqual(bladBack.aeonsend.reason, null);
+});
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
