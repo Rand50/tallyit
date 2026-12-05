@@ -10,7 +10,27 @@
   window.__remoteRow = JSON.parse(sessionStorage.getItem('__row') || 'null');
   function sess(){ try { return JSON.parse(sessionStorage.getItem('__mock_session')); } catch(_) { return null; } }
   function setSess(s){ if (s) sessionStorage.setItem('__mock_session', JSON.stringify(s)); else sessionStorage.removeItem('__mock_session'); }
-  window.__fireAuth = function(evt, s){ setSess(s); listeners.forEach(cb => cb(evt, s)); };
+  // Test harness: the app guard defaults to signed-out. Pages that call showView
+  // without a session (and every __fireAuth sign-in) opt in here. Production never loads this file.
+  function tallyTestAuth(on) {
+    try { if (window.TallyAuthGuard && typeof window.TallyAuthGuard.setVerified === 'function') window.TallyAuthGuard.setVerified(!!on); } catch (_) {}
+  }
+  window.__fireAuth = function(evt, s){
+    tallyTestAuth(!(evt === 'SIGNED_OUT' || !s));
+    setSess(s);
+    listeners.forEach(cb => cb(evt, s));
+  };
+  // This script runs before the engine defines TallyAuthGuard. Arm once the guard exists
+  // so a later showView (including signed-out harness flows) is not refused.
+  (function armGuard() {
+    var n = 0, t = setInterval(function () {
+      n++;
+      if (window.TallyAuthGuard && window.TallyAuthGuard.setVerified) {
+        if (!window.TallyAuthGuard.__testArmed) { window.TallyAuthGuard.__testArmed = 1; window.TallyAuthGuard.setVerified(true); }
+        clearInterval(t);
+      } else if (n > 200) clearInterval(t);
+    }, 0);
+  })();
   const migrated = () => sessionStorage.getItem('__social_mode') === 'migrated';
   const TABLES = ['profiles', 'friendships', 'groups', 'group_members', 'games', 'game_participants'];
   function loadDb(){ const d = JSON.parse(sessionStorage.getItem('__sdb') || '{}'); TABLES.forEach(t => { d[t] = d[t] || []; }); return d; }
