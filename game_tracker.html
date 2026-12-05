@@ -25556,6 +25556,172 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
 <!-- App engine: defines window.onAuthReady / window.onAuthSignedOut before auth init -->
 <script id="score-engine">
+/* Sign-in guard. App views stay closed until UI's auth gate calls setVerified(true).
+   Browser: window.TallyAuthGuard. Node: module.exports (same object).
+   Contract: v3/auth_guard/CONTRACT.md */
+(function (root, factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  if (root) root.TallyAuthGuard = api;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+
+  const SIGN_IN = 'login-view';
+  const GUARDED = ['new', 'active', 'history', 'social', 'admin'];
+  const ALLOWED = ['login-view', 'callback', 'recovery'];
+  const GUARDED_SET = new Set(GUARDED);
+  const ALLOWED_SET = new Set(ALLOWED);
+  // showView names and deep-link names that mean one canonical view.
+  const ALIAS = {
+    home: 'new', play: 'new', setup: 'new', picker: 'new', games: 'new',
+    tracker: 'active', scoring: 'active', game: 'active',
+    friends: 'social', feed: 'social',
+    login: 'login-view', signin: 'login-view', 'sign-in': 'login-view', auth: 'login-view',
+    'magic-link': 'callback', magiclink: 'callback', oauth: 'callback',
+    'password-reset': 'recovery', reset: 'recovery', 'reset-password': 'recovery'
+  };
+  const AUTH_URL = /access_token|refresh_token|error_description|error_code|provider_token|token_type|expires_in|expires_at|[?&#](code|error)=|type=(magiclink|recovery|signup)/i;
+
+  let verified = false;
+  let pendingView = null;
+  let last = null;
+  let router = null;
+  let busy = false;
+  const listeners = [];
+
+  function canonical(name) {
+    const n = String(name == null ? '' : name).trim().toLowerCase();
+    if (!n) return '';
+    return ALIAS[n] || n;
+  }
+  function isGuarded(name) { return GUARDED_SET.has(name); }
+  function isAllowed(name) { return ALLOWED_SET.has(name); }
+
+  function gate(view) {
+    const c = canonical(view);
+    if (isAllowed(c)) {
+      last = SIGN_IN;
+      return { allow: true, auth: true, view: SIGN_IN, unknown: false, stay: false };
+    }
+    if (isGuarded(c)) {
+      if (!verified) {
+        pendingView = c;
+        last = SIGN_IN;
+        return { allow: false, auth: false, view: SIGN_IN, unknown: false, stay: false, pending: c };
+      }
+      pendingView = null;
+      last = c;
+      return { allow: true, auth: false, view: c, unknown: false, stay: false };
+    }
+    if (!verified) {
+      last = SIGN_IN;
+      return { allow: false, auth: false, view: SIGN_IN, unknown: true, stay: false };
+    }
+    return { allow: false, auth: false, view: c, unknown: true, stay: true };
+  }
+
+  function permit(view) {
+    const c = canonical(view);
+    if (isAllowed(c)) return true;
+    if (!verified) return false;
+    return isGuarded(c);
+  }
+
+  function emit() {
+    const list = listeners.slice();
+    for (let i = 0; i < list.length; i++) {
+      try { list[i](verified); } catch (_) {}
+    }
+  }
+
+  function setVerified(value) {
+    const next = !!value;
+    const changed = next !== verified;
+    verified = next;
+    if (changed) emit();
+    if (!router || busy) return verified;
+    busy = true;
+    try {
+      if (!verified) {
+        if (last && last !== SIGN_IN && isGuarded(last)) pendingView = null;
+        router(SIGN_IN);
+      } else if (changed && last === SIGN_IN && pendingView) {
+        const nextView = pendingView;
+        pendingView = null;
+        router(nextView);
+      }
+    } finally {
+      busy = false;
+    }
+    return verified;
+  }
+
+  function isVerified() { return verified === true; }
+
+  function onChange(fn) {
+    if (typeof fn !== 'function') return function () {};
+    listeners.push(fn);
+    return function () {
+      const i = listeners.indexOf(fn);
+      if (i >= 0) listeners.splice(i, 1);
+    };
+  }
+
+  function pending() { return pendingView; }
+  function takePending() { const p = pendingView; pendingView = null; return p; }
+  function bind(fn) { router = typeof fn === 'function' ? fn : null; }
+
+  function hashName(hash) {
+    const h = String(hash || '');
+    if (!h || h.charAt(0) !== '#') return '';
+    const body = h.slice(1);
+    if (!body || /[=&]/.test(body)) return '';
+    const name = body.replace(/^\/+|\/+$/g, '');
+    if (!/^[A-Za-z0-9_-]+$/.test(name)) return '';
+    return name;
+  }
+
+  function viewFromLocation(loc) {
+    if (!loc) return null;
+    const search = String(loc.search || '');
+    const hash = String(loc.hash || '');
+    if (AUTH_URL.test(search + hash)) return null;
+    let qname = '';
+    try {
+      const q = new URLSearchParams(search.replace(/^\?/, ''));
+      qname = q.get('view') || q.get('screen') || '';
+    } catch (_) { qname = ''; }
+    function named(raw) {
+      const c = canonical(raw);
+      return isGuarded(c) ? c : null;
+    }
+    return named(qname) || named(hashName(hash));
+  }
+
+  function boot(loc) {
+    const v = viewFromLocation(loc);
+    if (v && router) router(v);
+    return v;
+  }
+
+  return {
+    setVerified: setVerified,
+    isVerified: isVerified,
+    onChange: onChange,
+    gate: gate,
+    permit: permit,
+    pending: pending,
+    takePending: takePending,
+    bind: bind,
+    boot: boot,
+    viewFromLocation: viewFromLocation,
+    SIGN_IN: SIGN_IN,
+    GUARDED: GUARDED.slice(),
+    ALLOWED: ALLOWED.slice()
+  };
+});
+
 /* TallyIt dock undo hook (window.TallyDockUndo).
    UI's 4th dock slot calls canUndo(gameKey) / undo(gameKey).
    gameKey is the open game's type, the same string stored on the tracker state.
@@ -25900,10 +26066,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentUser = user; initializedUserId = user.id;
     selfPlayer = provisionalSelf(user); selfIncluded = true; setupFriends = []; setupGroup = null;
     currentGame = loadActive();
-    showView('new');
+    const authG = global.TallyAuthGuard;
+    if (!authG || typeof authG.isVerified !== 'function') {
+      showView('new');
+    } else {
+      const queuedView = typeof authG.pending === 'function' ? authG.pending() : null;
+      if (authG.isVerified() === true) {
+        if (queuedView) showView(queuedView);
+        else if (currentView === 'new' || currentView === 'login-view') showView('new');
+        else showView(currentView);
+      } else if (!queuedView) showView('new');
+    }
     const socialReady = socialInit(user);
     await loadData();
-    if (initializedUserId === user.id) showView(currentView);
+    if (initializedUserId === user.id) {
+      if (!authG || typeof authG.isVerified !== 'function') showView(currentView);
+      else if (authG.isVerified() === true) {
+        const still = typeof authG.pending === 'function' ? authG.pending() : null;
+        showView(still || currentView);
+      }
+    }
     if (V20() && V20().onAuthChange) { try { V20().onAuthChange(user); } catch (_) {} }
     await socialReady;
   }
@@ -25919,6 +26101,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
     ['gen-leaderboard', 'gen-pad', 'leaderboard', 'score-form', 'history-list', 'recent-list', 'player-chips', 'f7-board', 'f7-drawer', 'cc-list',
       'soc-friends-list', 'soc-pending-list', 'soc-groups-list', 'setup-group-presets', 'setup-friend-picks', 'soc-group-friend-picks', 'soc-group-guest-chips'].forEach((id) => { const el = byId(id); if (el) el.innerHTML = ''; });
+    try {
+      if (global.TallyAuthGuard && typeof global.TallyAuthGuard.setVerified === 'function') global.TallyAuthGuard.setVerified(false);
+    } catch (_) {}
   }
 
   // ---------------- Theme + navigation ----------------
@@ -25955,7 +26140,59 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : '#0c0d10');
   }
+  // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
+  function presentSignIn() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (as) {
+      as.hidden = true;
+      as.classList.add('auth-hidden', 'hidden');
+      if (as.style && as.style.setProperty) as.style.setProperty('display', 'none', 'important');
+    }
+    if (lv) {
+      lv.hidden = false;
+      lv.classList.remove('auth-hidden', 'hidden');
+      lv.classList.add('active');
+      if (lv.style) lv.style.display = 'flex';
+    }
+    try {
+      document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    } catch (_) {}
+    currentView = 'login-view';
+  }
+  function presentAppShell() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (lv) {
+      lv.hidden = true;
+      lv.classList.add('auth-hidden');
+      lv.classList.remove('active');
+      if (lv.style && lv.style.setProperty) lv.style.setProperty('display', 'none', 'important');
+    }
+    if (as) {
+      as.hidden = false;
+      as.classList.remove('auth-hidden', 'hidden');
+      if (as.style) as.style.display = 'block';
+    }
+  }
+  function presentAdmin() {
+    if (typeof global.openAdminScreen === 'function') { global.openAdminScreen(); return; }
+    presentAppShell();
+    currentView = 'admin';
+    const scr = byId('admin-screen');
+    document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr || el.id === 'admin-screen'));
+    document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    if (scr) { scr.hidden = false; scr.classList.remove('hidden'); scr.classList.add('active'); }
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
   function showView(v) {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.gate === 'function') {
+      const d = guard.gate(v);
+      if (d && (d.auth || (d.allow === false && !d.stay))) { presentSignIn(); return; }
+      if (d && d.allow === false && d.stay) return;
+      if (d && d.view === 'admin') { presentAdmin(); return; }
+      if (d && d.view) v = d.view;
+    }
     if (v === 'home') v = 'new';
     if (!byId('view-' + v)) v = 'new';
     if (v === 'new' && !v21HoldStep) v21Step = 'choose';
@@ -25963,6 +26200,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (v === 'new' && currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
     // v21: the Tracker tab with nothing focused reopens the most recent open game
     if (v === 'active' && !currentGame && SESS()) { const hg = v21HomeGame(); if (hg) { resumeGame(hg.id); return; } }
+    presentAppShell();
     currentView = v;
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
     document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.toggle('active', b.id === 'nav-' + v));
@@ -29351,6 +29589,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ScoreTracker: { GAMES, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
+
+  if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
+    global.TallyAuthGuard.bind(function (view) { showView(view); });
+    try {
+      if (global.location && typeof global.TallyAuthGuard.boot === 'function') global.TallyAuthGuard.boot(global.location);
+    } catch (_) {}
+  }
 })(window);
 
 </script>
@@ -31229,6 +31474,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     show(trig, adminOk);
   }
   function openAdminScreen() {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.permit === 'function' && !guard.permit('admin')) {
+      if (typeof global.showView === 'function') global.showView('admin');
+      return;
+    }
     if (!adminOk) return;
     const scr = $('admin-screen'); if (!scr) return;
     doc.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr));

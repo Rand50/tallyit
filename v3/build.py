@@ -375,6 +375,8 @@ for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art'
 (D/'assets/games/spoons.svg').write_bytes((V/'assets/games/spoons.svg').read_bytes())
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
+auth_guard_js = (V/'auth_guard.js').read_text()
+assert 'TallyAuthGuard' in auth_guard_js and 'setVerified' in auth_guard_js and 'isVerified' in auth_guard_js and 'onChange' in auth_guard_js
 # v31 auto-update: the registration + update-check module is injected into shell.html where __AUTO_UPDATE_JS__ sits (no tail block, so it cannot collide with other release blocks)
 auto_update_js = (V/'auto_update.js').read_text(); assert 'TallyItAutoUpdate' in auto_update_js and not _emoji.search(auto_update_js)
 html = (V/'shell.html').read_text()
@@ -390,7 +392,7 @@ html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).repl
            .replace('__SOCIAL_AUTH__', (V/'social_auth.js').read_text()) \
            .replace('__SOCIAL_UI__', (V/'social_ui.js').read_text()) \
            .replace('__DICE_CSS__', dice_css).replace('__DICE_TRIGGER__', dice_trigger).replace('__DICE_MODAL__', dice_modal) \
-           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', dock_undo + '\n' + (V/'engine.js').read_text()) \
+           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'engine.js').read_text()) \
            .replace('__V20_CSS__', v20_css).replace('__V20_REQ_TRIGGER__', v20['REQUEST_GAME_TRIGGER']).replace('__V20_VAR_BAR__', v20['VARIATION_BAR']) \
            .replace('__V20_ADMIN_TRIGGER__', v20['ADMIN_TRIGGER']).replace('__V20_FS_TRIGGER__', v20['FULLSCREEN_TRIGGER']).replace('__V20_ADMIN_SCREEN__', v20['ADMIN_SCREEN']) \
            .replace('__V20_REQ_MODAL__', v20['REQUEST_GAME_MODAL']).replace('__V20_VAR_MODAL__', v20['VARIATIONS_MODAL']).replace('__V20_IOS_POPOVER__', v20['IOS_FULLSCREEN_POPOVER']) \
@@ -686,4 +688,5 @@ if 'id="v30-notes-css"' not in html:
     html = html[:_bi] + '<script id="v30-notes">\n' + _v30_js + '\n</script>\n<script id="v30-feed">\n' + _v30_feed + '\n</script>\n' + html[_bi:]
 assert html.count('id="v30-notes"') == 1 and html.count('id="v30-notes-css"') == 1 and html.count('id="v30-feed"') == 1
 (D/'game_tracker.html').write_text(html)
+assert 'TallyAuthGuard' in html and 'function setVerified' in html
 print('v30 notes ok', len(html))
