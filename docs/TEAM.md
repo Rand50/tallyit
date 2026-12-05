@@ -35,6 +35,7 @@ One owner per module and per shared file in a given task. Shared files (`v3/engi
 | `tests/` | Backend JS tests, SQL scenarios, local Postgres harness scripts |
 | `supabase_social_migration.sql` then `supabase_v20_*.sql`, `supabase_v22_*.sql`, `supabase_v24_*.sql`, `supabase_v24_1_*.sql`, `supabase_v25_*.sql`, `supabase_v26_*.sql`, `supabase_v27_*.sql`, `supabase_v28_*.sql`, `supabase_v29_*.sql`, `supabase_v30_*.sql` | Numbered, idempotent migrations (apply in this order) |
 | `sw.js` | Service worker; `CACHE_NAME` must change every ship |
+| `v3/site/` | Public pages (Google brand verification, 2026-12-05). `index.html` is the landing page at the site root and its redirect (query or hash, Home Screen launch, or a saved Supabase session goes straight to `game_tracker.html`); `legal.html` + `site.css` + Backend's `privacy-policy.md` and `terms-of-service.md` build `privacy.html` and `terms.html`. `v3/build.py` writes all three to the repo root. Tests: `v3/tests/public_pages_tests.js`, `pwtest/public_pages.js` |
 | `v3/auto_update.js` | v31 auto-update: registers `sw.js`, checks for a new build on open, resume, online and every 15 minutes, reloads once when idle (never in a game, sheet, text box or with unsaved text; loop guard in sessionStorage `tt_au_guard`), writes the `Build ...` line in the header menu. Injected into `shell.html` at `__AUTO_UPDATE_JS__`. Unit tests: `v3/tests/auto_update_tests.js`, `v3/tests/sw_update_tests.js` |
 | `docs/research/ai_slop_ui.md` | Full anti-slop research and the 20-rule checklist |
 | `docs/TEAM.md` | This file |
