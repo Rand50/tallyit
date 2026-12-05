@@ -24,6 +24,7 @@ The repo's migration chain does not reproduce live's grants, so live is the refe
 | `tests/v39_widening_diff.py` | local or QA | `equal` / `nowiden` diff against the live snapshot. |
 | `tests/v39_live_seed.py` | local only | Sets a local database to the live privilege state. |
 | `tests/fixtures/v39_after_privilege_matrix_local.json` | n/a | The local after-state, for QA to diff. |
+| `tests/fixtures/v39_live_functiondefs.json` | n/a | Live definitions of the three v22 audited functions (QA, 2:39 PM ET). |
 
 Removed from the branch: the old `supabase_v39_auth_lockdown_defaults.sql` and its rollback (replaced by the privileged file). The v40 files were never pushed.
 
@@ -36,14 +37,23 @@ Removed from the branch: the old `supabase_v39_auth_lockdown_defaults.sql` and i
 
 ### Section 1: body guards
 
-Three functions get an `auth.uid() is null` → `not_signed_in` guard: `record_game_play`, `get_variation_popularity` and `preview_participant_claim`. Their live bodies match the repo exactly (md5 verified).
+All six audited functions get a signed-out guard: `auth.uid() is null` returns `{ok:false, error:'not_signed_in'}`, or no rows for the set-returning `list_community_variations`.
 
-The other three audited functions are **not** re-bodied: `submit_game_request`, `publish_custom_variation` and `list_community_variations`.
-- Their live md5 differs from the repo (v22). So do 3 non-audited v22 functions: `dismiss_built_notification`, `get_my_built_notifications` and `moderate_community_variation`.
-- Replacing those bodies from the repo would overwrite unknown live code, and the rollback could not restore it.
-- The revoke in section 2 already stops every anon call to them.
-- To add their guards later, QA needs to run this read-only on live and share the output:
-  `select p.oid::regprocedure, pg_get_functiondef(p.oid) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('submit_game_request','publish_custom_variation','list_community_variations');`
+- **`record_game_play`, `get_variation_popularity`, `preview_participant_claim`:** the live body equals the repo body (md5 verified), so the guard is added to the repo text.
+- **`submit_game_request`, `publish_custom_variation`, `list_community_variations`:** built from the **live definitions** Release & QA captured read-only at 2:39 PM ET Dec 5 (copy in `tests/fixtures/v39_live_functiondefs.json`; live has exactly one overload of each). Each new body is the live body byte-for-byte plus only the guard lines:
+  - `list_community_variations`: one added line after `where cv.is_hidden = false`: `and (select auth.uid()) is not null  -- v39: signed-in only` (the same approach as `get_variation_popularity`).
+  - `submit_game_request`, `publish_custom_variation`: four added lines right after `begin` (the comment, `if auth.uid() is null then`, `return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'message', 'Sign in first.');`, `end if;`), the same as `record_game_play`.
+  - Live stores these three bodies with **CRLF line endings** (saved from the dashboard). That is why their md5 differed from the repo. The migration and rollback keep the files LF-only and run `execute replace($def$...$def$, chr(10), chr(13)||chr(10))`, so the stored bodies are the exact live bytes. Header whitespace is not stored; `pg_get_functiondef` regenerates it.
+  - CREATE OR REPLACE keeps the signature, return type, SECURITY DEFINER, `search_path`, volatility, owner and grants. Harness check L shows each body differs from live only by the guard lines (+1 / +4 / +4, nothing removed, CRLF kept).
+- **Precheck:** each of the six bodies must have exactly the live md5 or the guarded md5. Otherwise the migration stops with P0001 and changes nothing.
+
+| Function | Live md5 | Guarded md5 |
+|---|---|---|
+| list_community_variations(text) | 437973712dfb1d89b12647f1d9e358b3 | 8abab9d81fa711a6052667e1de29d6b5 |
+| publish_custom_variation(...) | 9fd70ce990a857ad4de9fb9f5e3847eb | 0a4a06916c5759b9cf7899dffc67fcbe |
+| submit_game_request(text,text,text) | 5fa0b73bdca774d429ac4ae2d4b79b79 | 863c667d370ac9b8618c267b867e406e |
+
+Out of scope: three non-audited v22 functions whose live md5 also differs from the repo (probably CRLF too), and whose live text was not captured: `dismiss_built_notification(uuid)`, `get_my_built_notifications()`, `moderate_community_variation(uuid,boolean)`. v39 changes neither their bodies nor their grants (they are authenticated-only on live). They are the only body exclusion in the before/rollback comparisons.
 
 ### Section 2: the 28 anon-callable functions on live
 
@@ -155,9 +165,10 @@ Every database is the main chain plus `tests/v39_live_seed.py`, which applies th
 
 | Section | Result (stock and `SAFEUPDATE=1`) |
 |---|---|
-| A: before vs live snapshot | `equal: 0 differences`. The only exclusion is the body md5 of the 6 v22 functions whose live text we don't have. The diff tool's self-test catches an injected `_v24_apply_link` grant. BEFORE scenarios 10/10. |
-| B: v39 applied ×3 | Fingerprint identical. Scope check: only the 28 functions, 2 policies and 12 table ACLs change. **After vs live: 0 widenings, exactly 4 explicit grants replacing a PUBLIC path, 44 narrowings.** AFTER scenarios 50/50. |
-| C: rollback ×2 | `equal: 0 differences` vs live. Fingerprint equals before. |
+| A: before vs live snapshot | `equal: 0 differences`, including the md5s of the three bodies built from the live capture. The only exclusion is the 3 out-of-scope v22 bodies above. The diff tool's self-test catches an injected `_v24_apply_link` grant. BEFORE scenarios 11/11. |
+| B: v39 applied ×3 | Fingerprint identical. Scope check: only the 28 functions (6 guarded bodies), 2 policies and 12 table ACLs change. **After vs live: 0 widenings, exactly 4 explicit grants replacing a PUBLIC path, 44 narrowings.** AFTER scenarios 58/58. |
+| L: live-based bodies | Diff vs live is only the guard lines: +1 / +4 / +4, nothing removed. |
+| C: rollback ×2 | `equal: 0 differences` vs live, including the three live-captured bodies. Fingerprint equals before. |
 | D: v39 → rollback → v39 | Identical. |
 | S: score_history without repo policies | v39 creates the 4 `score_history_v39_*`. Rollback restores exactly `"allow all"`. |
 | P: precheck | Refuses an unexpected `record_game_play` body and changes nothing. |
@@ -174,7 +185,7 @@ AFTER scenarios cover:
 - feed and friend games
 - claim: create, preview, claim, suggested claim
 - favorites
-- the guarded bodies
+- the six guarded bodies: signed in they work (including submit_game_request, publish_custom_variation, list_community_variations); with no user they return not_signed_in or no rows and write nothing; anon gets 42501
 - score_history owner-only behaviour
 - anon 42501 on every table (select/insert/truncate)
 - storage unchanged
@@ -194,7 +205,7 @@ AFTER scenarios cover:
 ## Rollback
 
 `supabase_v39_auth_lockdown_rollback.sql` (as postgres) restores exactly the captured live state:
-- the 3 prior bodies (md5-checked)
+- the 6 prior bodies, md5-checked (the three from the live capture byte-for-byte, CRLF included)
 - the 12 anon grants
 - PUBLIC on the 16 functions, and no explicit authenticated grant on the 4
 - anon's table privileges (including MAINTAIN, PG17 as on live)
