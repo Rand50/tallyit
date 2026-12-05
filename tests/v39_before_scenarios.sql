@@ -21,6 +21,8 @@ select pg_temp.chk('before: anon calls can_view_game / is_group_member (RLS help
   public.can_view_game(:G1, :UNA) is not null and public.is_group_member('39393939-0000-4000-8000-0000000000a1', :UNA));
 select pg_temp.chk('before: anon calls record_game_play (explicit anon grant; inserts a play event with no user)',
   (public.record_game_play('catan', 'standard', 3)->>'ok')::boolean);
+select pg_temp.chk('before: anon calls submit_game_request (live body, explicit anon grant; files a request with no user)',
+  (public.submit_game_request('Signed Out Game', null, null)->>'ok')::boolean);
 select pg_temp.chk('before: anon reads community_variations directly (SELECT grant + anon policy)',
   (select count(*) >= 0 from public.community_variations));
 reset role;

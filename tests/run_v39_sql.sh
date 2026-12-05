@@ -5,8 +5,8 @@
 # table ACLs, the anon/public policies, public-schema default privileges of postgres and supabase_admin, and a pg_net
 # stand-in. JSON matrices come from tests/v39_matrix_json.py (same shape as Release & QA's capture) and are compared
 # with tests/v39_widening_diff.py.
-#   A: before: matrix == live snapshot (the six v22 bodies whose live text differs from the repo are the only
-#      exclusion); BEFORE scenarios (anon reaches the 28, score_history "allow all" hole); diff-tool self-test.
+#   A: before: matrix == live snapshot, including body md5s (the only exclusion: three non-audited v22 bodies whose live
+#      text was not captured: dismiss_built_notification, get_my_built_notifications, moderate_community_variation); BEFORE scenarios (anon reaches the 28, score_history "allow all" hole); diff-tool self-test.
 #   B: v39 x3 -> fingerprint identical; scope check; after matrix vs live: ZERO widenings, exactly 4 explicit grants that
 #      replace a PUBLIC path; after-state JSON written to $OUT_V39/v39_after_privilege_matrix.json; AFTER scenarios.
 #   C: rollback x2 -> matrix == live snapshot and fingerprint == A. D: v39 again == B.
@@ -22,7 +22,7 @@ set -e
 cd "$(dirname "$0")/.."
 B=${PGBIN:-/usr/lib/postgresql/17/bin}; [ -x "$B/initdb" ] || B=/tmp/pgdeb/root/usr/lib/postgresql/17/bin
 D=${PGDATA_V39:-/tmp/pgv39}; PORT=${PGPORT_V39:-54349}; O=${OUT_V39:-/tmp}; mkdir -p $O
-python3 tests/v39_live_seed.py tests/fixtures/v39_live_privilege_matrix_pre.json > $O/v39_live_seed.sql
+python3 tests/v39_live_seed.py tests/fixtures/v39_live_privilege_matrix_pre.json tests/fixtures/v39_live_functiondefs.json > $O/v39_live_seed.sql
 PQ="psql -h /tmp -p $PORT -U postgres -v ON_ERROR_STOP=1 -q"
 $B/pg_ctl -D $D stop -m immediate >/dev/null 2>&1 || true
 rm -rf $D; $B/initdb -D $D -A trust -U postgres >/dev/null
@@ -63,7 +63,7 @@ TF=0
 M=supabase_v39_auth_lockdown.sql; RB=supabase_v39_auth_lockdown_rollback.sql
 PV=supabase_v39_auth_lockdown_privileged.sql; PR=supabase_v39_auth_lockdown_privileged_rollback.sql
 LIVE=tests/fixtures/v39_live_privilege_matrix_pre.json
-IGN="dismiss_built_notification(uuid);get_my_built_notifications();list_community_variations(text);moderate_community_variation(uuid,boolean);publish_custom_variation(text,text,text,jsonb,jsonb,text);submit_game_request(text,text,text)"
+IGN="dismiss_built_notification(uuid);get_my_built_notifications();moderate_community_variation(uuid,boolean)"   # live text not captured (out of scope)
 WD() { python3 tests/v39_widening_diff.py "$@"; }
 
 # ---- A: before == live
@@ -84,7 +84,7 @@ mkdb a2
 psql -h /tmp -p $PORT -U $SU -d a2 -v ON_ERROR_STOP=1 -f tests/v39_before_scenarios.sql > $O/v39_before_out.txt 2>&1 || { tail -20 $O/v39_before_out.txt; echo "before scenarios aborted"; TF=1; }
 grep -E "FAIL: " $O/v39_before_out.txt || true
 echo "A: BEFORE scenarios ($SU): $(count $O/v39_before_out.txt)"
-[ "$(grep -cE '^FAIL: ' $O/v39_before_out.txt)" = 0 ] && [ "$(grep -cE '^PASS: ' $O/v39_before_out.txt)" -eq 10 ] || TF=1
+[ "$(grep -cE '^FAIL: ' $O/v39_before_out.txt)" = 0 ] && [ "$(grep -cE '^PASS: ' $O/v39_before_out.txt)" -eq 11 ] || TF=1
 
 # ---- B: apply x3, scope, no widening, after scenarios
 mkdb b; ap b $M; FPb1=$(fp b); ap b $M; FPb2=$(fp b); ap b $M; FPb3=$(fp b)
@@ -95,7 +95,7 @@ CHP=$(diff $O/v39_a.txt $O/v39_b.txt | grep -E '^[<>] p:' | sed -E 's/^[<>] p:([
 CHG=$(diff $O/v39_a.txt $O/v39_b.txt | grep -E '^[<>] g:' | sed -E 's/^[<>] g:([^:]*):.*/\1/' | sort -u | wc -l)
 CHO=$(diff $O/v39_a.txt $O/v39_b.txt | grep -E '^[<>] ' | grep -vE '^[<>] [fpg]:' | wc -l)
 [ "$CHF" = 28 ] && [ "$CHP" = "public.community_variations.community_variations_public_select public.score_history.allow all " ] && [ "$CHG" = 12 ] && [ "$CHO" = 0 ] \
-  && echo "B: scope check: only the 28 functions (ACLs; 3 bodies), the 2 anon/public policies and the ACLs of the 12 tables anon had privileges on change" \
+  && echo "B: scope check: only the 28 functions (ACLs; 6 guarded bodies), the 2 anon/public policies and the ACLs of the 12 tables anon had privileges on change" \
   || { echo "FAIL: scope: functions=$CHF policies=[$CHP] tables=$CHG other=$CHO"; TF=1; }
 mj b > $O/v39_after_privilege_matrix.json
 WD $LIVE $O/v39_after_privilege_matrix.json nowiden --expect-explicit 4 | sed 's/^/B: after vs live snapshot: /' || { echo "FAIL: v39 widens live access"; TF=1; }
@@ -104,7 +104,25 @@ mkdb b2; ap b2 $M
 psql -h /tmp -p $PORT -U $SU -d b2 -v ON_ERROR_STOP=1 -f tests/v39_after_scenarios.sql > $O/v39_after_out.txt 2>&1 || { tail -20 $O/v39_after_out.txt; echo "after scenarios aborted"; TF=1; }
 grep -E "FAIL: " $O/v39_after_out.txt || true
 echo "B: AFTER scenarios ($SU): $(count $O/v39_after_out.txt)"
-[ "$(grep -cE '^(psql:.*NOTICE:  )?FAIL: ' $O/v39_after_out.txt)" = 0 ] && [ "$(grep -cE '^(psql:.*NOTICE:  )?PASS: ' $O/v39_after_out.txt)" -eq 50 ] || TF=1
+[ "$(grep -cE '^(psql:.*NOTICE:  )?FAIL: ' $O/v39_after_out.txt)" = 0 ] && [ "$(grep -cE '^(psql:.*NOTICE:  )?PASS: ' $O/v39_after_out.txt)" -eq 58 ] || TF=1
+
+# ---- L: the three bodies built from the live capture differ from live only by the guard lines
+psql -h /tmp -p $PORT -U postgres -d b -X -tA -c "select json_object_agg(p.oid::regprocedure::text, pg_get_functiondef(p.oid)) from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('list_community_variations','publish_custom_variation','submit_game_request')" > $O/v39_after_defs.json
+python3 - tests/fixtures/v39_live_functiondefs.json $O/v39_after_defs.json <<'PY' || TF=1
+import json, sys, difflib
+live = {r['sig']: r['def'] for r in json.load(open(sys.argv[1]))}; now = json.load(open(sys.argv[2])); bad = 0
+want = {'list_community_variations(text)': ['    and (select auth.uid()) is not null  -- v39: signed-in only\r\n']}
+g = ['  -- v39: signed-in only (Rand, 2026-12-05).\r\n', '  if auth.uid() is null then\r\n',
+     "    return jsonb_build_object('ok', false, 'error', 'not_signed_in', 'message', 'Sign in first.');\r\n", '  end if;\r\n']
+want['publish_custom_variation(text,text,text,jsonb,jsonb,text)'] = g; want['submit_game_request(text,text,text)'] = g
+for sig, d in live.items():
+    diff = [l for l in difflib.ndiff(d.splitlines(True), now[sig].splitlines(True)) if l[:2] in ('+ ', '- ')]
+    added = [l[2:] for l in diff if l.startswith('+ ')]; removed = [l for l in diff if l.startswith('- ')]
+    ok = not removed and added == want[sig]
+    bad += not ok
+    print(f'L: {sig}: vs live body {"+" + str(len(added))} lines, -{len(removed)} lines ->', 'only the guard lines (CRLF kept)' if ok else 'FAIL ' + repr(diff))
+sys.exit(1 if bad else 0)
+PY
 
 # ---- C/D: rollback == live, round trip
 mkdb c; ap c $M; ap c $RB; ap c $RB

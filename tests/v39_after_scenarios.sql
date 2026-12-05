@@ -123,6 +123,9 @@ select pg_temp.chk('claim: create_participant_claim for seat Zed', length(:'ztok
 select pg_temp.chk('favorites: set / toggle / get', (public.set_my_favorites(array['catan','nertz'])->>'ok') is not null and public.toggle_favorite('flip7') is not null and public.get_my_favorites() is not null);
 select pg_temp.chk('record_game_play works signed in (guarded body)', (public.record_game_play('catan', 'standard', 3)->>'ok')::boolean);
 select pg_temp.chk('get_variation_popularity works signed in (guarded body)', (select count(*) >= 1 from public.get_variation_popularity('catan')));
+select pg_temp.chk('submit_game_request works signed in (live body + guard)', (public.submit_game_request('Signed In Game', 'example.com/game', null)->>'ok')::boolean);
+select pg_temp.chk('publish_custom_variation works signed in (live body + guard)', (public.publish_custom_variation('catan', 'Una House Rules', 'tag', '[]'::jsonb, '{}'::jsonb, null)->>'ok')::boolean);
+select pg_temp.chk('list_community_variations works signed in (live body + guard) and returns the published variation', (select count(*) >= 1 from public.list_community_variations('catan') where name = 'Una House Rules'));
 select pg_temp.chk('community_variations: authenticated still reads (policy now authenticated only)', (select count(*) >= 0 from public.community_variations));
 select pg_temp.as_user(:TRES, 'tres40@example.com');
 select pg_temp.chk('claim: Tres previews the claim signed in (guarded body)', (public.preview_participant_claim(:'ztok')->>'ok')::boolean);
@@ -134,6 +137,18 @@ reset role;
 select pg_temp.as_user(null, null);
 select pg_temp.chk('guard: a caller with EXECUTE but no signed-in user gets not_signed_in from record_game_play / preview_participant_claim',
   public.record_game_play('catan', 'standard', 2)->>'error' = 'not_signed_in' and public.preview_participant_claim('x')->>'error' = 'not_signed_in');
+select pg_temp.chk('guard: no signed-in user -> submit_game_request / publish_custom_variation return not_signed_in and write nothing',
+  public.submit_game_request('Nobody Game', null, null)->>'error' = 'not_signed_in'
+  and public.publish_custom_variation('catan', 'Nobody Rules')->>'error' = 'not_signed_in'
+  and not exists (select 1 from public.game_requests where game_name = 'Nobody Game') and not exists (select 1 from public.community_variations where name = 'Nobody Rules'));
+select pg_temp.chk('guard: no signed-in user -> list_community_variations returns no rows (get_variation_popularity style)',
+  (select count(*) = 0 from public.list_community_variations('catan')) and exists (select 1 from public.community_variations where name = 'Una House Rules'));
+select pg_temp.as_user(null, null);
+set role anon;
+select pg_temp.expect_err('anon submit_game_request -> 42501', $q$select public.submit_game_request('x', null, null)$q$, '42501', 'permission denied for function%');
+select pg_temp.expect_err('anon publish_custom_variation -> 42501', $q$select public.publish_custom_variation('catan', 'xx')$q$, '42501', 'permission denied for function%');
+select pg_temp.expect_err('anon list_community_variations -> 42501', $q$select * from public.list_community_variations(null)$q$, '42501', 'permission denied for function%');
+reset role;
 
 -- 6. score_history: owner-only now
 select pg_temp.as_user(:UNA, 'una40@example.com');
