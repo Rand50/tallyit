@@ -100,6 +100,19 @@ const SB = 'sb-lezfdnqqfejqyxqwlcfg-auth-token';
       await ctx.close();
     }
     {
+      // Rand 2026-12-05 1:38 PM: sign-in is required, so local game data alone (no session) still shows the landing page
+      const snap = JSON.stringify([{ id: 's1', updatedAt: new Date().toISOString(), snapshot: { type: 'catan', players: [{ name: 'Rand', score: 3 }], rounds: [] } }]);
+      const cache = JSON.stringify({ userId: null, players: ['Rand'], history: [{ id: 'h1', type: 'hearts', players: [] }], pendingSync: false });
+      const { ctx, P } = await ctxFor(b, vp, { fn: ([s, c]) => { localStorage.setItem('tallyit_active_sessions_v1', s); localStorage.setItem('gst_cache', c); }, arg: [snap, cache] });
+      await P.goto(base + '/', { waitUntil: 'networkidle' }); check('local games but no session: landing page, no redirect', new URL(P.url()).pathname === '/' && await P.isVisible('#ps-open'), P.url());
+      await ctx.close();
+    }
+    {
+      const { ctx, P } = await ctxFor(b, vp); await P.goto(base + '/', { waitUntil: 'networkidle' });
+      check('first-time visitor (empty storage) sees the landing page', new URL(P.url()).pathname === '/' && await P.isVisible('#ps-open'));
+      await ctx.close();
+    }
+    {
       const { ctx, P } = await ctxFor(b, vp, { fn: () => Object.defineProperty(navigator, 'standalone', { get: () => true }), arg: null });
       await P.goto(base + '/', { waitUntil: 'networkidle' }); check('old Home Screen install launching at the root goes to the app', new URL(P.url()).pathname === '/game_tracker.html', P.url());
       await ctx.close();
@@ -128,6 +141,8 @@ const SB = 'sb-lezfdnqqfejqyxqwlcfg-auth-token';
         const fw = await P.evaluate(() => [...document.querySelectorAll('.ps-btn')].map((e) => Math.round(e.getBoundingClientRect().width / innerWidth * 100)));
         check(N(`${name} no full-width slab buttons`), fw.every((p) => p < 70), fw);
         check(N(`${name} no page errors`), errs.length === 0, errs);
+        const imgs = await P.evaluate(() => [...document.images].filter((i) => i.checkVisibility()).map((i) => { const r = i.getBoundingClientRect(); return { src: i.getAttribute('src'), nw: i.naturalWidth, nh: i.naturalHeight, w: r.width, h: r.height }; }));
+        check(N(`${name} every image is at least 3x its rendered size (sharp at iPhone 3x)`), imgs.length > 0 && imgs.every((i) => i.nw >= 3 * i.w && i.nh >= 3 * i.h), imgs);
         await shot(P, v, name); await ctx.close();
       }
       {
