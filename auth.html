@@ -269,14 +269,69 @@
     return 'https://tallyit.fun/game_tracker.html';
   })();
 
+  // Auth gate: any 401 from a data call (REST / Storage / Functions) with a user token re-checks the session and,
+  // when the server says it is gone, signs out locally. See onDataUnauthorized().
+  const nativeFetch = window.fetch.bind(window);
+  function bearerOf(input, init) {
+    try {
+      const h = (init && init.headers) || (input && input.headers) || null;
+      if (!h) return '';
+      if (typeof h.get === 'function') return h.get('Authorization') || h.get('authorization') || '';
+      if (Array.isArray(h)) { const e = h.find((x) => String(x[0]).toLowerCase() === 'authorization'); return e ? String(e[1]) : ''; }
+      return h.Authorization || h.authorization || '';
+    } catch (_) { return ''; }
+  }
+  function gatedFetch(input, init) {
+    return nativeFetch(input, init).then((res) => {
+      try {
+        const url = typeof input === 'string' ? input : (input && input.url) || '';
+        const bearer = bearerOf(input, init);
+        if (res && res.status === 401 && /\/(rest|storage|functions|graphql)\/v1\//.test(url) && bearer && bearer !== 'Bearer ' + SUPABASE_ANON_KEY) onDataUnauthorized();
+      } catch (_) {}
+      return res;
+    });
+  }
+
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: {
       persistSession: true,
       autoRefreshToken: true,
       detectSessionInUrl: true
-    }
+    },
+    global: { fetch: gatedFetch }
   });
   window.sb = sb;
+  const GATE = () => window.TallyItAuthGate || null;
+  const VERIFY_BUDGET_MS = 6000;
+  const MSG_OFFLINE = "You're offline. Connect to the internet to sign in.";
+  const MSG_CANT_CHECK = "We couldn't check your sign-in. Check your connection, then sign in again.";
+  const MSG_ENDED = 'Your sign-in has ended. Sign in again to keep playing.';
+  const MSG_CHECKING = 'Checking your sign-in…';
+  let gen = 0;            // bumps on every admit / sign-out so a stale check never opens the app
+  let shownUserId = null; // user whose app is on screen
+  let gateMode = null;    // 'online' (server verified this load) | 'grace' (offline, verified on this device in the last 30 days)
+  let checkingTimer = null;
+  // Scoring's engine-side view guard (scoring/auth-guard): window.TallyAuthGuard.setVerified(bool). Optional: a no-op until it lands.
+  // Scoring's view guard (v3/auth_guard/CONTRACT.md). true only after getUser() confirmed the session, or for an offline-grace
+  // session the server verified on this device before; false on sign-out, an invalid token, or an account switch.
+  let guardWant = false, guardSelf = false, guardBound = false;
+  function guardSet(v) {
+    guardWant = !!v;
+    try {
+      const G = window.TallyAuthGuard;
+      if (G && typeof G.setVerified === 'function') { guardSelf = true; try { G.setVerified(guardWant); } finally { guardSelf = false; } }
+    } catch (_) {}
+  }
+  // Keep our state in line with the guard: if anything else drops the flag (engine sign-out reset), the shown user is gone,
+  // so the next auth event is verified again instead of being treated as a no-op.
+  function guardBind() {
+    if (guardBound) return;
+    const G = window.TallyAuthGuard;
+    if (!G || typeof G.onChange !== 'function') return;
+    guardBound = true;
+    G.onChange((on) => { if (!guardSelf && !on && shownUserId) { shownUserId = null; gateMode = null; } });
+    if (G.isVerified() !== guardWant) guardSet(guardWant);
+  }
 
   let currentUser = null;
   let readyUserId = null;
@@ -429,6 +484,10 @@
       }
     } else {
       const shouldNotifySignedOut = wasSignedIn || eventName === 'SIGNED_OUT';
+      shownUserId = null;
+      gateMode = null;
+      guardSet(false);
+      if (GATE()) GATE().signedOut();
       currentUser = null;
       readyUserId = null;
       wasSignedIn = false;
@@ -493,12 +552,157 @@
   }
 
   async function signOut() {
+    gen++;
+    if (GATE()) GATE().clearVerified();
     try {
-      await sb.auth.signOut();
+      const r = await withTimeout(sb.auth.signOut(), 4000);
+      if (r === TIMEOUT || (r && r.error)) await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000);
     } catch (err) {
       console.error('signOut error:', err);
+      try { await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000); } catch (_) {}
     }
     applySession(null, 'SIGNED_OUT');
+  }
+
+  // ---------------- Auth gate: verify with the server before any app view ----------------
+  const TIMEOUT = { timeout: true };
+  function withTimeout(p, ms) {
+    let t;
+    return Promise.race([Promise.resolve(p), new Promise((r) => { t = setTimeout(() => r(TIMEOUT), Math.max(0, ms)); })]).finally(() => clearTimeout(t));
+  }
+  const isOffline = () => { try { return window.navigator && window.navigator.onLine === false; } catch (_) { return false; } };
+  // 'invalid' = the server answered and the session is not good; 'network' = we could not reach a verdict.
+  function classify(error) {
+    if (!error) return 'ok';
+    const st = Number(error.status) || 0, name = String(error.name || ''), msg = String(error.message || '');
+    if (name === 'AuthSessionMissingError' || name === 'AuthInvalidJwtError' || name === 'AuthInvalidTokenResponseError') return 'invalid';
+    if (name === 'AuthRetryableFetchError' || st === 0 || st === 408 || st === 429 || st >= 500) return /session.*missing/i.test(msg) ? 'invalid' : 'network';
+    if (st >= 400) return 'invalid';
+    return /fetch|network|load failed|timed? ?out|offline/i.test(msg) ? 'network' : 'invalid';
+  }
+  function readStoredSession() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-[a-z0-9]+-auth-token$/.test(k)) { const v = JSON.parse(localStorage.getItem(k) || 'null'); if (v && v.user && v.user.id) return v; }
+      }
+    } catch (_) {}
+    return null;
+  }
+  function stopChecking() { if (checkingTimer) { clearTimeout(checkingTimer); checkingTimer = null; } }
+  // Never a blank screen: if the check takes more than a moment, the sign-in card shows "Checking your sign-in…".
+  function startChecking() {
+    stopChecking();
+    checkingTimer = setTimeout(() => {
+      checkingTimer = null;
+      if (shownUserId) return;
+      showSignedOutUI(); setBusy(true); setMsg(MSG_CHECKING, 'notice');
+    }, 700);
+  }
+  function showCard(msg, tone) {
+    stopChecking();
+    shownUserId = null; gateMode = null;
+    guardSet(false);
+    if (GATE()) GATE().signedOut();
+    setBusy(false);
+    showSignedOutUI();
+    setMsg(msg || '', msg ? (tone || 'notice') : '');
+  }
+  async function verifyWithServer(session, deadline) {
+    if (isOffline()) return 'network';
+    let r;
+    try { r = await withTimeout(sb.auth.getUser(), deadline - Date.now()); } catch (e) { return classify(e); }
+    if (r === TIMEOUT) return 'network';
+    const { data, error } = r || {};
+    if (error) return classify(error);
+    if (!data || !data.user) return 'invalid';
+    if (session && session.user && data.user.id !== session.user.id) return 'invalid';
+    return 'ok';
+  }
+  async function endSession(msg) {
+    gen++;
+    if (GATE()) GATE().clearVerified();
+    try { await withTimeout(sb.auth.signOut({ scope: 'local' }), 2000); } catch (_) {}
+    applySession(null, 'SIGNED_OUT');
+    showCard(msg, 'notice');
+  }
+  // Offline / no verdict: open the app only for a session the server verified on this device in the last 30 days.
+  function tryGrace(session, myGen) {
+    const uid = session && session.user && session.user.id;
+    if (uid && GATE() && GATE().withinGrace(uid)) { gateMode = 'grace'; return enterApp(session, 'OFFLINE_GRACE', myGen); }
+    showCard(isOffline() ? MSG_OFFLINE : MSG_CANT_CHECK, 'notice');
+    return null;
+  }
+  async function admit(session, eventName, deadline) {
+    const myGen = ++gen;
+    deadline = deadline || (Date.now() + VERIFY_BUDGET_MS);
+    if (!shownUserId) startChecking();
+    const verdict = await verifyWithServer(session, deadline);
+    if (myGen !== gen) return;
+    if (verdict === 'ok') {
+      if (GATE()) GATE().markVerified(session.user.id);
+      gateMode = 'online';
+      return enterApp(session, eventName, myGen);
+    }
+    if (verdict === 'invalid') return endSession(MSG_ENDED);
+    return tryGrace(session, myGen);
+  }
+  // Local games move to the signed-in owner (another account's stay hidden), the Keep-games card runs once, then the app opens.
+  async function enterApp(session, eventName, myGen) {
+    stopChecking();
+    const uid = session.user.id;
+    if (shownUserId === uid) { currentUser = session.user; return; }
+    if (shownUserId && shownUserId !== uid) { shownUserId = null; guardSet(false); } // account switch: close the old account's views first
+    const g = GATE();
+    if (g) {
+      const prep = g.prepareOwner(uid);
+      if (prep && prep.legacy) {
+        const { loginView, appShell } = getEls();
+        if (appShell) { appShell.hidden = true; appShell.classList.add('auth-hidden', 'hidden'); appShell.style.setProperty('display', 'none', 'important'); }
+        if (loginView) { loginView.hidden = true; loginView.classList.add('auth-hidden'); loginView.style.setProperty('display', 'none', 'important'); }
+        const choice = await g.askKeep(prep.legacy);
+        if (myGen !== gen) return;
+        if (choice === 'keep') g.keepLegacy(uid);
+        else if (choice === 'dismiss') g.dismissLegacy(uid);
+        else return;
+      }
+    }
+    if (myGen !== gen) return;
+    shownUserId = uid;
+    guardSet(true);
+    applySession(session, eventName);
+  }
+  // A data call came back 401 while signed in: ask the server once; sign out locally only if it confirms.
+  let unauthCheck = null;
+  function onDataUnauthorized() {
+    if (!shownUserId || unauthCheck) return;
+    const uid = shownUserId;
+    unauthCheck = (async () => {
+      await new Promise((r) => setTimeout(r, 0));
+      const verdict = await verifyWithServer({ user: { id: uid } }, Date.now() + VERIFY_BUDGET_MS);
+      if (verdict === 'invalid' && shownUserId === uid) await endSession(MSG_ENDED);
+    })().finally(() => { setTimeout(() => { unauthCheck = null; }, 3000); });
+  }
+  async function runGate() {
+    const deadline = Date.now() + VERIFY_BUDGET_MS;
+    if (isOffline()) { // getSession() can hang offline (expired token refresh retries); decide from storage now
+      const stored = readStoredSession();
+      if (stored) return tryGrace(stored, ++gen);
+      return showCard(MSG_OFFLINE, 'notice');
+    }
+    startChecking();
+    let r;
+    try { r = await withTimeout(sb.auth.getSession(), deadline - Date.now()); } catch (e) { r = { data: { session: null }, error: e }; }
+    if (r === TIMEOUT) { const stored = readStoredSession(); return stored ? tryGrace(stored, ++gen) : showCard(MSG_CANT_CHECK, 'notice'); }
+    const { data, error } = r || {};
+    const session = data && data.session;
+    if (error) {
+      if (classify(error) === 'invalid') return endSession(MSG_ENDED);
+      const stored = readStoredSession();
+      return stored ? tryGrace(stored, ++gen) : showCard(MSG_CANT_CHECK, 'notice');
+    }
+    if (!session) { stopChecking(); applySession(null, 'INITIAL_SESSION'); return null; }
+    return admit(session, 'INITIAL_SESSION', deadline);
   }
 
   async function getUser() {
@@ -544,6 +748,7 @@
   }
 
   async function initAuth() {
+    guardBind();
     persistPendingFriendInviteFromUrl();
     hideBothInitially();
     bindEvents();
@@ -559,29 +764,35 @@
       }
     })();
 
+    // Auth gate: no event opens the app on its own. INITIAL_SESSION is handled by runGate(); a session read from storage
+    // (SIGNED_IN on recovery) is verified with the server first; TOKEN_REFRESHED is a server answer, so it counts as verified.
     sb.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT') {
-        applySession(null, 'SIGNED_OUT');
-      } else if (session) {
-        applySession(session, event);
-      }
+      setTimeout(() => { // never call Supabase inside the callback (auth lock)
+        if (event === 'SIGNED_OUT') { gen++; stopChecking(); applySession(null, 'SIGNED_OUT'); return; }
+        if (!session || !session.user || event === 'INITIAL_SESSION') return;
+        const uid = session.user.id;
+        if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+          if (GATE()) GATE().markVerified(uid);
+          if (shownUserId === uid) { gateMode = 'online'; currentUser = session.user; return; }
+        }
+        if (shownUserId === uid && gateMode === 'online') { currentUser = session.user; return; }
+        admit(session, event);
+      }, 0);
+    });
+    // Back online: re-check (a grace session gets verified; a card that said "offline" gets a fresh start).
+    window.addEventListener('online', () => {
+      if (gateMode === 'grace' && shownUserId) { const uid = shownUserId; verifyWithServer({ user: { id: uid } }, Date.now() + VERIFY_BUDGET_MS).then((v) => { if (v === 'ok') { gateMode = 'online'; if (GATE()) GATE().markVerified(uid); } else if (v === 'invalid' && shownUserId === uid) endSession(MSG_ENDED); }); }
+      else if (!shownUserId) { const m = getEls().msgEl; if (m && (m.textContent === MSG_OFFLINE || m.textContent === MSG_CANT_CHECK)) { setMsg('', ''); runGate(); } }
     });
 
     try {
-      const { data: { session }, error } = await sb.auth.getSession();
-      if (error) {
-        applySession(null, 'INIT_ERROR');
-        setMsg(error.message || 'Unable to verify session.', 'error');
-        return;
-      }
-      applySession(session, 'INITIAL_SESSION');
-      if (!session && urlError) {
+      await runGate();
+      if (!shownUserId && urlError) {
         readAndCleanAuthUrlParams();
         setMsg(urlError, 'error');
       }
     } catch (err) {
-      applySession(null, 'INIT_ERROR');
-      setMsg((err && err.message) || 'Unable to verify session.', 'error');
+      showCard((err && err.message) || MSG_CANT_CHECK, 'error');
     }
   }
 

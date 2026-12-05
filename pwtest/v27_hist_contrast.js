@@ -59,6 +59,8 @@ const HIST = GAMES.map((g, i) => ({
         async rpc() { return { data: { ok: true, favorites: [] } }; }
       };
       if (window.TallyItV26Backend && window.TallyItV26Backend.clearCache) window.TallyItV26Backend.clearCache();
+      // Test harness opt-in to the sign-in guard (same as pwtest/mock-*.js): this stub never runs the auth gate.
+      if (window.TallyAuthGuard && window.TallyAuthGuard.setVerified) window.TallyAuthGuard.setVerified(true);
     });
     await sleep(400);
     await p.evaluate(() => window.showView('history')); await sleep(500);

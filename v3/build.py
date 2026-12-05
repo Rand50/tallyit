@@ -784,3 +784,27 @@ assert 'game_tracker.html' in _ps_index and 'l.search || l.hash' in _ps_index an
 assert not _emoji.search(_ps_index), 'emoji in index.html'
 (D/'index.html').write_text(_ps_index)
 print('public page ok index.html', len(_ps_index))
+
+# ---- Auth gate (UI, Dec 5 2026; Rand: no one sees or uses the app unless signed in). window.TallyItAuthGate: local game
+# ownership per account + offline-grace marker. Loads before every app script so multi_session.js sees the owner from the start.
+# The verify-before-app flow itself lives in auth.html (inlined above as the Auth script). ----
+_ag_js = (V/'auth_gate.js').read_text(); assert 'global.TallyItAuthGate' in _ag_js
+_ag_css = (V/'auth_gate.css').read_text()
+for _n, _t in [('css', _ag_css), ('js', _ag_js)]:
+    assert not _emoji.search(_t), 'emoji in auth gate ' + _n
+_ag_css_nc = re.sub(r'/\*.*?\*/', '', _ag_css, flags=re.S)
+if re.search(r'theme-|backdrop-filter|blur\(', _ag_css_nc): raise SystemExit('auth_gate.css must stay neutral: no theme-*, no blur')
+for _part in re.findall(r'(?:^|})\s*([^{}@]+)\{', _ag_css_nc):
+    for _sel in _part.split(','):
+        _sel = _sel.strip()
+        if _sel and not (_sel.startswith('#ag-keep') or _sel.startswith('#login-msg')): raise SystemExit('auth_gate.css unscoped: ' + _sel)
+html = (D/'game_tracker.html').read_text()
+_cdn = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
+assert html.count(_cdn) == 1 and 'global: { fetch: gatedFetch }' in html and 'async function runGate()' in html
+if 'id="auth-gate"' not in html:
+    html = html.replace('</head>', '<style id="auth-gate-css">\n' + _ag_css + '\n</style>\n</head>', 1)
+    html = html.replace(_cdn, '<script id="auth-gate">\n' + _ag_js + '\n</script>\n' + _cdn, 1)
+assert html.count('id="auth-gate"') == 1 and html.count('id="auth-gate-css"') == 1
+assert html.index('id="auth-gate"') < html.index('id="v21-sessions"')
+(D/'game_tracker.html').write_text(html)
+print('auth gate ok', len(html))
