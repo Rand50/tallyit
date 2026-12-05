@@ -1,0 +1,290 @@
+/* Aeon's End round 2: shared structure + animation layer. Scoped to body.theme-aeonsend (score) and #setup-screen.setup-theme-aeonsend (setup).
+   Animations use transform and opacity only, run a fixed number of times (nothing loops forever), and are all off under prefers-reduced-motion. */
+body.theme-aeonsend .app-header, body.theme-aeonsend #generic-board, body.theme-aeonsend #flip7-board, body.theme-aeonsend #carc-board, body.theme-aeonsend #nz-shell, body.theme-aeonsend #rk-shell, body.theme-aeonsend #sw-shell, body.theme-aeonsend #ht-shell, body.theme-aeonsend #oh-shell, body.theme-aeonsend #qw-shell, body.theme-aeonsend #sp-shell, body.theme-aeonsend #catan-board { display: none !important; }
+body.theme-aeonsend { background: var(--ae-page); }
+body.theme-aeonsend #ae-board { position: relative; display: block; width: 100%; max-width: var(--tt-col, 560px); margin: 0 auto; box-sizing: border-box;
+  padding: calc(4px + var(--tt-sat-c)) 14px calc(112px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
+body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { box-sizing: border-box; }
+body.theme-aeonsend #ae-board h1, body.theme-aeonsend #ae-board h2, body.theme-aeonsend #ae-board h3, body.theme-aeonsend #ae-board p, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) p { margin: 0; }
+body.theme-aeonsend #ae-board button, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button { font-family: inherit; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+body.theme-aeonsend #ae-board .ae-ico, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+body.theme-aeonsend #ae-board button:focus-visible, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button:focus-visible { outline: 2px solid var(--ae-ink); outline-offset: 2px; }
+
+/* background art: full-bleed, fixed, behind everything (edge to edge incl. status bar; no band) */
+body.theme-aeonsend #ae-board .ae-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--ae-bg-scrim), var(--ae-bg-img) center / cover no-repeat, var(--ae-page); }
+body.theme-aeonsend #ae-board > section, body.theme-aeonsend #ae-board > p { position: relative; z-index: 1; }
+body.theme-aeonsend #ae-board > .ae-fx { position: fixed; inset: 0; z-index: 0; }
+
+/* hero: nemesis portrait */
+body.theme-aeonsend #ae-board .ae-hero { height: 164px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 12px 10px; }
+body.theme-aeonsend #ae-board .ae-art { position: absolute; inset: 0; z-index: -3; }
+body.theme-aeonsend #ae-board .ae-portrait { width: 100%; height: 100%; object-fit: cover; object-position: var(--nem-pos); display: block; transform-origin: 50% 40%; }
+body.theme-aeonsend #ae-board .ae-scrim { position: absolute; inset: 0; z-index: -2; background: var(--ae-hero-scrim); }
+body.theme-aeonsend #ae-board .ae-hero .ae-fx { position: absolute; inset: 0; z-index: -1; }
+body.theme-aeonsend #ae-board .ae-flash { position: absolute; inset: 0; z-index: -1; background: var(--nem); opacity: 0; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-burst { position: absolute; left: 50%; top: 40%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 6px solid var(--ae-gold); opacity: 0; transform: scale(.3); pointer-events: none; z-index: -1; }
+body.theme-aeonsend #ae-board .ae-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-nem-name { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); color: var(--ae-hero-ink); margin-top: 2px; }
+body.theme-aeonsend #ae-board .ae-hp { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; color: var(--ae-hero-ink); }
+body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 48px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
+body.theme-aeonsend #ae-board .ae-hp-of { font-size: 16px; font-weight: 600; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-ctr { text-align: right; }
+body.theme-aeonsend #ae-board .ae-ctr p { display: flex; flex-direction: column; font-size: 12px; line-height: 1.25; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-ctr p b { font-size: 14px; color: var(--ae-hero-ink); }
+body.theme-aeonsend #ae-board .ae-ctr-row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
+body.theme-aeonsend #ae-board .ae-ctr-n { min-width: 30px; text-align: center; font: var(--ae-num-w) 24px/1 var(--ae-num); color: var(--ae-hero-ink); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 4px 0 8px; }
+body.theme-aeonsend #ae-board .ae-hpbar b { display: block; height: 100%; background: var(--nem); transform-origin: 0 50%; transition: transform 300ms ease-out; }
+body.theme-aeonsend #ae-board .ae-steps { display: flex; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-b { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 10px; }
+body.theme-aeonsend #ae-board .ae-steps .ae-b { flex: 1 1 0; }
+body.theme-aeonsend #ae-board .ae-b.is-n { color: var(--ae-hit-ink); border-color: var(--ae-hit-line); }
+body.theme-aeonsend #ae-board .ae-b.is-q { color: var(--ae-mut); }
+body.theme-aeonsend #ae-board .ae-b-ic { padding: 0; width: 44px; }
+body.theme-aeonsend #ae-board .ae-hero .ae-b { background: var(--ae-btn-hero); }
+body.theme-aeonsend #ae-board.is-win .ae-steps, body.theme-aeonsend #ae-board.is-lose .ae-steps { display: none; }
+body.theme-aeonsend #ae-board .ae-banner { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--ae-surf); border: 2px solid var(--ae-gold); color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-banner.ae-lose { border-color: var(--ae-danger); color: var(--ae-danger); }
+
+/* gravehold */
+body.theme-aeonsend #ae-board .ae-gh { margin-top: 8px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
+body.theme-aeonsend #ae-board .ae-gh-art { position: absolute; inset: 0; z-index: -2; background: var(--ae-gh-art); opacity: var(--ae-gh-art-o, 1); }
+body.theme-aeonsend #ae-board .ae-crack { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-crack svg { width: 100%; height: 100%; fill: none; stroke: var(--ae-danger); stroke-width: 2; }
+body.theme-aeonsend #ae-board .ae-gh-l { display: flex; align-items: center; gap: 6px; font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-gh-n { margin-left: auto; display: flex; align-items: baseline; gap: 4px; }
+body.theme-aeonsend #ae-board .ae-gh-n b { font: var(--ae-num-w) 28px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; }
+body.theme-aeonsend #ae-board .ae-gh-n span { font-size: 14px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-gh-steps { display: flex; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-gh-steps .ae-b { width: 52px; }
+body.theme-aeonsend #ae-board .ae-b.is-g { color: var(--ae-ink); }
+
+/* turn order */
+body.theme-aeonsend #ae-board .ae-turn { margin-top: 8px; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-tl { display: flex; flex-direction: column; line-height: 1.1; }
+body.theme-aeonsend #ae-board .ae-tl span { font-size: 12px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-tl b { font: var(--ae-num-w) 22px/1.1 var(--ae-num); }
+body.theme-aeonsend #ae-board .ae-chips { margin-left: auto; display: flex; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-chip { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-chip.is-on { background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
+body.theme-aeonsend #ae-board .ae-chip.is-nem.is-on { background: var(--nem); border-color: var(--nem); color: #14100c; }
+body.theme-aeonsend #ae-board .ae-tcard { min-width: 96px; padding: 4px 10px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
+body.theme-aeonsend #ae-board .ae-tcard.is-nem { background: var(--nem); color: #14100c; }
+body.theme-aeonsend #ae-board .tc-k, body.theme-aeonsend #ae-board .tc-s { font-size: 12px; font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-tcard b { font-size: 16px; }
+body.theme-aeonsend #ae-board .ae-tdeck { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-tslots { display: flex; gap: 3px; }
+body.theme-aeonsend #ae-board .ae-tslots i { width: 12px; height: 16px; border-radius: 3px; background: var(--ae-acc); }
+body.theme-aeonsend #ae-board .ae-tslots i.used { background: transparent; border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-draw { margin-left: auto; }
+
+/* mages */
+body.theme-aeonsend #ae-board .ae-mages { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-mage { padding: 6px 6px 6px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mage.is-now { border-color: var(--ae-acc); }
+body.theme-aeonsend #ae-board .ae-m1, body.theme-aeonsend #ae-board .ae-m2 { display: flex; align-items: center; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-m2 { margin-top: 4px; justify-content: space-between; }
+body.theme-aeonsend #ae-board .ae-av { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mn { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+body.theme-aeonsend #ae-board .ae-mn b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-mn span { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-life { display: flex; align-items: center; }
+body.theme-aeonsend #ae-board .ae-life output { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; color: var(--ae-life); }
+body.theme-aeonsend #ae-board .ae-life output b { font: var(--ae-num-w) 22px/1 var(--ae-num); color: var(--ae-ink); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-mage.is-ex { opacity: .72; }
+body.theme-aeonsend #ae-board .ae-brs { display: flex; gap: 2px; }
+body.theme-aeonsend #ae-board .ae-br { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: inline-block; color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-br svg, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-br svg { width: 100%; height: 100%; display: block; overflow: visible; }
+body.theme-aeonsend .ae-br .br-shut, #setup-screen.setup-theme-aeonsend .ae-br .br-shut { fill: var(--ae-br-shut); stroke: var(--ae-br-line); stroke-width: 1.75; }
+body.theme-aeonsend .ae-br .br-q, #setup-screen.setup-theme-aeonsend .ae-br .br-q { transform-origin: 22px 22px; transition: transform 320ms ease-out; }
+body.theme-aeonsend .ae-br .br-q path, #setup-screen.setup-theme-aeonsend .ae-br .br-q path { fill: var(--ae-br-q); }
+body.theme-aeonsend .ae-br .br-n, #setup-screen.setup-theme-aeonsend .ae-br .br-n { font: 700 12px/1 var(--ae-body, system-ui); text-anchor: middle; fill: var(--ae-br-n); }
+body.theme-aeonsend .ae-br.is-open .br-n, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-n { fill: var(--ae-br-open-n); }
+body.theme-aeonsend .ae-br .br-open, #setup-screen.setup-theme-aeonsend .ae-br .br-open { fill: var(--ae-br-open-fill); stroke: var(--ae-gold); stroke-width: 3; }
+body.theme-aeonsend .ae-br .br-core, #setup-screen.setup-theme-aeonsend .ae-br .br-core { fill: var(--ae-gold); opacity: .28; }
+body.theme-aeonsend .ae-br .br-halo, #setup-screen.setup-theme-aeonsend .ae-br .br-halo { fill: none; stroke: var(--ae-gold); stroke-width: 1.75; opacity: .45; transform-origin: 22px 22px; }
+body.theme-aeonsend .ae-br .br-spin, #setup-screen.setup-theme-aeonsend .ae-br .br-spin { transform-origin: 22px 22px; }
+body.theme-aeonsend .ae-br .br-dash, #setup-screen.setup-theme-aeonsend .ae-br .br-dash { fill: none; stroke: var(--ae-gold); stroke-width: 1.75; stroke-dasharray: 3 6; opacity: .8; }
+body.theme-aeonsend .ae-br .br-des, #setup-screen.setup-theme-aeonsend .ae-br .br-des { fill: none; stroke: var(--ae-br-line); stroke-width: 1.75; stroke-dasharray: 2 3; }
+body.theme-aeonsend .ae-br .br-x, #setup-screen.setup-theme-aeonsend .ae-br .br-x { stroke: var(--ae-danger); stroke-width: 1.75; }
+body.theme-aeonsend .ae-br .br-none, #setup-screen.setup-theme-aeonsend .ae-br .br-none { fill: none; stroke: var(--ae-br-line); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .6; }
+body.theme-aeonsend #ae-board .ae-ch { display: flex; align-items: center; gap: 4px; }
+body.theme-aeonsend .ae-pips, #setup-screen.setup-theme-aeonsend .ae-pips { display: flex; gap: 3px; }
+body.theme-aeonsend .ae-pips i, #setup-screen.setup-theme-aeonsend .ae-pips i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ae-gold); background: transparent; }
+body.theme-aeonsend .ae-pips i.on, #setup-screen.setup-theme-aeonsend .ae-pips i.on { background: var(--ae-gold); }
+body.theme-aeonsend #ae-board .ae-b-use { background: var(--ae-gold); border-color: var(--ae-gold); color: var(--ae-gold-ink); padding: 0 12px; }
+
+/* result */
+
+/* ---------- particles (ambient effect per nemesis) ---------- */
+body.theme-aeonsend #ae-board .ae-fx { overflow: hidden; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-p { position: absolute; border-radius: 50%; background: var(--nem); opacity: 0; animation: ae-rise var(--d) linear var(--dl) 3 both; }
+body.theme-aeonsend #ae-board .fx-mist .ae-p { border-radius: 50%; width: 18px !important; height: 18px !important; background: var(--nem); }
+body.theme-aeonsend #ae-board .fx-star .ae-p { border-radius: 1px; animation-name: ae-twinkle; }
+body.theme-aeonsend #ae-board .fx-spore .ae-p { animation-name: ae-crawl; border-radius: 2px; }
+@keyframes ae-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 20% { opacity: .85; } 100% { opacity: 0; transform: translate3d(12px, -150px, 0); } }
+@keyframes ae-twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.3); } }
+@keyframes ae-crawl { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 30% { opacity: .8; } 100% { opacity: 0; transform: translate3d(-30px, -40px, 0); } }
+body.theme-aeonsend #ae-board .fx-mist .ae-p { animation-name: ae-drift; }
+@keyframes ae-drift { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); } 40% { opacity: .22; } 100% { opacity: 0; transform: translate3d(40px, -60px, 0) scale(1.6); } }
+
+/* ---------- breaches ---------- */
+body.theme-aeonsend .ae-br.is-open .br-spin, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-spin { animation: ae-spin 14s linear 2; }
+body.theme-aeonsend .ae-br.is-open .br-halo, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-halo { animation: ae-glow 2.8s ease-in-out 4; }
+@keyframes ae-spin { to { transform: rotate(360deg); } }
+@keyframes ae-glow { 0%, 100% { opacity: .25; transform: scale(.94); } 50% { opacity: .8; transform: scale(1.04); } }
+body.theme-aeonsend .ae-br.is-focus svg, #setup-screen.setup-theme-aeonsend .ae-br.is-focus svg { animation: ae-nudge 320ms ease-out; }
+@keyframes ae-nudge { 50% { transform: scale(1.1); } }
+body.theme-aeonsend .ae-br.is-opening svg, #setup-screen.setup-theme-aeonsend .ae-br.is-opening svg { animation: ae-open 600ms ease-out both; }
+@keyframes ae-open { 0% { transform: scale(.6) rotate(-90deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+body.theme-aeonsend .ae-pips i.is-pop, #setup-screen.setup-theme-aeonsend .ae-pips i.is-pop { animation: ae-pop 360ms ease-out; }
+@keyframes ae-pop { 50% { transform: scale(1.6); } }
+body.theme-aeonsend #ae-board .ae-ch.is-ready .ae-b-use { animation: ae-ready 1.6s ease-in-out 3; }
+@keyframes ae-ready { 50% { transform: scale(1.06); } }
+
+/* ---------- hit pulse, gravehold shake ---------- */
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-flash { animation: ae-flash 480ms ease-out; }
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-hp-n { animation: ae-hpop 480ms ease-out; }
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-portrait { animation: ae-recoil 480ms ease-out; }
+@keyframes ae-flash { 0% { opacity: 0; } 20% { opacity: .42; } 100% { opacity: 0; } }
+@keyframes ae-hpop { 30% { transform: scale(1.18); } }
+@keyframes ae-recoil { 25% { transform: scale(1.05) translateX(-3px); } }
+body.theme-aeonsend #ae-board .ae-gh.is-hit { animation: ae-shake 420ms ease-out; }
+body.theme-aeonsend #ae-board .ae-gh.is-hit .ae-crack { animation: ae-crackflash 420ms ease-out; }
+@keyframes ae-shake { 15% { transform: translateX(-6px); } 35% { transform: translateX(5px); } 55% { transform: translateX(-3px); } 75% { transform: translateX(2px); } }
+@keyframes ae-crackflash { 30% { opacity: .9; } 100% { opacity: 0; } }
+
+/* ---------- turn card reveal ---------- */
+body.theme-aeonsend #ae-board .ae-tcard.is-reveal { animation: ae-flip 520ms ease-out; }
+@keyframes ae-flip { 0% { transform: perspective(400px) rotateY(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+/* ---------- victory / defeat ---------- */
+body.theme-aeonsend #ae-board.is-win .ae-burst { animation: ae-burst 1.3s ease-out both; }
+body.theme-aeonsend #ae-board.is-win .ae-portrait { opacity: .35; transform: scale(.97); transition: opacity 900ms ease-out, transform 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-win .ae-banner, body.theme-aeonsend #ae-board.is-lose .ae-banner { animation: ae-in 500ms ease-out both; }
+@keyframes ae-burst { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes ae-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+body.theme-aeonsend #ae-board.is-lose .ae-crack { opacity: 1; transition: opacity 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-lose .ae-scrim { opacity: 1; }
+body.theme-aeonsend #ae-board.is-lose .ae-art { opacity: .45; transition: opacity 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-lose .ae-gh { animation: ae-shake 520ms ease-out; }
+
+/* ---------- reduced motion: everything off, final states shown statically ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { animation: none !important; transition: none !important; }
+  body.theme-aeonsend #ae-board .ae-fx { display: none; }
+  body.theme-aeonsend #ae-board.is-win .ae-burst { opacity: 0; }
+}
+
+/* ---------- setup (inside the shared setup card; app header + sticky Start bar stay) ---------- */
+#setup-screen.setup-theme-aeonsend #v21-setup-step > :not(#v21-setup-header):not(#ae-setup):not(#ae-step1):not(#setup-players-section) { display: none !important; }
+#setup-screen.setup-theme-aeonsend #setup-players-section > h3:first-child { display: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) { color: var(--ae-ink); font-family: var(--ae-body); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ss { padding: 14px 0 4px; border-top: 1px solid var(--ae-line); margin-top: 12px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2 { display: flex; align-items: center; gap: 8px; font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-stepn { width: 24px; height: 24px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font: 700 12px/1 var(--ae-body); background: var(--ae-acc); color: var(--ae-acc-ink); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-help { font-size: 14px; color: var(--ae-mut); margin: 6px 0 10px; line-height: 1.35; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3 { font-size: 14px; font-weight: 700; color: var(--ae-ink); margin: 12px 0 8px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg { display: flex; margin-top: 10px; border: 1.5px solid var(--ae-line); border-radius: 12px; overflow: hidden; background: var(--ae-btn); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b { flex: 1 1 0; min-height: 44px; border: 0; background: transparent; color: var(--ae-ink); font-size: 16px; font-weight: 600; padding: 0 4px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-4 .ae-seg-b { font-size: 14px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b + .ae-seg-b { border-left: 1.5px solid var(--ae-line); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b.is-on { background: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat { border: 1.5px solid var(--ae-line); border-radius: 16px; background: var(--ae-surf); padding: 10px; margin-top: 8px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat.is-set { display: flex; align-items: center; gap: 10px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sav { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sp { font-size: 12px; font-weight: 700; color: var(--ae-mut); letter-spacing: .02em; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo b { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo > span:not(.ae-mini) { font-size: 12px; color: var(--ae-mut); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini { display: flex; gap: 2px; margin-top: 4px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .ae-br { width: 22px; height: 22px; display: inline-block; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .br-n { display: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-b-txt { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 700; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 4px 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); min-height: 44px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; border-radius: 8px; display: block; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard b { font-size: 12px; font-weight: 700; text-align: center; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini { justify-content: center; margin: 0; gap: 0; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini .ae-br { width: 18px; height: 18px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard.is-taken { opacity: .5; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard em { position: absolute; top: 8px; left: 8px; font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 12px; background: var(--ae-surf); color: var(--ae-ink); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ngrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard { position: relative; padding: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); text-align: left; height: 104px; isolation: isolate; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(8,6,4,.88) 78%); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; flex-direction: column; color: #f6efe4; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t b { font-size: 14px; font-weight: 700; line-height: 1.2; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t span { font-size: 12px; color: #e1d6c6; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard.is-on { border: 3px solid var(--nem); }
+
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sbanner { height: 112px; margin-top: 12px; border-radius: 12px; background: var(--ae-sbanner); border: 1.5px solid var(--ae-line); }
+
+body.theme-aeonsend #ae-board .ae-hero-txt { flex: 1; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-kicker, body.theme-aeonsend #ae-board .ae-nem-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-ctr { flex: none; }
+body.theme-aeonsend #ae-board .ae-nem-name.is-long { font-size: 16px; letter-spacing: -.01em; }
+
+/* v2: focused-this-turn marker on a closed breach (state, not decoration) */
+body.theme-aeonsend .ae-br .br-foc, #setup-screen.setup-theme-aeonsend .ae-br .br-foc { fill: none; stroke: var(--ae-acc); stroke-width: 1.75; stroke-dasharray: 4 3; }
+
+/* D1 Gravehold Siege: the city under the cave roof. Generated Gravehold painting behind everything, official card art in a carved-stone frame, lantern amber. */
+body.theme-aeonsend #ae-board, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1), #setup-screen.setup-theme-aeonsend {
+  --ae-sbanner: url(assets/aeonsend/bg_gravehold.svg) 50% 72% / cover no-repeat; --ae-page: #0e0c0a; --ae-bg-img: url(assets/aeonsend/bg_gravehold.svg);
+  --ae-bg-scrim: linear-gradient(180deg, rgba(14,12,10,.35) 0%, rgba(14,12,10,.55) 30%, rgba(14,12,10,.86) 55%, rgba(14,12,10,.9) 100%);
+  --ae-ink: #f3e9da; --ae-mut: #c9b9a2; --ae-surf: #1b1713; --ae-btn: #241e18; --ae-line: #5a4a38;
+  --ae-hero-ink: #fff6ea; --ae-hero-mut: #e7d7c0; --ae-btn-hero: #1b1713; --ae-hpbar-track: rgba(0,0,0,.55);
+  --ae-hero-scrim: linear-gradient(180deg, rgba(10,8,6,.15) 0%, rgba(10,8,6,.5) 45%, rgba(10,8,6,.92) 100%), linear-gradient(90deg, rgba(10,8,6,.7) 0%, rgba(10,8,6,0) 60%);
+  --ae-hit-ink: #ffb08a; --ae-hit-line: rgba(255,140,90,.55);
+  --ae-gold: #ffc45c; --ae-gold-ink: #1d1206; --ae-acc: #ffb347; --ae-acc-ink: #1d1206; --ae-danger: #ff8a7a; --ae-life: #ff8a7a;
+  --ae-br-shut: #2a231c; --ae-br-line: #7a6650; --ae-br-q: #e9b949; --ae-br-n: #f3e9da; --ae-br-open-fill: #3a2a12; --ae-br-open-n: #fff3d6;
+  --ae-gh-art: linear-gradient(90deg, rgba(27,23,19,.96) 0%, rgba(27,23,19,.9) 45%, rgba(27,23,19,.55) 100%), url(assets/aeonsend/bg_gravehold.svg) 50% 86% / 160% auto no-repeat;
+  --ae-disp: 'Cinzel', 'EB Garamond', Georgia, serif; --ae-disp-w: 700; --ae-num: 'Cinzel', Georgia, serif; --ae-num-w: 700;
+  --ae-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+body.theme-aeonsend #ae-board .ae-hero { border: 3px solid #6e5b44; box-shadow: inset 0 0 0 1px #2a2219; }
+body.theme-aeonsend #v262-ctl { --v262-surf: #1b1713; --v262-fg: #f3e9da; --v262-frame: rgba(255,179,71,.5); --v262-acc: #ffb347; --v262-acc-ink: #1d1206; --v262-danger: #ff8a7a; }
+#setup-screen.setup-theme-aeonsend {
+  --st-bg: #0e0c0a; --st-bg-image: linear-gradient(180deg, rgba(14,12,10,.4), rgba(14,12,10,.92) 40%), url(assets/aeonsend/bg_gravehold.svg) center top / cover no-repeat;
+  --st-card: #16120f; --st-card-border: #5a4a38; --st-surface: #1b1713; --st-surface-border: #5a4a38;
+  --st-text: #f3e9da; --st-muted: #c9b9a2; --st-accent: #ffb347; --st-accent-soft: rgba(255,179,71,.14); --st-accent-border: rgba(255,179,71,.5);
+  --st-cta-bg: #ffb347; --st-cta-text: #1d1206; --st-cta-shadow: none; --st-sticky-bg: #16120f;
+  --st-input-bg: #0e0c0a; --st-input-text: #f3e9da; --st-input-placeholder: #a8977f; --st-chip-bg: #1b1713; --st-chip-text: #f3e9da;
+  --st-font-display: 'Cinzel', Georgia, serif; --st-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+body.theme-aeonsend .bottom-nav { background: #14110e; border-top-color: #3a3026; }
+body.theme-aeonsend .bottom-nav button.active::before { background: #ffb347; }
+
+/* ---------- build additions (UI, Dec 5) ---------- */
+/* turn card is a button: tap = correct whose turn it is (RULES §3.4 manual override, secondary) */
+body.theme-aeonsend #ae-board .ae-tcard { border: 0; text-align: left; min-height: 44px; cursor: pointer; font-family: inherit; }
+body.theme-aeonsend #ae-board .ae-tcard.is-idle { background: var(--ae-btn); color: var(--ae-ink); border: 1.5px dashed var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-turn-pick { flex-wrap: wrap; padding: 6px 4px 4px 12px; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-tq { font-size: 14px; font-weight: 700; flex: 1 1 100%; }
+body.theme-aeonsend #ae-board .ae-turn-pick .ae-chips { margin-left: 0; flex-wrap: wrap; }
+body.theme-aeonsend #ae-board .ae-chip.is-nem { color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-chip.is-ghost { background: transparent; color: var(--ae-mut); }
+body.theme-aeonsend #ae-board .ae-b:disabled { opacity: .45; cursor: default; }
+body.theme-aeonsend #ae-board .ae-br[aria-disabled="true"] { cursor: default; }
+/* exhausted mage owes one destroyed breach: the live breaches get a red ring until one is tapped */
+body.theme-aeonsend #ae-board .ae-mage.is-destroy { border-color: var(--ae-danger); opacity: 1; }
+body.theme-aeonsend #ae-board .ae-mage.is-destroy .ae-mn span { color: var(--ae-danger); }
+body.theme-aeonsend #ae-board .ae-br.is-doomed svg { outline: 2px solid var(--ae-danger); outline-offset: -2px; border-radius: 50%; }
+body.theme-aeonsend #ae-board .ae-banner { margin-top: 2px; }
+/* setup additions */
+#setup-screen.setup-theme-aeonsend #ae-step1 { border-top: 0; margin-top: 0; padding-top: 0; }
+#setup-screen.setup-theme-aeonsend #ae-step1 .ae-sbanner { margin: 0 0 14px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat.is-wait { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-wait { font-size: 14px; color: var(--ae-mut); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-err { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--ae-danger); color: var(--ae-ink); font-size: 14px; font-weight: 600; background: var(--ae-surf); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard:disabled { cursor: default; }
+/* live parts re-render inside persistent art layers: the wrappers take no box of their own */
+body.theme-aeonsend #ae-board .ae-hero-ui, body.theme-aeonsend #ae-board .ae-gh-ui { display: contents; }
+body.theme-aeonsend #ae-board > .ae-turn-slot { position: relative; z-index: 1; }
+/* the life bar keeps its 6px (it shrank to 0 in the mock's 164px hero) */
+body.theme-aeonsend #ae-board .ae-hero { height: 170px; }
+body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
+/* Cinzel caps run wide: the game name fits next to Change Game at 16px instead of cutting to "Aeon's ..." */
+#setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
