@@ -148,6 +148,13 @@ function begin(type) {
     document.getElementById('new-player-name').value = n;
     global.addPlayer();
   });
+  if (type === 'aeonsend') {
+    require(path.join(ROOT, 'aeonsend_logic.js'));
+    const ids = ['core-brama', 'core-jian', 'core-kadir', 'core-lash'];
+    const mages = {};
+    (ST.getState().players || []).forEach((name, i) => { mages[name] = ids[i % ids.length]; });
+    global.AeonsEndUI = { pending() { return { mages: mages, nemesis: 'rageborne', difficulty: 'Normal' }; } };
+  }
   const game = global.startGame();
   assert.ok(game, 'start ' + type);
   assert.strictEqual(game.type, type);
@@ -379,9 +386,39 @@ t('Qwirkle Went Out opens the log sheet; Keep playing does not roll the turn bac
   assert.strictEqual(g().qw.isGameOver, true);
 });
 
+t('aeonsend start uses setup picks and refuses a missing table', () => {
+  require(path.join(ROOT, 'aeonsend_logic.js'));
+  global.selectGame('aeonsend');
+  ['Ann', 'Bo'].forEach((n) => {
+    document.getElementById('new-player-name').value = n;
+    global.addPlayer();
+  });
+  global.AeonsEndUI = { pending() { return { mages: {}, nemesis: null, difficulty: 'Normal' }; } };
+  let msg = '';
+  const prev = global.alert;
+  global.alert = (m) => { msg = String(m); };
+  assert.strictEqual(global.startGame(), null);
+  global.alert = prev;
+  assert.match(msg, /mage|nemesis/i);
+  const ids = ['core-brama', 'core-jian', 'core-kadir', 'core-lash'];
+  const mages = {};
+  (ST.getState().players || []).forEach((name, i) => { mages[name] = ids[i % ids.length]; });
+  global.AeonsEndUI = { pending() { return { mages: mages, nemesis: 'rageborne', difficulty: 'Normal' }; } };
+  global.alert = (m) => { msg = String(m); };
+  const game = global.startGame();
+  global.alert = prev;
+  if (!game) throw new Error('start failed: ' + msg);
+  assert.ok(game);
+  assert.strictEqual(game.aeonsend.mages[0].name, 'Brama');
+  assert.strictEqual(game.aeonsend.mages.length, game.players.length);
+  assert.ok(!game.aeonsend.mages.some((m) => m.name === 'Adelheim'));
+  assert.strictEqual(game.aeonsend.nemesis.name, 'Rageborne');
+  assert.strictEqual(game.phase, 'turn');
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

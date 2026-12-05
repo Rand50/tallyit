@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v38-auth-lockdown-2026-12-05">
+<meta name="score-tracker-build" content="v39-aeonsend-2026-12-05">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -13294,9 +13294,353 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 @media (prefers-reduced-motion: reduce) { #ag-keep .auth-btn { transition: none; } }
 
 </style>
+<style id="aeonsend-css">
+
+body.theme-aeonsend .app-header, body.theme-aeonsend #generic-board, body.theme-aeonsend #flip7-board, body.theme-aeonsend #carc-board, body.theme-aeonsend #nz-shell, body.theme-aeonsend #rk-shell, body.theme-aeonsend #sw-shell, body.theme-aeonsend #ht-shell, body.theme-aeonsend #oh-shell, body.theme-aeonsend #qw-shell, body.theme-aeonsend #sp-shell, body.theme-aeonsend #catan-board { display: none !important; }
+body.theme-aeonsend { background: var(--ae-page); }
+body.theme-aeonsend #ae-board { position: relative; display: block; width: 100%; max-width: var(--tt-col, 560px); margin: 0 auto; box-sizing: border-box;
+  padding: calc(4px + var(--tt-sat-c)) 14px calc(112px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
+body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { box-sizing: border-box; }
+body.theme-aeonsend #ae-board h1, body.theme-aeonsend #ae-board h2, body.theme-aeonsend #ae-board h3, body.theme-aeonsend #ae-board p, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) p { margin: 0; }
+body.theme-aeonsend #ae-board button, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button { font-family: inherit; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+body.theme-aeonsend #ae-board .ae-ico, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ico { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+body.theme-aeonsend #ae-board button:focus-visible, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button:focus-visible { outline: 2px solid var(--ae-ink); outline-offset: 2px; }
+
+
+body.theme-aeonsend #ae-board .ae-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: var(--ae-bg-scrim), var(--ae-bg-img) center / cover no-repeat, var(--ae-page); }
+body.theme-aeonsend #ae-board > section, body.theme-aeonsend #ae-board > p { position: relative; z-index: 1; }
+body.theme-aeonsend #ae-board > .ae-fx { position: fixed; inset: 0; z-index: 0; }
+
+
+body.theme-aeonsend #ae-board .ae-hero { height: 164px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 12px 10px; }
+body.theme-aeonsend #ae-board .ae-art { position: absolute; inset: 0; z-index: -3; }
+body.theme-aeonsend #ae-board .ae-portrait { width: 100%; height: 100%; object-fit: cover; object-position: var(--nem-pos); display: block; transform-origin: 50% 40%; }
+body.theme-aeonsend #ae-board .ae-scrim { position: absolute; inset: 0; z-index: -2; background: var(--ae-hero-scrim); }
+body.theme-aeonsend #ae-board .ae-hero .ae-fx { position: absolute; inset: 0; z-index: -1; }
+body.theme-aeonsend #ae-board .ae-flash { position: absolute; inset: 0; z-index: -1; background: var(--nem); opacity: 0; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-burst { position: absolute; left: 50%; top: 40%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border: 6px solid var(--ae-gold); opacity: 0; transform: scale(.3); pointer-events: none; z-index: -1; }
+body.theme-aeonsend #ae-board .ae-hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-nem-name { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); color: var(--ae-hero-ink); margin-top: 2px; }
+body.theme-aeonsend #ae-board .ae-hp { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; color: var(--ae-hero-ink); }
+body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 48px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
+body.theme-aeonsend #ae-board .ae-hp-of { font-size: 16px; font-weight: 600; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-ctr { text-align: right; }
+body.theme-aeonsend #ae-board .ae-ctr p { display: flex; flex-direction: column; font-size: 12px; line-height: 1.25; color: var(--ae-hero-mut); }
+body.theme-aeonsend #ae-board .ae-ctr p b { font-size: 14px; color: var(--ae-hero-ink); }
+body.theme-aeonsend #ae-board .ae-ctr-row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
+body.theme-aeonsend #ae-board .ae-ctr-n { min-width: 30px; text-align: center; font: var(--ae-num-w) 24px/1 var(--ae-num); color: var(--ae-hero-ink); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 4px 0 8px; }
+body.theme-aeonsend #ae-board .ae-hpbar b { display: block; height: 100%; background: var(--nem); transform-origin: 0 50%; transition: transform 300ms ease-out; }
+body.theme-aeonsend #ae-board .ae-steps { display: flex; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-b { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 10px; }
+body.theme-aeonsend #ae-board .ae-steps .ae-b { flex: 1 1 0; }
+body.theme-aeonsend #ae-board .ae-b.is-n { color: var(--ae-hit-ink); border-color: var(--ae-hit-line); }
+body.theme-aeonsend #ae-board .ae-b.is-q { color: var(--ae-mut); }
+body.theme-aeonsend #ae-board .ae-b-ic { padding: 0; width: 44px; }
+body.theme-aeonsend #ae-board .ae-hero .ae-b { background: var(--ae-btn-hero); }
+body.theme-aeonsend #ae-board.is-win .ae-steps, body.theme-aeonsend #ae-board.is-lose .ae-steps { display: none; }
+body.theme-aeonsend #ae-board .ae-banner { margin: 0; min-height: 44px; display: flex; align-items: center; padding: 0 12px; border-radius: 12px; font-size: 16px; font-weight: 700; background: var(--ae-surf); border: 2px solid var(--ae-gold); color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-banner.ae-lose { border-color: var(--ae-danger); color: var(--ae-danger); }
+
+
+body.theme-aeonsend #ae-board .ae-gh { margin-top: 8px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
+body.theme-aeonsend #ae-board .ae-gh-art { position: absolute; inset: 0; z-index: -2; background: var(--ae-gh-art); opacity: var(--ae-gh-art-o, 1); }
+body.theme-aeonsend #ae-board .ae-crack { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-crack svg { width: 100%; height: 100%; fill: none; stroke: var(--ae-danger); stroke-width: 2; }
+body.theme-aeonsend #ae-board .ae-gh-l { display: flex; align-items: center; gap: 6px; font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-gh-n { margin-left: auto; display: flex; align-items: baseline; gap: 4px; }
+body.theme-aeonsend #ae-board .ae-gh-n b { font: var(--ae-num-w) 28px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; }
+body.theme-aeonsend #ae-board .ae-gh-n span { font-size: 14px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-gh-steps { display: flex; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-gh-steps .ae-b { width: 52px; }
+body.theme-aeonsend #ae-board .ae-b.is-g { color: var(--ae-ink); }
+
+
+body.theme-aeonsend #ae-board .ae-turn { margin-top: 8px; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-tl { display: flex; flex-direction: column; line-height: 1.1; }
+body.theme-aeonsend #ae-board .ae-tl span { font-size: 12px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-tl b { font: var(--ae-num-w) 22px/1.1 var(--ae-num); }
+body.theme-aeonsend #ae-board .ae-chips { margin-left: auto; display: flex; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-chip { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-chip.is-on { background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
+body.theme-aeonsend #ae-board .ae-chip.is-nem.is-on { background: var(--nem); border-color: var(--nem); color: #14100c; }
+body.theme-aeonsend #ae-board .ae-tcard { min-width: 96px; padding: 4px 10px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
+body.theme-aeonsend #ae-board .ae-tcard.is-nem { background: var(--nem); color: #14100c; }
+body.theme-aeonsend #ae-board .tc-k, body.theme-aeonsend #ae-board .tc-s { font-size: 12px; font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-tcard b { font-size: 16px; }
+body.theme-aeonsend #ae-board .ae-tdeck { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-tslots { display: flex; gap: 3px; }
+body.theme-aeonsend #ae-board .ae-tslots i { width: 12px; height: 16px; border-radius: 3px; background: var(--ae-acc); }
+body.theme-aeonsend #ae-board .ae-tslots i.used { background: transparent; border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-draw { margin-left: auto; }
+
+
+body.theme-aeonsend #ae-board .ae-mages { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-mage { padding: 6px 6px 6px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mage.is-now { border-color: var(--ae-acc); }
+body.theme-aeonsend #ae-board .ae-m1, body.theme-aeonsend #ae-board .ae-m2 { display: flex; align-items: center; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-m2 { margin-top: 4px; justify-content: space-between; }
+body.theme-aeonsend #ae-board .ae-av { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mn { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+body.theme-aeonsend #ae-board .ae-mn b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-mn span { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-life { display: flex; align-items: center; }
+body.theme-aeonsend #ae-board .ae-life output { min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 3px; color: var(--ae-life); }
+body.theme-aeonsend #ae-board .ae-life output b { font: var(--ae-num-w) 22px/1 var(--ae-num); color: var(--ae-ink); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-mage.is-ex { opacity: .72; }
+body.theme-aeonsend #ae-board .ae-brs { display: flex; gap: 2px; }
+body.theme-aeonsend #ae-board .ae-br { width: 44px; height: 44px; padding: 0; border: 0; background: none; display: inline-block; color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-br svg, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-br svg { width: 100%; height: 100%; display: block; overflow: visible; }
+body.theme-aeonsend .ae-br .br-shut, #setup-screen.setup-theme-aeonsend .ae-br .br-shut { fill: var(--ae-br-shut); stroke: var(--ae-br-line); stroke-width: 1.75; }
+body.theme-aeonsend .ae-br .br-q, #setup-screen.setup-theme-aeonsend .ae-br .br-q { transform-origin: 22px 22px; transition: transform 320ms ease-out; }
+body.theme-aeonsend .ae-br .br-q path, #setup-screen.setup-theme-aeonsend .ae-br .br-q path { fill: var(--ae-br-q); }
+body.theme-aeonsend .ae-br .br-n, #setup-screen.setup-theme-aeonsend .ae-br .br-n { font: 700 12px/1 var(--ae-body, system-ui); text-anchor: middle; fill: var(--ae-br-n); }
+body.theme-aeonsend .ae-br.is-open .br-n, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-n { fill: var(--ae-br-open-n); }
+body.theme-aeonsend .ae-br .br-open, #setup-screen.setup-theme-aeonsend .ae-br .br-open { fill: var(--ae-br-open-fill); stroke: var(--ae-gold); stroke-width: 3; }
+body.theme-aeonsend .ae-br .br-core, #setup-screen.setup-theme-aeonsend .ae-br .br-core { fill: var(--ae-gold); opacity: .28; }
+body.theme-aeonsend .ae-br .br-halo, #setup-screen.setup-theme-aeonsend .ae-br .br-halo { fill: none; stroke: var(--ae-gold); stroke-width: 1.75; opacity: .45; transform-origin: 22px 22px; }
+body.theme-aeonsend .ae-br .br-spin, #setup-screen.setup-theme-aeonsend .ae-br .br-spin { transform-origin: 22px 22px; }
+body.theme-aeonsend .ae-br .br-dash, #setup-screen.setup-theme-aeonsend .ae-br .br-dash { fill: none; stroke: var(--ae-gold); stroke-width: 1.75; stroke-dasharray: 3 6; opacity: .8; }
+body.theme-aeonsend .ae-br .br-des, #setup-screen.setup-theme-aeonsend .ae-br .br-des { fill: none; stroke: var(--ae-br-line); stroke-width: 1.75; stroke-dasharray: 2 3; }
+body.theme-aeonsend .ae-br .br-x, #setup-screen.setup-theme-aeonsend .ae-br .br-x { stroke: var(--ae-danger); stroke-width: 1.75; }
+body.theme-aeonsend .ae-br .br-none, #setup-screen.setup-theme-aeonsend .ae-br .br-none { fill: none; stroke: var(--ae-br-line); stroke-width: 1.5; stroke-dasharray: 2 4; opacity: .6; }
+body.theme-aeonsend #ae-board .ae-ch { display: flex; align-items: center; gap: 4px; }
+body.theme-aeonsend .ae-pips, #setup-screen.setup-theme-aeonsend .ae-pips { display: flex; gap: 3px; }
+body.theme-aeonsend .ae-pips i, #setup-screen.setup-theme-aeonsend .ae-pips i { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--ae-gold); background: transparent; }
+body.theme-aeonsend .ae-pips i.on, #setup-screen.setup-theme-aeonsend .ae-pips i.on { background: var(--ae-gold); }
+body.theme-aeonsend #ae-board .ae-b-use { background: var(--ae-gold); border-color: var(--ae-gold); color: var(--ae-gold-ink); padding: 0 12px; }
+
+
+
+
+body.theme-aeonsend #ae-board .ae-fx { overflow: hidden; pointer-events: none; }
+body.theme-aeonsend #ae-board .ae-p { position: absolute; border-radius: 50%; background: var(--nem); opacity: 0; animation: ae-rise var(--d) linear var(--dl) 3 both; }
+body.theme-aeonsend #ae-board .fx-mist .ae-p { border-radius: 50%; width: 18px !important; height: 18px !important; background: var(--nem); }
+body.theme-aeonsend #ae-board .fx-star .ae-p { border-radius: 1px; animation-name: ae-twinkle; }
+body.theme-aeonsend #ae-board .fx-spore .ae-p { animation-name: ae-crawl; border-radius: 2px; }
+@keyframes ae-rise { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 20% { opacity: .85; } 100% { opacity: 0; transform: translate3d(12px, -150px, 0); } }
+@keyframes ae-twinkle { 0%, 100% { opacity: 0; transform: scale(.6); } 50% { opacity: .9; transform: scale(1.3); } }
+@keyframes ae-crawl { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 30% { opacity: .8; } 100% { opacity: 0; transform: translate3d(-30px, -40px, 0); } }
+body.theme-aeonsend #ae-board .fx-mist .ae-p { animation-name: ae-drift; }
+@keyframes ae-drift { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.6); } 40% { opacity: .22; } 100% { opacity: 0; transform: translate3d(40px, -60px, 0) scale(1.6); } }
+
+
+body.theme-aeonsend .ae-br.is-open .br-spin, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-spin { animation: ae-spin 14s linear 2; }
+body.theme-aeonsend .ae-br.is-open .br-halo, #setup-screen.setup-theme-aeonsend .ae-br.is-open .br-halo { animation: ae-glow 2.8s ease-in-out 4; }
+@keyframes ae-spin { to { transform: rotate(360deg); } }
+@keyframes ae-glow { 0%, 100% { opacity: .25; transform: scale(.94); } 50% { opacity: .8; transform: scale(1.04); } }
+body.theme-aeonsend .ae-br.is-focus svg, #setup-screen.setup-theme-aeonsend .ae-br.is-focus svg { animation: ae-nudge 320ms ease-out; }
+@keyframes ae-nudge { 50% { transform: scale(1.1); } }
+body.theme-aeonsend .ae-br.is-opening svg, #setup-screen.setup-theme-aeonsend .ae-br.is-opening svg { animation: ae-open 600ms ease-out both; }
+@keyframes ae-open { 0% { transform: scale(.6) rotate(-90deg); opacity: .2; } 100% { transform: none; opacity: 1; } }
+body.theme-aeonsend .ae-pips i.is-pop, #setup-screen.setup-theme-aeonsend .ae-pips i.is-pop { animation: ae-pop 360ms ease-out; }
+@keyframes ae-pop { 50% { transform: scale(1.6); } }
+body.theme-aeonsend #ae-board .ae-ch.is-ready .ae-b-use { animation: ae-ready 1.6s ease-in-out 3; }
+@keyframes ae-ready { 50% { transform: scale(1.06); } }
+
+
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-flash { animation: ae-flash 480ms ease-out; }
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-hp-n { animation: ae-hpop 480ms ease-out; }
+body.theme-aeonsend #ae-board .ae-hero.is-hit .ae-portrait { animation: ae-recoil 480ms ease-out; }
+@keyframes ae-flash { 0% { opacity: 0; } 20% { opacity: .42; } 100% { opacity: 0; } }
+@keyframes ae-hpop { 30% { transform: scale(1.18); } }
+@keyframes ae-recoil { 25% { transform: scale(1.05) translateX(-3px); } }
+body.theme-aeonsend #ae-board .ae-gh.is-hit { animation: ae-shake 420ms ease-out; }
+body.theme-aeonsend #ae-board .ae-gh.is-hit .ae-crack { animation: ae-crackflash 420ms ease-out; }
+@keyframes ae-shake { 15% { transform: translateX(-6px); } 35% { transform: translateX(5px); } 55% { transform: translateX(-3px); } 75% { transform: translateX(2px); } }
+@keyframes ae-crackflash { 30% { opacity: .9; } 100% { opacity: 0; } }
+
+
+body.theme-aeonsend #ae-board .ae-tcard.is-reveal { animation: ae-flip 520ms ease-out; }
+@keyframes ae-flip { 0% { transform: perspective(400px) rotateY(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+
+body.theme-aeonsend #ae-board.is-win .ae-burst { animation: ae-burst 1.3s ease-out both; }
+body.theme-aeonsend #ae-board.is-win .ae-portrait { opacity: .35; transform: scale(.97); transition: opacity 900ms ease-out, transform 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-win .ae-banner, body.theme-aeonsend #ae-board.is-lose .ae-banner { animation: ae-in 500ms ease-out both; }
+@keyframes ae-burst { 0% { opacity: .95; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.8); } }
+@keyframes ae-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+body.theme-aeonsend #ae-board.is-lose .ae-crack { opacity: 1; transition: opacity 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-lose .ae-scrim { opacity: 1; }
+body.theme-aeonsend #ae-board.is-lose .ae-art { opacity: .45; transition: opacity 900ms ease-out; }
+body.theme-aeonsend #ae-board.is-lose .ae-gh { animation: ae-shake 520ms ease-out; }
+
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { animation: none !important; transition: none !important; }
+  body.theme-aeonsend #ae-board .ae-fx { display: none; }
+  body.theme-aeonsend #ae-board.is-win .ae-burst { opacity: 0; }
+}
+
+
+#setup-screen.setup-theme-aeonsend #v21-setup-step > :not(#v21-setup-header):not(#ae-setup):not(#ae-step1):not(#setup-players-section) { display: none !important; }
+#setup-screen.setup-theme-aeonsend #setup-players-section > h3:first-child { display: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) { color: var(--ae-ink); font-family: var(--ae-body); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ss { padding: 14px 0 4px; border-top: 1px solid var(--ae-line); margin-top: 12px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2 { display: flex; align-items: center; gap: 8px; font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-stepn { width: 24px; height: 24px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font: 700 12px/1 var(--ae-body); background: var(--ae-acc); color: var(--ae-acc-ink); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-help { font-size: 14px; color: var(--ae-mut); margin: 6px 0 10px; line-height: 1.35; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3 { font-size: 14px; font-weight: 700; color: var(--ae-ink); margin: 12px 0 8px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg { display: flex; margin-top: 10px; border: 1.5px solid var(--ae-line); border-radius: 12px; overflow: hidden; background: var(--ae-btn); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b { flex: 1 1 0; min-height: 44px; border: 0; background: transparent; color: var(--ae-ink); font-size: 16px; font-weight: 600; padding: 0 4px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-4 .ae-seg-b { font-size: 14px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b + .ae-seg-b { border-left: 1.5px solid var(--ae-line); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b.is-on { background: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat { border: 1.5px solid var(--ae-line); border-radius: 16px; background: var(--ae-surf); padding: 10px; margin-top: 8px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat.is-set { display: flex; align-items: center; gap: 10px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sav { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sp { font-size: 12px; font-weight: 700; color: var(--ae-mut); letter-spacing: .02em; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo b { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sinfo > span:not(.ae-mini) { font-size: 12px; color: var(--ae-mut); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini { display: flex; gap: 2px; margin-top: 4px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .ae-br { width: 22px; height: 22px; display: inline-block; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .br-n { display: none; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-b-txt { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 700; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 4px 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); min-height: 44px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; border-radius: 8px; display: block; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard b { font-size: 12px; font-weight: 700; text-align: center; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini { justify-content: center; margin: 0; gap: 0; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini .ae-br { width: 18px; height: 18px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard.is-taken { opacity: .5; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard em { position: absolute; top: 8px; left: 8px; font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 12px; background: var(--ae-surf); color: var(--ae-ink); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ngrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard { position: relative; padding: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); text-align: left; height: 104px; isolation: isolate; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(8,6,4,.88) 78%); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t { position: absolute; left: 8px; right: 8px; bottom: 6px; display: flex; flex-direction: column; color: #f6efe4; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t b { font-size: 14px; font-weight: 700; line-height: 1.2; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-nc-t span { font-size: 12px; color: #e1d6c6; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard.is-on { border: 3px solid var(--nem); }
+
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-sbanner { height: 112px; margin-top: 12px; border-radius: 12px; background: var(--ae-sbanner); border: 1.5px solid var(--ae-line); }
+
+body.theme-aeonsend #ae-board .ae-hero-txt { flex: 1; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-kicker, body.theme-aeonsend #ae-board .ae-nem-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-ctr { flex: none; }
+body.theme-aeonsend #ae-board .ae-nem-name.is-long { font-size: 16px; letter-spacing: -.01em; }
+
+
+body.theme-aeonsend .ae-br .br-foc, #setup-screen.setup-theme-aeonsend .ae-br .br-foc { fill: none; stroke: var(--ae-acc); stroke-width: 1.75; stroke-dasharray: 4 3; }
+
+
+body.theme-aeonsend #ae-board, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1), #setup-screen.setup-theme-aeonsend {
+  --ae-sbanner: url(assets/aeonsend/bg_gravehold.svg) 50% 72% / cover no-repeat; --ae-page: #0e0c0a; --ae-bg-img: url(assets/aeonsend/bg_gravehold.svg);
+  --ae-bg-scrim: linear-gradient(180deg, rgba(14,12,10,.35) 0%, rgba(14,12,10,.55) 30%, rgba(14,12,10,.86) 55%, rgba(14,12,10,.9) 100%);
+  --ae-ink: #f3e9da; --ae-mut: #c9b9a2; --ae-surf: #1b1713; --ae-btn: #241e18; --ae-line: #5a4a38;
+  --ae-hero-ink: #fff6ea; --ae-hero-mut: #e7d7c0; --ae-btn-hero: #1b1713; --ae-hpbar-track: rgba(0,0,0,.55);
+  --ae-hero-scrim: linear-gradient(180deg, rgba(10,8,6,.15) 0%, rgba(10,8,6,.5) 45%, rgba(10,8,6,.92) 100%), linear-gradient(90deg, rgba(10,8,6,.7) 0%, rgba(10,8,6,0) 60%);
+  --ae-hit-ink: #ffb08a; --ae-hit-line: rgba(255,140,90,.55);
+  --ae-gold: #ffc45c; --ae-gold-ink: #1d1206; --ae-acc: #ffb347; --ae-acc-ink: #1d1206; --ae-danger: #ff8a7a; --ae-life: #ff8a7a;
+  --ae-br-shut: #2a231c; --ae-br-line: #7a6650; --ae-br-q: #e9b949; --ae-br-n: #f3e9da; --ae-br-open-fill: #3a2a12; --ae-br-open-n: #fff3d6;
+  --ae-gh-art: linear-gradient(90deg, rgba(27,23,19,.96) 0%, rgba(27,23,19,.9) 45%, rgba(27,23,19,.55) 100%), url(assets/aeonsend/bg_gravehold.svg) 50% 86% / 160% auto no-repeat;
+  --ae-disp: 'Cinzel', 'EB Garamond', Georgia, serif; --ae-disp-w: 700; --ae-num: 'Cinzel', Georgia, serif; --ae-num-w: 700;
+  --ae-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+body.theme-aeonsend #ae-board .ae-hero { border: 3px solid #6e5b44; box-shadow: inset 0 0 0 1px #2a2219; }
+body.theme-aeonsend #v262-ctl { --v262-surf: #1b1713; --v262-fg: #f3e9da; --v262-frame: rgba(255,179,71,.5); --v262-acc: #ffb347; --v262-acc-ink: #1d1206; --v262-danger: #ff8a7a; }
+#setup-screen.setup-theme-aeonsend {
+  --st-bg: #0e0c0a; --st-bg-image: linear-gradient(180deg, rgba(14,12,10,.4), rgba(14,12,10,.92) 40%), url(assets/aeonsend/bg_gravehold.svg) center top / cover no-repeat;
+  --st-card: #16120f; --st-card-border: #5a4a38; --st-surface: #1b1713; --st-surface-border: #5a4a38;
+  --st-text: #f3e9da; --st-muted: #c9b9a2; --st-accent: #ffb347; --st-accent-soft: rgba(255,179,71,.14); --st-accent-border: rgba(255,179,71,.5);
+  --st-cta-bg: #ffb347; --st-cta-text: #1d1206; --st-cta-shadow: none; --st-sticky-bg: #16120f;
+  --st-input-bg: #0e0c0a; --st-input-text: #f3e9da; --st-input-placeholder: #a8977f; --st-chip-bg: #1b1713; --st-chip-text: #f3e9da;
+  --st-font-display: 'Cinzel', Georgia, serif; --st-font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+body.theme-aeonsend .bottom-nav { background: #14110e; border-top-color: #3a3026; }
+body.theme-aeonsend .bottom-nav button.active::before { background: #ffb347; }
+
+
+
+body.theme-aeonsend #ae-board .ae-tcard { border: 0; text-align: left; min-height: 44px; cursor: pointer; font-family: inherit; }
+body.theme-aeonsend #ae-board .ae-tcard.is-idle { background: var(--ae-btn); color: var(--ae-ink); border: 1.5px dashed var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-turn-pick { flex-wrap: wrap; padding: 6px 4px 4px 12px; gap: 6px; }
+body.theme-aeonsend #ae-board .ae-tq { font-size: 14px; font-weight: 700; flex: 1 1 100%; }
+body.theme-aeonsend #ae-board .ae-turn-pick .ae-chips { margin-left: 0; flex-wrap: wrap; }
+body.theme-aeonsend #ae-board .ae-chip.is-nem { color: var(--ae-ink); }
+body.theme-aeonsend #ae-board .ae-chip.is-ghost { background: transparent; color: var(--ae-mut); }
+body.theme-aeonsend #ae-board .ae-b:disabled { opacity: .45; cursor: default; }
+body.theme-aeonsend #ae-board .ae-br[aria-disabled="true"] { cursor: default; }
+
+body.theme-aeonsend #ae-board .ae-mage.is-destroy { border-color: var(--ae-danger); opacity: 1; }
+body.theme-aeonsend #ae-board .ae-mage.is-destroy .ae-mn span { color: var(--ae-danger); }
+body.theme-aeonsend #ae-board .ae-br.is-doomed svg { outline: 2px solid var(--ae-danger); outline-offset: -2px; border-radius: 50%; }
+body.theme-aeonsend #ae-board .ae-banner { margin-top: 2px; }
+
+#setup-screen.setup-theme-aeonsend #ae-step1 { border-top: 0; margin-top: 0; padding-top: 0; }
+#setup-screen.setup-theme-aeonsend #ae-step1 .ae-sbanner { margin: 0 0 14px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seat.is-wait { display: flex; justify-content: space-between; align-items: center; min-height: 44px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-wait { font-size: 14px; color: var(--ae-mut); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-err { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--ae-danger); color: var(--ae-ink); font-size: 14px; font-weight: 600; background: var(--ae-surf); }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard:disabled { cursor: default; }
+
+body.theme-aeonsend #ae-board .ae-hero-ui, body.theme-aeonsend #ae-board .ae-gh-ui { display: contents; }
+body.theme-aeonsend #ae-board > .ae-turn-slot { position: relative; z-index: 1; }
+
+body.theme-aeonsend #ae-board .ae-hero { height: 170px; }
+body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
+
+#setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+
+
+body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 12px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-end .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
+body.theme-aeonsend #ae-board .ae-note.is-strike { border-color: var(--nem); }
+body.theme-aeonsend #ae-board > .ae-nd-slot { position: relative; z-index: 1; }
+body.theme-aeonsend #ae-board .ae-nd { margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-nd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-h b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
+body.theme-aeonsend #ae-board .ae-nd-h span { font-size: 12px; color: var(--ae-mut); font-weight: 600; text-align: right; }
+body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-d .ae-chip { flex: 1 1 0; padding: 0 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 6px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-chip-in { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; font-size: 13px; }
+body.theme-aeonsend #ae-board .ae-chip-in b { font: var(--ae-num-w) 18px/1 var(--ae-num); font-variant-numeric: tabular-nums; }
+body.theme-aeonsend #ae-board .ae-chip-in .ae-ico { width: 16px; height: 16px; }
+body.theme-aeonsend #ae-board .ae-chip:disabled { opacity: .5; }
+body.theme-aeonsend #ae-board .ae-res { margin-top: 8px; padding: 0 2px 8px; }
+body.theme-aeonsend #ae-board .ae-res:empty { display: none; }
+body.theme-aeonsend #ae-board .ae-res-l { margin: 0 0 6px; font-size: 12px; color: var(--ae-mut); font-weight: 600; }
+body.theme-aeonsend #ae-board .ae-res-b { display: flex; gap: 8px; }
+body.theme-aeonsend #ae-board .ae-rb { flex: 1 1 0; min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-gold); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; }
+body.theme-aeonsend #ae-board .ae-rb .ae-ico { width: 18px; height: 18px; }
+body.theme-aeonsend #ae-board .ae-rb-l { border-color: var(--ae-danger); color: var(--ae-danger); }
+
+body.theme-aeonsend #ae-board .ae-banner { display: block; padding: 6px 12px; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-banner b { display: block; font: var(--ae-disp-w) 18px/1.15 var(--ae-disp); color: var(--ae-gold); }
+body.theme-aeonsend #ae-board .ae-banner.ae-lose b { color: var(--ae-danger); }
+body.theme-aeonsend #ae-board .ae-banner span { font-size: 14px; font-weight: 600; }
+
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-flash { animation: ae-flash 700ms ease-out 2; }
+body.theme-aeonsend #ae-board .ae-hero.is-strike .ae-portrait { animation: ae-lunge 700ms ease-out; }
+@keyframes ae-lunge { 30% { transform: scale(1.08) translateY(4px); } }
+body.theme-aeonsend #ae-board .ae-ctr-n.is-pop { animation: ae-hpop 600ms ease-out; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i { animation: ae-shuf 620ms ease-in-out both; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(2n) { animation-delay: 70ms; }
+body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(3n) { animation-delay: 140ms; }
+@keyframes ae-shuf { 0% { transform: none; opacity: .3; } 35% { transform: translateY(-7px) rotate(-10deg); opacity: 1; } 70% { transform: translateY(2px) rotate(6deg); } 100% { transform: none; opacity: 1; } }
+
+
+body.theme-aeonsend #ae-board .ae-tcard, body.theme-aeonsend #ae-board .ae-b-draw { flex: none; }
+body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 auto; }
+body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; }
+body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
+
+body.theme-aeonsend #ae-board .ae-hint { margin: 6px 2px 0; font-size: 13px; font-weight: 600; color: var(--ae-ink); line-height: 1.3; }
+body.theme-aeonsend #ae-board.is-win .ae-br[aria-disabled="true"], body.theme-aeonsend #ae-board.is-lose .ae-br[aria-disabled="true"] { opacity: .6; }
+body.theme-aeonsend #ae-board .ae-tcard:disabled { cursor: default; }
+body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
+
+</style>
 </head>
 <body>
-<!-- Build: v38-auth-lockdown-2026-12-05 -->
+<!-- Build: v39-aeonsend-2026-12-05 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -13415,7 +13759,7 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v38-auth-lockdown-2026-12-05</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v39-aeonsend-2026-12-05</div>
         </div>
       </div>
     </div>
@@ -13680,6 +14024,7 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 
   <!-- ACTIVE GAME -->
   <section id="view-active" class="view">
+    <div id="ae-shell"></div>
     <!-- Neutral board for every game except Catan -->
     <div id="generic-board" class="card">
       <div class="active-head">
@@ -16126,6 +16471,7 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
     rummikub:    { id: 'rummikub',    name: 'Rummikub',     low: true  },
     qwirkle:     { id: 'qwirkle',     name: 'Qwirkle',      low: false },
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
+    aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -16447,9 +16793,28 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
     return null;
   }
 
+  function aeonsEndResult(game) {
+    if (!game) return null;
+    const t = String(game.type || game.game_type || '').toLowerCase();
+    if (t !== 'aeonsend' && t !== 'aeons-end' && t !== "aeon's end" && t !== 'aeons_end') return null;
+    const meta = (game.meta && typeof game.meta === 'object') ? game.meta : null;
+    const result = meta && meta.result;
+    if (result === 'players' || result === 'nemesis') return result;
+    return 'unset';
+  }
+
   function computeWinnersForGame(game) {
     const players = Array.isArray(game && game.players) ? game.players : [];
     if (!players.length) return { winnerIndices: new Set(), winnerNames: [] };
+
+    const ae = aeonsEndResult(game);
+    if (ae === 'players') {
+      return {
+        winnerIndices: new Set(players.map((_, i) => i)),
+        winnerNames: players.map((p) => extractProfileName(p) || 'Player')
+      };
+    }
+    if (ae === 'nemesis' || ae === 'unset') return { winnerIndices: new Set(), winnerNames: [] };
 
     const meta = gameMeta(game.type || game.game_type);
     const scores = players.map((p) => Number(p.score) || 0);
@@ -16666,6 +17031,12 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 
     let winnerNames;
     let winnerText;
+    const aeShared = aeonsEndResult({ type: gameType, meta: (raw.meta && typeof raw.meta === 'object') ? raw.meta : (summary.meta || null) });
+    if (aeShared) {
+      const win = aeShared === 'players';
+      players.forEach((pl) => { pl.isWinner = win; });
+    }
+
     if (isSevenWondersType(gameType)) {
       const SW = sevenWondersApi();
       const complete = !!(SW && typeof SW.swTopTieCoinsComplete === 'function' && SW.swTopTieCoinsComplete(players));
@@ -16682,6 +17053,9 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
         winnerNames = players.filter((p) => p.isWinner).map((p) => p.name);
         winnerText = winnerNames.join(', ');
       }
+    } else if (aeShared) {
+      winnerNames = aeShared === 'players' ? players.map((p) => p.name) : [];
+      winnerText = winnerNames.join(', ');
     } else {
       winnerNames = Array.isArray(raw.winner_names) && raw.winner_names.length
         ? raw.winner_names
@@ -16972,16 +17346,18 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
       const is7 = isSevenWondersType(game.type);
       const SW = sevenWondersApi();
       const complete = !is7 || !!(SW && typeof SW.swTopTieCoinsComplete === 'function' && SW.swTopTieCoinsComplete(players));
-      const hasExplicitWinners = players.some((p) => p.isWinner === true);
+      const aeResult = aeonsEndResult(game);
+      const nemesisLoss = aeResult === 'nemesis' || aeResult === 'unset';
+      const hasExplicitWinners = !nemesisLoss && players.some((p) => p.isWinner === true);
       // Incomplete 7 Wonders ties keep stored flags. Do not fill a missing
-      // winner by sharing the score tie.
-      const fallbackWinners = (!hasExplicitWinners && complete) ? computeWinnersForGame(game).winnerIndices : null;
+      // winner by sharing the score tie. An Aeon's End loss never falls back to life.
+      const fallbackWinners = (!hasExplicitWinners && complete && !nemesisLoss && aeResult !== 'players') ? computeWinnersForGame(game).winnerIndices : null;
 
       // Team rows (e.g. Nertz partners) credit every member; dedupe so a person counts once per game.
       const credited = new Set();
       players.forEach((p, idx) => {
         const score = Number(p.score) || 0;
-        const won = fallbackWinners ? fallbackWinners.has(idx) : Boolean(p.isWinner);
+        const won = nemesisLoss ? false : (aeResult === 'players' ? true : (fallbackWinners ? fallbackWinners.has(idx) : Boolean(p.isWinner)));
         const targets = Array.isArray(p.members) && p.members.length ? p.members : [p];
         targets.forEach((m) => {
           const mp = normalizeParticipant(m, {}) || { name: cleanName(m && m.name) || 'Player', userId: null };
@@ -17001,14 +17377,15 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 
           bucket.gamesPlayed += 1;
           if (won) bucket.wins += 1;
-          bucket.totalScore += score;
-
-          if (bucket.bestScore === null) {
-            bucket.bestScore = score;
-          } else if (isLowFilter || (gameTypeFilter && meta.low)) {
-            bucket.bestScore = Math.min(bucket.bestScore, score);
-          } else {
-            bucket.bestScore = Math.max(bucket.bestScore, score);
+          if (!aeResult) {
+            bucket.totalScore += score;
+            if (bucket.bestScore === null) {
+              bucket.bestScore = score;
+            } else if (isLowFilter || (gameTypeFilter && meta.low)) {
+              bucket.bestScore = Math.min(bucket.bestScore, score);
+            } else {
+              bucket.bestScore = Math.max(bucket.bestScore, score);
+            }
           }
 
           bucket.recentForm.push(won ? 'W' : 'L');
@@ -23052,6 +23429,1393 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Aeon's End scoring (window.AeonsEndLogic): co-op mages, turn order deck, breaches, nemesis, undo -->
+<script id="aeonsend-logic">
+/* ==========================================================================
+   TallyIt — Aeon's End scoring (window.AeonsEndLogic + module.exports)
+   Fully cooperative, 1–4 mages. Pure logic, no DOM.
+   Turn order is the turn order deck (not a manual whose-turn mode).
+   Undo snapshots the last action. correctTurnCard / setCurrentCard fixes a
+   misdraw by swapping the revealed card; undo alone does not substitute one.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'aeonsend';
+  const UNDO_CAP = 60;
+  const SLOTS = ['I', 'II', 'III', 'IV'];
+  const CYCLE = ['R', 'D', 'L', 'U'];
+  const REASONS = ['nemesis_hp_zero', 'nemesis_deck_cleared', 'nemesis_special_win', 'gravehold_zero', 'all_exhausted', 'nemesis_special_loss', 'abandoned'];
+  const DIFFICULTIES = ['Normal', 'Beginner', 'Expert', 'Extinction'];
+
+  const TURN_SETUPS = {
+    solo3: ['P1', 'P1', 'P1', 'N1', 'N2'],
+    solo4: ['P1', 'P1', 'P1', 'P1', 'N1', 'N2'],
+    '2p': ['P1', 'P1', 'P2', 'P2', 'N1', 'N2'],
+    '3p_wild': ['P1', 'P2', 'P3', 'W', 'N1', 'N2'],
+    '3p_old': ['P1', 'P2', 'P3', 'W', 'N1', 'N2'],
+    '4p_pairs': ['12a', '12b', '34a', '34b', 'N1', 'N2'],
+    '4p_old': ['P1', 'P2', 'P3', 'P4', 'N1', 'N2']
+  };
+
+  // code: O open, R/D/L/U closed, - none, K Spirit (unverified), Y Incanted (quadrant unverified, stored as R)
+  const MAGE_SRC = [
+    ['Adelheim', 'Core', 'OLRD', 'Aethereal Ward', 5, '2C 2S +Amethyst Shard', '5C 0S'],
+    ['Brama', 'Core', 'ODRL', 'Brink Siphon', 5, '4C 0S +Buried Light', '3C 2S'],
+    ['Jian', 'Core', 'OORD', 'Black Mirror', 4, '2C 2S +Moonstone Shard', '3C 2S'],
+    ['Kadir', 'Core', 'OLDL', 'Otherworldly Gate', 5, '3C 1S +Emerald Shard', '3C 2S'],
+    ['Lash', 'Core', 'OLRL', 'Quicken Thought', 5, '3C 1S +Quartz Shard', '3C 2S'],
+    ['Mist', 'Core', 'OLDD', 'Divine Augury', 5, '3C 1S +Garnet Shard', '3C 2S'],
+    ['Phaedraxa', 'Core', '-ODL', 'Auspex Rune', 5, '3C 1S +Tourmaline Shard', '4C 1S'],
+    ['Xaxos', 'Core', 'ORRD', 'Metaphysical Link', 5, '4C 0S +Flare', '4C 1S'],
+    ['Reeve', 'Depths', 'OLDL', 'Quelling Blade', 4, '2C 2S +Obsidian Shard', '3C 2S'],
+    ['Nym', 'Depths', 'ORDD', 'Terminus Barrier', 5, '4C 0S +Cinder', '3C 2S'],
+    ["Z'hana", 'Depths', '-RDU', 'Sanctum Glyph', 5, '4C 0S +Eternal Ember', '4C 1S'],
+    ['Dezmodia', 'War Eternal', 'ODRD', 'Tempest Sigil', 6, '2C 2S +Oblivion Shard', '4C 1S'],
+    ['Garu', 'War Eternal', 'ORDD', 'Colossal Force', 5, '3C 1S +Torch', '3C 2S'],
+    ['Gex', 'War Eternal', '-ODD', 'Vimcraft Oath', 5, '3C 1S +Shattered Geode', '4C 1S'],
+    ['Mazahaedron', 'War Eternal', 'OLDD', 'Underearth Mantra', 4, '2C 2S +Worldheart Shard', '4C 1S'],
+    ['Mist (War Eternal)', 'War Eternal', 'OLDD', 'Exalted Brand', 6, '3C 1S +Amethyst Paragon', '3C 2S'],
+    ['Quilius', 'War Eternal', 'OORD', 'Quietus Vow', 5, '3C 1S +Extinguish', '3C 1S +Extinguish'],
+    ['Ulgimor', 'War Eternal', 'ODRD', 'Eidolon Shroud', 6, '2C 2S +Coal Shard', '3C 2S'],
+    ['Yan Magda', 'War Eternal', 'ORRR', 'Imperium Ritual', 5, '4C 0S +Illuminate', '4C 1S'],
+    ['Claudia', 'New Age', '-RDU', 'Aeplosion', 5, '4C 0S +Aetherscope', '4C 1S'],
+    ['Gygar', 'New Age', 'OODD', 'High Tide', 5, '3C 1S +Tidal Surge', '3C 1S +Tidal Surge'],
+    ['Lost', 'New Age', 'OLRR', "Meek's Might", 5, '2C 2S +Heart Forge', '3C 2S'],
+    ['Rhia', 'New Age', '-LDD', 'Sublimate', 4, '3C 1S +Planar Pocket', '5C 0S'],
+    ['Sahala', 'New Age', 'OLRR', 'Star Bind', 4, '3C 1S +Sparkling Meteorite', '3C 2S'],
+    ['Soskel', 'New Age', 'ODRR', 'Energized Sigil', 4, '3C 1S +Lucky Coin', '4C 1S'],
+    ['Talix', 'New Age', 'OLDD', 'Soaring Ash', 5, '0C 4S +Furnacium', '0C 4S +Furnacium'],
+    ['Taqren', 'New Age', 'ODRD', 'Breach Siphon', 4, '4C 0S +Gift of Spirit', '4C 1S'],
+    ['Arachnos (Outcasts)', 'Outcasts', 'OODD', 'Expunge', 6, '3C 1S +Convergence', '4C 1S'],
+    ['Dezmodia (Outcasts)', 'Outcasts', '---D', 'Void Vortex', 4, '4C 0S +Swirling Darkness', '4C 1S'],
+    ['Qu (Outcasts)', 'Outcasts', 'OORR', 'Combust Aether', 4, '4C 0S +Call of the Void', '4C 1S'],
+    ['Taqren (Outcasts)', 'Outcasts', 'OLDD', 'Sustain', 5, '3C 1S +Esoteric Amplifier', '3C 2S'],
+    ["Z'hana (Outcasts)", 'Outcasts', '-RDU', 'Inscribe', 5, '4C 0S +Glyph Carver', '3C 1S +Glyph Carver'],
+    ['Arachnos (Legacy of Gravehold)', 'Legacy of Gravehold', 'OLDD', "Weaver's Web", 5, '3C 1S +Gossamer Web', '4C 1S'],
+    ['Claudia (Legacy of Gravehold)', 'Legacy of Gravehold', 'OLDR', 'Aetherial Echo', 4, '3C 1S +Jubilant Halo', '2C 2S +Mirror Shard'],
+    ['Dezmodia (Legacy of Gravehold)', 'Legacy of Gravehold', '-DR-', 'Void Tear', 5, '4C 0S +Devouring Voidspark', '4C 0S +Invigorating Voidspark'],
+    ['Kadir (Legacy of Gravehold)', 'Legacy of Gravehold', 'ODDD', 'Refine Prototype', 5, '3C 1S +Ancient Emerald', '4C 1S'],
+    ['Xaxos (Legacy of Gravehold)', 'Legacy of Gravehold', 'OLRR', 'Expand Potential', 6, '3C 1S +Essence Leech', '4C 1S'],
+    ['Yan Magda (Legacy of Gravehold)', 'Legacy of Gravehold', 'OLYY', 'Devour Magic', 5, '3C 1S +Eldritch Eye', '4C 1S'],
+    ['Cairna', 'Return to Gravehold', 'OULD', 'Energize', 6, '4C 0S +Invigorate', '3C 2S'],
+    ['Kain', 'Tales of Old Gravehold', 'OOKD', 'Void Waltz', 4, '3C 1S +Spilt Light', '3C 1S +Spilt Light'],
+    ['Malastar', 'The Nameless', '-RUD', 'Gift of Aether', 6, '4C 0S +Immolate', '5C 0S'],
+    ['Sparrow', 'The Void', '-DDR', 'Eldritch Tether', 5, '4C 0S +Smolder', '5C 0S']
+  ];
+
+  const SPECIAL = {
+    'New Age|Gygar|I': { special: 'Ancient' },
+    'New Age|Sahala|IV': { special: 'Celestial' },
+    'New Age|Taqren|IV': { special: 'Defender' },
+    'Outcasts|Dezmodia (Outcasts)|IV': { special: 'Void' },
+    'Legacy of Gravehold|Yan Magda (Legacy of Gravehold)|III': { special: 'Incanted', orientUnverified: true },
+    'Legacy of Gravehold|Yan Magda (Legacy of Gravehold)|IV': { special: 'Incanted', orientUnverified: true },
+    'Tales of Old Gravehold|Kain|III': { special: 'Spirit', orientUnverified: true, orient: null }
+  };
+
+  const NEMESIS_SRC = [
+    ['Rageborne', 'Core', 70, 2],
+    ['Carapace Queen', 'Core', 60, 3],
+    ['Crooked Mask', 'Core', 70, 5],
+    ['Prince of Gluttons', 'Core', 70, 5],
+    ['Umbra Titan', 'War Eternal', 70, 3],
+    ['Gate Witch', 'War Eternal', 70, 7],
+    ['Magus of Cloaks', 'War Eternal', 35, 7],
+    ['Hollow Crown', 'War Eternal', 1, 5],
+    ['Ageless Walker', 'New Age', 80, 5],
+    ['Maggoth', 'New Age', 45, 3],
+    ['Fenrix', 'New Age', 60, 7],
+    ['Knight of Shackles', 'The Void', 70, 4],
+    ['Bladius', 'Legacy', 40, 1]
+  ];
+
+  const BASIC_BY_PLAYERS = { 1: [1, 3, 7], 2: [3, 5, 7], 3: [5, 6, 7], 4: [8, 7, 7] };
+
+  function slug(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function letters(v) {
+    return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  }
+
+  function buildMages() {
+    return MAGE_SRC.map((row) => {
+      const [name, set, codes, ability, charges, startingHand, startingDeck] = row;
+      const breaches = SLOTS.map((slot, i) => {
+        const code = codes.charAt(i);
+        const b = { slot: slot, status: 'none', orient: null, special: null, focusedThisTurn: false, orientUnverified: false };
+        if (code === 'O') b.status = 'open';
+        else if (code === 'K') { b.status = 'closed'; b.orient = null; b.special = 'Spirit'; b.orientUnverified = true; }
+        else if (code === 'Y') { b.status = 'closed'; b.orient = 'R'; b.special = 'Incanted'; b.orientUnverified = true; }
+        else if (code && code !== '-') { b.status = 'closed'; b.orient = code; }
+        const extra = SPECIAL[set + '|' + name + '|' + slot];
+        if (extra) {
+          if (extra.special) b.special = extra.special;
+          if (extra.orientUnverified) b.orientUnverified = true;
+          if (Object.prototype.hasOwnProperty.call(extra, 'orient')) b.orient = extra.orient;
+        }
+        return b;
+      });
+      return { id: slug(set) + '-' + slug(name), set: set, name: name, ability: ability, charges: charges, startingHand: startingHand, startingDeck: startingDeck, breaches: breaches };
+    });
+  }
+
+  const MAGES = buildMages();
+  const NEMESES = NEMESIS_SRC.map((r) => ({ id: slug(r[0]), name: r[0], set: r[1], hp: r[2], dl: r[3] }));
+  const NEMESIS_ALIASES = {
+    carapace: 'Carapace Queen', mask: 'Crooked Mask', gluttons: 'Prince of Gluttons',
+    umbra: 'Umbra Titan', maggoth: 'Maggoth', rageborne: 'Rageborne', fenrix: 'Fenrix',
+    'gate-witch': 'Gate Witch', 'magus-of-cloaks': 'Magus of Cloaks', 'hollow-crown': 'Hollow Crown',
+    'ageless-walker': 'Ageless Walker', 'knight-of-shackles': 'Knight of Shackles', bladius: 'Bladius',
+    'prince-of-gluttons': 'Prince of Gluttons', 'crooked-mask': 'Crooked Mask', 'umbra-titan': 'Umbra Titan'
+  };
+
+  const listeners = new Set();
+  const rngs = new Map();
+  let rngSeq = 1;
+  let attached = null;
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function emit(state, type, detail) {
+    const ev = { type: type, detail: detail || null };
+    if (state && state.aeonsend && Array.isArray(state.aeonsend.log)) state.aeonsend.log.push(ev);
+    listeners.forEach((fn) => { try { fn(ev, state); } catch (_) {} });
+  }
+  function on(fn) { if (typeof fn === 'function') listeners.add(fn); return fn; }
+  function off(fn) { listeners.delete(fn); }
+
+  function snapshot(state) {
+    const stack = state.undoStack;
+    state.undoStack = undefined;
+    const copy = clone(state);
+    state.undoStack = stack;
+    delete copy.undoStack;
+    return copy;
+  }
+  function cloneData(state) {
+    const copy = snapshot(state);
+    copy.undoStack = [];
+    return copy;
+  }
+  function pushUndo(next, prev) {
+    const stack = Array.isArray(prev.undoStack) ? prev.undoStack.slice() : [];
+    stack.push(snapshot(prev));
+    if (stack.length > UNDO_CAP) stack.shift();
+    next.undoStack = stack;
+  }
+  function rngOf(state, opts) {
+    if (opts && typeof opts.rng === 'function') return opts.rng;
+    const id = state && state.aeonsend && state.aeonsend.rngId;
+    return (id && rngs.get(id)) || Math.random;
+  }
+  function shuffle(list, rng) {
+    const a = list.slice();
+    const rand = typeof rng === 'function' ? rng : Math.random;
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(rand() * (i + 1));
+      const t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+  function multiset(list) {
+    const m = {};
+    (list || []).forEach((c) => { m[c] = (m[c] || 0) + 1; });
+    return m;
+  }
+  function sameMulti(a, b) {
+    const A = multiset(a), B = multiset(b);
+    const keys = new Set(Object.keys(A).concat(Object.keys(B)));
+    let ok = true;
+    keys.forEach((k) => { if (A[k] !== B[k]) ok = false; });
+    return ok;
+  }
+  function mageCountFor(setup) {
+    if (setup === 'solo3' || setup === 'solo4') return 1;
+    if (setup === '2p') return 2;
+    if (setup === '3p_wild' || setup === '3p_old') return 3;
+    if (setup === '4p_pairs' || setup === '4p_old') return 4;
+    return 0;
+  }
+  function defaultSetup(n) {
+    if (n === 1) return 'solo4';
+    if (n === 2) return '2p';
+    if (n === 3) return '3p_wild';
+    return '4p_pairs';
+  }
+  function turnOrderCards(playerCount, opts) {
+    const options = opts || {};
+    const n = Number(playerCount);
+    const key = options.turnOrder || defaultSetup(n);
+    const cards = TURN_SETUPS[key];
+    if (!cards) return [];
+    if (!options.turnOrder && mageCountFor(key) !== n) return [];
+    return cards.slice();
+  }
+  function findMage(ref) {
+    if (!ref) return null;
+    if (typeof ref === 'string') {
+      const key = ref.trim();
+      const byId = MAGES.find((m) => m.id === key || m.id === slug(key));
+      if (byId) return byId;
+      const named = MAGES.filter((m) => m.name.toLowerCase() === key.toLowerCase());
+      if (named.length === 1) return named[0];
+      const art = letters(key);
+      const byArt = MAGES.filter((m) => letters(m.name) === art || m.id.replace(/-/g, '') === art);
+      return byArt.length === 1 ? byArt[0] : null;
+    }
+    if (ref.id) {
+      const byId = MAGES.find((m) => m.id === ref.id);
+      if (byId) return byId;
+    }
+    const set = ref.set ? String(ref.set) : '';
+    const name = ref.name ? String(ref.name) : '';
+    return MAGES.find((m) => m.name === name && (!set || m.set === set)) || null;
+  }
+  function findNemesis(ref) {
+    if (!ref) return null;
+    if (typeof ref === 'string') {
+      const key = ref.trim();
+      const alias = NEMESIS_ALIASES[slug(key)] || NEMESIS_ALIASES[key.toLowerCase()];
+      if (alias) return NEMESES.find((n) => n.name === alias) || null;
+      const byId = NEMESES.find((n) => n.id === slug(key) || n.name.toLowerCase() === key.toLowerCase());
+      return byId || null;
+    }
+    if (ref.id) {
+      const byId = findNemesis(ref.id);
+      if (byId) return byId;
+    }
+    const name = ref.name ? String(ref.name) : '';
+    const set = ref.set ? String(ref.set) : '';
+    return NEMESES.find((n) => n.name === name && (!set || n.set === set)) || null;
+  }
+  function playerObj(input, i) {
+    if (typeof input === 'string') {
+      const name = input.trim();
+      return name ? { name: name, score: 0, seat: i + 1 } : null;
+    }
+    if (input && typeof input === 'object') {
+      const name = String(input.name || '').trim();
+      if (!name) return null;
+      const p = { name: name, score: 0, seat: i + 1 };
+      if (input.userId || input.user_id) p.userId = input.userId || input.user_id;
+      if (input.isSelf) p.isSelf = true;
+      return p;
+    }
+    return null;
+  }
+  function difficultyProfile(version) {
+    if (version === 'Beginner') return { mage: 12, gravehold: 35, hpDelta: -10, expert: false };
+    if (version === 'Expert') return { mage: 10, gravehold: 30, hpDelta: 0, expert: true };
+    if (version === 'Extinction') return { mage: 8, gravehold: 25, hpDelta: 10, expert: true };
+    return { mage: 10, gravehold: 30, hpDelta: 0, expert: false };
+  }
+  function clampInt(v, min, max, fallback) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.max(min, Math.min(max, Math.trunc(n)));
+  }
+  function lifeTotals(version, houseRules) {
+    const d = difficultyProfile(version);
+    const hr = houseRules || {};
+    let mage = d.mage;
+    let gh = d.gravehold;
+    if (hr.forceLife) {
+      if (hr.startMageLife != null) mage = clampInt(hr.startMageLife, 1, 99, mage);
+      if (hr.startGravehold != null) gh = clampInt(hr.startGravehold, 1, 99, gh);
+    } else {
+      if (hr.startMageLife != null && Number(hr.startMageLife) !== 10) mage = clampInt(hr.startMageLife, 1, 99, mage);
+      if (hr.startGravehold != null && Number(hr.startGravehold) !== 30) gh = clampInt(hr.startGravehold, 1, 99, gh);
+    }
+    return { mage: mage, gravehold: gh, hpDelta: d.hpDelta, expert: d.expert };
+  }
+  function nemesisHp(base, version, name) {
+    if (name === 'Hollow Crown') return 1;
+    let hp = base;
+    if ((version === 'Expert' || version === 'Extinction') && name === 'Bladius') hp = 90;
+    const d = difficultyProfile(version);
+    hp += d.hpDelta;
+    return Math.max(1, hp);
+  }
+  function deckSize(playerCount) {
+    const basic = BASIC_BY_PLAYERS[playerCount] || BASIC_BY_PLAYERS[1];
+    return 9 + basic[0] + basic[1] + basic[2];
+  }
+  function freshBreach(b) {
+    return {
+      slot: b.slot, status: b.status, orient: b.orient, special: b.special || null,
+      focusedThisTurn: false, orientUnverified: !!b.orientUnverified
+    };
+  }
+  function makeMage(seat, playerName, src, life) {
+    return {
+      seat: seat, player: playerName, id: src.id, set: src.set, name: src.name, ability: src.ability,
+      charges: 0, chargesMax: src.charges, abilityUses: 0,
+      life: life, lifeStart: life, lifeMax: life, exhausted: false,
+      startingHand: src.startingHand, startingDeck: src.startingDeck,
+      breaches: src.breaches.map(freshBreach)
+    };
+  }
+  function initialCounters(name, playerCount, expert) {
+    const c = {};
+    if (name === 'Rageborne') c.fury = 1;
+    if (name === 'Carapace Queen') c.husks = 2;
+    if (name === 'Crooked Mask') { c.corruptionDeck = 11; c.corruptionsOut = 0; }
+    if (name === 'Prince of Gluttons') { c.devoured = 3 + (expert ? 9 : 0); c.supplyPiles = 9; }
+    if (name === 'Umbra Titan') c.tokens = expert ? 5 : 8;
+    if (name === 'Gate Witch') c.tokens = 1;
+    if (name === 'Magus of Cloaks') { c.tokens = 4; c.tokenMin = expert ? 3 : 2; c.tokenMax = expert ? 9 : 8; }
+    if (name === 'Hollow Crown') c.acolytes = 1;
+    if (name === 'Ageless Walker') c.exiled = 0;
+    if (name === 'Fenrix') {
+      c.tokens = playerCount >= 4 ? 0 : playerCount === 3 ? 1 : 2;
+      c.clawsInPlay = expert ? 1 : 0;
+      c.clawDeck = null;
+    }
+    return c;
+  }
+  function initialNest() {
+    return [
+      { row: 1, spaces: 5, flies: 1, gh: 2, minions: [{ type: 'maggot', life: 1 }, { type: 'maggot', life: 1 }] },
+      { row: 2, spaces: 4, flies: 2, gh: 2, minions: [] },
+      { row: 3, spaces: 4, flies: 3, gh: 2, minions: [] },
+      { row: 4, spaces: 4, flies: 0, gh: 5, minions: [] },
+      { row: 5, spaces: 2, flies: 0, gh: 0, minions: [] }
+    ];
+  }
+  function initialNemesisBreaches(expert) {
+    return SLOTS.map((slot, i) => ({
+      slot: slot, status: 'closed', orient: 'R', focusCost: (i + 3) + (expert ? 1 : 0)
+    }));
+  }
+  function bindRng(state, rng) {
+    const id = rngSeq++;
+    state.aeonsend.rngId = id;
+    if (typeof rng === 'function') rngs.set(id, rng);
+  }
+
+  function isSetupCall(arg) {
+    if (!arg || typeof arg !== 'object' || Array.isArray(arg)) return false;
+    if (Array.isArray(arg.players) && arg.playerCount == null && !Array.isArray(arg.mages)) return false;
+    return arg.playerCount != null || (Array.isArray(arg.mages) && (arg.nemesis != null || arg.difficulty != null));
+  }
+  function setupError(message) {
+    const err = new Error(message);
+    err.code = 'aeonsend';
+    throw err;
+  }
+  function createFromPicks(opts) {
+    const n = opts.playerCount != null ? Number(opts.playerCount) : (Array.isArray(opts.mages) ? opts.mages.length : NaN);
+    if (!Number.isInteger(n) || n < 1 || n > 4) setupError('playerCount must be 1, 2, 3, or 4');
+    if (!Array.isArray(opts.mages) || opts.mages.length !== n) {
+      setupError('Aeon\'s End needs ' + n + ' mage' + (n === 1 ? '' : 's') + ' for ' + n + ' player' + (n === 1 ? '' : 's') + ', got ' + (Array.isArray(opts.mages) ? opts.mages.length : 0));
+    }
+    const srcs = opts.mages.map((id) => {
+      const mage = findMage(id);
+      if (!mage) setupError('Unknown mage: ' + id);
+      return mage;
+    });
+    if (opts.nemesis == null || opts.nemesis === '') setupError('Pick a nemesis');
+    const nem = findNemesis(opts.nemesis);
+    if (!nem) setupError('Unknown nemesis: ' + opts.nemesis);
+    const difficulty = opts.difficulty != null ? opts.difficulty : (opts.version || 'Normal');
+    if (DIFFICULTIES.indexOf(difficulty) < 0) setupError('Unknown difficulty: ' + difficulty);
+    const names = Array.isArray(opts.names) ? opts.names : (Array.isArray(opts.players) ? opts.players : []);
+    const players = srcs.map((src, i) => {
+      const raw = names[i];
+      if (raw && typeof raw === 'object') return Object.assign({}, raw, { mage: { set: src.set, name: src.name } });
+      return { name: raw ? String(raw) : ('Player ' + (i + 1)), mage: { set: src.set, name: src.name } };
+    });
+    const made = createGamePlayers(players, {
+      version: difficulty,
+      difficulty: difficulty,
+      nemesis: { set: nem.set, name: nem.name },
+      mages: srcs.map((src) => ({ set: src.set, name: src.name })),
+      turnOrder: opts.turnOrder,
+      houseRules: opts.houseRules,
+      supplyLabel: opts.supplyLabel,
+      order: opts.order,
+      rng: opts.rng,
+      id: opts.id,
+      startTime: opts.startTime
+    });
+    if (!made.ok) setupError(made.error || 'Could not start Aeon\'s End');
+    return made.state;
+  }
+  function createGame(players, opts) {
+    if (isSetupCall(players)) return createFromPicks(players);
+    return createGamePlayers(players, opts);
+  }
+  function createGamePlayers(players, opts) {
+    const options = opts || {};
+    const list = Array.isArray(players) ? players : [];
+    if (list.length < 1 || list.length > 4) return fail(null, 'Aeon\'s End needs 1 to 4 mages');
+    const seats = [];
+    for (let i = 0; i < list.length; i++) {
+      const p = playerObj(list[i], i);
+      if (!p) return fail(null, 'Every mage needs a name');
+      if (seats.some((s) => s.name.toLowerCase() === p.name.toLowerCase())) return fail(null, 'Duplicate player name');
+      seats.push(p);
+    }
+    const version = DIFFICULTIES.indexOf(options.version) >= 0 ? options.version : (DIFFICULTIES.indexOf(options.difficulty) >= 0 ? options.difficulty : 'Normal');
+    const hr = Object.assign({ startMageLife: 10, startGravehold: 30, trackNemesisCounters: true, soloMages: 1 }, options.houseRules || {});
+    hr.trackNemesisCounters = hr.trackNemesisCounters !== false;
+    hr.soloMages = hr.soloMages === 2 ? 2 : 1;
+    if (hr.soloMages === 2 && seats.length === 1) return fail(null, 'soloMages 2 needs two mage seats');
+    const totals = lifeTotals(version, options.houseRules || {});
+    const setup = options.turnOrder || defaultSetup(seats.length);
+    if (!TURN_SETUPS[setup]) return fail(null, 'Unknown turn order');
+    if (mageCountFor(setup) !== seats.length) return fail(null, 'Turn order ' + setup + ' does not match ' + seats.length + ' mages');
+    const nem = findNemesis(options.nemesis || 'Rageborne');
+    if (!nem) return fail(null, 'Unknown nemesis');
+    const mageRefs = options.mages || seats.map((s, i) => (list[i] && list[i].mage) || null);
+    const mages = [];
+    for (let i = 0; i < seats.length; i++) {
+      const ref = mageRefs[i];
+      if (!ref) return fail(null, 'Pick a mage for seat ' + (i + 1));
+      const src = findMage(ref);
+      if (!src) return fail(null, 'Unknown mage for seat ' + (i + 1));
+      mages.push(makeMage(i + 1, seats[i].name, src, totals.mage));
+      seats[i].score = totals.mage;
+    }
+    const hp = nemesisHp(nem.hp, version, nem.name);
+    const expert = totals.expert;
+    const composition = TURN_SETUPS[setup].slice();
+    let deck;
+    if (Array.isArray(options.order)) {
+      if (!sameMulti(options.order, composition)) return fail(null, 'Deck order does not match the turn order composition');
+      deck = options.order.slice();
+    } else deck = shuffle(composition, options.rng);
+    const ae = {
+      v: 1, over: false, result: null, reason: null, detail: null,
+      difficulty: version, supplyLabel: options.supplyLabel ? String(options.supplyLabel) : '',
+      trueSolo: seats.length === 1 && hr.soloMages !== 2,
+      turnMode: 'deck', turnOrder: setup, turnRound: 1,
+      deck: deck, discard: [], current: null, pending: null, lastDraw: null,
+      wildHolder: setup === '3p_wild' ? 1 : null,
+      pairs: { '12': { firstWent: null }, '34': { firstWent: null } },
+      turns: { total: 0, nemesis: 0, perSeat: seats.map(() => 0) },
+      gravehold: { life: totals.gravehold, start: totals.gravehold, max: totals.gravehold },
+      nemesis: { set: nem.set, name: nem.name, hp: hp, hpStart: hp, hpMax: hp, dl: nem.dl },
+      counters: initialCounters(nem.name, seats.length, expert),
+      inPlay: { minions: 0, powers: 0 },
+      nemesisDeck: { remaining: deckSize(seats.length), start: deckSize(seats.length) },
+      nemesisBreaches: nem.name === 'Knight of Shackles' ? initialNemesisBreaches(expert) : [],
+      nest: nem.name === 'Maggoth' ? initialNest() : [],
+      trackCounters: hr.trackNemesisCounters,
+      expert: expert,
+      houseRules: {
+        startMageLife: totals.mage, startGravehold: totals.gravehold,
+        trackNemesisCounters: hr.trackNemesisCounters, soloMages: hr.soloMages
+      },
+      expedition: null,
+      mages: mages,
+      log: []
+    };
+    const state = {
+      id: options.id || ('aeonsend_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6)),
+      type: GAME_KEY, gameName: "Aeon's End", version: version, target: null, low: false, phase: 'turn',
+      startTime: options.startTime || new Date().toISOString(), endTime: null, winner: null,
+      players: seats, rounds: [], undoStack: [], aeonsend: ae, meta: { mode: 'coop' }
+    };
+    bindRng(state, options.rng);
+    syncPublic(state);
+    emit(state, 'start', { turnOrder: setup, nemesis: nem.name });
+    return { ok: true, state: state };
+  }
+
+  function mageBySeat(state, seat) {
+    const n = Number(seat);
+    return state.aeonsend.mages.find((m) => m.seat === n) || null;
+  }
+  function syncScores(state) {
+    state.players.forEach((p, i) => {
+      const m = state.aeonsend.mages[i];
+      if (m) { p.score = m.life; p.seat = m.seat; }
+    });
+  }
+  function publicBreaches(list) {
+    return (list || []).map((b) => {
+      const o = { slot: b.slot, status: b.status };
+      if (b.status === 'closed') o.orient = b.orient || null;
+      if (b.special) o.special = b.special;
+      o.focused = !!b.focusedThisTurn;
+      return o;
+    });
+  }
+  function publicCounters(ae) {
+    const out = {};
+    Object.keys(ae.counters || {}).forEach((k) => {
+      const v = ae.counters[k];
+      if (v == null) return;
+      if (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') out[k] = v;
+    });
+    if (ae.nemesis.name === 'Maggoth' && ae.nest) {
+      out.nest = ae.nest.map((r) => ({ row: r.row, spaces: r.spaces, filled: r.minions.length >= r.spaces, minions: r.minions.length }));
+    }
+    if (ae.nemesis.name === 'Knight of Shackles') {
+      out.nemesisBreaches = ae.nemesisBreaches.map((b) => ({ slot: b.slot, status: b.status, orient: b.status === 'closed' ? b.orient : null }));
+    }
+    return out;
+  }
+  function publicAe(state) {
+    const ae = state.aeonsend;
+    return {
+      v: 1,
+      nemesis: { set: ae.nemesis.set, name: ae.nemesis.name, hpStart: ae.nemesis.hpStart, hpEnd: ae.nemesis.hp },
+      gravehold: { start: ae.gravehold.start, end: ae.gravehold.life },
+      counters: publicCounters(ae),
+      turnMode: 'deck',
+      turnOrder: ae.turnOrder,
+      turns: { total: ae.turns.total, nemesis: ae.turns.nemesis, perSeat: ae.turns.perSeat.slice() },
+      houseRules: clone(ae.houseRules),
+      expedition: ae.expedition,
+      outcomeReason: ae.outcomeReason || ae.reason || null,
+      mages: ae.mages.map((m) => ({
+        seat: m.seat, player: m.player, set: m.set, name: m.name,
+        lifeStart: m.lifeStart, lifeEnd: m.life, exhausted: !!m.exhausted,
+        charges: m.charges, chargesMax: m.chargesMax, abilityUses: m.abilityUses,
+        breaches: publicBreaches(m.breaches).map((b) => {
+          const o = { slot: b.slot, status: b.status };
+          if (b.status === 'closed') o.orient = b.orient;
+          if (b.special) o.special = b.special;
+          o.focused = !!b.focused;
+          return o;
+        })
+      }))
+    };
+  }
+  function syncPublic(state) {
+    const ae = state.aeonsend;
+    syncScores(state);
+    state.meta = state.meta || {};
+    state.meta.mode = 'coop';
+    if (ae.result) state.meta.result = ae.result;
+    else delete state.meta.result;
+    if (ae.reason) state.meta.reason = ae.reason;
+    state.meta.aeonsend = publicAe(state);
+    const win = ae.result === 'players';
+    state.players.forEach((p) => { p.isWinner = win; });
+    if (ae.result === 'players') state.winner = state.players.map((p) => p.name).join(', ');
+    else if (ae.result === 'nemesis') state.winner = '';
+    else state.winner = null;
+  }
+  function endGame(state, result, reason, detail) {
+    const ae = state.aeonsend;
+    if (ae.over) return;
+    ae.over = true;
+    ae.result = result;
+    ae.reason = reason;
+    ae.detail = detail || null;
+    ae.outcomeReason = detail || reason;
+    state.endTime = state.endTime || new Date().toISOString();
+    syncPublic(state);
+    emit(state, 'game-over', { result: result, reason: reason, detail: detail || null });
+  }
+  function checkEnd(state) {
+    const ae = state.aeonsend;
+    if (ae.over) return;
+    if (ae.gravehold.life <= 0) return endGame(state, 'nemesis', 'gravehold_zero');
+    if (!ae.trueSolo && ae.mages.length && ae.mages.every((m) => m.exhausted)) return endGame(state, 'nemesis', 'all_exhausted');
+    if (ae.nemesis.name !== 'Hollow Crown' && ae.nemesis.hp <= 0) return endGame(state, 'players', 'nemesis_hp_zero');
+    if (ae.trackCounters && ae.nemesis.name === 'Umbra Titan' && ae.counters.tokens <= 0) return endGame(state, 'nemesis', 'nemesis_special_loss', 'umbra_tokens');
+    if (ae.nemesis.name === 'Fenrix' && ae.counters.clawDeck === 0) return endGame(state, 'nemesis', 'fenrix_claw_deck', 'fenrix_claw_deck');
+    if (ae.nemesis.name === 'Prince of Gluttons' && ae.counters.supplyPiles === 0) return endGame(state, 'nemesis', 'nemesis_special_loss', 'prince_supply');
+    const iv = (ae.nemesisBreaches || []).find((b) => b.slot === 'IV');
+    if (iv && iv.status === 'open') return endGame(state, 'nemesis', 'nemesis_special_loss', 'knight_breach_iv');
+    const top = ae.nest && ae.nest[4];
+    if (top && top.minions.length >= top.spaces) return endGame(state, 'nemesis', 'nemesis_special_loss', 'maggoth_top_row');
+    if (ae.nemesis.name === 'Hollow Crown' && ae.counters.acolytes === 0 && ae._endCheck) return endGame(state, 'players', 'nemesis_special_win', 'hollow_crown');
+    if (ae._deckCleared) return endGame(state, 'players', 'nemesis_deck_cleared');
+  }
+  function act(state, fn) {
+    if (!state || !state.aeonsend || state.type !== GAME_KEY) return fail(state, 'Not an Aeon\'s End game');
+    if (state.aeonsend.over) return fail(state, 'Game is over');
+    const next = cloneData(state);
+    pushUndo(next, state);
+    next.phase = 'turn';
+    const extra = {};
+    const error = fn(next, extra);
+    if (error) return fail(state, error);
+    checkEnd(next);
+    syncPublic(next);
+    return Object.assign({ ok: true, state: next }, extra);
+  }
+  function hurtGravehold(state, amount) {
+    const n = Math.max(0, Math.trunc(Number(amount) || 0));
+    if (!n || state.aeonsend.over) return;
+    state.aeonsend.gravehold.life = Math.max(0, state.aeonsend.gravehold.life - n);
+    emit(state, 'gravehold-damage', { amount: n, life: state.aeonsend.gravehold.life });
+  }
+  function lowestSeat(state) {
+    let best = state.aeonsend.mages[0];
+    state.aeonsend.mages.forEach((m) => { if (m.life < best.life) best = m; });
+    return best.seat;
+  }
+  function destroyOne(state, mage, slot) {
+    const live = mage.breaches.filter((b) => b.status === 'closed' || b.status === 'open');
+    if (!live.length) return;
+    let target = slot ? mage.breaches.find((b) => b.slot === slot && (b.status === 'closed' || b.status === 'open')) : null;
+    if (!target) target = live[live.length - 1];
+    target.status = 'destroyed';
+    target.orient = null;
+    target.focusedThisTurn = false;
+    emit(state, 'breach-destroy', { seat: mage.seat, slot: target.slot });
+  }
+  function doUnleash(state, opts) {
+    const ae = state.aeonsend;
+    if (ae.over || !ae.trackCounters) return;
+    const name = ae.nemesis.name;
+    const expert = ae.expert;
+    const choice = opts && opts.choice;
+    if (name === 'Rageborne') ae.counters.fury += 1;
+    else if (name === 'Carapace Queen') addHusks(state, expert ? 3 : 2);
+    else if (name === 'Crooked Mask') {
+      if (ae.counters.corruptionDeck <= 0) hurtGravehold(state, 2);
+      else { ae.counters.corruptionDeck -= 1; ae.counters.corruptionsOut += 1; }
+    } else if (name === 'Prince of Gluttons') {
+      ae.counters.devoured += ae.mages.length <= 2 ? 3 : 2;
+    } else if (name === 'Umbra Titan') {
+      const nem = nemesisInDiscard(ae);
+      if (choice === 'token') ae.counters.tokens -= 1;
+      else if (choice === 'player') hurtMage(state, (opts && opts.seat) || lowestSeat(state), 2, {}, true);
+      else if (choice === 'gravehold') hurtGravehold(state, 2);
+      else if (nem >= 2) hurtGravehold(state, 2);
+      else if (nem === 1) hurtMage(state, (opts && opts.seat) || lowestSeat(state), 2, {}, true);
+      else ae.counters.tokens -= 1;
+    } else if (name === 'Gate Witch') ae.counters.tokens += 1;
+    else if (name === 'Magus of Cloaks') {
+      if (choice === 'gravehold') hurtGravehold(state, 2);
+      else ae.counters.tokens = Math.min(ae.counters.tokenMax, ae.counters.tokens + 2);
+    } else if (name === 'Maggoth') {
+      if (expert) { placeOne(state, 'fly'); placeOne(state, 'maggot'); }
+      else { placeOne(state, 'maggot'); placeOne(state, 'maggot'); }
+    } else if (name === 'Knight of Shackles') focusCheapestNemesisBreach(state);
+    else if (name === 'Bladius') {
+      let fewest = null, nOpen = Infinity;
+      ae.mages.forEach((m) => {
+        const open = m.breaches.filter((b) => b.status === 'open').length;
+        if (open < nOpen) { nOpen = open; fewest = m; }
+      });
+      if (fewest) hurtMage(state, fewest.seat, 2, {}, true);
+    }
+    emit(state, 'unleash', { nemesis: name });
+  }
+  function hurtMage(state, seat, amount, opts, fromUnleash) {
+    if (state.aeonsend.over) return null;
+    const m = mageBySeat(state, seat);
+    if (!m) return 'Unknown mage';
+    const n = Math.max(0, Math.trunc(Number(amount) || 0));
+    if (m.exhausted) {
+      hurtGravehold(state, n * 2);
+      emit(state, 'mage-damage', { seat: m.seat, amount: n, exhausted: true, gravehold: n * 2 });
+      return null;
+    }
+    m.life = Math.max(0, m.life - n);
+    emit(state, 'mage-damage', { seat: m.seat, amount: n, life: m.life });
+    if (m.life === 0) exhaustMage(state, m, opts || {}, fromUnleash);
+    return null;
+  }
+  function exhaustMage(state, mage, opts, fromUnleash) {
+    const ae = state.aeonsend;
+    mage.exhausted = true;
+    mage.life = 0;
+    mage.charges = 0;
+    emit(state, 'exhaust', { seat: mage.seat });
+    if (!ae.trueSolo && ae.mages.every((m) => m.exhausted)) {
+      endGame(state, 'nemesis', 'all_exhausted');
+      return;
+    }
+    if (fromUnleash) {
+      destroyOne(state, mage, opts.destroySlot);
+      return;
+    }
+    if (ae.nemesis.name === 'Hollow Crown') hurtGravehold(state, 4);
+    else {
+      ae._depth = (ae._depth || 0) + 1;
+      if (ae._depth <= 6) { doUnleash(state, opts); if (!ae.over) doUnleash(state, opts); }
+      ae._depth -= 1;
+    }
+    if (!ae.over) destroyOne(state, mage, opts.destroySlot);
+  }
+  function addHusks(state, n) {
+    const c = state.aeonsend.counters;
+    for (let i = 0; i < n; i++) {
+      if (state.aeonsend.over) return;
+      if (c.husks >= 15) hurtGravehold(state, 1);
+      c.husks += 1;
+    }
+  }
+  function placeOne(state, kind) {
+    const ae = state.aeonsend;
+    if (ae.over || !ae.nest) return;
+    const row = ae.nest.find((r) => r.minions.length < r.spaces);
+    if (!row) { endGame(state, 'nemesis', 'nemesis_special_loss', 'maggoth_top_row'); return; }
+    row.minions.push({ type: kind, life: kind === 'fly' ? 2 : 1 });
+    emit(state, 'nest', { row: row.row, kind: kind });
+    if (row.minions.length >= row.spaces) {
+      if (row.row === 5) { endGame(state, 'nemesis', 'nemesis_special_loss', 'maggoth_top_row'); return; }
+      if (row.gh) hurtGravehold(state, row.gh);
+      for (let i = 0; i < row.flies; i++) { if (!ae.over) placeOne(state, 'fly'); }
+    }
+  }
+  function focusCheapestNemesisBreach(state) {
+    const list = state.aeonsend.nemesisBreaches.filter((b) => b.status === 'closed');
+    if (!list.length) return;
+    list.sort((a, b) => a.focusCost - b.focusCost || SLOTS.indexOf(a.slot) - SLOTS.indexOf(b.slot));
+    rotateNemesisBreach(state, list[0], true);
+  }
+  function rotateNemesisBreach(state, breach, openPastU) {
+    if (breach.status !== 'closed') return;
+    const i = CYCLE.indexOf(breach.orient);
+    if (i < 0 || i === CYCLE.length - 1) {
+      if (openPastU) openNemesisBreachInner(state, breach);
+      return;
+    }
+    breach.orient = CYCLE[i + 1];
+  }
+  function openNemesisBreachInner(state, breach) {
+    breach.status = 'open';
+    breach.orient = null;
+    const ae = state.aeonsend;
+    if (breach.slot === 'IV') { endGame(state, 'nemesis', 'nemesis_special_loss', 'knight_breach_iv'); return; }
+    if (breach.slot === 'I') {
+      const seats = ae.mages.slice(0, 2);
+      if (seats.length === 1) hurtMage(state, seats[0].seat, 2, {}, true);
+      else seats.forEach((m) => hurtMage(state, m.seat, 2, {}, true));
+    } else if (breach.slot === 'III') hurtGravehold(state, 7);
+  }
+  function nemesisInDiscard(ae) {
+    return ae.discard.filter((c) => c === 'N1' || c === 'N2' || (typeof c === 'string' && c.charAt(0) === 'N')).length;
+  }
+  function clearFocus(ae) {
+    ae.mages.forEach((m) => m.breaches.forEach((b) => { b.focusedThisTurn = false; }));
+  }
+  function nextSeat(seat, n) { return seat >= n ? 1 : seat + 1; }
+
+  function applyDrawnCard(state, card, opts) {
+    const ae = state.aeonsend;
+    const before = {
+      card: card,
+      turnsBefore: clone(ae.turns),
+      wildHolderBefore: ae.wildHolder,
+      pairsBefore: clone(ae.pairs),
+      currentBefore: ae.current ? clone(ae.current) : null
+    };
+    clearFocus(ae);
+    ae.turns.total += 1;
+    ae.pending = null;
+    const extra = { card: card, needsChoice: false, options: null };
+    if (card === 'N1' || card === 'N2') {
+      ae.turns.nemesis += 1;
+      ae.current = { kind: 'nemesis', card: card };
+    } else if (card === 'W') {
+      if (ae.turnOrder === '3p_old') {
+        const options = ae.mages.map((m) => m.seat);
+        ae.pending = { type: 'wild', card: card, options: options };
+        ae.current = { kind: 'pending', card: card, options: options };
+        extra.needsChoice = true;
+        extra.options = options;
+      } else {
+        const seat = ae.wildHolder || 1;
+        ae.turns.perSeat[seat - 1] += 1;
+        ae.current = { kind: 'mage', seat: seat, card: card };
+        ae.wildHolder = nextSeat(seat, ae.mages.length);
+      }
+    } else if (card === '12a' || card === '12b' || card === '34a' || card === '34b') {
+      const pair = card.indexOf('12') === 0 ? '12' : '34';
+      const a = pair === '12' ? 1 : 3;
+      const b = a + 1;
+      const slot = ae.pairs[pair];
+      if (slot.firstWent == null) {
+        const chosen = Number(opts && opts.seat);
+        if (chosen === a || chosen === b) commitPair(ae, card, pair, chosen);
+        else {
+          ae.pending = { type: 'pair', pair: pair, card: card, options: [a, b] };
+          ae.current = { kind: 'pending', card: card, options: [a, b] };
+          extra.needsChoice = true;
+          extra.options = [a, b];
+        }
+      } else {
+        const seat = slot.firstWent === a ? b : a;
+        slot.firstWent = null;
+        ae.turns.perSeat[seat - 1] += 1;
+        ae.current = { kind: 'mage', seat: seat, card: card };
+      }
+    } else if (/^P[1-4]$/.test(card)) {
+      const seat = Number(card.slice(1));
+      ae.turns.perSeat[seat - 1] += 1;
+      ae.current = { kind: 'mage', seat: seat, card: card };
+    } else return 'Unknown turn card ' + card;
+    ae.lastDraw = before;
+    extra.current = ae.current;
+    if (ae.mages.some((m) => m.name === 'Phaedraxa')) extra.reminder = 'Phaedraxa: Auspex Rune';
+    return extra;
+  }
+  function commitPair(ae, card, pair, seat) {
+    ae.pairs[pair].firstWent = seat;
+    ae.pending = null;
+    ae.turns.perSeat[seat - 1] += 1;
+    ae.current = { kind: 'mage', seat: seat, card: card };
+  }
+
+  function drawTurnCard(state, opts) {
+    const options = opts || {};
+    return act(state, (s, extra) => {
+      const ae = s.aeonsend;
+      if (ae.pending) return 'Resolve the current turn card first';
+      let reshuffled = false;
+      if (!ae.deck.length) {
+        if (!ae.discard.length) return 'Turn order deck is empty';
+        ae.deck = shuffle(ae.discard, rngOf(s, options));
+        ae.discard = [];
+        ae.turnRound += 1;
+        reshuffled = true;
+        emit(s, 'reshuffle', { round: ae.turnRound });
+      }
+      const card = ae.deck.shift();
+      ae.discard.push(card);
+      const applied = applyDrawnCard(s, card, options);
+      if (typeof applied === 'string') return applied;
+      emit(s, 'draw', { card: card, reshuffled: reshuffled });
+      extra.card = card;
+      extra.current = applied.current;
+      extra.reshuffled = reshuffled;
+      extra.needsChoice = !!applied.needsChoice;
+      extra.options = applied.options || null;
+      if (applied.reminder) extra.reminder = applied.reminder;
+      return null;
+    });
+  }
+  function correctTurnCard(state, cardId, opts) {
+    const options = opts || {};
+    const id = String(cardId || '');
+    return act(state, (s, extra) => {
+      const ae = s.aeonsend;
+      if (!ae.discard.length || !ae.lastDraw) return 'No turn card to correct';
+      if (!TURN_SETUPS[ae.turnOrder] || TURN_SETUPS[ae.turnOrder].indexOf(id) < 0) return 'Card is not in this turn order deck';
+      const top = ae.discard[ae.discard.length - 1];
+      ae.turns = clone(ae.lastDraw.turnsBefore);
+      ae.wildHolder = ae.lastDraw.wildHolderBefore;
+      ae.pairs = clone(ae.lastDraw.pairsBefore);
+      ae.current = ae.lastDraw.currentBefore ? clone(ae.lastDraw.currentBefore) : null;
+      ae.pending = null;
+      if (top !== id) {
+        const di = ae.deck.indexOf(id);
+        if (di >= 0) { ae.deck[di] = top; ae.discard[ae.discard.length - 1] = id; }
+        else {
+          let found = -1;
+          for (let i = 0; i < ae.discard.length - 1; i++) if (ae.discard[i] === id) found = i;
+          if (found < 0) return 'That card is not still in the deck or discard';
+          ae.discard[found] = top;
+          ae.discard[ae.discard.length - 1] = id;
+        }
+      }
+      const card = ae.discard[ae.discard.length - 1];
+      const applied = applyDrawnCard(s, card, options);
+      if (typeof applied === 'string') return applied;
+      emit(s, 'correct-turn', { from: top, card: card });
+      extra.card = card;
+      extra.current = applied.current;
+      extra.needsChoice = !!applied.needsChoice;
+      extra.options = applied.options || null;
+      return null;
+    });
+  }
+  function chooseTurnPlayer(state, seat) {
+    const n = Number(seat);
+    return act(state, (s, extra) => {
+      const ae = s.aeonsend;
+      if (!ae.pending) return 'No turn-card choice is waiting';
+      if (ae.pending.options.indexOf(n) < 0) return 'That player cannot take this card';
+      const card = ae.pending.card;
+      if (ae.pending.type === 'pair') commitPair(ae, card, ae.pending.pair, n);
+      else {
+        ae.pending = null;
+        ae.turns.perSeat[n - 1] += 1;
+        ae.current = { kind: 'mage', seat: n, card: card };
+      }
+      emit(s, 'choose-turn', { seat: n, card: card });
+      extra.current = ae.current;
+      return null;
+    });
+  }
+
+  function selectMage(state, seat, mage) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      const src = findMage(mage);
+      if (!src) return 'Unknown mage';
+      const life = m.lifeMax;
+      const next = makeMage(m.seat, m.player, src, life);
+      next.life = Math.min(life, m.life);
+      next.exhausted = m.exhausted;
+      if (next.exhausted) next.life = 0;
+      const i = s.aeonsend.mages.indexOf(m);
+      s.aeonsend.mages[i] = next;
+      return null;
+    });
+  }
+  function selectNemesis(state, ref) {
+    return act(state, (s) => {
+      const nem = findNemesis(ref);
+      if (!nem) return 'Unknown nemesis';
+      const ae = s.aeonsend;
+      const hp = nemesisHp(nem.hp, ae.difficulty, nem.name);
+      ae.nemesis = { set: nem.set, name: nem.name, hp: hp, hpStart: hp, hpMax: hp, dl: nem.dl };
+      ae.counters = initialCounters(nem.name, ae.mages.length, ae.expert);
+      ae.nemesisBreaches = nem.name === 'Knight of Shackles' ? initialNemesisBreaches(ae.expert) : [];
+      ae.nest = nem.name === 'Maggoth' ? initialNest() : [];
+      ae.inPlay = { minions: 0, powers: 0 };
+      return null;
+    });
+  }
+
+  function damageMage(state, seat, amount, opts) {
+    return act(state, (s) => hurtMage(s, seat, amount, opts || {}, false));
+  }
+  function healMage(state, seat, amount) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      if (m.exhausted) return 'An exhausted mage cannot gain life';
+      const n = Math.max(0, Math.trunc(Number(amount) || 0));
+      m.life = Math.min(m.lifeMax, m.life + n);
+      emit(s, 'mage-heal', { seat: m.seat, amount: n, life: m.life });
+      return null;
+    });
+  }
+  function damageGravehold(state, amount) {
+    return act(state, (s) => { hurtGravehold(s, amount); return null; });
+  }
+  function healGravehold(state, amount) {
+    return act(state, (s) => {
+      const n = Math.max(0, Math.trunc(Number(amount) || 0));
+      const g = s.aeonsend.gravehold;
+      g.life = Math.min(g.max, g.life + n);
+      emit(s, 'gravehold-heal', { amount: n, life: g.life });
+      return null;
+    });
+  }
+  function damageNemesis(state, amount, opts) {
+    return act(state, (s) => {
+      const ae = s.aeonsend;
+      if (ae.nemesis.name === 'Hollow Crown') {
+        emit(s, 'nemesis-damage', { amount: 0, ignored: true });
+        return null;
+      }
+      let n = Math.max(0, Math.trunc(Number(amount) || 0));
+      if (ae.nemesis.name === 'Magus of Cloaks' && ae.trackCounters) {
+        const tokens = ae.counters.tokens;
+        n = Math.max(0, n - tokens);
+        ae.counters.tokens = Math.max(ae.counters.tokenMin, tokens - 1);
+      }
+      ae.nemesis.hp = Math.max(0, ae.nemesis.hp - n);
+      emit(s, 'nemesis-damage', { amount: n, hp: ae.nemesis.hp });
+      return null;
+    });
+  }
+  function healNemesis(state, amount) {
+    return act(state, (s) => {
+      const n = Math.max(0, Math.trunc(Number(amount) || 0));
+      const nem = s.aeonsend.nemesis;
+      if (nem.name === 'Hollow Crown') return null;
+      nem.hp = Math.min(nem.hpMax, nem.hp + n);
+      emit(s, 'nemesis-heal', { amount: n, hp: nem.hp });
+      return null;
+    });
+  }
+  function gainCharge(state, seat, n) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      if (m.exhausted) return 'An exhausted mage cannot gain a charge';
+      const add = n == null ? 1 : Math.trunc(Number(n));
+      if (!Number.isFinite(add) || add < 1) return 'Charge amount must be at least 1';
+      m.charges = Math.min(m.chargesMax, m.charges + add);
+      emit(s, 'charge', { seat: m.seat, charges: m.charges });
+      return null;
+    });
+  }
+  function activateAbility(state, seat) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      if (m.exhausted) return 'An exhausted mage cannot use an ability';
+      if (m.charges < m.chargesMax) return 'The ability needs every charge';
+      m.charges = 0;
+      m.abilityUses += 1;
+      emit(s, 'ability', { seat: m.seat, ability: m.ability, uses: m.abilityUses });
+      return null;
+    });
+  }
+  function breachOf(mage, slot) { return mage.breaches.find((b) => b.slot === slot) || null; }
+  function focusBreach(state, seat, slot) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      const b = breachOf(m, slot);
+      if (!b || b.status === 'none') return 'That breach is not on this mage';
+      if (b.status === 'destroyed') return 'That breach is destroyed';
+      if (b.status === 'open') return 'That breach is already open';
+      const i = CYCLE.indexOf(b.orient);
+      if (b.orient == null || i < 0) {
+        b.orient = 'D';
+        b.focusedThisTurn = true;
+        emit(s, 'breach-focus', { seat: m.seat, slot: slot, orient: b.orient });
+      } else if (i === CYCLE.length - 1) {
+        b.status = 'open';
+        b.orient = null;
+        b.focusedThisTurn = false;
+        emit(s, 'breach-open', { seat: m.seat, slot: slot });
+      } else {
+        b.orient = CYCLE[i + 1];
+        b.focusedThisTurn = true;
+        emit(s, 'breach-focus', { seat: m.seat, slot: slot, orient: b.orient });
+      }
+      return null;
+    });
+  }
+  function openBreach(state, seat, slot) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      const b = breachOf(m, slot);
+      if (!b || b.status === 'none') return 'That breach is not on this mage';
+      if (b.status === 'destroyed') return 'That breach is destroyed';
+      b.status = 'open';
+      b.orient = null;
+      b.focusedThisTurn = false;
+      emit(s, 'breach-open', { seat: m.seat, slot: slot });
+      return null;
+    });
+  }
+  function destroyBreach(state, seat, slot) {
+    return act(state, (s) => {
+      const m = mageBySeat(s, seat);
+      if (!m) return 'Unknown mage';
+      const b = breachOf(m, slot);
+      if (!b || b.status === 'none') return 'That breach is not on this mage';
+      if (b.status === 'destroyed') return 'That breach is already destroyed';
+      b.status = 'destroyed';
+      b.orient = null;
+      b.focusedThisTurn = false;
+      emit(s, 'breach-destroy', { seat: m.seat, slot: slot });
+      return null;
+    });
+  }
+  function unleash(state, times, opts) {
+    const n = times == null ? 1 : Math.trunc(Number(times));
+    return act(state, (s) => {
+      if (!Number.isFinite(n) || n < 1) return 'Unleash needs a positive count';
+      for (let i = 0; i < n && !s.aeonsend.over; i++) doUnleash(s, opts || {});
+      return null;
+    });
+  }
+  function endTurn(state) {
+    return act(state, (s) => {
+      const ae = s.aeonsend;
+      ae._endCheck = true;
+      const nemesisTurn = !!(ae.current && ae.current.kind === 'nemesis');
+      if (nemesisTurn) {
+        if (ae.nemesis.name === 'Rageborne' && ae.trackCounters && ae.counters.fury >= 4) {
+          ae.counters.fury = Math.max(0, ae.counters.fury - (ae.expert ? 1 : 3));
+        }
+        if (ae.nemesis.name === 'Gate Witch' && ae.trackCounters && ae.counters.tokens >= 5 && nemesisInDiscard(ae) === 1) {
+          ae.deck.push('N1');
+          ae.deck = shuffle(ae.deck, rngOf(s, {}));
+          ae.counters.tokens -= ae.expert ? 3 : 4;
+        }
+        if (ae.nemesis.name === 'Fenrix' && ae.trackCounters && ae.counters.tokens >= 4) {
+          ae.counters.tokens -= 2;
+          ae.counters.clawsInPlay += 1;
+          if (typeof ae.counters.clawDeck === 'number') ae.counters.clawDeck -= 1;
+        }
+      }
+      let reshuffled = false;
+      if (!ae.deck.length && ae.discard.length) {
+        ae.deck = shuffle(ae.discard, rngOf(s, {}));
+        ae.discard = [];
+        ae.turnRound += 1;
+        reshuffled = true;
+        emit(s, 'reshuffle', { round: ae.turnRound });
+      }
+      if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
+        ae._deckCleared = true;
+      }
+      s.phase = 'ended';
+      emit(s, 'end-turn', { current: ae.current, reshuffled: reshuffled, round: ae.turnRound });
+      return null;
+    });
+  }
+  function declareOutcome(state, result, reason) {
+    if (result !== 'players' && result !== 'nemesis') {
+      throw new Error('declareOutcome result must be "players" or "nemesis"');
+    }
+    const why = reason == null || String(reason).trim() === '' ? 'manual' : String(reason);
+    return act(state, (s) => {
+      s.aeonsend.outcomeReason = why;
+      endGame(s, result, why, null);
+      s.aeonsend.outcomeReason = why;
+      return null;
+    });
+  }
+  function drawNemesisCard(state, opts) {
+    const options = opts || {};
+    return act(state, (s) => {
+      const ae = s.aeonsend;
+      if (ae.nemesisDeck.remaining <= 0) {
+        if (ae.nemesis.name === 'Bladius') {
+          endGame(s, 'nemesis', 'bladius_cannot_draw', 'bladius_cannot_draw');
+          return null;
+        }
+        for (let i = 0; i < 3 && !ae.over; i++) doUnleash(s, options);
+        if (!ae.over && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') ae._deckCleared = true;
+        emit(s, 'nemesis-draw', { empty: true });
+        return null;
+      }
+      ae.nemesisDeck.remaining -= 1;
+      const kind = options.kind || 'attack';
+      if (kind === 'minion') ae.inPlay.minions += 1;
+      else if (kind === 'power') ae.inPlay.powers += 1;
+      if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
+        ae._deckCleared = true;
+      }
+      emit(s, 'nemesis-draw', { kind: kind, remaining: ae.nemesisDeck.remaining });
+      return null;
+    });
+  }
+  function setInPlay(state, counts) {
+    return act(state, (s) => {
+      const c = counts || {};
+      if (c.minions != null) s.aeonsend.inPlay.minions = Math.max(0, Math.trunc(Number(c.minions) || 0));
+      if (c.powers != null) s.aeonsend.inPlay.powers = Math.max(0, Math.trunc(Number(c.powers) || 0));
+      const ae = s.aeonsend;
+      if (ae.nemesisDeck.remaining === 0 && ae.inPlay.minions === 0 && ae.inPlay.powers === 0 && ae.nemesis.name !== 'Hollow Crown') {
+        ae._deckCleared = true;
+      }
+      return null;
+    });
+  }
+  function swarm(state) {
+    return act(state, (s) => {
+      if (s.aeonsend.nemesis.name !== 'Carapace Queen') return 'Swarm is the Carapace Queen\'s husk track';
+      const h = s.aeonsend.counters.husks;
+      if (h >= 13) { endGame(s, 'nemesis', 'nemesis_special_loss', 'carapace_swarm'); emit(s, 'swarm', { husks: h }); return null; }
+      if (h <= 3) addHusks(s, 4);
+      else if (h <= 6) addHusks(s, 2);
+      else if (h <= 10) hurtGravehold(s, 5);
+      else {
+        hurtMage(s, lowestSeat(s), 3, {}, true);
+        s.aeonsend.counters.husks = Math.max(0, s.aeonsend.counters.husks - 1);
+      }
+      emit(s, 'swarm', { husks: s.aeonsend.counters.husks });
+      return null;
+    });
+  }
+  function placeNest(state, kind) {
+    const k = kind === 'fly' ? 'fly' : 'maggot';
+    return act(state, (s) => {
+      if (s.aeonsend.nemesis.name !== 'Maggoth') return 'The nest mat is Maggoth\'s';
+      placeOne(s, k);
+      return null;
+    });
+  }
+  function damageNest(state, amount) {
+    return act(state, (s) => {
+      if (s.aeonsend.nemesis.name !== 'Maggoth') return 'The nest mat is Maggoth\'s';
+      let left = Math.max(0, Math.trunc(Number(amount) || 0));
+      while (left > 0 && !s.aeonsend.over) {
+        let row = null;
+        for (let i = s.aeonsend.nest.length - 1; i >= 0; i--) {
+          if (s.aeonsend.nest[i].minions.length) { row = s.aeonsend.nest[i]; break; }
+        }
+        if (!row) return 'No minion on the nest';
+        const minion = row.minions[row.minions.length - 1];
+        const hit = Math.min(left, minion.life);
+        minion.life -= hit;
+        left -= hit;
+        if (minion.life <= 0) row.minions.pop();
+      }
+      emit(s, 'nest', { damage: amount });
+      return null;
+    });
+  }
+  function focusNemesisBreach(state, slot) {
+    return act(state, (s) => {
+      const b = s.aeonsend.nemesisBreaches.find((x) => x.slot === slot);
+      if (!b) return 'That nemesis breach is not in play';
+      if (b.status !== 'closed') return 'That nemesis breach is not closed';
+      rotateNemesisBreach(s, b, true);
+      return null;
+    });
+  }
+  function openNemesisBreach(state, slot) {
+    return act(state, (s) => {
+      const b = s.aeonsend.nemesisBreaches.find((x) => x.slot === slot);
+      if (!b) return 'That nemesis breach is not in play';
+      if (b.status === 'open') return 'That nemesis breach is already open';
+      openNemesisBreachInner(s, b);
+      return null;
+    });
+  }
+  function rewindNemesisBreach(state, slot) {
+    return act(state, (s) => {
+      const b = s.aeonsend.nemesisBreaches.find((x) => x.slot === slot);
+      if (!b) return 'That nemesis breach is not in play';
+      if (b.status === 'open') { b.status = 'closed'; b.orient = 'U'; return null; }
+      const i = CYCLE.indexOf(b.orient);
+      if (i > 0) b.orient = CYCLE[i - 1];
+      return null;
+    });
+  }
+  function setCounter(state, key, value) {
+    return act(state, (s) => {
+      const k = String(key || '');
+      if (!k) return 'Counter name required';
+      if (k === 'clawDeck' && value == null) s.aeonsend.counters.clawDeck = null;
+      else {
+        const n = Math.trunc(Number(value));
+        s.aeonsend.counters[k] = Number.isFinite(n) ? n : 0;
+      }
+      emit(s, 'counter', { key: k, value: s.aeonsend.counters[k] });
+      return null;
+    });
+  }
+  function setSupplyEmpty(state) {
+    return act(state, (s) => {
+      if (s.aeonsend.nemesis.name !== 'Prince of Gluttons') return 'Supply exhaustion is the Prince of Gluttons\' loss';
+      s.aeonsend.counters.supplyPiles = 0;
+      emit(s, 'counter', { key: 'supplyPiles', value: 0 });
+      return null;
+    });
+  }
+  function emptyClawDeck(state) {
+    return act(state, (s) => {
+      if (s.aeonsend.nemesis.name !== 'Fenrix') return 'The claw deck is Fenrix\'s';
+      s.aeonsend.counters.clawDeck = 0;
+      emit(s, 'counter', { key: 'clawDeck', value: 0 });
+      return null;
+    });
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const stack = state.undoStack.slice(0, -1);
+    const restored = clone(state.undoStack[state.undoStack.length - 1]);
+    restored.undoStack = stack;
+    emit(restored, 'undo', {});
+    syncPublic(restored);
+    return { ok: true, state: restored };
+  }
+  function outcome(state) {
+    const ae = state && state.aeonsend;
+    if (!ae) return { over: false, result: null, reason: null, detail: null };
+    return { over: !!ae.over, result: ae.result || null, reason: ae.reason || null, detail: ae.detail || null };
+  }
+  function toRecord(state) {
+    const ae = state.aeonsend;
+    const rec = {
+      id: state.id, type: GAME_KEY, gameName: "Aeon's End", version: state.version, target: null,
+      startTime: state.startTime, endTime: state.endTime || new Date().toISOString(),
+      winner: ae.result === 'players' ? state.players.map((p) => p.name).join(', ') : '',
+      players: state.players.map((p) => {
+        const o = { name: p.name, score: p.score, isWinner: ae.result === 'players' };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      }),
+      rounds: [],
+      meta: {
+        mode: 'coop',
+        aeonsend: publicAe(state)
+      }
+    };
+    if (ae.result) rec.meta.result = ae.result;
+    if (ae.reason) rec.meta.reason = ae.reason;
+    ['groupId', 'groupName', 'v22VariationKey', 'v22VariationName', 'v22VariationSource'].forEach((k) => {
+      if (state[k] != null) rec[k] = state[k];
+    });
+    return rec;
+  }
+  function finish(state, opts) {
+    if (!state || !state.aeonsend) return { ok: false, record: null, error: 'Not an Aeon\'s End game' };
+    const s = cloneData(state);
+    if (!s.aeonsend.over) {
+      s.aeonsend.over = true;
+      s.aeonsend.result = null;
+      s.aeonsend.reason = 'abandoned';
+      s.endTime = new Date().toISOString();
+      syncPublic(s);
+      delete s.meta.result;
+      s.meta.reason = 'abandoned';
+      s.winner = '';
+      s.players.forEach((p) => { p.isWinner = false; });
+    }
+    emit(s, 'finish', { result: s.aeonsend.result, reason: s.aeonsend.reason });
+    return { ok: true, record: toRecord(s) };
+  }
+  function abandon(state) {
+    if (!state || !state.aeonsend) return { ok: false, record: null, error: 'Not an Aeon\'s End game' };
+    if (state.aeonsend.over && state.aeonsend.result) return finish(state);
+    const s = cloneData(state);
+    s.aeonsend.over = false;
+    s.aeonsend.result = null;
+    return finish(s);
+  }
+  function winnersFromRecord(record) {
+    const result = record && record.meta && record.meta.result;
+    const names = ((record && record.players) || []).map((p) => p && p.name).filter(Boolean);
+    if (result === 'players') return { result: 'players', winner: names.join(', '), names: names };
+    if (result === 'nemesis') return { result: 'nemesis', winner: '', names: [] };
+    return { result: result || null, winner: '', names: [] };
+  }
+  function notifyDock() {
+    const D = global.TallyDockUndo;
+    if (D && typeof D.notify === 'function') D.notify(GAME_KEY);
+  }
+  function attach(state) { attached = state; notifyDock(); return state; }
+  function installDockUndo() {
+    const D = global.TallyDockUndo;
+    if (!D || typeof D.register !== 'function') return false;
+    return D.register(GAME_KEY, {
+      canUndo: function () { return canUndo(attached) === true; },
+      undo: function () {
+        const r = undo(attached);
+        if (!r.ok) return false;
+        attached = r.state;
+        return true;
+      }
+    }) === true;
+  }
+  if (global.TallyDockUndo) installDockUndo();
+
+  const api = {
+    GAME_KEY: GAME_KEY, MAGES: MAGES, NEMESES: NEMESES, TURN_SETUPS: TURN_SETUPS,
+    REASONS: REASONS, DIFFICULTIES: DIFFICULTIES,
+    createGame: createGame, selectMage: selectMage, selectNemesis: selectNemesis,
+    turnOrderCards: turnOrderCards, drawTurnCard: drawTurnCard,
+    correctTurnCard: correctTurnCard, setCurrentCard: correctTurnCard, chooseTurnPlayer: chooseTurnPlayer,
+    canUndo: canUndo, undo: undo,
+    damageMage: damageMage, healMage: healMage, damageGravehold: damageGravehold, healGravehold: healGravehold,
+    damageNemesis: damageNemesis, healNemesis: healNemesis, gainCharge: gainCharge, activateAbility: activateAbility,
+    focusBreach: focusBreach, openBreach: openBreach, destroyBreach: destroyBreach,
+    unleash: unleash, endTurn: endTurn, drawNemesisCard: drawNemesisCard, setInPlay: setInPlay,
+    swarm: swarm, placeNest: placeNest, damageNest: damageNest,
+    focusNemesisBreach: focusNemesisBreach, openNemesisBreach: openNemesisBreach, rewindNemesisBreach: rewindNemesisBreach,
+    setCounter: setCounter, setSupplyEmpty: setSupplyEmpty, emptyClawDeck: emptyClawDeck,
+    outcome: outcome, declareOutcome: declareOutcome, finish: finish, abandon: abandon, winnersFromRecord: winnersFromRecord,
+    installDockUndo: installDockUndo, attach: attach, on: on, off: off,
+    publicRecord: publicAe
+  };
+  global.AeonsEndLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v25 Spoons UI (window.SpoonsUI): renders #sp-shell from window.TallyItSpoons -->
 <script id="spoons-ui">
 /* ==========================================================================
@@ -25194,6 +26958,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rummikub:    'Rummikub',
     qwirkle:     'Qwirkle',
     spoons:      'Spoons',
+    aeonsend:    "Aeon's End",
     other:       'Custom'
   };
 
@@ -26080,6 +27845,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Standard (play it out)', 'Short game (to 300)'], target: (v) => (/300/.test(v || '') ? 300 : null), detailedLabel: 'Turn' },
     { id: 'spoons', name: 'Spoons', img: 'assets/games/spoons.svg', art: 'assets/games/spoons.svg', icon: 'S', minPlayers: 2, maxPlayers: 12,
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
+    { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
+      versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -26119,6 +27886,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // v25 Spoons
   const SPL = () => global.TallyItSpoons || null;
   const isSp = () => !!(currentGame && currentGame.type === 'spoons' && SPL());
+  const AEL = () => global.AeonsEndLogic || null;
+  const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -26625,12 +28394,37 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (players[i] === undefined) return;
     deselected.delete(players[i]); players.splice(i, 1); renderSetupPlayers(); saveData();
   }
+  // AeonsEndUI.pending() is { mages: { [playerName]: mageId } or mageId[], nemesis, difficulty }.
+  // Missing mage or nemesis is a hard stop: Start does not invent a default table.
+  function aeonsEndPicks(chosen, version) {
+    const ui = global.AeonsEndUI;
+    const pending = ui && typeof ui.pending === 'function' ? ui.pending() : null;
+    if (!pending || pending.nemesis == null || pending.nemesis === '' || !pending.mages) return null;
+    const mages = Array.isArray(pending.mages) ? pending.mages.slice() : chosen.map((p) => pending.mages[p.name]);
+    if (!mages.length || mages.length !== chosen.length || mages.some((id) => id == null || id === '')) return null;
+    return {
+      playerCount: chosen.length,
+      mages: mages,
+      nemesis: pending.nemesis,
+      difficulty: pending.difficulty || version || 'Normal',
+      names: chosen.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      })
+    };
+  }
   function startGame() {
     const chosen = setupParticipants();
     if (!chosen.length) { alert('Add and select at least one player'); return null; }
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
+    if (selectedGame === 'aeonsend') {
+      if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
+      if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
+    }
     if (currentGame) {
       // v21: starting another game never replaces the open one; it stays in In Progress
       const S = SESS();
@@ -26678,6 +28472,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'ohhell' && OHL()) ohStartGame();
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
+    if (g.id === 'aeonsend') {
+      const picks = aeonsEndPicks(chosen, version);
+      if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
+      let started;
+      try {
+        started = AEL().createGame(Object.assign({}, picks, {
+          id: currentGame.id, startTime: currentGame.startTime, houseRules: currentGame.houseRules || undefined
+        }));
+      } catch (e) {
+        alert((e && e.message) || 'Could not start Aeon\'s End.');
+        currentGame = null;
+        return null;
+      }
+      ['groupId', 'groupName', 'houseRules', 'v22VariationKey', 'v22VariationName', 'v22VariationSource', 'v22Differences', 'houseRulesNotes', 'v20Recorded'].forEach((k) => {
+        if (currentGame[k] != null) started[k] = currentGame[k];
+      });
+      currentGame = started;
+    }
     if (v22o && g.id === 'rummikub' && v22o.scoringMode && RKL()) { currentGame.rkScoringMode = v22o.scoringMode === 'classic' ? 'classic' : 'points_up'; RKL().rkNormalize(currentGame); }
     scoringPlayer = null; padMode = 'simple'; f7 = null;
     currentGame.v20Recorded = true;
@@ -26809,6 +28621,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function computeWinner(game) {
     const g = gameById(game.type);
+    if (game && (game.type === 'aeonsend' || game.game_type === 'aeonsend')) {
+      const result = game.meta && game.meta.result;
+      if (result === 'players') return (game.players || []).map((p) => p.name).filter(Boolean).join(', ');
+      return '';
+    }
     if (game.type === 'spoons' && Array.isArray(game.winnerNames)) return game.winnerNames.join(', ');
     if (!game.players.length) return '';
     const scores = game.players.map((p) => p.score);
@@ -26841,6 +28658,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isCarc()) ['undoStack', 'carcLog', '_carcCoalesce'].forEach((k) => delete finished[k]);
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
+      if (isAe()) {
+        const rec = AEL().finish(currentGame);
+        if (rec && rec.record) finished = rec.record;
+      }
       finished.winner = computeWinner(finished);
       if (finished.type === 'hearts' || finished.type === 'ohhell') ['htDraft', 'htMoon', 'ohDraft', 'ohDraftRound', 'ohTrump', 'currentCards', 'currentDealerIndex', 'currentTrump', 'currentRoundIndex'].forEach((k) => delete finished[k]);
     }
@@ -29755,7 +31576,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const payload = sc.buildSharedGamePayload(fin, user);
       const game = {
         ...fin, client_game_id: fin.id, group_id: payload.group_id || null,
-        winner: (fin.type === 'nertz' || fin.type === 'rummikub' || fin.type === '7wonders') ? fin.winner : ((payload.winner_names || []).join(', ') || fin.winner),
+        winner: (fin.type === 'nertz' || fin.type === 'rummikub' || fin.type === '7wonders' || fin.type === 'aeonsend') ? fin.winner : ((payload.winner_names || []).join(', ') || fin.winner),
         meta: { ...(fin.meta || {}), variation_key: fin.v22VariationKey || null, variation_name: fin.v22VariationName || null }, // v26: persist the variation so History detail can show it
         players: fin.players.map((p, i) => ({ ...p, user_id: (payload.participants[i] || {}).user_id || null, is_winner: !!(payload.participants[i] || {}).is_winner, meta: (payload.participants[i] || {}).meta || {} })),
         summary: payload.summary
@@ -29825,6 +31646,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
+    reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
+      const A = AEL();
+      if (!A || !currentGame) return false;
+      const r = A.undo(currentGame);
+      if (!r || r.ok !== true || !r.state) return false;
+      const next = r.state;
+      Object.keys(currentGame).forEach((k) => { if (!Object.prototype.hasOwnProperty.call(next, k)) delete currentGame[k]; });
+      Object.assign(currentGame, next);
+      persistActive();
+      try { renderActive(); } catch (_) {}
+      return true;
+    });
     reg('other', () => (Array.isArray(currentGame.customUndo) && currentGame.customUndo.length > 0) || currentGame.rounds.length > 0, () => undoLastRound() != null);
   }
   registerDockGames();
@@ -29849,7 +31682,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
 
@@ -30469,6 +32302,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'rummikub': 'rummikub',
     'qwirkle': 'qwirkle',
     'spoons': 'spoons',
+    'aeonsend': 'aeonsend',
+    'aeons-end': 'aeonsend',
+    "aeon's end": 'aeonsend',
+    'aeons_end': 'aeonsend',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -31080,6 +32917,52 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           lowWins: false,
           notes: 'First to 300 wins.'
         }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9c. AEON'S END
+    // -----------------------------------------------------------------------
+    aeonsend: [
+      {
+        key: 'normal',
+        versionLabel: 'Normal',
+        name: 'Normal',
+        tagline: 'Mages 10 life, Gravehold 30, nemesis life as printed.',
+        isDefault: true,
+        aliases: ['Normal', 'Standard'],
+        differences: ['Starting life is the printed value on each mat.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Co-op. A win credits every mage. A loss credits nobody.' }
+      },
+      {
+        key: 'beginner',
+        versionLabel: 'Beginner',
+        name: 'Beginner',
+        tagline: 'Mages 12 life, Gravehold 35, nemesis −10 life.',
+        isDefault: false,
+        aliases: ['Beginner'],
+        differences: ['Mages start at 12 life.', 'Gravehold starts at 35.', 'The nemesis starts with 10 less life.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Easier starting life.' }
+      },
+      {
+        key: 'expert',
+        versionLabel: 'Expert',
+        name: 'Expert',
+        tagline: 'Increased Difficulty text on the nemesis mat.',
+        isDefault: false,
+        aliases: ['Expert', 'Increased Difficulty'],
+        differences: ['Use the Increased Difficulty setup on the nemesis mat.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert nemesis setup.' }
+      },
+      {
+        key: 'extinction',
+        versionLabel: 'Extinction',
+        name: 'Extinction',
+        tagline: 'Expert rules, mages 8 life, Gravehold 25, nemesis +10 life.',
+        isDefault: false,
+        aliases: ['Extinction'],
+        differences: ['Expert rules.', 'Mages start at 8 life.', 'Gravehold starts at 25.', 'The nemesis starts with 10 more life.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert rules plus harder life totals.' }
       }
     ],
 
@@ -32131,7 +34014,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       oh_hell: 'ohhell', 'oh-hell': 'ohhell',
       custom: 'other',
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
-      phase_10: 'phase10', 'phase-10': 'phase10'
+      phase_10: 'phase10', 'phase-10': 'phase10',
+      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend'
     };
     return aliases[k] || k;
   }
@@ -32378,6 +34262,33 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: true,
         hint: 'Count down the 108-tile bag as players draw.',
         diff: (v) => v ? 'Tiles-in-bag counter on.' : 'Tiles-in-bag counter off.'
+      }
+    ],
+
+    aeonsend: [
+      {
+        key: 'startMageLife', label: 'Starting Mage Life', type: 'number',
+        defaultValue: 10, min: 1, max: 30, step: 1, unit: 'life',
+        hint: 'Each mage starts here. Beginner is 12, Extinction is 8. This is also the cap.',
+        diff: (v, d) => `Mages start at ${v} life (instead of ${d}).`
+      },
+      {
+        key: 'startGravehold', label: 'Starting Gravehold Life', type: 'number',
+        defaultValue: 30, min: 1, max: 50, step: 1, unit: 'life',
+        hint: 'Gravehold starts here. Beginner is 35, Extinction is 25. This is also the cap.',
+        diff: (v, d) => `Gravehold starts at ${v} life (instead of ${d}).`
+      },
+      {
+        key: 'trackNemesisCounters', label: 'Track Nemesis Counters', type: 'boolean',
+        defaultValue: true,
+        hint: 'Off hides Fury, husks, tokens, and the other nemesis tracks.',
+        diff: (v) => v ? 'Nemesis counters are tracked in the app.' : 'Nemesis counters stay on the cards.'
+      },
+      {
+        key: 'soloMages', label: 'Mages When Playing Alone', type: 'number',
+        defaultValue: 1, min: 1, max: 2, step: 1, unit: 'mages',
+        hint: '1 is true solo (exhaustion is not a loss). 2 uses the two-player turn deck and the normal all-exhausted loss.',
+        diff: (v) => Number(v) === 2 ? 'One player runs two mages (all-exhausted loss applies).' : 'True solo: one mage does not lose when exhausted.'
       }
     ],
 
@@ -35153,7 +37064,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -35818,8 +37729,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    Works with local history records (players + rounds[{prev,deltas,...}]) and
    normalized shared rows (social_auth normalizeGameRow output). Records with
    no usable round data fall back to final scores only.
-   Covers all 11 games: flip7, 7wonders, carcassonne, catan, ohhell, hearts,
-   nertz, rummikub, qwirkle, spoons, other.
+   Covers flip7, 7wonders, carcassonne, catan, ohhell, hearts,
+   nertz, rummikub, qwirkle, spoons, aeonsend, other.
    ========================================================================== */
 (function (global) {
   'use strict';
@@ -35835,10 +37746,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rummikub:    { name: 'Rummikub',    low: true,  unit: 'Round' },
     qwirkle:     { name: 'Qwirkle',     low: false, unit: 'Turn' },
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
+    aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
-    oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan' };
+    oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
+    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -36232,7 +38145,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -36257,6 +38170,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function computePlacements(rec, gk, scores, extra) {
     const rows = scores.map((s, i) => ({ index: i, score: s }));
+    if (gk === 'aeonsend') {
+      const win = !!(rec.meta && rec.meta.result === 'players');
+      rows.forEach((r) => { r.place = win ? 1 : 0; r.isWinner = win; });
+      return rows;
+    }
     if (gk === 'spoons') {
       const elim = extra.eliminations || [];
       const n = rows.length;
@@ -36722,7 +38640,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         if (r.dealerName === oldNames[i]) r.dealerName = nm;
       });
       if (rec.meta && rec.meta.spoons && Array.isArray(rec.meta.spoons.eliminations)) rec.meta.spoons.eliminations.forEach((e) => { if (e.player === oldNames[i]) e.player = nm; });
+      if (gk === 'aeonsend' && rec.meta && rec.meta.aeonsend && Array.isArray(rec.meta.aeonsend.mages)) {
+        const mage = rec.meta.aeonsend.mages[i];
+        if (mage) mage.player = nm;
+      }
     });
+    if (gk === 'aeonsend' && rec.meta && rec.meta.aeonsend && Array.isArray(rec.meta.aeonsend.mages)) {
+      rec.meta.aeonsend.mages.forEach((mage, i) => {
+        if (!mage) return;
+        mage.lifeEnd = num(rec.players[i] && rec.players[i].score);
+        mage.exhausted = mage.lifeEnd <= 0;
+        if (rec.players[i]) mage.player = playerName(rec, rec.players[i]);
+      });
+      if (rec.meta.result === 'players') {
+        rec.winner = rec.players.map((p) => playerName(rec, p)).join(', ');
+        rec.winnerNames = rec.players.map((p) => playerName(rec, p));
+      } else if (rec.meta.result === 'nemesis') {
+        rec.winner = '';
+        rec.winnerNames = [];
+        rec.players.forEach((p) => { p.isWinner = false; });
+      }
+    }
     if (gk === 'spoons') {
       rec.meta = rec.meta || {};
       rec.meta.spoons = { ...(rec.meta.spoons || {}), placements: rec.players.map((p) => ({ name: p.name, place: p.place })) };
@@ -37783,6 +39721,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const label = model.gameKey === 'spoons' ? 'Last one standing' : model.winnerNames.length > 1 ? 'Winners (tied)' : 'Winner';
     return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
   }
+  // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
+  function aeOutcome(rec) {
+    const meta = (rec && rec.meta) || {}, a = meta.aeonsend;
+    if (!a || (meta.result !== 'players' && meta.result !== 'nemesis')) return null;
+    const mages = (a.mages || []).map((m) => ({ player: m.player || '', mage: m.name || '' }));
+    return { win: meta.result === 'players', nemesis: (a.nemesis && a.nemesis.name) || 'The nemesis', mages };
+  }
+  function aeBanner(ae) {
+    const v = ae.win ? `The mages defeated ${ae.nemesis}` : `${ae.nemesis} defeated the mages`;
+    return `<div class="v26-hist-winner v26-hist-ae-${ae.win ? 'win' : 'loss'}" data-ae-result="${ae.win ? 'players' : 'nemesis'}">${IC.crown}<div><div class="v26-hist-winner-k">${ae.win ? 'Victory' : 'Defeat'}</div><div class="v26-hist-winner-v">${esc(v)}</div></div></div>`;
+  }
+  function aeTeam(ae) {
+    const row = (won, name, sub, right, kind) => `<li class="v26-hist-st${won ? ' is-winner' : ''}" data-ae-side="${kind}">
+          <span class="v26-hist-place" aria-label="${won ? 'Won' : 'Lost'}">${won ? IC.crown : '&ndash;'}</span>
+          <span class="v26-hist-st-name"><span class="v26-hist-pname">${esc(name)}</span>${sub ? `<span class="v26-hist-members">${esc(sub)}</span>` : ''}</span>
+          <span class="v26-hist-st-right"><span class="v26-hist-ord">${right}</span></span>
+        </li>`;
+    const mages = ae.mages.map((m) => row(ae.win, m.player || m.mage, m.player ? m.mage : '', ae.win ? 'Victor' : 'Defeated', 'mage')).join('');
+    const nem = row(!ae.win, ae.nemesis, 'Nemesis', ae.win ? 'Defeated' : 'Victor', 'nemesis');
+    return `<section class="v26-hist-sec" aria-label="Result">
+      <div class="v26-hist-sec-h"><h3>Result</h3><span class="v26-hist-hint">Co-op: one result for the team</span></div>
+      <ol class="v26-hist-standings v26-hist-ae">${ae.win ? mages + nem : nem + mages}</ol>
+    </section>`;
+  }
   let LINKS = {};
   const linkBadge = (name, userId) => { const l = LINKS[String(name || '').trim().toLowerCase()] || (userId ? 'Linked' : ''); return l ? `<span class="v26-hist-link" title="Linked account">${IC.link}<span>${esc(l)}</span></span>` : ''; };
   function playerLabel(p) {
@@ -37866,9 +39828,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
-    return headerCard(model, d) + winnerBanner(model)
+    const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
+    return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
-      + standings(model) + main
+      + (ae ? aeTeam(ae) : standings(model)) + main
       + (!d.canEdit ? `<p class="v26-hist-ro">${IC.lock}<span>${d.creatorGone ? 'Read-only. The player who recorded this game deleted their account.' : 'Read-only' + (d.record && (d.record.createdByName) ? '. Only ' + esc(d.record.createdByName) + ' can edit this game.' : '. Only the player who recorded this game can edit it.')}</span></p>` : '')
       + footerArea(d);
   }
@@ -38559,7 +40522,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  var KEYS = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'other'];
+  var KEYS = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'other'];
   var ALIAS = {
     custom: 'other',
     '7-wonders': '7wonders',
@@ -38567,7 +40530,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'seven-wonders': '7wonders',
     sevenwonders: '7wonders',
     oh_hell: 'ohhell',
-    'oh-hell': 'ohhell'
+    'oh-hell': 'ohhell',
+    'aeons-end': 'aeonsend',
+    "aeon's end": 'aeonsend'
   };
   var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.57c-3.38 3.48-7.5 6.93-7.5 6.93s-4.12-3.45-7.5-6.93C2.4 10.4 3.22 6.7 6.4 5.62c1.74-.6 3.58.12 5.6 1.86 2.02-1.74 3.86-2.46 5.6-1.86 3.18 1.08 4 4.78 1.9 6.95z"/></svg>';
 
@@ -39100,8 +41065,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    ========================================================================= */
 (function (global) {
   'use strict';
-  const doc = global.document;
-  if (!doc || global.TallyItV27HistoryList) return;
+  const doc = global.document || null;
+  if (global.TallyItV27HistoryList) return;
 
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const RT = () => global.TallyItRecordTools || null;
@@ -39163,6 +41128,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function editedOf(g) { return !!(g && ((g.meta && g.meta.edited && g.meta.edited.at) || g.edited_at || g.editedAt || (g.meta && g.meta.edited_at))); }
 
   function fallbackModel(g, gk) {
+    if (gk === 'aeonsend') {
+      const result = g.meta && g.meta.result;
+      const ps = (g.players || []).map((p, i) => ({
+        index: i, name: p.name, score: Number(p.score) || 0, members: p.members,
+        place: result === 'players' ? 1 : 0, isWinner: result === 'players'
+      }));
+      const meta = metaOf(gk);
+      return { gameKey: gk, gameName: meta.name && meta.name !== gk ? meta.name : "Aeon's End", version: g.version || null, players: ps };
+    }
     const low = !!(g.low != null ? g.low : g.meta && g.meta.low != null ? g.meta.low : metaOf(gk).low);
     const ps = (g.players || []).map((p, i) => ({ index: i, name: p.name, score: Number(p.score) || 0, members: p.members }));
     ps.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
@@ -39526,8 +41500,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     render, openFilters: openSheet, closeFilters: closeSheet, clearFilters: clearAll,
     getFilters: () => JSON.parse(JSON.stringify(F)),
     setFilters(o) { Object.assign(F, o || {}); saveF(); rerender(); },
-    _sectionOf: sectionOf, _dayLabel: dayLabel, _cardHtml: cardHtml
+    _sectionOf: sectionOf, _dayLabel: dayLabel, _cardHtml: cardHtml, fallbackModel: fallbackModel
   };
+  if (!doc) {
+    if (typeof module !== 'undefined' && module.exports) module.exports = global.TallyItV27HistoryList;
+    return;
+  }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -40934,7 +42912,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var RESUME_KEY = 'tallyit_resume_delete';
   var RESUME_AT = 'tallyit_resume_delete_at';
   var RESUME_TTL = 15 * 60 * 1000;
-  var THEMES = ['theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons'];
+  var THEMES = ['theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend'];
   var COPY = {
     forbidden: "This account can't be deleted in the app.",
     failed: "Couldn't delete your account. Nothing was changed. Check your connection and try again.",
@@ -42418,6 +44396,550 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   global.TallyItV30Feed = { mode, probe: probeFeed, refresh, loadMore, select, sync, dropOwn, _state: F, pure: PURE };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="aeonsend-ui">
+/* Aeon's End UI (window.AeonsEndUI). D1 "Gravehold Siege", approved by Rand on Dec 5, 2026 (mockups: /workspace/aeons-end-mockups/round2).
+   Renders the Setup steps (#ae-step1 + #ae-setup inside #setup-screen.setup-theme-aeonsend) and the score screen (#ae-board inside #view-active).
+   Logic: Scoring's window.AeonsEndLogic (v3/aeonsend/CONTRACT.md). The open game IS the contract state: the engine creates it at Start,
+   finishes it on Log and owns dock Undo. The UI calls contract functions only, writes each result back into the open game and saves it
+   the way the engine does (TallyItSessions.saveCurrentSession). Setup cards read createGame previews, so no catalog is copied here.
+   Start: the engine reads AeonsEndUI.pending() ({ mages: { [player]: mageId }, nemesis: nemesisId, difficulty }) and calls createGame(picks) (cb46e85);
+   Start stays disabled until every pick is made. Turn flow: End turn = endTurn (strike, reshuffle, deck cleared; state.phase 'ended'), then Draw.
+   Once an outcome is set every tracker locks (Undo reopens it) and a line under the banner points to Log in the dock.
+   The win/lose row is declareOutcome; the automatic outcomes carry their reason code (aeonsend.outcomeReason).
+   Engine contact points (all public): ScoreTracker.getState(), window.TallyItSessions, window.TallyDockUndo.notify.
+   Animations: transform and opacity only, finite, all off under prefers-reduced-motion (aeonsend.css). Zero emoji. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var KEY = 'aeonsend';
+  var ART = 'assets/aeonsend/';
+  var M = '\u2212', ROM = ['I', 'II', 'III', 'IV'];
+  function api() { return global.AeonsEndLogic || null; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function $(sel, root) { return (root || doc).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || doc).querySelectorAll(sel)); }
+  function list(c) { return Array.isArray(c) ? c : c ? Object.keys(c).map(function (k) { return c[k]; }) : []; }
+
+  // Presentation only (D1): art key, accent, portrait focus, ambient particles, counter wording. Numbers come from the logic module.
+  var LOOK = {
+    'Rageborne':          { key: 'rageborne', accent: '#ff6a3d', fx: 'ember', pos: '50% 30%' },
+    'Carapace Queen':     { key: 'carapace',  accent: '#e9b44c', fx: 'spore', pos: '50% 22%' },
+    'Crooked Mask':       { key: 'mask',      accent: '#b48cff', fx: 'mist',  pos: '50% 22%' },
+    'Prince of Gluttons': { key: 'gluttons',  accent: '#9be36a', fx: 'mote',  pos: '50% 30%' },
+    'Umbra Titan':        { key: 'umbra',     accent: '#5fe0e6', fx: 'star',  pos: '50% 30%' },
+    'Maggoth':            { key: 'maggoth',   accent: '#6fd6c2', fx: 'spore', pos: '45% 30%' }
+  };
+  // the one P0 counter per nemesis (key in state.aeonsend.counters; Maggoth's nest is the contract's nest mat, placeNest / damageNest)
+  var CTR = {
+    'Rageborne':          { key: 'fury',           label: 'Fury',       note: 'Strikes at 4' },
+    'Carapace Queen':     { key: 'husks',          label: 'Husks',      note: 'Lose at 13+', max: 15 },
+    'Crooked Mask':       { key: 'corruptionDeck', label: 'Corruption', note: 'of 11 left', max: 11 },
+    'Prince of Gluttons': { key: 'devoured',       label: 'Devoured',   note: 'Cards eaten' },
+    'Umbra Titan':        { key: 'tokens',         label: 'Tokens',     note: 'Lose at 0' },
+    'Maggoth':            { key: 'nest',           label: 'Nest',       note: 'Top row full = lose', nest: true }
+  };
+  var MAGE_ART = ['adelheim', 'brama', 'jian', 'kadir', 'lash', 'mist', 'phaedraxa', 'xaxos'];
+  function artKey(name) { return String(name || '').toLowerCase().replace(/[^a-z]/g, ''); }
+  function nemLook(name) { return LOOK[name] || LOOK.Rageborne; }
+  var I = {
+    wall: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h3V6h3v3h2V6h3v3h2V6h3v3h3v11z"/><path d="M10 20v-4a2 2 0 0 1 4 0v4"/></svg>',
+    heart: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>',
+    plus: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    minus: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+    draw: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="16" rx="2"/><path d="M9 21h8a2 2 0 0 0 2-2V7"/></svg>',
+    check: '<svg class="ae-ico" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+  };
+  var ROT = { R: 0, D: 90, L: 180, U: 270 };
+  // outcome copy by reason code (CONTRACT: meta.aeonsend.outcomeReason). Unknown codes fall back to the result.
+  var REASON = {
+    nemesis_hp_zero: function (N) { return N + ' falls. Gravehold stands.'; },
+    nemesis_deck_cleared: function (N) { return N + '\u2019s deck is spent. Gravehold stands.'; },
+    nemesis_special_win: function (N) { return 'Mages win against ' + N + '.'; },
+    gravehold_zero: function () { return 'Gravehold has fallen.'; },
+    all_exhausted: function () { return 'Every mage is exhausted. Gravehold has fallen.'; },
+    carapace_swarm: function () { return 'The swarm overruns Gravehold.'; },
+    maggoth_top_row: function () { return 'The nest fills its top row. Gravehold has fallen.'; },
+    umbra_tokens: function () { return 'The last token is gone. Gravehold has fallen.'; },
+    fenrix_claw_deck: function () { return 'Fenrix\u2019s claw deck is empty, so the mages lose.'; },
+    bladius_cannot_draw: function () { return 'Bladius cannot draw a card, so the mages lose.'; },
+    manual_players: function (N) { return 'Mages win against ' + N + '.'; },
+    manual_nemesis: function (N) { return N + ' wins.'; },
+    players: function (N) { return 'Mages win against ' + N + '.'; },
+    nemesis: function (N) { return N + ' wins.'; }
+  };
+  function reasonText(res, N) {
+    var f = REASON[res.code] || (res.code === 'manual' ? REASON['manual_' + res.result] : null) || REASON[res.result];
+    return f(N);
+  }
+
+
+  // ---------------- catalog previews (contract only: createGame on a scratch seat) ----------------
+  var cache = { mages: null, nems: null };
+  function mageCards() {
+    if (cache.mages) return cache.mages; var A = api(); if (!A) return [];
+    var nem0 = (list(A.NEMESES)[0] || {}).name;
+    cache.mages = list(A.MAGES).map(function (m) { return m && m.name; }).filter(function (n) { return MAGE_ART.indexOf(artKey(n)) >= 0; }).map(function (n) {
+      var r = A.createGame([{ name: 'Seat', mage: n }], { mages: [n], nemesis: nem0 }); var x = r && r.ok && r.state.aeonsend.mages[0];
+      var src = list(A.MAGES).filter(function (m) { return m && m.name === n; })[0] || {};
+      return x ? { key: artKey(n), id: src.id || n, name: n, ability: x.ability, charges: x.chargesMax, breaches: x.breaches } : null;
+    }).filter(Boolean);
+    return cache.mages;
+  }
+  function nemCards() {
+    if (cache.nems) return cache.nems; var A = api(); if (!A) return []; var mg = (mageCards()[0] || {}).name;
+    cache.nems = list(A.NEMESES).map(function (n) { return n && n.name; }).filter(function (n) { return !!LOOK[n]; }).map(function (n) {
+      var r = A.createGame([{ name: 'Seat', mage: mg }], { mages: [mg], nemesis: n }); var x = r && r.ok && r.state.aeonsend;
+      var src = list(A.NEMESES).filter(function (q) { return q && q.name === n; })[0] || {};
+      return x ? { key: LOOK[n].key, id: src.id || n, name: n, set: x.nemesis.set, hp: x.nemesis.hpStart } : null;
+    }).filter(Boolean);
+    return cache.nems;
+  }
+  function mageByKey(k) { return mageCards().filter(function (m) { return m.key === k; })[0] || null; }
+  function nemByKey(k) { return nemCards().filter(function (n) { return n.key === k; })[0] || null; }
+
+  // ---------------- state <-> open game ----------------
+  // S: the open game (contract state, engine-owned object). X: S.aeonsend.
+  // doom: seat whose next hit exhausts them; the table picks the breach to destroy (damageMage opts.destroySlot).
+  var S = null, X = null, doom = null, gameId = null, fx = null;
+  function openGame() { var st = global.ScoreTracker && global.ScoreTracker.getState ? global.ScoreTracker.getState() : null; return st && st.currentGame && st.currentGame.type === KEY ? st.currentGame : null; }
+  function result() { var o = api().outcome(S); return o.over ? { result: o.result, reason: o.reason, code: (S.aeonsend && S.aeonsend.outcomeReason) || o.detail || o.reason } : null; }
+  function save(g) {
+    try { var T = global.TallyItSessions; if (T && T.saveCurrentSession) T.saveCurrentSession(g); else global.localStorage.setItem('gst_active', JSON.stringify(g)); } catch (_) {}
+  }
+  // write a contract result back into the engine's open game object (same in-place swap as the engine's own dock Undo)
+  function adopt(next) {
+    var g = openGame(); if (!g || !next) return null;
+    Object.keys(g).forEach(function (k) { if (!Object.prototype.hasOwnProperty.call(next, k)) delete g[k]; });
+    Object.assign(g, next); save(g);
+    S = g; X = g.aeonsend; return g;
+  }
+  var note = null; // one-line notice after End turn (strike, reshuffle); cleared by the next action
+  function commit(r, effect, msg) {
+    if (!r || !r.ok || !r.state) return false;
+    var was = !!result(); if (!adopt(r.state)) return false;
+    fx = effect || null; doom = null; note = msg || null;
+    if (!was && result()) fx = 'result';
+    render();
+    if (global.TallyDockUndo) global.TallyDockUndo.notify(KEY);
+    return true;
+  }
+  function ensure(g) {
+    var A = api(); if (!A || !g || !g.aeonsend) return null;
+    if (gameId !== g.id) {
+      gameId = g.id; doom = null;
+      resetSetup();
+    }
+    var cur = openGame() || g; S = cur; X = cur.aeonsend;
+    return S;
+  }
+
+  // ---------------- pieces ----------------
+  function btn(t, aria, cls, act, extra) { return '<button type="button" class="ae-b ' + (cls || '') + '" aria-label="' + esc(aria) + '" data-act="' + act + '"' + (extra || '') + '>' + t + '</button>'; }
+  function breach(b, i, who, small) {
+    var n = ROM[i];
+    if (b.status === 'none') return '<span class="ae-br is-none"' + (small ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(who) + ' has no breach ' + n + '"') + '><svg viewBox="0 0 44 44" aria-hidden="true"><circle class="br-none" cx="22" cy="22" r="13"/></svg></span>';
+    var open = b.status === 'open', des = b.status === 'destroyed', foc = !!b.focusedThisTurn;
+    var svg = '<svg viewBox="0 0 44 44" aria-hidden="true">' +
+      (open ? '<circle class="br-halo" cx="22" cy="22" r="20"/><g class="br-spin"><circle class="br-dash" cx="22" cy="22" r="18"/></g><circle class="br-open" cx="22" cy="22" r="14"/><circle class="br-core" cx="22" cy="22" r="8"/>'
+        : des ? '<circle class="br-des" cx="22" cy="22" r="14"/><path class="br-x" d="M15 15l14 14M29 15 15 29"/>'
+        : (foc ? '<circle class="br-foc" cx="22" cy="22" r="20"/>' : '') + '<circle class="br-shut" cx="22" cy="22" r="15"/><g class="br-q" style="transform:rotate(' + ROT[b.orient] + 'deg)"><path d="M22 22 L31.83 12.17 A13.9 13.9 0 0 1 31.83 31.83 Z"/></g>') +
+      '<text x="22" y="26.5" class="br-n">' + n + '</text></svg>';
+    if (small) return '<span class="ae-br is-' + (open ? 'open' : 'closed') + '" aria-hidden="true">' + svg + '</span>';
+    return { svg: svg, open: open, des: des, foc: foc };
+  }
+  function isLive(b) { return b.status === 'open' || b.status === 'closed'; }
+  function breachBtn(m, b, i) {
+    var r = breach(b, i, m.name, false);
+    if (typeof r === 'string') return r;
+    var dm = doom === m.seat;
+    var side = { R: 'right', D: 'down', L: 'left', U: 'up' }[b.orient];
+    var lab = m.name + ' breach ' + ROM[i] + (r.open ? ', open' : r.des ? ', destroyed' : ', closed, yellow side ' + side + (r.foc ? ', focused this turn' : ''));
+    if (dm && isLive(b)) lab += '. Tap to destroy it.';
+    else if (b.status === 'closed' && !result()) lab += '. Tap to focus, hold to open.';
+    var live = result() ? false : dm ? isLive(b) : b.status === 'closed';
+    return '<button type="button" class="ae-br is-' + (r.open ? 'open' : r.des ? 'destroyed' : 'closed') + (r.foc ? ' is-focused' : '') + (dm && live ? ' is-doomed' : '') + '"' +
+      ' data-act="breach" data-seat="' + m.seat + '" data-slot="' + i + '" aria-label="' + esc(lab) + '"' + (live ? '' : ' aria-disabled="true"') + '>' + r.svg + '</button>';
+  }
+  function pips(n, max) { var s = ''; for (var i = 0; i < max; i++) s += '<i class="' + (i < n ? 'on' : '') + '"></i>'; return '<span class="ae-pips" aria-hidden="true">' + s + '</span>'; }
+  function particles(kind, n) {
+    var s = ''; for (var i = 0; i < n; i++) {
+      var x = (i * 37 + 11) % 100, d = 4.5 + (i * 7 % 6) * 0.8, dl = -((i * 13) % 9) * 0.55, sz = 2 + (i % 3);
+      s += '<i class="ae-p" style="left:' + x + '%;bottom:' + ((i * 17) % 45) + '%;width:' + sz + 'px;height:' + sz + 'px;--d:' + d.toFixed(1) + 's;--dl:' + dl.toFixed(2) + 's"></i>';
+    } return '<div class="ae-fx fx-' + kind + '" aria-hidden="true">' + s + '</div>';
+  }
+  function seatName(k) { var m = X.mages[k - 1]; return m ? m.name : ''; }
+  var chooser = false, chooserErr = '';
+  // correction card for a seat (or the nemesis): the card id from the contract's deck that would have given this turn
+  function cardFor(seat) {
+    var n = X.mages.length, top = X.discard[X.discard.length - 1] || '';
+    if (!seat) return [/^N/.test(top) ? top : 'N1', 'N2'].map(function (id) { return { id: id }; });
+    if (n <= 1) return [{ id: 'P1' }];
+    if (n <= 3) return [{ id: 'P' + seat }, { id: 'W' }];
+    var pre = seat <= 2 ? '12' : '34'; return [{ id: pre + 'a', seat: seat }, { id: pre + 'b', seat: seat }];
+  }
+  function turnRow() {
+    var N = X.nemesis.name, pend = X.pending || (X.current && X.current.kind === 'pending' ? X.current : null);
+    if (pend || chooser) {
+      var seats = pend ? pend.options : X.mages.map(function (m) { return m.seat; });
+      var t = pend ? (/^12/.test(pend.card) ? '1/2' : '3/4') + ' card: who goes?' : chooserErr || 'Set whose turn it is';
+      var chips = seats.map(function (k) { return '<button type="button" class="ae-chip" data-act="' + (pend ? 'choose' : 'override') + '" data-seat="' + k + '"' + (result() ? ' disabled' : '') + '>' + esc(seatName(k)) + '</button>'; }).join('') +
+        (pend ? '' : '<button type="button" class="ae-chip is-nem" data-act="override" data-seat="0">Nemesis</button><button type="button" class="ae-chip is-ghost" data-act="override-cancel">Cancel</button>');
+      return '<section class="ae-turn ae-turn-pick" aria-label="' + esc(t) + '"><p class="ae-tq">' + esc(t) + '</p><div class="ae-chips" role="group" aria-label="' + esc(t) + '">' + chips + '</div></section>';
+    }
+    var total = X.deck.length + X.discard.length, slots = '';
+    for (var i = 0; i < total; i++) slots += '<i class="' + (i < X.discard.length ? 'used' : '') + '"></i>';
+    var cur = X.current, card;
+    if (!cur) card = '<span class="tc-k">Turn order</span><b>Draw to start</b>';
+    else if (cur.kind === 'nemesis') card = '<span class="tc-k">Turn ' + X.turns.total + '</span><b>' + esc(N.length > 12 ? 'Nemesis' : N) + '</b>';
+    else { var m = X.mages[cur.seat - 1]; card = '<span class="tc-k">Turn ' + X.turns.total + (cur.card === 'W' ? ' \u00b7 Wild' : '') + '</span><b>' + esc(m.name) + '</b><span class="tc-s">' + esc(m.player) + '</span>'; }
+    var cls = 'ae-tcard' + (cur && cur.kind === 'nemesis' ? ' is-nem' : '') + (cur ? '' : ' is-idle');
+    var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result(), ending = needsEnd();
+    return '<section class="ae-turn ae-turn-deck" aria-label="Turn order deck">' +
+      '<button type="button" class="' + cls + '" data-act="chooser" aria-live="polite"' + (over ? ' disabled' : '') + ' aria-label="' + esc(cur ? 'Turn ' + X.turns.total + ': ' + (cur.kind === 'nemesis' ? 'the nemesis' : X.mages[cur.seat - 1].name) + (over ? '' : '. Tap to correct whose turn it is.') : 'No turn drawn yet') + '">' + card + '</button>' +
+      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Round ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
+      // phase goes back to 'turn' on any action after End turn (CONTRACT), so Draw stays offered next to End turn
+      (over ? '' : (ending ? '<button type="button" class="ae-b ae-b-draw ae-b-end" data-act="endturn" aria-label="End turn ' + X.turns.total + '">' + I.check + 'End turn</button>' : '') +
+        '<button type="button" class="ae-b ae-b-ic' + (ending ? ' ae-b-next' : ' ae-b-draw') + '" data-act="draw" aria-label="Draw the next turn order card">' + I.draw + '</button>') + '</section>' + (over ? '' : noteHTML());
+  }
+  // the turn on the table is over once End turn ran for it: state.phase 'ended' (CONTRACT; undo and resume keep it)
+  function needsEnd() { return !!X.current && X.current.kind !== 'pending' && S.phase !== 'ended'; }
+  function noteHTML() { return note ? '<p class="ae-note' + (note.strike ? ' is-strike' : '') + '" role="status">' + esc(note.text) + '</p>' : ''; }
+  // nemesis deck: draws, what is in play, and the empty-deck rule. Clearing it with nothing in play ends the game (endTurn / drawNemesisCard).
+  function ndeckHTML() {
+    var D = X.nemesisDeck || { remaining: 0, start: 0 }, P = X.inPlay || { minions: 0, powers: 0 }, over = !!result(), empty = D.remaining <= 0;
+    var kinds = [['attack', 'Attack'], ['minion', 'Minion'], ['power', 'Power']].map(function (k) {
+      return '<button type="button" class="ae-chip" data-act="ndraw" data-kind="' + k[0] + '" aria-label="Draw a nemesis ' + k[0] + ' card"' + (over ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('');
+    function inp(k, label, n) { return '<button type="button" class="ae-chip ae-chip-in" data-act="inplay" data-k="' + k + '" aria-label="' + label + ', ' + n + ' in play"' + (n <= 0 || over ? ' disabled' : '') + '><b>' + n + '</b>' + I.minus + '<span>' + label + '</span></button>'; }
+    return '<section class="ae-nd" aria-label="Nemesis deck"><div class="ae-nd-h"><b>Nemesis deck</b><span>' + (empty ? 'Empty: the next draw unleashes' : D.remaining + ' of ' + D.start + ' left') + '</span></div><div class="ae-nd-d" role="group" aria-label="Draw a nemesis card">' + kinds + '</div>' +
+      '<div class="ae-nd-p" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
+      (X.nemesis.name === 'Carapace Queen' ? '<button type="button" class="ae-chip ae-chip-in ae-chip-sw" data-act="swarm" aria-label="Swarm: the husks act, at 13 or more Gravehold falls"' + (over ? ' disabled' : '') + '><span>Swarm</span></button>' : '') + '</div></section>';
+  }
+  function ctrDef() { return CTR[X.nemesis.name] || null; }
+  function ctrVal(c) { if (!c) return 0; if (c.nest) return (X.nest || []).reduce(function (a, r) { return a + r.minions.length; }, 0); return +X.counters[c.key] || 0; }
+  function heroUI() {
+    var c = ctrDef(), k = c && c.key, v = ctrVal(c), N = X.nemesis.name, hp = X.nemesis.hp, max = X.nemesis.hpMax || X.nemesis.hpStart, res = result();
+    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p><p class="ae-hint">Tap Log below to record it. Undo reopens the game.</p>' : '';
+    c = c || {};
+    var ctr = k ? '<div class="ae-ctr" role="group" aria-label="' + esc(c.label) + '"><p><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></p><div class="ae-ctr-row">' +
+          btn(I.minus, c.label + ' minus 1', 'ae-b-ic', 'ctr', ' data-d="-1"' + (v <= 0 || res ? ' disabled' : '')) + '<output class="ae-ctr-n" aria-live="polite">' + v + '</output>' +
+          btn(I.plus, c.label + ' plus 1', 'ae-b-ic', 'ctr', ' data-d="1"' + ((typeof c.max === 'number' && v >= c.max) || res ? ' disabled' : '')) + '</div></div>' : '';
+    return '<div class="ae-hero-top"><div class="ae-hero-txt"><p class="ae-kicker">' + esc(X.nemesis.set + ' \u00b7 ' + X.difficulty) + '</p><h1 class="ae-nem-name' + (N.length > 14 ? ' is-long' : '') + '">' + esc(N) + '</h1>' +
+        '<p class="ae-hp"><span class="ae-hp-n">' + hp + '</span><span class="ae-hp-of">/ ' + X.nemesis.hpStart + '</span></p></div>' + ctr + '</div>' +
+      '<div class="ae-hpbar" aria-hidden="true"><b style="transform:scaleX(' + (max ? hp / max : 0).toFixed(3) + ')"></b></div>' +
+      (res ? banner : '<div class="ae-steps">' + btn(M + '5', 'Deal 5 damage to ' + N, 'is-n', 'hit', ' data-n="5"') + btn(M + '3', 'Deal 3 damage to ' + N, 'is-n', 'hit', ' data-n="3"') +
+        btn(M + '1', 'Deal 1 damage to ' + N, 'is-n', 'hit', ' data-n="1"') + btn('+1', N + ' gains 1 life', 'is-q', 'hit', ' data-n="-1"' + (hp >= max ? ' disabled' : '')) + '</div>');
+  }
+  function ghUI() {
+    var G = X.gravehold, res = result();
+    return '<div class="ae-gh-l">' + I.wall + '<span>Gravehold</span></div><p class="ae-gh-n"><b>' + G.life + '</b><span>/ ' + G.start + '</span></p>' +
+      '<div class="ae-gh-steps">' + btn(M + '1', 'Gravehold loses 1 life', 'is-g', 'gh', ' data-d="-1"' + (G.life <= 0 || res ? ' disabled' : '')) + btn('+1', 'Gravehold gains 1 life', 'is-q', 'gh', ' data-d="1"' + (G.life >= (G.max || G.start) || res ? ' disabled' : '')) + '</div>';
+  }
+  function magesUI() {
+    var res = result();
+    return X.mages.map(function (m) {
+      var rd = !m.exhausted && m.charges >= m.chargesMax, now = X.current && X.current.kind === 'mage' && X.current.seat === m.seat, dm = doom === m.seat;
+      var sub = dm ? 'Destroy which breach?' : m.exhausted ? m.player + ' \u00b7 Exhausted' : m.player + ' \u00b7 ' + (m.ability || '');
+      return '<div class="ae-mage' + (m.exhausted ? ' is-ex' : '') + (dm ? ' is-destroy' : '') + (now ? ' is-now' : '') + '" data-seat="' + m.seat + '">' +
+        '<div class="ae-m1"><img class="ae-av" src="' + ART + 'mage_' + artKey(m.name) + '.svg" alt="" decoding="async" />' +
+          '<div class="ae-mn"><b>' + esc(m.name) + '</b><span>' + esc(sub) + '</span></div>' +
+          '<div class="ae-life" role="group" aria-label="' + esc(m.name + ' life') + '">' + btn(I.minus, dm ? 'Cancel: ' + m.name + ' keeps 1 life' : m.name + ' loses 1 life', 'ae-b-ic' + (dm ? ' is-on' : ''), 'life', ' data-seat="' + m.seat + '" data-d="-1"' + (m.life <= 0 || res ? ' disabled' : '')) +
+            '<output aria-live="polite">' + I.heart + '<b>' + m.life + '</b></output>' + btn(I.plus, m.name + ' gains 1 life', 'ae-b-ic', 'life', ' data-seat="' + m.seat + '" data-d="1"' + (m.exhausted || m.life >= m.lifeMax || res ? ' disabled' : '')) + '</div></div>' +
+        '<div class="ae-m2"><div class="ae-brs">' + m.breaches.map(function (b, i) { return breachBtn(m, b, i); }).join('') + '</div>' +
+          '<div class="ae-ch' + (rd ? ' is-ready' : '') + '">' + pips(m.charges, m.chargesMax) +
+            (rd ? '<button type="button" class="ae-b ae-b-use" data-act="use" data-seat="' + m.seat + '" aria-label="Use ' + esc(m.ability || 'ability') + ', removes all charges"' + (res ? ' disabled' : '') + '>Use</button>'
+                : btn(I.plus, m.name + ' gains a charge, ' + m.charges + ' of ' + m.chargesMax, 'ae-b-ic', 'charge', ' data-seat="' + m.seat + '"' + (m.exhausted || res ? ' disabled' : ''))) + '</div></div>' +
+      '</div>';
+    }).join('');
+  }
+  // the D1 win/lose row: the table calls it (declareOutcome); the automatic outcomes need no tap
+  function resHTML() {
+    if (result()) return '';
+    return '<p class="ae-res-l">End the game</p><div class="ae-res-b"><button type="button" class="ae-rb" data-act="declare" data-r="players">' + I.check + 'Mages win</button>' +
+      '<button type="button" class="ae-rb ae-rb-l" data-act="declare" data-r="nemesis">Mages lose</button></div>';
+  }
+  // ---------------- score screen ----------------
+  var mountedNem = null;
+  function shell() {
+    var host = doc.getElementById('ae-shell'); if (!host) return null;
+    var L = nemLook(X.nemesis.name), key = L.key;
+    if (mountedNem !== key || !host.firstChild) {
+      host.innerHTML = '<div id="ae-board" class="ae2" data-nem="' + key + '" style="--nem:' + L.accent + ';--nem-pos:' + L.pos + '">' +
+        '<div class="ae-bg" aria-hidden="true"></div>' +
+        '<section class="ae-hero" aria-label="Nemesis"><div class="ae-art" aria-hidden="true"><img class="ae-portrait" src="' + ART + 'nem_' + key + '.svg" alt="" decoding="async" /></div><div class="ae-scrim" aria-hidden="true"></div>' +
+          particles(L.fx, 12) + '<div class="ae-flash" aria-hidden="true"></div><div class="ae-burst" aria-hidden="true"></div><div class="ae-hero-ui"></div></section>' +
+        '<section class="ae-gh" aria-label="Gravehold"><div class="ae-gh-art" aria-hidden="true"></div><div class="ae-crack" aria-hidden="true"><svg viewBox="0 0 374 56" preserveAspectRatio="none"><path d="M120 0l14 18-9 10 18 12-6 16M240 56l-10-16 12-9-16-14 8-17"/></svg></div><div class="ae-gh-ui"></div></section>' +
+        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section><div class="ae-nd-slot"></div><section class="ae-res" aria-label="End the game"></section></div>';
+      mountedNem = key;
+    }
+    return doc.getElementById('ae-board');
+  }
+  function render() {
+    if (!S) return;
+    var b = shell(); if (!b) return;
+    var prevQ = {}; // breach rotations before this render, to animate the quarter turn
+    $$('.ae-br .br-q', b).forEach(function (q) { var el = q.closest('.ae-br'); prevQ[el.dataset.seat + ':' + el.dataset.slot] = q.style.transform; });
+    var res = result();
+    b.classList.toggle('is-win', !!res && res.result === 'players'); b.classList.toggle('is-lose', !!res && res.result === 'nemesis');
+    var hero = $('.ae-hero', b); hero.setAttribute('aria-label', X.nemesis.name + ', ' + X.nemesis.hp + ' of ' + X.nemesis.hpStart + ' life');
+    $('.ae-hero-ui', b).innerHTML = heroUI();
+    var gh = $('.ae-gh', b); gh.setAttribute('aria-label', 'Gravehold, ' + X.gravehold.life + ' of ' + X.gravehold.start + ' life');
+    $('.ae-gh-ui', b).innerHTML = ghUI();
+    $('.ae-turn-slot', b).innerHTML = turnRow();
+    $('.ae-nd-slot', b).innerHTML = ndeckHTML();
+    $('.ae-mages', b).innerHTML = magesUI();
+    $('.ae-res', b).innerHTML = resHTML();
+    play(b, prevQ);
+  }
+  function re(el, c) { if (!el) return; el.classList.remove(c); void el.offsetWidth; el.classList.add(c); }
+  function play(b, prevQ) {
+    var e = fx; fx = null; if (!e) return;
+    if (e.indexOf('+') > 0) { e.split('+').forEach(function (x) { fx = x; play(b, prevQ); }); return; }
+    if (e === 'strike') { re($('.ae-hero', b), 'is-strike'); re($('.ae-ctr-n', b), 'is-pop'); }
+    else if (e === 'shuffle') re($('.ae-tdeck', b), 'is-shuffle');
+    else if (e === 'result') { var h = $('.ae-hero', b); if (h && h.scrollIntoView) h.scrollIntoView({ block: 'nearest' }); }
+    else if (e === 'hit') re($('.ae-hero', b), 'is-hit');
+    else if (e === 'gh') re($('.ae-gh', b), 'is-hit');
+    else if (e === 'reveal') re($('.ae-tcard', b), 'is-reveal');
+    else if (e.indexOf('pop:') === 0) { var p = $$('.ae-mage[data-seat="' + e.slice(4) + '"] .ae-pips i.on', b).pop(); re(p, 'is-pop'); }
+    else if (e.indexOf('br:') === 0) {
+      var k = e.slice(3), el = $('.ae-br[data-seat="' + k.split(':')[0] + '"][data-slot="' + k.split(':')[1] + '"]', b); if (!el) return;
+      var q = $('.br-q', el);
+      if (q && prevQ[k]) { var to = q.style.transform; q.style.transition = 'none'; q.style.transform = prevQ[k]; void q.offsetWidth; q.style.transition = ''; q.style.transform = to; re(el, 'is-focus'); }
+      else if (el.classList.contains('is-open')) re(el, 'is-opening');
+    }
+  }
+  // tap and long-press handling (long-press a closed breach = open it now, RULES §3.3)
+  var press = null;
+  function onDown(ev) {
+    var t = ev.target.closest && ev.target.closest('#ae-board .ae-br[data-act="breach"]'); if (!t || !S) return;
+    var seat = +t.dataset.seat, slot = +t.dataset.slot, m = X.mages[seat - 1];
+    if (result() || !m || doom === seat || m.breaches[slot].status !== 'closed') return;
+    press = { el: t, fired: false, timer: global.setTimeout(function () { press.fired = true; commit(api().openBreach(S, seat, ROM[slot]), 'br:' + seat + ':' + slot); }, 550) };
+  }
+  function onUp() { if (press) { global.clearTimeout(press.timer); } }
+  function onClick(ev) {
+    var t = ev.target.closest && ev.target.closest('#ae-board [data-act]'); if (!t || !S || t.disabled || t.getAttribute('aria-disabled') === 'true') return;
+    var A = api(), act = t.dataset.act, seat = +t.dataset.seat, n;
+    if (act === 'breach' && press && press.el === t && press.fired) { press = null; return; }
+    press = null;
+    if (act !== 'breach' && act !== 'life' && doom) { doom = null; }
+    if (act === 'hit') { n = +t.dataset.n; return commit(n > 0 ? A.damageNemesis(S, n) : A.healNemesis(S, -n), n > 0 ? 'hit' : null); }
+    if (act === 'gh') return commit(+t.dataset.d < 0 ? A.damageGravehold(S, 1) : A.healGravehold(S, 1), +t.dataset.d < 0 ? 'gh' : null);
+    if (act === 'ctr') {
+      var cd = ctrDef(), d = +t.dataset.d; if (!cd) return;
+      if (cd.nest) return commit(d > 0 ? A.placeNest(S, 'maggot') : A.damageNest(S, 1));
+      return commit(A.setCounter(S, cd.key, ctrVal(cd) + d));
+    }
+    if (act === 'life') {
+      var m = X.mages[seat - 1];
+      if (+t.dataset.d > 0) return commit(A.healMage(S, seat, 1));
+      if (doom === seat) { doom = null; return render(); }
+      // the hit that exhausts: the table picks which breach is destroyed (CONTRACT damageMage opts.destroySlot)
+      if (m.life === 1 && !m.exhausted && m.breaches.some(isLive)) { doom = seat; return render(); }
+      return commit(A.damageMage(S, seat, 1));
+    }
+    if (act === 'charge') return commit(A.gainCharge(S, seat, 1), 'pop:' + seat);
+    if (act === 'use') return commit(A.activateAbility(S, seat));
+    if (act === 'breach') {
+      var slot = ROM[+t.dataset.slot];
+      if (doom === seat) return commit(A.damageMage(S, seat, 1, { destroySlot: slot }));
+      return commit(A.focusBreach(S, seat, slot), 'br:' + seat + ':' + t.dataset.slot);
+    }
+    if (act === 'draw') { chooser = false; var d = A.drawTurnCard(S); return commit(d, d && d.reshuffled ? 'reveal+shuffle' : 'reveal', d && d.reshuffled ? { text: 'Turn deck reshuffled. Round ' + d.state.aeonsend.turnRound + '.' } : null); }
+    if (act === 'endturn') return endTurn();
+    if (act === 'swarm') return commit(A.swarm(S), 'gh');
+    if (act === 'ndraw') return commit(A.drawNemesisCard(S, { kind: t.dataset.kind }));
+    if (act === 'inplay') { var P = X.inPlay || {}, c = {}; c[t.dataset.k] = Math.max(0, (P[t.dataset.k] || 0) - 1); return commit(A.setInPlay(S, c)); }
+    if (act === 'declare') { var o; try { o = A.declareOutcome(S, t.dataset.r, 'manual'); } catch (_) { return; } return commit(o, 'result'); }
+    if (act === 'choose') return commit(A.chooseTurnPlayer(S, seat), 'reveal');
+    if (act === 'chooser') { if (!X.current || X.current.kind === 'pending' || result()) return; chooser = true; chooserErr = ''; return render(); }
+    if (act === 'override-cancel') { chooser = false; return render(); }
+    if (act === 'override') {
+      var r = null; cardFor(seat).some(function (c) { r = A.correctTurnCard(S, c.id, c.seat ? { seat: c.seat } : {}); return r && r.ok; });
+      if (!r || !r.ok) { chooserErr = 'No card left in the deck gives that turn.'; return render(); }
+      chooser = false; return commit(r, 'reveal');
+    }
+  }
+
+  // End turn: endTurn closes the turn (Rageborne strikes at 4+ Fury, the deck reshuffles at round end, an empty nemesis deck with nothing in play wins)
+  function endTurn() {
+    var A = api(), pre = X, nem = pre.current && pre.current.kind === 'nemesis', fury = +(pre.counters && pre.counters.fury) || 0;
+    var r = A.endTurn(S); if (!r || !r.ok || !r.state) return false;
+    var ae = r.state.aeonsend, strike = nem && pre.nemesis.name === 'Rageborne' && (+ae.counters.fury || 0) < fury, shuf = (ae.turnRound || 1) > (pre.turnRound || 1), eff = [], msg = null;
+    if (strike) { eff.push('strike'); msg = { strike: true, text: pre.nemesis.name + ' strikes. Fury ' + fury + ' to ' + ae.counters.fury + '. Resolve the strike.' }; }
+    if (shuf) { eff.push('shuffle'); msg = msg ? { strike: true, text: msg.text + ' Turn deck reshuffled: round ' + ae.turnRound + '.' } : { text: 'Turn deck reshuffled. Round ' + ae.turnRound + '.' }; }
+    return commit(r, eff.join('+') || null, msg);
+  }
+  function mount(g) {
+    hook(); if (!api() || !g) return false;
+    var view = doc.getElementById('view-active'); if (!view) return false;
+    if (!doc.getElementById('ae-shell')) { var h = doc.createElement('div'); h.id = 'ae-shell'; view.appendChild(h); }
+    if (gameId !== g.id) { mountedNem = null; chooser = false; }
+    if (!ensure(g)) return false;
+    render(); return true;
+  }
+  function unmount() { var h = doc.getElementById('ae-shell'); if (h) h.innerHTML = ''; mountedNem = null; chooser = false; doom = null; note = null; }
+
+  // ---------------- Setup (RULES §1 UI order: players -> each player picks a mage -> nemesis + difficulty -> Start) ----------------
+  var pending = { mages: {}, nemesis: null, difficulty: 'Normal', error: '' };
+  function setupNames() {
+    var out = [], chips = doc.getElementById('player-chips'); if (!chips) return out;
+    $$('.player-chip', chips).forEach(function (c) {
+      var inp = $('input[type="checkbox"]', c); if (inp && !inp.checked) return;
+      var t = c.cloneNode(true); $$('button, .soc-you-badge, input', t).forEach(function (x) { x.remove(); });
+      var n = t.textContent.replace(/\s+/g, ' ').trim(); if (n) out.push(n);
+    });
+    return out;
+  }
+  function mini(m) { return '<span class="ae-mini">' + m.breaches.map(function (b, j) { return breach(b, j, m.name, true); }).join('') + '</span>'; }
+  function setupHTML() {
+    var A = api(), names = setupNames(), cards = mageCards();
+    Object.keys(pending.mages).forEach(function (n) { if (names.indexOf(n) < 0) delete pending.mages[n]; });
+    var taken = names.map(function (n) { return pending.mages[n]; });
+    var firstOpen = names.findIndex(function (n) { return !pending.mages[n]; });
+    var seats = names.slice(0, 4).map(function (n, i) {
+      var m = mageByKey(pending.mages[n]);
+      if (m) return '<div class="ae-seat is-set"><img class="ae-sav" src="' + ART + 'mage_' + m.key + '.svg" alt="" decoding="async" />' +
+          '<div class="ae-sinfo"><p class="ae-sp">Player ' + (i + 1) + ' \u00b7 ' + esc(n) + '</p><b>' + esc(m.name) + '</b><span>' + esc(m.ability) + ' \u00b7 ' + m.charges + ' charges</span>' + mini(m) + '</div>' +
+          '<button type="button" class="ae-b-txt" data-sact="change" data-name="' + esc(n) + '" aria-label="Change ' + esc(n) + '\u2019s mage">Change</button></div>';
+      if (i !== firstOpen) return '<div class="ae-seat is-wait"><p class="ae-sp">Player ' + (i + 1) + ' \u00b7 ' + esc(n) + '</p><p class="ae-wait">Picks after Player ' + (firstOpen + 1) + '</p></div>';
+      var grid = cards.map(function (c) { var t = taken.indexOf(c.key) >= 0;
+        return '<button type="button" class="ae-mcard' + (t ? ' is-taken' : '') + '"' + (t ? ' disabled aria-disabled="true"' : '') + ' data-sact="mage" data-name="' + esc(n) + '" data-key="' + c.key + '" aria-label="' + esc(c.name + (t ? ', taken' : ', ' + c.ability + ', ' + c.charges + ' charges')) + '">' +
+          '<img src="' + ART + 'mage_' + c.key + '.svg" alt="" decoding="async" /><b>' + esc(c.name) + '</b>' + mini(c) + (t ? '<em>Taken</em>' : '') + '</button>'; }).join('');
+      return '<div class="ae-seat is-pick"><p class="ae-sp">Player ' + (i + 1) + ' \u00b7 ' + esc(n) + '</p><h3>Pick a mage</h3><div class="ae-mgrid">' + grid + '</div></div>';
+    }).join('');
+    if (!names.length) seats = '<p class="ae-help">Add players above. Each one then picks a mage.</p>';
+    if (names.length > 4) seats += '<p class="ae-err" role="alert">Aeon\u2019s End seats 1 to 4 mages. Remove ' + (names.length - 4) + ' player' + (names.length - 4 > 1 ? 's' : '') + ' above.</p>';
+    var nems = nemCards().map(function (N) { var L = nemLook(N.name), on = N.key === pending.nemesis, c = CTR[N.name] || { label: '' };
+      return '<button type="button" class="ae-ncard' + (on ? ' is-on' : '') + '" data-sact="nem" data-key="' + N.key + '" aria-pressed="' + on + '" style="--nem:' + L.accent + '"><img src="' + ART + 'nem_' + N.key + '.svg" alt="" decoding="async" style="object-position:' + L.pos + '" />' +
+        '<span class="ae-nc-t"><b>' + esc(N.name) + '</b><span>' + N.hp + ' life' + (c.label ? ' \u00b7 ' + esc(c.label) : '') + '</span></span></button>'; }).join('');
+    var diffs = ['Beginner', 'Normal', 'Expert', 'Extinction'].filter(function (d) { return A.DIFFICULTIES.indexOf(d) >= 0; }).map(function (d) { return '<button type="button" class="ae-seg-b' + (d === pending.difficulty ? ' is-on' : '') + '" data-sact="diff" data-key="' + d + '" aria-pressed="' + (d === pending.difficulty) + '">' + d + '</button>'; }).join('');
+    return '<section class="ae-ss"><h2><span class="ae-stepn">2</span>Mages</h2><p class="ae-help">Each player takes a mage mat. It sets their breaches and charges.</p>' + seats + '</section>' +
+      '<section class="ae-ss"><h2><span class="ae-stepn">3</span>Nemesis</h2><div class="ae-ngrid">' + nems + '</div>' +
+        '<h3 class="ae-h3">Difficulty</h3><div class="ae-seg ae-seg-4" role="group" aria-label="Difficulty">' + diffs + '</div></section>' +
+      (pending.error ? '<p class="ae-err" role="alert">' + esc(pending.error) + '</p>' : '');
+  }
+  function missing() {
+    var names = setupNames();
+    if (!names.length) return 'Add at least one player.';
+    if (names.length > 4) return 'Aeon\u2019s End seats 1 to 4 mages.';
+    var n = names.find(function (x) { return !pending.mages[x]; }); if (n) return 'Pick a mage for ' + n + '.';
+    if (!pending.nemesis) return 'Pick a nemesis.';
+    return '';
+  }
+  function ctaMeta() {
+    var el = doc.getElementById('v21-cta-meta'); if (!el) return;
+    var names = setupNames(), open = names.filter(function (x) { return !pending.mages[x]; }).length;
+    el.textContent = !names.length ? 'Add players' : open ? names.length + ' player' + (names.length > 1 ? 's' : '') + ' \u00b7 ' + open + ' mage' + (open > 1 ? 's' : '') + ' to pick'
+      : !pending.nemesis ? 'Pick a nemesis' : names.length + ' mage' + (names.length > 1 ? 's' : '') + ' vs ' + (nemByKey(pending.nemesis) || {}).name;
+  }
+  function renderSetup() {
+    var step = doc.getElementById('v21-setup-step'), players = doc.getElementById('setup-players-section'); if (!step || !players || !api()) return;
+    if (!doc.getElementById('ae-step1')) players.insertAdjacentHTML('beforebegin', '<div id="ae-step1" class="ae-ss ae-step1"><div class="ae-sbanner" aria-hidden="true"></div><h2><span class="ae-stepn">1</span>Players</h2><p class="ae-help">1 to 4 players. Each one plays a mage against the nemesis.</p></div>');
+    var host = doc.getElementById('ae-setup');
+    if (!host) { players.insertAdjacentHTML('afterend', '<div id="ae-setup"></div>'); host = doc.getElementById('ae-setup'); }
+    host.innerHTML = setupHTML(); ctaMeta(); gateStart();
+  }
+  function syncVersion() {
+    var sel = doc.getElementById('version-select'); if (!sel || sel.value === pending.difficulty) return;
+    sel.value = pending.difficulty; sel.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  function onSetupClick(ev) {
+    var t = ev.target.closest && ev.target.closest('#ae-setup [data-sact]'); if (!t || t.disabled) return;
+    var a = t.dataset.sact;
+    if (a === 'mage') pending.mages[t.dataset.name] = t.dataset.key;
+    else if (a === 'change') delete pending.mages[t.dataset.name];
+    else if (a === 'nem') pending.nemesis = t.dataset.key;
+    else if (a === 'diff') { pending.difficulty = t.dataset.key; syncVersion(); }
+    pending.error = ''; renderSetup();
+  }
+  function guardStart(ev) {
+    var b = ev.target.closest && ev.target.closest('#btn-v21-start-scoring'); if (!b || !setupOn()) return;
+    var why = missing(); if (!why) { syncVersion(); return; }
+    ev.preventDefault(); ev.stopImmediatePropagation(); pending.error = why; renderSetup();
+    var e = $('#ae-setup .ae-err') || $('#ae-setup .ae-seat.is-pick'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'center' });
+  }
+  function setupOn() { var s = doc.getElementById('setup-screen'); return !!(s && s.classList.contains('setup-theme-aeonsend')); }
+  function clearSetup() { ['ae-step1', 'ae-setup'].forEach(function (id) { var e = doc.getElementById(id); if (e) e.remove(); }); ungateStart(); }
+  // what the engine's Start reads (CONTRACT: { mages: { [playerName]: mageId }, nemesis: nemesisId, difficulty })
+  function picks() {
+    var mages = {}; Object.keys(pending.mages).forEach(function (n) { var m = mageByKey(pending.mages[n]); if (m) mages[n] = m.id; });
+    var nem = nemByKey(pending.nemesis);
+    return { mages: mages, nemesis: nem ? nem.id : null, difficulty: pending.difficulty };
+  }
+  // Start is disabled until every player has a mage and a nemesis is picked; the line beside it says what is missing
+  function gateStart() {
+    var b = doc.getElementById('btn-v21-start-scoring'); if (!b) return;
+    var off = !!missing(); if (b.disabled !== off) b.disabled = off; b.dataset.aeGate = '1';
+    if (off) b.setAttribute('aria-describedby', 'v21-cta-meta'); else b.removeAttribute('aria-describedby');
+  }
+  function ungateStart() { var b = doc.getElementById('btn-v21-start-scoring'); if (b && b.dataset.aeGate) { b.disabled = false; b.removeAttribute('aria-describedby'); delete b.dataset.aeGate; } }
+  function resetSetup() { pending = { mages: {}, nemesis: null, difficulty: 'Normal', error: '' }; }
+
+  if (doc) {
+    doc.addEventListener('click', onClick);
+    doc.addEventListener('click', onSetupClick);
+    doc.addEventListener('click', guardStart, true);
+    doc.addEventListener('pointerdown', onDown);
+    doc.addEventListener('pointerup', onUp); doc.addEventListener('pointercancel', onUp); doc.addEventListener('pointerleave', onUp, true);
+    doc.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('#ae-board .ae-br')) e.preventDefault(); });
+  }
+  // dock Undo is the engine's (reg 'aeonsend'): it swaps the open game in place, then the board re-renders from it
+  var hooked = false;
+  function hook() {
+    var A = api(); if (hooked || !A || !A.on) return; hooked = true;
+    A.on(function (ev) { if (ev && ev.type === 'undo') global.setTimeout(function () { var g = openGame(); if (g && S && g.id === gameId && doc.getElementById('ae-board')) { S = g; X = g.aeonsend; doom = null; chooser = false; note = null; render(); } }, 0); });
+  }
+  hook();
+
+  global.AeonsEndUI = { KEY: KEY, mount: mount, unmount: unmount, render: render, renderSetup: renderSetup, clearSetup: clearSetup, resetSetup: resetSetup,
+    setupOn: setupOn, state: function () { return S; }, pending: picks, missing: missing, reasonText: reasonText,
+    _forget: function (id) { if (gameId === id) { gameId = null; S = null; X = null; } } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="aeonsend-glue">
+/* Aeon's End: UI glue (UI-owned, thin). The engine owns the Play entry, createGame at Start, finish and dock Undo (Scoring, fd1b16e).
+   This file only does what the engine leaves to the UI, through public hooks:
+   1. Score screen: body.theme-aeonsend while an Aeon's End game is open on #view-active, and AeonsEndUI mounts the board.
+   2. Setup: #setup-screen.setup-theme-aeonsend (never body.theme-*) while Aeon's End is the selected game, and AeonsEndUI renders the steps. */
+(function (global) {
+  'use strict';
+  var doc = global.document, KEY = 'aeonsend';
+  function ST() { return global.ScoreTracker || null; }
+  var busy = false;
+  function sync() {
+    if (busy) return; busy = true;
+    try {
+      var st = ST(), UI = global.AeonsEndUI; if (!st || !UI) return;
+      var s = st.getState(), g = s.currentGame, view = doc.getElementById('view-active');
+      var on = !!(g && g.type === KEY && view && view.classList.contains('active'));
+      if (doc.body.classList.contains('theme-' + KEY) !== on) doc.body.classList.toggle('theme-' + KEY, on);
+      if (on) { UI.mount(g); var meta = doc.querySelector('meta[name="theme-color"]'); if (meta && meta.getAttribute('content') !== '#0e0c0a') meta.setAttribute('content', '#0e0c0a'); }
+      else if (doc.getElementById('ae-board')) UI.unmount();
+      var scr = doc.getElementById('setup-screen'), step = doc.getElementById('v21-setup-step'), su = st.getSetup ? st.getSetup() : {};
+      var son = !!(scr && step && !step.hidden && su.game === KEY && su.step === 'setup');
+      if (scr) {
+        if (son && !scr.classList.contains('setup-theme-' + KEY)) {
+          Array.prototype.slice.call(scr.classList).forEach(function (c) { if (c.indexOf('setup-theme-') === 0) scr.classList.remove(c); });
+          scr.classList.add('setup-theme-' + KEY); scr.dataset.game = KEY;
+        } else if (!son && scr.classList.contains('setup-theme-' + KEY)) scr.classList.remove('setup-theme-' + KEY);
+      }
+      if (son) UI.renderSetup(); else UI.clearSetup();
+    } finally { busy = false; }
+  }
+  function start() {
+    var mo = new MutationObserver(function () { global.requestAnimationFrame ? global.requestAnimationFrame(sync) : sync(); });
+    ['view-active', 'setup-screen', 'v21-setup-step'].forEach(function (id) { var e = doc.getElementById(id); if (e) mo.observe(e, { attributes: true, attributeFilter: ['class', 'hidden'] }); });
+    var chips = doc.getElementById('player-chips'); if (chips) mo.observe(chips, { childList: true, subtree: true });
+    doc.addEventListener('change', function (e) { if (e.target && e.target.closest && e.target.closest('#player-chips')) sync(); });
+    sync();
+  }
+  if (doc) { if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', start, { once: true }); else start(); }
+  global.AeonsEndGlue = { sync: sync };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

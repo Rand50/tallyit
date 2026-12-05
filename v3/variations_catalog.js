@@ -41,6 +41,10 @@
     'rummikub': 'rummikub',
     'qwirkle': 'qwirkle',
     'spoons': 'spoons',
+    'aeonsend': 'aeonsend',
+    'aeons-end': 'aeonsend',
+    "aeon's end": 'aeonsend',
+    'aeons_end': 'aeonsend',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -652,6 +656,52 @@
           lowWins: false,
           notes: 'First to 300 wins.'
         }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9c. AEON'S END
+    // -----------------------------------------------------------------------
+    aeonsend: [
+      {
+        key: 'normal',
+        versionLabel: 'Normal',
+        name: 'Normal',
+        tagline: 'Mages 10 life, Gravehold 30, nemesis life as printed.',
+        isDefault: true,
+        aliases: ['Normal', 'Standard'],
+        differences: ['Starting life is the printed value on each mat.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Co-op. A win credits every mage. A loss credits nobody.' }
+      },
+      {
+        key: 'beginner',
+        versionLabel: 'Beginner',
+        name: 'Beginner',
+        tagline: 'Mages 12 life, Gravehold 35, nemesis −10 life.',
+        isDefault: false,
+        aliases: ['Beginner'],
+        differences: ['Mages start at 12 life.', 'Gravehold starts at 35.', 'The nemesis starts with 10 less life.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Easier starting life.' }
+      },
+      {
+        key: 'expert',
+        versionLabel: 'Expert',
+        name: 'Expert',
+        tagline: 'Increased Difficulty text on the nemesis mat.',
+        isDefault: false,
+        aliases: ['Expert', 'Increased Difficulty'],
+        differences: ['Use the Increased Difficulty setup on the nemesis mat.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert nemesis setup.' }
+      },
+      {
+        key: 'extinction',
+        versionLabel: 'Extinction',
+        name: 'Extinction',
+        tagline: 'Expert rules, mages 8 life, Gravehold 25, nemesis +10 life.',
+        isDefault: false,
+        aliases: ['Extinction'],
+        differences: ['Expert rules.', 'Mages start at 8 life.', 'Gravehold starts at 25.', 'The nemesis starts with 10 more life.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert rules plus harder life totals.' }
       }
     ],
 

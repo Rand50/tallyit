@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v38-auth-lockdown-2026-12-05'
+BUILD = 'v39-aeonsend-2026-12-05'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -89,8 +89,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -367,6 +367,7 @@ assert sp_markup.startswith('<div id="sp-shell"') and sp_markup.count('id="sp-sh
 for _id in ['sp-btn-home', 'sp-btn-end', 'sp-btn-history', 'sp-btn-finish', 'sp-round', 'sp-prompt', 'sp-winner', 'sp-win-name', 'sp-list', 'sp-history', 'sp-history-list']:
     assert sp_markup.count('id="%s"' % _id) == 1, 'missing in #sp-shell: ' + _id
 sp_logic = (V/'spoons_scoring.js').read_text(); assert 'global.TallyItSpoons' in sp_logic
+ae_logic = (V/'aeonsend_logic.js').read_text(); assert 'global.AeonsEndLogic' in ae_logic
 sp_js = (V/'spoons.js').read_text(); assert 'global.SpoonsUI' in sp_js
 for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art', (V/'assets/games/spoons.svg').read_text())]:
     assert not _emoji.search(_t), 'emoji in spoons ' + _n
@@ -381,7 +382,7 @@ assert 'TallyAuthGuard' in auth_guard_js and 'setVerified' in auth_guard_js and 
 auto_update_js = (V/'auto_update.js').read_text(); assert 'TallyItAutoUpdate' in auto_update_js and not _emoji.search(auto_update_js)
 html = (V/'shell.html').read_text()
 html = html.replace('__AUTO_UPDATE_JS__', auto_update_js)
-html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js)
+html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js).replace('__AE_LOGIC__', ae_logic)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \
@@ -808,3 +809,52 @@ assert html.count('id="auth-gate"') == 1 and html.count('id="auth-gate-css"') ==
 assert html.index('id="auth-gate"') < html.index('id="v21-sessions"')
 (D/'game_tracker.html').write_text(html)
 print('auth gate ok', len(html))
+# ---- v37 Aeon's End (UI, D1 Gravehold Siege, Rand 2026-12-05): aeonsend.css + aeonsend_markup.html + aeonsend_ui.js (AeonsEndUI, drives Scoring's
+# window.AeonsEndLogic, injected above as __AE_LOGIC__) + aeonsend_glue.js (theme class, Setup theme, board mount). Art: v3/assets/aeonsend/*.svg
+# (WebP inside SVG wrappers, push_files is text-only) copied to assets/aeonsend/, Play tile v3/assets/games/aeonsend.svg copied to assets/games/. ----
+_ae_css_src = (V/'aeonsend.css').read_text()
+_ae_css = re.sub(r'/\*.*?\*/', '', _ae_css_src, flags=re.S)
+def _ae_scope(css):
+    stack = []
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            inkf = any(x.startswith('@keyframes') for x in stack)
+            if sel.startswith('@'):
+                if not (sel.startswith('@keyframes ae-') or sel == '@media (prefers-reduced-motion: reduce)'): raise SystemExit('aeonsend.css: only @keyframes ae-* and the reduced-motion @media are allowed: ' + sel)
+            elif not inkf:
+                for part in re.split(r',(?![^()]*\))', sel):
+                    if not part.strip().startswith(('body.theme-aeonsend', '#setup-screen.setup-theme-aeonsend')): raise SystemExit('aeonsend.css unscoped: ' + part.strip())
+            stack.append(sel)
+        else: stack.pop()
+_ae_scope(_ae_css)
+if re.search(r'body\.theme-aeonsend[^,{]*#setup-screen|body\.theme-aeonsend\s+#ae-setup', _ae_css): raise SystemExit('aeonsend Setup must be scoped as #setup-screen.setup-theme-aeonsend, not body.theme-*')
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(|background-attachment\s*:\s*fixed', _ae_css): raise SystemExit('aeonsend.css: no blur, no fixed background-attachment')
+for _kf in re.finditer(r'@keyframes\s+(ae-[\w-]+)\s*\{(.*?)\}\s*\}', _ae_css, re.S):
+    for _prop in re.findall(r'([a-z-]+)\s*:', re.sub(r'\d+%|from|to', '', _kf.group(2))):
+        if _prop not in ('transform', 'opacity'): raise SystemExit('aeonsend animation ' + _kf.group(1) + ' animates ' + _prop + ' (transform and opacity only)')
+if re.search(r'animation[^;]*\binfinite\b', _ae_css): raise SystemExit('aeonsend.css: nothing may loop forever')
+_ae_markup = re.sub(r'<!--.*?-->\s*', '', (V/'aeonsend_markup.html').read_text(), flags=re.S).strip()
+assert _ae_markup == '<div id="ae-shell"></div>'
+assert not (V/'aeonsend_adapter.js').exists(), 'the UI stand-in adapter is retired: AeonsEndLogic is the only logic'
+assert '<script id="aeonsend-logic">' in html and 'global.AeonsEndLogic' in html, 'Scoring logic must be injected before the UI'
+_ae_ui = (V/'aeonsend_ui.js').read_text(); assert 'global.AeonsEndUI' in _ae_ui
+_ae_glue = (V/'aeonsend_glue.js').read_text(); assert 'global.AeonsEndGlue' in _ae_glue
+_ae_art = sorted((V/'assets/aeonsend').glob('*.svg'))
+assert len(_ae_art) == 15, 'aeonsend art: expected 15 svg wrappers, found %d' % len(_ae_art)
+for _n, _t in [('css', _ae_css_src), ('markup', _ae_markup), ('ui', _ae_ui), ('glue', _ae_glue)] + [(p.name, p.read_text()) for p in _ae_art + [V/'assets/games/aeonsend.svg']]:
+    assert not _emoji.search(_t), 'emoji in aeonsend ' + _n
+html = (D/'game_tracker.html').read_text()
+assert html.count('</head>') == 1 and html.rstrip().endswith('</html>')
+if 'id="aeonsend-css"' not in html:
+    _va = '<section id="view-active" class="view">'; assert html.count(_va) == 1
+    html = html.replace(_va, _va + '\n    ' + _ae_markup, 1)
+    html = html.replace('</head>', '<style id="aeonsend-css">\n' + _ae_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="aeonsend-ui">\n' + _ae_ui + '\n</script>\n<script id="aeonsend-glue">\n' + _ae_glue + '\n</script>\n' + html[_bi:]
+assert html.count('id="ae-shell"') == 1 and html.count('id="aeonsend-ui"') == 1
+(D/'assets/aeonsend').mkdir(parents=True, exist_ok=True)
+for _p in _ae_art: (D/'assets/aeonsend'/_p.name).write_bytes(_p.read_bytes())
+(D/'assets/games/aeonsend.svg').write_bytes((V/'assets/games/aeonsend.svg').read_bytes())
+(D/'game_tracker.html').write_text(html)
+print('v37 aeonsend ok', len(html))

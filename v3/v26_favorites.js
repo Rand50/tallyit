@@ -19,7 +19,7 @@
 (function (global) {
   'use strict';
 
-  var KEYS = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'other'];
+  var KEYS = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'other'];
   var ALIAS = {
     custom: 'other',
     '7-wonders': '7wonders',
@@ -27,7 +27,9 @@
     'seven-wonders': '7wonders',
     sevenwonders: '7wonders',
     oh_hell: 'ohhell',
-    'oh-hell': 'ohhell'
+    'oh-hell': 'ohhell',
+    'aeons-end': 'aeonsend',
+    "aeon's end": 'aeonsend'
   };
   var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.57c-3.38 3.48-7.5 6.93-7.5 6.93s-4.12-3.45-7.5-6.93C2.4 10.4 3.22 6.7 6.4 5.62c1.74-.6 3.58.12 5.6 1.86 2.02-1.74 3.86-2.46 5.6-1.86 3.18 1.08 4 4.78 1.9 6.95z"/></svg>';
 
