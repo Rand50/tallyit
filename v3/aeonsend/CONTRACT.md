@@ -18,6 +18,8 @@ Winner separator is `', '` (same as `computeWinner`).
 
 ```
 createGame(players, opts) -> { ok, state, error }
+createGame(picks) -> state
+declareOutcome(state, result, reason) -> { ok, state, error }
 selectMage(state, seat, mage) -> { ok, state, error }
 selectNemesis(state, ref) -> { ok, state, error }
 turnOrderCards(playerCount, opts) -> string[]
@@ -62,6 +64,14 @@ off(fn) -> void
 ```
 
 `seat` is 1-based. `slot` is `'I'|'II'|'III'|'IV'`. `players` is 1–4 names or `{ name, userId?, isSelf?, mage? }`.
+
+`createGame(players, opts)` is unchanged. `createGame(picks)` is the Setup call. `picks` is `{ playerCount: 1-4, mages: [mageId, ...], nemesis: nemesisId, difficulty, rng?, names?, turnOrder?, houseRules?, order? }`. It returns the state, already seated: breaches, life, charges 0, nemesis HP and counters (Fenrix at 4 players starts at 0 tokens), Gravehold at the difficulty's start (30 on Normal), and a shuffled turn-order deck for that player count. One mage is true solo (`solo4`, four player cards, unless `turnOrder` is `solo3`). An unknown mage id, unknown nemesis id, unknown difficulty, `playerCount` outside 1–4, or a mage list whose length is not `playerCount` throws `Error`. A call with no picks, `createGame(players, opts)`, still returns `{ ok, state, error }`.
+
+Mage ids are `slug(set)-slug(name)` (`core-brama`, `war-eternal-mist-war-eternal`). A unique name or letter key (`Brama`, `brama`) also resolves. Nemesis ids are the slug of the name (`rageborne`, `carapace-queen`, `prince-of-gluttons`), plus `carapace`, `mask`, `gluttons`, and `umbra`.
+
+`endTurn(state)` closes the current turn in one undo step and emits `end-turn` (and `reshuffle` when the deck was empty). On a nemesis turn, Rageborne at 4 or more Fury strikes (Fury drops by 3, or by 1 on Expert). If the turn-order deck is empty, the discard is shuffled into the next round and `turnRound` increments. If the nemesis deck has 0 cards and nothing is in play, the mages win with reason `nemesis_deck_cleared`.
+
+`declareOutcome(state, 'players'|'nemesis', reason)` sets that result. Any other result throws. It is one undo step. `finish()` keeps `meta.result`, `meta.reason`, and `meta.aeonsend.outcomeReason`. Automatic triggers set the same fields: `nemesis_hp_zero`, `nemesis_deck_cleared`, `gravehold_zero`, `all_exhausted`, and for the special losses `carapace_swarm`, `maggoth_top_row`, `umbra_tokens` (those three keep `meta.reason` `nemesis_special_loss` and put the specific code in `outcomeReason`).
 
 `opts` on `createGame`: `version` (`Normal`|`Beginner`|`Expert`|`Extinction`), `nemesis` (`{ set, name }` or name), `mages`, `turnOrder`, `houseRules`, `supplyLabel`, `order` (exact deck, top at index 0), `rng`, `id`, `startTime`.
 
