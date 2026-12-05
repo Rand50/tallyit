@@ -4,6 +4,8 @@ const CACHE_NAME = 'v36-polish-2026-12-04';
 const ASSETS = [
   './game_tracker.html',
   './manifest.json',
+  './privacy.html',
+  './terms.html',
   './assets/icons/favicon-32.png',
   './assets/icons/apple-touch-icon.png',
   './assets/icons/icon-192.png',
