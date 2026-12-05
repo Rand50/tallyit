@@ -1,138 +1,188 @@
-\set ON_ERROR_STOP 1
+-- v39 AFTER scenarios: LIVE privilege state + supabase_v39_auth_lockdown.sql. Run from the repo root.
+\set QUIET on
 \pset tuples_only on
 \pset format unaligned
--- =============================================================================
--- v39 AFTER the lockdown (supabase_v39_auth_lockdown.sql applied). Run by tests/run_v39_sql.sh. Never live.
--- anon: 42501 on every public function and on community_variations; authenticated: everything still works;
--- not-signed-in guards on the six audited bodies. Stock: as postgres. SAFEUPDATE=1: as login role authenticator
--- with pg-safeupdate preloaded, then SET ROLE anon / authenticated, the way PostgREST runs an RPC.
--- =============================================================================
+set client_min_messages = warning;
 \i tests/v39_common.sql
+\set G1 '''40404040-0000-4000-8000-000000000001'''
+\set G3 '''40404040-0000-4000-8000-000000000003'''
+\set GRP '''39393939-0000-4000-8000-0000000000a1'''
+\set UNA '''00000000-0000-0000-0000-0000000040a1'''
+\set DOS '''00000000-0000-0000-0000-0000000040a2'''
+\set TRES '''00000000-0000-0000-0000-0000000040a3'''
+\set CUATRO '''00000000-0000-0000-0000-0000000040a4'''
 
--- 1. anon: 42501 on the six audited functions, the six granted on purpose, and sample client RPCs (real arguments)
-select pg_temp.as_user(null, null);
-set role anon;
-select pg_temp.expect_err('anon submit_game_request -> 42501', $q$select public.submit_game_request('Anon game 39', 'https://example.com', 'anon39@example.com')$q$, '42501');
-select pg_temp.expect_err('anon record_game_play -> 42501', $q$select public.record_game_play('catan', 'standard', 3)$q$, '42501');
-select pg_temp.expect_err('anon get_variation_popularity -> 42501', $q$select * from public.get_variation_popularity('catan')$q$, '42501');
-select pg_temp.expect_err('anon publish_custom_variation -> 42501', $q$select public.publish_custom_variation('catan', 'Anon Variation 39', 'x', '[]'::jsonb, '{}'::jsonb, 'nobody')$q$, '42501');
-select pg_temp.expect_err('anon list_community_variations -> 42501', $q$select * from public.list_community_variations('catan')$q$, '42501');
-select pg_temp.expect_err('anon preview_participant_claim -> 42501', $q$select public.preview_participant_claim('whatever')$q$, '42501');
-select pg_temp.expect_err('anon is_admin -> 42501', $q$select public.is_admin()$q$, '42501');
-select pg_temp.expect_err('anon get_my_favorites -> 42501', $q$select public.get_my_favorites()$q$, '42501');
-select pg_temp.expect_err('anon set_my_favorites -> 42501', $q$select public.set_my_favorites(array['catan'])$q$, '42501');
-select pg_temp.expect_err('anon toggle_favorite -> 42501', $q$select public.toggle_favorite('catan')$q$, '42501');
-select pg_temp.expect_err('anon get_game_detail -> 42501', $q$select public.get_game_detail('39393939-0000-4000-8000-000000000001')$q$, '42501');
-select pg_temp.expect_err('anon update_game_record -> 42501', $q$select public.update_game_record('39393939-0000-4000-8000-000000000001', '{"players":[{"name":"X","score":1}]}')$q$, '42501');
-select pg_temp.expect_err('anon claim_game_participant -> 42501', $q$select public.claim_game_participant('whatever')$q$, '42501');
-select pg_temp.expect_err('anon ensure_my_profile -> 42501', $q$select public.ensure_my_profile('x')$q$, '42501');
-select pg_temp.expect_err('anon send_friend_request -> 42501', $q$select public.send_friend_request('UNA-3901')$q$, '42501');
-select pg_temp.expect_err('anon get_admin_stats -> 42501', $q$select public.get_admin_stats()$q$, '42501');
-select pg_temp.expect_err('anon _v26_favs_json (finding) -> 42501', $q$select public._v26_favs_json('00000000-0000-0000-0000-0000000039a1')$q$, '42501');
-select pg_temp.expect_err('anon _v26_game_json (finding) -> 42501', $q$select public._v26_game_json('39393939-0000-4000-8000-000000000001','00000000-0000-0000-0000-0000000039a1')$q$, '42501');
-select pg_temp.expect_err('anon _v24_my_name_keys (finding) -> 42501', $q$select * from public._v24_my_name_keys('00000000-0000-0000-0000-0000000039a1')$q$, '42501');
-select pg_temp.expect_err('anon can_view_game -> 42501', $q$select public.can_view_game('39393939-0000-4000-8000-000000000001')$q$, '42501');
-select pg_temp.expect_err('anon select community_variations -> 42501', $q$select count(*) from public.community_variations$q$, '42501');
-reset role;
-
--- 2. anon: every public function, generic call with typed NULL arguments (the ACL check runs before the body)
-do $v39$
-declare r record; v_n int := 0; v_bad text := ''; v_sql text;
+-- 1. anon: 42501 on every one of the 28 (trigger functions: no EXECUTE; they cannot be called directly anyway)
+set client_min_messages = notice;
+do $t$
+declare r record; v_bad text := ''; v_call int := 0; v_trig int := 0;
 begin
   perform set_config('request.jwt.claim.sub', '', false);
   perform set_config('request.jwt.claims', '{}', false);
-  set local role anon;
-  for r in
-    select p.oid, quote_ident(n.nspname) || '.' || quote_ident(p.proname) as qn,
-           coalesce((select string_agg('null::' || format_type(t, null), ', ' order by ord) from unnest(p.proargtypes) with ordinality u(t, ord)), '') as args
-    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-    where p.pronamespace = 'public'::regnamespace and p.prokind in ('f','p')
-      and p.prorettype <> 'trigger'::regtype
-      and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e')
-    order by 2, 1
-  loop
-    v_n := v_n + 1;
-    v_sql := format('select * from %s(%s)', r.qn, r.args);
+  for r in select p.oid, p.oid::regprocedure::text as sig, p.proname, p.prorettype = 'trigger'::regtype as is_trig,
+                  (select string_agg('null::' || format_type(t, null), ', ' order by o) from unnest(p.proargtypes) with ordinality u(t, o)) as args
+           from pg_proc p where p.pronamespace = 'public'::regnamespace and p.oid::regprocedure::text = any(array[
+ '_v24_games_apply_links()','_v24_name_key(text)','_v24_participant_apply_link()','_v24_payload_strip_user(jsonb,uuid)','_v24_try_uuid(text)',
+ '_v26_fav_key(text)','_v26_games_guard_edit_cols()','_v30_games_guard_posted()','can_view_game(uuid,uuid)','can_view_profile(uuid,uuid)',
+ 'derive_display_name(jsonb,text)','generate_friend_code(text)','get_game_detail(uuid)','get_my_favorites()','get_variation_popularity(text)',
+ 'handle_new_user_profile()','is_admin()','is_game_participant(uuid,uuid)','is_group_member(uuid,uuid)','is_group_owner(uuid,uuid)',
+ 'list_community_variations(text)','preview_participant_claim(text)','publish_custom_variation(text,text,text,jsonb,jsonb,text)',
+ 'record_game_play(text,text,integer)','set_my_favorites(text[])','submit_game_request(text,text,text)','toggle_favorite(text)',
+ 'update_game_record(uuid,jsonb,timestamp with time zone)']) order by 2 loop
+    if r.is_trig then
+      v_trig := v_trig + 1;
+      if has_function_privilege('anon', r.oid, 'execute') then v_bad := v_bad || ' ' || r.sig || '(anon has EXECUTE)'; end if;
+      continue;
+    end if;
+    v_call := v_call + 1;
     begin
-      execute v_sql;
-      v_bad := v_bad || ' ' || r.qn || '(no error)';
+      set local role anon;
+      execute format('select public.%I(%s)', r.proname, coalesce(r.args, ''));
+      reset role;
+      v_bad := v_bad || ' ' || r.sig || '(ran)';
     exception when others then
-      if sqlstate <> '42501' then v_bad := v_bad || ' ' || r.qn || '[' || sqlstate || ']'; end if;
+      reset role;
+      if sqlstate <> '42501' or sqlerrm not like 'permission denied for function%' then v_bad := v_bad || ' ' || r.sig || '[' || sqlstate || ' ' || sqlerrm || ']'; end if;
     end;
   end loop;
-  reset role;
-  raise notice '%', case when v_bad = '' and v_n > 90 then 'PASS: anon gets 42501 on all ' || v_n || ' callable public functions (trigger functions are checked by has_function_privilege below)' else 'FAIL: anon generic call sweep (' || v_n || ' functions):' || v_bad end;
+  raise notice '%', case when v_bad = '' and v_call = 23 and v_trig = 5 then 'PASS: anon -> 42501 permission denied on all 23 callable functions of the 28; the 5 trigger functions have no anon EXECUTE'
+                         else 'FAIL: anon sweep (' || v_call || '+' || v_trig || '):' || v_bad end;
 end
-$v39$;
-select pg_temp.chk('anon can execute 0 public functions (has_function_privilege)',
-  (select count(*) = 0 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind in ('f','p') and not exists (select 1 from pg_depend d where d.objid = p.oid and d.deptype = 'e') and has_function_privilege('anon', p.oid, 'execute')));
-select pg_temp.chk('PUBLIC holds EXECUTE on no public function',
-  (select count(*) = 0 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prokind in ('f','p') and exists (select 1 from aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a where a.grantee = 0)));
-select pg_temp.chk('community_variations: policy applies to authenticated only', (select roles = '{authenticated}' from pg_policies where tablename = 'community_variations' and policyname = 'community_variations_public_select'));
-select pg_temp.chk('community_variations: anon has no SELECT privilege', not has_table_privilege('anon', 'public.community_variations', 'select'));
+$t$;
+set client_min_messages = warning;
+select pg_temp.chk('anon can execute 0 public functions', (select count(*) = 0 from pg_proc p where p.pronamespace = 'public'::regnamespace and has_function_privilege('anon', p.oid, 'execute')));
+select pg_temp.chk('PUBLIC holds EXECUTE on 0 public functions', (select count(*) = 0 from pg_proc p where p.pronamespace = 'public'::regnamespace and (p.proacl is null or exists (select 1 from aclexplode(p.proacl) a where a.grantee = 0))));
+select pg_temp.chk('authenticated keeps EXECUTE only on the 4 policy helpers among the 16 (can_view_game, can_view_profile, is_group_member, is_group_owner)',
+  (select string_agg(p.proname, ',' order by p.proname) from pg_proc p where p.pronamespace = 'public'::regnamespace and has_function_privilege('authenticated', p.oid, 'execute')
+     and p.proname in ('_v24_games_apply_links','_v24_name_key','_v24_participant_apply_link','_v24_payload_strip_user','_v24_try_uuid','_v26_fav_key','_v26_games_guard_edit_cols',
+       '_v30_games_guard_posted','can_view_game','can_view_profile','derive_display_name','generate_friend_code','handle_new_user_profile','is_game_participant','is_group_member','is_group_owner'))
+  = 'can_view_game,can_view_profile,is_group_member,is_group_owner');
 
--- 3. authenticated: the six audited functions and the six others still work, with real results
-select pg_temp.as_user('00000000-0000-0000-0000-0000000039a1','una39@example.com');
+-- 2. owner-only helpers stay closed (no grant added)
+select pg_temp.as_user(:DOS, 'dos40@example.com');
 set role authenticated;
-select pg_temp.chk('auth submit_game_request works', (public.submit_game_request('Signed in game 39', 'https://example.com', null)->>'ok')::boolean);
-select pg_temp.chk('auth record_game_play works', (public.record_game_play('catan', 'standard', 3)->>'ok')::boolean);
-select pg_temp.chk('auth get_variation_popularity returns the play', (select coalesce(sum(play_count), 0) >= 1 from public.get_variation_popularity('catan')));
-select public.publish_custom_variation('catan', 'Signed In Variation 39', 'made signed in', '["one rule"]'::jsonb, '{}'::jsonb, null) as pub \gset
-select pg_temp.chk('auth publish_custom_variation works and stamps the author', (:'pub'::jsonb->>'ok')::boolean);
-select pg_temp.chk('auth list_community_variations lists it', (select count(*) = 1 from public.list_community_variations('catan') where name = 'Signed In Variation 39'));
-select pg_temp.chk('auth select community_variations sees it', (select count(*) = 1 from public.community_variations where name = 'Signed In Variation 39'));
-select pg_temp.chk('auth preview_participant_claim shows the open claim', public.preview_participant_claim(current_setting('test.claim'))->>'status' = 'open');
-select pg_temp.chk('auth preview_participant_claim: bad token -> invalid_token', public.preview_participant_claim('nope')->>'code' = 'invalid_token');
-select pg_temp.chk('auth is_admin works (false for a normal account)', public.is_admin() = false);
-select pg_temp.chk('auth get_my_favorites works', (public.get_my_favorites()->>'ok')::boolean);
-select pg_temp.chk('auth set_my_favorites works', (public.set_my_favorites(array['catan','hearts'])->>'ok')::boolean);
-select pg_temp.chk('auth toggle_favorite works', (public.toggle_favorite('hearts')->>'ok')::boolean);
-select pg_temp.chk('auth get_game_detail works for the recorder', (public.get_game_detail('39393939-0000-4000-8000-000000000001')->>'ok')::boolean);
-select pg_temp.chk('auth update_game_record works for the recorder',
-  (public.update_game_record('39393939-0000-4000-8000-000000000001', '{"game":{"winner":"Una","payload":{"players":[{"name":"Una","score":11,"is_winner":true},{"name":"Zed","score":6}]},"target":10},"participants":[{"seat_order":0,"display_name":"Una","score":11,"is_winner":true},{"seat_order":1,"display_name":"Zed","score":6,"is_winner":false}]}')->>'ok')::boolean);
-select pg_temp.chk('auth ensure_my_profile works', public.ensure_my_profile('Una') is not null);
-select pg_temp.chk('auth list_my_friends works', (select count(*) >= 0 from public.list_my_friends()));
-select pg_temp.chk('auth suggest_my_unlinked_games works', (select count(*) >= 0 from public.suggest_my_unlinked_games()));
-select pg_temp.chk('auth direct table read still follows RLS (own games)', (select count(*) = 1 from public.games));
+select pg_temp.expect_err('stranger _v24_apply_link -> 42501 (owner-only, unchanged)',
+  $q$select public._v24_apply_link('40404040-0000-4000-8000-000000000001'::uuid, 'Zed', '00000000-0000-0000-0000-0000000040a2'::uuid, '00000000-0000-0000-0000-0000000040a2'::uuid, 'claim')$q$, '42501', 'permission denied for function%');
+select pg_temp.expect_err('stranger generate_friend_code -> 42501 (no client calls it; only SECURITY DEFINER callers)', $q$select public.generate_friend_code('x')$q$, '42501', 'permission denied for function%');
 reset role;
-select pg_temp.chk('auth submit_game_request stored the requester id', (select count(*) = 1 from public.game_requests where game_name = 'Signed in game 39' and requester_id = '00000000-0000-0000-0000-0000000039a1'));
+select pg_temp.chk('the 8 owner-only helpers: no client role can execute them',
+  (select count(*) = 8 from pg_proc p where p.pronamespace = 'public'::regnamespace and p.proname in ('_v24_apply_link','_v24_are_friends','_v24_my_name_keys','_v24_payload_with_links',
+     '_v24_resolve_participant','_v26_favs_json','_v26_game_json','_v26_sanitize_payload_users')
+     and not has_function_privilege('anon', p.oid, 'execute') and not has_function_privilege('authenticated', p.oid, 'execute') and not has_function_privilege('service_role', p.oid, 'execute')));
 
--- 4. the body guards: a caller that holds EXECUTE but has no user id (authenticated role, empty sub) is refused
+-- 3. triggers fire without EXECUTE
+select pg_temp.chk('sign-up role (like supabase_auth_admin) has no EXECUTE on handle_new_user_profile / generate_friend_code',
+  not has_function_privilege('v39_auth_admin', 'public.handle_new_user_profile()', 'execute') and not has_function_privilege('v39_auth_admin', 'public.generate_friend_code(text)', 'execute'));
+set role v39_auth_admin;
+insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-0000000040a5', 'cinco39@example.com', '{"full_name":"Cinco Five"}');
+reset role;
+select pg_temp.chk('sign-up trigger fires: handle_new_user_profile made the profile with a friend code (generate_friend_code, derive_display_name)',
+  (select count(*) = 1 from public.profiles where id = '00000000-0000-0000-0000-0000000040a5' and friend_code is not null and length(display_name) > 0));
+select pg_temp.as_user(:UNA, 'una40@example.com');
+set role authenticated;
+insert into public.games (id, client_game_id, created_by, group_id, game_type, version, target, winner, payload) values
+ ('40404040-0000-4000-8000-000000000002','v39g2',:UNA,:GRP,'catan','base',10,'Una','{"rounds":[],"players":[{"name":"Una","score":10,"is_winner":true},{"name":"Tres","score":5}],"meta":null,"version":"base","target":10}');
+select pg_temp.chk('game save: Una inserts a group game (games_insert_creator -> is_group_member; games triggers fire)', (select count(*) = 1 from public.games where id = '40404040-0000-4000-8000-000000000002'));
+insert into public.game_participants (game_id, user_id, display_name, score, is_winner, seat_order) values
+ ('40404040-0000-4000-8000-000000000002', :UNA, 'Una', 10, true, 0), ('40404040-0000-4000-8000-000000000002', null, 'Tres', 5, false, 1);
+select pg_temp.chk('game save: seats inserted (_v24_participant_apply_link trigger fires)', (select count(*) = 2 from public.game_participants where game_id = '40404040-0000-4000-8000-000000000002'));
+with u as (update public.games set winner = 'Una' where id = '40404040-0000-4000-8000-000000000002' returning 1)
+select pg_temp.chk('game sync: Una updates her game (_v26_games_guard_edit_cols, _v30_games_guard_posted triggers fire)', (select count(*) = 1 from u));
+select pg_temp.chk('game sync: update_game_record works (uses _v24_name_key, _v24_try_uuid inside SECURITY DEFINER)',
+  (public.update_game_record(:G1, '{"winner":"Una"}'::jsonb, null)->>'ok')::boolean);
+select pg_temp.chk('get_game_detail works for the recorder', public.get_game_detail(:G1) is not null);
+
+-- 4. RLS helper policies for signed-in users
+select pg_temp.as_user(:TRES, 'tres40@example.com');
+select pg_temp.chk('group member Tres sees the group (groups_select_member -> is_group_member)', (select count(*) = 1 from public.groups where id = :GRP));
+select pg_temp.chk('group member Tres sees the group''s games (games_select_shared -> can_view_game)', (select count(*) = 2 from public.games where group_id = :GRP));
+select pg_temp.chk('group member Tres sees the members (group_members_select_member -> is_group_member / is_group_owner)', (select count(*) >= 2 from public.group_members where group_id = :GRP));
+select pg_temp.chk('Tres sees seats of a visible game (game_participants_select_shared -> can_view_game)', (select count(*) = 2 from public.game_participants where game_id = '40404040-0000-4000-8000-000000000002'));
+select pg_temp.chk('Tres sees friend Una''s profile (profiles_select_visible -> can_view_profile)', (select count(*) = 1 from public.profiles where id = :UNA));
+select pg_temp.as_user(:UNA, 'una40@example.com');
+insert into public.group_members (group_id, user_id, role) values (:GRP, :CUATRO, 'member');
+select pg_temp.chk('owner Una adds Cuatro to the group (group_members_insert_owner -> is_group_owner)', (select count(*) = 1 from public.group_members where group_id = :GRP and user_id = :CUATRO));
+with u as (update public.groups set name = 'Grp 2' where id = :GRP returning 1)
+select pg_temp.chk('owner Una renames the group (groups_update_owner -> is_group_owner)', (select count(*) = 1 from u));
+select pg_temp.as_user(:DOS, 'dos40@example.com');
+select pg_temp.chk('stranger Dos still cannot see the group or its games', (select count(*) = 0 from public.groups where id = :GRP) and (select count(*) = 0 from public.games where group_id = :GRP));
+
+-- 5. friends, feed, claims, favorites
+reset role;
+select friend_code as una_code from public.profiles where id = :UNA \gset
+set role authenticated;
+select pg_temp.chk('friends: Dos looks up Una by friend code', (select count(*) = 1 from public.lookup_profile(:'una_code')));
+select pg_temp.chk('friends: Dos sends Una a friend request', (public.send_friend_request(:'una_code')->>'ok')::boolean);
+select pg_temp.as_user(:UNA, 'una40@example.com');
+select pg_temp.chk('friends: Una accepts', (public.respond_friend_request((select friendship_id from public.list_my_friends() where other_user_id = :DOS), 'accept')->>'ok')::boolean);
+select pg_temp.chk('friends: list_my_friends shows Dos accepted', (select status = 'accepted' from public.list_my_friends() where other_user_id = :DOS));
+select pg_temp.chk('feed: list_feed_games works', public.list_feed_games(null, null, 20) is not null);
+select pg_temp.chk('feed: list_friend_games works', public.list_friend_games(:TRES, null, null, 20) is not null);
+select public.create_participant_claim(:G1, 'Zed')->>'token' as ztok \gset
+select pg_temp.chk('claim: create_participant_claim for seat Zed', length(:'ztok') > 10);
+select pg_temp.chk('favorites: set / toggle / get', (public.set_my_favorites(array['catan','nertz'])->>'ok') is not null and public.toggle_favorite('flip7') is not null and public.get_my_favorites() is not null);
+select pg_temp.chk('record_game_play works signed in (guarded body)', (public.record_game_play('catan', 'standard', 3)->>'ok')::boolean);
+select pg_temp.chk('get_variation_popularity works signed in (guarded body)', (select count(*) >= 1 from public.get_variation_popularity('catan')));
+select pg_temp.chk('community_variations: authenticated still reads (policy now authenticated only)', (select count(*) >= 0 from public.community_variations));
+select pg_temp.as_user(:TRES, 'tres40@example.com');
+select pg_temp.chk('claim: Tres previews the claim signed in (guarded body)', (public.preview_participant_claim(:'ztok')->>'ok')::boolean);
+select pg_temp.chk('claim: Tres claims seat Zed (claim_game_participant -> owner-only _v24_apply_link as definer)', (public.claim_game_participant(:'ztok')->>'ok')::boolean);
+select pg_temp.as_user(:CUATRO, 'cuatro40@example.com');
+select pg_temp.chk('claim: Cuatro (Tia Cuatro) claims the suggested Tia seat',
+  (public.claim_suggested_participant((select participant_id from public.suggest_my_unlinked_games() where participant_name = 'Tia' limit 1))->>'ok')::boolean);
+reset role;
 select pg_temp.as_user(null, null);
+select pg_temp.chk('guard: a caller with EXECUTE but no signed-in user gets not_signed_in from record_game_play / preview_participant_claim',
+  public.record_game_play('catan', 'standard', 2)->>'error' = 'not_signed_in' and public.preview_participant_claim('x')->>'error' = 'not_signed_in');
+
+-- 6. score_history: owner-only now
+select pg_temp.as_user(:UNA, 'una40@example.com');
 set role authenticated;
-select pg_temp.chk('guard: submit_game_request without a user -> not_signed_in', public.submit_game_request('Ghost 39', null, null)->>'error' = 'not_signed_in');
-select pg_temp.chk('guard: record_game_play without a user -> not_signed_in', public.record_game_play('catan')->>'error' = 'not_signed_in');
-select pg_temp.chk('guard: publish_custom_variation without a user -> not_signed_in', public.publish_custom_variation('catan', 'Ghost Variation 39')->>'error' = 'not_signed_in');
-select pg_temp.chk('guard: preview_participant_claim without a user -> not_signed_in', public.preview_participant_claim(current_setting('test.claim'))->>'code' = 'not_signed_in');
-select pg_temp.chk('guard: get_variation_popularity without a user -> no rows', (select count(*) = 0 from public.get_variation_popularity('catan')));
-select pg_temp.chk('guard: list_community_variations without a user -> no rows', (select count(*) = 0 from public.list_community_variations('catan')));
-select pg_temp.chk('guard: favorites / detail / update still say not_signed_in without a user',
-  public.get_my_favorites()->>'error' = 'not_signed_in' and public.get_game_detail('39393939-0000-4000-8000-000000000001')->>'error' = 'not_signed_in'
-  and public.update_game_record('39393939-0000-4000-8000-000000000001', '{"players":[]}')->>'error' = 'not_signed_in');
+select pg_temp.chk('score_history: Una reads only her own row', (select count(*) = 1 and bool_and(user_id = :UNA) from public.score_history));
+insert into public.score_history (user_id, players, history) values (:UNA, '["Una"]', '[{"g":9}]') on conflict (user_id) do update set history = excluded.history, updated_at = now();
+select pg_temp.chk('score_history: Una upserts her own row (legacy sync)', (select history = '[{"g":9}]'::jsonb from public.score_history where user_id = :UNA));
+select pg_temp.as_user(:DOS, 'dos40@example.com');
+select pg_temp.chk('score_history: Dos cannot see Una''s row any more', (select count(*) = 0 from public.score_history where user_id = :UNA));
+with u as (update public.score_history set history = '[]' where user_id = :UNA returning 1)
+select pg_temp.chk('score_history: Dos cannot overwrite Una''s row (0 rows)', (select count(*) = 0 from u));
+select pg_temp.expect_err('score_history: Dos cannot insert a row for Una (RLS)', $q$insert into public.score_history (user_id) values ('00000000-0000-0000-0000-0000000040a1')$q$, '42501', '%row-level security%');
 reset role;
-select pg_temp.chk('guard: no rows were written by the refused calls (no Ghost game request / play / variation)',
-  (select count(*) = 0 from public.game_requests where game_name = 'Ghost 39') and (select count(*) = 0 from public.community_variations where name = 'Ghost Variation 39')
-  and (select count(*) = 1 from public.game_play_events where game_key = 'catan'));
+select pg_temp.chk('score_history: no policy for public/anon; owner policies for authenticated cover select/insert/update/delete',
+  (select count(*) = 0 from pg_policies where schemaname = 'public' and tablename = 'score_history' and ('public' = any(roles) or 'anon' = any(roles)))
+  and (select count(distinct cmd) = 4 from pg_policies where schemaname = 'public' and tablename = 'score_history' and roles = '{authenticated}'));
 
--- 5. service_role keeps EXECUTE where it had it (Edge Functions use service_role)
-select pg_temp.chk('service_role still executes the helpers and RPCs it had (has_function_privilege)',
-  (select bool_and(has_function_privilege('service_role', p.oid, 'execute')) from pg_proc p where p.proname in ('_v29_anonymize_user','sweep_photos_list_trash','is_admin','_v24_name_key','handle_new_user_profile') and p.pronamespace = 'public'::regnamespace));
-
--- 6. trigger functions: firing a trigger does not need EXECUTE, so closing the trigger functions to anon is safe
-create schema t39;
-create table t39.t (a int);
-create function t39.trg() returns trigger language plpgsql as $f$ begin new.a := new.a + 1; return new; end $f$;
-create trigger t39_trg before insert on t39.t for each row execute function t39.trg();
-revoke execute on function t39.trg() from public, anon;
-grant usage on schema t39 to anon; grant insert, select on t39.t to anon;
+-- 7. anon: no table privileges at all
+set client_min_messages = notice;
+do $t$
+declare r record; v_n int := 0; v_bad text := '';
+begin
+  perform set_config('request.jwt.claim.sub', '', false);
+  perform set_config('request.jwt.claims', '{}', false);
+  for r in select c.oid::regclass::text as t from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v','m','p') order by 1 loop
+    v_n := v_n + 1;
+    begin
+      set local role anon;
+      execute format('select 1 from %s limit 1', r.t);
+      reset role;
+      v_bad := v_bad || ' ' || r.t || '(select ran)';
+    exception when others then
+      reset role;
+      if sqlstate <> '42501' or sqlerrm not like 'permission denied for table%' then v_bad := v_bad || ' ' || r.t || '[' || sqlstate || ']'; end if;
+    end;
+  end loop;
+  raise notice '%', case when v_bad = '' and v_n >= 15 then 'PASS: anon SELECT -> 42501 permission denied on all ' || v_n || ' public tables' else 'FAIL: anon table sweep (' || v_n || '):' || v_bad end;
+end
+$t$;
+set client_min_messages = warning;
+select pg_temp.as_user(null, null);
 set role anon;
-insert into t39.t values (1);
-select pg_temp.chk('trigger fires for a role without EXECUTE on its function', (select a = 2 from t39.t));
+select pg_temp.expect_err('anon INSERT on games -> 42501 permission denied (grant, not RLS)',
+  $q$insert into public.games (client_game_id, created_by, game_type) values ('x39', '00000000-0000-0000-0000-0000000040a1', 'catan')$q$, '42501', 'permission denied for table%');
+select pg_temp.expect_err('anon SELECT on community_variations -> 42501', $q$select * from public.community_variations$q$, '42501', 'permission denied for table%');
+select pg_temp.expect_err('anon TRUNCATE on score_history -> 42501', $q$truncate public.score_history$q$, '42501', 'permission denied for table%');
 reset role;
-drop schema t39 cascade;
-
--- 7. NOTE (not changed by v39, printed for the record): authenticated can still call the SECURITY DEFINER helpers
-select pg_temp.as_user('00000000-0000-0000-0000-0000000039a2','dos39@example.com');
-set role authenticated;
-select 'NOTE: authenticated stranger calling _v24_apply_link on someone else''s game returned ' || (public._v24_apply_link('39393939-0000-4000-8000-000000000001','zed','00000000-0000-0000-0000-0000000039a2','00000000-0000-0000-0000-0000000039a1','claim'))::text;
-reset role;
+select pg_temp.chk('anon and PUBLIC hold no privilege on any public table, view or sequence',
+  (select count(*) = 0 from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind in ('r','v','m','f','p','S')
+     and exists (select 1 from aclexplode(c.relacl) a where a.grantee in (0, 'anon'::regrole))));
+select pg_temp.chk('storage: game_photos_* policies still apply to authenticated only',
+  (select count(*) = 3 and bool_and(roles = '{authenticated}') from pg_policies where schemaname = 'storage' and policyname like 'game_photos_%'));
