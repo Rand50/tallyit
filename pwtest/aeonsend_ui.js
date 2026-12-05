@@ -25,6 +25,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
       if (nem) await tap(`#ae-setup .ae-ncard[data-key="${nem}"]`);
       if (diff) await tap(`#ae-setup .ae-seg-b[data-key="${diff}"]`);
     };
+    const next = async () => { if (await P.$('#ae-board [data-act="endturn"]')) await tap('#ae-board [data-act="endturn"]'); await tap('#ae-board [data-act="draw"]'); };
     const start = async () => { await P.click('#btn-v21-start-scoring'); await L.sleep(900); };
     // ---- Play tile ----
     await P.evaluate(() => window.showView('new')); await L.sleep(500);
@@ -79,11 +80,17 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     await tap('#ae-board [data-act="draw"]'); await L.sleep(300);
     let s = await S();
     check(T('Draw reveals a card from the 2-player deck (2x P1, 2x P2, 2 nemesis): turn 1, 5 left'), s.discard.length === 1 && s.deck.length === 5 && s.turns.total === 1 && s.current, s);
-    for (let i = 0; i < 5; i++) await tap('#ae-board [data-act="draw"]');
+    for (let i = 0; i < 5; i++) await next();
     s = await S(); const cnt = s.discard.reduce((a, c) => (a[c[0] === 'N' ? 'N' : c] = (a[c[0] === 'N' ? 'N' : c] || 0) + 1, a), {});
     check(T('6 draws use the whole deck exactly once'), s.deck.length === 0 && cnt.P1 === 2 && cnt.P2 === 2 && cnt.N === 2 && s.turns.nemesis === 2, cnt);
+    const lastBtn = await P.evaluate(() => (document.querySelector('#ae-board .ae-b-draw') || {}).textContent);
+    check(T('after a draw the turn button is End turn (labelled, not an icon)'), /End turn/.test(lastBtn), lastBtn);
+    await tap('#ae-board [data-act="endturn"]'); s = await S();
+    const rsn = await P.evaluate(() => (document.querySelector('#ae-board .ae-note') || {}).textContent);
+    check(T('End turn at round end reshuffles the discard (round 2, deck of 6) and says so'), s.deck.length === 6 && s.discard.length === 0 && s.turnRound === 2 && /reshuffled/i.test(rsn || ''), [s.deck.length, s.turnRound, rsn]);
+    check(T('turn deck slots show the new round: 6 unused slots, "Round 2" in the meta'), await P.evaluate(() => document.querySelectorAll('#ae-board .ae-tslots i:not(.used)').length === 6 && /Round 2/.test(document.querySelector('#ae-board .ae-tmeta').textContent)), rsn);
     await tap('#ae-board [data-act="draw"]'); s = await S();
-    check(T('the 7th draw reshuffles the discard into a new deck'), s.deck.length === 5 && s.discard.length === 1, [s.deck.length, s.discard.length]);
+    check(T('the next Draw takes the first card of the new round (5 left, 1 drawn)'), s.deck.length === 5 && s.discard.length === 1, [s.deck.length, s.discard.length]);
     // manual override (secondary): tap the turn card -> chooser -> pick Kadir
     await tap('#ae-board .ae-tcard'); const ch = await P.evaluate(() => [...document.querySelectorAll('#ae-board .ae-turn-pick .ae-chip')].map((x) => x.textContent));
     check(T('tapping the turn card offers a correction: each mage, Nemesis, Cancel'), ch.join() === 'Kadir,Brama,Nemesis,Cancel', ch);
@@ -104,7 +111,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     await shot('score_focused');
     await tap('#ae-board .ae-br[data-seat="2"][data-slot="1"]'); await tap('#ae-board .ae-br[data-seat="2"][data-slot="1"]'); s = await S();
     check(T('from U the next focus opens the breach'), s.mages[1].breaches[1].status === 'open', s.mages[1].breaches[1]);
-    await tap('#ae-board [data-act="draw"]'); s = await S();
+    await next(); s = await S();
     check(T('focused-this-turn clears on the next turn card'), s.mages.every((m) => m.breaches.every((x) => !x.focusedThisTurn)), s.mages.map((m) => m.breaches));
     const lp = await P.$('#ae-board .ae-br[data-seat="1"][data-slot="3"]'); const bb = await lp.boundingBox();
     await P.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await P.mouse.down(); await L.sleep(700); await P.mouse.up(); await L.sleep(200); s = await S();
@@ -134,8 +141,8 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     // ---- lose: Gravehold to 0 ----
     for (let i = 0; i < 40; i++) await P.evaluate(() => { const x = document.querySelector('#ae-board [data-act="gh"][data-d="-1"]'); if (x && !x.disabled) x.click(); });
     await L.sleep(300); s = await S();
-    const lose = await P.evaluate(() => ({ b: document.getElementById('ae-board').className, t: (document.querySelector('#ae-board .ae-banner') || {}).textContent, g: window.ScoreTracker.getState().currentGame.meta, w: window.ScoreTracker.getState().currentGame.winner }));
-    check(T('Gravehold 0 ends the game: Mages lose, reason gravehold_zero, banner'), s.result === 'nemesis' && s.reason === 'gravehold_zero' && /is-lose/.test(lose.b) && lose.t === 'Gravehold has fallen.', lose);
+    const lose = await P.evaluate(() => ({ b: document.getElementById('ae-board').className, t: (document.querySelector('#ae-board .ae-banner span') || {}).textContent, g: window.ScoreTracker.getState().currentGame.meta, w: window.ScoreTracker.getState().currentGame.winner }));
+    check(T('Gravehold 0 ends the game: Mages lose, reason gravehold_zero, Defeat banner with the reason'), s.result === 'nemesis' && s.reason === 'gravehold_zero' && /is-lose/.test(lose.b) && lose.t === 'Gravehold has fallen.', lose);
     check(T('open game carries the contract record: mode coop, result nemesis, winner empty, meta.aeonsend with mages'), lose.g && lose.g.mode === 'coop' && lose.g.result === 'nemesis' && lose.w === '' && lose.g.aeonsend && lose.g.aeonsend.mages.length === 2, [lose.g && lose.g.result, lose.w]);
     await L.sleep(900); await shot('score_lose');
     await tap('#v262-undo'); await L.sleep(250); s = await S();
@@ -144,7 +151,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     // ---- win: nemesis to 0 ----
     for (let i = 0; i < 13; i++) await P.evaluate(() => document.querySelector('#ae-board [data-act="hit"][data-n="5"]') && document.querySelector('#ae-board [data-act="hit"][data-n="5"]').click());
     await L.sleep(1400); s = await S();
-    const win = await P.evaluate(() => ({ b: document.getElementById('ae-board').className, t: (document.querySelector('#ae-board .ae-banner') || {}).textContent, w: window.ScoreTracker.getState().currentGame.players.map((p) => p.isWinner), winner: window.ScoreTracker.getState().currentGame.winner }));
+    const win = await P.evaluate(() => ({ b: document.getElementById('ae-board').className, t: (document.querySelector('#ae-board .ae-banner span') || {}).textContent, w: window.ScoreTracker.getState().currentGame.players.map((p) => p.isWinner), winner: window.ScoreTracker.getState().currentGame.winner }));
     check(T('nemesis 0 = Mages win (nemesis_hp_zero), banner, every mage marked winner'), s.result === 'players' && s.reason === 'nemesis_hp_zero' && /is-win/.test(win.b) && win.t === 'Rageborne falls. Gravehold stands.' && win.w.every(Boolean) && win.winner === 'Rand, Audrey', win);
     await shot('score_win');
     // ---- leave + resume keeps state ----
@@ -172,7 +179,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     // ---- 4 players: 1/2 card = players choose; Umbra Titan tokens 0 = lose; Maggoth nest 19 = lose ----
     await setup(['Scripps', 'Ella'], ['kadir', 'brama', 'jian', 'mist'], 'umbra'); await start();
     s = await S(); check(T('4 players get the current 4p deck: 1/2 x2, 3/4 x2, nemesis x2'), s.turnOrder === '4p_pairs' && s.deck.slice().sort().join() === '12a,12b,34a,34b,N1,N2', s.deck);
-    let guard = 0; while (guard++ < 8) { s = await S(); if (s.pending) break; await tap('#ae-board [data-act="draw"]'); }
+    let guard = 0; while (guard++ < 8) { s = await S(); if (s.pending) break; await next(); }
     s = await S(); const pick = await P.evaluate(() => [...document.querySelectorAll('#ae-board .ae-turn-pick .ae-chip')].map((x) => x.textContent));
     check(T('first 1/2 (or 3/4) card asks who goes, offering only that pair'), !!s.pending && pick.length === 2, pick);
     await shot('score_4p_choose', true);
