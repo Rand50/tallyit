@@ -4,7 +4,24 @@
   window.__remoteRow = JSON.parse(sessionStorage.getItem('__row') || 'null');
   function sess(){ try { return JSON.parse(sessionStorage.getItem('__mock_session')); } catch(_) { return null; } }
   function setSess(s){ if (s) sessionStorage.setItem('__mock_session', JSON.stringify(s)); else sessionStorage.removeItem('__mock_session'); }
-  window.__fireAuth = function(evt, s){ setSess(s); listeners.forEach(cb => cb(evt, s)); };
+  // Test harness: opt the page into the sign-in guard. See mock-social.js.
+  function tallyTestAuth(on) {
+    try { if (window.TallyAuthGuard && typeof window.TallyAuthGuard.setVerified === 'function') window.TallyAuthGuard.setVerified(!!on); } catch (_) {}
+  }
+  window.__fireAuth = function(evt, s){
+    tallyTestAuth(!(evt === 'SIGNED_OUT' || !s));
+    setSess(s);
+    listeners.forEach(cb => cb(evt, s));
+  };
+  (function armGuard() {
+    var n = 0, t = setInterval(function () {
+      n++;
+      if (window.TallyAuthGuard && window.TallyAuthGuard.setVerified) {
+        if (!window.TallyAuthGuard.__testArmed) { window.TallyAuthGuard.__testArmed = 1; window.TallyAuthGuard.setVerified(true); }
+        clearInterval(t);
+      } else if (n > 200) clearInterval(t);
+    }, 0);
+  })();
   window.supabase = { createClient: function(){
     return {
       auth: {

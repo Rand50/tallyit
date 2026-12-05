@@ -283,10 +283,26 @@
     currentUser = user; initializedUserId = user.id;
     selfPlayer = provisionalSelf(user); selfIncluded = true; setupFriends = []; setupGroup = null;
     currentGame = loadActive();
-    showView('new');
+    const authG = global.TallyAuthGuard;
+    if (!authG || typeof authG.isVerified !== 'function') {
+      showView('new');
+    } else {
+      const queuedView = typeof authG.pending === 'function' ? authG.pending() : null;
+      if (authG.isVerified() === true) {
+        if (queuedView) showView(queuedView);
+        else if (currentView === 'new' || currentView === 'login-view') showView('new');
+        else showView(currentView);
+      } else if (!queuedView) showView('new');
+    }
     const socialReady = socialInit(user);
     await loadData();
-    if (initializedUserId === user.id) showView(currentView);
+    if (initializedUserId === user.id) {
+      if (!authG || typeof authG.isVerified !== 'function') showView(currentView);
+      else if (authG.isVerified() === true) {
+        const still = typeof authG.pending === 'function' ? authG.pending() : null;
+        showView(still || currentView);
+      }
+    }
     if (V20() && V20().onAuthChange) { try { V20().onAuthChange(user); } catch (_) {} }
     await socialReady;
   }
@@ -302,6 +318,9 @@
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
     ['gen-leaderboard', 'gen-pad', 'leaderboard', 'score-form', 'history-list', 'recent-list', 'player-chips', 'f7-board', 'f7-drawer', 'cc-list',
       'soc-friends-list', 'soc-pending-list', 'soc-groups-list', 'setup-group-presets', 'setup-friend-picks', 'soc-group-friend-picks', 'soc-group-guest-chips'].forEach((id) => { const el = byId(id); if (el) el.innerHTML = ''; });
+    try {
+      if (global.TallyAuthGuard && typeof global.TallyAuthGuard.setVerified === 'function') global.TallyAuthGuard.setVerified(false);
+    } catch (_) {}
   }
 
   // ---------------- Theme + navigation ----------------
@@ -338,7 +357,59 @@
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : '#0c0d10');
   }
+  // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
+  function presentSignIn() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (as) {
+      as.hidden = true;
+      as.classList.add('auth-hidden', 'hidden');
+      if (as.style && as.style.setProperty) as.style.setProperty('display', 'none', 'important');
+    }
+    if (lv) {
+      lv.hidden = false;
+      lv.classList.remove('auth-hidden', 'hidden');
+      lv.classList.add('active');
+      if (lv.style) lv.style.display = 'flex';
+    }
+    try {
+      document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.remove('active'));
+      document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    } catch (_) {}
+    currentView = 'login-view';
+  }
+  function presentAppShell() {
+    const lv = byId('login-view'), as = byId('app-shell');
+    if (lv) {
+      lv.hidden = true;
+      lv.classList.add('auth-hidden');
+      lv.classList.remove('active');
+      if (lv.style && lv.style.setProperty) lv.style.setProperty('display', 'none', 'important');
+    }
+    if (as) {
+      as.hidden = false;
+      as.classList.remove('auth-hidden', 'hidden');
+      if (as.style) as.style.display = 'block';
+    }
+  }
+  function presentAdmin() {
+    if (typeof global.openAdminScreen === 'function') { global.openAdminScreen(); return; }
+    presentAppShell();
+    currentView = 'admin';
+    const scr = byId('admin-screen');
+    document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr || el.id === 'admin-screen'));
+    document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.remove('active'));
+    if (scr) { scr.hidden = false; scr.classList.remove('hidden'); scr.classList.add('active'); }
+    try { window.scrollTo(0, 0); } catch (_) {}
+  }
   function showView(v) {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.gate === 'function') {
+      const d = guard.gate(v);
+      if (d && (d.auth || (d.allow === false && !d.stay))) { presentSignIn(); return; }
+      if (d && d.allow === false && d.stay) return;
+      if (d && d.view === 'admin') { presentAdmin(); return; }
+      if (d && d.view) v = d.view;
+    }
     if (v === 'home') v = 'new';
     if (!byId('view-' + v)) v = 'new';
     if (v === 'new' && !v21HoldStep) v21Step = 'choose';
@@ -346,6 +417,7 @@
     if (v === 'new' && currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
     // v21: the Tracker tab with nothing focused reopens the most recent open game
     if (v === 'active' && !currentGame && SESS()) { const hg = v21HomeGame(); if (hg) { resumeGame(hg.id); return; } }
+    presentAppShell();
     currentView = v;
     document.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el.id === 'view-' + v));
     document.querySelectorAll('.bottom-nav button').forEach((b) => b.classList.toggle('active', b.id === 'nav-' + v));
@@ -3734,4 +3806,11 @@
     ScoreTracker: { GAMES, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
+
+  if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
+    global.TallyAuthGuard.bind(function (view) { showView(view); });
+    try {
+      if (global.location && typeof global.TallyAuthGuard.boot === 'function') global.TallyAuthGuard.boot(global.location);
+    } catch (_) {}
+  }
 })(window);

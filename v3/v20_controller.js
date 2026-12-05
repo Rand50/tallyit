@@ -173,6 +173,11 @@
     show(trig, adminOk);
   }
   function openAdminScreen() {
+    const guard = global.TallyAuthGuard;
+    if (guard && typeof guard.permit === 'function' && !guard.permit('admin')) {
+      if (typeof global.showView === 'function') global.showView('admin');
+      return;
+    }
     if (!adminOk) return;
     const scr = $('admin-screen'); if (!scr) return;
     doc.querySelectorAll('#app-shell .view').forEach((el) => el.classList.toggle('active', el === scr));
