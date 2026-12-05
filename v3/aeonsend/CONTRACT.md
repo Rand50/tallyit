@@ -71,7 +71,9 @@ Mage ids are `slug(set)-slug(name)` (`core-brama`, `war-eternal-mist-war-eternal
 
 `endTurn(state)` closes the current turn in one undo step and emits `end-turn` (and `reshuffle` when the deck was empty). On a nemesis turn, Rageborne at 4 or more Fury strikes (Fury drops by 3, or by 1 on Expert). If the turn-order deck is empty, the discard is shuffled into the next round and `turnRound` increments. If the nemesis deck has 0 cards and nothing is in play, the mages win with reason `nemesis_deck_cleared`.
 
-`declareOutcome(state, 'players'|'nemesis', reason)` sets that result. Any other result throws. It is one undo step. `finish()` keeps `meta.result`, `meta.reason`, and `meta.aeonsend.outcomeReason`. Automatic triggers set the same fields: `nemesis_hp_zero`, `nemesis_deck_cleared`, `gravehold_zero`, `all_exhausted`, and for the special losses `carapace_swarm`, `maggoth_top_row`, `umbra_tokens` (those three keep `meta.reason` `nemesis_special_loss` and put the specific code in `outcomeReason`).
+`declareOutcome(state, 'players'|'nemesis', reason)` sets that result. Any other result throws. It is one undo step. `finish()` keeps `meta.result`, `meta.reason`, and `meta.aeonsend.outcomeReason`. Automatic triggers set the same fields: `nemesis_hp_zero`, `nemesis_deck_cleared`, `gravehold_zero`, `all_exhausted`, `fenrix_claw_deck` (Fenrix claw deck empty), and `bladius_cannot_draw` (the spec's "Bladius cannot draw a card"). Carapace, Maggoth, and Umbra still use `meta.reason` `nemesis_special_loss` with `outcomeReason` `carapace_swarm`, `maggoth_top_row`, or `umbra_tokens`.
+
+The engine's Start reads `AeonsEndUI.pending()` — `{ mages: { [playerName]: mageId } or a mageId array in seat order, nemesis, difficulty }` — and calls `createGame(picks)` with `playerCount`, those mage ids, the nemesis, and the difficulty. It does not invent default mages. Missing picks or a missing module stops Start with an alert and returns null.
 
 `opts` on `createGame`: `version` (`Normal`|`Beginner`|`Expert`|`Extinction`), `nemesis` (`{ set, name }` or name), `mages`, `turnOrder`, `houseRules`, `supplyLabel`, `order` (exact deck, top at index 0), `rng`, `id`, `startTime`.
 
@@ -89,7 +91,9 @@ Dock: `TallyDockUndo.register('aeonsend', { canUndo, undo })`. `register` notifi
 
 ## State
 
-`state.type` is `'aeonsend'`. `state.players[].score` is that mage's life. `state.rounds` stays `[]`. `state.undoStack` is prior snapshots (cap 60), not part of the saved record.
+`state.type` is `'aeonsend'`. `state.phase` is `'turn'` or `'ended'`. A new game starts at `'turn'`. `endTurn` sets `'ended'`. The next action, including `drawTurnCard`, sets it back to `'turn'`. Undo restores the previous value. The field is on the game object, so a save and resume keeps it. A resumed game with no `phase` is treated as `'turn'` until the next action.
+
+`state.players[].score` is that mage's life. `state.rounds` stays `[]`. `state.undoStack` is prior snapshots (cap 60), not part of the saved record.
 
 `state.aeonsend`:
 
