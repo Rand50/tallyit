@@ -49,6 +49,17 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       check(T(`${tag}: lock - no tracker accepts input (HP, life, charges, breaches, nemesis deck, counters, turn card), End turn and Draw gone`), l.length === 0 && !h.end, l);
       check(T(`${tag}: a line under the banner points to Log; dock Log and Undo stay enabled`), h.hint === 'Tap Log below to record it. Undo reopens the game.' && h.log && h.undo, h);
     };
+    // v38: History detail words a co-op result as one team outcome (Victory / Defeat), never a ranking or a tie
+    const logIt = async () => { await P.click('#v262-log'); await L.sleep(600); await P.evaluate(() => { const bt = [...document.querySelectorAll('#v21-end-game-modal button')].find((x) => x.checkVisibility() && /^Log game/.test(x.textContent.trim())); bt && bt.click(); }); await L.sleep(1200); };
+    const histDetail = async () => {
+      await P.evaluate(() => window.showView('history')); await L.sleep(700);
+      await P.click('#history-list .v27-hl-card >> nth=0'); await P.waitForSelector('#v26-hist-sheet:not([hidden]) .v26-hist-title', { timeout: 8000 }); await L.sleep(400);
+      const h = await P.evaluate(() => { const q = (s) => document.querySelector('#v26-hist-sheet ' + s); const txt = document.querySelector('#v26-hist-sheet').innerText;
+        return { k: q('.v26-hist-winner-k') && q('.v26-hist-winner-k').textContent, v: q('.v26-hist-winner-v') && q('.v26-hist-winner-v').textContent, res: q('.v26-hist-winner') && q('.v26-hist-winner').dataset.aeResult,
+          rows: [...document.querySelectorAll('#v26-hist-sheet .v26-hist-ae li')].map((li) => [li.dataset.aeSide, li.querySelector('.v26-hist-pname').textContent, (li.querySelector('.v26-hist-members') || {}).textContent || '', li.querySelector('.v26-hist-ord').textContent, li.classList.contains('is-winner')]),
+          rank: /Winners \(tied\)|\(tie\)|\b1st\b|\b2nd\b|Final standings/i.test(txt), sx: document.documentElement.scrollWidth <= innerWidth }; });
+      await P.evaluate(() => { const b = document.querySelector('#v26-hist-sheet [data-act="close"]'); if (b) b.click(); }); await L.sleep(300); return h;
+    };
     const endIt = async () => { if (await P.$('#ae-board [data-act="endturn"]')) await tap('#ae-board [data-act="endturn"]'); await L.sleep(300); return S(); };
 
     // ================= PLAYED-THROUGH WIN: Kadir + Brama vs Rageborne, three rounds =================
@@ -95,10 +106,13 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T('Undo of the win reopens the game: trackers accept input again (HP steps, life, breaches, End turn or Draw)'), !s.over && un.includes('hit') && un.includes('life') && un.includes('breach') && (un.includes('draw') || un.includes('endturn')) && un.includes('ndraw') && !(await P.$('#ae-board .ae-hint')), un);
     await clicks('#ae-board [data-act="hit"][data-n="5"]', 3); await L.sleep(1200); s = await S();
     check(T('the same winning hit again ends it again'), s.over && s.result === 'players', [s.result]);
-    await P.click('#v262-log'); await L.sleep(600);
-    await P.evaluate(() => { const bt = [...document.querySelectorAll('#v21-end-game-modal button')].find((x) => x.checkVisibility() && /^Log game/.test(x.textContent.trim())); bt && bt.click(); }); await L.sleep(1200);
+    await logIt();
     const hist = await P.evaluate(() => { const h = window.ScoreTracker.getState().history.find((x) => x.type === 'aeonsend'); return h && { winner: h.winner, result: h.meta && h.meta.result, reason: h.meta && h.meta.aeonsend && h.meta.aeonsend.outcomeReason, turns: h.meta.aeonsend.turns.total }; });
     check(T('Log game: History has the played-through win with its reason code'), hist && hist.winner === 'Rand, Audrey' && hist.result === 'players' && hist.reason === 'nemesis_hp_zero' && hist.turns >= 8, hist);
+    const hw = await histDetail();
+    check(T('History detail, co-op win: "Victory" / "The mages defeated Rageborne", both mages (player + mage) as victors, Rageborne listed as defeated, no "Winners (tied)" / "1st (tie)" / standings'),
+      hw.k === 'Victory' && hw.v === 'The mages defeated Rageborne' && hw.res === 'players' && !hw.rank && hw.sx
+      && JSON.stringify(hw.rows) === JSON.stringify([['mage', 'Rand', 'Kadir', 'Victor', true], ['mage', 'Audrey', 'Brama', 'Victor', true], ['nemesis', 'Rageborne', 'Nemesis', 'Defeated', false]]), hw);
 
     // ================= PLAYED-THROUGH LOSS: Gravehold falls over three rounds =================
     await setup(['Audrey'], ['kadir', 'brama'], 'rageborne', 'Normal');
@@ -127,6 +141,13 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T('dock Undo takes the loss back (game open again, Gravehold 1)'), !s.over && s.gravehold.life === 1 && !(await banner()), [s.over, s.gravehold.life]);
     const un2 = await live();
     check(T('after undoing the loss every tracker is live again'), un2.includes('gh') && (un2.includes('charge') || un2.includes('use')) && un2.includes('ctr') && un2.includes('ndraw'), un2);
+    await clicks('#ae-board [data-act="gh"][data-d="-1"]', 1); await L.sleep(1200); s = await S();
+    check(T('the same last Gravehold step ends it again (Defeat)'), s.over && s.result === 'nemesis', [s.over, s.result]);
+    await logIt(); const hl = await histDetail();
+    check(T('History detail, loss: "Defeat" / "Rageborne defeated the mages", Rageborne listed first as the victor, mages listed as defeated, no ranking or tie wording'),
+      hl.k === 'Defeat' && hl.v === 'Rageborne defeated the mages' && hl.res === 'nemesis' && !hl.rank && hl.sx
+      && JSON.stringify(hl.rows) === JSON.stringify([['nemesis', 'Rageborne', 'Nemesis', 'Victor', true], ['mage', 'Rand', 'Kadir', 'Defeated', false], ['mage', 'Audrey', 'Brama', 'Defeated', false]]), hl);
+    await setup(['Audrey'], ['kadir', 'brama'], 'rageborne', 'Normal');
     // ================= Fenrix and Bladius losses: their own reason codes and copy =================
     for (const [nem, how, code, text] of [['fenrix', 'claw', 'fenrix_claw_deck', 'Fenrix\u2019s claw deck is empty, so the mages lose.'], ['bladius', 'draw', 'bladius_cannot_draw', 'Bladius cannot draw a card, so the mages lose.']]) {
       const r = await P.evaluate(([nem, how]) => {
