@@ -49,10 +49,17 @@
       btn.dataset.seat = String(i);
       btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
       btn.appendChild(checker(i === 0 ? 'ivory' : 'obsidian'));
-      var name = doc.createElement('span'); name.className = 'bg-plaque-name'; name.textContent = p.name;
+      var name = doc.createElement('span'); name.className = 'bg-plaque-name';
+      name.textContent = (s.mode === 'teams') ? p.name : p.name;
+      btn.appendChild(name);
+      if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+        var mates = doc.createElement('span'); mates.className = 'bg-plaque-mates';
+        mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
+        btn.appendChild(mates);
+      }
       var score = doc.createElement('span'); score.className = 'bg-plaque-score';
       score.textContent = s.rules.target ? (p.score + ' / ' + s.rules.target) : String(p.score);
-      btn.appendChild(name); btn.appendChild(score);
+      btn.appendChild(score);
       btn.addEventListener('click', function () {
         if (s.over) return;
         selected = i; render();
@@ -163,5 +170,121 @@
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
     else bind();
   }
+  var setupMode = 'solo';
+  var sideOf = {};
+
+  function setupPlayers() {
+    var st = eng() && eng().getState && eng().getState();
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'backgammon') return [];
+    var names = [];
+    var chips = doc.querySelectorAll('#player-chips .player-chip');
+    chips.forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (setupMode !== 'teams') {
+      if (list.length !== 2) return { ok: false, error: 'Backgammon 1 vs 1 needs exactly 2 players.' };
+      return { ok: true, mode: 'solo', sides: list };
+    }
+    var ivory = [], obsidian = [];
+    list.forEach(function (p) {
+      var side = sideOf[String(p.name || '').toLowerCase()] || 'ivory';
+      (side === 'obsidian' ? obsidian : ivory).push(p);
+    });
+    if (!ivory.length || !obsidian.length) return { ok: false, error: 'Put at least one player on Ivory and one on Obsidian.' };
+    if (list.length < 3) return { ok: false, error: 'Team play needs a teammate. Add another player, or switch to 1 vs 1.' };
+    return {
+      ok: true,
+      mode: 'teams',
+      sides: [
+        { name: 'Ivory', members: ivory },
+        { name: 'Obsidian', members: obsidian }
+      ]
+    };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-backgammon');
+    var box = doc.getElementById('bg-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'bg-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    var names = setupPlayers();
+    names.forEach(function (n, i) {
+      var k = n.toLowerCase();
+      if (!sideOf[k]) sideOf[k] = i % 2 === 0 ? 'ivory' : 'obsidian';
+    });
+    box.textContent = '';
+    var modes = doc.createElement('div');
+    modes.className = 'bg-setup-modes';
+    modes.setAttribute('role', 'radiogroup');
+    modes.setAttribute('aria-label', 'Backgammon sides');
+    [['solo', '1 vs 1'], ['teams', 'Teams']].forEach(function (pair) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'bg-setup-mode' + (setupMode === pair[0] ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
+      b.dataset.mode = pair[0];
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      modes.appendChild(b);
+    });
+    box.appendChild(modes);
+    if (setupMode !== 'teams') return;
+    var hint = doc.createElement('p');
+    hint.className = 'bg-setup-hint';
+    hint.textContent = 'Assign each player to Ivory or Obsidian.';
+    box.appendChild(hint);
+    names.forEach(function (n) {
+      var row = doc.createElement('div');
+      row.className = 'bg-setup-row';
+      var lab = doc.createElement('span');
+      lab.className = 'bg-setup-name';
+      lab.textContent = n;
+      row.appendChild(lab);
+      ['ivory', 'obsidian'].forEach(function (side) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'bg-setup-side' + (sideOf[n.toLowerCase()] === side ? ' is-on' : '');
+        b.dataset.side = side;
+        b.dataset.player = n;
+        b.textContent = side === 'ivory' ? 'Ivory' : 'Obsidian';
+        b.addEventListener('click', function () { sideOf[n.toLowerCase()] = side; renderSetup(); });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watchSetup, { once: true });
+    else watchSetup();
+  }
+
   global.BackgammonUI = { render: render };
+  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
 })(typeof window !== 'undefined' ? window : globalThis);

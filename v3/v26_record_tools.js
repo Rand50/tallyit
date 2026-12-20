@@ -70,7 +70,7 @@
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if (gameKeyOf(rec) === 'nertz' && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }

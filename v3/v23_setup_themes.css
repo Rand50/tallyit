@@ -714,3 +714,27 @@
 #setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
 #setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
 #setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-backgammon #bg-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-backgammon #bg-setup[hidden] { display: none; }
+#setup-screen.setup-theme-backgammon .bg-setup-modes { display: flex; gap: 8px; }
+#setup-screen.setup-theme-backgammon .bg-setup-mode,
+#setup-screen.setup-theme-backgammon .bg-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-backgammon .bg-setup-mode.is-on,
+#setup-screen.setup-theme-backgammon .bg-setup-side.is-on {
+  background: var(--st-accent);
+  color: #2a1810;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-backgammon .bg-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }

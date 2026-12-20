@@ -120,7 +120,7 @@ body.theme-backgammon .bg-board::after {
 body.theme-backgammon .bg-board::before { top: -8px; left: -8px; border-radius: 3px 0 8px 0; }
 body.theme-backgammon .bg-board::after { top: -8px; right: -8px; border-radius: 0 3px 0 8px; }
 
-body.theme-backgammon .bg-points { display: block; width: 100%; height: 40px; }
+body.theme-backgammon .bg-points { display: block; width: 100%; height: 34px; }
 body.theme-backgammon .bg-pt { stroke: rgba(244, 226, 190, 0.55); stroke-width: 1.2; stroke-dasharray: 2.2 2.4; }
 body.theme-backgammon .bg-pt-ivory { fill: #ead7b0; }
 body.theme-backgammon .bg-pt-wine { fill: #7a2430; }
@@ -131,8 +131,8 @@ body.theme-backgammon .bg-plaque {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-height: 76px;
-  padding: 6px 8px 6px;
+  min-height: 72px;
+  padding: 4px 8px 4px;
   border-radius: 14px;
   cursor: pointer;
   touch-action: manipulation;
@@ -160,7 +160,8 @@ body.theme-backgammon .bg-checker-obsidian {
   background: radial-gradient(circle at 32% 28%, #4a433c, #1c1816 62%, #0c0a09);
   border: 1px solid #6a5a40;
 }
-body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; }
+body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+body.theme-backgammon .bg-plaque-mates { font-size: 12px; font-weight: 600; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 body.theme-backgammon .bg-plaque-score { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
 
 body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 6px; }

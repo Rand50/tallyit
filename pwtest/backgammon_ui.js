@@ -157,6 +157,74 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     await L.sleep(500);
     await shot('history_detail');
     check(T('History detail has no sideways scroll'), await overflow());
+
+    await P.evaluate(() => {
+      const close = document.querySelector('#v26-hist-sheet [data-act="close"], #v26-hist-sheet .v26-hist-back');
+      if (close) close.click();
+      window.discardGame && window.discardGame();
+      window.showView('new');
+      window.selectGame('backgammon');
+    });
+    await L.sleep(400);
+    for (const n of ['Alex', 'Kim', 'Sam']) {
+      const has = await P.evaluate((name) => [...document.querySelectorAll('#player-chips .player-chip')].some((c) => c.textContent.includes(name)), n);
+      if (!has) { await P.fill('#new-player-name', n); await P.click('#btn-add-player'); await L.sleep(120); }
+    }
+    await P.click('#bg-setup .bg-setup-mode[data-mode="teams"]');
+    await L.sleep(150);
+    const assign = async (player, side) => { await P.click(`#bg-setup .bg-setup-side[data-player="${player}"][data-side="${side}"]`); await L.sleep(80); };
+    await assign('Rand', 'ivory');
+    await assign('Kim', 'ivory');
+    await assign('Alex', 'obsidian');
+    await assign('Sam', 'obsidian');
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await shot('team_setup');
+    check(T('Team Setup has no sideways scroll'), await overflow());
+    await P.evaluate(() => document.getElementById('btn-v21-start-scoring').click());
+    await L.sleep(700);
+    const teamBoard = await P.evaluate(() => {
+      const bg = window.ScoreTracker.getState().currentGame.bg;
+      const plaques = [...document.querySelectorAll('#bg-plaques .bg-plaque')].map((p) => p.textContent.replace(/\s+/g, ' ').trim());
+      const board = document.querySelector('#bg-shell .bg-board').getBoundingClientRect();
+      const dock = document.getElementById('v262-ctl').getBoundingClientRect();
+      return { mode: bg && bg.mode, names: bg && bg.players.map((p) => p.name), members: bg && bg.players.map((p) => (p.members || []).map((m) => m.name)), plaques, boardBottom: board.bottom, dockTop: dock.top, scroll: document.documentElement.scrollWidth === innerWidth };
+    });
+    check(T('Team scoring shows Ivory and Obsidian with teammate names'), teamBoard.mode === 'teams' && teamBoard.names.join() === 'Ivory,Obsidian' && /Kim/.test(teamBoard.plaques[0]) && /Sam/.test(teamBoard.plaques[1]), teamBoard);
+    check(T('Team board clears the dock and does not scroll sideways'), teamBoard.boardBottom <= teamBoard.dockTop - 4 && teamBoard.scroll, teamBoard);
+    await shot('team_scoring');
+    await P.click('#bg-cube');
+    await L.sleep(120);
+    await P.click('#bg-double-pick .bg-chip');
+    await L.sleep(120);
+    await P.click('#bg-take');
+    await L.sleep(150);
+    await P.click('#bg-plaques .bg-plaque[data-seat="0"]');
+    await P.click('#bg-chips [data-win="single"]');
+    await L.sleep(200);
+    const teamWin = await P.evaluate(() => window.ScoreTracker.getState().currentGame.bg);
+    check(T('Team take and Single score the Ivory side'), teamWin.players[0].score === 2 && teamWin.cube.owner == null, teamWin.players);
+    await P.click('#bg-plaques .bg-plaque[data-seat="0"]');
+    await P.click('#bg-chips [data-win="gammon"]');
+    await L.sleep(150);
+    await P.click('#bg-plaques .bg-plaque[data-seat="0"]');
+    await P.click('#bg-chips [data-win="single"]');
+    await L.sleep(200);
+    await P.click('#v262-log');
+    await L.sleep(250);
+    await P.evaluate(() => { const b = [...document.querySelectorAll('#v21-end-game-modal button')].find((x) => /Log game/.test(x.textContent)); if (b) b.click(); });
+    await L.sleep(700);
+    const teamHist = await P.evaluate(() => {
+      const h = window.ScoreTracker.getState().history.find((x) => x.type === 'backgammon' && x.meta && x.meta.mode === 'teams');
+      return h && { winner: h.winner, members: h.players.map((p) => (p.members || []).map((m) => m.name)), mode: h.meta.mode };
+    });
+    check(T('Team History record keeps members on both sides'), teamHist && teamHist.mode === 'teams' && teamHist.members[0].includes('Kim') && teamHist.members[1].includes('Sam'), teamHist);
+    const teamCard = await P.$('.v27-hl-card[data-game="backgammon"]');
+    if (teamCard) await teamCard.click();
+    await L.sleep(400);
+    await shot('team_history_detail');
+    const detail = await P.evaluate(() => document.body.textContent);
+    check(T('History detail lists teammate names'), /Kim/.test(detail) && /Sam/.test(detail), detail.slice(0, 200));
+    check(T('Team History detail has no sideways scroll'), await overflow());
     check(T('No console errors'), errs.length === 0, errs);
     await ctx.close();
   }

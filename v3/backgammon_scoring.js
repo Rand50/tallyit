@@ -109,19 +109,42 @@
     return state;
   }
 
+  function memberOf(m) {
+    const name = String(nameOf(m) || '').trim();
+    if (!name) return null;
+    const o = { name: name };
+    if (m && m.userId != null) o.userId = m.userId;
+    if (m && m.user_id != null && o.userId == null) o.userId = m.user_id;
+    if (m && m.isSelf) o.isSelf = true;
+    return o;
+  }
+
   function createGame(players, opts) {
     opts = opts || {};
     const src = Array.isArray(players) ? players : [];
-    if (src.length !== 2) return fail(null, 'Backgammon needs exactly 2 players');
+    if (src.length !== 2) return fail(null, 'Backgammon needs exactly 2 sides');
+    const teams = opts.mode === 'teams' || src.some((p) => p && Array.isArray(p.members) && p.members.length);
     const seated = src.map((p, i) => {
       const o = typeof p === 'string' ? { name: p } : { ...(p || {}) };
-      o.name = String(nameOf(p) || '').trim() || ('Player ' + (i + 1));
+      o.name = String(nameOf(p) || '').trim() || (teams ? (i === 0 ? 'Ivory' : 'Obsidian') : ('Player ' + (i + 1)));
       o.score = 0;
       if (p && p.userId != null) o.userId = p.userId;
       if (p && p.user_id != null && o.userId == null) o.userId = p.user_id;
+      if (teams) {
+        o.members = (Array.isArray(p && p.members) ? p.members : []).map(memberOf).filter(Boolean);
+        o.userId = null;
+        delete o.isSelf;
+      } else {
+        delete o.members;
+      }
       return o;
     });
-    if (seated[0].name.toLowerCase() === seated[1].name.toLowerCase()) return fail(null, 'Duplicate player name');
+    if (teams) {
+      if (seated.some((p) => !p.members.length)) return fail(null, 'Each side needs at least one player');
+      const names = seated.flatMap((p) => p.members.map((m) => m.name.toLowerCase()));
+      if (new Set(names).size !== names.length) return fail(null, 'Duplicate player name');
+      if (names.length < 3) return fail(null, 'Team play needs a teammate on at least one side');
+    } else if (seated[0].name.toLowerCase() === seated[1].name.toLowerCase()) return fail(null, 'Duplicate player name');
     const rules = normalizeRules(opts.houseRules || opts.rules || {});
     const state = {
       type: GAME_KEY,
@@ -129,6 +152,7 @@
       id: opts.id || null,
       startTime: opts.startTime || new Date().toISOString(),
       players: seated,
+      mode: teams ? 'teams' : 'solo',
       rules: rules,
       target: rules.target,
       cube: { value: 1, owner: null, offered: null, offeredBy: null },
@@ -233,7 +257,10 @@
     if (!state.over && !opts.force && state.rules.target) return { ok: false, record: null, error: 'Match is still in progress' };
     const ranked = standings(state);
     const hi = Math.max(state.players[0].score, state.players[1].score);
-    const winnerNames = hi > 0 ? state.players.filter((p) => p.score === hi).map((p) => p.name) : [];
+    const teamLabel = (p) => (state.mode === 'teams' && Array.isArray(p.members) && p.members.length)
+      ? (p.name + ' (' + p.members.map((m) => m.name).join(' & ') + ')')
+      : p.name;
+    const winnerNames = hi > 0 ? state.players.filter((p) => p.score === hi).map(teamLabel) : [];
     const record = {
       id: state.id,
       type: GAME_KEY,
@@ -248,8 +275,13 @@
       players: state.players.map((p, i) => {
         const row = ranked.find((r) => r.index === i);
         const out = { name: p.name, score: p.score, place: row ? row.place : i + 1, isWinner: winnerNames.indexOf(p.name) >= 0 };
-        if (p.userId) out.userId = p.userId;
-        if (p.isSelf) out.isSelf = true;
+        if (state.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+          out.members = p.members.map((m) => ({ name: m.name, userId: m.userId || null, isSelf: !!m.isSelf }));
+          out.isTeam = true;
+        } else {
+          if (p.userId) out.userId = p.userId;
+          if (p.isSelf) out.isSelf = true;
+        }
         return out;
       }),
       rounds: clone(state.rounds),
@@ -261,6 +293,7 @@
       },
       meta: {
         game_key: GAME_KEY,
+        mode: state.mode === 'teams' ? 'teams' : 'solo',
         backgammon: {
           target: state.rules.target,
           rules: clone(state.rules),

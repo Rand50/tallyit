@@ -278,6 +278,54 @@ t('immutable updates: original state is not mutated', () => {
   assert.strictEqual(JSON.stringify(s0), snap);
 });
 
+t('team mode scores the two sides, keeps cube ownership, and finishes with members', () => {
+  const started = BG.createGame([
+    { name: 'Ivory', members: [{ name: 'Rand', userId: 'u1' }, { name: 'Kim' }] },
+    { name: 'Obsidian', members: [{ name: 'Alex' }, { name: 'Sam' }] }
+  ], { mode: 'teams', houseRules: { matchLength: 3 } });
+  assert.ok(started.ok, started.error);
+  let s = started.state;
+  assert.strictEqual(s.mode, 'teams');
+  assert.deepStrictEqual(s.players.map((p) => p.name), ['Ivory', 'Obsidian']);
+  s = must(BG.offerDouble(s, 0));
+  s = must(BG.takeDouble(s));
+  assert.strictEqual(s.cube.owner, 1);
+  s = must(BG.recordWin(s, 0, 'gammon'));
+  assert.deepStrictEqual(s.players.map((p) => p.score), [4, 0]);
+  assert.ok(s.over);
+  s = must(BG.undo(s));
+  assert.ok(!s.over);
+  assert.strictEqual(s.cube.value, 2);
+  s = must(BG.recordWin(s, 0, 'gammon'));
+  const fin = BG.finish(s);
+  assert.ok(fin.ok, fin.error);
+  assert.strictEqual(fin.record.meta.mode, 'teams');
+  assert.strictEqual(fin.record.winner, 'Ivory (Rand & Kim)');
+  assert.deepStrictEqual(fin.record.players[0].members.map((m) => m.name), ['Rand', 'Kim']);
+  assert.strictEqual(fin.record.players[0].members[0].userId, 'u1');
+  const d = RT.describeRecord(fin.record);
+  assert.strictEqual(d.gameKey, 'backgammon');
+  assert.ok(d.players[0].members && d.players[0].members.length === 2);
+  const lb = Social.computeGroupLeaderboard([fin.record], [], { gameType: 'backgammon' });
+  const rows = Array.isArray(lb) ? lb : (lb.rows || lb.leaderboard || []);
+  const kim = rows.find((r) => /kim/i.test(r.name || r.display_name || ''));
+  assert.ok(kim, 'Kim credited on the team win');
+  assert.strictEqual(kim.wins, 1);
+});
+
+t('team mode rejects a side with no players and a two-player team table', () => {
+  const empty = BG.createGame([
+    { name: 'Ivory', members: [{ name: 'Rand' }, { name: 'Kim' }] },
+    { name: 'Obsidian', members: [] }
+  ], { mode: 'teams' });
+  assert.ok(!empty.ok);
+  const two = BG.createGame([
+    { name: 'Ivory', members: [{ name: 'Rand' }] },
+    { name: 'Obsidian', members: [{ name: 'Alex' }] }
+  ], { mode: 'teams' });
+  assert.ok(!two.ok);
+});
+
 t('standings rank the higher match score first', () => {
   let s = game();
   s = must(BG.recordWin(s, 1, 'gammon'));

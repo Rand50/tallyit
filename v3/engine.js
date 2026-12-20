@@ -36,7 +36,7 @@
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
-    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, artPos: 'center top',
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 12, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -616,7 +616,10 @@
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
-    if (selectedGame === 'backgammon' && chosen.length !== 2) { alert('Backgammon needs exactly 2 players.'); return null; }
+    if (selectedGame === 'backgammon') {
+      const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Backgammon needs exactly 2 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -2948,7 +2951,12 @@
   function bgApply(next) {
     if (!currentGame || !next) return;
     currentGame.bg = next;
-    currentGame.players = next.players.map((p, i) => ({ ...(currentGame.players[i] || {}), name: p.name, score: p.score, userId: p.userId || (currentGame.players[i] && currentGame.players[i].userId) }));
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score };
+      if (Array.isArray(p.members) && p.members.length) { row.members = p.members; row.userId = null; delete row.isSelf; }
+      else row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
     currentGame.rounds = (next.rounds || []).slice();
     currentGame.target = next.rules && next.rules.target;
     currentGame.winner = next.winner;
@@ -2962,7 +2970,8 @@
     const L = BGL(); if (!L || !currentGame) return;
     const hr = { ...(currentGame.houseRules || {}) };
     if (hr.matchLength == null) hr.matchLength = /unlimited/i.test(currentGame.version || '') ? 0 : 5;
-    const started = L.createGame(currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr });
+    const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(currentGame.players) : { ok: true, mode: 'solo', sides: currentGame.players };
+    const started = L.createGame(pick.sides || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, mode: pick.mode || 'solo' });
     if (!started.ok) { alert(started.error || 'Could not start Backgammon.'); return; }
     bgApply(started.state);
   }

@@ -8121,7 +8121,7 @@ body.theme-backgammon .bg-board::after {
 body.theme-backgammon .bg-board::before { top: -8px; left: -8px; border-radius: 3px 0 8px 0; }
 body.theme-backgammon .bg-board::after { top: -8px; right: -8px; border-radius: 0 3px 0 8px; }
 
-body.theme-backgammon .bg-points { display: block; width: 100%; height: 40px; }
+body.theme-backgammon .bg-points { display: block; width: 100%; height: 34px; }
 body.theme-backgammon .bg-pt { stroke: rgba(244, 226, 190, 0.55); stroke-width: 1.2; stroke-dasharray: 2.2 2.4; }
 body.theme-backgammon .bg-pt-ivory { fill: #ead7b0; }
 body.theme-backgammon .bg-pt-wine { fill: #7a2430; }
@@ -8132,8 +8132,8 @@ body.theme-backgammon .bg-plaque {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-height: 76px;
-  padding: 6px 8px 6px;
+  min-height: 72px;
+  padding: 4px 8px 4px;
   border-radius: 14px;
   cursor: pointer;
   touch-action: manipulation;
@@ -8161,7 +8161,8 @@ body.theme-backgammon .bg-checker-obsidian {
   background: radial-gradient(circle at 32% 28%, #4a433c, #1c1816 62%, #0c0a09);
   border: 1px solid #6a5a40;
 }
-body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; }
+body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+body.theme-backgammon .bg-plaque-mates { font-size: 12px; font-weight: 600; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 body.theme-backgammon .bg-plaque-score { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
 
 body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 6px; }
@@ -11671,6 +11672,30 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
 #setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
 #setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-backgammon #bg-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-backgammon #bg-setup[hidden] { display: none; }
+#setup-screen.setup-theme-backgammon .bg-setup-modes { display: flex; gap: 8px; }
+#setup-screen.setup-theme-backgammon .bg-setup-mode,
+#setup-screen.setup-theme-backgammon .bg-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-backgammon .bg-setup-mode.is-on,
+#setup-screen.setup-theme-backgammon .bg-setup-side.is-on {
+  background: var(--st-accent);
+  color: #2a1810;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-backgammon .bg-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
 
 </style>
 <style id="v25-admin-drilldown-css">
@@ -25515,19 +25540,42 @@ window.SocialUI = (function () {
     return state;
   }
 
+  function memberOf(m) {
+    const name = String(nameOf(m) || '').trim();
+    if (!name) return null;
+    const o = { name: name };
+    if (m && m.userId != null) o.userId = m.userId;
+    if (m && m.user_id != null && o.userId == null) o.userId = m.user_id;
+    if (m && m.isSelf) o.isSelf = true;
+    return o;
+  }
+
   function createGame(players, opts) {
     opts = opts || {};
     const src = Array.isArray(players) ? players : [];
-    if (src.length !== 2) return fail(null, 'Backgammon needs exactly 2 players');
+    if (src.length !== 2) return fail(null, 'Backgammon needs exactly 2 sides');
+    const teams = opts.mode === 'teams' || src.some((p) => p && Array.isArray(p.members) && p.members.length);
     const seated = src.map((p, i) => {
       const o = typeof p === 'string' ? { name: p } : { ...(p || {}) };
-      o.name = String(nameOf(p) || '').trim() || ('Player ' + (i + 1));
+      o.name = String(nameOf(p) || '').trim() || (teams ? (i === 0 ? 'Ivory' : 'Obsidian') : ('Player ' + (i + 1)));
       o.score = 0;
       if (p && p.userId != null) o.userId = p.userId;
       if (p && p.user_id != null && o.userId == null) o.userId = p.user_id;
+      if (teams) {
+        o.members = (Array.isArray(p && p.members) ? p.members : []).map(memberOf).filter(Boolean);
+        o.userId = null;
+        delete o.isSelf;
+      } else {
+        delete o.members;
+      }
       return o;
     });
-    if (seated[0].name.toLowerCase() === seated[1].name.toLowerCase()) return fail(null, 'Duplicate player name');
+    if (teams) {
+      if (seated.some((p) => !p.members.length)) return fail(null, 'Each side needs at least one player');
+      const names = seated.flatMap((p) => p.members.map((m) => m.name.toLowerCase()));
+      if (new Set(names).size !== names.length) return fail(null, 'Duplicate player name');
+      if (names.length < 3) return fail(null, 'Team play needs a teammate on at least one side');
+    } else if (seated[0].name.toLowerCase() === seated[1].name.toLowerCase()) return fail(null, 'Duplicate player name');
     const rules = normalizeRules(opts.houseRules || opts.rules || {});
     const state = {
       type: GAME_KEY,
@@ -25535,6 +25583,7 @@ window.SocialUI = (function () {
       id: opts.id || null,
       startTime: opts.startTime || new Date().toISOString(),
       players: seated,
+      mode: teams ? 'teams' : 'solo',
       rules: rules,
       target: rules.target,
       cube: { value: 1, owner: null, offered: null, offeredBy: null },
@@ -25639,7 +25688,10 @@ window.SocialUI = (function () {
     if (!state.over && !opts.force && state.rules.target) return { ok: false, record: null, error: 'Match is still in progress' };
     const ranked = standings(state);
     const hi = Math.max(state.players[0].score, state.players[1].score);
-    const winnerNames = hi > 0 ? state.players.filter((p) => p.score === hi).map((p) => p.name) : [];
+    const teamLabel = (p) => (state.mode === 'teams' && Array.isArray(p.members) && p.members.length)
+      ? (p.name + ' (' + p.members.map((m) => m.name).join(' & ') + ')')
+      : p.name;
+    const winnerNames = hi > 0 ? state.players.filter((p) => p.score === hi).map(teamLabel) : [];
     const record = {
       id: state.id,
       type: GAME_KEY,
@@ -25654,8 +25706,13 @@ window.SocialUI = (function () {
       players: state.players.map((p, i) => {
         const row = ranked.find((r) => r.index === i);
         const out = { name: p.name, score: p.score, place: row ? row.place : i + 1, isWinner: winnerNames.indexOf(p.name) >= 0 };
-        if (p.userId) out.userId = p.userId;
-        if (p.isSelf) out.isSelf = true;
+        if (state.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+          out.members = p.members.map((m) => ({ name: m.name, userId: m.userId || null, isSelf: !!m.isSelf }));
+          out.isTeam = true;
+        } else {
+          if (p.userId) out.userId = p.userId;
+          if (p.isSelf) out.isSelf = true;
+        }
         return out;
       }),
       rounds: clone(state.rounds),
@@ -25667,6 +25724,7 @@ window.SocialUI = (function () {
       },
       meta: {
         game_key: GAME_KEY,
+        mode: state.mode === 'teams' ? 'teams' : 'solo',
         backgammon: {
           target: state.rules.target,
           rules: clone(state.rules),
@@ -25740,10 +25798,17 @@ window.SocialUI = (function () {
       btn.dataset.seat = String(i);
       btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
       btn.appendChild(checker(i === 0 ? 'ivory' : 'obsidian'));
-      var name = doc.createElement('span'); name.className = 'bg-plaque-name'; name.textContent = p.name;
+      var name = doc.createElement('span'); name.className = 'bg-plaque-name';
+      name.textContent = (s.mode === 'teams') ? p.name : p.name;
+      btn.appendChild(name);
+      if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+        var mates = doc.createElement('span'); mates.className = 'bg-plaque-mates';
+        mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
+        btn.appendChild(mates);
+      }
       var score = doc.createElement('span'); score.className = 'bg-plaque-score';
       score.textContent = s.rules.target ? (p.score + ' / ' + s.rules.target) : String(p.score);
-      btn.appendChild(name); btn.appendChild(score);
+      btn.appendChild(score);
       btn.addEventListener('click', function () {
         if (s.over) return;
         selected = i; render();
@@ -25854,7 +25919,123 @@ window.SocialUI = (function () {
     if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
     else bind();
   }
+  var setupMode = 'solo';
+  var sideOf = {};
+
+  function setupPlayers() {
+    var st = eng() && eng().getState && eng().getState();
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'backgammon') return [];
+    var names = [];
+    var chips = doc.querySelectorAll('#player-chips .player-chip');
+    chips.forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (setupMode !== 'teams') {
+      if (list.length !== 2) return { ok: false, error: 'Backgammon 1 vs 1 needs exactly 2 players.' };
+      return { ok: true, mode: 'solo', sides: list };
+    }
+    var ivory = [], obsidian = [];
+    list.forEach(function (p) {
+      var side = sideOf[String(p.name || '').toLowerCase()] || 'ivory';
+      (side === 'obsidian' ? obsidian : ivory).push(p);
+    });
+    if (!ivory.length || !obsidian.length) return { ok: false, error: 'Put at least one player on Ivory and one on Obsidian.' };
+    if (list.length < 3) return { ok: false, error: 'Team play needs a teammate. Add another player, or switch to 1 vs 1.' };
+    return {
+      ok: true,
+      mode: 'teams',
+      sides: [
+        { name: 'Ivory', members: ivory },
+        { name: 'Obsidian', members: obsidian }
+      ]
+    };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-backgammon');
+    var box = doc.getElementById('bg-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'bg-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    var names = setupPlayers();
+    names.forEach(function (n, i) {
+      var k = n.toLowerCase();
+      if (!sideOf[k]) sideOf[k] = i % 2 === 0 ? 'ivory' : 'obsidian';
+    });
+    box.textContent = '';
+    var modes = doc.createElement('div');
+    modes.className = 'bg-setup-modes';
+    modes.setAttribute('role', 'radiogroup');
+    modes.setAttribute('aria-label', 'Backgammon sides');
+    [['solo', '1 vs 1'], ['teams', 'Teams']].forEach(function (pair) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'bg-setup-mode' + (setupMode === pair[0] ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
+      b.dataset.mode = pair[0];
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      modes.appendChild(b);
+    });
+    box.appendChild(modes);
+    if (setupMode !== 'teams') return;
+    var hint = doc.createElement('p');
+    hint.className = 'bg-setup-hint';
+    hint.textContent = 'Assign each player to Ivory or Obsidian.';
+    box.appendChild(hint);
+    names.forEach(function (n) {
+      var row = doc.createElement('div');
+      row.className = 'bg-setup-row';
+      var lab = doc.createElement('span');
+      lab.className = 'bg-setup-name';
+      lab.textContent = n;
+      row.appendChild(lab);
+      ['ivory', 'obsidian'].forEach(function (side) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'bg-setup-side' + (sideOf[n.toLowerCase()] === side ? ' is-on' : '');
+        b.dataset.side = side;
+        b.dataset.player = n;
+        b.textContent = side === 'ivory' ? 'Ivory' : 'Obsidian';
+        b.addEventListener('click', function () { sideOf[n.toLowerCase()] = side; renderSetup(); });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watchSetup, { once: true });
+    else watchSetup();
+  }
+
   global.BackgammonUI = { render: render };
+  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -28739,7 +28920,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
-    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, artPos: 'center top',
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 12, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -29319,7 +29500,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
-    if (selectedGame === 'backgammon' && chosen.length !== 2) { alert('Backgammon needs exactly 2 players.'); return null; }
+    if (selectedGame === 'backgammon') {
+      const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Backgammon needs exactly 2 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -31651,7 +31835,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function bgApply(next) {
     if (!currentGame || !next) return;
     currentGame.bg = next;
-    currentGame.players = next.players.map((p, i) => ({ ...(currentGame.players[i] || {}), name: p.name, score: p.score, userId: p.userId || (currentGame.players[i] && currentGame.players[i].userId) }));
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score };
+      if (Array.isArray(p.members) && p.members.length) { row.members = p.members; row.userId = null; delete row.isSelf; }
+      else row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
     currentGame.rounds = (next.rounds || []).slice();
     currentGame.target = next.rules && next.rules.target;
     currentGame.winner = next.winner;
@@ -31665,7 +31854,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const L = BGL(); if (!L || !currentGame) return;
     const hr = { ...(currentGame.houseRules || {}) };
     if (hr.matchLength == null) hr.matchLength = /unlimited/i.test(currentGame.version || '') ? 0 : 5;
-    const started = L.createGame(currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr });
+    const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(currentGame.players) : { ok: true, mode: 'solo', sides: currentGame.players };
+    const started = L.createGame(pick.sides || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, mode: pick.mode || 'solo' });
     if (!started.ok) { alert(started.error || 'Could not start Backgammon.'); return; }
     bgApply(started.state);
   }
@@ -38806,7 +38996,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if (gameKeyOf(rec) === 'nertz' && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }
