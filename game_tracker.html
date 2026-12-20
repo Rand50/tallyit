@@ -213,7 +213,9 @@ body.theme-catan .app-header { display: none; }
 }
 .v24-2-play-top #v21-active-games-section[hidden],
 .v24-2-play-top #v21-active-games-section.hidden { display: none; }
+.v24-2-play-top #home-resume-row,
 .v24-2-play-top #btn-resume-game { width: 100%; min-width: 0; }
+.v24-2-play-top #home-resume-row #btn-resume-game { width: auto; }
 .v24-2-play-top .home-resume-title,
 .v24-2-play-top .v21-active-name,
 .v24-2-play-top .v21-active-meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
@@ -498,6 +500,33 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--text);
   border-color: var(--border-strong);
   background: var(--surface2);
+}
+.home-resume-row {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.home-resume-row[hidden],
+.home-resume-row.hidden {
+  display: none !important;
+}
+.home-resume-row .home-resume-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+.home-resume-row .v21-btn-discard {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  align-self: stretch;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 168, 83, 0.30);
+  background: linear-gradient(135deg, rgba(212, 168, 83, 0.11) 0%, rgba(20, 22, 27, 0.96) 72%);
+  color: var(--muted);
 }
 .home-resume-card {
   width: 100%;
@@ -9210,31 +9239,32 @@ body.theme-terraformingmars .tm-board {
 
 body.theme-terraformingmars .tm-tr {
   display: grid;
-  grid-template-columns: 52px 1fr 52px;
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
   grid-template-areas:
-    "minus globe plus"
-    "jumps jumps jumps"
-    "edit edit edit";
+    "jumpm minus globe plus jumpp"
+    "edit edit edit edit edit";
   align-items: center;
   justify-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
+  margin-bottom: 10px;
 }
+body.theme-terraformingmars .tm-tr .tm-jump[data-tr="-5"] { grid-area: jumpm; }
 body.theme-terraformingmars .tm-tr-minus { grid-area: minus; }
 body.theme-terraformingmars .tm-tr-plus { grid-area: plus; }
+body.theme-terraformingmars .tm-tr .tm-jump[data-tr="5"] { grid-area: jumpp; }
 body.theme-terraformingmars .tm-globe {
   grid-area: globe;
   position: relative;
-  width: 132px;
-  height: 132px;
+  width: 112px;
+  height: 112px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-globe-art {
-  width: 132px;
-  height: 132px;
+  width: 112px;
+  height: 112px;
   object-fit: contain;
   display: block;
 }
@@ -9248,13 +9278,8 @@ body.theme-terraformingmars .tm-globe-val {
   text-shadow: 0 1px 2px rgba(0,0,0,0.7);
   pointer-events: none;
 }
-body.theme-terraformingmars .tm-globe-kicker { top: 42px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
-body.theme-terraformingmars .tm-globe-val { top: 58px; font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
-body.theme-terraformingmars .tm-tr-jumps {
-  grid-area: jumps;
-  display: flex;
-  gap: 6px;
-}
+body.theme-terraformingmars .tm-globe-kicker { top: 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
+body.theme-terraformingmars .tm-globe-val { top: 48px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
 body.theme-terraformingmars .tm-jump,
 body.theme-terraformingmars .tm-step {
   min-width: 44px;
@@ -9312,16 +9337,17 @@ body.theme-terraformingmars .tm-aw-note {
   text-align: center;
 }
 body.theme-terraformingmars .tm-aw {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: 6px 0;
+  display: grid;
+  grid-template-columns: minmax(72px, 0.9fr) minmax(0, 1.4fr);
+  gap: 6px 8px;
+  align-items: center;
+  padding: 4px 0;
   border-top: 1px solid rgba(244, 239, 230, 0.12);
 }
 body.theme-terraformingmars .tm-aw:first-child { border-top: 0; }
 body.theme-terraformingmars .tm-aw-name {
   min-height: 44px;
-  padding: 0 8px;
+  padding: 0 4px;
   border: 0;
   background: transparent;
   color: var(--tm-ink);
@@ -9331,17 +9357,24 @@ body.theme-terraformingmars .tm-aw-name {
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-aw.is-lock .tm-aw-name { opacity: 0.42; }
-body.theme-terraformingmars .tm-aw-places { display: flex; flex-direction: column; gap: 6px; }
+body.theme-terraformingmars .tm-aw-places {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+}
 body.theme-terraformingmars .tm-aw-slot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: flex-end;
+  gap: 2px;
 }
 body.theme-terraformingmars .tm-aw-slot-btn {
   min-height: 44px;
-  min-width: 88px;
-  padding: 0 10px;
+  min-width: 64px;
+  padding: 0 8px;
   border: 1px solid #8a6230;
   background: #3a2814;
   color: var(--tm-gold);
@@ -9350,7 +9383,7 @@ body.theme-terraformingmars .tm-aw-slot-btn {
   border-radius: 8px;
   cursor: pointer;
 }
-body.theme-terraformingmars .tm-aw-chips { display: flex; gap: 4px; flex-wrap: wrap; }
+body.theme-terraformingmars .tm-aw-chips { display: flex; gap: 0; flex-wrap: wrap; justify-content: flex-end; }
 body.theme-terraformingmars .tm-chip {
   width: 44px;
   height: 44px;
@@ -9371,36 +9404,45 @@ body.theme-terraformingmars .tm-tiles {
 }
 body.theme-terraformingmars .tm-tile {
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  grid-template-columns: 1fr;
   grid-template-areas:
-    "minus art plus"
-    "lab lab lab";
+    "art"
+    "steps"
+    "lab";
   align-items: center;
-  gap: 4px;
-  padding: 8px 6px;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 8px 8px;
   background: #2a1a12;
   border: 2px solid #3a2418;
   border-radius: 12px;
 }
-body.theme-terraformingmars .tm-tile .tm-step:first-child { grid-area: minus; }
-body.theme-terraformingmars .tm-tile .tm-step:last-of-type { grid-area: plus; }
 body.theme-terraformingmars .tm-tile-art {
   grid-area: art;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 72px;
+  gap: 8px;
+  min-height: 56px;
+  width: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-tile-art img {
-  width: 52px;
-  height: 52px;
+  width: 48px;
+  height: 48px;
   object-fit: contain;
   display: block;
+  flex: 0 0 48px;
+}
+body.theme-terraformingmars .tm-tile-steps {
+  grid-area: steps;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
 }
 body.theme-terraformingmars .tm-tile-val {
   min-width: 28px;
@@ -9428,6 +9470,7 @@ body.theme-terraformingmars .tm-edit {
   font-size: 14px;
   font-weight: 700;
 }
+body.theme-terraformingmars .tm-tr .tm-edit { grid-area: edit; width: 100%; }
 body.theme-terraformingmars .tm-edit[hidden],
 body.theme-terraformingmars .tm-msg[hidden] { display: none; }
 body.theme-terraformingmars .tm-edit input {
@@ -15663,7 +15706,8 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
     </span>
     <span id="v21-active-games-count" class="v21-active-count">0 open</span>
   </div>
-  <button id="btn-resume-game" class="home-resume-card hidden" type="button" hidden onclick="resumeGame(this.dataset.sessionId || undefined)">
+  <div id="home-resume-row" class="home-resume-row hidden" hidden>
+  <button id="btn-resume-game" class="home-resume-card" type="button" onclick="resumeGame(this.dataset.sessionId || undefined)">
         <span class="home-resume-left">
           <span class="home-live-dot" aria-hidden="true"></span>
           <span class="home-resume-text">
@@ -15678,6 +15722,10 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
           </svg>
         </span>
       </button>
+  <button type="button" id="btn-resume-discard" class="v21-btn-discard" data-session-id="" aria-label="Delete most recent game without recording" title="Delete without recording" onclick="v21DiscardMostRecent(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+  </button>
+</div>
   <div id="v21-active-games-list" class="v21-active-list"></div>
 </section>
 </div>
@@ -17218,6 +17266,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
   <section class="tm-board" aria-label="Final scoring board">
     <div class="tm-tr" id="tm-tr">
+      <button type="button" class="tm-jump" data-tr="-5" aria-label="Decrease TR by 5">−5</button>
       <button type="button" class="tm-step tm-tr-minus" id="tm-tr-minus" aria-label="Decrease TR">−</button>
       <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
         <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
@@ -17225,12 +17274,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
         <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
       </button>
       <button type="button" class="tm-step tm-tr-plus" id="tm-tr-plus" aria-label="Increase TR">+</button>
-      <div class="tm-tr-jumps" role="group" aria-label="TR jumps">
-        <button type="button" class="tm-jump" data-tr="-5">−5</button>
-        <button type="button" class="tm-jump" data-tr="-1">−1</button>
-        <button type="button" class="tm-jump" data-tr="1">+1</button>
-        <button type="button" class="tm-jump" data-tr="5">+5</button>
-      </div>
+      <button type="button" class="tm-jump" data-tr="5" aria-label="Increase TR by 5">+5</button>
       <label class="tm-edit" id="tm-tr-edit" hidden>
         <span>TR</span>
         <input id="tm-tr-input" type="number" inputmode="numeric" min="0" step="1" aria-label="Terraform Rating">
@@ -17250,39 +17294,47 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
     <div class="tm-tiles" id="tm-tiles">
       <article class="tm-tile" data-field="greeneries">
-        <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
         <button type="button" class="tm-tile-art" data-edit="greeneries" aria-label="Edit Greeneries">
           <img src="assets/terraformingmars/tm_greenery_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
           <span class="tm-tile-val" id="tm-val-greeneries">0</span>
         </button>
-        <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
+        <div class="tm-tile-steps">
+          <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
+          <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
+        </div>
         <p class="tm-tile-lab">Greeneries</p>
       </article>
       <article class="tm-tile" data-field="cityAdjVP">
-        <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
         <button type="button" class="tm-tile-art" data-edit="cityAdjVP" aria-label="Edit City Adj. VP">
           <img src="assets/terraformingmars/tm_city_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
           <span class="tm-tile-val" id="tm-val-cityAdjVP">0</span>
         </button>
-        <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
+        <div class="tm-tile-steps">
+          <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
+          <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
+        </div>
         <p class="tm-tile-lab">City Adj. VP</p>
       </article>
       <article class="tm-tile" data-field="cardVP">
-        <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
         <button type="button" class="tm-tile-art" data-edit="cardVP" aria-label="Edit Card VP">
           <img src="assets/terraformingmars/tm_vp_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
           <span class="tm-tile-val" id="tm-val-cardVP">0</span>
         </button>
-        <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
+        <div class="tm-tile-steps">
+          <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
+          <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
+        </div>
         <p class="tm-tile-lab">Card VP</p>
       </article>
       <article class="tm-tile" data-field="mc">
-        <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
         <button type="button" class="tm-tile-art" data-edit="mc" aria-label="Edit M€ tiebreaker">
           <img src="assets/terraformingmars/tm_mc_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
           <span class="tm-tile-val" id="tm-val-mc">0</span>
         </button>
-        <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
+        <div class="tm-tile-steps">
+          <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
+          <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
+        </div>
         <p class="tm-tile-lab">M€ Tiebreaker</p>
       </article>
     </div>
@@ -29111,9 +29163,10 @@ window.SocialUI = (function () {
       var places = doc.createElement('div');
       places.className = 'tm-aw-places';
       if (rec.funded) {
-        [['first', '+5 VP'], ['second', '2nd place']].forEach(function (pair) {
-          if (pair[0] === 'second' && s.players.length < 2) return;
+        [['first', '1st (+5)'], ['second', '2nd (+2)']].forEach(function (pair) {
+          if (pair[0] === 'second' && s.players.length < 3) return;
           var slot = doc.createElement('div');
+          slot.className = 'tm-aw-slot';
           var lab = doc.createElement('button');
           lab.type = 'button';
           lab.className = 'tm-aw-slot-btn';
@@ -31407,6 +31460,40 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return String(v ?? '').trim();
   }
 
+  function sessionMatchesId(session, id) {
+    if (!session || !id) return false;
+    if (cleanStr(session.id) === id) return true;
+    const snap = session.snapshot || {};
+    return cleanStr(snap.id) === id || cleanStr(snap.sessionId) === id;
+  }
+
+  function sessionStartKey(session) {
+    return cleanStr((session && (session.startedAt || (session.snapshot && session.snapshot.startTime))) || '');
+  }
+
+  function sessionPlayersKey(session) {
+    const players = (session && session.snapshot && Array.isArray(session.snapshot.players)) ? session.snapshot.players : [];
+    return players.map((p) => cleanStr(p && p.name).toLowerCase()).filter(Boolean).join('|');
+  }
+
+  function isCloneSession(a, b) {
+    if (!a || !b) return false;
+    if (cleanStr(a.gameKey) !== cleanStr(b.gameKey)) return false;
+    const as = sessionStartKey(a), bs = sessionStartKey(b);
+    if (!as || as !== bs) return false;
+    return sessionPlayersKey(a) === sessionPlayersKey(b);
+  }
+
+  function sameStartedGame(existing, state) {
+    if (!existing || !state) return false;
+    const key = normalizeGameKey(state.type || state.game_type || state.gameKey || (state.snapshot && (state.snapshot.type || state.snapshot.game_type)));
+    if (cleanStr(existing.gameKey) !== key) return false;
+    const start = cleanStr(state.startTime || (state.snapshot && state.snapshot.startTime) || '');
+    const existingStart = sessionStartKey(existing);
+    if (start && existingStart && start !== existingStart) return false;
+    return true;
+  }
+
   function normalizeGameKey(raw) {
     const k = cleanStr(raw).toLowerCase();
     if (!k) return 'other';
@@ -31722,7 +31809,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     migrateLegacyIfNeeded();
     const id = cleanStr(sessionId);
     if (!id) return null;
-    const found = readRawSessions().find((s) => s.id === id);
+    const found = readRawSessions().find((s) => sessionMatchesId(s, id));
     return found ? deepClone(found) : null;
   }
 
@@ -31801,6 +31888,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
     const clone = deepClone(state);
     let id = cleanStr(clone.sessionId || clone.id);
+    const existingIdx = id ? sessions.findIndex((s) => s.id === id) : -1;
+    const existing = existingIdx >= 0 ? sessions[existingIdx] : null;
+    // Ticket to Ride / Backgammon persist during startGame() before createSession().
+    // Reuse that same in-progress session instead of minting a second open game.
+    if (existing && sameStartedGame(existing, clone)) {
+      clone.id = existing.id;
+      clone.sessionId = existing.id;
+      if (!clone.startTime) clone.startTime = existing.startedAt || nowIso();
+      const env = buildSessionEnvelope(clone, existing);
+      if (!env) return null;
+      sessions[existingIdx] = env;
+      writeRawSessions(sessions);
+      state.id = env.id;
+      state.sessionId = env.id;
+      if (options.focus !== false) writeFocusedId(env.id);
+      clearLegacyActiveKey();
+      return deepClone(env);
+    }
     if (!id || existingIds.has(id)) {
       id = uid('sess');
       while (existingIds.has(id)) id = uid('sess');
@@ -31835,13 +31940,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!id) return { ok: false, error: 'Missing sessionId' };
 
     const sessions = readRawSessions();
-    const idx = sessions.findIndex((s) => s.id === id);
+    const idx = sessions.findIndex((s) => sessionMatchesId(s, id));
     if (idx < 0) return { ok: false, error: 'Session not found' };
 
     // Touch updatedAt so resumed game rises to top of open games
     sessions[idx].updatedAt = nowIso();
     writeRawSessions(sessions);
-    writeFocusedId(id);
+    writeFocusedId(sessions[idx].id);
     clearLegacyActiveKey();
 
     const session = deepClone(sessions[idx]);
@@ -31897,18 +32002,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
 
     const sessions = readRawSessions();
-    const idx = sessions.findIndex((s) => s.id === id);
+    const idx = sessions.findIndex((s) => sessionMatchesId(s, id));
     const target = idx >= 0 ? deepClone(sessions[idx]) : null;
+    const removedIds = new Set();
+    if (target) {
+      removedIds.add(target.id);
+      sessions.forEach((s) => { if (isCloneSession(s, target)) removedIds.add(s.id); });
+    } else {
+      removedIds.add(id);
+    }
 
     let recordResult = null;
     if (record && typeof opts.onRecord === 'function') {
       recordResult = opts.onRecord(target ? deepClone(target.snapshot) : null, target);
     }
 
-    const remaining = sessions.filter((s) => s.id !== id);
+    const remaining = sessions.filter((s) => !removedIds.has(s.id) && !sessionMatchesId(s, id));
     writeRawSessions(remaining);
 
-    if (readFocusedId() === id) {
+    const focused = readFocusedId();
+    if (focused && (removedIds.has(focused) || focused === id || (target && sessionMatchesId(target, focused)))) {
       writeFocusedId(null);
     }
     clearLegacyActiveKey();
@@ -31917,7 +32030,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ok: true,
       recorded: record,
       discarded: !record,
-      removedId: id,
+      removedId: target ? target.id : id,
       session: target,
       recordResult,
       remainingCount: remaining.length
@@ -32323,7 +32436,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function persistActive() {
     try {
       const S = SESS();
-      if (S) { if (currentGame) S.saveCurrentSession(currentGame); }
+      if (S) {
+        if (currentGame) S.saveCurrentSession(currentGame);
+        else { try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {} }
+      }
       else if (currentGame) localStorage.setItem(KEY_ACTIVE, JSON.stringify(currentGame));
       else localStorage.removeItem(KEY_ACTIVE);
     }
@@ -32659,9 +32775,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return `${gameLabel(g)} · ${n} ${teams ? (n === 1 ? 'team' : 'teams') : (n === 1 ? 'player' : 'players')}`;
   }
   function renderHome() {
-    const rb = byId('btn-resume-game'), hg = v21HomeGame(), hgame = hg ? hg.g : null;
+    const rb = byId('btn-resume-game'), row = byId('home-resume-row'), discardBtn = byId('btn-resume-discard');
+    const hg = v21HomeGame(), hgame = hg ? hg.g : null;
     setHidden(rb, !hgame);
+    setHidden(row, !hgame);
     if (rb) rb.dataset.sessionId = hg ? hg.id : '';
+    if (discardBtn) {
+      discardBtn.dataset.sessionId = hg ? hg.id : '';
+      discardBtn.classList.remove('is-confirming');
+      discardBtn.setAttribute('aria-label', hgame ? 'Delete ' + resumeMeta(hgame) + ' without recording' : 'Delete most recent game without recording');
+    }
     const meta = byId('home-resume-meta');
     if (meta) meta.textContent = resumeMeta(hgame);
     if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) : 'Resume Active Game');
@@ -32718,6 +32841,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     clearTimeout(v21DiscardTimer);
     return discardGame(id);
+  }
+  function v21DiscardMostRecent(btn) {
+    const hg = v21HomeGame();
+    const id = (btn && btn.dataset && btn.dataset.sessionId) || (hg && hg.id) || '';
+    if (!id) return false;
+    const V262 = global.TallyItV262;
+    if (V262 && typeof V262.askDeleteSession === 'function') return V262.askDeleteSession(id);
+    return v21DiscardSession(id, btn);
   }
 
   // ---------------- Choose game ----------------
@@ -32921,18 +33052,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // v21: End Without Recording (UI guards with the 2-tap sheet / card). Never touches history, saveData() or shareFinishedGame().
   function discardGame(sessionId) {
     const S = SESS();
-    const hg = (typeof sessionId === 'string' && sessionId) || currentGame ? null : v21HomeGame();
-    const id = (typeof sessionId === 'string' && sessionId) || (currentGame && currentGame.id) || (hg && hg.id) || null;
+    const explicit = (typeof sessionId === 'string' && sessionId) ? sessionId : '';
+    const focusedId = S && typeof S.getFocusedSessionId === 'function' ? (S.getFocusedSessionId() || '') : '';
+    const hg = (!explicit && !currentGame) ? v21HomeGame() : null;
+    const id = explicit
+      || (currentGame && (currentGame.sessionId || currentGame.id))
+      || focusedId
+      || (hg && hg.id)
+      || null;
     if (!id) return false;
-    const focused = !!(currentGame && currentGame.id === id);
+    const currentIds = currentGame ? [currentGame.id, currentGame.sessionId].filter(Boolean) : [];
+    const focused = !!(currentGame && (
+      currentIds.indexOf(id) >= 0
+      || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
+    ));
     if (S) S.finishSession(id, { record: false });
-    if (focused) {
+    try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {}
+    if (focused || (currentGame && currentIds.indexOf(id) >= 0)) {
       if (isNertz()) { nzCloseSheet(); nzPopIdx = -1; }
       if (isCarc()) ccHideAdd();
       closeDiceModal(); v21ResetTransient(); currentGame = null;
-      if (!S) { try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {} }
       showView('new');
-    } else if (currentView === 'new') renderHome();
+    } else if (currentView === 'new' || currentView === 'home') {
+      renderHome();
+    } else {
+      renderHome();
+    }
     return true;
   }
   function v21ResetTransient() {
@@ -36250,7 +36395,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
-    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21RenderActiveGames,
+    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,
@@ -38583,8 +38728,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function v21DiscardWithoutSaving() {
     const b = byId('btn-v21-end-discard');
-    if (!b) return false;
-    if (b.dataset.confirmStep !== '1') {
+    if (b && b.dataset.confirmStep !== '1') {
       b.dataset.confirmStep = '1'; b.classList.add('is-confirming');
       const t = byId('v21-discard-title'), d = byId('v21-discard-desc');
       if (t) t.textContent = CONFIRM_TITLE; if (d) d.textContent = CONFIRM_DESC;
@@ -38592,7 +38736,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return false;
     }
     lastFocus = null; closeSheetDom();
-    return typeof global.discardGame === 'function' ? global.discardGame() : false;
+    const s = state(), g = s && s.currentGame;
+    const id = g && (g.sessionId || g.id);
+    return typeof global.discardGame === 'function' ? global.discardGame(id || undefined) : false;
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) closeEndGameModal(); });
 
@@ -45806,7 +45952,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (doc.body) doc.body.classList.toggle('v262-ctl-body', on);
     measure();
     if (on) { var g = cur(); bar.setAttribute('data-game', g.type || ''); }
-    else if (!byId('v262-del-modal').hidden) closeDelete();
+    else if (!byId('v262-del-modal').hidden && !pendingDeleteId) closeDelete();
   }
   // the dock sits directly above the bottom nav, whatever height/offset the game's themed nav has
   function measure() {
@@ -45820,20 +45966,41 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function leave() { if (typeof global.showView === 'function') global.showView('new'); }
   function log() { if (typeof global.openEndGameModal === 'function') global.openEndGameModal(); }
-  function askDelete() {
-    var g = cur(), m = byId('v262-del-modal'); if (!g || !m) return false;
+  var pendingDeleteId = null;
+  function fillDeleteSheet(g, sessionId) {
+    var m = byId('v262-del-modal'); if (!g || !m) return false;
     var n = (g.players || []).length, r = Array.isArray(g.rounds) ? g.rounds.length : 0;
     var bits = [gameName(g), n + (n === 1 ? ' player' : ' players')];
     if (r) bits.push(r + (r === 1 ? ' round' : ' rounds'));
     byId('v262-del-title').textContent = 'Delete ' + gameName(g) + '?';
     byId('v262-del-sub').textContent = bits.join(' \u00b7 ') + '. It will be discarded and will not be saved to History.';
     m.setAttribute('data-game', g.type || '');
+    pendingDeleteId = sessionId || g.sessionId || g.id || null;
     m.hidden = false; root.classList.add('v262-sheet-open'); doc.body.classList.add('v262-sheet-lock');
     var c = byId('v262-del-cancel'); if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (_) {} }
     return true;
   }
-  function closeDelete() { var m = byId('v262-del-modal'); if (m) m.hidden = true; root.classList.remove('v262-sheet-open'); if (doc.body) doc.body.classList.remove('v262-sheet-lock'); }
-  function confirmDelete() { closeDelete(); return typeof global.discardGame === 'function' ? global.discardGame() : false; }
+  function askDelete() {
+    var g = cur(); if (!g) return false;
+    return fillDeleteSheet(g, g.sessionId || g.id);
+  }
+  function askDeleteSession(sessionId) {
+    var S = global.TallyItSessions, m = byId('v262-del-modal');
+    if (!sessionId || !m) return false;
+    var sess = S && typeof S.getSession === 'function' ? S.getSession(sessionId) : null;
+    var g = (sess && sess.snapshot) || cur();
+    if (!g) return false;
+    if (!g.type && sess && sess.gameKey) g = Object.assign({}, g, { type: sess.gameKey });
+    return fillDeleteSheet(g, (sess && sess.id) || sessionId);
+  }
+  function closeDelete() { pendingDeleteId = null; var m = byId('v262-del-modal'); if (m) m.hidden = true; root.classList.remove('v262-sheet-open'); if (doc.body) doc.body.classList.remove('v262-sheet-lock'); }
+  function confirmDelete() {
+    var id = pendingDeleteId;
+    var g = cur();
+    closeDelete();
+    if (!id && g) id = g.sessionId || g.id;
+    return typeof global.discardGame === 'function' ? global.discardGame(id || undefined) : false;
+  }
   doc.addEventListener('keydown', function (e) { var m = byId('v262-del-modal'); if (e.key === 'Escape' && m && !m.hidden) closeDelete(); });
 
   // ---- safe-area: the top inset is never guessed (v26.2). black-translucent is on (v26.2.1), so the page runs under the status bar and env() reports
@@ -45867,7 +46034,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     global.addEventListener('resize', safeAreaFallback); global.addEventListener('orientationchange', safeAreaFallback);
     sync();
   }
-  global.TallyItV262 = { leave: leave, log: log, askDelete: askDelete, closeDelete: closeDelete, confirmDelete: confirmDelete, sync: sync, measure: measure, stripF7Discard: stripF7Discard, qwCtaMode: qwCtaMode, safeAreaFallback: safeAreaFallback };
+  global.TallyItV262 = { leave: leave, log: log, askDelete: askDelete, askDeleteSession: askDeleteSession, closeDelete: closeDelete, confirmDelete: confirmDelete, sync: sync, measure: measure, stripF7Discard: stripF7Discard, qwCtaMode: qwCtaMode, safeAreaFallback: safeAreaFallback };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);
 

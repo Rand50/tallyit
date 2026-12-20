@@ -123,6 +123,17 @@ async function addPlayer(P, name) {
       };
     });
     check(T('Scoring updates TR, greeneries, milestone and award'), scored.tr === 21 && scored.greeneries === 2 && scored.ms === 0 && scored.funded && scored.first.includes(0), scored);
+    const tileFit = await P.evaluate(() => {
+      return [...document.querySelectorAll('#tm-tiles .tm-tile')].map((tile) => {
+        const img = tile.querySelector('img').getBoundingClientRect();
+        const steps = [...tile.querySelectorAll('.tm-step')].map((b) => b.getBoundingClientRect());
+        const overlap = steps.some((s) => !(img.right <= s.left || img.left >= s.right || img.bottom <= s.top || img.top >= s.bottom));
+        return { field: tile.dataset.field, overlap, imgTop: img.top, stepTop: Math.min(...steps.map((s) => s.top)) };
+      });
+    });
+    check(T('VP hex tokens sit above the -/+ buttons with no overlap'), tileFit.every((t) => !t.overlap && t.imgTop < t.stepTop), tileFit);
+    const jumps = await P.evaluate(() => [...document.querySelectorAll('#tm-tr .tm-jump')].map((b) => b.textContent.trim()));
+    check(T('TR jumps are only -5 and +5'), jumps.join(',') === '−5,+5' || jumps.join(',') === '-5,+5', jumps);
     await P.evaluate(() => window.scrollTo(0, 0));
     await L.sleep(200);
     await shot('score');

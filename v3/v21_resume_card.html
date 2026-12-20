@@ -1,5 +1,6 @@
 <!-- v21: Home Resume card (most recent open game), mounted as the first item of #v21-active-games-section -->
-<button id="btn-resume-game" class="home-resume-card hidden" type="button" hidden onclick="resumeGame(this.dataset.sessionId || undefined)">
+<div id="home-resume-row" class="home-resume-row hidden" hidden>
+  <button id="btn-resume-game" class="home-resume-card" type="button" onclick="resumeGame(this.dataset.sessionId || undefined)">
         <span class="home-resume-left">
           <span class="home-live-dot" aria-hidden="true"></span>
           <span class="home-resume-text">
@@ -14,3 +15,7 @@
           </svg>
         </span>
       </button>
+  <button type="button" id="btn-resume-discard" class="v21-btn-discard" data-session-id="" aria-label="Delete most recent game without recording" title="Delete without recording" onclick="v21DiscardMostRecent(this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+  </button>
+</div>

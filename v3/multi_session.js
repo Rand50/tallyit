@@ -110,6 +110,40 @@
     return String(v ?? '').trim();
   }
 
+  function sessionMatchesId(session, id) {
+    if (!session || !id) return false;
+    if (cleanStr(session.id) === id) return true;
+    const snap = session.snapshot || {};
+    return cleanStr(snap.id) === id || cleanStr(snap.sessionId) === id;
+  }
+
+  function sessionStartKey(session) {
+    return cleanStr((session && (session.startedAt || (session.snapshot && session.snapshot.startTime))) || '');
+  }
+
+  function sessionPlayersKey(session) {
+    const players = (session && session.snapshot && Array.isArray(session.snapshot.players)) ? session.snapshot.players : [];
+    return players.map((p) => cleanStr(p && p.name).toLowerCase()).filter(Boolean).join('|');
+  }
+
+  function isCloneSession(a, b) {
+    if (!a || !b) return false;
+    if (cleanStr(a.gameKey) !== cleanStr(b.gameKey)) return false;
+    const as = sessionStartKey(a), bs = sessionStartKey(b);
+    if (!as || as !== bs) return false;
+    return sessionPlayersKey(a) === sessionPlayersKey(b);
+  }
+
+  function sameStartedGame(existing, state) {
+    if (!existing || !state) return false;
+    const key = normalizeGameKey(state.type || state.game_type || state.gameKey || (state.snapshot && (state.snapshot.type || state.snapshot.game_type)));
+    if (cleanStr(existing.gameKey) !== key) return false;
+    const start = cleanStr(state.startTime || (state.snapshot && state.snapshot.startTime) || '');
+    const existingStart = sessionStartKey(existing);
+    if (start && existingStart && start !== existingStart) return false;
+    return true;
+  }
+
   function normalizeGameKey(raw) {
     const k = cleanStr(raw).toLowerCase();
     if (!k) return 'other';
@@ -425,7 +459,7 @@
     migrateLegacyIfNeeded();
     const id = cleanStr(sessionId);
     if (!id) return null;
-    const found = readRawSessions().find((s) => s.id === id);
+    const found = readRawSessions().find((s) => sessionMatchesId(s, id));
     return found ? deepClone(found) : null;
   }
 
@@ -504,6 +538,24 @@
 
     const clone = deepClone(state);
     let id = cleanStr(clone.sessionId || clone.id);
+    const existingIdx = id ? sessions.findIndex((s) => s.id === id) : -1;
+    const existing = existingIdx >= 0 ? sessions[existingIdx] : null;
+    // Ticket to Ride / Backgammon persist during startGame() before createSession().
+    // Reuse that same in-progress session instead of minting a second open game.
+    if (existing && sameStartedGame(existing, clone)) {
+      clone.id = existing.id;
+      clone.sessionId = existing.id;
+      if (!clone.startTime) clone.startTime = existing.startedAt || nowIso();
+      const env = buildSessionEnvelope(clone, existing);
+      if (!env) return null;
+      sessions[existingIdx] = env;
+      writeRawSessions(sessions);
+      state.id = env.id;
+      state.sessionId = env.id;
+      if (options.focus !== false) writeFocusedId(env.id);
+      clearLegacyActiveKey();
+      return deepClone(env);
+    }
     if (!id || existingIds.has(id)) {
       id = uid('sess');
       while (existingIds.has(id)) id = uid('sess');
@@ -538,13 +590,13 @@
     if (!id) return { ok: false, error: 'Missing sessionId' };
 
     const sessions = readRawSessions();
-    const idx = sessions.findIndex((s) => s.id === id);
+    const idx = sessions.findIndex((s) => sessionMatchesId(s, id));
     if (idx < 0) return { ok: false, error: 'Session not found' };
 
     // Touch updatedAt so resumed game rises to top of open games
     sessions[idx].updatedAt = nowIso();
     writeRawSessions(sessions);
-    writeFocusedId(id);
+    writeFocusedId(sessions[idx].id);
     clearLegacyActiveKey();
 
     const session = deepClone(sessions[idx]);
@@ -600,18 +652,26 @@
     }
 
     const sessions = readRawSessions();
-    const idx = sessions.findIndex((s) => s.id === id);
+    const idx = sessions.findIndex((s) => sessionMatchesId(s, id));
     const target = idx >= 0 ? deepClone(sessions[idx]) : null;
+    const removedIds = new Set();
+    if (target) {
+      removedIds.add(target.id);
+      sessions.forEach((s) => { if (isCloneSession(s, target)) removedIds.add(s.id); });
+    } else {
+      removedIds.add(id);
+    }
 
     let recordResult = null;
     if (record && typeof opts.onRecord === 'function') {
       recordResult = opts.onRecord(target ? deepClone(target.snapshot) : null, target);
     }
 
-    const remaining = sessions.filter((s) => s.id !== id);
+    const remaining = sessions.filter((s) => !removedIds.has(s.id) && !sessionMatchesId(s, id));
     writeRawSessions(remaining);
 
-    if (readFocusedId() === id) {
+    const focused = readFocusedId();
+    if (focused && (removedIds.has(focused) || focused === id || (target && sessionMatchesId(target, focused)))) {
       writeFocusedId(null);
     }
     clearLegacyActiveKey();
@@ -620,7 +680,7 @@
       ok: true,
       recorded: record,
       discarded: !record,
-      removedId: id,
+      removedId: target ? target.id : id,
       session: target,
       recordResult,
       remainingCount: remaining.length

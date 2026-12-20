@@ -126,7 +126,10 @@
   function persistActive() {
     try {
       const S = SESS();
-      if (S) { if (currentGame) S.saveCurrentSession(currentGame); }
+      if (S) {
+        if (currentGame) S.saveCurrentSession(currentGame);
+        else { try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {} }
+      }
       else if (currentGame) localStorage.setItem(KEY_ACTIVE, JSON.stringify(currentGame));
       else localStorage.removeItem(KEY_ACTIVE);
     }
@@ -462,9 +465,16 @@
     return `${gameLabel(g)} · ${n} ${teams ? (n === 1 ? 'team' : 'teams') : (n === 1 ? 'player' : 'players')}`;
   }
   function renderHome() {
-    const rb = byId('btn-resume-game'), hg = v21HomeGame(), hgame = hg ? hg.g : null;
+    const rb = byId('btn-resume-game'), row = byId('home-resume-row'), discardBtn = byId('btn-resume-discard');
+    const hg = v21HomeGame(), hgame = hg ? hg.g : null;
     setHidden(rb, !hgame);
+    setHidden(row, !hgame);
     if (rb) rb.dataset.sessionId = hg ? hg.id : '';
+    if (discardBtn) {
+      discardBtn.dataset.sessionId = hg ? hg.id : '';
+      discardBtn.classList.remove('is-confirming');
+      discardBtn.setAttribute('aria-label', hgame ? 'Delete ' + resumeMeta(hgame) + ' without recording' : 'Delete most recent game without recording');
+    }
     const meta = byId('home-resume-meta');
     if (meta) meta.textContent = resumeMeta(hgame);
     if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) : 'Resume Active Game');
@@ -521,6 +531,14 @@
     }
     clearTimeout(v21DiscardTimer);
     return discardGame(id);
+  }
+  function v21DiscardMostRecent(btn) {
+    const hg = v21HomeGame();
+    const id = (btn && btn.dataset && btn.dataset.sessionId) || (hg && hg.id) || '';
+    if (!id) return false;
+    const V262 = global.TallyItV262;
+    if (V262 && typeof V262.askDeleteSession === 'function') return V262.askDeleteSession(id);
+    return v21DiscardSession(id, btn);
   }
 
   // ---------------- Choose game ----------------
@@ -724,18 +742,32 @@
   // v21: End Without Recording (UI guards with the 2-tap sheet / card). Never touches history, saveData() or shareFinishedGame().
   function discardGame(sessionId) {
     const S = SESS();
-    const hg = (typeof sessionId === 'string' && sessionId) || currentGame ? null : v21HomeGame();
-    const id = (typeof sessionId === 'string' && sessionId) || (currentGame && currentGame.id) || (hg && hg.id) || null;
+    const explicit = (typeof sessionId === 'string' && sessionId) ? sessionId : '';
+    const focusedId = S && typeof S.getFocusedSessionId === 'function' ? (S.getFocusedSessionId() || '') : '';
+    const hg = (!explicit && !currentGame) ? v21HomeGame() : null;
+    const id = explicit
+      || (currentGame && (currentGame.sessionId || currentGame.id))
+      || focusedId
+      || (hg && hg.id)
+      || null;
     if (!id) return false;
-    const focused = !!(currentGame && currentGame.id === id);
+    const currentIds = currentGame ? [currentGame.id, currentGame.sessionId].filter(Boolean) : [];
+    const focused = !!(currentGame && (
+      currentIds.indexOf(id) >= 0
+      || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
+    ));
     if (S) S.finishSession(id, { record: false });
-    if (focused) {
+    try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {}
+    if (focused || (currentGame && currentIds.indexOf(id) >= 0)) {
       if (isNertz()) { nzCloseSheet(); nzPopIdx = -1; }
       if (isCarc()) ccHideAdd();
       closeDiceModal(); v21ResetTransient(); currentGame = null;
-      if (!S) { try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {} }
       showView('new');
-    } else if (currentView === 'new') renderHome();
+    } else if (currentView === 'new' || currentView === 'home') {
+      renderHome();
+    } else {
+      renderHome();
+    }
     return true;
   }
   function v21ResetTransient() {
@@ -4053,7 +4085,7 @@
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
-    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21RenderActiveGames,
+    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,

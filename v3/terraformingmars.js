@@ -125,9 +125,10 @@
       var places = doc.createElement('div');
       places.className = 'tm-aw-places';
       if (rec.funded) {
-        [['first', '+5 VP'], ['second', '2nd place']].forEach(function (pair) {
-          if (pair[0] === 'second' && s.players.length < 2) return;
+        [['first', '1st (+5)'], ['second', '2nd (+2)']].forEach(function (pair) {
+          if (pair[0] === 'second' && s.players.length < 3) return;
           var slot = doc.createElement('div');
+          slot.className = 'tm-aw-slot';
           var lab = doc.createElement('button');
           lab.type = 'button';
           lab.className = 'tm-aw-slot-btn';
