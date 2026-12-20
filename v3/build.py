@@ -398,6 +398,9 @@ ttr_js = (V/'tickettoride.js').read_text(); assert 'global.TicketToRideUI' in tt
 for _n, _t in [('markup', ttr_markup), ('js', ttr_js), ('logic', ttr_logic), ('art', (V/'assets/games/tickettoride.svg').read_text())]:
     assert not _emoji.search(_t), 'emoji in tickettoride ' + _n
 (D/'assets/games/tickettoride.svg').write_bytes((V/'assets/games/tickettoride.svg').read_bytes())
+(D/'assets/tickettoride').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/tickettoride').glob('*.jpg')):
+    (D/'assets/tickettoride'/_p.name).write_bytes(_p.read_bytes())
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()

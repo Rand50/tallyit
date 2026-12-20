@@ -88,35 +88,38 @@ async function addPlayer(P, name) {
     check(T('Dock is Undo Leave Log Delete and Undo starts disabled'), /Undo/.test(started.dock[0]) && started.undoDisabled, started);
     check(T('Scoring has no sideways scroll'), await overflow());
 
+    const boardShape = await P.evaluate(() => ({
+      chipsOnBoard: document.querySelectorAll('#ttr-board .ttr-chip, #ttr-board #ttr-ticket-custom').length,
+      cards: document.querySelectorAll('#ttr-cards .ttr-card').length,
+      cols: getComputedStyle(document.getElementById('ttr-cards')).gridTemplateColumns.split(' ').length,
+      loco: !!document.querySelector('#ttr-cards .ttr-loco img'),
+      seal: !!document.querySelector('#ttr-longest .ttr-seal-art'),
+      poster: document.querySelector('.ttr-poster-art') && document.querySelector('.ttr-poster-art').getAttribute('src')
+    }));
+    check(T('Main board has no ticket chip wall and uses the illustrated assets'), boardShape.chipsOnBoard === 0 && boardShape.loco && boardShape.seal && boardShape.poster === 'assets/tickettoride/poster.jpg', boardShape);
+    check(T('Four solo ledger cards sit in one row'), boardShape.cards === 4 && boardShape.cols === 4, boardShape);
+
     await P.click('#ttr-cards .ttr-card[data-seat="0"]');
     await P.click('#ttr-routes .ttr-route[data-len="6"]');
     await L.sleep(200);
-    await P.click('#ttr-ticket-chips .ttr-chip[data-value="10"]');
     await P.click('#ttr-ticket-plus');
+    await L.sleep(150);
+    await P.click('#ttr-ticket-sheet .ttr-chip[data-value="10"]');
+    await P.click('#ttr-ticket-confirm');
     await L.sleep(200);
     const afterPlay = await P.evaluate(() => window.ScoreTracker.getState().currentGame.ttr.players[0]);
     check(T('Claim 6 and complete a 10 ticket scores 25 and leaves 39 trains'), afterPlay.score === 25 && afterPlay.trains === 39, afterPlay);
 
-    await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await L.sleep(150);
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await L.sleep(120);
     const clear = await P.evaluate(() => {
       const board = document.querySelector('#ttr-shell .ttr-board').getBoundingClientRect();
+      const tickets = document.querySelector('.ttr-tickets').getBoundingClientRect();
+      const seal = document.getElementById('ttr-longest').getBoundingClientRect();
       const dock = document.getElementById('v262-ctl').getBoundingClientRect();
-      return { boardBottom: board.bottom, dockTop: dock.top, gap: dock.top - board.bottom };
+      return { boardBottom: board.bottom, ticketsBottom: tickets.bottom, sealBottom: seal.bottom, dockTop: dock.top, scrollY: window.scrollY };
     });
-    check(T('Scoring card sits above the dock'), clear.boardBottom <= clear.dockTop - 4, clear);
-    await P.evaluate(() => {
-      const route = document.querySelector('#ttr-routes');
-      if (route) route.scrollIntoView({ block: 'center' });
-    });
-    await L.sleep(120);
-    const routeClear = await P.evaluate(() => {
-      const last = document.querySelector('#ttr-routes .ttr-route[data-len="6"]').getBoundingClientRect();
-      const dock = document.getElementById('v262-ctl').getBoundingClientRect();
-      return { lastBottom: last.bottom, dockTop: dock.top };
-    });
-    check(T('Claim Route buttons sit above the dock'), routeClear.lastBottom <= routeClear.dockTop - 4, routeClear);
-    await P.evaluate(() => window.scrollTo(0, 0));
+    check(T('Main board, tickets, and wax seal sit above the dock'), clear.boardBottom <= clear.dockTop - 4 && clear.ticketsBottom <= clear.dockTop - 4 && clear.sealBottom <= clear.dockTop - 4, clear);
     await shot('scoring');
 
     await P.click('#v262-undo');
@@ -205,7 +208,7 @@ async function addPlayer(P, name) {
       return { mode: ttr && ttr.mode, names: ttr && ttr.players.map((p) => p.name), members: ttr && ttr.players.map((p) => (p.members || []).map((m) => m.name)), cards, scroll: document.documentElement.scrollWidth === innerWidth };
     });
     check(T('Team scoring shows railway lines with teammate names'), teamBoard.mode === 'teams' && /Kim/.test(teamBoard.cards[0]) && /Sam/.test(teamBoard.cards[1]), teamBoard);
-    await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await P.evaluate(() => window.scrollTo(0, 0));
     await L.sleep(120);
     const teamClear = await P.evaluate(() => {
       const board = document.querySelector('#ttr-shell .ttr-board').getBoundingClientRect();
@@ -213,19 +216,6 @@ async function addPlayer(P, name) {
       return { boardBottom: board.bottom, dockTop: dock.top, scroll: document.documentElement.scrollWidth === innerWidth };
     });
     check(T('Team board clears the dock and does not scroll sideways'), teamClear.boardBottom <= teamClear.dockTop - 4 && teamClear.scroll, teamClear);
-    await P.evaluate(() => {
-      const seal = document.getElementById('ttr-longest');
-      if (seal) seal.scrollIntoView({ block: 'center' });
-    });
-    await L.sleep(120);
-    const sealClear = await P.evaluate(() => {
-      const seal = document.getElementById('ttr-longest').getBoundingClientRect();
-      const dock = document.getElementById('v262-ctl').getBoundingClientRect();
-      return { sealBottom: seal.bottom, dockTop: dock.top };
-    });
-    check(T('Longest Route seal sits above the dock'), sealClear.sealBottom <= sealClear.dockTop - 4, sealClear);
-    await P.evaluate(() => window.scrollTo(0, 0));
-    await L.sleep(80);
     await shot('team_scoring');
     await P.click('#ttr-cards .ttr-card[data-seat="0"]');
     await P.click('#ttr-routes .ttr-route[data-len="5"]');

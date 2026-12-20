@@ -5,6 +5,7 @@
   var selected = 0;
   var ticketValue = 10;
   var ticketMode = 'completed';
+  var logOpen = false;
 
   function api() { return global.TallyItTicketToRide || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -19,6 +20,7 @@
       showMsg((result && result.error) || 'That play is not legal.');
       return false;
     }
+    closeTicketSheet();
     if (global.TicketToRideEngineSync) global.TicketToRideEngineSync(result.state);
     render();
     return true;
@@ -36,28 +38,32 @@
     return true;
   }
   function loco() {
-    var svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'ttr-loco');
-    svg.setAttribute('viewBox', '0 0 48 28');
-    svg.setAttribute('aria-hidden', 'true');
-    var use = doc.createElementNS('http://www.w3.org/2000/svg', 'use');
-    use.setAttribute('href', '#ttr-ico-loco');
-    svg.appendChild(use);
-    return svg;
+    var wrap = doc.createElement('span');
+    wrap.className = 'ttr-loco';
+    wrap.setAttribute('aria-hidden', 'true');
+    var img = doc.createElement('img');
+    img.src = 'assets/tickettoride/loco.jpg';
+    img.alt = '';
+    img.draggable = false;
+    wrap.appendChild(img);
+    return wrap;
   }
   function renderCards(s) {
     var box = $('ttr-cards'); if (!box) return;
     box.textContent = '';
+    box.dataset.count = String(s.players.length);
     s.players.forEach(function (p, i) {
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'ttr-card is-' + p.color + (selected === i ? ' is-pick' : '');
       btn.dataset.seat = String(i);
       btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
-      btn.appendChild(loco());
+      var ribbon = doc.createElement('span');
+      ribbon.className = 'ttr-card-ribbon';
       var name = doc.createElement('span'); name.className = 'ttr-card-name';
       name.textContent = p.name;
-      btn.appendChild(name);
+      ribbon.appendChild(name);
+      btn.appendChild(ribbon);
       if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
         var mates = doc.createElement('span'); mates.className = 'ttr-card-mates';
         mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
@@ -69,6 +75,7 @@
       var pts = doc.createElement('span'); pts.className = 'ttr-card-pts';
       pts.textContent = 'Points';
       btn.appendChild(pts);
+      btn.appendChild(loco());
       var trains = doc.createElement('span'); trains.className = 'ttr-card-trains';
       trains.textContent = p.trains + ' trains';
       btn.appendChild(trains);
@@ -85,7 +92,13 @@
       b.type = 'button';
       b.className = 'ttr-route';
       b.dataset.len = String(len);
-      b.innerHTML = String(len) + '<span>(+' + api().ROUTE_POINTS[len] + ')</span>';
+      b.appendChild(loco());
+      var copy = doc.createElement('span');
+      copy.className = 'ttr-route-copy';
+      var n = doc.createElement('span'); n.className = 'ttr-route-len'; n.textContent = String(len);
+      var pts = doc.createElement('span'); pts.className = 'ttr-route-pts'; pts.textContent = '(+' + api().ROUTE_POINTS[len] + ')';
+      copy.appendChild(n); copy.appendChild(pts);
+      b.appendChild(copy);
       b.addEventListener('click', function () {
         var A = api(), cur = state(); if (!A || !cur) return;
         if (!needSeat(cur)) return;
@@ -116,6 +129,20 @@
     var custom = inp && String(inp.value || '').trim();
     if (custom) return Number(custom);
     return ticketValue;
+  }
+  function openTicketSheet(mode) {
+    var s = state(); if (!s) return;
+    if (!needSeat(s)) return;
+    ticketMode = mode;
+    var sheet = $('ttr-ticket-sheet');
+    var title = $('ttr-ticket-title');
+    if (title) title.textContent = mode === 'failed' ? 'Failed ticket value' : 'Completed ticket value';
+    renderChips();
+    if (sheet) sheet.hidden = false;
+  }
+  function closeTicketSheet() {
+    var sheet = $('ttr-ticket-sheet');
+    if (sheet) sheet.hidden = true;
   }
   function renderStations(s) {
     var wrap = $('ttr-stations');
@@ -162,7 +189,11 @@
     return d.who || 'Play';
   }
   function renderLog(s) {
-    var list = $('ttr-log'); if (!list) return;
+    var list = $('ttr-log');
+    var toggle = $('ttr-log-toggle');
+    if (!list) return;
+    list.hidden = !logOpen;
+    if (toggle) toggle.setAttribute('aria-expanded', logOpen ? 'true' : 'false');
     list.textContent = '';
     if (!s.rounds.length) {
       var empty = doc.createElement('li');
@@ -187,7 +218,6 @@
     $('ttr-final').hidden = !s.finalRound;
     renderCards(s);
     renderRoutes(s);
-    renderChips();
     renderStations(s);
     renderBonus(s);
     renderLog(s);
@@ -199,19 +229,19 @@
     var end = $('ttr-btn-end');
     if (end) end.addEventListener('click', function () { if (global.openEndGameModal) global.openEndGameModal(); });
     var plus = $('ttr-ticket-plus');
-    if (plus) plus.addEventListener('click', function () {
-      var A = api(), s = state(); if (!A || !s) return;
-      if (!needSeat(s)) return;
-      ticketMode = 'completed';
-      apply(A.recordTicket(s, selected, { completed: true, value: currentTicketValue() }));
-    });
+    if (plus) plus.addEventListener('click', function () { openTicketSheet('completed'); });
     var minus = $('ttr-ticket-minus');
-    if (minus) minus.addEventListener('click', function () {
+    if (minus) minus.addEventListener('click', function () { openTicketSheet('failed'); });
+    var cancel = $('ttr-ticket-cancel');
+    if (cancel) cancel.addEventListener('click', closeTicketSheet);
+    var confirm = $('ttr-ticket-confirm');
+    if (confirm) confirm.addEventListener('click', function () {
       var A = api(), s = state(); if (!A || !s) return;
       if (!needSeat(s)) return;
-      ticketMode = 'failed';
-      apply(A.recordTicket(s, selected, { completed: false, value: currentTicketValue() }));
+      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: currentTicketValue() }));
     });
+    var sheet = $('ttr-ticket-sheet');
+    if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeTicketSheet(); });
     var longest = $('ttr-longest');
     if (longest) longest.addEventListener('click', function () {
       var A = api(), s = state(); if (!A || !s) return;
@@ -224,6 +254,8 @@
       if (!needSeat(s)) return;
       apply(A.toggleBonus(s, selected, 'globetrotter'));
     });
+    var logToggle = $('ttr-log-toggle');
+    if (logToggle) logToggle.addEventListener('click', function () { logOpen = !logOpen; render(); });
   }
 
   if (doc) {
