@@ -18,6 +18,7 @@
  *   - getGamePhotoUrl(path, ttlSeconds?) // v30: signed URL for a game-photos object (photo or thumb), 600 s default, 3600 max
  *   - getGamePhotoUrls(paths, ttlSeconds?) // v30: one createSignedUrls call for a page of thumbs -> {ok, urls:{path:url}, failed[]}
  *   - listFeedGames(cursor?, limit?)     // v30 Friends Feed: rpc list_feed_games -> {ok, games, next_cursor}; never throws
+ *   - submitGameFeedback({gameKey,message,rating,build,device,gameId}), adminListFeedback({gameKey,status,limit,cursor}), adminUpdateFeedback(id,{status,note})  // v38 feedback; never throw
  *   - loadMyGames(options?)
  *   - loadGroupGames(groupId)
  *   - getCachedProfile()
@@ -1324,6 +1325,35 @@
     }
   }
 
+  // v38 per-game feedback (backend/v38-feedback @ ea0cce5, docs/briefs/v38-game-feedback.md). Never throw.
+  //   PGRST202 / 42883 (migration not applied) -> {ok:false, unavailable:true}: hide the feature and probe again later (about 30 s).
+  //   Network / other -> {ok:false, error, retry:true}. Otherwise the RPC's own {ok, ...} answer.
+  function fbErr(error) {
+    const code = String(error.code || '').toUpperCase(), msg = String(error.message || '').toLowerCase();
+    if (code === 'PGRST202' || code === '42883' || msg.includes('could not find the function')) return { ok: false, unavailable: true };
+    return { ok: false, error: error.message || 'error', retry: true };
+  }
+  async function fbRpc(fn, args) {
+    const client = getClient(); if (!client) return { ok: false, error: 'offline', retry: true };
+    try {
+      const { data, error } = await client.rpc(fn, args);
+      if (error) return fbErr(error);
+      return data || { ok: false, error: 'error', retry: true };
+    } catch (e) { return { ok: false, error: (e && e.message) || 'offline', retry: true }; }
+  }
+  // {ok:true,id,created_at,game_linked} | {ok:false,error,message[,retry_after_seconds]}
+  function submitGameFeedback({ gameKey, message, rating, build, device, gameId } = {}) {
+    return fbRpc('submit_game_feedback', { p_game_key: gameKey, p_message: message, p_rating: rating ?? null, p_build: build ?? null, p_device: device ?? null, p_game_id: gameId ?? null });
+  }
+  // admin only: {ok:true, items, next_cursor, counts:{total,new,read,done}, by_game:[{game_key,total,new,avg_rating}]} | {ok:false,error:'forbidden'|...}
+  function adminListFeedback({ gameKey, status, limit, cursor } = {}) {
+    return fbRpc('admin_list_feedback', { p_game_key: gameKey ?? null, p_status: status ?? null, p_limit: limit ?? 50, p_cursor: cursor ?? null });
+  }
+  // admin only: {ok:true, item} | {ok:false, error:'forbidden'|'invalid_input'|'invalid_status'|'note_too_long'|'not_found'}
+  function adminUpdateFeedback(id, { status, note } = {}) {
+    return fbRpc('admin_update_feedback', { p_id: id, p_status: status ?? null, p_admin_note: note ?? null });
+  }
+
   async function setGamePosted(gameId, posted) {
     if (!gameId || typeof posted !== 'boolean') return { ok: false, error: 'invalid_input', terminal: true };
     const client = getClient();
@@ -1558,6 +1588,9 @@
     getGamePhotoUrl,
     getGamePhotoUrls,
     listFeedGames,
+    submitGameFeedback,
+    adminListFeedback,
+    adminUpdateFeedback,
     PHOTO_URL_TTL_SECONDS,
     PHOTO_URL_TTL_MAX_SECONDS,
     deleteSharedGame,
