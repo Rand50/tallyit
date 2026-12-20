@@ -40,6 +40,8 @@
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'tickettoride', name: 'Ticket to Ride', img: 'assets/games/tickettoride.svg', art: 'assets/games/tickettoride.svg', icon: 'TR', minPlayers: 2, maxPlayers: 12, defaultPlayers: 4,
       versions: ['USA Classic', 'Europe'], target: () => null, detailedLabel: 'Play' },
+    { id: 'terraformingmars', name: 'Terraforming Mars', img: 'assets/games/terraformingmars.svg', art: 'assets/games/terraformingmars.svg', icon: 'TM', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2,
+      versions: ['Tharsis', 'Hellas', 'Elysium'], target: () => null, detailedLabel: 'Final Scoring' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -85,6 +87,8 @@
   const isBg = () => !!(currentGame && currentGame.type === 'backgammon' && BGL());
   const TTRL = () => global.TallyItTicketToRide || null;
   const isTtr = () => !!(currentGame && currentGame.type === 'tickettoride' && TTRL());
+  const TML = () => global.TerraformingMarsLogic || null;
+  const isTm = () => !!(currentGame && currentGame.type === 'terraformingmars' && TML());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -321,7 +325,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -361,6 +365,8 @@
     document.body.classList.toggle('theme-backgammon', bgon);
     const ttron = currentView === 'active' && isTtr();
     document.body.classList.toggle('theme-tickettoride', ttron);
+    const tmon = currentView === 'active' && isTm();
+    document.body.classList.toggle('theme-terraformingmars', tmon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -371,7 +377,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -531,7 +537,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -630,6 +636,10 @@
       const pick = global.TicketToRideSetup && global.TicketToRideSetup.pending ? global.TicketToRideSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Ticket to Ride needs 2 to 5 players.'); return null; }
     }
+    if (selectedGame === 'terraformingmars') {
+      const pick = global.TerraformingMarsSetup && global.TerraformingMarsSetup.pending ? global.TerraformingMarsSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Terraforming Mars needs 1 to 5 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -683,6 +693,7 @@
     if (g.id === 'spoons' && SPL()) spStartGame();
     if (g.id === 'backgammon') bgStartGame();
     if (g.id === 'tickettoride') ttrStartGame();
+    if (g.id === 'terraformingmars') tmStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -839,6 +850,15 @@
     }
     if (game.type === 'spoons' && Array.isArray(game.winnerNames)) return game.winnerNames.join(', ');
     if (!game.players.length) return '';
+    if (game.type === 'terraformingmars' && TML() && game.tm) {
+      return TML().standings(game.tm).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+    }
+    if (game.type === 'terraformingmars') {
+      const rows = (game.players || []).map((p, i) => ({ i, name: p.name, score: Number(p.score) || 0, mc: Number(p.mc) || 0 }));
+      rows.sort((a, b) => b.score - a.score || b.mc - a.mc || a.i - b.i);
+      if (!rows.length) return '';
+      return rows.filter((r) => r.score === rows[0].score && r.mc === rows[0].mc).map((r) => r.name).join(', ');
+    }
     const scores = game.players.map((p) => p.score);
     const best = isLowGame(game) ? Math.min(...scores) : Math.max(...scores);
     return game.players.filter((p) => p.score === best).map((p) => p.name).join(', ');
@@ -871,6 +891,7 @@
       if (isSp()) spPrepareFinish(finished);
       if (isBg()) bgPrepareFinish(finished);
       if (isTtr()) ttrPrepareFinish(finished);
+      if (isTm()) tmPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -910,7 +931,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else renderGeneric();
     dockNotify();
   }
 
@@ -3021,6 +3042,49 @@
     if (!currentGame.ttr && TTRL()) ttrStartGame();
     if (global.TicketToRideUI) global.TicketToRideUI.render();
   }
+  global.TerraformingMarsEngineSync = tmApply;
+  function tmApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.tm = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score, color: p.color, tr: p.tr, greeneries: p.greeneries, cityAdjVP: p.cityAdjVP, cardVP: p.cardVP, mc: p.mc, milestoneVP: p.milestoneVP, awardVP: p.awardVP };
+      row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function tmStartGame() {
+    const L = TML(); if (!L || !currentGame) return;
+    const pick = global.TerraformingMarsSetup && global.TerraformingMarsSetup.pending ? global.TerraformingMarsSetup.pending(currentGame.players) : { ok: true, map: 'tharsis', sides: currentGame.players };
+    const map = (pick && pick.map) || (/hellas/i.test(currentGame.version || '') ? 'hellas' : /elysium/i.test(currentGame.version || '') ? 'elysium' : 'tharsis');
+    const started = L.createGame((pick && pick.sides) || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, map: map });
+    if (!started.ok) { alert(started.error || 'Could not start Terraforming Mars.'); return; }
+    tmApply(started.state);
+  }
+  function renderTerraformingMars() {
+    if (!currentGame) return;
+    if (!currentGame.tm && TML()) tmStartGame();
+    if (global.TerraformingMarsUI) global.TerraformingMarsUI.render();
+  }
+  function tmPrepareFinish(finished) {
+    const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
+    const rec = L.finish(currentGame.tm);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+    }
+    delete finished.tm;
+    return finished;
+  }
+
   function ttrPrepareFinish(finished) {
     const L = TTRL(); if (!L || !currentGame || !currentGame.ttr) return finished;
     const rec = L.finish(currentGame.ttr, { force: true });
@@ -3962,6 +4026,13 @@
       const r = TTRL().undo(currentGame.ttr);
       if (!r || !r.ok) return false;
       ttrApply(r.state);
+      return true;
+    });
+    reg('terraformingmars', () => !!(TML() && currentGame && currentGame.tm && TML().canUndo(currentGame.tm)), () => {
+      if (!TML() || !currentGame || !currentGame.tm) return false;
+      const r = TML().undo(currentGame.tm);
+      if (!r || !r.ok) return false;
+      tmApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

@@ -117,3 +117,12 @@ body.theme-tickettoride .v26-hist-sheet {
 body.theme-tickettoride .v26-hist-bar, body.theme-tickettoride .v26-hist-foot { color: #f3e6c8; }
 body.theme-tickettoride .v26-hist-bar .v26-hist-iconbtn { background: rgba(243, 230, 200, 0.1); border-color: rgba(243, 230, 200, 0.28); color: #f3e6c8; }
 body.theme-tickettoride .v26-hist-foot .v26-hist-btn-ghost { color: #f3e6c8; border-color: rgba(243, 230, 200, 0.35); }
+
+body.theme-terraformingmars .v26-hist-sheet {
+  --v26-bg: #1a100c; --v26-bg2: #24160f; --v26-surface: #2a1a12; --v26-surface2: #3a2418; --v26-text: #f7f1e6; --v26-muted: #d8c4a8;
+  --v26-border: rgba(244, 239, 230, 0.22); --v26-accent: #c45a28; --v26-accent-ink: #fff6ea; --v26-win: #e0b15a; --v26-win-soft: rgba(224, 177, 90, 0.16);
+  --v26-neg: #e8a090; --v26-bar: #120b08; --v26-input: #140c09;
+}
+body.theme-terraformingmars .v26-hist-bar, body.theme-terraformingmars .v26-hist-foot { color: #f7f1e6; }
+body.theme-terraformingmars .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 241, 230, 0.1); border-color: rgba(216, 196, 168, 0.35); color: #f7f1e6; }
+body.theme-terraformingmars .v26-hist-foot .v26-hist-btn-ghost { color: #f7f1e6; border-color: rgba(216, 196, 168, 0.4); }

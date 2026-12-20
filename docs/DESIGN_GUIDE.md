@@ -31,7 +31,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 - `window.TallyDockUndo.canUndo(gameKey)` returns a boolean. `undo(gameKey)` returns true and re-renders. An unknown key returns false.
 - `register(gameKey, { canUndo, undo })` is how a game plugs in. Each change dispatches the document event **`tally:undo-change`** with `detail: { game, canUndo }`.
-- `gameKey` is `game.type`: `catan`, `flip7`, `carcassonne`, `nertz`, `rummikub`, `7wonders`, `hearts`, `ohhell`, `qwirkle`, `spoons`, `aeonsend`, `backgammon`, `tickettoride`, and `other` for Custom.
+- `gameKey` is `game.type`: `catan`, `flip7`, `carcassonne`, `nertz`, `rummikub`, `7wonders`, `hearts`, `ohhell`, `qwirkle`, `spoons`, `aeonsend`, `backgammon`, `tickettoride`, `terraformingmars`, and `other` for Custom.
 
 ### 1.2 Bottom nav: one structure, skinned per game
 

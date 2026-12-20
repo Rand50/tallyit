@@ -8,8 +8,8 @@ const chromePath = require('./chrome_path');
 const PORT = +(process.env.PORT || 54438);
 const ROOT = process.env.ROOT || path.join(__dirname, '..');
 const MOCK = ['mock-social.js', 'mock-admin.js', 'mock-v38.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
-const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'other'];
-const NAMES = { flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan', ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle', spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride', other: 'Custom game' };
+const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'other'];
+const NAMES = { flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan', ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle', spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride', terraformingmars: 'Terraforming Mars', other: 'Custom game' };
 const VPS = [
   { n: 'phone402', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34 },
   { n: 'phone402i0', w: 402, h: 874, s: 3, m: true, top: 0, bottom: 0 },
@@ -52,7 +52,7 @@ const start = async (P, g) => { await P.evaluate((g) => { try { window.ScoreTrac
   const names = () => [...document.querySelectorAll('#player-chips .player-chip')].map((c) => c.textContent);
   const add = (nm) => { if (names().some((t) => t.includes(nm))) return; const i = document.getElementById('new-player-name'); if (i) { i.value = nm; window.addPlayer(); } };
   for (const nm of (g === 'backgammon' ? ['Audrey'] : ['Audrey', 'Kit'])) add(nm);
-  const max = g === 'backgammon' ? 2 : g === 'aeonsend' ? 4 : g === 'tickettoride' ? 5 : 99;
+  const max = g === 'backgammon' ? 2 : g === 'aeonsend' ? 4 : g === 'tickettoride' || g === 'terraformingmars' ? 5 : 99;
   const boxes = () => [...document.querySelectorAll('#player-chips input[type=checkbox]')];
   while (boxes().filter((b) => b.checked).length + (document.getElementById('chip-self') ? 1 : 0) > max) {
     const extra = boxes().filter((b) => b.checked).pop(); if (!extra) break;
@@ -79,8 +79,8 @@ function chipInfo() {
   return { exists: true, vis, game: c.dataset.game, screen: scr, r: [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 10) / 10), right: r.right, bottom: r.bottom, aRight: ar && ar.right, aTop: ar && ar.top,
     label: c.getAttribute('aria-label'), open: c.classList.contains('is-open'), labW: lab ? Math.round(lab.getBoundingClientRect().width) : 0, labTr: lab ? getComputedStyle(lab).transitionDuration : '',
     bg: cs.backgroundColor, ink: cs.color, icon: ic ? getComputedStyle(ic).color : '', crInk: cr(cs.color, cs.backgroundColor), crIcon: ic ? cr(getComputedStyle(ic).color, cs.backgroundColor) : 0,
-    page: ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor), border: cs.borderTopColor,
-    crPage: (() => { const table = ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor); return Math.max(cr(cs.backgroundColor, table), cr(cs.borderTopColor, table), ic ? cr(getComputedStyle(ic).color, table) : 0); })(),
+    page: ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', terraformingmars: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor), border: cs.borderTopColor,
+    crPage: (() => { const table = ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', terraformingmars: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor); return Math.max(cr(cs.backgroundColor, table), cr(cs.borderTopColor, table), ic ? cr(getComputedStyle(ic).color, table) : 0); })(),
     anim: cs.animationName, hscroll: document.documentElement.scrollWidth > innerWidth || document.body.scrollWidth > innerWidth };
 }
 // raw: every visible interactive element (not the chip, not inside it) whose rect intersects the chip by > 1px both ways, pinned or not
@@ -154,7 +154,7 @@ let server;
           if (st === 'expanded' && ci.labW < 40) bad.label.push(tag + ' expanded label w' + ci.labW);
           if (Math.abs(ci.right - ci.aRight) > 1 || Math.abs(ci.aTop - ci.bottom - 8) > 1) bad.anchor.push(`${tag} ${st} right ${ci.right}/${ci.aRight} gap ${Math.round((ci.aTop - ci.bottom) * 10) / 10}`);
           if (ci.crIcon < 3 || ci.crInk < 4.5) bad.theme.push(`${tag} icon ${ci.crIcon} ink ${ci.crInk}`);
-          if (['aeonsend', 'backgammon', 'tickettoride', 'nertz'].includes(g) && ci.crPage < 3) bad.table.push(`${tag} chip vs table ${ci.crPage} bg ${ci.bg} border ${ci.border} page ${ci.page}`);
+          if (['aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'nertz'].includes(g) && ci.crPage < 3) bad.table.push(`${tag} chip vs table ${ci.crPage} bg ${ci.bg} border ${ci.border} page ${ci.page}`);
           if (ci.hscroll) bad.hscroll.push(tag + ' ' + st);
           // scroll end: nothing at all under the button, strict (raw rects + overlapScan)
           const end = await P.evaluate(L.overlapScan, { atBottom: true }); const ec = end.pairs.concat(end.covered).filter((s) => s.includes('tt-fb-chip')); if (ec.length) bad.endScan.push(tag + ' ' + st + ': ' + ec.join('; '));
@@ -170,11 +170,11 @@ let server;
         if (!th.bg || !th.ic) bad.theme.push(`${tag} not the ${g} palette ${JSON.stringify(th)}`);
       }
     }
-    check(`${vp.n}: the button shows on all 14 games' Setup and score screens, keyed to the game`, bad.vis.length === 0, bad.vis);
+    check(`${vp.n}: the button shows on all 15 games' Setup and score screens, keyed to the game`, bad.vis.length === 0, bad.vis);
     check(`${vp.n}: 44x44 or larger, accessible name "Send feedback", collapsed = icon only (44 wide), expanded = icon + "Feedback"`, bad.size.length === 0 && bad.label.length === 0, bad.size.concat(bad.label));
     check(`${vp.n}: right edge flush with the dock tray / Ready bar, 8px above it`, bad.anchor.length === 0, bad.anchor);
     check(`${vp.n}: per-game palette (surface + accent from the game's Log-sheet tokens); icon >= 3:1, label >= 4.5:1`, bad.theme.length === 0, bad.theme);
-    check(`${vp.n}: dark tabletop chips (Aeon's End, Backgammon, Ticket to Ride, Nertz) stay >= 3:1 against the table`, bad.table.length === 0, bad.table);
+    check(`${vp.n}: dark tabletop chips (Aeon's End, Backgammon, Ticket to Ride, Terraforming Mars, Nertz) stay >= 3:1 against the table`, bad.table.length === 0, bad.table);
     check(`${vp.n}: no sideways scroll on any Setup or score screen with the button`, bad.hscroll.length === 0, bad.hscroll);
     check(`${vp.n}: at rest at the top, expanded and collapsed: the button covers no control (raw rects); where one would sit under it, it has stepped aside (hidden, not tappable)`, bad.restScan.length === 0 && bad.restHits.length === 0, bad.restScan.concat(bad.restHits));
     check(`${vp.n}: at scroll end, expanded and collapsed: no interactive element intersects the button (raw rects) and overlapScan is clean`, bad.endHits.length === 0 && bad.endScan.length === 0, bad.endHits.concat(bad.endScan));

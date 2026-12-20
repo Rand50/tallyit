@@ -794,3 +794,68 @@
 #setup-screen.setup-theme-tickettoride .ttr-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
 #setup-screen.setup-theme-tickettoride .ttr-setup-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
 #setup-screen.setup-theme-tickettoride .ttr-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
+
+/* 14. TERRAFORMING MARS — Tharsis Tabletop Ledger */
+#setup-screen.setup-theme-terraformingmars {
+  --st-bg: #1a100c;
+  --st-bg-image: linear-gradient(180deg, #2a1810 0%, #120b08 100%);
+  --st-card: #24160f;
+  --st-card-border: rgba(244, 239, 230, 0.45);
+  --st-surface: #2a1a12;
+  --st-surface-border: rgba(216, 196, 168, 0.4);
+  --st-text: #f7f1e6;
+  --st-muted: #d8c4a8;
+  --st-accent: #c45a28;
+  --st-accent-soft: rgba(196, 90, 40, 0.18);
+  --st-accent-border: rgba(224, 177, 90, 0.55);
+  --st-cta-bg: #c45a28;
+  --st-cta-text: #fff6ea;
+  --st-cta-shadow: 0 4px 0 #7a3414;
+  --st-sticky-bg: #1a100c;
+  --st-input-bg: #140c09;
+  --st-input-text: #f7f1e6;
+  --st-input-placeholder: #b8a48a;
+  --st-chip-bg: #2a1a12;
+  --st-chip-text: #f7f1e6;
+  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-terraformingmars .v21-setup-head { gap: 6px; }
+#setup-screen.setup-theme-terraformingmars .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
+#setup-screen.setup-theme-terraformingmars { padding-bottom: 28px; }
+#setup-screen.setup-theme-terraformingmars #tm-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-terraformingmars #tm-setup[hidden] { display: none; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-maps { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-map {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-terraformingmars .tm-setup-map.is-on {
+  background: var(--st-accent);
+  color: #fff6ea;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-terraformingmars .tm-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-terraformingmars .tm-setup-row { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 8px 0; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-name { font-size: 16px; font-weight: 600; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cubes { display: flex; flex-wrap: nowrap; gap: 6px; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-red { background: #d23a32; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-blue { background: #2f6fd0; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-green { background: #2f9a4a; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-yellow { background: #e0b42a; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-black { background: #2a2a2c; }
+#setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-on { border-color: #f7f1e6; }

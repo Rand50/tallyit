@@ -93,7 +93,11 @@
       tickettoride: 'tickettoride',
       'ticket to ride': 'tickettoride',
       'ticket-to-ride': 'tickettoride',
-      ticket_to_ride: 'tickettoride'
+      ticket_to_ride: 'tickettoride',
+      terraformingmars: 'terraformingmars',
+      'terraforming mars': 'terraformingmars',
+      'terraforming-mars': 'terraformingmars',
+      terraforming_mars: 'terraformingmars'
     };
     return aliases[k] || k;
   }
@@ -370,6 +374,19 @@
         defaultValue: true,
         hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
         diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      }
+    ],
+
+    terraformingmars: [
+      {
+        key: 'map', label: 'Map', type: 'choice',
+        defaultValue: 'tharsis', options: [
+          { value: 'tharsis', label: 'Tharsis' },
+          { value: 'hellas', label: 'Hellas' },
+          { value: 'elysium', label: 'Elysium' }
+        ],
+        hint: 'The map sets the five Milestone names and five Award names.',
+        diff: (v) => `Map: ${v === 'hellas' ? 'Hellas' : v === 'elysium' ? 'Elysium' : 'Tharsis'}.`
       }
     ],
 

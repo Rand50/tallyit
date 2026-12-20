@@ -50,6 +50,10 @@
     'ticket to ride': 'tickettoride',
     'ticket-to-ride': 'tickettoride',
     'ticket_to_ride': 'tickettoride',
+    'terraformingmars': 'terraformingmars',
+    'terraforming mars': 'terraformingmars',
+    'terraforming-mars': 'terraformingmars',
+    'terraforming_mars': 'terraformingmars',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -739,6 +743,39 @@
     // -----------------------------------------------------------------------
     // 9e. TICKET TO RIDE
     // -----------------------------------------------------------------------
+    terraformingmars: [
+      {
+        key: 'tharsis',
+        versionLabel: 'Tharsis',
+        name: 'Tharsis',
+        tagline: 'Terraformer, Mayor, Gardener, Builder, Planner. Landlord through Miner.',
+        isDefault: true,
+        aliases: ['Tharsis', 'Base'],
+        differences: ['1-5 players.', 'Solo starts TR 14; 2-5 players start TR 20.', 'Up to 3 Milestones and 3 Awards.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: { map: 'tharsis' }, notes: 'Highest VP wins. M€ breaks VP ties.' }
+      },
+      {
+        key: 'hellas',
+        versionLabel: 'Hellas',
+        name: 'Hellas',
+        tagline: 'Diversifier through Rim Settler. Cultivator through Contractor.',
+        isDefault: false,
+        aliases: ['Hellas'],
+        differences: ['Hellas Milestone and Award names.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: { map: 'hellas' }, notes: 'Highest VP wins. M€ breaks VP ties.' }
+      },
+      {
+        key: 'elysium',
+        versionLabel: 'Elysium',
+        name: 'Elysium',
+        tagline: 'Generalist through Legend. Celebrity through Benefactor.',
+        isDefault: false,
+        aliases: ['Elysium'],
+        differences: ['Elysium Milestone and Award names.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: { map: 'elysium' }, notes: 'Highest VP wins. M€ breaks VP ties.' }
+      }
+    ],
+
     tickettoride: [
       {
         key: 'usa_classic',

@@ -47,6 +47,7 @@
     aeonsend:    "Aeon's End",
     backgammon:  'Backgammon',
     tickettoride:'Ticket to Ride',
+    terraformingmars:'Terraforming Mars',
     other:       'Custom'
   };
 
