@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v42-feedback-2026-12-20'
+BUILD = 'v42.1-delete-fix-2026-12-20'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -222,7 +222,7 @@ for _id in ['v21-choose-header', 'v21-setup-header', 'v21-setup-game-name', 'btn
             'btn-v21-end-save', 'btn-v21-end-cancel']:  # v28 (UI-009 A): Log sheet is two buttons, Log game and Keep playing
     assert sum(b.count('id="%s"' % _id) for b in v21.values()) == 1, 'v21 markup missing: ' + _id
 _resume = re.sub(r'^<!--.*?-->\s*', '', (V/'v21_resume_card.html').read_text(), flags=re.S).strip()
-assert _resume.startswith('<button id="btn-resume-game"') and 'id="home-resume-meta"' in _resume
+assert 'id="btn-resume-game"' in _resume and 'id="home-resume-meta"' in _resume and 'id="btn-resume-discard"' in _resume
 assert v21['ACTIVE_GAMES'].count('<div id="v21-active-games-list"') == 1
 v21['ACTIVE_GAMES'] = v21['ACTIVE_GAMES'].replace('<div id="v21-active-games-list"', _resume + '\n  <div id="v21-active-games-list"', 1)
 v21_sessions = (V/'multi_session.js').read_text(); assert 'global.TallyItSessions' in v21_sessions
