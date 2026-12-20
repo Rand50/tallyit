@@ -1,5 +1,5 @@
 /* ==========================================================================
-   TallyIt v25 - Spoons UI (window.SpoonsUI). Kitchen Table Linen.
+   TallyIt v44 - Spoons UI (window.SpoonsUI). Smoked Walnut & Hammered Copper.
    Renders #sp-shell (spoons_markup.html) from window.TallyItSpoons (spoons_scoring.js, loaded first).
 
    UI CONTRACT (what this file reads / calls on window.TallyItSpoons)
@@ -12,7 +12,7 @@
        winnerId: 'pN' | null,                 // set as soon as one player is left
        isGameOver: boolean,
        canUndo: boolean }
-   knockOut(playerId)   card tap: that player is out for the current round (throws if already out / game over)
+   knockOut(playerId)   Missed Spoon: that player is out for the current round (throws if already out / game over)
    undo()               reverses the last knock-out (throws when nothing to undo)
    finishAndSave({save?}) -> Promise<record>   builds the standard record, hands it to opts.save or window.TallyItSaveGame,
                                               clears the active game; throws unless exactly one player remains
@@ -31,18 +31,53 @@
   var historyOpen = false;
   var msgTimer = null;
   var lastOutId = null;
+  var SPOON_SRC = 'assets/spoons/spoons_silver_spoon.webp';
 
   function api() { return global.TallyItSpoons || null; }
   function $(id) { return doc.getElementById(id); }
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function icon(id, cls) {
-    var s = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('class', 'sp-ico' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true');
-    var u = doc.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.appendChild(u); return s;
-  }
-  function initial(name) { var m = String(name || '').trim().match(/[A-Za-z0-9]/); return m ? m[0] : '?'; }
-  function ordinal(n) { var v = n % 100; if (v >= 11 && v <= 13) return n + 'th'; return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); }
   function visible() { var s = $('sp-shell'); return !!(s && s.offsetParent !== null); }
+  function titleFor(round, over) { return over ? 'SPOONS · ROUND ' + round + ' · FINAL' : 'SPOONS · ROUND ' + round; }
+
+  function spoonImg(cls) {
+    var img = doc.createElement('img');
+    img.className = cls || 'sp-asset-spoon';
+    img.src = SPOON_SRC;
+    img.alt = '';
+    img.width = 140;
+    img.height = 640;
+    img.decoding = 'async';
+    img.draggable = false;
+    img.setAttribute('aria-hidden', 'true');
+    return img;
+  }
+
+  function fanAngles(n) {
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    var spread = Math.min(26, 8 + n * 4);
+    var start = -spread;
+    var step = (2 * spread) / (n - 1);
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(start + i * step);
+    return out;
+  }
+
+  function renderFan(count) {
+    var fan = $('sp-fan');
+    if (!fan) return;
+    fan.textContent = '';
+    var shown = Math.max(0, count | 0);
+    var draw = Math.min(shown, 8);
+    fan.setAttribute('data-count', String(draw));
+    var angles = fanAngles(draw);
+    for (var i = 0; i < draw; i++) {
+      var img = spoonImg('sp-fan-spoon');
+      var x = draw === 1 ? 0 : ((i / (draw - 1)) - 0.5) * Math.min(108, 28 + draw * 16);
+      img.setAttribute('style', '--sp-rot:' + angles[i] + 'deg;--sp-x:' + x + 'px');
+      fan.appendChild(img);
+    }
+  }
 
   function showMsg(text) {
     var m = $('sp-msg'); if (!m) return;
@@ -55,12 +90,15 @@
   function renderEmpty() {
     var list = $('sp-list'); if (!list) return;
     list.textContent = '';
-    var e = el('div', 'sp-h-empty', 'No Spoons game in progress. Start one from Play.');
-    list.appendChild(e);
-    $('sp-round').textContent = 'Round 1';
-    $('sp-winner').hidden = true; $('sp-prompt').hidden = false;
+    list.appendChild(el('div', 'sp-h-empty', 'No Spoons game in progress. Start one from Play.'));
+    if ($('sp-round')) $('sp-round').textContent = 'SPOONS · ROUND 1';
+    if ($('sp-center-label')) $('sp-center-label').textContent = 'Spoons in Center';
+    renderFan(0);
+    if ($('sp-winner')) $('sp-winner').hidden = true;
+    if ($('sp-prompt')) $('sp-prompt').hidden = true;
     var fin0 = $('sp-btn-finish'); if (fin0) fin0.disabled = true;
-    $('sp-history-list').textContent = ''; $('sp-history-count').textContent = '0 rounds';
+    if ($('sp-history-list')) $('sp-history-list').textContent = '';
+    if ($('sp-history-count')) $('sp-history-count').textContent = '0 rounds';
   }
 
   function render() {
@@ -70,51 +108,79 @@
     var byId = {}; st.players.forEach(function (p) { byId[p.id] = p; });
     var left = st.players.filter(function (p) { return p.outRound == null; }).length;
     var winner = st.winnerId ? byId[st.winnerId] : null;
+    var center = Math.max(0, left - 1);
 
-    $('sp-round').textContent = st.isGameOver ? 'Round ' + st.round + ' - Final' : 'Round ' + st.round;
-    $('sp-prompt').hidden = !!st.isGameOver;
-    $('sp-q').textContent = 'Who missed the spoon?';
-    $('sp-hint').textContent = left + ' of ' + st.players.length + ' still in. Tap a player to knock them out.';
-    var wb = $('sp-winner'); wb.hidden = !st.isGameOver;
-    if (st.isGameOver && winner) {
-      $('sp-win-name').textContent = winner.name + ' wins';
-      $('sp-win-sub').textContent = 'Won after ' + st.history.length + (st.history.length === 1 ? ' round' : ' rounds') + '. Save the game to add it to History.';
+    if ($('sp-round')) $('sp-round').textContent = titleFor(st.round, st.isGameOver);
+    if ($('sp-prompt')) $('sp-prompt').hidden = true;
+    if ($('sp-q')) $('sp-q').textContent = 'Who missed the spoon?';
+    if ($('sp-hint')) $('sp-hint').textContent = left + ' of ' + st.players.length + ' still in. Tap Missed Spoon to knock them out.';
+
+    var label = $('sp-center-label');
+    if (label) {
+      if (st.isGameOver && winner) label.textContent = winner.name + ' wins';
+      else label.textContent = center + (center === 1 ? ' Spoon in Center' : ' Spoons in Center');
+    }
+    renderFan(st.isGameOver ? 0 : center);
+
+    var wb = $('sp-winner');
+    if (wb) {
+      wb.hidden = !st.isGameOver;
+      if (st.isGameOver && winner) {
+        $('sp-win-name').textContent = winner.name + ' wins';
+        $('sp-win-sub').textContent = 'Won after ' + st.history.length + (st.history.length === 1 ? ' round' : ' rounds') + '. Save the game to add it to History.';
+      }
     }
 
     var list = $('sp-list'); list.textContent = '';
-    st.players.forEach(function (p) {
-      var out = p.outRound != null, isWin = !!(winner && winner.id === p.id);
-      var card = el('button', 'sp-card' + (out ? ' is-out' : '') + (isWin ? ' is-winner' : '') + (st.isGameOver ? ' is-final' : '') + (lastOutId === p.id ? ' is-just-out' : ''));
-      card.type = 'button'; card.setAttribute('role', 'listitem'); card.dataset.id = p.id;
-      var locked = out || st.isGameOver;
-      card.disabled = locked;
-      card.setAttribute('aria-label', out ? p.name + ', out in round ' + p.outRound : (isWin ? p.name + ', winner' : 'Knock out ' + p.name));
-      card.appendChild(el('span', 'sp-seat', initial(p.name)));
-      var body = el('span', 'sp-card-body');
-      body.appendChild(el('span', 'sp-name', p.name));
-      if (out) body.appendChild(el('span', 'sp-sub', 'Finished ' + ordinal(p.place)));
-      else if (isWin) body.appendChild(el('span', 'sp-sub', 'Winner'));
-      else body.appendChild(el('span', 'sp-sub', 'Still in'));
-      card.appendChild(body);
-      if (out) card.appendChild(el('span', 'sp-out-pill', 'Out in round ' + p.outRound));
-      else { var tag = el('span', 'sp-tag'); tag.appendChild(icon('sp-ico-spoon')); card.appendChild(tag); }
-      if (!locked) card.addEventListener('click', function () { knockOut(p.id); });
-      list.appendChild(card);
+    var active = [];
+    var out = [];
+    st.players.forEach(function (p) { (p.outRound == null ? active : out).push(p); });
+    out.sort(function (a, b) { return a.outRound - b.outRound; });
+
+    active.forEach(function (p) {
+      var isWin = !!(winner && winner.id === p.id);
+      var row = el('div', 'sp-row' + (isWin ? ' is-winner' : '') + (lastOutId === p.id ? ' is-just-out' : ''));
+      row.setAttribute('role', 'listitem');
+      row.dataset.id = p.id;
+      row.appendChild(el('span', 'sp-name', p.name));
+      var tok = el('span', 'sp-row-spoon');
+      tok.appendChild(spoonImg('sp-asset-spoon'));
+      row.appendChild(tok);
+      if (!st.isGameOver) {
+        var btn = el('button', 'sp-missed', 'Missed Spoon');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Missed Spoon: ' + p.name);
+        btn.addEventListener('click', function () { knockOut(p.id); });
+        row.appendChild(btn);
+      } else {
+        row.appendChild(el('span', 'sp-win-kicker', isWin ? 'Winner' : ''));
+      }
+      list.appendChild(row);
+    });
+    out.forEach(function (p) {
+      var row = el('div', 'sp-row is-out' + (lastOutId === p.id ? ' is-just-out' : ''));
+      row.setAttribute('role', 'listitem');
+      row.dataset.id = p.id;
+      row.appendChild(el('span', 'sp-out-label', p.name + ' — Out (Rd ' + p.outRound + ')'));
+      list.appendChild(row);
     });
     lastOutId = null;
 
     var fin = $('sp-btn-finish');
     if (fin) fin.disabled = !st.isGameOver;
 
-    var hl = $('sp-history-list'); hl.textContent = '';
-    $('sp-history-count').textContent = st.history.length + (st.history.length === 1 ? ' round' : ' rounds');
-    if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
-    st.history.slice().reverse().forEach(function (h) {
-      var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
-      li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
-      var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
-      li.appendChild(w); hl.appendChild(li);
-    });
+    var hl = $('sp-history-list');
+    if (hl) {
+      hl.textContent = '';
+      if ($('sp-history-count')) $('sp-history-count').textContent = st.history.length + (st.history.length === 1 ? ' round' : ' rounds');
+      if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
+      st.history.slice().reverse().forEach(function (h) {
+        var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
+        li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
+        var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
+        li.appendChild(w); hl.appendChild(li);
+      });
+    }
     var hs = $('sp-history'), hb = $('sp-btn-history');
     if (hs) hs.hidden = !historyOpen;
     if (hb) hb.setAttribute('aria-expanded', String(historyOpen));
@@ -125,7 +191,6 @@
     try { lastOutId = id; A.knockOut(id); showMsg(''); }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
-  // Single undo path for both legacy buttons and the dock. One call reverses one knock-out.
   function undo() {
     var A = api(); if (!A) return false;
     var before = A.getState();

@@ -91,14 +91,13 @@ body.theme-qwirkle .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 255, 
 body.theme-qwirkle .v26-hist-foot .v26-hist-btn-ghost { color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
 
 body.theme-spoons .v26-hist-sheet {
-  --v26-bg: #fbf3e4; --v26-bg2: #fff9ee; --v26-surface: #fff9ee; --v26-surface2: #f3e6cf; --v26-text: #4a2c14; --v26-muted: #7a5a3e;
-  --v26-border: rgba(110, 69, 32, 0.2); --v26-accent: #b6322c; --v26-accent-ink: #ffffff; --v26-win: #b57d43; --v26-win-soft: rgba(214, 164, 104, 0.18);
-  --v26-neg: #b6322c; --v26-bar: #8f5c2c; --v26-input: #ffffff;
+  --v26-bg: #140c09; --v26-bg2: #1a100c; --v26-surface: #24160f; --v26-surface2: #2a1a12; --v26-text: #f4efe6; --v26-muted: #cbbba6;
+  --v26-border: rgba(196, 120, 58, 0.35); --v26-accent: #c4783a; --v26-accent-ink: #1a100c; --v26-win: #e0a060; --v26-win-soft: rgba(196, 120, 58, 0.18);
+  --v26-neg: #e8a090; --v26-bar: #120b08; --v26-input: #120b08;
 }
-body.theme-spoons .v26-hist-sheet { background-image: linear-gradient(90deg, rgba(182, 50, 44, 0.05) 50%, transparent 50%), linear-gradient(rgba(182, 50, 44, 0.05) 50%, transparent 50%); background-size: 24px 24px; }
-body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #fff9ee; }
-body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 249, 238, 0.1); border-color: rgba(255, 249, 238, 0.25); color: #fff9ee; }
-body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #fff9ee; border-color: rgba(255, 249, 238, 0.35); }
+body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #f4efe6; }
+body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(244, 239, 230, 0.1); border-color: rgba(196, 120, 58, 0.4); color: #f4efe6; }
+body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #f4efe6; border-color: rgba(196, 120, 58, 0.45); }
 
 body.theme-backgammon .v26-hist-sheet {
   --v26-bg: #2a1810; --v26-bg2: #3a2418; --v26-surface: #f4e6c8; --v26-surface2: #e7d3a8; --v26-text: #3a2414; --v26-muted: #6a4a30;

@@ -32,7 +32,7 @@
     hearts: ['Hearts', '#fcf9f3', '#1f1c18', '#5c554c', 'rgba(79,74,68,.2)', '#ffffff', '#9a1b22', '#ffffff', SERIF],
     ohhell: ['Oh Hell', '#fcf9f3', '#1f1c18', '#555a53', 'rgba(62,77,68,.2)', '#ffffff', '#115539', '#ffffff', SERIF],
     qwirkle: ['Qwirkle', '#ffffff', '#0e1a3a', '#5b6480', 'rgba(14,26,58,.14)', '#ffffff', '#7b4fd6', '#ffffff', SYS],
-    spoons: ['Spoons', '#fff9ee', '#4a2c14', '#7a5a3e', 'rgba(110,69,32,.2)', '#ffffff', '#b6322c', '#ffffff', SERIF],
+    spoons: ['Spoons', '#1a100c', '#f4efe6', '#cbbba6', 'rgba(196,120,58,.4)', '#120b08', '#c4783a', '#1a100c', SYS],
     aeonsend: ["Aeon's End", '#241e18', '#f3e9da', '#c9b9a2', '#c9b9a2', '#1b1713', '#ffc45c', '#1d1206', CINZEL],
     backgammon: ['Backgammon', '#3b2216', '#f6ead4', '#d8c4a4', '#c4a15a', '#2a1810', '#c4a15a', '#2a1810', PALATINO],
     tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],

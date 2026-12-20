@@ -1,9 +1,8 @@
-<!-- TallyIt v25 — Spoons: Kitchen Table Linen (#sp-shell). Driven by spoons.js (window.SpoonsUI) over window.TallyItSpoons. -->
+<!-- TallyIt v44 — Spoons: Smoked Walnut & Hammered Copper (#sp-shell). Driven by spoons.js (window.SpoonsUI) over window.TallyItSpoons. -->
 <div id="sp-shell" class="sp-shell" aria-label="Spoons">
+  <img class="sp-backdrop" src="assets/spoons/spoons_backdrop.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
   <svg class="sp-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="sp-wood-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0c68f"/><stop offset=".45" stop-color="#d49a5c"/><stop offset="1" stop-color="#a8703a"/></linearGradient>
-      <linearGradient id="sp-cup-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8703a"/><stop offset="1" stop-color="#e2b076"/></linearGradient>
       <symbol id="sp-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
       <symbol id="sp-ico-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
       <symbol id="sp-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
@@ -14,7 +13,7 @@
     </defs>
   </svg>
 
-  <!-- Oak header bar: Back to Play, Undo, End -->
+  <!-- Safe-area spacer: Play / End stay in the DOM (hidden while the dock is on). -->
   <div class="sp-topbar">
     <div class="sp-topbar-in">
       <button type="button" id="sp-btn-home" class="sp-top-btn" onclick="showView('new')" aria-label="Back to Play">
@@ -30,34 +29,34 @@
 
   <div class="sp-wrap">
     <header class="sp-head">
-      <svg class="sp-hero-spoon" viewBox="0 0 80 150" aria-hidden="true" focusable="false">
-        <g transform="rotate(32 40 75)">
-          <path d="M33 62c1 24-1 48-3 68-1 10 2 16 10 16s11-6 10-16c-2-20-4-44-3-68z" fill="url(#sp-wood-g)" stroke="#7c4d22" stroke-width="2.4" stroke-linejoin="round"/>
-          <ellipse cx="40" cy="36" rx="22" ry="31" fill="url(#sp-wood-g)" stroke="#7c4d22" stroke-width="2.4"/>
-          <ellipse cx="40" cy="37" rx="15" ry="23.5" fill="url(#sp-cup-g)" stroke="#7c4d22" stroke-opacity=".5" stroke-width="1.6"/>
-          <path d="M33 26c-3 7-3 17 0 25" stroke="#fff3d8" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-        </g>
-      </svg>
-      <h1 class="sp-title">Spoons</h1>
-      <div class="sp-rule" aria-hidden="true"><span></span><i></i><span></span></div>
-      <div class="sp-round-pill" id="sp-round" aria-live="polite">Round 1</div>
+      <h1 class="sp-title" id="sp-round" aria-live="polite">SPOONS · ROUND 1</h1>
     </header>
 
-    <section class="sp-prompt" id="sp-prompt" aria-live="polite">
-      <h2 class="sp-q" id="sp-q">Who missed the spoon?</h2>
-      <p class="sp-hint" id="sp-hint">Tap a player to knock them out of this round.</p>
+    <section class="sp-tray" aria-label="Spoons in the center">
+      <div class="sp-tray-inner">
+        <p class="sp-center-label" id="sp-center-label">3 Spoons in Center</p>
+        <div class="sp-tableau">
+          <img class="sp-cards" id="sp-cards" src="assets/spoons/spoons_cards_5s.webp" alt="" width="640" height="306" decoding="async" draggable="false" aria-hidden="true">
+          <div class="sp-fan" id="sp-fan" aria-hidden="true"></div>
+        </div>
+        <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
+          <div class="sp-win-kicker">Last one holding a spoon</div>
+          <div class="sp-win-name" id="sp-win-name"></div>
+          <div class="sp-win-sub" id="sp-win-sub"></div>
+        </section>
+      </div>
     </section>
 
-    <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
-      <svg class="sp-win-ico" aria-hidden="true"><use href="#sp-ico-spoon"/></svg>
-      <div class="sp-win-kicker">Last one holding a spoon</div>
-      <div class="sp-win-name" id="sp-win-name"></div>
-      <div class="sp-win-sub" id="sp-win-sub"></div>
+    <section class="sp-prompt" id="sp-prompt" hidden aria-live="polite">
+      <h2 class="sp-q" id="sp-q">Who missed the spoon?</h2>
+      <p class="sp-hint" id="sp-hint">Tap Missed Spoon to knock a player out of this round.</p>
     </section>
 
     <div class="sp-msg" id="sp-msg" role="status" hidden></div>
 
-    <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+    <div class="sp-ledger">
+      <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+    </div>
 
     <div class="sp-actions">
       <button type="button" id="sp-btn-history" class="sp-pill-btn" onclick="window.SpoonsUI && SpoonsUI.toggleHistory()" aria-expanded="false" aria-controls="sp-history">

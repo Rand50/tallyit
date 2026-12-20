@@ -61,7 +61,7 @@ body.theme-carcassonne #v262-ctl { --v262-surf: #eedcb4; --v262-fg: #23160a; --v
 body.theme-seven-wonders #v262-ctl { --v262-surf: #f8f0df; --v262-fg: #382515; --v262-frame: rgba(110,76,42,0.52); --v262-acc: #9e4822; --v262-acc-ink: #fbf3e1; --v262-danger: #8e2a1c; }
 body.theme-rummikub #v262-ctl { --v262-surf: #faf6ec; --v262-fg: #0f1f3d; --v262-frame: #dfd5be; --v262-acc: #0b2f69; --v262-acc-ink: #faf6ec; --v262-danger: #b3261e; }
 body.theme-qwirkle #v262-ctl { --v262-surf: #ffffff; --v262-fg: #0e1a3a; --v262-frame: rgba(14,26,58,0.24); --v262-acc: #2457c5; --v262-acc-ink: #ffffff; --v262-danger: #b3261e; }
-body.theme-spoons #v262-ctl { --v262-surf: #fff9ee; --v262-fg: #4a2c14; --v262-frame: rgba(110,69,32,0.5); --v262-acc: #7a4a22; --v262-acc-ink: #fff9ee; --v262-danger: #a02a24; }
+body.theme-spoons #v262-ctl { --v262-surf: #1a100c; --v262-fg: #f4efe6; --v262-frame: #8a5a32; --v262-acc: #c4783a; --v262-acc-ink: #1a100c; --v262-danger: #e8a090; }
 
 /* the old per-game leave / finish / end buttons are replaced by the bar above (their ids and handlers stay in the DOM) */
 html.v262-ctl-on #oh-btn-home, html.v262-ctl-on #oh-btn-end, html.v262-ctl-on #ht-btn-home, html.v262-ctl-on #ht-btn-end,
