@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v43.1-ui-polish-2026-12-20">
+<meta name="score-tracker-build" content="v44-spoons-walnut-2026-12-20">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -7885,28 +7885,27 @@ body.theme-qwirkle .bottom-nav #nav-social { display: flex !important; }
 <style id="spoons-theme">
 
 body.theme-spoons {
-  --sp-cream: #fbf3e4;
-  --sp-cream-2: #fff9ee;
-  --sp-check: rgba(204, 96, 98, 0.20);
-  --sp-ink: #4a2c14;
-  --sp-ink-soft: #7a5a3e;
-  --sp-oak-1: #d6a468;
-  --sp-oak-2: #b57d43;
-  --sp-oak-3: #8f5c2c;
-  --sp-oak-edge: #6e4520;
-  --sp-barn: #b6322c;
-  --sp-barn-dark: #8c231f;
-  --sp-sage: #cfd8bd;
-  --sp-sage-ink: #5d6a4b;
-  --sp-green: #5f8a4f;
-  --sp-serif: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --sp-sans: "Nunito", "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: var(--sp-cream);
-  background-image:
-    linear-gradient(90deg, var(--sp-check) 50%, transparent 50%),
-    linear-gradient(var(--sp-check) 50%, transparent 50%);
-  background-size: 64px 64px;
-  color: var(--sp-ink);
+  --sp-walnut: #140c09;
+  --sp-espresso: #1a100c;
+  --sp-espresso-2: #24160f;
+  --sp-ivory: #f4efe6;
+  --sp-ivory-dim: #cbbba6;
+  --sp-muted: #8d7b68;
+  --sp-copper: #c4783a;
+  --sp-copper-hi: #e0a060;
+  --sp-copper-lo: #6e3418;
+  --sp-bronze: #8a5a32;
+  --sp-sans: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sp-oct: polygon(28px 0, calc(100% - 28px) 0, 100% 28px, 100% calc(100% - 28px), calc(100% - 28px) 100%, 28px 100%, 0 calc(100% - 28px), 0 28px);
+  --sp-oct-in: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% calc(100% - 20px), calc(100% - 20px) 100%, 20px 100%, 0 calc(100% - 20px), 0 20px);
+  --sp-chamfer: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  --sp-btn: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  background-color: var(--sp-walnut);
+  background-image: url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--sp-ivory);
   font-family: var(--sp-sans);
   overflow-x: hidden;
 }
@@ -7923,11 +7922,30 @@ body.theme-spoons #ht-shell,
 body.theme-spoons #oh-shell,
 body.theme-spoons #qw-shell { display: none !important; }
 
+body.theme-spoons #view-active {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+body.theme-spoons .sp-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: -1;
+}
+
 body.theme-spoons #sp-shell {
   display: block;
+  position: relative;
+  z-index: 1;
   width: 100%;
   margin: 0 auto;
-  padding: 0 0 calc(112px + var(--tt-sab));
+  padding: 0 0 calc(8px + var(--tt-fb-pad, 0px));
   box-sizing: border-box;
 }
 body.theme-spoons #sp-shell *,
@@ -7935,127 +7953,303 @@ body.theme-spoons #sp-shell *::before,
 body.theme-spoons #sp-shell *::after { box-sizing: border-box; }
 body.theme-spoons .sp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-
 body.theme-spoons .sp-ico { width: 20px; height: 20px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-
 
 
 body.theme-spoons .sp-topbar {
   position: relative;
   width: min(100vw, 560px); margin-left: calc(50% - min(100vw, 560px) / 2);
-  padding: calc(12px + var(--tt-sat-c)) 14px 10px; box-sizing: border-box;
+  padding: calc(12px + var(--tt-sat-c)) 14px 0; box-sizing: border-box;
   background: none; border: 0; box-shadow: none;
 }
-body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; }
+body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; min-height: 0; }
 body.theme-spoons .sp-top-actions { display: flex; align-items: center; gap: 8px; }
 body.theme-spoons .sp-top-btn {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 10px;
-  font: 700 0.95rem/1 var(--sp-sans); color: var(--sp-ink);
-  background: linear-gradient(180deg, #fffaf0, #f6ead2); border: 1.5px solid var(--sp-oak-edge); border-radius: 999px;
-  box-shadow: 0 2px 0 rgba(110, 69, 32, 0.55); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
+  font-size: 15px; font-weight: 700; color: var(--sp-ivory);
+  background: var(--sp-espresso-2); border: 1.5px solid var(--sp-copper); clip-path: var(--sp-btn);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
 }
-body.theme-spoons .sp-top-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 rgba(110, 69, 32, 0.55); }
+body.theme-spoons .sp-top-btn:active { transform: translateY(1px); }
 body.theme-spoons .sp-top-btn:disabled { opacity: 0.55; cursor: default; }
-body.theme-spoons .sp-top-btn-end { color: var(--sp-barn); border-color: var(--sp-barn-dark); }
+body.theme-spoons .sp-top-btn-end { color: #f0c9a0; }
 
+body.theme-spoons .sp-wrap { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 14px 0; }
 
-body.theme-spoons .sp-wrap { width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 16px 0; }
-
-body.theme-spoons .sp-head { position: relative; display: flex; flex-direction: column; align-items: center; padding: 14px 0 6px; min-height: 150px; }
-body.theme-spoons .sp-hero-spoon { position: absolute; left: 8px; overflow: visible; top: 4px; width: 74px; height: 140px; pointer-events: none; filter: drop-shadow(2px 4px 0 rgba(94, 56, 24, 0.18)); }
-body.theme-spoons .sp-title { margin: 0; font: 700 clamp(2.4rem, 11vw, 3.2rem)/1.05 var(--sp-serif); color: #8f5a2c; letter-spacing: 0.01em; text-shadow: 0 2px 0 rgba(255, 249, 238, 0.9); }
-body.theme-spoons .sp-rule { display: flex; align-items: center; gap: 8px; width: min(62%, 280px); margin: 8px 0 12px; }
-body.theme-spoons .sp-rule span { flex: 1; border-top: 1.5px dashed rgba(143, 90, 44, 0.55); }
-body.theme-spoons .sp-rule i { width: 7px; height: 7px; background: #a8703a; transform: rotate(45deg); }
-body.theme-spoons .sp-round-pill {
-  min-width: 128px; padding: 6px 22px; text-align: center; color: #fff; font: 800 1.15rem/1.2 var(--sp-sans);
-  background: linear-gradient(180deg, #74a15f, var(--sp-green)); border: 2px solid #3f6334; border-radius: 12px; box-shadow: 0 2px 0 #3f6334;
+body.theme-spoons .sp-head { display: flex; flex-direction: column; align-items: center; padding: 0 0 12px; }
+body.theme-spoons .sp-title {
+  margin: 0;
+  font-size: clamp(1.55rem, 7vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #f7f1e8;
 }
 
-body.theme-spoons .sp-prompt { text-align: center; padding: 14px 0 12px; }
-body.theme-spoons .sp-q { margin: 0; font: 800 clamp(1.35rem, 6vw, 1.7rem)/1.2 var(--sp-serif); color: var(--sp-barn); }
-body.theme-spoons .sp-hint { margin: 6px 0 0; font: 600 0.95rem/1.35 var(--sp-sans); color: var(--sp-ink-soft); }
 
-
-body.theme-spoons .sp-winner {
-  margin: 14px 0 12px; padding: 14px 16px 16px; text-align: center; border-radius: 18px;
-  background: linear-gradient(180deg, #fffaf0, #f7ebd1); border: 2px solid var(--sp-barn);
-  box-shadow: inset 0 0 0 3px #fff7e6, 0 0 0 2px rgba(182, 50, 44, 0.18), 0 8px 18px rgba(94, 56, 24, 0.2);
+body.theme-spoons .sp-tray {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 6px;
+  clip-path: var(--sp-oct);
+  background-color: #24160f;
+  background-image:
+    linear-gradient(180deg, rgba(255, 214, 160, 0.08), rgba(0, 0, 0, 0.35)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
 }
-body.theme-spoons .sp-winner[hidden] { display: none; }
-body.theme-spoons .sp-win-ico { width: 30px; height: 30px; fill: none; stroke: var(--sp-barn); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-body.theme-spoons .sp-win-kicker { margin-top: 2px; font: 700 0.78rem/1.2 var(--sp-sans); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-ink-soft); }
-body.theme-spoons .sp-win-name { margin-top: 4px; font: 800 clamp(1.7rem, 8vw, 2.2rem)/1.1 var(--sp-serif); color: var(--sp-barn); overflow-wrap: anywhere; }
-body.theme-spoons .sp-win-sub { margin-top: 4px; font: 600 0.92rem/1.3 var(--sp-sans); color: var(--sp-ink-soft); }
+body.theme-spoons .sp-tray-copper {
+  padding: 8px;
+  clip-path: var(--sp-oct-in);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 16% 18%, rgba(255, 220, 170, 0.42), transparent 40%),
+    radial-gradient(ellipse at 84% 78%, rgba(40, 16, 8, 0.45), transparent 48%),
+    linear-gradient(145deg, #e0a060 0%, #b86a34 22%, #6e3418 48%, #c48448 72%, #8a4a24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.55),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.55),
+    inset 1px 0 0 rgba(255, 210, 160, 0.22),
+    inset -1px 0 0 rgba(48, 20, 8, 0.35);
+}
+body.theme-spoons .sp-tray-inner {
+  position: relative;
+  min-height: clamp(188px, 50vw, 252px);
+  padding: 12px 12px 8px;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  background-color: #120c09;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 38%, rgba(0, 0, 0, 0.62)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 14px 28px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(196, 140, 84, 0.18);
+}
+body.theme-spoons .sp-center-label {
+  margin: 0 0 4px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--sp-ivory);
+}
+body.theme-spoons .sp-tableau {
+  position: relative;
+  height: clamp(150px, 42vw, 200px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+body.theme-spoons .sp-cards {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+body.theme-spoons .sp-cards-fan {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+body.theme-spoons .sp-pcard {
+  position: absolute;
+  left: var(--sp-card-x, 0px);
+  top: 0;
+  width: clamp(68px, 19vw, 86px);
+  height: auto;
+  z-index: var(--sp-card-z, 1);
+  transform: translateX(-50%) rotate(var(--sp-card-rot, 0deg));
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+}
+body.theme-spoons .sp-pcard-idx {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
+}
+body.theme-spoons .sp-fan {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+}
+body.theme-spoons .sp-fan-spoon {
+  position: absolute;
+  left: calc(50% + var(--sp-x, 0px));
+  bottom: 4px;
+  width: auto;
+  height: clamp(108px, 30vw, 148px);
+  transform-origin: 50% 86%;
+  transform: translateX(-50%) rotate(var(--sp-rot, 0deg));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
+}
+body.theme-spoons .sp-fan[data-count="5"] .sp-fan-spoon,
+body.theme-spoons .sp-fan[data-count="6"] .sp-fan-spoon { height: clamp(74px, 20vw, 108px); }
+body.theme-spoons .sp-fan[data-count="7"] .sp-fan-spoon,
+body.theme-spoons .sp-fan[data-count="8"] .sp-fan-spoon { height: clamp(64px, 18vw, 96px); }
+
+body.theme-spoons .sp-prompt { display: none; }
 body.theme-spoons .sp-prompt[hidden] { display: none; }
 
-body.theme-spoons .sp-msg { margin: 0 0 10px; padding: 9px 12px; border-radius: 12px; background: #fff3ef; border: 1.5px solid var(--sp-barn); color: var(--sp-barn-dark); font: 700 0.9rem/1.3 var(--sp-sans); text-align: center; }
+body.theme-spoons .sp-winner {
+  margin: 4px 8px 2px;
+  text-align: center;
+}
+body.theme-spoons .sp-winner[hidden] { display: none; }
+body.theme-spoons .sp-win-kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sp-ivory-dim); }
+body.theme-spoons .sp-win-name { margin-top: 4px; font-size: clamp(1.35rem, 6vw, 1.7rem); font-weight: 800; line-height: 1.15; color: var(--sp-copper-hi); overflow-wrap: anywhere; }
+body.theme-spoons .sp-win-sub { margin-top: 4px; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--sp-ivory-dim); }
+
+body.theme-spoons .sp-msg {
+  margin: 0 0 10px; padding: 9px 12px;
+  clip-path: var(--sp-chamfer);
+  background: #2a1610; border: 1.5px solid #c4783a;
+  color: #f0c9a0; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center;
+}
 body.theme-spoons .sp-msg[hidden] { display: none; }
 
 
-body.theme-spoons .sp-list { display: flex; flex-direction: column; gap: 12px; }
-body.theme-spoons .sp-card {
-  position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; padding: 12px 16px; margin: 0; text-align: left;
-  font: inherit; color: var(--sp-ink); cursor: pointer; -webkit-tap-highlight-color: transparent;
-  background: linear-gradient(180deg, var(--sp-cream-2), #f8eed9);
-  border: 2.5px solid #b07a43; border-radius: 18px;
-  box-shadow: inset 0 0 0 3px #fff7e6, 0 3px 0 #8a5a2b, 0 8px 14px rgba(94, 56, 24, 0.2);
-  transition: transform 0.12s ease, filter 0.2s ease, background-color 0.2s ease;
+body.theme-spoons .sp-ledger {
+  padding: 5px;
+  clip-path: var(--sp-chamfer);
+  background-color: #24160f;
+  background-image:
+    linear-gradient(180deg, rgba(255, 214, 160, 0.07), rgba(0, 0, 0, 0.32)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
 }
-body.theme-spoons .sp-card:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 0 0 3px #fff7e6, 0 1px 0 #8a5a2b, 0 4px 8px rgba(94, 56, 24, 0.2); }
-body.theme-spoons .sp-card:focus-visible { outline: 3px solid var(--sp-barn); outline-offset: 3px; }
-body.theme-spoons .sp-card:disabled { cursor: default; }
-body.theme-spoons .sp-seat {
-  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 40px; height: 40px; border-radius: 50%;
-  font: 800 1.1rem/1 var(--sp-serif); color: #fff8ea; background: linear-gradient(180deg, #c58a4c, #94602f); border: 2px solid var(--sp-oak-edge); text-transform: uppercase;
+body.theme-spoons .sp-ledger-copper {
+  padding: 6px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 14% 16%, rgba(255, 220, 170, 0.38), transparent 42%),
+    linear-gradient(145deg, #d4924e 0%, #a45a2c 28%, #6e3418 52%, #c47a3c 78%, #8a4520 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.5),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.5);
 }
-body.theme-spoons .sp-card-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-body.theme-spoons .sp-name { font: 800 1.35rem/1.15 var(--sp-serif); color: var(--sp-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-body.theme-spoons .sp-sub { font: 700 0.82rem/1.2 var(--sp-sans); color: var(--sp-green); }
-body.theme-spoons .sp-tag { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; font: 800 0.78rem/1 var(--sp-sans); color: var(--sp-oak-3); }
-body.theme-spoons .sp-tag .sp-ico { width: 24px; height: 24px; stroke: var(--sp-oak-3); }
-
-body.theme-spoons .sp-card.is-out { background: linear-gradient(180deg, #d9e1c8, var(--sp-sage)); border-color: #98a483; box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.45), 0 3px 0 #7d8968, 0 6px 10px rgba(60, 70, 40, 0.14); }
-body.theme-spoons .sp-card.is-out .sp-name { text-decoration: line-through; text-decoration-thickness: 2px; color: #6f7a5d; }
-body.theme-spoons .sp-card.is-out .sp-seat { background: linear-gradient(180deg, #a7b08f, #8a9474); border-color: #6f7a5d; }
-body.theme-spoons .sp-card.is-out .sp-sub { color: var(--sp-sage-ink); }
-body.theme-spoons .sp-out-pill { flex: 0 0 auto; padding: 6px 12px; border-radius: 999px; background: #7a5130; color: #fff8ea; font: 800 0.78rem/1 var(--sp-sans); letter-spacing: 0.02em; white-space: nowrap; }
-body.theme-spoons .sp-card.is-winner { border-color: var(--sp-barn); box-shadow: inset 0 0 0 3px #fff7e6, 0 0 0 3px rgba(182, 50, 44, 0.22), 0 3px 0 var(--sp-barn-dark), 0 8px 14px rgba(94, 56, 24, 0.2); }
-body.theme-spoons .sp-card.is-winner .sp-sub { color: var(--sp-barn); }
-body.theme-spoons .sp-card.is-final:not(.is-winner):not(.is-out) { opacity: 0.8; }
-body.theme-spoons .sp-card.is-just-out { animation: sp-drop 0.28s ease-out; }
-@keyframes sp-drop { from { transform: scale(1.025); } to { transform: scale(1); } }
-
-
-body.theme-spoons .sp-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
-body.theme-spoons .sp-pill-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 12px; margin: 0;
-  font: 800 0.95rem/1 var(--sp-sans); white-space: nowrap; color: var(--sp-ink); background: linear-gradient(180deg, #fffaf0, #f6ead2);
-  border: 2px solid #b07a43; border-radius: 999px; box-shadow: 0 2px 0 #8a5a2b; cursor: pointer; -webkit-tap-highlight-color: transparent;
+body.theme-spoons .sp-list {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 8px 6px;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  background: #14100c;
+  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.45);
 }
-body.theme-spoons .sp-pill-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 #8a5a2b; }
-body.theme-spoons .sp-pill-btn:disabled { opacity: 0.5; cursor: default; }
-body.theme-spoons .sp-pill-btn[aria-expanded="true"] { background: linear-gradient(180deg, #f6ead2, #ecdcb9); }
+body.theme-spoons .sp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 6px;
+  border-top: 1px solid rgba(196, 140, 84, 0.28);
+}
+body.theme-spoons .sp-row:first-child { border-top: 0; }
+body.theme-spoons .sp-name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--sp-ivory);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-spoons .sp-row-spoon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 76px;
+  height: 28px;
+}
+body.theme-spoons .sp-row-spoon img {
+  width: 20px;
+  height: 78px;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.55));
+}
+body.theme-spoons .sp-missed {
+  justify-self: end;
+  min-height: 44px;
+  min-width: 118px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f3e2cc;
+  background-color: #6a3418;
+  background-image:
+    radial-gradient(ellipse at 22% 18%, rgba(232, 176, 112, 0.28), transparent 48%),
+    linear-gradient(180deg, #8a4a24 0%, #5c2c14 100%);
+  border: 0;
+  clip-path: var(--sp-btn);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 186, 130, 0.42),
+    inset 0 -1px 0 rgba(28, 12, 6, 0.55),
+    inset 0 0 0 1px rgba(196, 132, 72, 0.55);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+body.theme-spoons .sp-missed:active { transform: translateY(1px); }
+body.theme-spoons .sp-missed:focus-visible { outline: 2px solid var(--sp-copper-hi); outline-offset: 2px; }
+body.theme-spoons .sp-row.is-out {
+  grid-template-columns: 1fr;
+  min-height: 44px;
+  background: rgba(0, 0, 0, 0.22);
+}
+body.theme-spoons .sp-out-label {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--sp-muted);
+}
+body.theme-spoons .sp-row.is-winner .sp-name { color: var(--sp-copper-hi); }
+body.theme-spoons .sp-row .sp-win-kicker { justify-self: end; }
+body.theme-spoons .sp-row.is-just-out { animation: sp-drop 0.28s ease-out; }
+@keyframes sp-drop { from { transform: scale(1.02); } to { transform: scale(1); } }
+body.theme-spoons .sp-h-empty { padding: 12px 8px; color: var(--sp-ivory-dim); font-size: 15px; font-weight: 600; text-align: center; }
 
-body.theme-spoons .sp-history { margin-top: 12px; padding: 12px 14px; border-radius: 16px; background: rgba(255, 250, 240, 0.96); border: 2px solid #b07a43; box-shadow: inset 0 0 0 3px #fff7e6; }
+
+body.theme-spoons .sp-actions,
+body.theme-spoons .sp-history,
+body.theme-spoons .sp-finish { display: none; }
 body.theme-spoons .sp-history[hidden] { display: none; }
-body.theme-spoons .sp-history-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font: 800 0.8rem/1.2 var(--sp-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--sp-ink-soft); }
-body.theme-spoons .sp-history-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
-body.theme-spoons .sp-h-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px dashed rgba(143, 90, 44, 0.4); font: 700 1rem/1.25 var(--sp-sans); }
-body.theme-spoons .sp-h-row:first-child { border-top: 0; }
-body.theme-spoons .sp-h-round { flex: 0 0 auto; min-width: 64px; padding: 4px 10px; border-radius: 8px; background: var(--sp-green); color: #fff; font: 800 0.78rem/1.2 var(--sp-sans); text-align: center; }
-body.theme-spoons .sp-h-who { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; color: var(--sp-ink); }
-body.theme-spoons .sp-h-who b { font-family: var(--sp-serif); }
-body.theme-spoons .sp-h-empty { padding: 6px 0; color: var(--sp-ink-soft); font: 600 0.95rem/1.35 var(--sp-sans); }
-
+body.theme-spoons .sp-pill-btn,
 body.theme-spoons .sp-finish {
-  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; margin: 14px 0 0; padding: 0 16px;
-  font: 800 1.2rem/1 var(--sp-sans); color: #fff; letter-spacing: 0.01em; cursor: pointer; -webkit-tap-highlight-color: transparent;
-  background: linear-gradient(180deg, #cc443c, var(--sp-barn)); border: 2px solid var(--sp-barn-dark); border-radius: 16px; box-shadow: 0 4px 0 var(--sp-barn-dark), 0 10px 16px rgba(140, 35, 31, 0.25);
+  min-height: 44px;
 }
-body.theme-spoons .sp-finish:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 var(--sp-barn-dark); }
-body.theme-spoons .sp-finish:disabled { background: linear-gradient(180deg, #e3d6c3, #d6c7b0); border-color: #b7a68c; color: #8b7a62; box-shadow: 0 3px 0 #b7a68c; cursor: default; }
-body.theme-spoons .sp-finish:focus-visible, body.theme-spoons .sp-pill-btn:focus-visible, body.theme-spoons .sp-top-btn:focus-visible { outline: 3px solid var(--sp-barn); outline-offset: 2px; }
+
+body.theme-spoons #v262-ctl {
+  --v262-surf: #1a100c;
+  --v262-fg: #f4efe6;
+  --v262-frame: #8a5a32;
+  --v262-acc: #c4783a;
+  --v262-acc-ink: #1a100c;
+  --v262-danger: #e8a090;
+}
+body.theme-spoons .bottom-nav {
+  --tt-nav-bg: #120b08;
+  --tt-nav-fg: #e8d8c0;
+  --tt-nav-line: #8a5a32;
+  --tt-nav-dot: #c4783a;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100c; }
 
 </style>
 
@@ -12937,33 +13131,32 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 
 
 #setup-screen.setup-theme-spoons {
-  --st-bg: #fbf3e4;
-  --st-bg-image:
-    linear-gradient(90deg, rgba(204, 96, 98, 0.20) 50%, transparent 50%),
-    linear-gradient(rgba(204, 96, 98, 0.20) 50%, transparent 50%);
-  --st-card: #fff9ee;
-  --st-card-border: rgba(176, 122, 67, 0.55);
-  --st-surface: #f8eed9;
-  --st-surface-border: rgba(176, 122, 67, 0.5);
-  --st-text: #4a2c14;
-  --st-muted: #7a5a3e;
-  --st-accent: #b6322c;
-  --st-accent-soft: rgba(182, 50, 44, 0.10);
-  --st-accent-border: rgba(182, 50, 44, 0.45);
-  --st-cta-bg: linear-gradient(180deg, #cc443c 0%, #b6322c 100%);
-  --st-cta-text: #ffffff;
-  --st-cta-shadow: 0 4px 0 #8c231f, 0 10px 16px rgba(140, 35, 31, 0.25);
-  --st-sticky-bg: rgba(251, 243, 228, 0.96);
-  --st-input-bg: #fffaf0;
-  --st-input-text: #4a2c14;
-  --st-input-placeholder: #9a7d62;
-  --st-chip-bg: #f1e3c6;
-  --st-chip-text: #4a2c14;
-  --st-font-display: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --st-font-body: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --st-bg: #140c09;
+  --st-bg-image: url("assets/spoons/spoons_backdrop.webp");
+  --st-card: #1a100c;
+  --st-card-border: rgba(196, 120, 58, 0.55);
+  --st-surface: #24160f;
+  --st-surface-border: rgba(196, 120, 58, 0.4);
+  --st-text: #f4efe6;
+  --st-muted: #cbbba6;
+  --st-accent: #c4783a;
+  --st-accent-soft: rgba(196, 120, 58, 0.16);
+  --st-accent-border: rgba(224, 160, 96, 0.55);
+  --st-cta-bg: linear-gradient(180deg, #d4924e 0%, #c4783a 100%);
+  --st-cta-text: #1a100c;
+  --st-cta-shadow: 0 4px 0 #6e3418;
+  --st-sticky-bg: #140c09;
+  --st-input-bg: #120b08;
+  --st-input-text: #f4efe6;
+  --st-input-placeholder: #8d7b68;
+  --st-chip-bg: #24160f;
+  --st-chip-text: #f4efe6;
+  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-spoons {
-  background-size: 64px 64px, 64px 64px;
+  background-size: cover;
+  background-position: center top;
 }
 
 
@@ -13972,14 +14165,13 @@ body.theme-qwirkle .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 255, 
 body.theme-qwirkle .v26-hist-foot .v26-hist-btn-ghost { color: #ffffff; border-color: rgba(255, 255, 255, 0.3); }
 
 body.theme-spoons .v26-hist-sheet {
-  --v26-bg: #fbf3e4; --v26-bg2: #fff9ee; --v26-surface: #fff9ee; --v26-surface2: #f3e6cf; --v26-text: #4a2c14; --v26-muted: #7a5a3e;
-  --v26-border: rgba(110, 69, 32, 0.2); --v26-accent: #b6322c; --v26-accent-ink: #ffffff; --v26-win: #b57d43; --v26-win-soft: rgba(214, 164, 104, 0.18);
-  --v26-neg: #b6322c; --v26-bar: #8f5c2c; --v26-input: #ffffff;
+  --v26-bg: #140c09; --v26-bg2: #1a100c; --v26-surface: #24160f; --v26-surface2: #2a1a12; --v26-text: #f4efe6; --v26-muted: #cbbba6;
+  --v26-border: rgba(196, 120, 58, 0.35); --v26-accent: #c4783a; --v26-accent-ink: #1a100c; --v26-win: #e0a060; --v26-win-soft: rgba(196, 120, 58, 0.18);
+  --v26-neg: #e8a090; --v26-bar: #120b08; --v26-input: #120b08;
 }
-body.theme-spoons .v26-hist-sheet { background-image: linear-gradient(90deg, rgba(182, 50, 44, 0.05) 50%, transparent 50%), linear-gradient(rgba(182, 50, 44, 0.05) 50%, transparent 50%); background-size: 24px 24px; }
-body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #fff9ee; }
-body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 249, 238, 0.1); border-color: rgba(255, 249, 238, 0.25); color: #fff9ee; }
-body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #fff9ee; border-color: rgba(255, 249, 238, 0.35); }
+body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #f4efe6; }
+body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(244, 239, 230, 0.1); border-color: rgba(196, 120, 58, 0.4); color: #f4efe6; }
+body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #f4efe6; border-color: rgba(196, 120, 58, 0.45); }
 
 body.theme-backgammon .v26-hist-sheet {
   --v26-bg: #2a1810; --v26-bg2: #3a2418; --v26-surface: #f4e6c8; --v26-surface2: #e7d3a8; --v26-text: #3a2414; --v26-muted: #6a4a30;
@@ -14042,7 +14234,7 @@ body.theme-seven-wonders { --v25-bg: #eadbc0; }
 body.theme-hearts { --v25-bg: #f5f0e6; }
 body.theme-ohhell { --v25-bg: #f5f0e6; }
 body.theme-qwirkle { --v25-bg: #fbf7ee; }
-body.theme-spoons { --v25-bg: #fbf3e4; }
+body.theme-spoons { --v25-bg: #140c09; }
 body.theme-backgammon { --v25-bg: #2a1810; }
 body.theme-tickettoride { --v25-bg: #1a100c; }
 body.theme-terraformingmars { --v25-bg: #120b08; }
@@ -14268,7 +14460,7 @@ body.theme-carcassonne #v262-ctl { --v262-surf: #eedcb4; --v262-fg: #23160a; --v
 body.theme-seven-wonders #v262-ctl { --v262-surf: #f8f0df; --v262-fg: #382515; --v262-frame: rgba(110,76,42,0.52); --v262-acc: #9e4822; --v262-acc-ink: #fbf3e1; --v262-danger: #8e2a1c; }
 body.theme-rummikub #v262-ctl { --v262-surf: #faf6ec; --v262-fg: #0f1f3d; --v262-frame: #dfd5be; --v262-acc: #0b2f69; --v262-acc-ink: #faf6ec; --v262-danger: #b3261e; }
 body.theme-qwirkle #v262-ctl { --v262-surf: #ffffff; --v262-fg: #0e1a3a; --v262-frame: rgba(14,26,58,0.24); --v262-acc: #2457c5; --v262-acc-ink: #ffffff; --v262-danger: #b3261e; }
-body.theme-spoons #v262-ctl { --v262-surf: #fff9ee; --v262-fg: #4a2c14; --v262-frame: rgba(110,69,32,0.5); --v262-acc: #7a4a22; --v262-acc-ink: #fff9ee; --v262-danger: #a02a24; }
+body.theme-spoons #v262-ctl { --v262-surf: #1a100c; --v262-fg: #f4efe6; --v262-frame: #8a5a32; --v262-acc: #c4783a; --v262-acc-ink: #1a100c; --v262-danger: #e8a090; }
 
 /* the old per-game leave / finish / end buttons are replaced by the bar above (their ids and handlers stay in the DOM) */
 html.v262-ctl-on #oh-btn-home, html.v262-ctl-on #oh-btn-end, html.v262-ctl-on #ht-btn-home, html.v262-ctl-on #ht-btn-end,
@@ -14481,7 +14673,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="nertz"] { --v27-cs: #0c1d36; --v27-cs2: #12284a; --v27-ct: #faf3e1; --v27-cm: #b9ad8f; --v27-cb: rgba(230, 198, 119, 0.24); --v27-cw: #e6c677; --v27-cwi: #0f1b2d; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="rummikub"] { --v27-cs: #faf6ec; --v27-cs2: #efe7d5; --v27-ct: #0f1f3d; --v27-cm: #55637c; --v27-cb: rgba(15, 31, 61, 0.14); --v27-cw: #df6d10; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="qwirkle"] { --v27-cs: #ffffff; --v27-cs2: #fbf6ea; --v27-ct: #0e1a3a; --v27-cm: #5b6480; --v27-cb: rgba(14, 26, 58, 0.12); --v27-cw: #f47a13; --v27-cwi: #ffffff; }
-.v27-hl-card[data-game="spoons"] { --v27-cs: #fff9ee; --v27-cs2: #f3e6cf; --v27-ct: #4a2c14; --v27-cm: #7a5a3e; --v27-cb: rgba(110, 69, 32, 0.2); --v27-cw: #b57d43; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="spoons"] { --v27-cs: #1a100c; --v27-cs2: #24160f; --v27-ct: #f4efe6; --v27-cm: #cbbba6; --v27-cb: rgba(196, 120, 58, 0.35); --v27-cw: #c4783a; --v27-cwi: #1a100c; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="backgammon"] { --v27-cs: #f4e6c8; --v27-cs2: #e7d3a8; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 50, 24, 0.22); --v27-cw: #8d6a2e; --v27-cwi: #f6ead4; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="tickettoride"] { --v27-cs: #f7edd4; --v27-cs2: #ead7ae; --v27-ct: #2c2116; --v27-cm: #5c4a34; --v27-cb: rgba(90, 60, 24, 0.2); --v27-cw: #1F4A36; --v27-cwi: #f3e6c8; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="terraformingmars"] { --v27-cs: #24160f; --v27-cs2: #2a1a12; --v27-ct: #f7f1e6; --v27-cm: #d8c4a8; --v27-cb: rgba(244, 239, 230, 0.22); --v27-cw: #e0b15a; --v27-cwi: #1a100c; }
@@ -14496,7 +14688,7 @@ body.theme-hearts .v26-hist-sheet { --v27-del: #ff9a90; --v27-dice: #cea7a5; --v
 body.theme-nertz .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #b9ad8f; }
 body.theme-rummikub .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #848d9a; --v27-link: #558cea; }
 body.theme-qwirkle .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #838b9d; --v27-link: #9d76eb; }
-body.theme-spoons .v26-hist-sheet { --v27-del: #fff0ee; --v27-dice: #fff9ee; --v27-link: #fff3d0; }
+body.theme-spoons .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f4efe6; --v27-link: #e0a060; }
 body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4; --v27-link: #e8d3a4; }
 body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c8; --v27-link: #f3e6c8; }
 body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7f1e6; --v27-link: #e0b15a; }
@@ -14684,7 +14876,7 @@ body.theme-nertz .bottom-nav { --tt-nav-bg: #081529; --tt-nav-fg: #e6c677; --tt-
 body.theme-rummikub .bottom-nav { --tt-nav-bg: #faf6ec; --tt-nav-fg: #0f1f3d; --tt-nav-line: #dfd5be; --tt-nav-dot: #b3261e; --tt-nav-font: var(--rk-font, system-ui, sans-serif); }
 body.theme-qwirkle .bottom-nav { --tt-nav-bg: #ffffff; --tt-nav-fg: #0e1a3a; --tt-nav-line: rgba(14,26,58,0.16); --tt-nav-dot: #2457c5; --tt-nav-font: var(--qw-font, system-ui, sans-serif); }
 body.theme-seven-wonders .bottom-nav { --tt-nav-bg: #f8f0df; --tt-nav-fg: #382515; --tt-nav-line: rgba(110,76,42,0.4); --tt-nav-dot: #9e4822; --tt-nav-font: Georgia, 'Times New Roman', serif; }
-body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt-nav-line: rgba(110,69,32,0.4); --tt-nav-dot: #a02a24; --tt-nav-font: var(--sp-sans, system-ui, sans-serif); }
+body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt-nav-line: #8a5a32; --tt-nav-dot: #c4783a; --tt-nav-font: var(--sp-sans, system-ui, sans-serif); }
 
 /* ===== UI-021: bars are solid ===== */
 #v21-sticky-cta { opacity: 1 !important; }
@@ -14699,7 +14891,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt
 #setup-screen.setup-theme-hearts, #setup-screen.setup-theme-ohhell { --st-sticky-bg: rgb(245, 240, 230); }
 #setup-screen.setup-theme-other { --st-sticky-bg: rgb(12, 13, 16); }
 #setup-screen.setup-theme-qwirkle { --st-sticky-bg: rgb(251, 247, 238); }
-#setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(251, 243, 228); }
+#setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(20, 12, 9); }
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
@@ -14735,7 +14927,7 @@ body.theme-nertz .tt-dlg-card { --tt-dlg-acc: #e6c677; --tt-dlg-acc-ink: #071222
 body.theme-rummikub .tt-dlg-card { --tt-dlg-acc: #f2b33d; --tt-dlg-acc-ink: #0f1f3d; }
 body.theme-qwirkle .tt-dlg-card { --tt-dlg-acc: #ffffff; --tt-dlg-acc-ink: #0e1a3a; }
 body.theme-seven-wonders .tt-dlg-card { --tt-dlg-acc: #d9a35a; --tt-dlg-acc-ink: #2a1a0d; }
-body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #e3b37a; --tt-dlg-acc-ink: #3a220f; }
+body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100c; }
 
 /* ===== QA-023: Link players has a Done button ===== */
 .v24-sheet-foot { padding: 12px 0 calc(var(--tt-sab, 0px) + 4px); }
@@ -15087,8 +15279,7 @@ body.theme-hearts { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #5c554c; 
 body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
-body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; --ls-line: rgba(110,69,32,.2); --ls-field: #ffffff; --ls-acc: #b6322c; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif;
-  --ls-mat: linear-gradient(90deg, rgba(182,50,44,.05) 50%, transparent 50%) 0 0 / 24px 24px, linear-gradient(rgba(182,50,44,.05) 50%, transparent 50%) 0 0 / 24px 24px; }
+body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 /* Custom (body.theme-custom) keeps the neutral defaults */
 
 /* TallyIt v30 - Friends Feed (option 3). Structure only: colours come from the app tokens (Friends page is app-neutral)
@@ -15663,7 +15854,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 </style>
 </head>
 <body>
-<!-- Build: v43.1-ui-polish-2026-12-20 -->
+<!-- Build: v44-spoons-walnut-2026-12-20 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -15782,7 +15973,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v43.1-ui-polish-2026-12-20</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v44-spoons-walnut-2026-12-20</div>
         </div>
       </div>
     </div>
@@ -17135,10 +17326,9 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
     <!-- v25 Spoons Kitchen Table Linen: only visible with body.theme-spoons (tap a player to knock them out, Undo, Round History, Finish & Save) -->
 <div id="sp-shell" class="sp-shell" aria-label="Spoons">
+  <img class="sp-backdrop" src="assets/spoons/spoons_backdrop.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
   <svg class="sp-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="sp-wood-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0c68f"/><stop offset=".45" stop-color="#d49a5c"/><stop offset="1" stop-color="#a8703a"/></linearGradient>
-      <linearGradient id="sp-cup-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8703a"/><stop offset="1" stop-color="#e2b076"/></linearGradient>
       <symbol id="sp-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
       <symbol id="sp-ico-undo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
       <symbol id="sp-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
@@ -17146,6 +17336,16 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
       <symbol id="sp-ico-spoon" viewBox="0 0 24 24"><ellipse cx="16" cy="8" rx="4" ry="5.2" transform="rotate(40 16 8)"/><path d="M13.2 10.8 4 20"/></symbol>
       <symbol id="sp-ico-check" viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7"/></symbol>
       <symbol id="sp-ico-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7"/></symbol>
+      <symbol id="sp-suit-s" viewBox="0 0 24 24"><path d="M12 2.2C12 2.2 3.6 10.2 3.6 14.6c0 3.3 2.7 5.2 5.3 3.8-.5 2.3-2 3.8-3.6 4.8h13.4c-1.6-1-3.1-2.5-3.6-4.8 2.6 1.4 5.3-.5 5.3-3.8C20.4 10.2 12 2.2 12 2.2z"/></symbol>
+      <symbol id="sp-suit-h" viewBox="0 0 24 24"><path d="M12 21.2S3.2 14.4 3.2 8.8C3.2 5.7 5.6 3.6 8.3 3.6c1.8 0 3.2 1 3.7 2.5.5-1.5 1.9-2.5 3.7-2.5 2.7 0 5.1 2.1 5.1 5.2 0 5.6-8.8 12.4-8.8 12.4z"/></symbol>
+      <symbol id="sp-suit-c" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4.1"/><circle cx="7.1" cy="13.4" r="4.1"/><circle cx="16.9" cy="13.4" r="4.1"/><path d="M10.6 14.8h2.8l1.1 6.4H9.5z"/></symbol>
+      <symbol id="sp-suit-d" viewBox="0 0 24 24"><path d="M12 2.4 20.6 12 12 21.6 3.4 12z"/></symbol>
+      <filter id="sp-hammer" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.42  0 0 0 0 0.18  0 0 0 0.38 0" result="c"/>
+        <feComposite in="c" in2="SourceGraphic" operator="in" result="t"/>
+        <feBlend in="SourceGraphic" in2="t" mode="overlay"/>
+      </filter>
     </defs>
   </svg>
 
@@ -17164,34 +17364,96 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
   <div class="sp-wrap">
     <header class="sp-head">
-      <svg class="sp-hero-spoon" viewBox="0 0 80 150" aria-hidden="true" focusable="false">
-        <g transform="rotate(32 40 75)">
-          <path d="M33 62c1 24-1 48-3 68-1 10 2 16 10 16s11-6 10-16c-2-20-4-44-3-68z" fill="url(#sp-wood-g)" stroke="#7c4d22" stroke-width="2.4" stroke-linejoin="round"/>
-          <ellipse cx="40" cy="36" rx="22" ry="31" fill="url(#sp-wood-g)" stroke="#7c4d22" stroke-width="2.4"/>
-          <ellipse cx="40" cy="37" rx="15" ry="23.5" fill="url(#sp-cup-g)" stroke="#7c4d22" stroke-opacity=".5" stroke-width="1.6"/>
-          <path d="M33 26c-3 7-3 17 0 25" stroke="#fff3d8" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-        </g>
-      </svg>
-      <h1 class="sp-title">Spoons</h1>
-      <div class="sp-rule" aria-hidden="true"><span></span><i></i><span></span></div>
-      <div class="sp-round-pill" id="sp-round" aria-live="polite">Round 1</div>
+      <h1 class="sp-title" id="sp-round" aria-live="polite">SPOONS · ROUND 1</h1>
     </header>
 
-    <section class="sp-prompt" id="sp-prompt" aria-live="polite">
-      <h2 class="sp-q" id="sp-q">Who missed the spoon?</h2>
-      <p class="sp-hint" id="sp-hint">Tap a player to knock them out of this round.</p>
+    <section class="sp-tray" aria-label="Spoons in the center">
+      <div class="sp-tray-copper">
+        <div class="sp-tray-inner">
+          <p class="sp-center-label" id="sp-center-label">3 Spoons in Center</p>
+          <div class="sp-tableau">
+            <img class="sp-cards" id="sp-cards" src="assets/spoons/spoons_cards_5s.webp" alt="" width="640" height="306" decoding="async" draggable="false" aria-hidden="true">
+            <div class="sp-cards-fan" aria-hidden="true">
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:-9deg;--sp-card-x:-50px;--sp-card-z:1">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                <use href="#sp-suit-s" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="16" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="42" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="29" y="45" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="16" y="62" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="42" y="62" width="14" height="14" fill="#ece6da"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                  <use href="#sp-suit-s" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:-3deg;--sp-card-x:-17px;--sp-card-z:2">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                <use href="#sp-suit-h" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="16" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="42" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="29" y="45" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="16" y="62" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="42" y="62" width="14" height="14" fill="#d4453a"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                  <use href="#sp-suit-h" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:3deg;--sp-card-x:17px;--sp-card-z:3">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                <use href="#sp-suit-c" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="16" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="42" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="29" y="45" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="16" y="62" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="42" y="62" width="14" height="14" fill="#ece6da"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                  <use href="#sp-suit-c" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:9deg;--sp-card-x:50px;--sp-card-z:4">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                <use href="#sp-suit-d" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="16" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="42" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="29" y="45" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="16" y="62" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="42" y="62" width="14" height="14" fill="#d4453a"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                  <use href="#sp-suit-d" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sp-fan" id="sp-fan" aria-hidden="true"></div>
+          </div>
+          <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
+            <div class="sp-win-kicker">Last one holding a spoon</div>
+            <div class="sp-win-name" id="sp-win-name"></div>
+            <div class="sp-win-sub" id="sp-win-sub"></div>
+          </section>
+        </div>
+      </div>
     </section>
 
-    <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
-      <svg class="sp-win-ico" aria-hidden="true"><use href="#sp-ico-spoon"/></svg>
-      <div class="sp-win-kicker">Last one holding a spoon</div>
-      <div class="sp-win-name" id="sp-win-name"></div>
-      <div class="sp-win-sub" id="sp-win-sub"></div>
+    <section class="sp-prompt" id="sp-prompt" hidden aria-live="polite">
+      <h2 class="sp-q" id="sp-q">Who missed the spoon?</h2>
+      <p class="sp-hint" id="sp-hint">Tap Missed Spoon to knock a player out of this round.</p>
     </section>
 
     <div class="sp-msg" id="sp-msg" role="status" hidden></div>
 
-    <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+    <div class="sp-ledger">
+      <div class="sp-ledger-copper">
+        <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+      </div>
+    </div>
 
     <div class="sp-actions">
       <button type="button" id="sp-btn-history" class="sp-pill-btn" onclick="window.SpoonsUI && SpoonsUI.toggleHistory()" aria-expanded="false" aria-controls="sp-history">
@@ -27166,7 +27428,7 @@ window.SocialUI = (function () {
 <!-- v25 Spoons UI (window.SpoonsUI): renders #sp-shell from window.TallyItSpoons -->
 <script id="spoons-ui">
 /* ==========================================================================
-   TallyIt v25 - Spoons UI (window.SpoonsUI). Kitchen Table Linen.
+   TallyIt v44 - Spoons UI (window.SpoonsUI). Smoked Walnut & Hammered Copper.
    Renders #sp-shell (spoons_markup.html) from window.TallyItSpoons (spoons_scoring.js, loaded first).
 
    UI CONTRACT (what this file reads / calls on window.TallyItSpoons)
@@ -27179,7 +27441,7 @@ window.SocialUI = (function () {
        winnerId: 'pN' | null,                 // set as soon as one player is left
        isGameOver: boolean,
        canUndo: boolean }
-   knockOut(playerId)   card tap: that player is out for the current round (throws if already out / game over)
+   knockOut(playerId)   Missed Spoon: that player is out for the current round (throws if already out / game over)
    undo()               reverses the last knock-out (throws when nothing to undo)
    finishAndSave({save?}) -> Promise<record>   builds the standard record, hands it to opts.save or window.TallyItSaveGame,
                                               clears the active game; throws unless exactly one player remains
@@ -27198,18 +27460,53 @@ window.SocialUI = (function () {
   var historyOpen = false;
   var msgTimer = null;
   var lastOutId = null;
+  var SPOON_SRC = 'assets/spoons/spoons_silver_spoon.webp';
 
   function api() { return global.TallyItSpoons || null; }
   function $(id) { return doc.getElementById(id); }
   function el(tag, cls, text) { var e = doc.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function icon(id, cls) {
-    var s = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    s.setAttribute('class', 'sp-ico' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true');
-    var u = doc.createElementNS('http://www.w3.org/2000/svg', 'use'); u.setAttribute('href', '#' + id); s.appendChild(u); return s;
-  }
-  function initial(name) { var m = String(name || '').trim().match(/[A-Za-z0-9]/); return m ? m[0] : '?'; }
-  function ordinal(n) { var v = n % 100; if (v >= 11 && v <= 13) return n + 'th'; return n + ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'); }
   function visible() { var s = $('sp-shell'); return !!(s && s.offsetParent !== null); }
+  function titleFor(round, over) { return over ? 'SPOONS · ROUND ' + round + ' · FINAL' : 'SPOONS · ROUND ' + round; }
+
+  function spoonImg(cls) {
+    var img = doc.createElement('img');
+    img.className = cls || 'sp-asset-spoon';
+    img.src = SPOON_SRC;
+    img.alt = '';
+    img.width = 140;
+    img.height = 640;
+    img.decoding = 'async';
+    img.draggable = false;
+    img.setAttribute('aria-hidden', 'true');
+    return img;
+  }
+
+  function fanAngles(n) {
+    if (n <= 0) return [];
+    if (n === 1) return [0];
+    var spread = Math.min(26, 8 + n * 4);
+    var start = -spread;
+    var step = (2 * spread) / (n - 1);
+    var out = [];
+    for (var i = 0; i < n; i++) out.push(start + i * step);
+    return out;
+  }
+
+  function renderFan(count) {
+    var fan = $('sp-fan');
+    if (!fan) return;
+    fan.textContent = '';
+    var shown = Math.max(0, count | 0);
+    var draw = Math.min(shown, 8);
+    fan.setAttribute('data-count', String(draw));
+    var angles = fanAngles(draw);
+    for (var i = 0; i < draw; i++) {
+      var img = spoonImg('sp-fan-spoon');
+      var x = draw === 1 ? 0 : ((i / (draw - 1)) - 0.5) * Math.min(108, 28 + draw * 16);
+      img.setAttribute('style', '--sp-rot:' + angles[i] + 'deg;--sp-x:' + x + 'px');
+      fan.appendChild(img);
+    }
+  }
 
   function showMsg(text) {
     var m = $('sp-msg'); if (!m) return;
@@ -27222,12 +27519,15 @@ window.SocialUI = (function () {
   function renderEmpty() {
     var list = $('sp-list'); if (!list) return;
     list.textContent = '';
-    var e = el('div', 'sp-h-empty', 'No Spoons game in progress. Start one from Play.');
-    list.appendChild(e);
-    $('sp-round').textContent = 'Round 1';
-    $('sp-winner').hidden = true; $('sp-prompt').hidden = false;
+    list.appendChild(el('div', 'sp-h-empty', 'No Spoons game in progress. Start one from Play.'));
+    if ($('sp-round')) $('sp-round').textContent = 'SPOONS · ROUND 1';
+    if ($('sp-center-label')) $('sp-center-label').textContent = 'Spoons in Center';
+    renderFan(0);
+    if ($('sp-winner')) $('sp-winner').hidden = true;
+    if ($('sp-prompt')) $('sp-prompt').hidden = true;
     var fin0 = $('sp-btn-finish'); if (fin0) fin0.disabled = true;
-    $('sp-history-list').textContent = ''; $('sp-history-count').textContent = '0 rounds';
+    if ($('sp-history-list')) $('sp-history-list').textContent = '';
+    if ($('sp-history-count')) $('sp-history-count').textContent = '0 rounds';
   }
 
   function render() {
@@ -27237,51 +27537,79 @@ window.SocialUI = (function () {
     var byId = {}; st.players.forEach(function (p) { byId[p.id] = p; });
     var left = st.players.filter(function (p) { return p.outRound == null; }).length;
     var winner = st.winnerId ? byId[st.winnerId] : null;
+    var center = Math.max(0, left - 1);
 
-    $('sp-round').textContent = st.isGameOver ? 'Round ' + st.round + ' - Final' : 'Round ' + st.round;
-    $('sp-prompt').hidden = !!st.isGameOver;
-    $('sp-q').textContent = 'Who missed the spoon?';
-    $('sp-hint').textContent = left + ' of ' + st.players.length + ' still in. Tap a player to knock them out.';
-    var wb = $('sp-winner'); wb.hidden = !st.isGameOver;
-    if (st.isGameOver && winner) {
-      $('sp-win-name').textContent = winner.name + ' wins';
-      $('sp-win-sub').textContent = 'Won after ' + st.history.length + (st.history.length === 1 ? ' round' : ' rounds') + '. Save the game to add it to History.';
+    if ($('sp-round')) $('sp-round').textContent = titleFor(st.round, st.isGameOver);
+    if ($('sp-prompt')) $('sp-prompt').hidden = true;
+    if ($('sp-q')) $('sp-q').textContent = 'Who missed the spoon?';
+    if ($('sp-hint')) $('sp-hint').textContent = left + ' of ' + st.players.length + ' still in. Tap Missed Spoon to knock them out.';
+
+    var label = $('sp-center-label');
+    if (label) {
+      if (st.isGameOver && winner) label.textContent = winner.name + ' wins';
+      else label.textContent = center + (center === 1 ? ' Spoon in Center' : ' Spoons in Center');
+    }
+    renderFan(st.isGameOver ? 0 : center);
+
+    var wb = $('sp-winner');
+    if (wb) {
+      wb.hidden = !st.isGameOver;
+      if (st.isGameOver && winner) {
+        $('sp-win-name').textContent = winner.name + ' wins';
+        $('sp-win-sub').textContent = 'Won after ' + st.history.length + (st.history.length === 1 ? ' round' : ' rounds') + '. Save the game to add it to History.';
+      }
     }
 
     var list = $('sp-list'); list.textContent = '';
-    st.players.forEach(function (p) {
-      var out = p.outRound != null, isWin = !!(winner && winner.id === p.id);
-      var card = el('button', 'sp-card' + (out ? ' is-out' : '') + (isWin ? ' is-winner' : '') + (st.isGameOver ? ' is-final' : '') + (lastOutId === p.id ? ' is-just-out' : ''));
-      card.type = 'button'; card.setAttribute('role', 'listitem'); card.dataset.id = p.id;
-      var locked = out || st.isGameOver;
-      card.disabled = locked;
-      card.setAttribute('aria-label', out ? p.name + ', out in round ' + p.outRound : (isWin ? p.name + ', winner' : 'Knock out ' + p.name));
-      card.appendChild(el('span', 'sp-seat', initial(p.name)));
-      var body = el('span', 'sp-card-body');
-      body.appendChild(el('span', 'sp-name', p.name));
-      if (out) body.appendChild(el('span', 'sp-sub', 'Finished ' + ordinal(p.place)));
-      else if (isWin) body.appendChild(el('span', 'sp-sub', 'Winner'));
-      else body.appendChild(el('span', 'sp-sub', 'Still in'));
-      card.appendChild(body);
-      if (out) card.appendChild(el('span', 'sp-out-pill', 'Out in round ' + p.outRound));
-      else { var tag = el('span', 'sp-tag'); tag.appendChild(icon('sp-ico-spoon')); card.appendChild(tag); }
-      if (!locked) card.addEventListener('click', function () { knockOut(p.id); });
-      list.appendChild(card);
+    var active = [];
+    var out = [];
+    st.players.forEach(function (p) { (p.outRound == null ? active : out).push(p); });
+    out.sort(function (a, b) { return a.outRound - b.outRound; });
+
+    active.forEach(function (p) {
+      var isWin = !!(winner && winner.id === p.id);
+      var row = el('div', 'sp-row' + (isWin ? ' is-winner' : '') + (lastOutId === p.id ? ' is-just-out' : ''));
+      row.setAttribute('role', 'listitem');
+      row.dataset.id = p.id;
+      row.appendChild(el('span', 'sp-name', p.name));
+      var tok = el('span', 'sp-row-spoon');
+      tok.appendChild(spoonImg('sp-asset-spoon'));
+      row.appendChild(tok);
+      if (!st.isGameOver) {
+        var btn = el('button', 'sp-missed', 'Missed Spoon');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Missed Spoon: ' + p.name);
+        btn.addEventListener('click', function () { knockOut(p.id); });
+        row.appendChild(btn);
+      } else {
+        row.appendChild(el('span', 'sp-win-kicker', isWin ? 'Winner' : ''));
+      }
+      list.appendChild(row);
+    });
+    out.forEach(function (p) {
+      var row = el('div', 'sp-row is-out' + (lastOutId === p.id ? ' is-just-out' : ''));
+      row.setAttribute('role', 'listitem');
+      row.dataset.id = p.id;
+      row.appendChild(el('span', 'sp-out-label', p.name + ' — Out (Rd ' + p.outRound + ')'));
+      list.appendChild(row);
     });
     lastOutId = null;
 
     var fin = $('sp-btn-finish');
     if (fin) fin.disabled = !st.isGameOver;
 
-    var hl = $('sp-history-list'); hl.textContent = '';
-    $('sp-history-count').textContent = st.history.length + (st.history.length === 1 ? ' round' : ' rounds');
-    if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
-    st.history.slice().reverse().forEach(function (h) {
-      var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
-      li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
-      var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
-      li.appendChild(w); hl.appendChild(li);
-    });
+    var hl = $('sp-history-list');
+    if (hl) {
+      hl.textContent = '';
+      if ($('sp-history-count')) $('sp-history-count').textContent = st.history.length + (st.history.length === 1 ? ' round' : ' rounds');
+      if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
+      st.history.slice().reverse().forEach(function (h) {
+        var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
+        li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
+        var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
+        li.appendChild(w); hl.appendChild(li);
+      });
+    }
     var hs = $('sp-history'), hb = $('sp-btn-history');
     if (hs) hs.hidden = !historyOpen;
     if (hb) hb.setAttribute('aria-expanded', String(historyOpen));
@@ -27292,7 +27620,6 @@ window.SocialUI = (function () {
     try { lastOutId = id; A.knockOut(id); showMsg(''); }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
-  // Single undo path for both legacy buttons and the dock. One call reverses one knock-out.
   function undo() {
     var A = api(); if (!A) return false;
     var before = A.getState();
@@ -50133,7 +50460,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     hearts: ['Hearts', '#fcf9f3', '#1f1c18', '#5c554c', 'rgba(79,74,68,.2)', '#ffffff', '#9a1b22', '#ffffff', SERIF],
     ohhell: ['Oh Hell', '#fcf9f3', '#1f1c18', '#555a53', 'rgba(62,77,68,.2)', '#ffffff', '#115539', '#ffffff', SERIF],
     qwirkle: ['Qwirkle', '#ffffff', '#0e1a3a', '#5b6480', 'rgba(14,26,58,.14)', '#ffffff', '#7b4fd6', '#ffffff', SYS],
-    spoons: ['Spoons', '#fff9ee', '#4a2c14', '#7a5a3e', 'rgba(110,69,32,.2)', '#ffffff', '#b6322c', '#ffffff', SERIF],
+    spoons: ['Spoons', '#1a100c', '#f4efe6', '#cbbba6', 'rgba(196,120,58,.4)', '#120b08', '#c4783a', '#1a100c', SYS],
     aeonsend: ["Aeon's End", '#241e18', '#f3e9da', '#c9b9a2', '#c9b9a2', '#1b1713', '#ffc45c', '#1d1206', CINZEL],
     backgammon: ['Backgammon', '#3b2216', '#f6ead4', '#d8c4a4', '#c4a15a', '#2a1810', '#c4a15a', '#2a1810', PALATINO],
     tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],

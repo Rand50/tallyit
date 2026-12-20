@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v43.1-ui-polish-2026-12-20'
+BUILD = 'v44-spoons-walnut-2026-12-20'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -358,10 +358,11 @@ for _id in ['v24-link-game', 'v24-player-list', 'v24-friend-search', 'v24-friend
 for _n, _t in [('markup', ''.join(v24.values())), ('css', v24_link_css), ('js', v24_link_js), ('backend', v24_backend), ('qw logic', qw_logic), ('linking', pl_logic)]:
     assert not _emoji.search(_t), 'emoji in v24 ' + _n
 assert (D/'assets/games/qwirkle.svg').read_bytes() == (V/'assets/games/qwirkle.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/qwirkle.svg').read_bytes()
-# ---- v25 Spoons (Kitchen Table Linen): spoons.css (body.theme-spoons only) + spoons_markup.html + spoons_scoring.js (TallyItSpoons) + spoons.js (SpoonsUI) ----
+# ---- v44 Spoons (Smoked Walnut & Hammered Copper): spoons.css (body.theme-spoons only) + spoons_markup.html + spoons_scoring.js (TallyItSpoons) + spoons.js (SpoonsUI) ----
 sp_css = re.sub(r'/\*.*?\*/', '', (V/'spoons.css').read_text(), flags=re.S)
 check_scope(sp_css, 'body.theme-spoons')
 assert '@media' not in sp_css and not _emoji.search(sp_css), 'spoons.css must have zero @media and zero emojis'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', sp_css): raise SystemExit('spoons.css: no blur, no fixed background-attachment')
 sp_markup = re.sub(r'<!--.*?-->\s*', '', (V/'spoons_markup.html').read_text(), flags=re.S).strip()
 assert sp_markup.startswith('<div id="sp-shell"') and sp_markup.count('id="sp-shell"') == 1
 for _id in ['sp-btn-home', 'sp-btn-end', 'sp-btn-history', 'sp-btn-finish', 'sp-round', 'sp-prompt', 'sp-winner', 'sp-win-name', 'sp-list', 'sp-history', 'sp-history-list']:
@@ -374,6 +375,11 @@ for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art'
 # Play-card art (v26.2: Rand's option C photo tile, 1260x1560 webp embedded in a 420x520 SVG wrapper (push_files is text-only; same trick as qwirkle.svg)): v3/assets/games/spoons.svg is the source; copy it next to the other game art
 (D/'assets/games').mkdir(parents=True, exist_ok=True)
 (D/'assets/games/spoons.svg').write_bytes((V/'assets/games/spoons.svg').read_bytes())
+(D/'assets/spoons').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/spoons').glob('*.webp')):
+    (D/'assets/spoons'/_p.name).write_bytes(_p.read_bytes())
+assert (V/'assets/spoons/spoons_backdrop.webp').is_file() and (V/'assets/spoons/spoons_silver_spoon.webp').is_file() and (V/'assets/spoons/spoons_cards_5s.webp').is_file(), 'missing spoons walnut art'
+assert 'assets/spoons/spoons_backdrop.webp' in sp_markup and 'assets/spoons/spoons_cards_5s.webp' in sp_markup
 # ---- Backgammon (Mahogany & Brass Parlor): backgammon.css + markup + scoring + UI ----
 bg_css = re.sub(r'/\*.*?\*/', '', (V/'backgammon.css').read_text(), flags=re.S)
 check_scope(bg_css, 'body.theme-backgammon')

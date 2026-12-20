@@ -96,7 +96,7 @@ body.theme-nertz .bottom-nav { --tt-nav-bg: #081529; --tt-nav-fg: #e6c677; --tt-
 body.theme-rummikub .bottom-nav { --tt-nav-bg: #faf6ec; --tt-nav-fg: #0f1f3d; --tt-nav-line: #dfd5be; --tt-nav-dot: #b3261e; --tt-nav-font: var(--rk-font, system-ui, sans-serif); }
 body.theme-qwirkle .bottom-nav { --tt-nav-bg: #ffffff; --tt-nav-fg: #0e1a3a; --tt-nav-line: rgba(14,26,58,0.16); --tt-nav-dot: #2457c5; --tt-nav-font: var(--qw-font, system-ui, sans-serif); }
 body.theme-seven-wonders .bottom-nav { --tt-nav-bg: #f8f0df; --tt-nav-fg: #382515; --tt-nav-line: rgba(110,76,42,0.4); --tt-nav-dot: #9e4822; --tt-nav-font: Georgia, 'Times New Roman', serif; }
-body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt-nav-line: rgba(110,69,32,0.4); --tt-nav-dot: #a02a24; --tt-nav-font: var(--sp-sans, system-ui, sans-serif); }
+body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt-nav-line: #8a5a32; --tt-nav-dot: #c4783a; --tt-nav-font: var(--sp-sans, system-ui, sans-serif); }
 
 /* ===== UI-021: bars are solid ===== */
 #v21-sticky-cta { opacity: 1 !important; }
@@ -111,7 +111,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt
 #setup-screen.setup-theme-hearts, #setup-screen.setup-theme-ohhell { --st-sticky-bg: rgb(245, 240, 230); }
 #setup-screen.setup-theme-other { --st-sticky-bg: rgb(12, 13, 16); }
 #setup-screen.setup-theme-qwirkle { --st-sticky-bg: rgb(251, 247, 238); }
-#setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(251, 243, 228); }
+#setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(20, 12, 9); }
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
@@ -147,7 +147,7 @@ body.theme-nertz .tt-dlg-card { --tt-dlg-acc: #e6c677; --tt-dlg-acc-ink: #071222
 body.theme-rummikub .tt-dlg-card { --tt-dlg-acc: #f2b33d; --tt-dlg-acc-ink: #0f1f3d; }
 body.theme-qwirkle .tt-dlg-card { --tt-dlg-acc: #ffffff; --tt-dlg-acc-ink: #0e1a3a; }
 body.theme-seven-wonders .tt-dlg-card { --tt-dlg-acc: #d9a35a; --tt-dlg-acc-ink: #2a1a0d; }
-body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #e3b37a; --tt-dlg-acc-ink: #3a220f; }
+body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100c; }
 
 /* ===== QA-023: Link players has a Done button ===== */
 .v24-sheet-foot { padding: 12px 0 calc(var(--tt-sab, 0px) + 4px); }

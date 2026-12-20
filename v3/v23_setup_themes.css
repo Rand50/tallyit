@@ -652,35 +652,34 @@
   background-size: 28px 28px, 28px 28px;
 }
 
-/* 11. SPOONS — Kitchen Table Linen (v25): cream gingham, oak, barn red */
+/* 11. SPOONS — Smoked Walnut & Hammered Copper (v44) */
 #setup-screen.setup-theme-spoons {
-  --st-bg: #fbf3e4;
-  --st-bg-image:
-    linear-gradient(90deg, rgba(204, 96, 98, 0.20) 50%, transparent 50%),
-    linear-gradient(rgba(204, 96, 98, 0.20) 50%, transparent 50%);
-  --st-card: #fff9ee;
-  --st-card-border: rgba(176, 122, 67, 0.55);
-  --st-surface: #f8eed9;
-  --st-surface-border: rgba(176, 122, 67, 0.5);
-  --st-text: #4a2c14;
-  --st-muted: #7a5a3e;
-  --st-accent: #b6322c;
-  --st-accent-soft: rgba(182, 50, 44, 0.10);
-  --st-accent-border: rgba(182, 50, 44, 0.45);
-  --st-cta-bg: linear-gradient(180deg, #cc443c 0%, #b6322c 100%);
-  --st-cta-text: #ffffff;
-  --st-cta-shadow: 0 4px 0 #8c231f, 0 10px 16px rgba(140, 35, 31, 0.25);
-  --st-sticky-bg: rgba(251, 243, 228, 0.96);
-  --st-input-bg: #fffaf0;
-  --st-input-text: #4a2c14;
-  --st-input-placeholder: #9a7d62;
-  --st-chip-bg: #f1e3c6;
-  --st-chip-text: #4a2c14;
-  --st-font-display: "Georgia", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
-  --st-font-body: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --st-bg: #140c09;
+  --st-bg-image: url("assets/spoons/spoons_backdrop.webp");
+  --st-card: #1a100c;
+  --st-card-border: rgba(196, 120, 58, 0.55);
+  --st-surface: #24160f;
+  --st-surface-border: rgba(196, 120, 58, 0.4);
+  --st-text: #f4efe6;
+  --st-muted: #cbbba6;
+  --st-accent: #c4783a;
+  --st-accent-soft: rgba(196, 120, 58, 0.16);
+  --st-accent-border: rgba(224, 160, 96, 0.55);
+  --st-cta-bg: linear-gradient(180deg, #d4924e 0%, #c4783a 100%);
+  --st-cta-text: #1a100c;
+  --st-cta-shadow: 0 4px 0 #6e3418;
+  --st-sticky-bg: #140c09;
+  --st-input-bg: #120b08;
+  --st-input-text: #f4efe6;
+  --st-input-placeholder: #8d7b68;
+  --st-chip-bg: #24160f;
+  --st-chip-text: #f4efe6;
+  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-spoons {
-  background-size: 64px 64px, 64px 64px;
+  background-size: cover;
+  background-position: center top;
 }
 
 /* 12. BACKGAMMON — Mahogany & Brass Parlor */
