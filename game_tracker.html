@@ -7963,28 +7963,45 @@ body.theme-spoons .sp-title {
 body.theme-spoons .sp-tray {
   position: relative;
   margin: 0 0 12px;
-  padding: 11px;
+  padding: 6px;
   clip-path: var(--sp-oct);
-  background-color: #8a4a24;
+  background-color: #24160f;
   background-image:
-    radial-gradient(ellipse at 18% 20%, rgba(255, 214, 160, 0.55), transparent 42%),
-    radial-gradient(ellipse at 82% 16%, rgba(255, 188, 118, 0.28), transparent 38%),
-    radial-gradient(ellipse at 36% 84%, rgba(48, 22, 10, 0.5), transparent 52%),
-    linear-gradient(145deg, #d4924e 0%, #a45a2c 26%, #6e3418 50%, #c47a3c 74%, #8a4520 100%);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
-}
-body.theme-spoons .sp-tray-inner {
-  position: relative;
-  min-height: clamp(176px, 46vw, 240px);
-  padding: 12px 12px 8px;
-  clip-path: var(--sp-oct-in);
-  background-color: #1a100c;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.08) 40%, rgba(0, 0, 0, 0.38)),
+    linear-gradient(180deg, rgba(255, 214, 160, 0.08), rgba(0, 0, 0, 0.35)),
     url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
-  box-shadow: inset 0 10px 22px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+body.theme-spoons .sp-tray-copper {
+  padding: 8px;
+  clip-path: var(--sp-oct-in);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 16% 18%, rgba(255, 220, 170, 0.42), transparent 40%),
+    radial-gradient(ellipse at 84% 78%, rgba(40, 16, 8, 0.45), transparent 48%),
+    linear-gradient(145deg, #e0a060 0%, #b86a34 22%, #6e3418 48%, #c48448 72%, #8a4a24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.55),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.55),
+    inset 1px 0 0 rgba(255, 210, 160, 0.22),
+    inset -1px 0 0 rgba(48, 20, 8, 0.35);
+}
+body.theme-spoons .sp-tray-inner {
+  position: relative;
+  min-height: clamp(188px, 50vw, 252px);
+  padding: 12px 12px 8px;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  background-color: #120c09;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 38%, rgba(0, 0, 0, 0.62)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 14px 28px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(196, 140, 84, 0.18);
 }
 body.theme-spoons .sp-center-label {
   margin: 0 0 4px;
@@ -7996,24 +8013,46 @@ body.theme-spoons .sp-center-label {
 }
 body.theme-spoons .sp-tableau {
   position: relative;
-  height: clamp(138px, 38vw, 188px);
+  height: clamp(150px, 42vw, 200px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 body.theme-spoons .sp-cards {
   position: absolute;
-  left: 50%;
-  top: 8px;
-  width: min(74%, 256px);
-  height: auto;
-  transform: translateX(-50%);
+  width: 1px;
+  height: 1px;
+  opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+body.theme-spoons .sp-cards-fan {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+body.theme-spoons .sp-pcard {
+  position: absolute;
+  left: var(--sp-card-x, 0px);
+  top: 0;
+  width: clamp(68px, 19vw, 86px);
+  height: auto;
+  z-index: var(--sp-card-z, 1);
+  transform: translateX(-50%) rotate(var(--sp-card-rot, 0deg));
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+}
+body.theme-spoons .sp-pcard-idx {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
 }
 body.theme-spoons .sp-fan {
   position: absolute;
   inset: 0;
+  z-index: 6;
   pointer-events: none;
 }
 body.theme-spoons .sp-fan-spoon {
@@ -8053,24 +8092,39 @@ body.theme-spoons .sp-msg[hidden] { display: none; }
 
 
 body.theme-spoons .sp-ledger {
-  padding: 6px;
+  padding: 5px;
   clip-path: var(--sp-chamfer);
-  background-color: #7a4524;
+  background-color: #24160f;
   background-image:
-    radial-gradient(ellipse at 16% 18%, rgba(255, 206, 150, 0.4), transparent 44%),
-    linear-gradient(145deg, #c48448 0%, #8a4e28 42%, #5c2e16 70%, #a86434 100%);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    linear-gradient(180deg, rgba(255, 214, 160, 0.07), rgba(0, 0, 0, 0.32)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+body.theme-spoons .sp-ledger-copper {
+  padding: 6px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 14% 16%, rgba(255, 220, 170, 0.38), transparent 42%),
+    linear-gradient(145deg, #d4924e 0%, #a45a2c 28%, #6e3418 52%, #c47a3c 78%, #8a4520 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.5),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.5);
 }
 body.theme-spoons .sp-list {
   display: flex;
   flex-direction: column;
   padding: 4px 8px 6px;
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
-  background: #16100c;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  background: #14100c;
+  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.45);
 }
 body.theme-spoons .sp-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 76px minmax(118px, auto);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-height: 52px;
@@ -8091,6 +8145,7 @@ body.theme-spoons .sp-row-spoon {
   display: flex;
   align-items: center;
   justify-content: center;
+  justify-self: center;
   width: 76px;
   height: 28px;
 }
@@ -8108,13 +8163,17 @@ body.theme-spoons .sp-missed {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: #f6ead4;
-  background-color: #8a4a24;
+  color: #f3e2cc;
+  background-color: #6a3418;
   background-image:
-    radial-gradient(ellipse at 20% 20%, rgba(255, 214, 160, 0.4), transparent 50%),
-    linear-gradient(180deg, #c4783a 0%, #8a4a22 100%);
+    radial-gradient(ellipse at 22% 18%, rgba(232, 176, 112, 0.28), transparent 48%),
+    linear-gradient(180deg, #8a4a24 0%, #5c2c14 100%);
   border: 0;
   clip-path: var(--sp-btn);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 186, 130, 0.42),
+    inset 0 -1px 0 rgba(28, 12, 6, 0.55),
+    inset 0 0 0 1px rgba(196, 132, 72, 0.55);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -8131,6 +8190,7 @@ body.theme-spoons .sp-out-label {
   color: var(--sp-muted);
 }
 body.theme-spoons .sp-row.is-winner .sp-name { color: var(--sp-copper-hi); }
+body.theme-spoons .sp-row .sp-win-kicker { justify-self: end; }
 body.theme-spoons .sp-row.is-just-out { animation: sp-drop 0.28s ease-out; }
 @keyframes sp-drop { from { transform: scale(1.02); } to { transform: scale(1); } }
 body.theme-spoons .sp-h-empty { padding: 12px 8px; color: var(--sp-ivory-dim); font-size: 15px; font-weight: 600; text-align: center; }
@@ -17222,6 +17282,16 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
       <symbol id="sp-ico-spoon" viewBox="0 0 24 24"><ellipse cx="16" cy="8" rx="4" ry="5.2" transform="rotate(40 16 8)"/><path d="M13.2 10.8 4 20"/></symbol>
       <symbol id="sp-ico-check" viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7"/></symbol>
       <symbol id="sp-ico-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><rect x="8" y="13" width="8" height="7"/></symbol>
+      <symbol id="sp-suit-s" viewBox="0 0 24 24"><path d="M12 2.2C12 2.2 3.6 10.2 3.6 14.6c0 3.3 2.7 5.2 5.3 3.8-.5 2.3-2 3.8-3.6 4.8h13.4c-1.6-1-3.1-2.5-3.6-4.8 2.6 1.4 5.3-.5 5.3-3.8C20.4 10.2 12 2.2 12 2.2z"/></symbol>
+      <symbol id="sp-suit-h" viewBox="0 0 24 24"><path d="M12 21.2S3.2 14.4 3.2 8.8C3.2 5.7 5.6 3.6 8.3 3.6c1.8 0 3.2 1 3.7 2.5.5-1.5 1.9-2.5 3.7-2.5 2.7 0 5.1 2.1 5.1 5.2 0 5.6-8.8 12.4-8.8 12.4z"/></symbol>
+      <symbol id="sp-suit-c" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4.1"/><circle cx="7.1" cy="13.4" r="4.1"/><circle cx="16.9" cy="13.4" r="4.1"/><path d="M10.6 14.8h2.8l1.1 6.4H9.5z"/></symbol>
+      <symbol id="sp-suit-d" viewBox="0 0 24 24"><path d="M12 2.4 20.6 12 12 21.6 3.4 12z"/></symbol>
+      <filter id="sp-hammer" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.42  0 0 0 0 0.18  0 0 0 0.38 0" result="c"/>
+        <feComposite in="c" in2="SourceGraphic" operator="in" result="t"/>
+        <feBlend in="SourceGraphic" in2="t" mode="overlay"/>
+      </filter>
     </defs>
   </svg>
 
@@ -17244,17 +17314,77 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
     </header>
 
     <section class="sp-tray" aria-label="Spoons in the center">
-      <div class="sp-tray-inner">
-        <p class="sp-center-label" id="sp-center-label">3 Spoons in Center</p>
-        <div class="sp-tableau">
-          <img class="sp-cards" id="sp-cards" src="assets/spoons/spoons_cards_5s.webp" alt="" width="640" height="306" decoding="async" draggable="false" aria-hidden="true">
-          <div class="sp-fan" id="sp-fan" aria-hidden="true"></div>
+      <div class="sp-tray-copper">
+        <div class="sp-tray-inner">
+          <p class="sp-center-label" id="sp-center-label">3 Spoons in Center</p>
+          <div class="sp-tableau">
+            <img class="sp-cards" id="sp-cards" src="assets/spoons/spoons_cards_5s.webp" alt="" width="640" height="306" decoding="async" draggable="false" aria-hidden="true">
+            <div class="sp-cards-fan" aria-hidden="true">
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:-9deg;--sp-card-x:-50px;--sp-card-z:1">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                <use href="#sp-suit-s" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="16" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="42" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="29" y="45" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="16" y="62" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-s" x="42" y="62" width="14" height="14" fill="#ece6da"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                  <use href="#sp-suit-s" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:-3deg;--sp-card-x:-17px;--sp-card-z:2">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                <use href="#sp-suit-h" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="16" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="42" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="29" y="45" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="16" y="62" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-h" x="42" y="62" width="14" height="14" fill="#d4453a"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                  <use href="#sp-suit-h" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:3deg;--sp-card-x:17px;--sp-card-z:3">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                <use href="#sp-suit-c" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="16" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="42" y="28" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="29" y="45" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="16" y="62" width="14" height="14" fill="#ece6da"/>
+                <use href="#sp-suit-c" x="42" y="62" width="14" height="14" fill="#ece6da"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#ece6da">5</text>
+                  <use href="#sp-suit-c" x="7.2" y="17.2" width="11" height="11" fill="#ece6da"/>
+                </g>
+              </svg>
+              <svg class="sp-pcard" viewBox="0 0 72 104" style="--sp-card-rot:9deg;--sp-card-x:50px;--sp-card-z:4">
+                <rect x="1.1" y="1.1" width="69.8" height="101.8" rx="5.2" fill="#161210" stroke="#d8c8ae" stroke-width="1.15"/>
+                <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                <use href="#sp-suit-d" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="16" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="42" y="28" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="29" y="45" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="16" y="62" width="14" height="14" fill="#d4453a"/>
+                <use href="#sp-suit-d" x="42" y="62" width="14" height="14" fill="#d4453a"/>
+                <g transform="rotate(180 36 52)">
+                  <text class="sp-pcard-idx" x="8" y="15" fill="#d4453a">5</text>
+                  <use href="#sp-suit-d" x="7.2" y="17.2" width="11" height="11" fill="#d4453a"/>
+                </g>
+              </svg>
+            </div>
+            <div class="sp-fan" id="sp-fan" aria-hidden="true"></div>
+          </div>
+          <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
+            <div class="sp-win-kicker">Last one holding a spoon</div>
+            <div class="sp-win-name" id="sp-win-name"></div>
+            <div class="sp-win-sub" id="sp-win-sub"></div>
+          </section>
         </div>
-        <section class="sp-winner" id="sp-winner" hidden aria-live="polite">
-          <div class="sp-win-kicker">Last one holding a spoon</div>
-          <div class="sp-win-name" id="sp-win-name"></div>
-          <div class="sp-win-sub" id="sp-win-sub"></div>
-        </section>
       </div>
     </section>
 
@@ -17266,7 +17396,9 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
     <div class="sp-msg" id="sp-msg" role="status" hidden></div>
 
     <div class="sp-ledger">
-      <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+      <div class="sp-ledger-copper">
+        <div class="sp-list" id="sp-list" role="list" aria-label="Players"></div>
+      </div>
     </div>
 
     <div class="sp-actions">

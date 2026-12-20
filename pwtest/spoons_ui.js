@@ -116,12 +116,28 @@ async function addPlayer(P, name) {
       const missed = [...document.querySelectorAll('.sp-missed')].map((b) => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; });
       const tray = document.querySelector('.sp-tray');
       const trayCs = tray && getComputedStyle(tray);
+      const cards = [...document.querySelectorAll('.sp-pcard')].map((c) => {
+        const cs = getComputedStyle(c);
+        return { rot: c.style.getPropertyValue('--sp-card-rot'), pips: c.querySelectorAll('use').length, transform: cs.transform };
+      });
+      const spoonCenters = [...document.querySelectorAll('#sp-list .sp-row:not(.is-out)')].map((r) => {
+        const row = r.getBoundingClientRect();
+        const spoon = r.querySelector('.sp-row-spoon').getBoundingClientRect();
+        const name = r.querySelector('.sp-name').getBoundingClientRect();
+        const btn = r.querySelector('.sp-missed').getBoundingClientRect();
+        const rowMid = (row.left + row.right) / 2;
+        const spoonMid = (spoon.left + spoon.right) / 2;
+        const gapMid = (name.right + btn.left) / 2;
+        return { delta: Math.abs(spoonMid - rowMid), gapDelta: Math.abs(spoonMid - gapMid), rowMid, spoonMid };
+      });
       return {
         title: document.getElementById('sp-round').textContent,
         center: document.getElementById('sp-center-label').textContent,
         fan: document.querySelectorAll('#sp-fan .sp-fan-spoon').length,
         rows,
         missed,
+        cards,
+        spoonCenters,
         trayClip: trayCs && trayCs.clipPath,
         dockTop: dock.top,
         overlap: rows.some((r) => r.bottom > dock.top + 0.5 && r.top < dock.bottom)
@@ -131,6 +147,8 @@ async function addPlayer(P, name) {
     check(T('active rows keep spoon + Missed Spoon; Sam sits at the bottom as Out (Rd 1)'), after.rows.filter((r) => !r.out).length === 3 && after.rows.filter((r) => !r.out).every((r) => r.missed && r.spoon) && after.rows[after.rows.length - 1].out && /Sam — Out \(Rd 1\)/.test(after.rows[after.rows.length - 1].text), after.rows);
     check(T('Missed Spoon tap targets are at least 44px'), after.missed.every((m) => m.w >= 44 && m.h >= 44), after.missed);
     check(T('copper tray uses a chamfered clip-path, not a flat rounded rectangle'), after.trayClip && after.trayClip !== 'none' && /polygon/.test(after.trayClip), after.trayClip);
+    check(T('hero shows 4 fanned five-pip cards'), after.cards.length === 4 && after.cards.every((c) => c.pips >= 6) && after.cards.map((c) => c.rot).join(',') === '-9deg,-3deg,3deg,9deg', after.cards);
+    check(T('horizontal spoon sits centered between name and Missed Spoon'), after.spoonCenters.every((s) => s.delta <= 8), after.spoonCenters);
     check(T('4-player ledger clears the dock with zero overlap'), !after.overlap, after);
     check(T('no sideways scroll after elimination'), await overflow());
 

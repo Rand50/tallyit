@@ -103,32 +103,49 @@ body.theme-spoons .sp-title {
   color: #f7f1e8;
 }
 
-/* Octagonal hammered-copper tray */
+/* Octagonal tray: smoked-walnut outer rim, hammered-copper inner molding, deep cavity */
 body.theme-spoons .sp-tray {
   position: relative;
   margin: 0 0 12px;
-  padding: 11px;
+  padding: 6px;
   clip-path: var(--sp-oct);
-  background-color: #8a4a24;
+  background-color: #24160f;
   background-image:
-    radial-gradient(ellipse at 18% 20%, rgba(255, 214, 160, 0.55), transparent 42%),
-    radial-gradient(ellipse at 82% 16%, rgba(255, 188, 118, 0.28), transparent 38%),
-    radial-gradient(ellipse at 36% 84%, rgba(48, 22, 10, 0.5), transparent 52%),
-    linear-gradient(145deg, #d4924e 0%, #a45a2c 26%, #6e3418 50%, #c47a3c 74%, #8a4520 100%);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
-}
-body.theme-spoons .sp-tray-inner {
-  position: relative;
-  min-height: clamp(176px, 46vw, 240px);
-  padding: 12px 12px 8px;
-  clip-path: var(--sp-oct-in);
-  background-color: #1a100c;
-  background-image:
-    linear-gradient(180deg, rgba(0, 0, 0, 0.28), rgba(0, 0, 0, 0.08) 40%, rgba(0, 0, 0, 0.38)),
+    linear-gradient(180deg, rgba(255, 214, 160, 0.08), rgba(0, 0, 0, 0.35)),
     url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
-  box-shadow: inset 0 10px 22px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
+}
+body.theme-spoons .sp-tray-copper {
+  padding: 8px;
+  clip-path: var(--sp-oct-in);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 16% 18%, rgba(255, 220, 170, 0.42), transparent 40%),
+    radial-gradient(ellipse at 84% 78%, rgba(40, 16, 8, 0.45), transparent 48%),
+    linear-gradient(145deg, #e0a060 0%, #b86a34 22%, #6e3418 48%, #c48448 72%, #8a4a24 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.55),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.55),
+    inset 1px 0 0 rgba(255, 210, 160, 0.22),
+    inset -1px 0 0 rgba(48, 20, 8, 0.35);
+}
+body.theme-spoons .sp-tray-inner {
+  position: relative;
+  min-height: clamp(188px, 50vw, 252px);
+  padding: 12px 12px 8px;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  background-color: #120c09;
+  background-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 38%, rgba(0, 0, 0, 0.62)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow:
+    inset 0 14px 28px rgba(0, 0, 0, 0.72),
+    inset 0 0 0 1px rgba(196, 140, 84, 0.18);
 }
 body.theme-spoons .sp-center-label {
   margin: 0 0 4px;
@@ -140,24 +157,46 @@ body.theme-spoons .sp-center-label {
 }
 body.theme-spoons .sp-tableau {
   position: relative;
-  height: clamp(138px, 38vw, 188px);
+  height: clamp(150px, 42vw, 200px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
 }
 body.theme-spoons .sp-cards {
   position: absolute;
-  left: 50%;
-  top: 8px;
-  width: min(74%, 256px);
-  height: auto;
-  transform: translateX(-50%);
+  width: 1px;
+  height: 1px;
+  opacity: 0;
   pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+body.theme-spoons .sp-cards-fan {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+body.theme-spoons .sp-pcard {
+  position: absolute;
+  left: var(--sp-card-x, 0px);
+  top: 0;
+  width: clamp(68px, 19vw, 86px);
+  height: auto;
+  z-index: var(--sp-card-z, 1);
+  transform: translateX(-50%) rotate(var(--sp-card-rot, 0deg));
+  transform-origin: 50% 88%;
+  filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.55));
+}
+body.theme-spoons .sp-pcard-idx {
+  font-size: 11px;
+  font-weight: 700;
+  font-family: Georgia, "Times New Roman", serif;
 }
 body.theme-spoons .sp-fan {
   position: absolute;
   inset: 0;
+  z-index: 6;
   pointer-events: none;
 }
 body.theme-spoons .sp-fan-spoon {
@@ -195,26 +234,41 @@ body.theme-spoons .sp-msg {
 }
 body.theme-spoons .sp-msg[hidden] { display: none; }
 
-/* Chamfered espresso ledger: one frame, hairline rows, no nested cards */
+/* Chamfered ledger: walnut outer rim, hammered-copper molding, hairline rows */
 body.theme-spoons .sp-ledger {
-  padding: 6px;
+  padding: 5px;
   clip-path: var(--sp-chamfer);
-  background-color: #7a4524;
+  background-color: #24160f;
   background-image:
-    radial-gradient(ellipse at 16% 18%, rgba(255, 206, 150, 0.4), transparent 44%),
-    linear-gradient(145deg, #c48448 0%, #8a4e28 42%, #5c2e16 70%, #a86434 100%);
-  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.4);
+    linear-gradient(180deg, rgba(255, 214, 160, 0.07), rgba(0, 0, 0, 0.32)),
+    url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+body.theme-spoons .sp-ledger-copper {
+  padding: 6px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  background-color: #7a4320;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 14% 16%, rgba(255, 220, 170, 0.38), transparent 42%),
+    linear-gradient(145deg, #d4924e 0%, #a45a2c 28%, #6e3418 52%, #c47a3c 78%, #8a4520 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 186, 0.5),
+    inset 0 -2px 0 rgba(48, 20, 8, 0.5);
 }
 body.theme-spoons .sp-list {
   display: flex;
   flex-direction: column;
   padding: 4px 8px 6px;
-  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
-  background: #16100c;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  background: #14100c;
+  box-shadow: inset 0 8px 16px rgba(0, 0, 0, 0.45);
 }
 body.theme-spoons .sp-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 76px minmax(118px, auto);
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
   min-height: 52px;
@@ -235,6 +289,7 @@ body.theme-spoons .sp-row-spoon {
   display: flex;
   align-items: center;
   justify-content: center;
+  justify-self: center;
   width: 76px;
   height: 28px;
 }
@@ -252,13 +307,17 @@ body.theme-spoons .sp-missed {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.01em;
-  color: #f6ead4;
-  background-color: #8a4a24;
+  color: #f3e2cc;
+  background-color: #6a3418;
   background-image:
-    radial-gradient(ellipse at 20% 20%, rgba(255, 214, 160, 0.4), transparent 50%),
-    linear-gradient(180deg, #c4783a 0%, #8a4a22 100%);
+    radial-gradient(ellipse at 22% 18%, rgba(232, 176, 112, 0.28), transparent 48%),
+    linear-gradient(180deg, #8a4a24 0%, #5c2c14 100%);
   border: 0;
   clip-path: var(--sp-btn);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 186, 130, 0.42),
+    inset 0 -1px 0 rgba(28, 12, 6, 0.55),
+    inset 0 0 0 1px rgba(196, 132, 72, 0.55);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -275,6 +334,7 @@ body.theme-spoons .sp-out-label {
   color: var(--sp-muted);
 }
 body.theme-spoons .sp-row.is-winner .sp-name { color: var(--sp-copper-hi); }
+body.theme-spoons .sp-row .sp-win-kicker { justify-self: end; }
 body.theme-spoons .sp-row.is-just-out { animation: sp-drop 0.28s ease-out; }
 @keyframes sp-drop { from { transform: scale(1.02); } to { transform: scale(1); } }
 body.theme-spoons .sp-h-empty { padding: 12px 8px; color: var(--sp-ivory-dim); font-size: 15px; font-weight: 600; text-align: center; }
