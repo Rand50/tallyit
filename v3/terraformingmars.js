@@ -95,7 +95,7 @@
       var owner = s.milestones[m.id];
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'tm-ms' + (owner == null && claimed >= 3 ? ' is-lock' : '');
+      btn.className = 'tm-ms' + (owner != null ? ' is-claimed' : '') + (owner == null && claimed >= 3 ? ' is-lock' : '');
       btn.dataset.ms = m.id;
       btn.disabled = owner == null && claimed >= 3;
       var lab = doc.createElement('span'); lab.textContent = m.name;
@@ -119,13 +119,11 @@
     var wrap = $('tm-awards');
     var list = $('tm-aw-list');
     var h = $('tm-aw-h');
-    var note = $('tm-aw-note');
     if (!wrap || !list) return;
     if (!A.awardsEnabled(s)) { wrap.hidden = true; return; }
     wrap.hidden = false;
     var funded = A.fundedCount(s);
     if (h) h.textContent = s.players.length === 2 ? 'Awards (5 / 0 VP)' : 'Awards (5 / 2 VP)';
-    if (note) note.textContent = A.awardPayoutNote(s);
     list.textContent = '';
     A.mapOf(s).awards.forEach(function (a) {
       var rec = s.awards[a.id] || { funded: false, first: [], second: [] };
@@ -142,34 +140,27 @@
       var places = doc.createElement('div');
       places.className = 'tm-aw-places';
       if (rec.funded) {
-        [['first', '1st (+5)'], ['second', '2nd (+2)']].forEach(function (pair) {
+        [['first', '+5'], ['second', '2nd']].forEach(function (pair) {
           if (pair[0] === 'second' && s.players.length < 3) return;
-          var slot = doc.createElement('div');
-          slot.className = 'tm-aw-slot is-' + pair[0];
           var lab = doc.createElement('button');
           lab.type = 'button';
-          lab.className = 'tm-aw-slot-btn';
-          lab.textContent = pair[0] === 'first' ? '1st · +5' : '2nd · +2';
+          lab.className = 'tm-aw-slot-btn is-' + pair[0];
+          lab.dataset.award = a.id;
+          lab.dataset.place = pair[0];
+          var seats = rec[pair[0]] || [];
+          lab.setAttribute('aria-pressed', seats.indexOf(selected) >= 0 ? 'true' : 'false');
+          lab.setAttribute('aria-label', a.name + ' ' + (pair[0] === 'first' ? '1st +5 VP' : '2nd place'));
+          var txt = doc.createElement('span');
+          txt.textContent = pair[1];
+          lab.appendChild(txt);
+          seats.forEach(function (idx) {
+            if (s.players[idx]) lab.appendChild(cube(s.players[idx].color));
+          });
           lab.addEventListener('click', function () {
             awardPick[a.id] = pair[0];
             apply(A.toggleAwardSeat(s, a.id, pair[0], selected));
           });
-          slot.appendChild(lab);
-          var chips = doc.createElement('div');
-          chips.className = 'tm-aw-chips';
-          s.players.forEach(function (p, i) {
-            var chip = doc.createElement('button');
-            chip.type = 'button';
-            chip.className = 'tm-chip' + ((rec[pair[0]] || []).indexOf(i) >= 0 ? ' is-on' : '');
-            chip.setAttribute('aria-label', p.name + ' ' + pair[1]);
-            chip.appendChild(cube(p.color));
-            chip.addEventListener('click', function () {
-              apply(A.toggleAwardSeat(s, a.id, pair[0], i));
-            });
-            chips.appendChild(chip);
-          });
-          slot.appendChild(chips);
-          places.appendChild(slot);
+          places.appendChild(lab);
         });
       }
       row.appendChild(places);

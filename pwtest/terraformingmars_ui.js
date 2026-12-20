@@ -104,10 +104,7 @@ async function addPlayer(P, name) {
     await L.sleep(80);
     await P.click('#tm-aw-list .tm-aw-name');
     await L.sleep(80);
-    await P.evaluate(() => {
-      const chips = [...document.querySelectorAll('#tm-aw-list .tm-chip')];
-      if (chips[0]) chips[0].click();
-    });
+    await P.click('#tm-aw-list .tm-aw-slot-btn.is-first');
     await L.sleep(120);
     const scored = await P.evaluate(() => {
       const g = window.ScoreTracker.getState().currentGame.tm;
@@ -137,6 +134,25 @@ async function addPlayer(P, name) {
     check(T('VP hex tokens have no overlap with -/+ or the score box'), tileFit.every((t) => !t.overlap), tileFit);
     const jumps = await P.evaluate(() => [...document.querySelectorAll('#tm-tr .tm-jump')].map((b) => b.textContent.trim()));
     check(T('TR jumps are only -5 and +5'), jumps.join(',') === '−5,+5' || jumps.join(',') === '-5,+5', jumps);
+    const chrome = await P.evaluate(() => {
+      const chassis = document.querySelector('.tm-chassis').getBoundingClientRect();
+      const jumps = [...document.querySelectorAll('#tm-tr .tm-jump, #tm-tr .tm-step')].map((b) => b.getBoundingClientRect());
+      const inside = jumps.every((r) => r.top >= chassis.top - 1 && r.bottom <= chassis.bottom + 1 && r.left >= chassis.left - 1 && r.right <= chassis.right + 1);
+      const ms = [...document.querySelectorAll('#tm-ms-row .tm-ms')].map((b) => Math.round(b.getBoundingClientRect().height));
+      const claimed = document.querySelector('#tm-ms-row .tm-ms.is-claimed');
+      const vp = claimed && claimed.querySelector('.tm-ms-vp');
+      const wrap = vp ? vp.getBoundingClientRect().top - claimed.getBoundingClientRect().top > 18 : false;
+      const note = document.getElementById('tm-aw-note');
+      const tiles = [...document.querySelectorAll('#tm-tiles .tm-tile')].map((t) => t.getBoundingClientRect());
+      const dock = document.getElementById('v262-ctl');
+      const dockBox = dock ? dock.getBoundingClientRect() : null;
+      const dockOverlap = !!(dockBox && tiles.some((t) => t.bottom > dockBox.top + 1 && t.top < dockBox.bottom - 1));
+      return { inside, ms, wrap, note: !!note, dockOverlap, dockTop: dockBox && dockBox.top, tileBottom: Math.max(...tiles.map((t) => t.bottom)) };
+    });
+    check(T('TR steppers sit inside the bronze chassis'), chrome.inside, chrome);
+    check(T('Milestone badges share one height and +5 stays on one line'), chrome.ms.length === 5 && chrome.ms.every((h) => h === chrome.ms[0]) && !chrome.wrap, chrome);
+    check(T('Awards card has no helper sentence'), !chrome.note, chrome);
+    if (vp.n === 'desk') check(T('Desktop 1440 VP tiles sit fully above the floating dock'), !chrome.dockOverlap, chrome);
     await P.evaluate(() => window.scrollTo(0, 0));
     await L.sleep(200);
     await shot('score');

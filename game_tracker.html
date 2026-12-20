@@ -9088,8 +9088,9 @@ body.theme-tickettoride #ttr-shell input:focus-visible { outline: 2px solid var(
 body.theme-terraformingmars {
   --tm-iron: #1a100c;
   --tm-bronze: #8a5a32;
-  --tm-bronze-hi: #d7b07a;
-  --tm-bronze-lo: #4a2c18;
+  --tm-bronze-hi: #c4a06a;
+  --tm-bronze-lo: #4a2c1b;
+  --tm-chassis: #2b180e;
   --tm-steel: #c5ced6;
   --tm-steel-lo: #6d7882;
   --tm-slate: #10161d;
@@ -9100,6 +9101,7 @@ body.theme-terraformingmars {
   --tm-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
   --tm-chamfer: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
   --tm-plate: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  --tm-crown: polygon(10px 26px, 18% 26px, 22% 10px, 28% 0, 72% 0, 78% 10px, 82% 26px, calc(100% - 10px) 26px, 100% 38px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 38px);
   background-color: #120b08;
   color: var(--tm-ink);
   font-family: var(--tm-sans);
@@ -9136,7 +9138,7 @@ body.theme-terraformingmars #tm-shell {
   width: 100%;
   min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: calc(10px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 20px);
+  padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 8px);
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -9155,12 +9157,12 @@ body.theme-terraformingmars .tm-backdrop {
 }
 body.theme-terraformingmars #tm-shell > :not(.tm-backdrop) { position: relative; z-index: 1; }
 
-body.theme-terraformingmars .tm-head { text-align: center; margin: 0 0 8px; }
+body.theme-terraformingmars .tm-head { text-align: center; margin: 0 0 6px; }
 body.theme-terraformingmars .tm-title {
   margin: 0;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #fff8ee;
   text-shadow: 0 1px 2px rgba(0,0,0,0.7);
@@ -9168,35 +9170,35 @@ body.theme-terraformingmars .tm-title {
 }
 body.theme-terraformingmars .tm-title-dot { color: var(--tm-gold); }
 body.theme-terraformingmars .tm-map-label {
-  margin: 3px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--tm-muted);
+  color: #f0d2a2;
 }
 
 body.theme-terraformingmars .tm-standings-frame {
-  margin: 0 0 18px;
+  margin: 0 0 6px;
   padding: 2px;
-  background: linear-gradient(180deg, #e8eef2 0%, #8b97a1 42%, #d5dee4 100%);
+  background: linear-gradient(180deg, #7d8792 0%, #2c343e 46%, #5a6570 100%);
   clip-path: var(--tm-chamfer);
+  filter: drop-shadow(0 1px 0 rgba(12, 16, 20, 0.7));
 }
 body.theme-terraformingmars .tm-standings {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: space-around;
-  gap: 4px 8px;
-  padding: 8px 8px 10px;
+  gap: 0;
+  padding: 6px 4px 7px;
   background:
-    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 28%),
-    linear-gradient(180deg, #1a222b 0%, #0d1218 100%);
+    linear-gradient(180deg, rgba(210, 220, 228, 0.12), transparent 30%),
+    linear-gradient(180deg, #1b232c 0%, #0c1116 100%);
   clip-path: var(--tm-chamfer);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -8px 14px rgba(0,0,0,0.35);
+  box-shadow: inset 0 1px 0 rgba(210, 220, 228, 0.28), inset 0 -8px 14px rgba(0,0,0,0.4);
 }
 body.theme-terraformingmars .tm-seat {
-  flex: 1 1 96px;
-  min-width: 88px;
+  flex: 1 1 0;
+  min-width: 0;
   min-height: 52px;
   display: grid;
   grid-template-columns: auto auto;
@@ -9206,14 +9208,17 @@ body.theme-terraformingmars .tm-seat {
   align-items: center;
   justify-content: center;
   column-gap: 6px;
-  row-gap: 2px;
-  padding: 4px 4px;
+  row-gap: 1px;
+  padding: 3px 6px;
   border: 0;
   background: transparent;
   color: #f4f7fa;
   cursor: pointer;
 }
-body.theme-terraformingmars .tm-seat.is-pick .tm-cube-svg { filter: drop-shadow(0 0 4px rgba(255, 214, 120, 0.95)); }
+body.theme-terraformingmars .tm-seat + .tm-seat { box-shadow: inset 1px 0 0 rgba(168, 184, 196, 0.28); }
+body.theme-terraformingmars .tm-seat.is-pick .tm-cube-svg {
+  filter: drop-shadow(0 0 5px rgba(255, 214, 120, 1)) drop-shadow(0 0 1px #fff4c8);
+}
 body.theme-terraformingmars .tm-seat.is-lead .tm-seat-vp { color: #ffe7a8; }
 body.theme-terraformingmars .tm-seat-name {
   grid-area: name;
@@ -9236,65 +9241,94 @@ body.theme-terraformingmars .tm-seat-vp {
 body.theme-terraformingmars .tm-cube {
   grid-area: cube;
   display: inline-flex;
-  width: 28px;
-  height: 32px;
-  flex: 0 0 28px;
+  width: 32px;
+  height: 36px;
+  flex: 0 0 32px;
 }
-body.theme-terraformingmars .tm-cube-svg { width: 28px; height: 32px; display: block; }
+body.theme-terraformingmars .tm-cube-svg { width: 32px; height: 36px; display: block; }
 body.theme-terraformingmars .tm-ms .tm-cube,
-body.theme-terraformingmars .tm-chip .tm-cube { width: 22px; height: 26px; flex-basis: 22px; }
+body.theme-terraformingmars .tm-aw-slot-btn .tm-cube { width: 18px; height: 20px; flex-basis: 18px; }
 body.theme-terraformingmars .tm-ms .tm-cube-svg,
-body.theme-terraformingmars .tm-chip .tm-cube-svg { width: 22px; height: 26px; }
+body.theme-terraformingmars .tm-aw-slot-btn .tm-cube-svg { width: 18px; height: 20px; }
 
 body.theme-terraformingmars .tm-board-frame {
   position: relative;
-  margin-top: 42px;
-  padding: 3px;
+  margin-top: 24px;
+  padding: 0;
   overflow: visible;
-  background: linear-gradient(180deg, #f0d2a2 0%, #a56a38 38%, #6a3d20 72%, #e0b57a 100%);
+}
+body.theme-terraformingmars .tm-chassis {
+  position: relative;
+  padding: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #4a2c1b 0%, #3a2214 42%, #2b180e 100%);
+  clip-path: var(--tm-crown);
+  box-shadow:
+    inset 0 1px 0 rgba(212, 168, 112, 0.55),
+    inset 0 0 0 1px #6a4428,
+    inset 0 0 0 4px #1a0e08;
+  filter: drop-shadow(0 0 0.6px #c4a06a);
 }
 body.theme-terraformingmars .tm-board {
   position: relative;
-  padding: 8px 8px 10px;
+  padding: 4px 7px 6px;
   background:
-    linear-gradient(180deg, rgba(255, 214, 150, 0.12), transparent 18%),
-    linear-gradient(180deg, #6a4226 0%, #3d2416 46%, #2a1810 100%);
-  clip-path: polygon(14px 8px, calc(100% - 14px) 8px, 100% 22px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 22px);
-  box-shadow: inset 0 0 0 1px rgba(255, 220, 170, 0.28), inset 0 10px 18px rgba(0,0,0,0.28);
+    linear-gradient(180deg, rgba(255, 214, 150, 0.08), transparent 16%),
+    linear-gradient(180deg, #3a2214 0%, #2b180e 100%);
+  box-shadow: inset 0 8px 14px rgba(0,0,0,0.28);
 }
 
 body.theme-terraformingmars .tm-tr {
   display: grid;
-  grid-template-columns: 44px 44px minmax(0, 1fr) 44px 44px;
+  grid-template-columns: 44px 44px minmax(112px, 1fr) 44px 44px;
   grid-template-areas:
-    "jumpm minus globe plus jumpp"
+    "jumpm minus gap plus jumpp"
     "edit edit edit edit edit";
   align-items: center;
   justify-items: center;
   gap: 4px;
-  margin: -58px 4px 0;
-  padding: 0 4px 6px;
+  margin: 0;
+  padding: 26px 10px 4px;
 }
 body.theme-terraformingmars .tm-tr .tm-jump[data-tr="-5"] { grid-area: jumpm; }
 body.theme-terraformingmars .tm-tr-minus { grid-area: minus; }
+body.theme-terraformingmars .tm-tr-gap { grid-area: gap; width: 112px; height: 44px; }
 body.theme-terraformingmars .tm-tr-plus { grid-area: plus; }
 body.theme-terraformingmars .tm-tr .tm-jump[data-tr="5"] { grid-area: jumpp; }
 body.theme-terraformingmars .tm-globe {
-  grid-area: globe;
-  position: relative;
-  z-index: 2;
-  width: 118px;
-  height: 118px;
+  position: absolute;
+  left: 50%;
+  top: -24px;
+  z-index: 3;
+  width: 108px;
+  height: 108px;
+  margin-left: -54px;
   padding: 0;
   border: 0;
+  border-radius: 50%;
+  overflow: hidden;
   background: transparent;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-globe-art {
-  width: 118px;
-  height: 118px;
+  width: 108px;
+  height: 108px;
   object-fit: contain;
   display: block;
+  transform: scale(1.08);
+  filter: brightness(1.16) saturate(1.14) drop-shadow(0 0 10px rgba(255, 168, 84, 0.35));
+}
+body.theme-terraformingmars .tm-globe::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 8%;
+  height: 28%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 232, 190, 0.42), transparent 72%);
+  pointer-events: none;
 }
 body.theme-terraformingmars .tm-globe-kicker,
 body.theme-terraformingmars .tm-globe-val {
@@ -9303,11 +9337,11 @@ body.theme-terraformingmars .tm-globe-val {
   right: 0;
   text-align: center;
   color: #fff8ee;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.8);
   pointer-events: none;
 }
-body.theme-terraformingmars .tm-globe-kicker { top: 36px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
-body.theme-terraformingmars .tm-globe-val { top: 50px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+body.theme-terraformingmars .tm-globe-kicker { top: 30px; font-size: 15px; font-weight: 800; letter-spacing: 0.16em; }
+body.theme-terraformingmars .tm-globe-val { top: 46px; font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; }
 
 body.theme-terraformingmars .tm-jump,
 body.theme-terraformingmars .tm-step {
@@ -9322,20 +9356,20 @@ body.theme-terraformingmars .tm-step {
   background:
     linear-gradient(180deg, #5a3a24 0%, #2a1a12 55%, #1a100c 100%);
   clip-path: var(--tm-plate);
-  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.35), inset 0 -2px 0 rgba(0,0,0,0.45);
+  box-shadow: inset 0 1px 0 rgba(212, 168, 112, 0.5), inset 0 -2px 0 rgba(0,0,0,0.5), inset 0 0 0 1px #6a4428;
 }
 body.theme-terraformingmars .tm-jump { font-size: 13px; }
 
 body.theme-terraformingmars .tm-strip {
-  margin: 0 0 8px;
-  padding: 7px 7px 8px;
+  margin: 0 0 4px;
+  padding: 4px 6px 4px;
   background: linear-gradient(180deg, #151c24 0%, #0d1218 100%);
   clip-path: var(--tm-plate);
   box-shadow: inset 0 0 0 1px #3a4652, inset 0 8px 12px rgba(0,0,0,0.35);
 }
 body.theme-terraformingmars .tm-strip[hidden] { display: none; }
 body.theme-terraformingmars .tm-strip-h {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: 13px;
   font-weight: 700;
   text-align: center;
@@ -9344,44 +9378,51 @@ body.theme-terraformingmars .tm-strip-h {
 body.theme-terraformingmars .tm-ms-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
 }
 body.theme-terraformingmars .tm-ms:nth-child(4),
 body.theme-terraformingmars .tm-ms:nth-child(5) { grid-column: span 1; }
 body.theme-terraformingmars .tm-ms {
   min-height: 44px;
-  padding: 4px 5px;
+  height: 44px;
+  max-height: 44px;
+  padding: 0 4px;
   display: inline-flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
   gap: 3px;
   border: 0;
-  background: linear-gradient(180deg, #f2f5f7 0%, #c5ced6 48%, #9aa6b0 100%);
+  background: linear-gradient(180deg, #b7c1c9 0%, #8b97a1 52%, #6d7882 100%);
   color: #1a2228;
   font-size: 11px;
   font-weight: 700;
+  white-space: nowrap;
   clip-path: var(--tm-plate);
-  box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 #6d7882;
+  box-shadow: inset 0 1px 0 #e8eef2, inset 0 -2px 0 #4e5962, inset 0 0 0 1px #d5dee6;
   cursor: pointer;
 }
-body.theme-terraformingmars .tm-ms.is-lock { opacity: 0.42; }
-body.theme-terraformingmars .tm-ms-vp { color: #3d2a10; font-weight: 700; font-size: 12px; }
-
-body.theme-terraformingmars .tm-aw-note {
-  margin: 0 0 4px;
-  font-size: 12px;
-  color: #b7c2cb;
-  text-align: center;
+body.theme-terraformingmars .tm-ms span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+body.theme-terraformingmars .tm-ms.is-claimed {
+  background: linear-gradient(180deg, #ffffff 0%, #e4ebf0 42%, #c5ced6 100%);
+  color: #12181e;
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 #7d8792, inset 0 0 0 1px #f4f7fa;
+}
+body.theme-terraformingmars .tm-ms.is-lock { opacity: 0.42; }
+body.theme-terraformingmars .tm-ms-vp { color: #6a3d10; font-weight: 800; font-size: 12px; flex: 0 0 auto; }
+
 body.theme-terraformingmars .tm-aw {
   display: grid;
-  grid-template-columns: minmax(78px, 0.8fr) minmax(0, 1.4fr);
-  gap: 2px 6px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px;
   align-items: center;
   min-height: 44px;
   padding: 0;
-  border-top: 1px solid rgba(90, 108, 122, 0.35);
+  border-top: 1px solid rgba(90, 108, 122, 0.28);
 }
 body.theme-terraformingmars .tm-aw:first-child { border-top: 0; }
 body.theme-terraformingmars .tm-aw-name {
@@ -9399,73 +9440,58 @@ body.theme-terraformingmars .tm-aw-name::before { content: "• "; color: #9aa8b
 body.theme-terraformingmars .tm-aw.is-lock .tm-aw-name { opacity: 0.42; }
 body.theme-terraformingmars .tm-aw-places {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   align-items: center;
   gap: 4px;
 }
-body.theme-terraformingmars .tm-aw-slot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-}
 body.theme-terraformingmars .tm-aw-slot-btn {
   min-height: 44px;
-  min-width: 72px;
+  min-width: 64px;
   padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   border: 0;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   clip-path: var(--tm-plate);
 }
-body.theme-terraformingmars .tm-aw-slot.is-first .tm-aw-slot-btn {
+body.theme-terraformingmars .tm-aw-slot-btn.is-first {
   background: linear-gradient(180deg, #f0c56a 0%, #c48a2a 100%);
   color: #2a1a08;
   box-shadow: inset 0 1px 0 #ffe7a8, inset 0 -2px 0 #8a5a14;
 }
-body.theme-terraformingmars .tm-aw-slot.is-second .tm-aw-slot-btn {
+body.theme-terraformingmars .tm-aw-slot-btn.is-second {
   background: linear-gradient(180deg, #c9844a 0%, #8a4e24 100%);
   color: #fff4e4;
   box-shadow: inset 0 1px 0 #e8b888, inset 0 -2px 0 #5a3014;
 }
-body.theme-terraformingmars .tm-aw-chips { display: flex; gap: 0; flex-wrap: wrap; justify-content: flex-end; }
-body.theme-terraformingmars .tm-chip {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-body.theme-terraformingmars .tm-chip.is-on .tm-cube-svg { filter: drop-shadow(0 0 3px rgba(255, 214, 120, 0.95)); }
 
 body.theme-terraformingmars .tm-tiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px;
+  gap: 5px;
 }
 body.theme-terraformingmars .tm-tile {
-  padding: 2px;
   min-width: 0;
-  background: linear-gradient(180deg, #e0b57a 0%, #8a5a32 50%, #c49258 100%);
+  padding: 4px 4px 4px;
+  background:
+    linear-gradient(180deg, rgba(212, 168, 112, 0.12), transparent 28%),
+    linear-gradient(180deg, #4a2c1b 0%, #2b180e 100%);
   clip-path: var(--tm-plate);
+  box-shadow: inset 0 1px 0 rgba(212, 168, 112, 0.45), inset 0 0 0 1px #6a4428, inset 0 -2px 0 #1a0e08;
 }
 body.theme-terraformingmars .tm-tile-row {
   display: grid;
-  grid-template-columns: 44px 44px 44px 44px;
+  grid-template-columns: 44px minmax(42px, 1fr) 44px 44px;
   align-items: center;
-  justify-content: space-between;
-  gap: 1px;
-  padding: 6px 2px 2px;
-  background: linear-gradient(180deg, #5a3822 0%, #3a2416 100%);
-  clip-path: var(--tm-plate);
-  box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.22);
+  justify-items: center;
+  gap: 2px;
+  padding: 0;
+  background: transparent;
 }
 body.theme-terraformingmars .tm-tile-art {
   min-width: 44px;
@@ -9476,11 +9502,15 @@ body.theme-terraformingmars .tm-tile-art {
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-tile-art img {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   object-fit: contain;
   display: block;
   margin: 0 auto;
+}
+body.theme-terraformingmars .tm-tile[data-field="greeneries"] img,
+body.theme-terraformingmars .tm-tile[data-field="cardVP"] img {
+  filter: brightness(1.18) saturate(1.16);
 }
 body.theme-terraformingmars .tm-tile-score {
   min-width: 44px;
@@ -9502,13 +9532,13 @@ body.theme-terraformingmars .tm-tile-val {
   line-height: 44px;
 }
 body.theme-terraformingmars .tm-tile-lab {
-  margin: 0;
-  padding: 3px 4px 6px;
+  margin: 2px 0 0;
+  padding: 0 4px;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
   color: #f0e2cc;
-  background: linear-gradient(180deg, #3a2416 0%, #2a1810 100%);
+  background: transparent;
 }
 
 body.theme-terraformingmars .tm-edit {
@@ -17308,8 +17338,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 <div id="tm-shell" class="tm-shell" aria-label="Terraforming Mars final scoring">
   <img class="tm-backdrop" src="assets/terraformingmars/tm_backdrop.webp" alt="" width="900" height="1600" decoding="async" draggable="false" aria-hidden="true">
   <header class="tm-head">
-    <h1 class="tm-title">Terraforming Mars <span class="tm-title-dot">·</span> Final Scoring</h1>
-    <p class="tm-map-label" id="tm-map-label">Tharsis</p>
+    <h1 class="tm-title">Terraforming Mars <span class="tm-title-dot">·</span> <span class="tm-map-label" id="tm-map-label">Tharsis</span></h1>
   </header>
 
   <div class="tm-standings-frame">
@@ -17317,92 +17346,94 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
   </div>
 
   <section class="tm-board-frame" aria-label="Final scoring board">
-    <div class="tm-tr" id="tm-tr">
-      <button type="button" class="tm-jump" data-tr="-5" aria-label="Decrease TR by 5">−5</button>
-      <button type="button" class="tm-step tm-tr-minus" id="tm-tr-minus" aria-label="Decrease TR">−</button>
-      <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
-        <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-        <span class="tm-globe-kicker" aria-hidden="true">TR</span>
-        <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
-      </button>
-      <button type="button" class="tm-step tm-tr-plus" id="tm-tr-plus" aria-label="Increase TR">+</button>
-      <button type="button" class="tm-jump" data-tr="5" aria-label="Increase TR by 5">+5</button>
-      <label class="tm-edit" id="tm-tr-edit" hidden>
-        <span>TR</span>
-        <input id="tm-tr-input" type="number" inputmode="numeric" min="0" step="1" aria-label="Terraform Rating">
-      </label>
-    </div>
-    <div class="tm-board" id="tm-board">
-      <section class="tm-strip" id="tm-milestones" aria-label="Milestones">
-        <h2 class="tm-strip-h" id="tm-ms-h">Milestones (0/3 claimed)</h2>
-        <div class="tm-ms-row" id="tm-ms-row"></div>
-      </section>
-
-      <section class="tm-strip" id="tm-awards" aria-label="Awards">
-        <h2 class="tm-strip-h" id="tm-aw-h">Awards (5 / 2 VP)</h2>
-        <p class="tm-aw-note" id="tm-aw-note"></p>
-        <div class="tm-aw-list" id="tm-aw-list"></div>
-      </section>
-
-      <div class="tm-tiles" id="tm-tiles">
-        <article class="tm-tile" data-field="greeneries">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
-            <button type="button" class="tm-tile-art" data-edit="greeneries" aria-label="Edit Greeneries">
-              <img src="assets/terraformingmars/tm_greenery_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="greeneries" aria-label="Edit Greeneries score">
-              <span class="tm-tile-val" id="tm-val-greeneries">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
-          </div>
-          <p class="tm-tile-lab">Greeneries</p>
-        </article>
-        <article class="tm-tile" data-field="cityAdjVP">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
-            <button type="button" class="tm-tile-art" data-edit="cityAdjVP" aria-label="Edit City Adj. VP">
-              <img src="assets/terraformingmars/tm_city_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="cityAdjVP" aria-label="Edit City Adj. VP score">
-              <span class="tm-tile-val" id="tm-val-cityAdjVP">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
-          </div>
-          <p class="tm-tile-lab">City Adj. VP</p>
-        </article>
-        <article class="tm-tile" data-field="cardVP">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
-            <button type="button" class="tm-tile-art" data-edit="cardVP" aria-label="Edit Card VP">
-              <img src="assets/terraformingmars/tm_vp_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="cardVP" aria-label="Edit Card VP score">
-              <span class="tm-tile-val" id="tm-val-cardVP">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
-          </div>
-          <p class="tm-tile-lab">Card VP</p>
-        </article>
-        <article class="tm-tile" data-field="mc">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
-            <button type="button" class="tm-tile-art" data-edit="mc" aria-label="Edit M€ tiebreaker">
-              <img src="assets/terraformingmars/tm_mc_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="mc" aria-label="Edit M€ score">
-              <span class="tm-tile-val" id="tm-val-mc">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
-          </div>
-          <p class="tm-tile-lab">M€ Tiebreaker</p>
-        </article>
+    <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
+      <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+      <span class="tm-globe-kicker" aria-hidden="true">TR</span>
+      <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
+    </button>
+    <div class="tm-chassis">
+      <div class="tm-tr" id="tm-tr">
+        <button type="button" class="tm-jump" data-tr="-5" aria-label="Decrease TR by 5">−5</button>
+        <button type="button" class="tm-step tm-tr-minus" id="tm-tr-minus" aria-label="Decrease TR">−</button>
+        <span class="tm-tr-gap" aria-hidden="true"></span>
+        <button type="button" class="tm-step tm-tr-plus" id="tm-tr-plus" aria-label="Increase TR">+</button>
+        <button type="button" class="tm-jump" data-tr="5" aria-label="Increase TR by 5">+5</button>
+        <label class="tm-edit" id="tm-tr-edit" hidden>
+          <span>TR</span>
+          <input id="tm-tr-input" type="number" inputmode="numeric" min="0" step="1" aria-label="Terraform Rating">
+        </label>
       </div>
-      <label class="tm-edit" id="tm-field-edit" hidden>
-        <span id="tm-field-edit-lab">Value</span>
-        <input id="tm-field-input" type="number" inputmode="numeric" step="1" aria-label="Edit value">
-      </label>
-      <p class="tm-msg" id="tm-msg" role="status" hidden></p>
+      <div class="tm-board" id="tm-board">
+        <section class="tm-strip" id="tm-milestones" aria-label="Milestones">
+          <h2 class="tm-strip-h" id="tm-ms-h">Milestones (0/3 claimed)</h2>
+          <div class="tm-ms-row" id="tm-ms-row"></div>
+        </section>
+
+        <section class="tm-strip" id="tm-awards" aria-label="Awards">
+          <h2 class="tm-strip-h" id="tm-aw-h">Awards (5 / 2 VP)</h2>
+          <div class="tm-aw-list" id="tm-aw-list"></div>
+        </section>
+
+        <div class="tm-tiles" id="tm-tiles">
+          <article class="tm-tile" data-field="greeneries">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
+              <button type="button" class="tm-tile-art" data-edit="greeneries" aria-label="Edit Greeneries">
+                <img src="assets/terraformingmars/tm_greenery_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="greeneries" aria-label="Edit Greeneries score">
+                <span class="tm-tile-val" id="tm-val-greeneries">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
+            </div>
+            <p class="tm-tile-lab">Greeneries</p>
+          </article>
+          <article class="tm-tile" data-field="cityAdjVP">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
+              <button type="button" class="tm-tile-art" data-edit="cityAdjVP" aria-label="Edit City Adj. VP">
+                <img src="assets/terraformingmars/tm_city_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="cityAdjVP" aria-label="Edit City Adj. VP score">
+                <span class="tm-tile-val" id="tm-val-cityAdjVP">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
+            </div>
+            <p class="tm-tile-lab">City Adj. VP</p>
+          </article>
+          <article class="tm-tile" data-field="cardVP">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
+              <button type="button" class="tm-tile-art" data-edit="cardVP" aria-label="Edit Card VP">
+                <img src="assets/terraformingmars/tm_vp_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="cardVP" aria-label="Edit Card VP score">
+                <span class="tm-tile-val" id="tm-val-cardVP">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
+            </div>
+            <p class="tm-tile-lab">Card VP</p>
+          </article>
+          <article class="tm-tile" data-field="mc">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
+              <button type="button" class="tm-tile-art" data-edit="mc" aria-label="Edit M€ tiebreaker">
+                <img src="assets/terraformingmars/tm_mc_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="mc" aria-label="Edit M€ score">
+                <span class="tm-tile-val" id="tm-val-mc">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
+            </div>
+            <p class="tm-tile-lab">M€ Tiebreaker</p>
+          </article>
+        </div>
+        <label class="tm-edit" id="tm-field-edit" hidden>
+          <span id="tm-field-edit-lab">Value</span>
+          <input id="tm-field-input" type="number" inputmode="numeric" step="1" aria-label="Edit value">
+        </label>
+        <p class="tm-msg" id="tm-msg" role="status" hidden></p>
+      </div>
     </div>
   </section>
 </div>
@@ -29194,7 +29225,7 @@ window.SocialUI = (function () {
       var owner = s.milestones[m.id];
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'tm-ms' + (owner == null && claimed >= 3 ? ' is-lock' : '');
+      btn.className = 'tm-ms' + (owner != null ? ' is-claimed' : '') + (owner == null && claimed >= 3 ? ' is-lock' : '');
       btn.dataset.ms = m.id;
       btn.disabled = owner == null && claimed >= 3;
       var lab = doc.createElement('span'); lab.textContent = m.name;
@@ -29218,13 +29249,11 @@ window.SocialUI = (function () {
     var wrap = $('tm-awards');
     var list = $('tm-aw-list');
     var h = $('tm-aw-h');
-    var note = $('tm-aw-note');
     if (!wrap || !list) return;
     if (!A.awardsEnabled(s)) { wrap.hidden = true; return; }
     wrap.hidden = false;
     var funded = A.fundedCount(s);
     if (h) h.textContent = s.players.length === 2 ? 'Awards (5 / 0 VP)' : 'Awards (5 / 2 VP)';
-    if (note) note.textContent = A.awardPayoutNote(s);
     list.textContent = '';
     A.mapOf(s).awards.forEach(function (a) {
       var rec = s.awards[a.id] || { funded: false, first: [], second: [] };
@@ -29241,34 +29270,27 @@ window.SocialUI = (function () {
       var places = doc.createElement('div');
       places.className = 'tm-aw-places';
       if (rec.funded) {
-        [['first', '1st (+5)'], ['second', '2nd (+2)']].forEach(function (pair) {
+        [['first', '+5'], ['second', '2nd']].forEach(function (pair) {
           if (pair[0] === 'second' && s.players.length < 3) return;
-          var slot = doc.createElement('div');
-          slot.className = 'tm-aw-slot is-' + pair[0];
           var lab = doc.createElement('button');
           lab.type = 'button';
-          lab.className = 'tm-aw-slot-btn';
-          lab.textContent = pair[0] === 'first' ? '1st · +5' : '2nd · +2';
+          lab.className = 'tm-aw-slot-btn is-' + pair[0];
+          lab.dataset.award = a.id;
+          lab.dataset.place = pair[0];
+          var seats = rec[pair[0]] || [];
+          lab.setAttribute('aria-pressed', seats.indexOf(selected) >= 0 ? 'true' : 'false');
+          lab.setAttribute('aria-label', a.name + ' ' + (pair[0] === 'first' ? '1st +5 VP' : '2nd place'));
+          var txt = doc.createElement('span');
+          txt.textContent = pair[1];
+          lab.appendChild(txt);
+          seats.forEach(function (idx) {
+            if (s.players[idx]) lab.appendChild(cube(s.players[idx].color));
+          });
           lab.addEventListener('click', function () {
             awardPick[a.id] = pair[0];
             apply(A.toggleAwardSeat(s, a.id, pair[0], selected));
           });
-          slot.appendChild(lab);
-          var chips = doc.createElement('div');
-          chips.className = 'tm-aw-chips';
-          s.players.forEach(function (p, i) {
-            var chip = doc.createElement('button');
-            chip.type = 'button';
-            chip.className = 'tm-chip' + ((rec[pair[0]] || []).indexOf(i) >= 0 ? ' is-on' : '');
-            chip.setAttribute('aria-label', p.name + ' ' + pair[1]);
-            chip.appendChild(cube(p.color));
-            chip.addEventListener('click', function () {
-              apply(A.toggleAwardSeat(s, a.id, pair[0], i));
-            });
-            chips.appendChild(chip);
-          });
-          slot.appendChild(chips);
-          places.appendChild(slot);
+          places.appendChild(lab);
         });
       }
       row.appendChild(places);

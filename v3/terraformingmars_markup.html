@@ -1,8 +1,7 @@
 <div id="tm-shell" class="tm-shell" aria-label="Terraforming Mars final scoring">
   <img class="tm-backdrop" src="assets/terraformingmars/tm_backdrop.webp" alt="" width="900" height="1600" decoding="async" draggable="false" aria-hidden="true">
   <header class="tm-head">
-    <h1 class="tm-title">Terraforming Mars <span class="tm-title-dot">·</span> Final Scoring</h1>
-    <p class="tm-map-label" id="tm-map-label">Tharsis</p>
+    <h1 class="tm-title">Terraforming Mars <span class="tm-title-dot">·</span> <span class="tm-map-label" id="tm-map-label">Tharsis</span></h1>
   </header>
 
   <div class="tm-standings-frame">
@@ -10,92 +9,94 @@
   </div>
 
   <section class="tm-board-frame" aria-label="Final scoring board">
-    <div class="tm-tr" id="tm-tr">
-      <button type="button" class="tm-jump" data-tr="-5" aria-label="Decrease TR by 5">−5</button>
-      <button type="button" class="tm-step tm-tr-minus" id="tm-tr-minus" aria-label="Decrease TR">−</button>
-      <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
-        <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-        <span class="tm-globe-kicker" aria-hidden="true">TR</span>
-        <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
-      </button>
-      <button type="button" class="tm-step tm-tr-plus" id="tm-tr-plus" aria-label="Increase TR">+</button>
-      <button type="button" class="tm-jump" data-tr="5" aria-label="Increase TR by 5">+5</button>
-      <label class="tm-edit" id="tm-tr-edit" hidden>
-        <span>TR</span>
-        <input id="tm-tr-input" type="number" inputmode="numeric" min="0" step="1" aria-label="Terraform Rating">
-      </label>
-    </div>
-    <div class="tm-board" id="tm-board">
-      <section class="tm-strip" id="tm-milestones" aria-label="Milestones">
-        <h2 class="tm-strip-h" id="tm-ms-h">Milestones (0/3 claimed)</h2>
-        <div class="tm-ms-row" id="tm-ms-row"></div>
-      </section>
-
-      <section class="tm-strip" id="tm-awards" aria-label="Awards">
-        <h2 class="tm-strip-h" id="tm-aw-h">Awards (5 / 2 VP)</h2>
-        <p class="tm-aw-note" id="tm-aw-note"></p>
-        <div class="tm-aw-list" id="tm-aw-list"></div>
-      </section>
-
-      <div class="tm-tiles" id="tm-tiles">
-        <article class="tm-tile" data-field="greeneries">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
-            <button type="button" class="tm-tile-art" data-edit="greeneries" aria-label="Edit Greeneries">
-              <img src="assets/terraformingmars/tm_greenery_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="greeneries" aria-label="Edit Greeneries score">
-              <span class="tm-tile-val" id="tm-val-greeneries">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
-          </div>
-          <p class="tm-tile-lab">Greeneries</p>
-        </article>
-        <article class="tm-tile" data-field="cityAdjVP">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
-            <button type="button" class="tm-tile-art" data-edit="cityAdjVP" aria-label="Edit City Adj. VP">
-              <img src="assets/terraformingmars/tm_city_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="cityAdjVP" aria-label="Edit City Adj. VP score">
-              <span class="tm-tile-val" id="tm-val-cityAdjVP">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
-          </div>
-          <p class="tm-tile-lab">City Adj. VP</p>
-        </article>
-        <article class="tm-tile" data-field="cardVP">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
-            <button type="button" class="tm-tile-art" data-edit="cardVP" aria-label="Edit Card VP">
-              <img src="assets/terraformingmars/tm_vp_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="cardVP" aria-label="Edit Card VP score">
-              <span class="tm-tile-val" id="tm-val-cardVP">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
-          </div>
-          <p class="tm-tile-lab">Card VP</p>
-        </article>
-        <article class="tm-tile" data-field="mc">
-          <div class="tm-tile-row">
-            <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
-            <button type="button" class="tm-tile-art" data-edit="mc" aria-label="Edit M€ tiebreaker">
-              <img src="assets/terraformingmars/tm_mc_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
-            </button>
-            <button type="button" class="tm-tile-score" data-edit="mc" aria-label="Edit M€ score">
-              <span class="tm-tile-val" id="tm-val-mc">0</span>
-            </button>
-            <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
-          </div>
-          <p class="tm-tile-lab">M€ Tiebreaker</p>
-        </article>
+    <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
+      <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+      <span class="tm-globe-kicker" aria-hidden="true">TR</span>
+      <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
+    </button>
+    <div class="tm-chassis">
+      <div class="tm-tr" id="tm-tr">
+        <button type="button" class="tm-jump" data-tr="-5" aria-label="Decrease TR by 5">−5</button>
+        <button type="button" class="tm-step tm-tr-minus" id="tm-tr-minus" aria-label="Decrease TR">−</button>
+        <span class="tm-tr-gap" aria-hidden="true"></span>
+        <button type="button" class="tm-step tm-tr-plus" id="tm-tr-plus" aria-label="Increase TR">+</button>
+        <button type="button" class="tm-jump" data-tr="5" aria-label="Increase TR by 5">+5</button>
+        <label class="tm-edit" id="tm-tr-edit" hidden>
+          <span>TR</span>
+          <input id="tm-tr-input" type="number" inputmode="numeric" min="0" step="1" aria-label="Terraform Rating">
+        </label>
       </div>
-      <label class="tm-edit" id="tm-field-edit" hidden>
-        <span id="tm-field-edit-lab">Value</span>
-        <input id="tm-field-input" type="number" inputmode="numeric" step="1" aria-label="Edit value">
-      </label>
-      <p class="tm-msg" id="tm-msg" role="status" hidden></p>
+      <div class="tm-board" id="tm-board">
+        <section class="tm-strip" id="tm-milestones" aria-label="Milestones">
+          <h2 class="tm-strip-h" id="tm-ms-h">Milestones (0/3 claimed)</h2>
+          <div class="tm-ms-row" id="tm-ms-row"></div>
+        </section>
+
+        <section class="tm-strip" id="tm-awards" aria-label="Awards">
+          <h2 class="tm-strip-h" id="tm-aw-h">Awards (5 / 2 VP)</h2>
+          <div class="tm-aw-list" id="tm-aw-list"></div>
+        </section>
+
+        <div class="tm-tiles" id="tm-tiles">
+          <article class="tm-tile" data-field="greeneries">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Greeneries">−</button>
+              <button type="button" class="tm-tile-art" data-edit="greeneries" aria-label="Edit Greeneries">
+                <img src="assets/terraformingmars/tm_greenery_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="greeneries" aria-label="Edit Greeneries score">
+                <span class="tm-tile-val" id="tm-val-greeneries">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase Greeneries">+</button>
+            </div>
+            <p class="tm-tile-lab">Greeneries</p>
+          </article>
+          <article class="tm-tile" data-field="cityAdjVP">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease City Adj. VP">−</button>
+              <button type="button" class="tm-tile-art" data-edit="cityAdjVP" aria-label="Edit City Adj. VP">
+                <img src="assets/terraformingmars/tm_city_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="cityAdjVP" aria-label="Edit City Adj. VP score">
+                <span class="tm-tile-val" id="tm-val-cityAdjVP">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase City Adj. VP">+</button>
+            </div>
+            <p class="tm-tile-lab">City Adj. VP</p>
+          </article>
+          <article class="tm-tile" data-field="cardVP">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease Card VP">−</button>
+              <button type="button" class="tm-tile-art" data-edit="cardVP" aria-label="Edit Card VP">
+                <img src="assets/terraformingmars/tm_vp_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="cardVP" aria-label="Edit Card VP score">
+                <span class="tm-tile-val" id="tm-val-cardVP">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase Card VP">+</button>
+            </div>
+            <p class="tm-tile-lab">Card VP</p>
+          </article>
+          <article class="tm-tile" data-field="mc">
+            <div class="tm-tile-row">
+              <button type="button" class="tm-step" data-delta="-1" aria-label="Decrease M€">−</button>
+              <button type="button" class="tm-tile-art" data-edit="mc" aria-label="Edit M€ tiebreaker">
+                <img src="assets/terraformingmars/tm_mc_hex.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
+              </button>
+              <button type="button" class="tm-tile-score" data-edit="mc" aria-label="Edit M€ score">
+                <span class="tm-tile-val" id="tm-val-mc">0</span>
+              </button>
+              <button type="button" class="tm-step" data-delta="1" aria-label="Increase M€">+</button>
+            </div>
+            <p class="tm-tile-lab">M€ Tiebreaker</p>
+          </article>
+        </div>
+        <label class="tm-edit" id="tm-field-edit" hidden>
+          <span id="tm-field-edit-lab">Value</span>
+          <input id="tm-field-input" type="number" inputmode="numeric" step="1" aria-label="Edit value">
+        </label>
+        <p class="tm-msg" id="tm-msg" role="status" hidden></p>
+      </div>
     </div>
   </section>
 </div>
