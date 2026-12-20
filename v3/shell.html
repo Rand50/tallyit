@@ -183,6 +183,8 @@ body.theme-catan .app-header { display: none; }
 #bg-shell { display: none; }
 /* Ticket to Ride Golden Age Railway Ledger: only shown with body.theme-tickettoride */
 #ttr-shell { display: none; }
+/* Terraforming Mars Tharsis Tabletop Ledger: only shown with body.theme-terraformingmars */
+#tm-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -328,6 +330,11 @@ __BG_CSS__
 <!-- ===================== TICKET TO RIDE (Golden Age Railway Ledger; strictly scoped to body.theme-tickettoride) ===================== -->
 <style id="tickettoride-theme">
 __TTR_CSS__
+</style>
+
+<!-- ===================== TERRAFORMING MARS (Tharsis Tabletop Ledger; strictly scoped to body.theme-terraformingmars) ===================== -->
+<style id="terraformingmars-theme">
+__TM_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -610,6 +617,9 @@ __BG_MARKUP__
 
     <!-- Ticket to Ride Golden Age Railway Ledger: only visible with body.theme-tickettoride -->
 __TTR_MARKUP__
+
+    <!-- Terraforming Mars Tharsis Tabletop Ledger: only visible with body.theme-terraformingmars -->
+__TM_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -894,6 +904,13 @@ __TTR_LOGIC__
 </script>
 <script id="tickettoride-ui">
 __TTR_JS__
+</script>
+<!-- Terraforming Mars scoring (window.TerraformingMarsLogic) + UI (window.TerraformingMarsUI) -->
+<script id="terraformingmars-logic">
+__TM_LOGIC__
+</script>
+<script id="terraformingmars-ui">
+__TM_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

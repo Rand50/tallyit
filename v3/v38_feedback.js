@@ -36,6 +36,7 @@
     aeonsend: ["Aeon's End", '#241e18', '#f3e9da', '#c9b9a2', '#c9b9a2', '#1b1713', '#ffc45c', '#1d1206', CINZEL],
     backgammon: ['Backgammon', '#3b2216', '#f6ead4', '#d8c4a4', '#c4a15a', '#2a1810', '#c4a15a', '#2a1810', PALATINO],
     tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],
+    terraformingmars: ['Terraforming Mars', '#24160f', '#f7f1e6', '#d8c4a8', '#e0b15a', '#140c09', '#c45a28', '#fff6ea', SYS],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];

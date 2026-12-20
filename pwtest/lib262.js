@@ -6,7 +6,7 @@ function serve(ROOT, PORT) {
   return http.createServer((req, res) => {
     const p = decodeURIComponent(req.url.split('?')[0]); const f = path.join(ROOT, p);
     if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
-    const t = f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'application/javascript' : f.endsWith('.json') ? 'application/json' : f.endsWith('.png') ? 'image/png' : f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.css') ? 'text/css' : 'image/jpeg';
+    const t = f.endsWith('.html') ? 'text/html' : f.endsWith('.js') ? 'application/javascript' : f.endsWith('.json') ? 'application/json' : f.endsWith('.png') ? 'image/png' : f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.css') ? 'text/css' : f.endsWith('.webp') ? 'image/webp' : 'image/jpeg';
     res.writeHead(200, { 'Content-Type': t }); res.end(fs.readFileSync(f));
   }).listen(PORT);
 }

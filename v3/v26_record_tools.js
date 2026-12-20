@@ -33,13 +33,15 @@
     aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
     backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
     tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
+    terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
     oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
     'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
     backgammon: 'backgammon',
-    tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride' };
+    tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
+    terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -433,7 +435,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -487,6 +489,10 @@
         const group = rows.filter((r) => r.score === a.score);
         if (group.some((r) => coins[r.index] == null)) return 0;
         return coins[b.index] - coins[a.index];
+      }
+      if (gk === 'terraformingmars') {
+        const mc = extra.mc || [];
+        return (mc[b.index] || 0) - (mc[a.index] || 0);
       }
       return 0;
     });
@@ -605,6 +611,21 @@
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
       }
+    } else if (gk === 'terraformingmars') {
+      extra.mc = players.map((p) => num(p.mc));
+      if (players.some((p) => p.tr != null || p.greeneries != null || p.cardVP != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'tr', label: 'TR', values: players.map((p) => num(p.tr)) },
+          { key: 'milestones', label: 'Miles', values: players.map((p) => num(p.milestoneVP)) },
+          { key: 'awards', label: 'Awards', values: players.map((p) => num(p.awardVP)) },
+          { key: 'greeneries', label: 'Green', values: players.map((p) => num(p.greeneries)) },
+          { key: 'cityAdjVP', label: 'City', values: players.map((p) => num(p.cityAdjVP)) },
+          { key: 'cardVP', label: 'Cards', values: players.map((p) => num(p.cardVP)) },
+          { key: 'mc', label: 'M€ (tiebreak)', values: extra.mc, tiebreakOnly: true }
+        ];
+      }
     } else if (gk === '7wonders') {
       const t = swTotals(rec);
       extra.coins = t.map((x) => x.coins);
@@ -648,6 +669,7 @@
       if (Array.isArray(p.members) && p.members.length) o.members = p.members.map((m) => ({ name: m.name, userId: m.userId || m.user_id || null }));
       if (gk === 'spoons') o.eliminatedRound = r.eliminatedRound;
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
+      if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
       return o;
     });

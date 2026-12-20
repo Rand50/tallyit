@@ -15,6 +15,7 @@
 .v27-hl-card[data-game="spoons"] { --v27-cs: #fff9ee; --v27-cs2: #f3e6cf; --v27-ct: #4a2c14; --v27-cm: #7a5a3e; --v27-cb: rgba(110, 69, 32, 0.2); --v27-cw: #b57d43; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="backgammon"] { --v27-cs: #f4e6c8; --v27-cs2: #e7d3a8; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 50, 24, 0.22); --v27-cw: #8d6a2e; --v27-cwi: #f6ead4; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="tickettoride"] { --v27-cs: #f7edd4; --v27-cs2: #ead7ae; --v27-ct: #2c2116; --v27-cm: #5c4a34; --v27-cb: rgba(90, 60, 24, 0.2); --v27-cw: #1F4A36; --v27-cwi: #f3e6c8; --v27-ch: Palatino, Georgia, serif; }
+.v27-hl-card[data-game="terraformingmars"] { --v27-cs: #24160f; --v27-cs2: #2a1a12; --v27-ct: #f7f1e6; --v27-cm: #d8c4a8; --v27-cb: rgba(244, 239, 230, 0.22); --v27-cw: #e0b15a; --v27-cwi: #1a100c; }
 
 /* Footer sits on --v26-bar (dark in every theme). --v27-dice / --v27-del / --v27-link
    are chosen per theme to stay at least 4.5:1 on that bar, without one shared grey.
@@ -33,3 +34,4 @@ body.theme-qwirkle .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #838b9d; --
 body.theme-spoons .v26-hist-sheet { --v27-del: #fff0ee; --v27-dice: #fff9ee; --v27-link: #fff3d0; }
 body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4; --v27-link: #e8d3a4; }
 body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c8; --v27-link: #f3e6c8; }
+body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7f1e6; --v27-link: #e0b15a; }

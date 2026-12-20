@@ -38,6 +38,7 @@
     aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
     backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
     tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
+    terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
