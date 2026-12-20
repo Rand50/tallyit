@@ -14115,9 +14115,10 @@ body.theme-terraformingmars { --v25-bg: #120b08; }
 
 .v26-fav-btn {
   position: absolute;
-  top: 36px;
-  left: 6px;
+  top: 8px;
+  left: 8px;
   right: auto;
+  transform: none;
   z-index: 4;
   width: 44px;
   height: 44px;
@@ -14801,8 +14802,8 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   }
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
 }
-/* Favorite heart sits on the left, below the box-art title band, and never collides with the top-right chevron */
-#game-grid .game-card .v26-fav-btn { top: 36px; left: 6px; right: auto; }
+/* Favorite heart sits top-left at the same offset as the top-right chevron */
+#game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
 #game-grid .game-card .overlay {
   background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.92) 100%);
   padding: 1.35rem .5rem .6rem;
