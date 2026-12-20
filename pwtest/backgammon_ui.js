@@ -5,7 +5,7 @@ const L = require('./lib262.js');
 const chromePath = require('./chrome_path');
 const ROOT = process.env.ROOT || path.join(__dirname, '..');
 const PORT = Number(process.env.PORT || 54480);
-const OUT = process.env.OUT || '/opt/cursor/artifacts/backgammon';
+const OUT = process.env.OUT || '/opt/cursor/artifacts/backgammon-parlor';
 L.fs.mkdirSync(OUT, { recursive: true });
 const VPS = L.VPS.filter((v) => ['phone402', 'ipadP', 'desk'].includes(v.n));
 const res = [];
@@ -85,13 +85,27 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T('Start opens Backgammon scoring with cube 1'), started.view === 'view-active' && /theme-backgammon/.test(started.body) && started.type === 'backgammon' && started.cube === '1', started);
     check(T('Dock is Undo Leave Log Delete and Undo starts disabled'), /Undo/.test(started.dock[0]) && started.undoDisabled, started);
     check(T('Scoring has no sideways scroll'), await overflow());
-    const clear = await P.evaluate(() => {
+    const clear = await P.evaluate(async () => {
       const board = document.querySelector('#bg-shell .bg-board').getBoundingClientRect();
-      const pts = document.querySelector('#bg-shell .bg-points-bot').getBoundingClientRect();
+      const art = document.querySelector('#bg-shell .bg-board-art');
       const dock = document.getElementById('v262-ctl').getBoundingClientRect();
-      return { boardBottom: board.bottom, ptsBottom: pts.bottom, dockTop: dock.top, gap: dock.top - board.bottom };
+      const chips = document.getElementById('bg-chips').getBoundingClientRect();
+      const ledger = document.querySelector('#bg-shell .bg-ledger').getBoundingClientRect();
+      let artOk = false;
+      if (art && art.complete && art.naturalWidth > 0) artOk = true;
+      else if (art) { try { await art.decode(); artOk = art.naturalWidth > 0; } catch (e) { artOk = false; } }
+      return {
+        boardBottom: board.bottom, dockTop: dock.top, gap: dock.top - board.bottom,
+        chipsBottom: chips.bottom, ledgerBottom: ledger.bottom,
+        artOk, artSrc: art && art.getAttribute('src'),
+        plaques: document.querySelectorAll('#bg-plaques .bg-plaque').length,
+        cube: !!document.querySelector('#bg-cube .bg-cube-face'),
+        owner: !!document.getElementById('bg-owner'),
+        hint: (document.getElementById('bg-cube-hint') || {}).textContent
+      };
     });
-    check(T('Mahogany frame and bottom points sit above the dock'), clear.boardBottom <= clear.dockTop - 4 && clear.ptsBottom <= clear.dockTop - 4, clear);
+    check(T('Mahogany board art loads and the frame sits above the dock'), clear.artOk && clear.artSrc === 'assets/backgammon/board.jpg' && clear.boardBottom <= clear.dockTop - 4 && clear.ledgerBottom <= clear.dockTop - 4, clear);
+    check(T('Scoring shows leather cards, doubling cube, owner medallion, and tap-to-double'), clear.plaques === 2 && clear.cube && clear.owner && /tap to double/i.test(clear.hint || ''), clear);
     await shot('scoring');
 
     await P.click('#bg-cube');

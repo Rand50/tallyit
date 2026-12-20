@@ -33,6 +33,7 @@ const ASSETS = [
   './assets/games/spoons.svg',
   './assets/games/aeonsend.svg',
   './assets/games/backgammon.svg',
+  './assets/backgammon/board.jpg',
   './assets/games/tickettoride.svg',
   './assets/tickettoride/poster.jpg',
   './assets/tickettoride/loco.jpg',

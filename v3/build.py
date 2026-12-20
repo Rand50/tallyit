@@ -386,6 +386,10 @@ bg_js = (V/'backgammon.js').read_text(); assert 'global.BackgammonUI' in bg_js
 for _n, _t in [('markup', bg_markup), ('js', bg_js), ('logic', bg_logic), ('art', (V/'assets/games/backgammon.svg').read_text())]:
     assert not _emoji.search(_t), 'emoji in backgammon ' + _n
 (D/'assets/games/backgammon.svg').write_bytes((V/'assets/games/backgammon.svg').read_bytes())
+(D/'assets/backgammon').mkdir(parents=True, exist_ok=True)
+assert (V/'assets/backgammon/board.jpg').is_file() and (V/'assets/backgammon/board.jpg').stat().st_size > 20000, 'missing backgammon board art'
+(D/'assets/backgammon/board.jpg').write_bytes((V/'assets/backgammon/board.jpg').read_bytes())
+assert 'assets/backgammon/board.jpg' in bg_markup and 'bg-board-art' in bg_markup
 # ---- Ticket to Ride (Golden Age Railway Ledger): tickettoride.css + markup + scoring + UI ----
 ttr_css = re.sub(r'/\*.*?\*/', '', (V/'tickettoride.css').read_text(), flags=re.S)
 check_scope(ttr_css, 'body.theme-tickettoride')
