@@ -3,7 +3,7 @@
 body.theme-aeonsend .app-header, body.theme-aeonsend #generic-board, body.theme-aeonsend #flip7-board, body.theme-aeonsend #carc-board, body.theme-aeonsend #nz-shell, body.theme-aeonsend #rk-shell, body.theme-aeonsend #sw-shell, body.theme-aeonsend #ht-shell, body.theme-aeonsend #oh-shell, body.theme-aeonsend #qw-shell, body.theme-aeonsend #sp-shell, body.theme-aeonsend #catan-board { display: none !important; }
 body.theme-aeonsend { background: var(--ae-page); }
 body.theme-aeonsend #ae-board { position: relative; display: block; width: 100%; max-width: var(--tt-col, 560px); margin: 0 auto; box-sizing: border-box;
-  padding: calc(4px + var(--tt-sat-c)) 14px calc(112px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
+  padding: calc(0px + var(--tt-sat-c)) 12px calc(128px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
 body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { box-sizing: border-box; }
 body.theme-aeonsend #ae-board h1, body.theme-aeonsend #ae-board h2, body.theme-aeonsend #ae-board h3, body.theme-aeonsend #ae-board p, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) p { margin: 0; }
 body.theme-aeonsend #ae-board button, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button { font-family: inherit; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -16,7 +16,7 @@ body.theme-aeonsend #ae-board > section, body.theme-aeonsend #ae-board > p { pos
 body.theme-aeonsend #ae-board > .ae-fx { position: fixed; inset: 0; z-index: 0; }
 
 /* hero: nemesis portrait */
-body.theme-aeonsend #ae-board .ae-hero { height: 164px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 12px 10px; }
+body.theme-aeonsend #ae-board .ae-hero { height: 150px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px 6px; }
 body.theme-aeonsend #ae-board .ae-art { position: absolute; inset: 0; z-index: -3; }
 body.theme-aeonsend #ae-board .ae-portrait { width: 100%; height: 100%; object-fit: cover; object-position: var(--nem-pos); display: block; transform-origin: 50% 40%; }
 body.theme-aeonsend #ae-board .ae-scrim { position: absolute; inset: 0; z-index: -2; background: var(--ae-hero-scrim); }
@@ -27,14 +27,14 @@ body.theme-aeonsend #ae-board .ae-hero-top { display: flex; justify-content: spa
 body.theme-aeonsend #ae-board .ae-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-nem-name { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); color: var(--ae-hero-ink); margin-top: 2px; }
 body.theme-aeonsend #ae-board .ae-hp { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; color: var(--ae-hero-ink); }
-body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 48px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
+body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 36px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
 body.theme-aeonsend #ae-board .ae-hp-of { font-size: 16px; font-weight: 600; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-ctr { text-align: right; }
 body.theme-aeonsend #ae-board .ae-ctr p { display: flex; flex-direction: column; font-size: 12px; line-height: 1.25; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-ctr p b { font-size: 14px; color: var(--ae-hero-ink); }
 body.theme-aeonsend #ae-board .ae-ctr-row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
 body.theme-aeonsend #ae-board .ae-ctr-n { min-width: 30px; text-align: center; font: var(--ae-num-w) 24px/1 var(--ae-num); color: var(--ae-hero-ink); font-variant-numeric: tabular-nums; }
-body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 4px 0 8px; }
+body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 3px 0 6px; }
 body.theme-aeonsend #ae-board .ae-hpbar b { display: block; height: 100%; background: var(--nem); transform-origin: 0 50%; transition: transform 300ms ease-out; }
 body.theme-aeonsend #ae-board .ae-steps { display: flex; gap: 8px; }
 body.theme-aeonsend #ae-board .ae-b { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 10px; }
@@ -48,7 +48,7 @@ body.theme-aeonsend #ae-board .ae-banner { margin: 0; min-height: 44px; display:
 body.theme-aeonsend #ae-board .ae-banner.ae-lose { border-color: var(--ae-danger); color: var(--ae-danger); }
 
 /* gravehold */
-body.theme-aeonsend #ae-board .ae-gh { margin-top: 8px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
+body.theme-aeonsend #ae-board .ae-gh { margin-top: 3px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 2px 4px 2px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
 body.theme-aeonsend #ae-board .ae-gh-art { position: absolute; inset: 0; z-index: -2; background: var(--ae-gh-art); opacity: var(--ae-gh-art-o, 1); }
 body.theme-aeonsend #ae-board .ae-crack { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
 body.theme-aeonsend #ae-board .ae-crack svg { width: 100%; height: 100%; fill: none; stroke: var(--ae-danger); stroke-width: 2; }
@@ -61,7 +61,7 @@ body.theme-aeonsend #ae-board .ae-gh-steps .ae-b { width: 52px; }
 body.theme-aeonsend #ae-board .ae-b.is-g { color: var(--ae-ink); }
 
 /* turn order */
-body.theme-aeonsend #ae-board .ae-turn { margin-top: 8px; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-turn { margin-top: 3px; display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 2px 4px 2px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-tl { display: flex; flex-direction: column; line-height: 1.1; }
 body.theme-aeonsend #ae-board .ae-tl span { font-size: 12px; color: var(--ae-mut); font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-tl b { font: var(--ae-num-w) 22px/1.1 var(--ae-num); }
@@ -69,7 +69,7 @@ body.theme-aeonsend #ae-board .ae-chips { margin-left: auto; display: flex; gap:
 body.theme-aeonsend #ae-board .ae-chip { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-chip.is-on { background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
 body.theme-aeonsend #ae-board .ae-chip.is-nem.is-on { background: var(--nem); border-color: var(--nem); color: #14100c; }
-body.theme-aeonsend #ae-board .ae-tcard { min-width: 96px; padding: 4px 10px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
+body.theme-aeonsend #ae-board .ae-tcard { min-width: 88px; max-width: 118px; padding: 4px 8px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
 body.theme-aeonsend #ae-board .ae-tcard.is-nem { background: var(--nem); color: #14100c; }
 body.theme-aeonsend #ae-board .tc-k, body.theme-aeonsend #ae-board .tc-s { font-size: 12px; font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-tcard b { font-size: 16px; }
@@ -77,15 +77,15 @@ body.theme-aeonsend #ae-board .ae-tdeck { display: flex; flex-direction: column;
 body.theme-aeonsend #ae-board .ae-tslots { display: flex; gap: 3px; }
 body.theme-aeonsend #ae-board .ae-tslots i { width: 12px; height: 16px; border-radius: 3px; background: var(--ae-acc); }
 body.theme-aeonsend #ae-board .ae-tslots i.used { background: transparent; border: 1.5px solid var(--ae-line); }
-body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; overflow: visible; }
 body.theme-aeonsend #ae-board .ae-b-draw { margin-left: auto; }
 
 /* mages */
-body.theme-aeonsend #ae-board .ae-mages { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
-body.theme-aeonsend #ae-board .ae-mage { padding: 6px 6px 6px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mages { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+body.theme-aeonsend #ae-board .ae-mage { padding: 1px 4px 1px 6px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-mage.is-now { border-color: var(--ae-acc); }
 body.theme-aeonsend #ae-board .ae-m1, body.theme-aeonsend #ae-board .ae-m2 { display: flex; align-items: center; gap: 8px; }
-body.theme-aeonsend #ae-board .ae-m2 { margin-top: 4px; justify-content: space-between; }
+body.theme-aeonsend #ae-board .ae-m2 { margin-top: 0; justify-content: space-between; }
 body.theme-aeonsend #ae-board .ae-av { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-mn { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 body.theme-aeonsend #ae-board .ae-mn b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
@@ -284,24 +284,25 @@ body.theme-aeonsend #ae-board .ae-banner { margin-top: 2px; }
 body.theme-aeonsend #ae-board .ae-hero-ui, body.theme-aeonsend #ae-board .ae-gh-ui { display: contents; }
 body.theme-aeonsend #ae-board > .ae-turn-slot { position: relative; z-index: 1; }
 /* the life bar keeps its 6px (it shrank to 0 in the mock's 164px hero) */
-body.theme-aeonsend #ae-board .ae-hero { height: 170px; }
+body.theme-aeonsend #ae-board .ae-hero { height: 150px; }
 body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
 /* Cinzel caps run wide: the game name fits next to Change Game at 16px instead of cutting to "Aeon's ..." */
 #setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
 
 /* ---------- turn flow (endTurn), nemesis deck, outcome row (3a0167b) ---------- */
-body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 12px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 10px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
 body.theme-aeonsend #ae-board .ae-b-end .ae-ico { width: 18px; height: 18px; }
 body.theme-aeonsend #ae-board .ae-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
 body.theme-aeonsend #ae-board .ae-note.is-strike { border-color: var(--nem); }
 body.theme-aeonsend #ae-board > .ae-nd-slot { position: relative; z-index: 1; }
-body.theme-aeonsend #ae-board .ae-nd { margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-nd { margin-top: 3px; padding: 2px 6px 2px 10px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-nd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 6px; }
 body.theme-aeonsend #ae-board .ae-nd-h b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
 body.theme-aeonsend #ae-board .ae-nd-h span { font-size: 12px; color: var(--ae-mut); font-weight: 600; text-align: right; }
-body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 2px; display: flex; gap: 6px; padding-right: 6px; }
 body.theme-aeonsend #ae-board .ae-nd-d .ae-chip { flex: 1 1 0; padding: 0 6px; }
-body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 6px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p.is-empty { display: none; }
 body.theme-aeonsend #ae-board .ae-chip-in { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; font-size: 13px; }
 body.theme-aeonsend #ae-board .ae-chip-in b { font: var(--ae-num-w) 18px/1 var(--ae-num); font-variant-numeric: tabular-nums; }
 body.theme-aeonsend #ae-board .ae-chip-in .ae-ico { width: 16px; height: 16px; }
@@ -330,9 +331,9 @@ body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(3n) { 
 
 /* turn row: the card and the button keep their size, the deck column takes the rest and wraps its two meta lines */
 body.theme-aeonsend #ae-board .ae-tcard, body.theme-aeonsend #ae-board .ae-b-draw { flex: none; }
-body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 auto; }
-body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; }
-body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 78px; min-width: 78px; }
+body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: visible; text-overflow: clip; }
 /* an ended game grows the hero to fit the verdict and its reason */
 body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
 /* post-outcome lock: every tracker is disabled until Undo; one line under the verdict points to Log in the dock */

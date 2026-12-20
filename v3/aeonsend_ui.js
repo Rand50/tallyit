@@ -197,7 +197,7 @@
     var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result(), ending = needsEnd();
     return '<section class="ae-turn ae-turn-deck" aria-label="Turn order deck">' +
       '<button type="button" class="' + cls + '" data-act="chooser" aria-live="polite"' + (over ? ' disabled' : '') + ' aria-label="' + esc(cur ? 'Turn ' + X.turns.total + ': ' + (cur.kind === 'nemesis' ? 'the nemesis' : X.mages[cur.seat - 1].name) + (over ? '' : '. Tap to correct whose turn it is.') : 'No turn drawn yet') + '">' + card + '</button>' +
-      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Round ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
+      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Rd ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nem. turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
       // phase goes back to 'turn' on any action after End turn (CONTRACT), so Draw stays offered next to End turn
       (over ? '' : (ending ? '<button type="button" class="ae-b ae-b-draw ae-b-end" data-act="endturn" aria-label="End turn ' + X.turns.total + '">' + I.check + 'End turn</button>' : '') +
         '<button type="button" class="ae-b ae-b-ic' + (ending ? ' ae-b-next' : ' ae-b-draw') + '" data-act="draw" aria-label="Draw the next turn order card">' + I.draw + '</button>') + '</section>' + (over ? '' : noteHTML());
@@ -212,7 +212,7 @@
       return '<button type="button" class="ae-chip" data-act="ndraw" data-kind="' + k[0] + '" aria-label="Draw a nemesis ' + k[0] + ' card"' + (over ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('');
     function inp(k, label, n) { return '<button type="button" class="ae-chip ae-chip-in" data-act="inplay" data-k="' + k + '" aria-label="' + label + ', ' + n + ' in play"' + (n <= 0 || over ? ' disabled' : '') + '><b>' + n + '</b>' + I.minus + '<span>' + label + '</span></button>'; }
     return '<section class="ae-nd" aria-label="Nemesis deck"><div class="ae-nd-h"><b>Nemesis deck</b><span>' + (empty ? 'Empty: the next draw unleashes' : D.remaining + ' of ' + D.start + ' left') + '</span></div><div class="ae-nd-d" role="group" aria-label="Draw a nemesis card">' + kinds + '</div>' +
-      '<div class="ae-nd-p" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
+      '<div class="ae-nd-p' + (P.minions || P.powers ? '' : ' is-empty') + '" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
       (X.nemesis.name === 'Carapace Queen' ? '<button type="button" class="ae-chip ae-chip-in ae-chip-sw" data-act="swarm" aria-label="Swarm: the husks act, at 13 or more Gravehold falls"' + (over ? ' disabled' : '') + '><span>Swarm</span></button>' : '') + '</div></section>';
   }
   function ctrDef() { return CTR[X.nemesis.name] || null; }
@@ -269,7 +269,7 @@
         '<section class="ae-hero" aria-label="Nemesis"><div class="ae-art" aria-hidden="true"><img class="ae-portrait" src="' + ART + 'nem_' + key + '.svg" alt="" decoding="async" /></div><div class="ae-scrim" aria-hidden="true"></div>' +
           particles(L.fx, 12) + '<div class="ae-flash" aria-hidden="true"></div><div class="ae-burst" aria-hidden="true"></div><div class="ae-hero-ui"></div></section>' +
         '<section class="ae-gh" aria-label="Gravehold"><div class="ae-gh-art" aria-hidden="true"></div><div class="ae-crack" aria-hidden="true"><svg viewBox="0 0 374 56" preserveAspectRatio="none"><path d="M120 0l14 18-9 10 18 12-6 16M240 56l-10-16 12-9-16-14 8-17"/></svg></div><div class="ae-gh-ui"></div></section>' +
-        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section><div class="ae-nd-slot"></div><section class="ae-res" aria-label="End the game"></section></div>';
+        '<div class="ae-turn-slot"></div><div class="ae-nd-slot"></div><section class="ae-mages" aria-label="Mages"></section><section class="ae-res" aria-label="End the game"></section></div>';
       mountedNem = key;
     }
     return doc.getElementById('ae-board');

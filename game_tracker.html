@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v43-terraforming-mars-2026-12-20">
+<meta name="score-tracker-build" content="v43.1-ui-polish-2026-12-20">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -4881,7 +4881,7 @@ body.theme-seven-wonders #sw-shell {
   position: relative;
   max-width: 460px;
   margin: 0 auto;
-  padding: 12px 12px 92px;
+  padding: 8px 10px 20px;
   color: var(--sw-ink);
 }
 
@@ -4897,7 +4897,7 @@ body.theme-seven-wonders .sw-folio {
     inset 0 0 0 3px rgba(248, 240, 223, 0.65),
     inset 0 0 28px rgba(154, 114, 65, 0.16),
     0 8px 24px rgba(56, 37, 21, 0.14);
-  padding: 14px 12px 16px;
+  padding: 10px 8px 12px;
   overflow: hidden;
 }
 
@@ -4921,15 +4921,20 @@ body.theme-seven-wonders .sw-head {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 2px 26px 8px;
+  padding: 0 8px 6px;
 }
 
 body.theme-seven-wonders .sw-head-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 8px;
   margin-bottom: 2px;
+  min-height: 44px;
+}
+
+body.theme-seven-wonders .sw-back-btn {
+  margin-right: auto;
 }
 
 body.theme-seven-wonders .sw-back-btn,
@@ -4980,8 +4985,8 @@ body.theme-seven-wonders .sw-exp-badge[hidden] {
 }
 
 body.theme-seven-wonders .sw-title {
-  margin: 2px 0 2px;
-  font-size: 26px;
+  margin: 0 0 2px;
+  font-size: 24px;
   -webkit-font-smoothing: antialiased;
   font-weight: 700;
   line-height: 1.05;
@@ -5080,7 +5085,7 @@ body.theme-seven-wonders .sw-exp-chip svg {
 body.theme-seven-wonders .sw-leaderboard {
   position: relative;
   z-index: 2;
-  margin: 8px 0 12px;
+  margin: 4px 0 6px;
   border: 1px solid var(--sw-rule-strong);
   border-radius: 10px;
   background: rgba(248, 240, 223, 0.72);
@@ -5093,7 +5098,7 @@ body.theme-seven-wonders .sw-lb-row {
   grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  padding: 6px 11px;
+  padding: 5px 10px;
   border-bottom: 1px solid var(--sw-rule);
   background: transparent;
   transition: background 0.16s ease;
@@ -5229,10 +5234,11 @@ body.theme-seven-wonders .sw-cat-tabs {
   z-index: 2;
   display: flex;
   flex-wrap: nowrap;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
-  padding: 2px 2px 8px;
-  margin: 0 -2px 6px;
+  padding: 2px 0 6px;
+  margin: 0 0 4px;
+  scroll-padding-inline: 8px;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -5243,22 +5249,22 @@ body.theme-seven-wonders .sw-cat-tabs::-webkit-scrollbar {
 
 body.theme-seven-wonders .sw-cat-tab {
   position: relative;
-  flex: 0 0 auto;
+  flex: 1 1 0;
   display: inline-flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-width: 62px;
-  padding: 6px 8px 5px;
+  min-width: 44px;
+  padding: 4px 0 4px;
   border-radius: 10px;
   border: 1.5px solid var(--sw-rule);
   background: rgba(248, 240, 223, 0.72);
   color: var(--sw-ink-soft);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 10.5px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -5273,6 +5279,13 @@ body.theme-seven-wonders .sw-cat-tab:active {
   transform: scale(0.96);
 }
 
+body.theme-seven-wonders .sw-cat-tab > span:last-child {
+  display: block;
+  max-width: 100%;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: center;
+}
 body.theme-seven-wonders .sw-cat-tab-ico {
   width: 24px;
   height: 24px;
@@ -5410,7 +5423,7 @@ body.theme-seven-wonders .sw-row {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 9px 12px;
+  padding: 6px 10px;
   border-bottom: 1px solid var(--sw-rule);
 }
 
@@ -5597,7 +5610,7 @@ body.theme-seven-wonders .sw-sci-cell {
   flex-direction: column;
   align-items: center;
   gap: 3px;
-  padding: 6px 6px 7px;
+  padding: 4px 6px 5px;
   border-right: 1px solid var(--sw-rule);
   border-bottom: 1px solid var(--sw-rule);
 }
@@ -14086,8 +14099,8 @@ body.theme-terraformingmars { --v25-bg: #120b08; }
 
 .v26-fav-btn {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: 10px;
+  right: 5px;
   z-index: 4;
   width: 44px;
   height: 44px;
@@ -14555,7 +14568,7 @@ body.theme-catan #catan-dice-slot .v27-cb-board-btn svg { color: #f0c66c; }
 </style>
 <style id="v28-sweep-css">
 /* TallyIt v28 sweep fixes (UI). Rand's picks 2026-11-30 9:35 PM ET: Catan sheet A, Friends B, Undo B, Nav B, Log sheet A,
-   Column A (560px), Ready bar A, Play grid A (6 cols). Loaded last in <head>. Per-game rules start with body.theme-<game>
+   Column A (560px), Ready bar A, Play grid A (6 cols; v43.1 uses 5 square columns so box-art titles stay uncropped). Loaded last in <head>. Per-game rules start with body.theme-<game>
    (score screens) or #setup-screen.setup-theme-<game> (Setup). Tokens: 44px minimum target, 12px control radius, 1.75px icon stroke. */
 
 :root { --tt-col: 560px; --tt-nav-h: 64px; }
@@ -14759,8 +14772,26 @@ body.theme-carcassonne .cc-banner { max-width: 444px; margin-left: auto; margin-
 html.tt-custom-score .app-header { display: none !important; }
 html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12px) !important; }
 
-/* ===== UI-019 (A): desktop Play grid, 6 columns ===== */
-@media (min-width: 1200px) { #v26-all-grid { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; } }
+/* ===== UI-019: desktop Play grid, 5 square columns so published box-art titles stay uncropped ===== */
+@media (min-width: 1200px) {
+  #view-new { max-width: 980px !important; }
+  #v26-all-grid, #v26-fav-grid, #game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 0.85rem !important; }
+  #game-grid .game-card, #v26-all-grid .game-card, #v26-fav-grid .game-card {
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    max-width: 100%;
+  }
+}
+/* iPhone Play tiles: keep the 44px heart, give box-art titles a little more room at the top-right */
+#game-grid .game-card .v26-fav-btn { top: 10px; right: 5px; }
+#game-grid .game-card .overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.92) 100%);
+  padding: 1.35rem .5rem .6rem;
+}
+#game-grid .game-card[data-game="flip7"] .overlay {
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.55) 32%, rgba(0,0,0,.96) 100%);
+  padding-top: 1.55rem;
+}
 
 /* ===== UI-023: History game strip wraps on tablet / desktop, fades at the edge on phone ===== */
 @media (min-width: 700px) { .v27-hl-strip { flex-wrap: wrap !important; overflow: visible !important; } }
@@ -14779,8 +14810,8 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
 /* Rummikub orange rank badge: white "1" needs 4.5:1 (was 3.32 on #df6d10) */
 body.theme-rummikub .rk-badge.rk-c-orange { background: #b04f08 !important; }
 body.theme-seven-wonders #view-active { padding-bottom: 16px !important; }
-/* gate 2 (QA-017): the 7 Wonders shell kept a 92px bottom pad from before the dock, which left a 116px empty band above the dock at the end of the scroll */
-body.theme-seven-wonders #sw-shell { padding-bottom: 12px !important; }
+/* dock + nav clearance lives on body.v262-ctl-body; keep a small shell end margin so the last player row can scroll clear of the tray */
+body.theme-seven-wonders #sw-shell { padding-bottom: 20px !important; }
 /* anything scrolled into view (focus, find, scrollIntoView) lands above the dock and nav instead of under them */
 html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v262-dock-stack, 0px)); }
 .tt-sr { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; clip-path: inset(50%) !important; white-space: nowrap !important; margin: -1px !important; padding: 0 !important; border: 0 !important; }
@@ -15113,7 +15144,7 @@ body.theme-spoons { --ls-surf: #fff9ee; --ls-ink: #4a2c14; --ls-muted: #7a5a3e; 
 body.theme-aeonsend .app-header, body.theme-aeonsend #generic-board, body.theme-aeonsend #flip7-board, body.theme-aeonsend #carc-board, body.theme-aeonsend #nz-shell, body.theme-aeonsend #rk-shell, body.theme-aeonsend #sw-shell, body.theme-aeonsend #ht-shell, body.theme-aeonsend #oh-shell, body.theme-aeonsend #qw-shell, body.theme-aeonsend #sp-shell, body.theme-aeonsend #catan-board { display: none !important; }
 body.theme-aeonsend { background: var(--ae-page); }
 body.theme-aeonsend #ae-board { position: relative; display: block; width: 100%; max-width: var(--tt-col, 560px); margin: 0 auto; box-sizing: border-box;
-  padding: calc(4px + var(--tt-sat-c)) 14px calc(112px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
+  padding: calc(0px + var(--tt-sat-c)) 12px calc(128px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
 body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { box-sizing: border-box; }
 body.theme-aeonsend #ae-board h1, body.theme-aeonsend #ae-board h2, body.theme-aeonsend #ae-board h3, body.theme-aeonsend #ae-board p, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) p { margin: 0; }
 body.theme-aeonsend #ae-board button, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button { font-family: inherit; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -15126,7 +15157,7 @@ body.theme-aeonsend #ae-board > section, body.theme-aeonsend #ae-board > p { pos
 body.theme-aeonsend #ae-board > .ae-fx { position: fixed; inset: 0; z-index: 0; }
 
 
-body.theme-aeonsend #ae-board .ae-hero { height: 164px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 12px 10px; }
+body.theme-aeonsend #ae-board .ae-hero { height: 150px; border-radius: 16px; overflow: hidden; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; padding: 8px 10px 6px; }
 body.theme-aeonsend #ae-board .ae-art { position: absolute; inset: 0; z-index: -3; }
 body.theme-aeonsend #ae-board .ae-portrait { width: 100%; height: 100%; object-fit: cover; object-position: var(--nem-pos); display: block; transform-origin: 50% 40%; }
 body.theme-aeonsend #ae-board .ae-scrim { position: absolute; inset: 0; z-index: -2; background: var(--ae-hero-scrim); }
@@ -15137,14 +15168,14 @@ body.theme-aeonsend #ae-board .ae-hero-top { display: flex; justify-content: spa
 body.theme-aeonsend #ae-board .ae-kicker { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-nem-name { font: var(--ae-disp-w) 18px/1.2 var(--ae-disp); color: var(--ae-hero-ink); margin-top: 2px; }
 body.theme-aeonsend #ae-board .ae-hp { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; color: var(--ae-hero-ink); }
-body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 48px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
+body.theme-aeonsend #ae-board .ae-hp-n { display: inline-block; font: var(--ae-num-w) 36px/1 var(--ae-num); font-variant-numeric: lining-nums tabular-nums; transform-origin: 0 70%; }
 body.theme-aeonsend #ae-board .ae-hp-of { font-size: 16px; font-weight: 600; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-ctr { text-align: right; }
 body.theme-aeonsend #ae-board .ae-ctr p { display: flex; flex-direction: column; font-size: 12px; line-height: 1.25; color: var(--ae-hero-mut); }
 body.theme-aeonsend #ae-board .ae-ctr p b { font-size: 14px; color: var(--ae-hero-ink); }
 body.theme-aeonsend #ae-board .ae-ctr-row { display: flex; align-items: center; gap: 2px; margin-top: 4px; }
 body.theme-aeonsend #ae-board .ae-ctr-n { min-width: 30px; text-align: center; font: var(--ae-num-w) 24px/1 var(--ae-num); color: var(--ae-hero-ink); font-variant-numeric: tabular-nums; }
-body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 4px 0 8px; }
+body.theme-aeonsend #ae-board .ae-hpbar { height: 6px; border-radius: 12px; background: var(--ae-hpbar-track); overflow: hidden; margin: 3px 0 6px; }
 body.theme-aeonsend #ae-board .ae-hpbar b { display: block; height: 100%; background: var(--nem); transform-origin: 0 50%; transition: transform 300ms ease-out; }
 body.theme-aeonsend #ae-board .ae-steps { display: flex; gap: 8px; }
 body.theme-aeonsend #ae-board .ae-b { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; padding: 0 10px; }
@@ -15158,7 +15189,7 @@ body.theme-aeonsend #ae-board .ae-banner { margin: 0; min-height: 44px; display:
 body.theme-aeonsend #ae-board .ae-banner.ae-lose { border-color: var(--ae-danger); color: var(--ae-danger); }
 
 
-body.theme-aeonsend #ae-board .ae-gh { margin-top: 8px; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
+body.theme-aeonsend #ae-board .ae-gh { margin-top: 3px; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 2px 4px 2px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); overflow: hidden; isolation: isolate; }
 body.theme-aeonsend #ae-board .ae-gh-art { position: absolute; inset: 0; z-index: -2; background: var(--ae-gh-art); opacity: var(--ae-gh-art-o, 1); }
 body.theme-aeonsend #ae-board .ae-crack { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
 body.theme-aeonsend #ae-board .ae-crack svg { width: 100%; height: 100%; fill: none; stroke: var(--ae-danger); stroke-width: 2; }
@@ -15171,7 +15202,7 @@ body.theme-aeonsend #ae-board .ae-gh-steps .ae-b { width: 52px; }
 body.theme-aeonsend #ae-board .ae-b.is-g { color: var(--ae-ink); }
 
 
-body.theme-aeonsend #ae-board .ae-turn { margin-top: 8px; display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 4px 4px 4px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-turn { margin-top: 3px; display: flex; align-items: center; gap: 6px; min-height: 52px; padding: 2px 4px 2px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-tl { display: flex; flex-direction: column; line-height: 1.1; }
 body.theme-aeonsend #ae-board .ae-tl span { font-size: 12px; color: var(--ae-mut); font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-tl b { font: var(--ae-num-w) 22px/1.1 var(--ae-num); }
@@ -15179,7 +15210,7 @@ body.theme-aeonsend #ae-board .ae-chips { margin-left: auto; display: flex; gap:
 body.theme-aeonsend #ae-board .ae-chip { min-height: 44px; padding: 0 10px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-chip.is-on { background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
 body.theme-aeonsend #ae-board .ae-chip.is-nem.is-on { background: var(--nem); border-color: var(--nem); color: #14100c; }
-body.theme-aeonsend #ae-board .ae-tcard { min-width: 96px; padding: 4px 10px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
+body.theme-aeonsend #ae-board .ae-tcard { min-width: 88px; max-width: 118px; padding: 4px 8px; border-radius: 12px; background: var(--ae-acc); color: var(--ae-acc-ink); display: flex; flex-direction: column; line-height: 1.15; transform-origin: 50% 50%; }
 body.theme-aeonsend #ae-board .ae-tcard.is-nem { background: var(--nem); color: #14100c; }
 body.theme-aeonsend #ae-board .tc-k, body.theme-aeonsend #ae-board .tc-s { font-size: 12px; font-weight: 600; }
 body.theme-aeonsend #ae-board .ae-tcard b { font-size: 16px; }
@@ -15187,15 +15218,15 @@ body.theme-aeonsend #ae-board .ae-tdeck { display: flex; flex-direction: column;
 body.theme-aeonsend #ae-board .ae-tslots { display: flex; gap: 3px; }
 body.theme-aeonsend #ae-board .ae-tslots i { width: 12px; height: 16px; border-radius: 3px; background: var(--ae-acc); }
 body.theme-aeonsend #ae-board .ae-tslots i.used { background: transparent; border: 1.5px solid var(--ae-line); }
-body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-tmeta { font-size: 12px; color: var(--ae-mut); font-weight: 600; white-space: nowrap; overflow: visible; }
 body.theme-aeonsend #ae-board .ae-b-draw { margin-left: auto; }
 
 
-body.theme-aeonsend #ae-board .ae-mages { margin-top: 8px; display: flex; flex-direction: column; gap: 8px; }
-body.theme-aeonsend #ae-board .ae-mage { padding: 6px 6px 6px 8px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-mages { margin-top: 3px; display: flex; flex-direction: column; gap: 2px; }
+body.theme-aeonsend #ae-board .ae-mage { padding: 1px 4px 1px 6px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-mage.is-now { border-color: var(--ae-acc); }
 body.theme-aeonsend #ae-board .ae-m1, body.theme-aeonsend #ae-board .ae-m2 { display: flex; align-items: center; gap: 8px; }
-body.theme-aeonsend #ae-board .ae-m2 { margin-top: 4px; justify-content: space-between; }
+body.theme-aeonsend #ae-board .ae-m2 { margin-top: 0; justify-content: space-between; }
 body.theme-aeonsend #ae-board .ae-av { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; object-position: 50% 18%; flex: none; border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-mn { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 body.theme-aeonsend #ae-board .ae-mn b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
@@ -15394,24 +15425,25 @@ body.theme-aeonsend #ae-board .ae-banner { margin-top: 2px; }
 body.theme-aeonsend #ae-board .ae-hero-ui, body.theme-aeonsend #ae-board .ae-gh-ui { display: contents; }
 body.theme-aeonsend #ae-board > .ae-turn-slot { position: relative; z-index: 1; }
 
-body.theme-aeonsend #ae-board .ae-hero { height: 170px; }
+body.theme-aeonsend #ae-board .ae-hero { height: 150px; }
 body.theme-aeonsend #ae-board .ae-hpbar { flex: none; margin: 3px 0 5px; }
 
 #setup-screen.setup-theme-aeonsend .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
 
 
-body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 12px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
+body.theme-aeonsend #ae-board .ae-b-end { margin-left: auto; padding: 0 10px; background: var(--ae-acc); border-color: var(--ae-acc); color: var(--ae-acc-ink); white-space: nowrap; }
 body.theme-aeonsend #ae-board .ae-b-end .ae-ico { width: 18px; height: 18px; }
 body.theme-aeonsend #ae-board .ae-note { margin: 6px 0 0; padding: 8px 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); font-size: 14px; font-weight: 600; line-height: 1.3; }
 body.theme-aeonsend #ae-board .ae-note.is-strike { border-color: var(--nem); }
 body.theme-aeonsend #ae-board > .ae-nd-slot { position: relative; z-index: 1; }
-body.theme-aeonsend #ae-board .ae-nd { margin-top: 8px; padding: 6px 6px 6px 12px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
+body.theme-aeonsend #ae-board .ae-nd { margin-top: 3px; padding: 2px 6px 2px 10px; border-radius: 16px; background: var(--ae-surf); border: 1.5px solid var(--ae-line); }
 body.theme-aeonsend #ae-board .ae-nd-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding-right: 6px; }
 body.theme-aeonsend #ae-board .ae-nd-h b { font: var(--ae-disp-w) 16px/1.2 var(--ae-disp); }
 body.theme-aeonsend #ae-board .ae-nd-h span { font-size: 12px; color: var(--ae-mut); font-weight: 600; text-align: right; }
-body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-d { margin-top: 2px; display: flex; gap: 6px; padding-right: 6px; }
 body.theme-aeonsend #ae-board .ae-nd-d .ae-chip { flex: 1 1 0; padding: 0 6px; }
-body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 6px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p { margin-top: 4px; display: flex; gap: 6px; padding-right: 6px; }
+body.theme-aeonsend #ae-board .ae-nd-p.is-empty { display: none; }
 body.theme-aeonsend #ae-board .ae-chip-in { display: inline-flex; align-items: center; gap: 6px; flex: 1 1 0; justify-content: center; font-size: 13px; }
 body.theme-aeonsend #ae-board .ae-chip-in b { font: var(--ae-num-w) 18px/1 var(--ae-num); font-variant-numeric: tabular-nums; }
 body.theme-aeonsend #ae-board .ae-chip-in .ae-ico { width: 16px; height: 16px; }
@@ -15440,9 +15472,9 @@ body.theme-aeonsend #ae-board .ae-tdeck.is-shuffle .ae-tslots i:nth-child(3n) { 
 
 
 body.theme-aeonsend #ae-board .ae-tcard, body.theme-aeonsend #ae-board .ae-b-draw { flex: none; }
-body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 auto; }
-body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; }
-body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-aeonsend #ae-board .ae-tdeck { flex: 1 1 78px; min-width: 78px; }
+body.theme-aeonsend #ae-board .ae-tmeta { white-space: normal; display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+body.theme-aeonsend #ae-board .ae-tmeta span { white-space: nowrap; overflow: visible; text-overflow: clip; }
 
 body.theme-aeonsend #ae-board.is-win .ae-hero, body.theme-aeonsend #ae-board.is-lose .ae-hero { height: auto; min-height: 170px; }
 
@@ -15610,7 +15642,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 </style>
 </head>
 <body>
-<!-- Build: v43-terraforming-mars-2026-12-20 -->
+<!-- Build: v43.1-ui-polish-2026-12-20 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -15729,7 +15761,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v43-terraforming-mars-2026-12-20</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v43.1-ui-polish-2026-12-20</div>
         </div>
       </div>
     </div>
@@ -34437,7 +34469,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       t.classList.toggle('is-done', shown && g.swDone.includes(k) && !active);
     });
     const at = document.querySelector(`#sw-cat-tabs .sw-cat-tab[data-cat="${cat}"]`);
-    if (at && at.scrollIntoView && at.parentElement) { const p = at.parentElement, l = at.offsetLeft - p.offsetLeft; if (l < p.scrollLeft || l + at.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = Math.max(0, l - 16); }
+    if (at && at.parentElement) {
+      const p = at.parentElement;
+      if (p.scrollWidth <= p.clientWidth + 1) p.scrollLeft = 0;
+      else {
+        const l = at.offsetLeft - p.offsetLeft;
+        if (l < p.scrollLeft || l + at.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = Math.max(0, l - 16);
+        const treas = p.querySelector('.sw-cat-tab[data-cat="treasury"]');
+        if (treas && cat !== 'treasury') {
+          const tl = treas.offsetLeft - p.offsetLeft;
+          if (tl < p.scrollLeft) p.scrollLeft = Math.max(0, tl);
+        }
+      }
+    }
     // Active category card
     const card = byId('sw-cat-card'); card.dataset.cat = cat;
     byId('sw-cat-icon').innerHTML = `<svg><use href="#sw-ico-${cat}"/></svg>`;
@@ -49688,7 +49732,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var left = X.deck.length ? X.deck.length + ' left' : 'Reshuffle next', over = !!result(), ending = needsEnd();
     return '<section class="ae-turn ae-turn-deck" aria-label="Turn order deck">' +
       '<button type="button" class="' + cls + '" data-act="chooser" aria-live="polite"' + (over ? ' disabled' : '') + ' aria-label="' + esc(cur ? 'Turn ' + X.turns.total + ': ' + (cur.kind === 'nemesis' ? 'the nemesis' : X.mages[cur.seat - 1].name) + (over ? '' : '. Tap to correct whose turn it is.') : 'No turn drawn yet') + '">' + card + '</button>' +
-      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Round ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nemesis turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
+      '<div class="ae-tdeck"><span class="ae-tslots" aria-hidden="true">' + slots + '</span><span class="ae-tmeta"><span>Rd ' + (X.turnRound || 1) + ' \u00b7 ' + left + '</span><span>' + X.turns.nemesis + ' nem. turn' + (X.turns.nemesis === 1 ? '' : 's') + '</span></span></div>' +
       // phase goes back to 'turn' on any action after End turn (CONTRACT), so Draw stays offered next to End turn
       (over ? '' : (ending ? '<button type="button" class="ae-b ae-b-draw ae-b-end" data-act="endturn" aria-label="End turn ' + X.turns.total + '">' + I.check + 'End turn</button>' : '') +
         '<button type="button" class="ae-b ae-b-ic' + (ending ? ' ae-b-next' : ' ae-b-draw') + '" data-act="draw" aria-label="Draw the next turn order card">' + I.draw + '</button>') + '</section>' + (over ? '' : noteHTML());
@@ -49703,7 +49747,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return '<button type="button" class="ae-chip" data-act="ndraw" data-kind="' + k[0] + '" aria-label="Draw a nemesis ' + k[0] + ' card"' + (over ? ' disabled' : '') + '>' + k[1] + '</button>'; }).join('');
     function inp(k, label, n) { return '<button type="button" class="ae-chip ae-chip-in" data-act="inplay" data-k="' + k + '" aria-label="' + label + ', ' + n + ' in play"' + (n <= 0 || over ? ' disabled' : '') + '><b>' + n + '</b>' + I.minus + '<span>' + label + '</span></button>'; }
     return '<section class="ae-nd" aria-label="Nemesis deck"><div class="ae-nd-h"><b>Nemesis deck</b><span>' + (empty ? 'Empty: the next draw unleashes' : D.remaining + ' of ' + D.start + ' left') + '</span></div><div class="ae-nd-d" role="group" aria-label="Draw a nemesis card">' + kinds + '</div>' +
-      '<div class="ae-nd-p" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
+      '<div class="ae-nd-p' + (P.minions || P.powers ? '' : ' is-empty') + '" role="group" aria-label="In play">' + inp('minions', 'Minion defeated', P.minions) + inp('powers', 'Power discarded', P.powers) +
       (X.nemesis.name === 'Carapace Queen' ? '<button type="button" class="ae-chip ae-chip-in ae-chip-sw" data-act="swarm" aria-label="Swarm: the husks act, at 13 or more Gravehold falls"' + (over ? ' disabled' : '') + '><span>Swarm</span></button>' : '') + '</div></section>';
   }
   function ctrDef() { return CTR[X.nemesis.name] || null; }
@@ -49760,7 +49804,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         '<section class="ae-hero" aria-label="Nemesis"><div class="ae-art" aria-hidden="true"><img class="ae-portrait" src="' + ART + 'nem_' + key + '.svg" alt="" decoding="async" /></div><div class="ae-scrim" aria-hidden="true"></div>' +
           particles(L.fx, 12) + '<div class="ae-flash" aria-hidden="true"></div><div class="ae-burst" aria-hidden="true"></div><div class="ae-hero-ui"></div></section>' +
         '<section class="ae-gh" aria-label="Gravehold"><div class="ae-gh-art" aria-hidden="true"></div><div class="ae-crack" aria-hidden="true"><svg viewBox="0 0 374 56" preserveAspectRatio="none"><path d="M120 0l14 18-9 10 18 12-6 16M240 56l-10-16 12-9-16-14 8-17"/></svg></div><div class="ae-gh-ui"></div></section>' +
-        '<div class="ae-turn-slot"></div><section class="ae-mages" aria-label="Mages"></section><div class="ae-nd-slot"></div><section class="ae-res" aria-label="End the game"></section></div>';
+        '<div class="ae-turn-slot"></div><div class="ae-nd-slot"></div><section class="ae-mages" aria-label="Mages"></section><section class="ae-res" aria-label="End the game"></section></div>';
       mountedNem = key;
     }
     return doc.getElementById('ae-board');
