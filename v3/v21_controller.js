@@ -83,8 +83,7 @@
   }
   function v21DiscardWithoutSaving() {
     const b = byId('btn-v21-end-discard');
-    if (!b) return false;
-    if (b.dataset.confirmStep !== '1') {
+    if (b && b.dataset.confirmStep !== '1') {
       b.dataset.confirmStep = '1'; b.classList.add('is-confirming');
       const t = byId('v21-discard-title'), d = byId('v21-discard-desc');
       if (t) t.textContent = CONFIRM_TITLE; if (d) d.textContent = CONFIRM_DESC;
@@ -92,7 +91,9 @@
       return false;
     }
     lastFocus = null; closeSheetDom();
-    return typeof global.discardGame === 'function' ? global.discardGame() : false;
+    const s = state(), g = s && s.currentGame;
+    const id = g && (g.sessionId || g.id);
+    return typeof global.discardGame === 'function' ? global.discardGame(id || undefined) : false;
   }
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) closeEndGameModal(); });
 

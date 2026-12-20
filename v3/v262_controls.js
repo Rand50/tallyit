@@ -27,7 +27,7 @@
     if (doc.body) doc.body.classList.toggle('v262-ctl-body', on);
     measure();
     if (on) { var g = cur(); bar.setAttribute('data-game', g.type || ''); }
-    else if (!byId('v262-del-modal').hidden) closeDelete();
+    else if (!byId('v262-del-modal').hidden && !pendingDeleteId) closeDelete();
   }
   // the dock sits directly above the bottom nav, whatever height/offset the game's themed nav has
   function measure() {
@@ -41,20 +41,41 @@
 
   function leave() { if (typeof global.showView === 'function') global.showView('new'); }
   function log() { if (typeof global.openEndGameModal === 'function') global.openEndGameModal(); }
-  function askDelete() {
-    var g = cur(), m = byId('v262-del-modal'); if (!g || !m) return false;
+  var pendingDeleteId = null;
+  function fillDeleteSheet(g, sessionId) {
+    var m = byId('v262-del-modal'); if (!g || !m) return false;
     var n = (g.players || []).length, r = Array.isArray(g.rounds) ? g.rounds.length : 0;
     var bits = [gameName(g), n + (n === 1 ? ' player' : ' players')];
     if (r) bits.push(r + (r === 1 ? ' round' : ' rounds'));
     byId('v262-del-title').textContent = 'Delete ' + gameName(g) + '?';
     byId('v262-del-sub').textContent = bits.join(' \u00b7 ') + '. It will be discarded and will not be saved to History.';
     m.setAttribute('data-game', g.type || '');
+    pendingDeleteId = sessionId || g.sessionId || g.id || null;
     m.hidden = false; root.classList.add('v262-sheet-open'); doc.body.classList.add('v262-sheet-lock');
     var c = byId('v262-del-cancel'); if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (_) {} }
     return true;
   }
-  function closeDelete() { var m = byId('v262-del-modal'); if (m) m.hidden = true; root.classList.remove('v262-sheet-open'); if (doc.body) doc.body.classList.remove('v262-sheet-lock'); }
-  function confirmDelete() { closeDelete(); return typeof global.discardGame === 'function' ? global.discardGame() : false; }
+  function askDelete() {
+    var g = cur(); if (!g) return false;
+    return fillDeleteSheet(g, g.sessionId || g.id);
+  }
+  function askDeleteSession(sessionId) {
+    var S = global.TallyItSessions, m = byId('v262-del-modal');
+    if (!sessionId || !m) return false;
+    var sess = S && typeof S.getSession === 'function' ? S.getSession(sessionId) : null;
+    var g = (sess && sess.snapshot) || cur();
+    if (!g) return false;
+    if (!g.type && sess && sess.gameKey) g = Object.assign({}, g, { type: sess.gameKey });
+    return fillDeleteSheet(g, (sess && sess.id) || sessionId);
+  }
+  function closeDelete() { pendingDeleteId = null; var m = byId('v262-del-modal'); if (m) m.hidden = true; root.classList.remove('v262-sheet-open'); if (doc.body) doc.body.classList.remove('v262-sheet-lock'); }
+  function confirmDelete() {
+    var id = pendingDeleteId;
+    var g = cur();
+    closeDelete();
+    if (!id && g) id = g.sessionId || g.id;
+    return typeof global.discardGame === 'function' ? global.discardGame(id || undefined) : false;
+  }
   doc.addEventListener('keydown', function (e) { var m = byId('v262-del-modal'); if (e.key === 'Escape' && m && !m.hidden) closeDelete(); });
 
   // ---- safe-area: the top inset is never guessed (v26.2). black-translucent is on (v26.2.1), so the page runs under the status bar and env() reports
@@ -88,6 +109,6 @@
     global.addEventListener('resize', safeAreaFallback); global.addEventListener('orientationchange', safeAreaFallback);
     sync();
   }
-  global.TallyItV262 = { leave: leave, log: log, askDelete: askDelete, closeDelete: closeDelete, confirmDelete: confirmDelete, sync: sync, measure: measure, stripF7Discard: stripF7Discard, qwCtaMode: qwCtaMode, safeAreaFallback: safeAreaFallback };
+  global.TallyItV262 = { leave: leave, log: log, askDelete: askDelete, askDeleteSession: askDeleteSession, closeDelete: closeDelete, confirmDelete: confirmDelete, sync: sync, measure: measure, stripF7Discard: stripF7Discard, qwCtaMode: qwCtaMode, safeAreaFallback: safeAreaFallback };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(window);

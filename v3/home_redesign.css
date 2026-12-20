@@ -295,6 +295,33 @@ body {
 }
 
 /* Conditional Active Game Resume Banner (#btn-resume-game) */
+.home-resume-row {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+.home-resume-row[hidden],
+.home-resume-row.hidden {
+  display: none !important;
+}
+.home-resume-row .home-resume-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+}
+.home-resume-row .v21-btn-discard {
+  width: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  height: auto;
+  align-self: stretch;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 168, 83, 0.30);
+  background: linear-gradient(135deg, rgba(212, 168, 83, 0.11) 0%, rgba(20, 22, 27, 0.96) 72%);
+  color: var(--muted);
+}
 .home-resume-card {
   width: 100%;
   display: flex;
