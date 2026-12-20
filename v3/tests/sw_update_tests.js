@@ -95,7 +95,7 @@ t('non-GET and cross-origin requests are not intercepted', async () => {
   W.handlers.fetch(Object.assign({ request: new Request(ORIGIN + '/x', { method: 'POST', body: 'a' }) }, h));
   W.handlers.fetch(Object.assign({ request: new Request('https://abc.supabase.co/rest/v1/x') }, h)); assert.strictEqual(used, 0);
 });
-t('sw.js CACHE_NAME is the build slug, no emoji', () => { assert.ok(/^v\d+[a-z0-9-]*-\d{4}-\d{2}-\d{2}$/.test(CACHE), CACHE); assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(SRC)); });
+t('sw.js CACHE_NAME is the build slug, no emoji', () => { assert.ok(/^v\d+(?:\.\d+)?[a-z0-9-]*-\d{4}-\d{2}-\d{2}$/.test(CACHE), CACHE); assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(SRC)); });
 
 (async () => {
   for (const [n, f] of tests) { try { await f(); pass++; console.log('PASS', n); } catch (e) { fail++; console.log('FAIL', n, '-', e.message); } }
