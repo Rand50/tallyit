@@ -199,6 +199,11 @@
       ctl = `<div class="v22-hr-stepper"><button type="button" class="v22-hr-step-btn" data-act="step" data-dir="-1" aria-label="Decrease ${esc(f.label)}">${ICO_MINUS}</button>`
         + `<input type="number" inputmode="numeric" class="v22-hr-num" data-key="${esc(f.key)}" value="${esc(v)}" min="${f.min != null ? f.min : ''}" max="${f.max != null ? f.max : ''}" step="${f.step || 1}" aria-label="${esc(f.label)}">`
         + `<button type="button" class="v22-hr-step-btn" data-act="step" data-dir="1" aria-label="Increase ${esc(f.label)}">${ICO_PLUS}</button></div>`;
+    } else if (f.type === 'choice') {
+      const opts = Array.isArray(f.options) ? f.options : [];
+      ctl = `<select class="v22-hr-choice" data-key="${esc(f.key)}" aria-label="${esc(f.label)}">`
+        + opts.map((o) => `<option value="${esc(o.value)}"${String(o.value) === String(v) ? ' selected' : ''}>${esc(o.label)}</option>`).join('')
+        + `</select>`;
     } else if (f.key === 'lowWins') {
       ctl = `<div class="v22-hr-seg" role="radiogroup" aria-label="${esc(f.label)}"><button type="button" class="v22-hr-seg-btn${!v ? ' is-active' : ''}" data-act="seg" data-val="0" role="radio" aria-checked="${!v}">Highest</button>`
         + `<button type="button" class="v22-hr-seg-btn${v ? ' is-active' : ''}" data-act="seg" data-val="1" role="radio" aria-checked="${!!v}">Lowest</button></div>`;
@@ -253,6 +258,10 @@
     else if (el.classList.contains('v22-hr-num')) {
       if (el.value === '' && e.type === 'input') return;
       setRule(el.dataset.key, Number(el.value), e.type === 'change');
+    } else if (el.classList.contains('v22-hr-choice')) {
+      const raw = el.value;
+      const n = Number(raw);
+      setRule(el.dataset.key, raw !== '' && Number.isFinite(n) && String(n) === raw ? n : raw, true);
     }
   }
   // ---- Variations merge (official + community + local house rules + popularity)

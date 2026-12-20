@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v39-aeonsend-2026-12-05'
+BUILD = 'v40-backgammon-2026-12-20'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -46,10 +46,10 @@ sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -89,8 +89,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -374,6 +374,18 @@ for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art'
 # Play-card art (v26.2: Rand's option C photo tile, 1260x1560 webp embedded in a 420x520 SVG wrapper (push_files is text-only; same trick as qwirkle.svg)): v3/assets/games/spoons.svg is the source; copy it next to the other game art
 (D/'assets/games').mkdir(parents=True, exist_ok=True)
 (D/'assets/games/spoons.svg').write_bytes((V/'assets/games/spoons.svg').read_bytes())
+# ---- Backgammon (Mahogany & Brass Parlor): backgammon.css + markup + scoring + UI ----
+bg_css = re.sub(r'/\*.*?\*/', '', (V/'backgammon.css').read_text(), flags=re.S)
+check_scope(bg_css, 'body.theme-backgammon')
+assert not _emoji.search(bg_css), 'emoji in backgammon.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', bg_css): raise SystemExit('backgammon.css: no blur, no fixed background-attachment')
+bg_markup = re.sub(r'<!--.*?-->\s*', '', (V/'backgammon_markup.html').read_text(), flags=re.S).strip()
+assert bg_markup.startswith('<div id="bg-shell"') and bg_markup.count('id="bg-shell"') == 1
+bg_logic = (V/'backgammon_scoring.js').read_text(); assert 'global.TallyItBackgammon' in bg_logic
+bg_js = (V/'backgammon.js').read_text(); assert 'global.BackgammonUI' in bg_js
+for _n, _t in [('markup', bg_markup), ('js', bg_js), ('logic', bg_logic), ('art', (V/'assets/games/backgammon.svg').read_text())]:
+    assert not _emoji.search(_t), 'emoji in backgammon ' + _n
+(D/'assets/games/backgammon.svg').write_bytes((V/'assets/games/backgammon.svg').read_bytes())
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -383,6 +395,7 @@ auto_update_js = (V/'auto_update.js').read_text(); assert 'TallyItAutoUpdate' in
 html = (V/'shell.html').read_text()
 html = html.replace('__AUTO_UPDATE_JS__', auto_update_js)
 html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js).replace('__AE_LOGIC__', ae_logic)
+html = html.replace('__BG_CSS__', bg_css).replace('__BG_MARKUP__', bg_markup).replace('__BG_LOGIC__', bg_logic).replace('__BG_JS__', bg_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

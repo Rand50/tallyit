@@ -88,7 +88,8 @@
       custom: 'other',
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
       phase_10: 'phase10', 'phase-10': 'phase10',
-      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend'
+      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
+      backgammon: 'backgammon'
     };
     return aliases[k] || k;
   }
@@ -338,6 +339,36 @@
       }
     ],
 
+    backgammon: [
+      {
+        key: 'matchLength', label: 'Match Length', type: 'choice',
+        defaultValue: 5, options: [
+          { value: 1, label: '1' }, { value: 3, label: '3' }, { value: 5, label: '5' },
+          { value: 7, label: '7' }, { value: 11, label: '11' }, { value: 0, label: 'Unlimited' }
+        ],
+        hint: 'First player to this many points wins the match. Unlimited is a money session with no target.',
+        diff: (v) => Number(v) === 0 ? 'Unlimited match (no target).' : `Play to ${v} points.`
+      },
+      {
+        key: 'doublingCube', label: 'Doubling Cube', type: 'boolean',
+        defaultValue: true,
+        hint: 'Either player may double. The cube starts centered at 1 each game.',
+        diff: (v) => v ? 'Doubling cube on.' : 'Doubling cube off.'
+      },
+      {
+        key: 'crawford', label: 'Crawford Rule', type: 'boolean',
+        defaultValue: true,
+        hint: 'When a player is 1 point from winning a match longer than 1, the next game is played without the cube.',
+        diff: (v) => v ? 'Crawford rule on.' : 'Crawford rule off.'
+      },
+      {
+        key: 'diceRoller', label: '3D Dice Roller', type: 'boolean',
+        defaultValue: true,
+        hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
+        diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      }
+    ],
+
     aeonsend: [
       {
         key: 'startMageLife', label: 'Starting Mage Life', type: 'number',
@@ -539,6 +570,10 @@
       const val = Object.prototype.hasOwnProperty.call(src, field.key) ? src[field.key] : field.defaultValue;
       if (field.type === 'boolean') {
         out[field.key] = Boolean(val);
+      } else if (field.type === 'choice') {
+        const opts = Array.isArray(field.options) ? field.options.map((o) => o.value) : [];
+        const hit = opts.find((o) => String(o) === String(val) || Number(o) === Number(val));
+        out[field.key] = hit !== undefined ? hit : field.defaultValue;
       } else if (field.type === 'number') {
         const n = Number(val);
         if (!Number.isFinite(n)) out[field.key] = field.defaultValue;

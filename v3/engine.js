@@ -36,6 +36,8 @@
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, fit: 'contain',
+      versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -77,6 +79,8 @@
   const isSp = () => !!(currentGame && currentGame.type === 'spoons' && SPL());
   const AEL = () => global.AeonsEndLogic || null;
   const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
+  const BGL = () => global.TallyItBackgammon || null;
+  const isBg = () => !!(currentGame && currentGame.type === 'backgammon' && BGL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -313,7 +317,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -349,6 +353,8 @@
     document.body.classList.toggle('theme-qwirkle', qwon);
     const spon = currentView === 'active' && isSp();
     document.body.classList.toggle('theme-spoons', spon);
+    const bgon = currentView === 'active' && isBg();
+    document.body.classList.toggle('theme-backgammon', bgon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -359,7 +365,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -519,7 +525,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -610,6 +616,7 @@
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
+    if (selectedGame === 'backgammon' && chosen.length !== 2) { alert('Backgammon needs exactly 2 players.'); return null; }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -661,6 +668,7 @@
     if (g.id === 'ohhell' && OHL()) ohStartGame();
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
+    if (g.id === 'backgammon') bgStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -847,6 +855,7 @@
       if (isCarc()) ['undoStack', 'carcLog', '_carcCoalesce'].forEach((k) => delete finished[k]);
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
+      if (isBg()) bgPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -886,7 +895,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else renderGeneric();
     dockNotify();
   }
 
@@ -2936,6 +2945,47 @@
   // The save hook TallyItSpoons.finishAndSave() hands its record to: lands the open Spoons game in History like every other game
   global.TallyItSaveGame = (rec) => { if (!isSp()) return null; spPendingRecord = rec || null; return endGame(); };
 
+  function bgApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.bg = next;
+    currentGame.players = next.players.map((p, i) => ({ ...(currentGame.players[i] || {}), name: p.name, score: p.score, userId: p.userId || (currentGame.players[i] && currentGame.players[i].userId) }));
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.target = next.rules && next.rules.target;
+    currentGame.winner = next.winner;
+    if (next.rules && next.rules.diceRoller) currentGame.diceConfig = { count: 2, sides: 6, label: '2d6' };
+    else delete currentGame.diceConfig;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  global.BackgammonEngineSync = bgApply;
+  function bgStartGame() {
+    const L = BGL(); if (!L || !currentGame) return;
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (hr.matchLength == null) hr.matchLength = /unlimited/i.test(currentGame.version || '') ? 0 : 5;
+    const started = L.createGame(currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr });
+    if (!started.ok) { alert(started.error || 'Could not start Backgammon.'); return; }
+    bgApply(started.state);
+  }
+  function renderBackgammon() {
+    if (!currentGame) return;
+    if (!currentGame.bg && BGL()) bgStartGame();
+    if (global.BackgammonUI) global.BackgammonUI.render();
+  }
+  function bgPrepareFinish(finished) {
+    const L = BGL(); if (!L || !currentGame || !currentGame.bg) return finished;
+    const rec = L.finish(currentGame.bg, { force: true });
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+    }
+    delete finished.bg;
+    return finished;
+  }
+
   // ---------------- v24 Link players after a game + claim flow (V24Link UI <-> TallyItV24Backend) ----------------
   const V24B = () => global.TallyItV24Backend || null;
   const V24L = () => global.V24Link || null;
@@ -3835,6 +3885,13 @@
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
+    reg('backgammon', () => !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (!BGL() || !currentGame || !currentGame.bg) return false;
+      const r = BGL().undo(currentGame.bg);
+      if (!r || !r.ok) return false;
+      bgApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;

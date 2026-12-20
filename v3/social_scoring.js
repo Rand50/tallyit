@@ -36,6 +36,7 @@
     qwirkle:     { id: 'qwirkle',     name: 'Qwirkle',      low: false },
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
     aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
+    backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

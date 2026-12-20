@@ -1,0 +1,87 @@
+<div id="bg-shell" class="bg-shell" aria-label="Backgammon">
+  <svg class="bg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bg-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="bg-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      <symbol id="bg-ico-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bg-topbar">
+    <div class="bg-topbar-in">
+      <button type="button" id="bg-btn-play" class="bg-top-btn" aria-label="Back to Play">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-back"/></svg><span>Play</span>
+      </button>
+      <p class="bg-match" id="bg-match-label">Backgammon · 5 pt match</p>
+      <button type="button" id="bg-btn-end" class="bg-top-btn bg-top-btn-end" aria-label="End or pause game">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-flag"/></svg><span>End</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-board">
+    <svg class="bg-points bg-points-top" viewBox="0 0 360 72" aria-hidden="true" focusable="false">
+      <polygon points="8,4 38,4 23,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="42,4 72,4 57,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="76,4 106,4 91,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="110,4 140,4 125,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="144,4 174,4 159,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="178,4 208,4 193,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="212,4 242,4 227,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="246,4 276,4 261,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="280,4 310,4 295,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="314,4 344,4 329,68" class="bg-pt bg-pt-wine"/>
+    </svg>
+
+    <div class="bg-plaques" id="bg-plaques"></div>
+
+    <div class="bg-cube-wrap">
+      <button type="button" id="bg-cube" class="bg-cube" aria-label="Doubling cube">
+        <span class="bg-cube-face" id="bg-cube-value">1</span>
+      </button>
+      <div class="bg-owner" id="bg-owner" hidden>
+        <svg class="bg-owner-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/></svg>
+        <span>Owner</span>
+      </div>
+      <p class="bg-crawford" id="bg-crawford" hidden>Crawford game</p>
+      <p class="bg-cube-hint" id="bg-cube-hint">Tap to double</p>
+      <div class="bg-double-pick" id="bg-double-pick" hidden></div>
+      <div class="bg-double-answer" id="bg-double-answer" hidden>
+        <button type="button" id="bg-take" class="bg-chip">Take</button>
+        <button type="button" id="bg-drop" class="bg-chip">Drop</button>
+      </div>
+    </div>
+
+    <p class="bg-prompt" id="bg-prompt">Tap a player, then Single, Gammon, or Backgammon.</p>
+    <div class="bg-chips" id="bg-chips">
+      <button type="button" class="bg-chip" data-win="single">Single 1x</button>
+      <button type="button" class="bg-chip" data-win="gammon">Gammon 2x</button>
+      <button type="button" class="bg-chip" data-win="backgammon">Backgammon 3x</button>
+      <button type="button" class="bg-chip" id="bg-roll">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-dice"/></svg>
+        <span>Roll Dice</span>
+      </button>
+    </div>
+
+    <p class="bg-msg" id="bg-msg" role="status" hidden></p>
+    <p class="bg-over" id="bg-over" hidden></p>
+
+    <section class="bg-ledger" aria-label="Round history">
+      <h2 class="bg-ledger-h">Round History</h2>
+      <ol class="bg-ledger-list" id="bg-history"></ol>
+    </section>
+
+    <svg class="bg-points bg-points-bot" viewBox="0 0 360 72" aria-hidden="true" focusable="false">
+      <polygon points="8,68 38,68 23,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="42,68 72,68 57,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="76,68 106,68 91,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="110,68 140,68 125,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="144,68 174,68 159,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="178,68 208,68 193,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="212,68 242,68 227,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="246,68 276,68 261,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="280,68 310,68 295,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="314,68 344,68 329,4" class="bg-pt bg-pt-ivory"/>
+    </svg>
+  </div>
+</div>
