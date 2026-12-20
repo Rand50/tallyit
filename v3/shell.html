@@ -181,6 +181,8 @@ body.theme-catan .app-header { display: none; }
 #sp-shell { display: none; }
 /* Backgammon Mahogany & Brass Parlor: only shown with body.theme-backgammon */
 #bg-shell { display: none; }
+/* Ticket to Ride Golden Age Railway Ledger: only shown with body.theme-tickettoride */
+#ttr-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -319,6 +321,11 @@ __SP_CSS__
 <!-- ===================== BACKGAMMON (Mahogany & Brass Parlor; strictly scoped to body.theme-backgammon) ===================== -->
 <style id="backgammon-theme">
 __BG_CSS__
+</style>
+
+<!-- ===================== TICKET TO RIDE (Golden Age Railway Ledger; strictly scoped to body.theme-tickettoride) ===================== -->
+<style id="tickettoride-theme">
+__TTR_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -599,6 +606,9 @@ __SP_MARKUP__
     <!-- Backgammon Mahogany & Brass Parlor: only visible with body.theme-backgammon -->
 __BG_MARKUP__
 
+    <!-- Ticket to Ride Golden Age Railway Ledger: only visible with body.theme-tickettoride -->
+__TTR_MARKUP__
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -875,6 +885,13 @@ __BG_LOGIC__
 </script>
 <script id="backgammon-ui">
 __BG_JS__
+</script>
+<!-- Ticket to Ride scoring (window.TallyItTicketToRide) + UI (window.TicketToRideUI) -->
+<script id="tickettoride-scoring">
+__TTR_LOGIC__
+</script>
+<script id="tickettoride-ui">
+__TTR_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

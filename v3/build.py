@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v40-backgammon-2026-12-20'
+BUILD = 'v41-tickettoride-2026-12-20'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -46,10 +46,10 @@ sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -89,8 +89,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -386,6 +386,18 @@ bg_js = (V/'backgammon.js').read_text(); assert 'global.BackgammonUI' in bg_js
 for _n, _t in [('markup', bg_markup), ('js', bg_js), ('logic', bg_logic), ('art', (V/'assets/games/backgammon.svg').read_text())]:
     assert not _emoji.search(_t), 'emoji in backgammon ' + _n
 (D/'assets/games/backgammon.svg').write_bytes((V/'assets/games/backgammon.svg').read_bytes())
+# ---- Ticket to Ride (Golden Age Railway Ledger): tickettoride.css + markup + scoring + UI ----
+ttr_css = re.sub(r'/\*.*?\*/', '', (V/'tickettoride.css').read_text(), flags=re.S)
+check_scope(ttr_css, 'body.theme-tickettoride')
+assert not _emoji.search(ttr_css), 'emoji in tickettoride.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', ttr_css): raise SystemExit('tickettoride.css: no blur, no fixed background-attachment')
+ttr_markup = re.sub(r'<!--.*?-->\s*', '', (V/'tickettoride_markup.html').read_text(), flags=re.S).strip()
+assert ttr_markup.startswith('<div id="ttr-shell"') and ttr_markup.count('id="ttr-shell"') == 1
+ttr_logic = (V/'tickettoride_scoring.js').read_text(); assert 'global.TallyItTicketToRide' in ttr_logic
+ttr_js = (V/'tickettoride.js').read_text(); assert 'global.TicketToRideUI' in ttr_js
+for _n, _t in [('markup', ttr_markup), ('js', ttr_js), ('logic', ttr_logic), ('art', (V/'assets/games/tickettoride.svg').read_text())]:
+    assert not _emoji.search(_t), 'emoji in tickettoride ' + _n
+(D/'assets/games/tickettoride.svg').write_bytes((V/'assets/games/tickettoride.svg').read_bytes())
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -396,6 +408,7 @@ html = (V/'shell.html').read_text()
 html = html.replace('__AUTO_UPDATE_JS__', auto_update_js)
 html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).replace('__SP_LOGIC__', sp_logic).replace('__SP_JS__', sp_js).replace('__AE_LOGIC__', ae_logic)
 html = html.replace('__BG_CSS__', bg_css).replace('__BG_MARKUP__', bg_markup).replace('__BG_LOGIC__', bg_logic).replace('__BG_JS__', bg_js)
+html = html.replace('__TTR_CSS__', ttr_css).replace('__TTR_MARKUP__', ttr_markup).replace('__TTR_LOGIC__', ttr_logic).replace('__TTR_JS__', ttr_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

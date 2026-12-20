@@ -1,0 +1,366 @@
+/* Ticket to Ride UI (window.TicketToRideUI). Reads window.TallyItTicketToRide via the engine's current game. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var ticketValue = 10;
+  var ticketMode = 'completed';
+
+  function api() { return global.TallyItTicketToRide || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'tickettoride' ? (g.ttr || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That play is not legal.');
+      return false;
+    }
+    if (global.TicketToRideEngineSync) global.TicketToRideEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('ttr-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function needSeat(s) {
+    if (selected < 0 || selected >= s.players.length) {
+      showMsg('Tap a player ledger card first.');
+      return false;
+    }
+    return true;
+  }
+  function loco() {
+    var svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'ttr-loco');
+    svg.setAttribute('viewBox', '0 0 48 28');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = doc.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#ttr-ico-loco');
+    svg.appendChild(use);
+    return svg;
+  }
+  function renderCards(s) {
+    var box = $('ttr-cards'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ttr-card is-' + p.color + (selected === i ? ' is-pick' : '');
+      btn.dataset.seat = String(i);
+      btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
+      btn.appendChild(loco());
+      var name = doc.createElement('span'); name.className = 'ttr-card-name';
+      name.textContent = p.name;
+      btn.appendChild(name);
+      if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+        var mates = doc.createElement('span'); mates.className = 'ttr-card-mates';
+        mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
+        btn.appendChild(mates);
+      }
+      var score = doc.createElement('span'); score.className = 'ttr-card-score';
+      score.textContent = String(p.score);
+      btn.appendChild(score);
+      var pts = doc.createElement('span'); pts.className = 'ttr-card-pts';
+      pts.textContent = 'Points';
+      btn.appendChild(pts);
+      var trains = doc.createElement('span'); trains.className = 'ttr-card-trains';
+      trains.textContent = p.trains + ' trains';
+      btn.appendChild(trains);
+      btn.addEventListener('click', function () { selected = i; showMsg(''); render(); });
+      box.appendChild(btn);
+    });
+  }
+  function renderRoutes(s) {
+    var box = $('ttr-routes'); if (!box) return;
+    box.textContent = '';
+    var lens = s.rules.route8 ? [1, 2, 3, 4, 5, 6, 8] : [1, 2, 3, 4, 5, 6];
+    lens.forEach(function (len) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-route';
+      b.dataset.len = String(len);
+      b.innerHTML = String(len) + '<span>(+' + api().ROUTE_POINTS[len] + ')</span>';
+      b.addEventListener('click', function () {
+        var A = api(), cur = state(); if (!A || !cur) return;
+        if (!needSeat(cur)) return;
+        apply(A.claimRoute(cur, selected, len));
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderChips() {
+    var box = $('ttr-ticket-chips'); if (!box) return;
+    box.textContent = '';
+    (api() && api().TICKET_CHIPS || [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21]).forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-chip' + (ticketValue === n ? ' is-on' : '');
+      b.dataset.value = String(n);
+      b.textContent = String(n);
+      b.addEventListener('click', function () {
+        ticketValue = n;
+        var inp = $('ttr-ticket-custom'); if (inp) inp.value = '';
+        renderChips();
+      });
+      box.appendChild(b);
+    });
+  }
+  function currentTicketValue() {
+    var inp = $('ttr-ticket-custom');
+    var custom = inp && String(inp.value || '').trim();
+    if (custom) return Number(custom);
+    return ticketValue;
+  }
+  function renderStations(s) {
+    var wrap = $('ttr-stations');
+    var row = $('ttr-station-row');
+    if (!wrap || !row) return;
+    wrap.hidden = !s.rules.trainStations;
+    row.textContent = '';
+    if (!s.rules.trainStations) return;
+    var p = s.players[selected] || s.players[0];
+    [0, 1, 2, 3].forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-station' + (p && p.unusedStations === n ? ' is-on' : '');
+      b.dataset.n = String(n);
+      b.textContent = String(n);
+      b.addEventListener('click', function () {
+        var A = api(), cur = state(); if (!A || !cur) return;
+        if (!needSeat(cur)) return;
+        apply(A.setStations(cur, selected, n));
+      });
+      row.appendChild(b);
+    });
+  }
+  function renderBonus(s) {
+    var longest = $('ttr-longest');
+    var globe = $('ttr-globe');
+    var showL = s.rules.bonus === 'longest' || s.rules.bonus === 'both';
+    var showG = s.rules.bonus === 'globetrotter' || s.rules.bonus === 'both';
+    if (longest) {
+      longest.hidden = !showL;
+      longest.classList.toggle('is-on', !!(s.players[selected] && s.players[selected].longestRoute));
+    }
+    if (globe) {
+      globe.hidden = !showG;
+      globe.classList.toggle('is-on', !!(s.players[selected] && s.players[selected].globetrotter));
+    }
+  }
+  function logLine(d) {
+    if (!d) return '';
+    if (d.kind === 'route') return d.who + ' claimed a ' + d.length + '-car route (+' + d.points + ')';
+    if (d.kind === 'ticket') return d.who + (d.completed ? ' completed a ' : ' failed a ') + d.value + ' ticket';
+    if (d.kind === 'stations') return d.who + ' has ' + d.unused + ' unused stations';
+    if (d.kind === 'bonus') return d.who + (d.on ? ' took ' : ' dropped ') + (d.bonus === 'globetrotter' ? 'Globetrotter' : 'Longest Route');
+    return d.who || 'Play';
+  }
+  function renderLog(s) {
+    var list = $('ttr-log'); if (!list) return;
+    list.textContent = '';
+    if (!s.rounds.length) {
+      var empty = doc.createElement('li');
+      empty.className = 'ttr-log-empty';
+      empty.textContent = 'No routes or tickets logged yet.';
+      list.appendChild(empty);
+      return;
+    }
+    s.rounds.slice().reverse().forEach(function (r) {
+      var li = doc.createElement('li');
+      li.textContent = logLine(r.detail);
+      list.appendChild(li);
+    });
+  }
+  function render() {
+    if (!doc || !$('ttr-shell')) return;
+    var A = api(), s = state();
+    if (!A || !s) return;
+    if (selected >= s.players.length) selected = 0;
+    var edition = s.rules.edition === 'europe' ? 'Europe' : (s.rules.startingTrains !== 45 || s.rules.route8 || s.rules.trainStations ? 'Custom' : 'USA');
+    $('ttr-match-label').textContent = 'Ticket to Ride · ' + edition;
+    $('ttr-final').hidden = !s.finalRound;
+    renderCards(s);
+    renderRoutes(s);
+    renderChips();
+    renderStations(s);
+    renderBonus(s);
+    renderLog(s);
+  }
+
+  function bind() {
+    var play = $('ttr-btn-play');
+    if (play) play.addEventListener('click', function () { if (global.showView) global.showView('new'); });
+    var end = $('ttr-btn-end');
+    if (end) end.addEventListener('click', function () { if (global.openEndGameModal) global.openEndGameModal(); });
+    var plus = $('ttr-ticket-plus');
+    if (plus) plus.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      ticketMode = 'completed';
+      apply(A.recordTicket(s, selected, { completed: true, value: currentTicketValue() }));
+    });
+    var minus = $('ttr-ticket-minus');
+    if (minus) minus.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      ticketMode = 'failed';
+      apply(A.recordTicket(s, selected, { completed: false, value: currentTicketValue() }));
+    });
+    var longest = $('ttr-longest');
+    if (longest) longest.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      apply(A.toggleBonus(s, selected, 'longest'));
+    });
+    var globe = $('ttr-globe');
+    if (globe) globe.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      apply(A.toggleBonus(s, selected, 'globetrotter'));
+    });
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
+  }
+
+  var setupMode = 'solo';
+  var teamCount = 2;
+  var teamOf = {};
+
+  function setupPlayers() {
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'tickettoride') return [];
+    var names = [];
+    var chips = doc.querySelectorAll('#player-chips .player-chip');
+    chips.forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (setupMode !== 'teams') {
+      if (list.length < 2 || list.length > 5) return { ok: false, error: 'Ticket to Ride needs 2 to 5 players.' };
+      return { ok: true, mode: 'solo', sides: list };
+    }
+    var buckets = [[], [], []];
+    list.forEach(function (p, i) {
+      var idx = teamOf[String(p.name || '').toLowerCase()];
+      if (idx == null) idx = i % teamCount;
+      if (idx >= teamCount) idx = teamCount - 1;
+      buckets[idx].push(p);
+    });
+    var sides = [];
+    var names = (api() && api().TEAM_NAMES) || ['Red Line', 'Blue Line', 'Green Line'];
+    for (var t = 0; t < teamCount; t++) {
+      if (!buckets[t].length) return { ok: false, error: 'Put at least one player on each active team.' };
+      sides.push({ name: names[t], members: buckets[t] });
+    }
+    if (sides.length < 2) return { ok: false, error: 'Teams need at least 2 teams.' };
+    return { ok: true, mode: 'teams', sides: sides };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-tickettoride');
+    var box = doc.getElementById('ttr-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'ttr-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    var names = setupPlayers();
+    names.forEach(function (n, i) {
+      var k = n.toLowerCase();
+      if (teamOf[k] == null) teamOf[k] = i % teamCount;
+    });
+    box.textContent = '';
+    var modes = doc.createElement('div');
+    modes.className = 'ttr-setup-modes';
+    modes.setAttribute('role', 'radiogroup');
+    modes.setAttribute('aria-label', 'Ticket to Ride sides');
+    [['solo', 'Solo'], ['teams', 'Teams']].forEach(function (pair) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-setup-mode' + (setupMode === pair[0] ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
+      b.dataset.mode = pair[0];
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      modes.appendChild(b);
+    });
+    box.appendChild(modes);
+    if (setupMode !== 'teams') return;
+    var counts = doc.createElement('div');
+    counts.className = 'ttr-setup-modes';
+    [2, 3].forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-setup-mode' + (teamCount === n ? ' is-on' : '');
+      b.dataset.teams = String(n);
+      b.textContent = n + ' teams';
+      b.addEventListener('click', function () { teamCount = n; renderSetup(); });
+      counts.appendChild(b);
+    });
+    box.appendChild(counts);
+    var hint = doc.createElement('p');
+    hint.className = 'ttr-setup-hint';
+    hint.textContent = 'Assign each player to a railway line.';
+    box.appendChild(hint);
+    var labels = ['Red', 'Blue', 'Green'];
+    names.forEach(function (n) {
+      var row = doc.createElement('div');
+      row.className = 'ttr-setup-row';
+      var lab = doc.createElement('span');
+      lab.className = 'ttr-setup-name';
+      lab.textContent = n;
+      row.appendChild(lab);
+      for (var t = 0; t < teamCount; t++) {
+        (function (side) {
+          var b = doc.createElement('button');
+          b.type = 'button';
+          b.className = 'ttr-setup-side' + (teamOf[n.toLowerCase()] === side ? ' is-on' : '');
+          b.dataset.team = String(side);
+          b.dataset.player = n;
+          b.textContent = labels[side];
+          b.addEventListener('click', function () { teamOf[n.toLowerCase()] = side; renderSetup(); });
+          row.appendChild(b);
+        })(t);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watchSetup, { once: true });
+    else watchSetup();
+  }
+
+  global.TicketToRideUI = { render: render };
+  global.TicketToRideSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -38,6 +38,8 @@
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
     { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 12, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
+    { id: 'tickettoride', name: 'Ticket to Ride', img: 'assets/games/tickettoride.svg', art: 'assets/games/tickettoride.svg', icon: 'TR', minPlayers: 2, maxPlayers: 12, defaultPlayers: 4,
+      versions: ['USA Classic', 'Europe'], target: () => null, detailedLabel: 'Play' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -81,6 +83,8 @@
   const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
   const BGL = () => global.TallyItBackgammon || null;
   const isBg = () => !!(currentGame && currentGame.type === 'backgammon' && BGL());
+  const TTRL = () => global.TallyItTicketToRide || null;
+  const isTtr = () => !!(currentGame && currentGame.type === 'tickettoride' && TTRL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -317,7 +321,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -355,6 +359,8 @@
     document.body.classList.toggle('theme-spoons', spon);
     const bgon = currentView === 'active' && isBg();
     document.body.classList.toggle('theme-backgammon', bgon);
+    const ttron = currentView === 'active' && isTtr();
+    document.body.classList.toggle('theme-tickettoride', ttron);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -365,7 +371,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#e7d3a4' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -525,7 +531,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -620,6 +626,10 @@
       const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Backgammon needs exactly 2 players.'); return null; }
     }
+    if (selectedGame === 'tickettoride') {
+      const pick = global.TicketToRideSetup && global.TicketToRideSetup.pending ? global.TicketToRideSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Ticket to Ride needs 2 to 5 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -672,6 +682,7 @@
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
     if (g.id === 'backgammon') bgStartGame();
+    if (g.id === 'tickettoride') ttrStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -859,6 +870,7 @@
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
       if (isBg()) bgPrepareFinish(finished);
+      if (isTtr()) ttrPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -898,7 +910,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else renderGeneric();
     dockNotify();
   }
 
@@ -2980,6 +2992,50 @@
     if (!currentGame.bg && BGL()) bgStartGame();
     if (global.BackgammonUI) global.BackgammonUI.render();
   }
+  function ttrApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.ttr = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score };
+      if (Array.isArray(p.members) && p.members.length) { row.members = p.members; row.userId = null; delete row.isSelf; }
+      else row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  global.TicketToRideEngineSync = ttrApply;
+  function ttrStartGame() {
+    const L = TTRL(); if (!L || !currentGame) return;
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (!hr.edition) hr.edition = /europe/i.test(currentGame.version || '') ? 'europe' : 'usa';
+    const pick = global.TicketToRideSetup && global.TicketToRideSetup.pending ? global.TicketToRideSetup.pending(currentGame.players) : { ok: true, mode: 'solo', sides: currentGame.players };
+    const started = L.createGame(pick.sides || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, mode: pick.mode || 'solo' });
+    if (!started.ok) { alert(started.error || 'Could not start Ticket to Ride.'); return; }
+    ttrApply(started.state);
+  }
+  function renderTicketToRide() {
+    if (!currentGame) return;
+    if (!currentGame.ttr && TTRL()) ttrStartGame();
+    if (global.TicketToRideUI) global.TicketToRideUI.render();
+  }
+  function ttrPrepareFinish(finished) {
+    const L = TTRL(); if (!L || !currentGame || !currentGame.ttr) return finished;
+    const rec = L.finish(currentGame.ttr, { force: true });
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+    }
+    delete finished.ttr;
+    return finished;
+  }
+
   function bgPrepareFinish(finished) {
     const L = BGL(); if (!L || !currentGame || !currentGame.bg) return finished;
     const rec = L.finish(currentGame.bg, { force: true });
@@ -3899,6 +3955,13 @@
       const r = BGL().undo(currentGame.bg);
       if (!r || !r.ok) return false;
       bgApply(r.state);
+      return true;
+    });
+    reg('tickettoride', () => !!(TTRL() && currentGame && currentGame.ttr && TTRL().canUndo(currentGame.ttr)), () => {
+      if (!TTRL() || !currentGame || !currentGame.ttr) return false;
+      const r = TTRL().undo(currentGame.ttr);
+      if (!r || !r.ok) return false;
+      ttrApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

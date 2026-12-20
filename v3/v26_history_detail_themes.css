@@ -108,3 +108,12 @@ body.theme-backgammon .v26-hist-sheet {
 body.theme-backgammon .v26-hist-bar, body.theme-backgammon .v26-hist-foot { color: #f6ead4; }
 body.theme-backgammon .v26-hist-bar .v26-hist-iconbtn { background: rgba(246, 234, 212, 0.1); border-color: rgba(196, 161, 90, 0.4); color: #f6ead4; }
 body.theme-backgammon .v26-hist-foot .v26-hist-btn-ghost { color: #f6ead4; border-color: rgba(196, 161, 90, 0.4); }
+
+body.theme-tickettoride .v26-hist-sheet {
+  --v26-bg: #e7d3a4; --v26-bg2: #f3e6c8; --v26-surface: #f7edd4; --v26-surface2: #ead7ae; --v26-text: #2c2116; --v26-muted: #5c4a34;
+  --v26-border: rgba(90, 60, 24, 0.2); --v26-accent: #8B1E24; --v26-accent-ink: #f7edd4; --v26-win: #1F4A36; --v26-win-soft: rgba(31, 74, 54, 0.16);
+  --v26-neg: #8B1E24; --v26-bar: #1F4A36; --v26-input: #fffaf0;
+}
+body.theme-tickettoride .v26-hist-bar, body.theme-tickettoride .v26-hist-foot { color: #f3e6c8; }
+body.theme-tickettoride .v26-hist-bar .v26-hist-iconbtn { background: rgba(243, 230, 200, 0.1); border-color: rgba(243, 230, 200, 0.28); color: #f3e6c8; }
+body.theme-tickettoride .v26-hist-foot .v26-hist-btn-ghost { color: #f3e6c8; border-color: rgba(243, 230, 200, 0.35); }
