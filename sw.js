@@ -38,6 +38,8 @@ const ASSETS = [
   './assets/tickettoride/poster.jpg',
   './assets/tickettoride/loco.jpg',
   './assets/tickettoride/seal.jpg',
+  './assets/tickettoride/tabletop.jpg',
+  './assets/tickettoride/seal_walnut.jpg',
   './assets/aeonsend/bg_gravehold.svg',
   './assets/aeonsend/mage_adelheim.svg',
   './assets/aeonsend/mage_brama.svg',

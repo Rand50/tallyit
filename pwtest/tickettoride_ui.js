@@ -92,12 +92,14 @@ async function addPlayer(P, name) {
       chipsOnBoard: document.querySelectorAll('#ttr-board .ttr-chip, #ttr-board #ttr-ticket-custom').length,
       cards: document.querySelectorAll('#ttr-cards .ttr-card').length,
       cols: getComputedStyle(document.getElementById('ttr-cards')).gridTemplateColumns.split(' ').length,
-      loco: !!document.querySelector('#ttr-cards .ttr-loco img'),
-      seal: !!document.querySelector('#ttr-longest .ttr-seal-art'),
-      poster: document.querySelector('.ttr-poster-art') && document.querySelector('.ttr-poster-art').getAttribute('src')
+      train: !!document.querySelector('#ttr-cards .ttr-train svg'),
+      track: !!document.querySelector('#ttr-routes .ttr-track svg'),
+      seal: document.querySelector('#ttr-longest .ttr-seal-art') && document.querySelector('#ttr-longest .ttr-seal-art').getAttribute('src'),
+      table: document.querySelector('.ttr-table-art') && document.querySelector('.ttr-table-art').getAttribute('src'),
+      cream: getComputedStyle(document.body).backgroundColor
     }));
-    check(T('Main board has no ticket chip wall and uses the illustrated assets'), boardShape.chipsOnBoard === 0 && boardShape.loco && boardShape.seal && boardShape.poster === 'assets/tickettoride/poster.jpg', boardShape);
-    check(T('Four solo ledger cards sit in one row'), boardShape.cards === 4 && boardShape.cols === 4, boardShape);
+    check(T('Main board has no ticket chip wall and uses the tabletop assets'), boardShape.chipsOnBoard === 0 && boardShape.train && boardShape.track && boardShape.seal === 'assets/tickettoride/seal_walnut.jpg' && boardShape.table === 'assets/tickettoride/tabletop.jpg', boardShape);
+    check(T('Four solo tabletop cards sit in one row'), boardShape.cards === 4 && boardShape.cols === 4, boardShape);
 
     await P.click('#ttr-cards .ttr-card[data-seat="0"]');
     await P.click('#ttr-routes .ttr-route[data-len="6"]');
@@ -120,6 +122,12 @@ async function addPlayer(P, name) {
       return { boardBottom: board.bottom, ticketsBottom: tickets.bottom, sealBottom: seal.bottom, dockTop: dock.top, scrollY: window.scrollY };
     });
     check(T('Main board, tickets, and wax seal sit above the dock'), clear.boardBottom <= clear.dockTop - 4 && clear.ticketsBottom <= clear.dockTop - 4 && clear.sealBottom <= clear.dockTop - 4, clear);
+    const logClear = await P.evaluate(() => {
+      const log = document.getElementById('ttr-log-toggle').getBoundingClientRect();
+      const dock = document.getElementById('v262-ctl').getBoundingClientRect();
+      return { logBottom: log.bottom, dockTop: dock.top };
+    });
+    check(T('Conductor log sits above the dock'), logClear.logBottom <= logClear.dockTop - 4, logClear);
     await shot('scoring');
 
     await P.click('#v262-undo');

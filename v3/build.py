@@ -390,7 +390,7 @@ for _n, _t in [('markup', bg_markup), ('js', bg_js), ('logic', bg_logic), ('art'
 assert (V/'assets/backgammon/board.jpg').is_file() and (V/'assets/backgammon/board.jpg').stat().st_size > 20000, 'missing backgammon board art'
 (D/'assets/backgammon/board.jpg').write_bytes((V/'assets/backgammon/board.jpg').read_bytes())
 assert 'assets/backgammon/board.jpg' in bg_markup and 'bg-board-art' in bg_markup
-# ---- Ticket to Ride (Golden Age Railway Ledger): tickettoride.css + markup + scoring + UI ----
+# ---- Ticket to Ride (Illuminated Rail Map Tabletop): tickettoride.css + markup + scoring + UI ----
 ttr_css = re.sub(r'/\*.*?\*/', '', (V/'tickettoride.css').read_text(), flags=re.S)
 check_scope(ttr_css, 'body.theme-tickettoride')
 assert not _emoji.search(ttr_css), 'emoji in tickettoride.css'
@@ -405,6 +405,9 @@ for _n, _t in [('markup', ttr_markup), ('js', ttr_js), ('logic', ttr_logic), ('a
 (D/'assets/tickettoride').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/tickettoride').glob('*.jpg')):
     (D/'assets/tickettoride'/_p.name).write_bytes(_p.read_bytes())
+assert (V/'assets/tickettoride/tabletop.jpg').is_file() and (V/'assets/tickettoride/tabletop.jpg').stat().st_size > 20000, 'missing tickettoride tabletop art'
+assert (V/'assets/tickettoride/seal_walnut.jpg').is_file() and (V/'assets/tickettoride/seal_walnut.jpg').stat().st_size > 8000, 'missing tickettoride walnut seal art'
+assert 'assets/tickettoride/tabletop.jpg' in ttr_markup and 'assets/tickettoride/seal_walnut.jpg' in ttr_markup
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()

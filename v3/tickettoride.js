@@ -32,21 +32,23 @@
   }
   function needSeat(s) {
     if (selected < 0 || selected >= s.players.length) {
-      showMsg('Tap a player ledger card first.');
+      showMsg('Tap a player card first.');
       return false;
     }
     return true;
   }
-  function loco() {
+  function svgWrap(cls, markup) {
     var wrap = doc.createElement('span');
-    wrap.className = 'ttr-loco';
+    wrap.className = cls;
     wrap.setAttribute('aria-hidden', 'true');
-    var img = doc.createElement('img');
-    img.src = 'assets/tickettoride/loco.jpg';
-    img.alt = '';
-    img.draggable = false;
-    wrap.appendChild(img);
+    wrap.innerHTML = markup;
     return wrap;
+  }
+  function trainCar() {
+    return svgWrap('ttr-train', '<svg viewBox="0 0 72 18" focusable="false"><rect x="1.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="3.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="8.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="19.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="21.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="26.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="37.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="39.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="44.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="55.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="57.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="62.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><circle cx="5.4" cy="14.1" r="1.7"/><circle cx="12.2" cy="14.1" r="1.7"/><circle cx="23.4" cy="14.1" r="1.7"/><circle cx="30.2" cy="14.1" r="1.7"/><circle cx="41.4" cy="14.1" r="1.7"/><circle cx="48.2" cy="14.1" r="1.7"/><circle cx="59.4" cy="14.1" r="1.7"/><circle cx="66.2" cy="14.1" r="1.7"/></svg>');
+  }
+  function trackIcon() {
+    return svgWrap('ttr-track', '<svg viewBox="0 0 48 24" focusable="false"><path d="M5 16 C 16 5, 28 21, 43 8"/><path d="M12 11.2l1.6 3.4M20 14.6l.4 3.6M28 13.4l1.2 3.5M36 10.2l1.8 3.2" stroke-width="1.3"/><circle cx="5" cy="16" r="2.2"/><circle cx="43" cy="8" r="2.2"/></svg>');
   }
   function renderCards(s) {
     var box = $('ttr-cards'); if (!box) return;
@@ -58,12 +60,9 @@
       btn.className = 'ttr-card is-' + p.color + (selected === i ? ' is-pick' : '');
       btn.dataset.seat = String(i);
       btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
-      var ribbon = doc.createElement('span');
-      ribbon.className = 'ttr-card-ribbon';
       var name = doc.createElement('span'); name.className = 'ttr-card-name';
       name.textContent = p.name;
-      ribbon.appendChild(name);
-      btn.appendChild(ribbon);
+      btn.appendChild(name);
       if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
         var mates = doc.createElement('span'); mates.className = 'ttr-card-mates';
         mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
@@ -73,12 +72,12 @@
       score.textContent = String(p.score);
       btn.appendChild(score);
       var pts = doc.createElement('span'); pts.className = 'ttr-card-pts';
-      pts.textContent = 'Points';
+      pts.textContent = 'pts';
       btn.appendChild(pts);
-      btn.appendChild(loco());
       var trains = doc.createElement('span'); trains.className = 'ttr-card-trains';
       trains.textContent = p.trains + ' trains';
       btn.appendChild(trains);
+      btn.appendChild(trainCar());
       btn.addEventListener('click', function () { selected = i; showMsg(''); render(); });
       box.appendChild(btn);
     });
@@ -92,7 +91,7 @@
       b.type = 'button';
       b.className = 'ttr-route';
       b.dataset.len = String(len);
-      b.appendChild(loco());
+      b.appendChild(trackIcon());
       var copy = doc.createElement('span');
       copy.className = 'ttr-route-copy';
       var n = doc.createElement('span'); n.className = 'ttr-route-len'; n.textContent = String(len);
