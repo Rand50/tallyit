@@ -36,7 +36,7 @@
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
-    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, fit: 'contain',
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -552,7 +552,7 @@
     const grid = byId('game-grid');
     grid.innerHTML = GAMES.map((g) => `
       <div class="game-card" data-game="${g.id}" role="button" tabindex="0" onclick="selectGame('${g.id}')">
-        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async">` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
+        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async"${g.artPos ? ` style="object-position:${g.artPos}"` : ''}>` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
         <div class="overlay">${esc(g.name)}</div>
         <span class="v21-tile-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>`).join('');

@@ -710,3 +710,7 @@
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
+/* Palatino at 19px cuts "Backgammon" to "Backga..." beside Change Game on a 402px phone. */
+#setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
+#setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+#setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }

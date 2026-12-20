@@ -37,7 +37,7 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       return { n: cards.length, names: cards.map((x) => x.querySelector('.overlay').textContent.trim()), ok: !!(im && im.complete && im.naturalWidth > 0), src: im && im.getAttribute('src'), fit: im && getComputedStyle(im).objectFit, w: r && r.width, h: r && r.height, emb };
     });
     check(T('Play shows 13 tiles including Backgammon A-Z'), tile.n === 13 && tile.names.includes('Backgammon'), tile.names);
-    check(T('Backgammon tile loads the approved art'), tile.ok && tile.src === 'assets/games/backgammon.svg' && tile.fit === 'contain', tile);
+    check(T('Backgammon tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/backgammon.svg' && tile.fit === 'cover', tile);
     const ratio = tile.emb && tile.w ? Math.min(tile.emb.w / tile.w, tile.emb.h / tile.h) : 0;
     check(T(`tile sharpness ${ratio.toFixed(2)}x >= 3.0`), vp.n !== 'phone402' || ratio >= 3, { ratio, tile });
     check(T('Play has no sideways scroll'), await overflow());
@@ -50,6 +50,11 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       return { cls: s.className, body: document.body.className, game: window.ScoreTracker.getSetup().game };
     });
     check(T('Setup uses setup-theme-backgammon, never body.theme-backgammon'), /setup-theme-backgammon/.test(setup.cls) && !/theme-backgammon/.test(setup.body), setup);
+    const titleFit = await P.evaluate(() => {
+      const n = document.getElementById('v21-setup-game-name');
+      return { text: n && n.textContent, sw: n && n.scrollWidth, cw: n && n.clientWidth };
+    });
+    check(T('Setup title shows Backgammon without ellipsis'), titleFit.text === 'Backgammon' && titleFit.sw <= titleFit.cw + 1, titleFit);
     check(T('Setup has no sideways scroll'), await overflow());
     await shot('setup');
 
@@ -80,6 +85,13 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
     check(T('Start opens Backgammon scoring with cube 1'), started.view === 'view-active' && /theme-backgammon/.test(started.body) && started.type === 'backgammon' && started.cube === '1', started);
     check(T('Dock is Undo Leave Log Delete and Undo starts disabled'), /Undo/.test(started.dock[0]) && started.undoDisabled, started);
     check(T('Scoring has no sideways scroll'), await overflow());
+    const clear = await P.evaluate(() => {
+      const board = document.querySelector('#bg-shell .bg-board').getBoundingClientRect();
+      const pts = document.querySelector('#bg-shell .bg-points-bot').getBoundingClientRect();
+      const dock = document.getElementById('v262-ctl').getBoundingClientRect();
+      return { boardBottom: board.bottom, ptsBottom: pts.bottom, dockTop: dock.top, gap: dock.top - board.bottom };
+    });
+    check(T('Mahogany frame and bottom points sit above the dock'), clear.boardBottom <= clear.dockTop - 4 && clear.ptsBottom <= clear.dockTop - 4, clear);
     await shot('scoring');
 
     await P.click('#bg-cube');

@@ -8046,7 +8046,7 @@ body.theme-backgammon #bg-shell {
   display: block;
   width: 100%;
   margin: 0 auto;
-  padding: 0 0 calc(112px + var(--tt-sab, 0px));
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 116px) + 16px);
   box-sizing: border-box;
 }
 body.theme-backgammon #bg-shell *,
@@ -8059,7 +8059,7 @@ body.theme-backgammon .bg-topbar {
   position: relative;
   width: min(100vw, 560px);
   margin-left: calc(50% - min(100vw, 560px) / 2);
-  padding: calc(12px + var(--tt-sat-c, 12px)) 12px 8px;
+  padding: calc(12px + var(--tt-sat-c, 12px)) 12px 4px;
   background: none;
   border: 0;
   box-shadow: none;
@@ -8097,7 +8097,7 @@ body.theme-backgammon .bg-board {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 10px 12px 8px;
+  padding: 8px 10px 10px;
   background:
     linear-gradient(180deg, rgba(90, 42, 28, 0.55), rgba(42, 18, 14, 0.2)),
     #3a1c16;
@@ -8121,19 +8121,19 @@ body.theme-backgammon .bg-board::after {
 body.theme-backgammon .bg-board::before { top: -8px; left: -8px; border-radius: 3px 0 8px 0; }
 body.theme-backgammon .bg-board::after { top: -8px; right: -8px; border-radius: 0 3px 0 8px; }
 
-body.theme-backgammon .bg-points { display: block; width: 100%; height: 56px; }
+body.theme-backgammon .bg-points { display: block; width: 100%; height: 40px; }
 body.theme-backgammon .bg-pt { stroke: rgba(244, 226, 190, 0.55); stroke-width: 1.2; stroke-dasharray: 2.2 2.4; }
 body.theme-backgammon .bg-pt-ivory { fill: #ead7b0; }
 body.theme-backgammon .bg-pt-wine { fill: #7a2430; }
 
-body.theme-backgammon .bg-plaques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+body.theme-backgammon .bg-plaques { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
 body.theme-backgammon .bg-plaque {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-height: 108px;
-  padding: 10px 8px 12px;
+  min-height: 76px;
+  padding: 6px 8px 6px;
   border-radius: 14px;
   cursor: pointer;
   touch-action: manipulation;
@@ -8162,12 +8162,12 @@ body.theme-backgammon .bg-checker-obsidian {
   border: 1px solid #6a5a40;
 }
 body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; }
-body.theme-backgammon .bg-plaque-score { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+body.theme-backgammon .bg-plaque-score { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
 
-body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 10px; }
+body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 6px; }
 body.theme-backgammon .bg-cube {
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -8179,11 +8179,11 @@ body.theme-backgammon .bg-cube-face {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   border-radius: 12px;
   font-family: var(--bg-serif);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   color: #2a1c10;
   background: linear-gradient(145deg, #fff6e4 0%, #e8d3a4 48%, #c9ae78 100%);
@@ -8232,8 +8232,8 @@ body.theme-backgammon .bg-cube-hint { margin: 0; font-size: 12px; font-weight: 6
 body.theme-backgammon .bg-double-pick,
 body.theme-backgammon .bg-double-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
-body.theme-backgammon .bg-prompt { margin: 0 0 8px; text-align: center; font-size: 14px; color: var(--bg-ink-soft); }
-body.theme-backgammon .bg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+body.theme-backgammon .bg-prompt { margin: 0 0 6px; text-align: center; font-size: 14px; color: var(--bg-ink-soft); }
+body.theme-backgammon .bg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 6px; }
 body.theme-backgammon .bg-chip {
   display: inline-flex;
   align-items: center;
@@ -8255,8 +8255,8 @@ body.theme-backgammon .bg-msg { margin: 0 0 8px; text-align: center; font-size: 
 body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: var(--bg-brass); }
 
 body.theme-backgammon .bg-ledger {
-  margin: 8px 0 10px;
-  padding: 10px 12px 12px;
+  margin: 6px 0 4px;
+  padding: 8px 12px 8px;
   border-radius: 12px;
   background: var(--bg-parchment);
   color: var(--bg-parchment-ink);
@@ -11667,6 +11667,10 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
+
+#setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
+#setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+#setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
 
 </style>
 <style id="v25-admin-drilldown-css">
@@ -28735,7 +28739,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
-    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, fit: 'contain',
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 2, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -29251,7 +29255,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const grid = byId('game-grid');
     grid.innerHTML = GAMES.map((g) => `
       <div class="game-card" data-game="${g.id}" role="button" tabindex="0" onclick="selectGame('${g.id}')">
-        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async">` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
+        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async"${g.artPos ? ` style="object-position:${g.artPos}"` : ''}>` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
         <div class="overlay">${esc(g.name)}</div>
         <span class="v21-tile-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>`).join('');

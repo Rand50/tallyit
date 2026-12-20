@@ -45,7 +45,7 @@ body.theme-backgammon #bg-shell {
   display: block;
   width: 100%;
   margin: 0 auto;
-  padding: 0 0 calc(112px + var(--tt-sab, 0px));
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 116px) + 16px);
   box-sizing: border-box;
 }
 body.theme-backgammon #bg-shell *,
@@ -58,7 +58,7 @@ body.theme-backgammon .bg-topbar {
   position: relative;
   width: min(100vw, 560px);
   margin-left: calc(50% - min(100vw, 560px) / 2);
-  padding: calc(12px + var(--tt-sat-c, 12px)) 12px 8px;
+  padding: calc(12px + var(--tt-sat-c, 12px)) 12px 4px;
   background: none;
   border: 0;
   box-shadow: none;
@@ -96,7 +96,7 @@ body.theme-backgammon .bg-board {
   width: 100%;
   max-width: 560px;
   margin: 0 auto;
-  padding: 10px 12px 8px;
+  padding: 8px 10px 10px;
   background:
     linear-gradient(180deg, rgba(90, 42, 28, 0.55), rgba(42, 18, 14, 0.2)),
     #3a1c16;
@@ -120,19 +120,19 @@ body.theme-backgammon .bg-board::after {
 body.theme-backgammon .bg-board::before { top: -8px; left: -8px; border-radius: 3px 0 8px 0; }
 body.theme-backgammon .bg-board::after { top: -8px; right: -8px; border-radius: 0 3px 0 8px; }
 
-body.theme-backgammon .bg-points { display: block; width: 100%; height: 56px; }
+body.theme-backgammon .bg-points { display: block; width: 100%; height: 40px; }
 body.theme-backgammon .bg-pt { stroke: rgba(244, 226, 190, 0.55); stroke-width: 1.2; stroke-dasharray: 2.2 2.4; }
 body.theme-backgammon .bg-pt-ivory { fill: #ead7b0; }
 body.theme-backgammon .bg-pt-wine { fill: #7a2430; }
 
-body.theme-backgammon .bg-plaques { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 12px; }
+body.theme-backgammon .bg-plaques { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
 body.theme-backgammon .bg-plaque {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  min-height: 108px;
-  padding: 10px 8px 12px;
+  min-height: 76px;
+  padding: 6px 8px 6px;
   border-radius: 14px;
   cursor: pointer;
   touch-action: manipulation;
@@ -161,12 +161,12 @@ body.theme-backgammon .bg-checker-obsidian {
   border: 1px solid #6a5a40;
 }
 body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; }
-body.theme-backgammon .bg-plaque-score { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+body.theme-backgammon .bg-plaque-score { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
 
-body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 4px 0 10px; }
+body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 6px; }
 body.theme-backgammon .bg-cube {
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -178,11 +178,11 @@ body.theme-backgammon .bg-cube-face {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 76px;
-  height: 76px;
+  width: 68px;
+  height: 68px;
   border-radius: 12px;
   font-family: var(--bg-serif);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   color: #2a1c10;
   background: linear-gradient(145deg, #fff6e4 0%, #e8d3a4 48%, #c9ae78 100%);
@@ -231,8 +231,8 @@ body.theme-backgammon .bg-cube-hint { margin: 0; font-size: 12px; font-weight: 6
 body.theme-backgammon .bg-double-pick,
 body.theme-backgammon .bg-double-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 
-body.theme-backgammon .bg-prompt { margin: 0 0 8px; text-align: center; font-size: 14px; color: var(--bg-ink-soft); }
-body.theme-backgammon .bg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 10px; }
+body.theme-backgammon .bg-prompt { margin: 0 0 6px; text-align: center; font-size: 14px; color: var(--bg-ink-soft); }
+body.theme-backgammon .bg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 6px; }
 body.theme-backgammon .bg-chip {
   display: inline-flex;
   align-items: center;
@@ -254,8 +254,8 @@ body.theme-backgammon .bg-msg { margin: 0 0 8px; text-align: center; font-size: 
 body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: var(--bg-brass); }
 
 body.theme-backgammon .bg-ledger {
-  margin: 8px 0 10px;
-  padding: 10px 12px 12px;
+  margin: 6px 0 4px;
+  padding: 8px 12px 8px;
   border-radius: 12px;
   background: var(--bg-parchment);
   color: var(--bg-parchment-ink);
