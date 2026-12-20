@@ -441,6 +441,20 @@
   touch-action: manipulation;
 }
 
+.v22-hr-choice {
+  min-height: 44px;
+  min-width: 120px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v22-border-hi);
+  background: var(--v22-bg);
+  color: var(--v22-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
 .v22-hr-num {
   width: 54px;
   height: 34px;

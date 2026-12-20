@@ -9,6 +9,7 @@ const vm = require('vm');
 const SRC = fs.readFileSync(path.join(__dirname, '..', 'v26_history_detail.js'), 'utf8');
 const RT_SRC = fs.readFileSync(path.join(__dirname, '..', 'v26_record_tools.js'), 'utf8');
 const OWNER = 'user-owner-0001', OTHER = 'user-other-0002', SID = 'shared-game-0a02', LID = 'local-game-0001';
+const daysAgo = (d) => new Date(Date.now() - d * 24 * 60 * 60 * 1000).toISOString();
 
 function el() {
   return { hidden: true, innerHTML: '', className: '', style: {}, children: [], parentElement: null,
@@ -149,7 +150,7 @@ function syncSetup(opts) {
   const user = { id: o.signedIn || OWNER };
   const cloud = { id: SID, game_key: 'catan', created_by: o.cloudCreatedBy === undefined ? OWNER : o.cloudCreatedBy, created_by_name: 'Recorder',
     edited_at: o.cloudEditedAt || null, payload: { type: 'catan', players: clone(store[0].players), rounds: [] }, players: [] };
-  const net = { detail: o.detail || 'ok', update: o.update || 'ok', detailWaiters: [], updates: [], clock: o.clock || '2026-12-01T03:00:00.000Z' };
+  const net = { detail: o.detail || 'ok', update: o.update || 'ok', detailWaiters: [], updates: [], clock: o.clock || new Date().toISOString() };
   const view = () => ({ ...cloud, payload: clone(cloud.payload), can_edit: cloud.created_by === user.id, is_owner: cloud.created_by === user.id });
   g.TallyItV26HistoryEngine = {
     entries: () => store.slice(), user: () => user, games: () => [],
@@ -228,7 +229,7 @@ t('sync (2): edit while offline stays pending, then retry on History load and on
   assert.strictEqual(s.H._state().data.source, 'cloud');
 });
 t('sync (2b): pending edit from an earlier session retries on the next History load (decorate)', async () => {
-  const s = syncSetup({ localMeta: { v28PendingEdit: { at: '2026-12-01T02:00:00.000Z', sharedId: SID, base: null } } });
+  const s = syncSetup({ localMeta: { v28PendingEdit: { at: daysAgo(0.2), sharedId: SID, base: null } } });
   s.local().players[0].score = 21;
   s.H.decorate();
   for (let i = 0; i < 20 && pend(s.local()); i++) await tick();
@@ -274,9 +275,9 @@ t('sync (3c): seat_deleted from the server is a refusal too', async () => {
   assert.strictEqual(res.status, 'refused'); assert.strictEqual(s.H._state().data.canEdit, false); assert.ok(!pend(s.local()));
 });
 t('sync (4a): an older cloud copy never overwrites a pending edit (game-edited event, late cloud answer, sync read)', async () => {
-  const base = '2026-11-30T10:00:00.000Z';
+  const base = daysAgo(1);
   const s = syncSetup({ detail: 'hold', update: 'offline', cloudEditedAt: base,
-    localMeta: { v28CloudEditedAt: base, v28PendingEdit: { at: '2026-12-01T01:00:00.000Z', sharedId: SID, base } } });
+    localMeta: { v28CloudEditedAt: base, v28PendingEdit: { at: daysAgo(0.4), sharedId: SID, base } } });
   s.local().players[0].score = 44;
   await s.H.open(LID); // cloud slow -> device copy with the pending edit
   assert.strictEqual(s.H._state().data.record.players[0].score, 44); assert.strictEqual(s.H._state().data.canEdit, true);
@@ -302,27 +303,27 @@ t('sync (4a): an older cloud copy never overwrites a pending edit (game-edited e
 });
 t('sync (4b): both changed -> newest wins by edit time', async () => {
   // cloud edited after base but before the device edit -> device edit wins
-  const base = '2026-11-30T10:00:00.000Z';
-  let s = syncSetup({ cloudEditedAt: '2026-11-30T12:00:00.000Z', localMeta: { v28PendingEdit: { at: '2026-11-30T13:00:00.000Z', sharedId: SID, base } } });
+  const base = daysAgo(1);
+  let s = syncSetup({ cloudEditedAt: daysAgo(0.8), localMeta: { v28PendingEdit: { at: daysAgo(0.6), sharedId: SID, base } } });
   s.local().players[0].score = 50; s.cloud.payload.players[0].score = 33;
   let res = await s.H.syncPending(LID);
   assert.strictEqual(res.status, 'synced'); assert.strictEqual(s.cloud.payload.players[0].score, 50);
   // cloud edited after the device edit -> cloud wins, device copy takes the cloud copy
-  s = syncSetup({ cloudEditedAt: '2026-11-30T14:00:00.000Z', localMeta: { v28PendingEdit: { at: '2026-11-30T13:00:00.000Z', sharedId: SID, base } } });
+  s = syncSetup({ cloudEditedAt: daysAgo(0.4), localMeta: { v28PendingEdit: { at: daysAgo(0.6), sharedId: SID, base } } });
   s.local().players[0].score = 50; s.cloud.payload.players[0].score = 33;
   res = await s.H.syncPending(LID);
   assert.strictEqual(res.status, 'superseded'); assert.strictEqual(s.net.updates.length, 0);
   assert.strictEqual(s.local().players[0].score, 33); assert.ok(!pend(s.local()));
 });
 t('sync (4d): cloud unchanged since the edit was made -> device edit wins even if the device clock is behind', async () => {
-  const base = '2026-11-30T15:00:00.000Z';
-  const s = syncSetup({ cloudEditedAt: base, localMeta: { v28PendingEdit: { at: '2026-11-30T14:59:00.000Z', sharedId: SID, base } } });
+  const base = daysAgo(0.5);
+  const s = syncSetup({ cloudEditedAt: base, localMeta: { v28PendingEdit: { at: new Date(Date.parse(base) - 60 * 1000).toISOString(), sharedId: SID, base } } });
   s.local().players[0].score = 70;
   const res = await s.H.syncPending(LID);
   assert.strictEqual(res.status, 'synced'); assert.strictEqual(s.net.updates[0].expected, base); assert.strictEqual(s.cloud.payload.players[0].score, 70);
 });
 t('sync (4c): conflict between read and write re-reads and decides again', async () => {
-  const s = syncSetup({ cloudEditedAt: null, localMeta: { v28PendingEdit: { at: '2026-12-01T01:00:00.000Z', sharedId: SID, base: null } } });
+  const s = syncSetup({ cloudEditedAt: null, localMeta: { v28PendingEdit: { at: daysAgo(0.3), sharedId: SID, base: null } } });
   s.local().players[0].score = 60;
   const orig = s.g.TallyItV26Backend.updateGame; let first = true;
   s.g.TallyItV26Backend.updateGame = (id, e, u) => { if (first) { first = false; return Promise.resolve({ ok: false, error: 'conflict' }); } return orig(id, e, u); };
@@ -340,7 +341,6 @@ t('sync: local-only game (no shared id) edit stays local, no cloud calls', async
 
 // ---- v28 follow-up 2: terminal errors and the retry cap ----
 function captureWarn(s) { const warns = []; s.g.console = { ...console, warn: (...a) => warns.push(a.map(String).join(' ')) }; return warns; }
-const daysAgo = (d) => new Date(Date.now() - d * 24 * 60 * 60 * 1000).toISOString();
 async function editViaSheet(s, a, net) {
   const want = { ...s.net }; s.net.detail = 'offline';            // the cloud copy fails to load when the sheet opens
   await s.H.open(LID);

@@ -682,3 +682,59 @@
 #setup-screen.setup-theme-spoons {
   background-size: 64px 64px, 64px 64px;
 }
+
+/* 12. BACKGAMMON — Mahogany & Brass Parlor */
+#setup-screen.setup-theme-backgammon {
+  --st-bg: #2a1810;
+  --st-bg-image:
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, #3a2216 0%, #24140e 100%);
+  --st-card: #3a2418;
+  --st-card-border: rgba(196, 161, 90, 0.55);
+  --st-surface: #2f1c14;
+  --st-surface-border: rgba(196, 161, 90, 0.4);
+  --st-text: #f6ead4;
+  --st-muted: #d8c4a4;
+  --st-accent: #c4a15a;
+  --st-accent-soft: rgba(196, 161, 90, 0.16);
+  --st-accent-border: rgba(196, 161, 90, 0.5);
+  --st-cta-bg: linear-gradient(180deg, #d4b36a 0%, #c4a15a 100%);
+  --st-cta-text: #2a1810;
+  --st-cta-shadow: 0 4px 0 #8d6a2e;
+  --st-sticky-bg: #2a1810;
+  --st-input-bg: #1a0e0a;
+  --st-input-text: #f6ead4;
+  --st-input-placeholder: #b8a080;
+  --st-chip-bg: #3a2418;
+  --st-chip-text: #f6ead4;
+  --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+/* Palatino at 19px cuts "Backgammon" to "Backga..." beside Change Game on a 402px phone. */
+#setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
+#setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+#setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-backgammon #bg-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-backgammon #bg-setup[hidden] { display: none; }
+#setup-screen.setup-theme-backgammon .bg-setup-modes { display: flex; gap: 8px; }
+#setup-screen.setup-theme-backgammon .bg-setup-mode,
+#setup-screen.setup-theme-backgammon .bg-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-backgammon .bg-setup-mode.is-on,
+#setup-screen.setup-theme-backgammon .bg-setup-side.is-on {
+  background: var(--st-accent);
+  color: #2a1810;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-backgammon .bg-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }

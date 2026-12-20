@@ -31,11 +31,13 @@
     qwirkle:     { name: 'Qwirkle',     low: false, unit: 'Turn' },
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
     aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
+    backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
     oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
-    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend' };
+    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
+    backgammon: 'backgammon' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -68,7 +70,7 @@
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if (gameKeyOf(rec) === 'nertz' && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }
@@ -551,6 +553,14 @@
 
   function roundLabel(gk, r, k, rec) {
     const names = (rec.players || []).map((p) => playerName(rec, p));
+    if (gk === 'backgammon' && r.detail) {
+      const d = r.detail;
+      const kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';
+      const cube = d.cube != null ? ' · cube ' + d.cube : '';
+      const pts = d.points != null ? ' · ' + d.points + ' pts' : '';
+      const who = d.winner ? ' (' + d.winner + ')' : '';
+      return 'Game ' + (k + 1) + who + ' · ' + kind + cube + pts;
+    }
     if (gk === 'hearts') return 'Hand ' + (r.handNumber || k + 1) + (r.passLabel ? ' (' + r.passLabel + ')' : '');
     if (gk === 'ohhell') return 'Round ' + (r.roundNumber || k + 1) + (r.cardsDealt ? ' (' + r.cardsDealt + ' cards' + (r.trump ? ', ' + r.trump : '') + ')' : '');
     if (r.mode === 'reset') return 'Scores reset';

@@ -99,3 +99,12 @@ body.theme-spoons .v26-hist-sheet { background-image: linear-gradient(90deg, rgb
 body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #fff9ee; }
 body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 249, 238, 0.1); border-color: rgba(255, 249, 238, 0.25); color: #fff9ee; }
 body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #fff9ee; border-color: rgba(255, 249, 238, 0.35); }
+
+body.theme-backgammon .v26-hist-sheet {
+  --v26-bg: #2a1810; --v26-bg2: #3a2418; --v26-surface: #f4e6c8; --v26-surface2: #e7d3a8; --v26-text: #3a2414; --v26-muted: #6a4a30;
+  --v26-border: rgba(90, 50, 24, 0.22); --v26-accent: #7a2430; --v26-accent-ink: #f6ead4; --v26-win: #8d6a2e; --v26-win-soft: rgba(196, 161, 90, 0.22);
+  --v26-neg: #7a2430; --v26-bar: #1a0e0a; --v26-input: #fff8ea;
+}
+body.theme-backgammon .v26-hist-bar, body.theme-backgammon .v26-hist-foot { color: #f6ead4; }
+body.theme-backgammon .v26-hist-bar .v26-hist-iconbtn { background: rgba(246, 234, 212, 0.1); border-color: rgba(196, 161, 90, 0.4); color: #f6ead4; }
+body.theme-backgammon .v26-hist-foot .v26-hist-btn-ghost { color: #f6ead4; border-color: rgba(196, 161, 90, 0.4); }

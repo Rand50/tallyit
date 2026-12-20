@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v39-aeonsend-2026-12-05">
+<meta name="score-tracker-build" content="v40-backgammon-2026-12-20">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -179,6 +179,8 @@ body.theme-catan .app-header { display: none; }
 #qw-shell { display: none; }
 /* v25 Spoons Kitchen Table Linen: only shown with body.theme-spoons */
 #sp-shell { display: none; }
+/* Backgammon Mahogany & Brass Parlor: only shown with body.theme-backgammon */
+#bg-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -265,7 +267,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -369,11 +371,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -381,7 +383,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -392,13 +394,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -631,7 +633,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -645,7 +647,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -662,7 +664,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -670,16 +672,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -7995,6 +7997,292 @@ body.theme-spoons .sp-finish:focus-visible, body.theme-spoons .sp-pill-btn:focus
 
 </style>
 
+<!-- ===================== BACKGAMMON (Mahogany & Brass Parlor; strictly scoped to body.theme-backgammon) ===================== -->
+<style id="backgammon-theme">
+
+body.theme-backgammon {
+  --bg-wood: #2a1810;
+  --bg-wood-2: #3b2216;
+  --bg-mahogany: #4a2418;
+  --bg-felt: #3a1c16;
+  --bg-wine: #7a2430;
+  --bg-ivory: #f3e6c8;
+  --bg-ivory-2: #e7d3a8;
+  --bg-obsidian: #1a1614;
+  --bg-brass: #c4a15a;
+  --bg-brass-2: #8d6a2e;
+  --bg-ink: #f6ead4;
+  --bg-ink-soft: #d8c4a4;
+  --bg-parchment: #f4e6c8;
+  --bg-parchment-ink: #3a2414;
+  --bg-serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --bg-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-wood);
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 9px),
+    linear-gradient(180deg, #3a2216 0%, #24140e 48%, #1a0e0a 100%);
+  color: var(--bg-ink);
+  font-family: var(--bg-sans);
+  overflow-x: hidden;
+}
+body.theme-backgammon .app-header,
+body.theme-backgammon #generic-board,
+body.theme-backgammon #catan-board,
+body.theme-backgammon #flip7-board,
+body.theme-backgammon #carc-board,
+body.theme-backgammon #nz-shell,
+body.theme-backgammon #rk-shell,
+body.theme-backgammon #sw-shell,
+body.theme-backgammon #ht-shell,
+body.theme-backgammon #oh-shell,
+body.theme-backgammon #qw-shell,
+body.theme-backgammon #sp-shell,
+body.theme-backgammon #ae-board,
+body.theme-backgammon #ae-shell,
+body.theme-backgammon #dice-open-btn { display: none !important; }
+
+body.theme-backgammon #bg-shell {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 116px) + 16px);
+  box-sizing: border-box;
+}
+body.theme-backgammon #bg-shell *,
+body.theme-backgammon #bg-shell *::before,
+body.theme-backgammon #bg-shell *::after { box-sizing: border-box; }
+body.theme-backgammon .bg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+body.theme-backgammon .bg-ico { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+body.theme-backgammon .bg-topbar {
+  position: relative;
+  width: min(100vw, 560px);
+  margin-left: calc(50% - min(100vw, 560px) / 2);
+  padding: calc(12px + var(--tt-sat-c, 12px)) 12px 4px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+body.theme-backgammon .bg-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.theme-backgammon .bg-match {
+  margin: 0;
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--bg-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bg-brass);
+}
+body.theme-backgammon .bg-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg-ivory);
+  background: #3a2418;
+  border: 1.5px solid var(--bg-brass-2);
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-backgammon .bg-top-btn-end { color: #f0c9a0; }
+
+body.theme-backgammon .bg-board {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 10px 10px;
+  background:
+    linear-gradient(180deg, rgba(90, 42, 28, 0.55), rgba(42, 18, 14, 0.2)),
+    #3a1c16;
+  border: 10px solid #4a2a1a;
+  border-radius: 16px;
+  box-shadow:
+    inset 0 0 0 2px var(--bg-brass-2),
+    inset 0 0 0 6px #2a160e,
+    0 0 0 2px #6a4a28;
+}
+body.theme-backgammon .bg-board::before,
+body.theme-backgammon .bg-board::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--bg-brass);
+  background: #5a3a1c;
+  pointer-events: none;
+}
+body.theme-backgammon .bg-board::before { top: -8px; left: -8px; border-radius: 3px 0 8px 0; }
+body.theme-backgammon .bg-board::after { top: -8px; right: -8px; border-radius: 0 3px 0 8px; }
+
+body.theme-backgammon .bg-points { display: block; width: 100%; height: 34px; }
+body.theme-backgammon .bg-pt { stroke: rgba(244, 226, 190, 0.55); stroke-width: 1.2; stroke-dasharray: 2.2 2.4; }
+body.theme-backgammon .bg-pt-ivory { fill: #ead7b0; }
+body.theme-backgammon .bg-pt-wine { fill: #7a2430; }
+
+body.theme-backgammon .bg-plaques { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 8px; }
+body.theme-backgammon .bg-plaque {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 72px;
+  padding: 4px 8px 4px;
+  border-radius: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  font-family: var(--bg-serif);
+}
+body.theme-backgammon .bg-plaque.is-ivory {
+  color: #3a2414;
+  background: linear-gradient(180deg, #f7edd4, #e4d0a4);
+  border: 2px solid #c4a15a;
+  box-shadow: inset 0 0 0 3px rgba(122, 36, 48, 0.18);
+}
+body.theme-backgammon .bg-plaque.is-obsidian {
+  color: #f3e6c8;
+  background: linear-gradient(180deg, #2a2420, #14110f);
+  border: 2px solid #8d6a2e;
+  box-shadow: inset 0 0 0 3px rgba(196, 161, 90, 0.16);
+}
+body.theme-backgammon .bg-plaque.is-pick { outline: 2px solid var(--bg-brass); outline-offset: 2px; }
+body.theme-backgammon .bg-checker { width: 28px; height: 28px; border-radius: 50%; display: block; }
+body.theme-backgammon .bg-checker-ivory {
+  background: radial-gradient(circle at 32% 28%, #fff8ea, #e8d4a8 58%, #c4a878);
+  border: 1px solid #b08948;
+}
+body.theme-backgammon .bg-checker-obsidian {
+  background: radial-gradient(circle at 32% 28%, #4a433c, #1c1816 62%, #0c0a09);
+  border: 1px solid #6a5a40;
+}
+body.theme-backgammon .bg-plaque-name { font-size: 16px; font-weight: 700; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+body.theme-backgammon .bg-plaque-mates { font-size: 12px; font-weight: 600; line-height: 1.25; max-width: 100%; overflow-wrap: anywhere; text-align: center; }
+body.theme-backgammon .bg-plaque-score { font-size: 20px; font-weight: 700; letter-spacing: 0.02em; }
+
+body.theme-backgammon .bg-cube-wrap { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 2px 0 6px; }
+body.theme-backgammon .bg-cube {
+  width: 68px;
+  height: 68px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-backgammon .bg-cube:disabled { cursor: default; opacity: 0.72; }
+body.theme-backgammon .bg-cube-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  font-family: var(--bg-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: #2a1c10;
+  background: linear-gradient(145deg, #fff6e4 0%, #e8d3a4 48%, #c9ae78 100%);
+  border: 2px solid #b08948;
+  box-shadow: 0 6px 0 #8d6a2e, inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+body.theme-backgammon .bg-cube.is-flip .bg-cube-face { animation: bg-cube-press 220ms ease-out; }
+@keyframes bg-cube-press {
+  0% { transform: rotateX(0deg) scale(1); }
+  45% { transform: rotateX(18deg) scale(0.96); }
+  100% { transform: rotateX(0deg) scale(1); }
+}
+body.theme-backgammon .bg-owner {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #5a3a1c;
+  border: 1px solid var(--bg-brass);
+  color: var(--bg-ivory);
+  font-size: 12px;
+  font-weight: 700;
+}
+body.theme-backgammon .bg-owner[hidden],
+body.theme-backgammon .bg-crawford[hidden],
+body.theme-backgammon .bg-double-pick[hidden],
+body.theme-backgammon .bg-double-answer[hidden],
+body.theme-backgammon .bg-msg[hidden],
+body.theme-backgammon .bg-over[hidden],
+body.theme-backgammon .bg-chips[hidden],
+body.theme-backgammon #bg-roll[hidden],
+body.theme-backgammon .bg-prompt[hidden] { display: none; }
+body.theme-backgammon .bg-owner-ico { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+body.theme-backgammon .bg-crawford {
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #7a2430;
+  color: #f6ead4;
+  font-size: 12px;
+  font-weight: 700;
+}
+body.theme-backgammon .bg-cube-hint { margin: 0; font-size: 12px; font-weight: 600; color: var(--bg-ink-soft); }
+body.theme-backgammon .bg-double-pick,
+body.theme-backgammon .bg-double-answer { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+body.theme-backgammon .bg-prompt { margin: 0 0 6px; text-align: center; font-size: 14px; color: var(--bg-ink-soft); }
+body.theme-backgammon .bg-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 6px; }
+body.theme-backgammon .bg-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--bg-ivory);
+  background: #3a2418;
+  border: 1.5px solid var(--bg-brass);
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-backgammon .bg-chip:active { transform: translateY(1px); }
+body.theme-backgammon .bg-msg { margin: 0 0 8px; text-align: center; font-size: 14px; color: #f0c9a0; }
+body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: var(--bg-brass); }
+
+body.theme-backgammon .bg-ledger {
+  margin: 6px 0 4px;
+  padding: 8px 12px 8px;
+  border-radius: 12px;
+  background: var(--bg-parchment);
+  color: var(--bg-parchment-ink);
+  border: 1px solid #c4a15a;
+}
+body.theme-backgammon .bg-ledger-h {
+  margin: 0 0 6px;
+  font-family: var(--bg-serif);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+body.theme-backgammon .bg-ledger-list { list-style: none; margin: 0; padding: 0; }
+body.theme-backgammon .bg-ledger-list li { padding: 6px 0; border-top: 1px solid rgba(90, 50, 24, 0.18); font-size: 14px; }
+body.theme-backgammon .bg-ledger-list li:first-child { border-top: 0; }
+body.theme-backgammon .bg-ledger-empty { color: #6a4a30; }
+
+body.theme-backgammon #v262-ctl { --v262-surf: #2a1810; --v262-fg: #f6ead4; --v262-frame: #c4a15a; --v262-acc: #c4a15a; --v262-acc-ink: #2a1810; --v262-danger: #e8a090; }
+body.theme-backgammon .bottom-nav { --tt-nav-bg: #1a0e0a; --tt-nav-fg: #d8c4a4; --tt-nav-line: #8d6a2e; --tt-nav-dot: #c4a15a; --tt-nav-font: "Palatino Linotype", Palatino, Georgia, serif; }
+body.theme-backgammon .tt-dlg-card { --tt-dlg-acc: #c4a15a; --tt-dlg-acc-ink: #2a1810; }
+body.theme-backgammon #bg-shell button:focus-visible { outline: 2px solid var(--bg-brass); outline-offset: 2px; }
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -10330,6 +10618,20 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   touch-action: manipulation;
 }
 
+.v22-hr-choice {
+  min-height: 44px;
+  min-width: 120px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v22-border-hi);
+  background: var(--v22-bg);
+  color: var(--v22-text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
 .v22-hr-num {
   width: 54px;
   height: 34px;
@@ -11339,6 +11641,62 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   background-size: 64px 64px, 64px 64px;
 }
 
+
+#setup-screen.setup-theme-backgammon {
+  --st-bg: #2a1810;
+  --st-bg-image:
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
+    linear-gradient(180deg, #3a2216 0%, #24140e 100%);
+  --st-card: #3a2418;
+  --st-card-border: rgba(196, 161, 90, 0.55);
+  --st-surface: #2f1c14;
+  --st-surface-border: rgba(196, 161, 90, 0.4);
+  --st-text: #f6ead4;
+  --st-muted: #d8c4a4;
+  --st-accent: #c4a15a;
+  --st-accent-soft: rgba(196, 161, 90, 0.16);
+  --st-accent-border: rgba(196, 161, 90, 0.5);
+  --st-cta-bg: linear-gradient(180deg, #d4b36a 0%, #c4a15a 100%);
+  --st-cta-text: #2a1810;
+  --st-cta-shadow: 0 4px 0 #8d6a2e;
+  --st-sticky-bg: #2a1810;
+  --st-input-bg: #1a0e0a;
+  --st-input-text: #f6ead4;
+  --st-input-placeholder: #b8a080;
+  --st-chip-bg: #3a2418;
+  --st-chip-text: #f6ead4;
+  --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+#setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
+#setup-screen.setup-theme-backgammon .v21-setup-game-name { font-size: 16px; letter-spacing: 0; }
+#setup-screen.setup-theme-backgammon .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-backgammon #bg-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-backgammon #bg-setup[hidden] { display: none; }
+#setup-screen.setup-theme-backgammon .bg-setup-modes { display: flex; gap: 8px; }
+#setup-screen.setup-theme-backgammon .bg-setup-mode,
+#setup-screen.setup-theme-backgammon .bg-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-backgammon .bg-setup-mode.is-on,
+#setup-screen.setup-theme-backgammon .bg-setup-side.is-on {
+  background: var(--st-accent);
+  color: #2a1810;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-backgammon .bg-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -12177,6 +12535,15 @@ body.theme-spoons .v26-hist-bar, body.theme-spoons .v26-hist-foot { color: #fff9
 body.theme-spoons .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 249, 238, 0.1); border-color: rgba(255, 249, 238, 0.25); color: #fff9ee; }
 body.theme-spoons .v26-hist-foot .v26-hist-btn-ghost { color: #fff9ee; border-color: rgba(255, 249, 238, 0.35); }
 
+body.theme-backgammon .v26-hist-sheet {
+  --v26-bg: #2a1810; --v26-bg2: #3a2418; --v26-surface: #f4e6c8; --v26-surface2: #e7d3a8; --v26-text: #3a2414; --v26-muted: #6a4a30;
+  --v26-border: rgba(90, 50, 24, 0.22); --v26-accent: #7a2430; --v26-accent-ink: #f6ead4; --v26-win: #8d6a2e; --v26-win-soft: rgba(196, 161, 90, 0.22);
+  --v26-neg: #7a2430; --v26-bar: #1a0e0a; --v26-input: #fff8ea;
+}
+body.theme-backgammon .v26-hist-bar, body.theme-backgammon .v26-hist-foot { color: #f6ead4; }
+body.theme-backgammon .v26-hist-bar .v26-hist-iconbtn { background: rgba(246, 234, 212, 0.1); border-color: rgba(196, 161, 90, 0.4); color: #f6ead4; }
+body.theme-backgammon .v26-hist-foot .v26-hist-btn-ghost { color: #f6ead4; border-color: rgba(196, 161, 90, 0.4); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -12212,6 +12579,7 @@ body.theme-hearts { --v25-bg: #f5f0e6; }
 body.theme-ohhell { --v25-bg: #f5f0e6; }
 body.theme-qwirkle { --v25-bg: #fbf7ee; }
 body.theme-spoons { --v25-bg: #fbf3e4; }
+body.theme-backgammon { --v25-bg: #2a1810; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -12645,6 +13013,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="rummikub"] { --v27-cs: #faf6ec; --v27-cs2: #efe7d5; --v27-ct: #0f1f3d; --v27-cm: #55637c; --v27-cb: rgba(15, 31, 61, 0.14); --v27-cw: #df6d10; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="qwirkle"] { --v27-cs: #ffffff; --v27-cs2: #fbf6ea; --v27-ct: #0e1a3a; --v27-cm: #5b6480; --v27-cb: rgba(14, 26, 58, 0.12); --v27-cw: #f47a13; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="spoons"] { --v27-cs: #fff9ee; --v27-cs2: #f3e6cf; --v27-ct: #4a2c14; --v27-cm: #7a5a3e; --v27-cb: rgba(110, 69, 32, 0.2); --v27-cw: #b57d43; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="backgammon"] { --v27-cs: #f4e6c8; --v27-cs2: #e7d3a8; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 50, 24, 0.22); --v27-cw: #8d6a2e; --v27-cwi: #f6ead4; --v27-ch: Palatino, Georgia, serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -12657,6 +13026,7 @@ body.theme-nertz .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #b9ad8f; }
 body.theme-rummikub .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #848d9a; --v27-link: #558cea; }
 body.theme-qwirkle .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #838b9d; --v27-link: #9d76eb; }
 body.theme-spoons .v26-hist-sheet { --v27-del: #fff0ee; --v27-dice: #fff9ee; --v27-link: #fff3d0; }
+body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4; --v27-link: #e8d3a4; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -12857,6 +13227,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt
 #setup-screen.setup-theme-other { --st-sticky-bg: rgb(12, 13, 16); }
 #setup-screen.setup-theme-qwirkle { --st-sticky-bg: rgb(251, 247, 238); }
 #setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(251, 243, 228); }
+#setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -12933,7 +13304,7 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #e3b37a; --tt-dlg-acc-ink: #3a220
 @media (min-width: 700px) { #setup-screen[class*="setup-theme-"] { background: none !important; padding-left: 0 !important; padding-right: 0 !important; border: 0 !important; box-shadow: none !important; } }
 
 /* ===== UI-012 (A): one 560px score column on every game ===== */
-#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
@@ -13640,7 +14011,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
 </style>
 </head>
 <body>
-<!-- Build: v39-aeonsend-2026-12-05 -->
+<!-- Build: v40-backgammon-2026-12-20 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -13759,7 +14130,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v39-aeonsend-2026-12-05</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v40-backgammon-2026-12-20</div>
         </div>
       </div>
     </div>
@@ -15181,6 +15552,95 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
   </div>
 </div>
 
+    <!-- Backgammon Mahogany & Brass Parlor: only visible with body.theme-backgammon -->
+<div id="bg-shell" class="bg-shell" aria-label="Backgammon">
+  <svg class="bg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="bg-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="bg-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      <symbol id="bg-ico-dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="bg-topbar">
+    <div class="bg-topbar-in">
+      <button type="button" id="bg-btn-play" class="bg-top-btn" aria-label="Back to Play">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-back"/></svg><span>Play</span>
+      </button>
+      <p class="bg-match" id="bg-match-label">Backgammon · 5 pt match</p>
+      <button type="button" id="bg-btn-end" class="bg-top-btn bg-top-btn-end" aria-label="End or pause game">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-flag"/></svg><span>End</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-board">
+    <svg class="bg-points bg-points-top" viewBox="0 0 360 72" aria-hidden="true" focusable="false">
+      <polygon points="8,4 38,4 23,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="42,4 72,4 57,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="76,4 106,4 91,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="110,4 140,4 125,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="144,4 174,4 159,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="178,4 208,4 193,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="212,4 242,4 227,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="246,4 276,4 261,68" class="bg-pt bg-pt-wine"/>
+      <polygon points="280,4 310,4 295,68" class="bg-pt bg-pt-ivory"/>
+      <polygon points="314,4 344,4 329,68" class="bg-pt bg-pt-wine"/>
+    </svg>
+
+    <div class="bg-plaques" id="bg-plaques"></div>
+
+    <div class="bg-cube-wrap">
+      <button type="button" id="bg-cube" class="bg-cube" aria-label="Doubling cube">
+        <span class="bg-cube-face" id="bg-cube-value">1</span>
+      </button>
+      <div class="bg-owner" id="bg-owner" hidden>
+        <svg class="bg-owner-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.6-3.2 3.2-5 6.5-5s5.9 1.8 6.5 5"/></svg>
+        <span>Owner</span>
+      </div>
+      <p class="bg-crawford" id="bg-crawford" hidden>Crawford game</p>
+      <p class="bg-cube-hint" id="bg-cube-hint">Tap to double</p>
+      <div class="bg-double-pick" id="bg-double-pick" hidden></div>
+      <div class="bg-double-answer" id="bg-double-answer" hidden>
+        <button type="button" id="bg-take" class="bg-chip">Take</button>
+        <button type="button" id="bg-drop" class="bg-chip">Drop</button>
+      </div>
+    </div>
+
+    <p class="bg-prompt" id="bg-prompt">Tap a player, then Single, Gammon, or Backgammon.</p>
+    <div class="bg-chips" id="bg-chips">
+      <button type="button" class="bg-chip" data-win="single">Single 1x</button>
+      <button type="button" class="bg-chip" data-win="gammon">Gammon 2x</button>
+      <button type="button" class="bg-chip" data-win="backgammon">Backgammon 3x</button>
+      <button type="button" class="bg-chip" id="bg-roll">
+        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-dice"/></svg>
+        <span>Roll Dice</span>
+      </button>
+    </div>
+
+    <p class="bg-msg" id="bg-msg" role="status" hidden></p>
+    <p class="bg-over" id="bg-over" hidden></p>
+
+    <section class="bg-ledger" aria-label="Round history">
+      <h2 class="bg-ledger-h">Round History</h2>
+      <ol class="bg-ledger-list" id="bg-history"></ol>
+    </section>
+
+    <svg class="bg-points bg-points-bot" viewBox="0 0 360 72" aria-hidden="true" focusable="false">
+      <polygon points="8,68 38,68 23,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="42,68 72,68 57,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="76,68 106,68 91,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="110,68 140,68 125,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="144,68 174,68 159,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="178,68 208,68 193,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="212,68 242,68 227,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="246,68 276,68 261,4" class="bg-pt bg-pt-ivory"/>
+      <polygon points="280,68 310,68 295,4" class="bg-pt bg-pt-wine"/>
+      <polygon points="314,68 344,68 329,4" class="bg-pt bg-pt-ivory"/>
+    </svg>
+  </div>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -16472,6 +16932,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
     qwirkle:     { id: 'qwirkle',     name: 'Qwirkle',      low: false },
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
     aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
+    backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -24966,6 +25427,618 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Backgammon scoring (window.TallyItBackgammon) + UI (window.BackgammonUI) -->
+<script id="backgammon-scoring">
+/* ==========================================================================
+   TallyIt — Backgammon match scoring (window.TallyItBackgammon + module.exports)
+   Two players. Highest match score wins. Doubling cube 1–64, Crawford, undo.
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'backgammon';
+  const WIN_MULT = { single: 1, gammon: 2, backgammon: 3, drop: 1 };
+  const MATCH_LENGTHS = [1, 3, 5, 7, 11, 0];
+  const MAX_CUBE = 64;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+
+  function normalizeRules(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    let matchLength = src.matchLength;
+    if (matchLength === 'unlimited' || matchLength === 'Unlimited') matchLength = 0;
+    matchLength = Number(matchLength);
+    if (!MATCH_LENGTHS.includes(matchLength)) matchLength = 5;
+    const doublingCube = src.doublingCube !== false && src.doublingCube !== 0 && src.doublingCube !== '0';
+    const crawford = src.crawford !== false && src.crawford !== 0 && src.crawford !== '0';
+    const diceRoller = src.diceRoller !== false && src.diceRoller !== 0 && src.diceRoller !== '0';
+    return {
+      matchLength: matchLength,
+      target: matchLength > 0 ? matchLength : null,
+      doublingCube: doublingCube,
+      crawford: crawford,
+      diceRoller: diceRoller
+    };
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function resetCube(state) {
+    state.cube = { value: 1, owner: null, offered: null, offeredBy: null };
+  }
+
+  function crawfordApplies(state) {
+    return !!(state.rules.crawford && state.rules.doublingCube && state.rules.target && state.rules.target > 1);
+  }
+
+  function maybeCrawford(state) {
+    state.crawford.active = false;
+    if (!crawfordApplies(state) || state.crawford.used || state.over) return;
+    const t = state.rules.target - 1;
+    if (state.players.some((p) => p.score === t) && state.players.every((p) => p.score < state.rules.target)) {
+      state.crawford.active = true;
+      state.crawford.used = true;
+    }
+  }
+
+  function checkMatchOver(state) {
+    if (!state.rules.target) { state.over = false; state.winner = null; return; }
+    const hi = Math.max(state.players[0].score, state.players[1].score);
+    if (hi >= state.rules.target) {
+      state.over = true;
+      const winners = state.players.filter((p) => p.score === hi);
+      state.winner = winners.map((p) => p.name).join(', ');
+    } else {
+      state.over = false;
+      state.winner = null;
+    }
+  }
+
+  function applyPoints(state, winnerIdx, winType, cubeValue) {
+    const mult = WIN_MULT[winType];
+    const points = mult * cubeValue;
+    const prev = state.players.map((p) => p.score);
+    state.players[winnerIdx].score += points;
+    const running = state.players.map((p) => p.score);
+    const deltas = running.map((v, i) => v - prev[i]);
+    const round = {
+      ts: new Date().toISOString(),
+      by: winnerIdx,
+      mode: 'backgammon',
+      prev: prev,
+      deltas: deltas,
+      detail: {
+        winner: state.players[winnerIdx].name,
+        winnerIndex: winnerIdx,
+        winType: winType,
+        cube: cubeValue,
+        points: points,
+        crawford: !!state.crawford.active,
+        running: running.slice()
+      }
+    };
+    state.rounds.push(round);
+    resetCube(state);
+    checkMatchOver(state);
+    maybeCrawford(state);
+    return state;
+  }
+
+  function memberOf(m) {
+    const name = String(nameOf(m) || '').trim();
+    if (!name) return null;
+    const o = { name: name };
+    if (m && m.userId != null) o.userId = m.userId;
+    if (m && m.user_id != null && o.userId == null) o.userId = m.user_id;
+    if (m && m.isSelf) o.isSelf = true;
+    return o;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length !== 2) return fail(null, 'Backgammon needs exactly 2 sides');
+    const teams = opts.mode === 'teams' || src.some((p) => p && Array.isArray(p.members) && p.members.length);
+    const seated = src.map((p, i) => {
+      const o = typeof p === 'string' ? { name: p } : { ...(p || {}) };
+      o.name = String(nameOf(p) || '').trim() || (teams ? (i === 0 ? 'Ivory' : 'Obsidian') : ('Player ' + (i + 1)));
+      o.score = 0;
+      if (p && p.userId != null) o.userId = p.userId;
+      if (p && p.user_id != null && o.userId == null) o.userId = p.user_id;
+      if (teams) {
+        o.members = (Array.isArray(p && p.members) ? p.members : []).map(memberOf).filter(Boolean);
+        o.userId = null;
+        delete o.isSelf;
+      } else {
+        delete o.members;
+      }
+      return o;
+    });
+    if (teams) {
+      if (seated.some((p) => !p.members.length)) return fail(null, 'Each side needs at least one player');
+      const names = seated.flatMap((p) => p.members.map((m) => m.name.toLowerCase()));
+      if (new Set(names).size !== names.length) return fail(null, 'Duplicate player name');
+      if (names.length < 3) return fail(null, 'Team play needs a teammate on at least one side');
+    } else if (seated[0].name.toLowerCase() === seated[1].name.toLowerCase()) return fail(null, 'Duplicate player name');
+    const rules = normalizeRules(opts.houseRules || opts.rules || {});
+    const state = {
+      type: GAME_KEY,
+      gameKey: GAME_KEY,
+      id: opts.id || null,
+      startTime: opts.startTime || new Date().toISOString(),
+      players: seated,
+      mode: teams ? 'teams' : 'solo',
+      rules: rules,
+      target: rules.target,
+      cube: { value: 1, owner: null, offered: null, offeredBy: null },
+      crawford: { active: false, used: false },
+      rounds: [],
+      undoStack: [],
+      over: false,
+      winner: null,
+      lowWins: false
+    };
+    return ok(state);
+  }
+
+  function canOfferDouble(state, playerIndex) {
+    if (!state || state.over) return false;
+    if (!state.rules.doublingCube) return false;
+    if (state.crawford.active) return false;
+    if (state.cube.offered != null) return false;
+    if (state.cube.value >= MAX_CUBE) return false;
+    if (state.cube.owner == null) return playerIndex === 0 || playerIndex === 1;
+    return state.cube.owner === playerIndex;
+  }
+
+  function offerDouble(state, playerIndex) {
+    if (!state) return fail(state, 'No Backgammon game');
+    if (!canOfferDouble(state, playerIndex)) {
+      if (state.over) return fail(state, 'Match is over');
+      if (!state.rules.doublingCube) return fail(state, 'Doubling cube is off');
+      if (state.crawford.active) return fail(state, 'Crawford game: the cube is out of play');
+      if (state.cube.offered != null) return fail(state, 'A double is already offered');
+      if (state.cube.value >= MAX_CUBE) return fail(state, 'The cube is already at 64');
+      return fail(state, 'Only the cube owner may double');
+    }
+    const next = pushUndo(state);
+    next.cube.offered = next.cube.value * 2;
+    next.cube.offeredBy = playerIndex;
+    return ok(next);
+  }
+
+  function takeDouble(state) {
+    if (!state) return fail(state, 'No Backgammon game');
+    if (state.cube.offered == null) return fail(state, 'No double to take');
+    const next = pushUndo(state);
+    next.cube.value = next.cube.offered;
+    next.cube.owner = next.cube.offeredBy === 0 ? 1 : 0;
+    next.cube.offered = null;
+    next.cube.offeredBy = null;
+    return ok(next);
+  }
+
+  function dropDouble(state) {
+    if (!state) return fail(state, 'No Backgammon game');
+    if (state.over) return fail(state, 'Match is over');
+    if (state.cube.offered == null || state.cube.offeredBy == null) return fail(state, 'No double to drop');
+    const next = pushUndo(state);
+    const doubler = next.cube.offeredBy;
+    const cubeNow = next.cube.value;
+    next.cube.offered = null;
+    next.cube.offeredBy = null;
+    applyPoints(next, doubler, 'drop', cubeNow);
+    return ok(next);
+  }
+
+  function recordWin(state, winnerIndex, winType) {
+    if (!state) return fail(state, 'No Backgammon game');
+    if (state.over) return fail(state, 'Match is over');
+    if (state.cube.offered != null) return fail(state, 'Resolve the double first');
+    const idx = Number(winnerIndex);
+    if (idx !== 0 && idx !== 1) return fail(state, 'Pick the winner');
+    const kind = String(winType || '').toLowerCase();
+    if (kind !== 'single' && kind !== 'gammon' && kind !== 'backgammon') return fail(state, 'Pick Single, Gammon, or Backgammon');
+    const next = pushUndo(state);
+    applyPoints(next, idx, kind, next.cube.value);
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const prev = clone(state.undoStack[state.undoStack.length - 1]);
+    prev.undoStack = state.undoStack.slice(0, -1);
+    return ok(prev);
+  }
+
+  function standings(state) {
+    if (!state) return [];
+    const rows = state.players.map((p, i) => ({ index: i, name: p.name, score: p.score, userId: p.userId || null }));
+    rows.sort((a, b) => b.score - a.score || a.index - b.index);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0 && r.score !== rows[k - 1].score) place = k + 1;
+      r.place = place;
+      r.isWinner = !!(state.over && r.score === rows[0].score && rows[0].score > 0) || (!state.rules.target && r.place === 1 && rows[0].score !== rows[1].score);
+    });
+    return rows;
+  }
+
+  function finish(state, opts) {
+    opts = opts || {};
+    if (!state) return { ok: false, record: null, error: 'No Backgammon game' };
+    if (!state.over && !opts.force && state.rules.target) return { ok: false, record: null, error: 'Match is still in progress' };
+    const ranked = standings(state);
+    const hi = Math.max(state.players[0].score, state.players[1].score);
+    const teamLabel = (p) => (state.mode === 'teams' && Array.isArray(p.members) && p.members.length)
+      ? (p.name + ' (' + p.members.map((m) => m.name).join(' & ') + ')')
+      : p.name;
+    const winnerNames = hi > 0 ? state.players.filter((p) => p.score === hi).map(teamLabel) : [];
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.rules.target ? (state.rules.target + ' point match') : 'Unlimited',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: state.rules.target,
+      lowWins: false,
+      winner: winnerNames.join(', '),
+      winnerNames: winnerNames,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = { name: p.name, score: p.score, place: row ? row.place : i + 1, isWinner: winnerNames.indexOf(p.name) >= 0 };
+        if (state.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+          out.members = p.members.map((m) => ({ name: m.name, userId: m.userId || null, isSelf: !!m.isSelf }));
+          out.isTeam = true;
+        } else {
+          if (p.userId) out.userId = p.userId;
+          if (p.isSelf) out.isSelf = true;
+        }
+        return out;
+      }),
+      rounds: clone(state.rounds),
+      houseRules: {
+        matchLength: state.rules.matchLength,
+        doublingCube: state.rules.doublingCube,
+        crawford: state.rules.crawford,
+        diceRoller: state.rules.diceRoller
+      },
+      meta: {
+        game_key: GAME_KEY,
+        mode: state.mode === 'teams' ? 'teams' : 'solo',
+        backgammon: {
+          target: state.rules.target,
+          rules: clone(state.rules),
+          crawfordUsed: !!state.crawford.used,
+          rounds: state.rounds.map((r) => clone(r.detail))
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, WIN_MULT, MATCH_LENGTHS, MAX_CUBE,
+    createGame, offerDouble, takeDouble, dropDouble, recordWin,
+    canOfferDouble, canUndo, undo, standings, finish, normalizeRules
+  };
+  global.TallyItBackgammon = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="backgammon-ui">
+/* Backgammon UI (window.BackgammonUI). Reads window.TallyItBackgammon via the engine's current game. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = -1;
+  var pickDoubler = false;
+
+  function api() { return global.TallyItBackgammon || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'backgammon' ? (g.bg || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That move is not legal.');
+      return false;
+    }
+    if (global.BackgammonEngineSync) global.BackgammonEngineSync(result.state);
+    selected = -1;
+    pickDoubler = false;
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('bg-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function targetLabel(s) {
+    if (!s.rules || !s.rules.target) return 'Backgammon · Unlimited';
+    return 'Backgammon · ' + s.rules.target + ' pt match';
+  }
+  function checker(kind) {
+    var d = doc.createElement('span');
+    d.className = 'bg-checker bg-checker-' + kind;
+    d.setAttribute('aria-hidden', 'true');
+    return d;
+  }
+  function renderPlaques(s) {
+    var box = $('bg-plaques'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'bg-plaque' + (i === 0 ? ' is-ivory' : ' is-obsidian') + (selected === i ? ' is-pick' : '');
+      btn.dataset.seat = String(i);
+      btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
+      btn.appendChild(checker(i === 0 ? 'ivory' : 'obsidian'));
+      var name = doc.createElement('span'); name.className = 'bg-plaque-name';
+      name.textContent = (s.mode === 'teams') ? p.name : p.name;
+      btn.appendChild(name);
+      if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+        var mates = doc.createElement('span'); mates.className = 'bg-plaque-mates';
+        mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
+        btn.appendChild(mates);
+      }
+      var score = doc.createElement('span'); score.className = 'bg-plaque-score';
+      score.textContent = s.rules.target ? (p.score + ' / ' + s.rules.target) : String(p.score);
+      btn.appendChild(score);
+      btn.addEventListener('click', function () {
+        if (s.over) return;
+        selected = i; render();
+      });
+      box.appendChild(btn);
+    });
+  }
+  function renderHistory(s) {
+    var list = $('bg-history'); if (!list) return;
+    list.textContent = '';
+    if (!s.rounds.length) {
+      var empty = doc.createElement('li');
+      empty.className = 'bg-ledger-empty';
+      empty.textContent = 'No games recorded yet.';
+      list.appendChild(empty);
+      return;
+    }
+    s.rounds.forEach(function (r, k) {
+      var d = r.detail || {};
+      var li = doc.createElement('li');
+      var kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';
+      li.textContent = (k + 1) + '. ' + (d.winner || '') + '  ' + kind + ' · cube ' + d.cube + ' · ' + d.points + '  (' + (d.running ? d.running.join('-') : '') + ')';
+      list.appendChild(li);
+    });
+  }
+  function render() {
+    if (!doc || !$('bg-shell')) return;
+    var A = api(), s = state();
+    if (!A || !s) return;
+    $('bg-match-label').textContent = targetLabel(s);
+    renderPlaques(s);
+    var cubeVal = s.cube.offered != null ? s.cube.offered : s.cube.value;
+    $('bg-cube-value').textContent = String(cubeVal);
+    var owner = $('bg-owner');
+    owner.hidden = s.cube.owner == null;
+    if (s.cube.owner != null) owner.querySelector('span').textContent = s.players[s.cube.owner].name;
+    $('bg-crawford').hidden = !s.crawford.active;
+    var hint = $('bg-cube-hint');
+    var pick = $('bg-double-pick');
+    var ans = $('bg-double-answer');
+    pick.hidden = true; pick.textContent = '';
+    ans.hidden = true;
+    if (s.over) {
+      hint.textContent = 'Match over';
+    } else if (!s.rules.doublingCube) {
+      hint.textContent = 'Cube off';
+    } else if (s.crawford.active) {
+      hint.textContent = 'Cube out this game';
+    } else if (s.cube.offered != null) {
+      hint.textContent = s.players[s.cube.offeredBy].name + ' doubles to ' + s.cube.offered;
+      ans.hidden = false;
+    } else if (pickDoubler && s.cube.owner == null) {
+      hint.textContent = 'Who is doubling?';
+      pick.hidden = false;
+      s.players.forEach(function (p, i) {
+        var b = doc.createElement('button');
+        b.type = 'button'; b.className = 'bg-chip'; b.textContent = p.name + ' doubles';
+        b.addEventListener('click', function () { apply(A.offerDouble(s, i)); });
+        pick.appendChild(b);
+      });
+    } else if (s.cube.owner != null) {
+      hint.textContent = s.players[s.cube.owner].name + ' may double';
+    } else {
+      hint.textContent = 'Tap to double';
+    }
+    $('bg-cube').disabled = !!(s.over || !s.rules.doublingCube || s.crawford.active || s.cube.offered != null);
+    var chips = $('bg-chips');
+    chips.hidden = !!(s.over || s.cube.offered != null);
+    $('bg-roll').hidden = !s.rules.diceRoller;
+    $('bg-prompt').hidden = !!s.over;
+    var over = $('bg-over');
+    over.hidden = !s.over;
+    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Log the game from the dock.';
+    renderHistory(s);
+  }
+
+  function bind() {
+    var play = $('bg-btn-play');
+    if (play) play.addEventListener('click', function () { if (global.showView) global.showView('new'); });
+    var end = $('bg-btn-end');
+    if (end) end.addEventListener('click', function () { if (global.openEndGameModal) global.openEndGameModal(); });
+    var cube = $('bg-cube');
+    if (cube) cube.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      cube.classList.remove('is-flip');
+      void cube.offsetWidth;
+      cube.classList.add('is-flip');
+      if (s.cube.owner == null) { pickDoubler = true; render(); return; }
+      apply(A.offerDouble(s, s.cube.owner));
+    });
+    var take = $('bg-take');
+    if (take) take.addEventListener('click', function () { var A = api(), s = state(); if (A && s) apply(A.takeDouble(s)); });
+    var drop = $('bg-drop');
+    if (drop) drop.addEventListener('click', function () { var A = api(), s = state(); if (A && s) apply(A.dropDouble(s)); });
+    var chips = $('bg-chips');
+    if (chips) chips.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-win]'); if (!btn) return;
+      var A = api(), s = state(); if (!A || !s) return;
+      if (selected < 0) { showMsg('Tap the player who won this game.'); return; }
+      showMsg('');
+      apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
+    });
+    var roll = $('bg-roll');
+    if (roll) roll.addEventListener('click', function () { if (global.openDiceModal) global.openDiceModal(); });
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
+  }
+  var setupMode = 'solo';
+  var sideOf = {};
+
+  function setupPlayers() {
+    var st = eng() && eng().getState && eng().getState();
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'backgammon') return [];
+    var names = [];
+    var chips = doc.querySelectorAll('#player-chips .player-chip');
+    chips.forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (setupMode !== 'teams') {
+      if (list.length !== 2) return { ok: false, error: 'Backgammon 1 vs 1 needs exactly 2 players.' };
+      return { ok: true, mode: 'solo', sides: list };
+    }
+    var ivory = [], obsidian = [];
+    list.forEach(function (p) {
+      var side = sideOf[String(p.name || '').toLowerCase()] || 'ivory';
+      (side === 'obsidian' ? obsidian : ivory).push(p);
+    });
+    if (!ivory.length || !obsidian.length) return { ok: false, error: 'Put at least one player on Ivory and one on Obsidian.' };
+    if (list.length < 3) return { ok: false, error: 'Team play needs a teammate. Add another player, or switch to 1 vs 1.' };
+    return {
+      ok: true,
+      mode: 'teams',
+      sides: [
+        { name: 'Ivory', members: ivory },
+        { name: 'Obsidian', members: obsidian }
+      ]
+    };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-backgammon');
+    var box = doc.getElementById('bg-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'bg-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    var names = setupPlayers();
+    names.forEach(function (n, i) {
+      var k = n.toLowerCase();
+      if (!sideOf[k]) sideOf[k] = i % 2 === 0 ? 'ivory' : 'obsidian';
+    });
+    box.textContent = '';
+    var modes = doc.createElement('div');
+    modes.className = 'bg-setup-modes';
+    modes.setAttribute('role', 'radiogroup');
+    modes.setAttribute('aria-label', 'Backgammon sides');
+    [['solo', '1 vs 1'], ['teams', 'Teams']].forEach(function (pair) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'bg-setup-mode' + (setupMode === pair[0] ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
+      b.dataset.mode = pair[0];
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      modes.appendChild(b);
+    });
+    box.appendChild(modes);
+    if (setupMode !== 'teams') return;
+    var hint = doc.createElement('p');
+    hint.className = 'bg-setup-hint';
+    hint.textContent = 'Assign each player to Ivory or Obsidian.';
+    box.appendChild(hint);
+    names.forEach(function (n) {
+      var row = doc.createElement('div');
+      row.className = 'bg-setup-row';
+      var lab = doc.createElement('span');
+      lab.className = 'bg-setup-name';
+      lab.textContent = n;
+      row.appendChild(lab);
+      ['ivory', 'obsidian'].forEach(function (side) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'bg-setup-side' + (sideOf[n.toLowerCase()] === side ? ' is-on' : '');
+        b.dataset.side = side;
+        b.dataset.player = n;
+        b.textContent = side === 'ivory' ? 'Ivory' : 'Obsidian';
+        b.addEventListener('click', function () { sideOf[n.toLowerCase()] = side; renderSetup(); });
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watchSetup, { once: true });
+    else watchSetup();
+  }
+
+  global.BackgammonUI = { render: render };
+  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -27847,6 +28920,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Last one standing'], target: () => null, detailedLabel: 'Round' },
     { id: 'aeonsend', name: "Aeon's End", img: 'assets/games/aeonsend.svg', icon: 'AE', minPlayers: 1, maxPlayers: 4, defaultPlayers: 2,
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
+    { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 12, defaultPlayers: 2, artPos: 'center top',
+      versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -27888,6 +28963,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isSp = () => !!(currentGame && currentGame.type === 'spoons' && SPL());
   const AEL = () => global.AeonsEndLogic || null;
   const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
+  const BGL = () => global.TallyItBackgammon || null;
+  const isBg = () => !!(currentGame && currentGame.type === 'backgammon' && BGL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -28124,7 +29201,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -28160,6 +29237,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-qwirkle', qwon);
     const spon = currentView === 'active' && isSp();
     document.body.classList.toggle('theme-spoons', spon);
+    const bgon = currentView === 'active' && isBg();
+    document.body.classList.toggle('theme-backgammon', bgon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -28170,7 +29249,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -28330,7 +29409,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -28357,7 +29436,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const grid = byId('game-grid');
     grid.innerHTML = GAMES.map((g) => `
       <div class="game-card" data-game="${g.id}" role="button" tabindex="0" onclick="selectGame('${g.id}')">
-        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async">` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
+        ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async"${g.artPos ? ` style="object-position:${g.artPos}"` : ''}>` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
         <div class="overlay">${esc(g.name)}</div>
         <span class="v21-tile-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>`).join('');
@@ -28421,6 +29500,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
+    if (selectedGame === 'backgammon') {
+      const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Backgammon needs exactly 2 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -28472,6 +29555,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'ohhell' && OHL()) ohStartGame();
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
+    if (g.id === 'backgammon') bgStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -28658,6 +29742,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isCarc()) ['undoStack', 'carcLog', '_carcCoalesce'].forEach((k) => delete finished[k]);
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
+      if (isBg()) bgPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -28697,7 +29782,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else renderGeneric();
     dockNotify();
   }
 
@@ -30747,6 +31832,53 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // The save hook TallyItSpoons.finishAndSave() hands its record to: lands the open Spoons game in History like every other game
   global.TallyItSaveGame = (rec) => { if (!isSp()) return null; spPendingRecord = rec || null; return endGame(); };
 
+  function bgApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.bg = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score };
+      if (Array.isArray(p.members) && p.members.length) { row.members = p.members; row.userId = null; delete row.isSelf; }
+      else row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.target = next.rules && next.rules.target;
+    currentGame.winner = next.winner;
+    if (next.rules && next.rules.diceRoller) currentGame.diceConfig = { count: 2, sides: 6, label: '2d6' };
+    else delete currentGame.diceConfig;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  global.BackgammonEngineSync = bgApply;
+  function bgStartGame() {
+    const L = BGL(); if (!L || !currentGame) return;
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (hr.matchLength == null) hr.matchLength = /unlimited/i.test(currentGame.version || '') ? 0 : 5;
+    const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(currentGame.players) : { ok: true, mode: 'solo', sides: currentGame.players };
+    const started = L.createGame(pick.sides || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, mode: pick.mode || 'solo' });
+    if (!started.ok) { alert(started.error || 'Could not start Backgammon.'); return; }
+    bgApply(started.state);
+  }
+  function renderBackgammon() {
+    if (!currentGame) return;
+    if (!currentGame.bg && BGL()) bgStartGame();
+    if (global.BackgammonUI) global.BackgammonUI.render();
+  }
+  function bgPrepareFinish(finished) {
+    const L = BGL(); if (!L || !currentGame || !currentGame.bg) return finished;
+    const rec = L.finish(currentGame.bg, { force: true });
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+    }
+    delete finished.bg;
+    return finished;
+  }
+
   // ---------------- v24 Link players after a game + claim flow (V24Link UI <-> TallyItV24Backend) ----------------
   const V24B = () => global.TallyItV24Backend || null;
   const V24L = () => global.V24Link || null;
@@ -31646,6 +32778,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
+    reg('backgammon', () => !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (!BGL() || !currentGame || !currentGame.bg) return false;
+      const r = BGL().undo(currentGame.bg);
+      if (!r || !r.ok) return false;
+      bgApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -32306,6 +33445,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'aeons-end': 'aeonsend',
     "aeon's end": 'aeonsend',
     'aeons_end': 'aeonsend',
+    'backgammon': 'backgammon',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -32963,6 +34103,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Extinction'],
         differences: ['Expert rules.', 'Mages start at 8 life.', 'Gravehold starts at 25.', 'The nemesis starts with 10 more life.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert rules plus harder life totals.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9d. BACKGAMMON
+    // -----------------------------------------------------------------------
+    backgammon: [
+      {
+        key: 'match_5',
+        versionLabel: '5 point match',
+        name: '5 Point Match',
+        tagline: 'Standard match. Doubling cube and Crawford on.',
+        isDefault: true,
+        aliases: ['5 point match', '5 Point Match', 'Standard'],
+        differences: ['First to 5 points wins.', 'Doubling cube and Crawford rule on.'],
+        scoringOverrides: { targetScore: 5, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Highest match score wins.' }
+      },
+      {
+        key: 'unlimited',
+        versionLabel: 'Unlimited',
+        name: 'Unlimited',
+        tagline: 'Money session with no match target.',
+        isDefault: false,
+        aliases: ['Unlimited', 'Money'],
+        differences: ['No match target. Log the session when you stop.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
       }
     ],
 
@@ -34015,7 +35181,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       custom: 'other',
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
       phase_10: 'phase10', 'phase-10': 'phase10',
-      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend'
+      'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
+      backgammon: 'backgammon'
     };
     return aliases[k] || k;
   }
@@ -34265,6 +35432,36 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     ],
 
+    backgammon: [
+      {
+        key: 'matchLength', label: 'Match Length', type: 'choice',
+        defaultValue: 5, options: [
+          { value: 1, label: '1' }, { value: 3, label: '3' }, { value: 5, label: '5' },
+          { value: 7, label: '7' }, { value: 11, label: '11' }, { value: 0, label: 'Unlimited' }
+        ],
+        hint: 'First player to this many points wins the match. Unlimited is a money session with no target.',
+        diff: (v) => Number(v) === 0 ? 'Unlimited match (no target).' : `Play to ${v} points.`
+      },
+      {
+        key: 'doublingCube', label: 'Doubling Cube', type: 'boolean',
+        defaultValue: true,
+        hint: 'Either player may double. The cube starts centered at 1 each game.',
+        diff: (v) => v ? 'Doubling cube on.' : 'Doubling cube off.'
+      },
+      {
+        key: 'crawford', label: 'Crawford Rule', type: 'boolean',
+        defaultValue: true,
+        hint: 'When a player is 1 point from winning a match longer than 1, the next game is played without the cube.',
+        diff: (v) => v ? 'Crawford rule on.' : 'Crawford rule off.'
+      },
+      {
+        key: 'diceRoller', label: '3D Dice Roller', type: 'boolean',
+        defaultValue: true,
+        hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
+        diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      }
+    ],
+
     aeonsend: [
       {
         key: 'startMageLife', label: 'Starting Mage Life', type: 'number',
@@ -34466,6 +35663,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const val = Object.prototype.hasOwnProperty.call(src, field.key) ? src[field.key] : field.defaultValue;
       if (field.type === 'boolean') {
         out[field.key] = Boolean(val);
+      } else if (field.type === 'choice') {
+        const opts = Array.isArray(field.options) ? field.options.map((o) => o.value) : [];
+        const hit = opts.find((o) => String(o) === String(val) || Number(o) === Number(val));
+        out[field.key] = hit !== undefined ? hit : field.defaultValue;
       } else if (field.type === 'number') {
         const n = Number(val);
         if (!Number.isFinite(n)) out[field.key] = field.defaultValue;
@@ -35713,6 +36914,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ctl = `<div class="v22-hr-stepper"><button type="button" class="v22-hr-step-btn" data-act="step" data-dir="-1" aria-label="Decrease ${esc(f.label)}">${ICO_MINUS}</button>`
         + `<input type="number" inputmode="numeric" class="v22-hr-num" data-key="${esc(f.key)}" value="${esc(v)}" min="${f.min != null ? f.min : ''}" max="${f.max != null ? f.max : ''}" step="${f.step || 1}" aria-label="${esc(f.label)}">`
         + `<button type="button" class="v22-hr-step-btn" data-act="step" data-dir="1" aria-label="Increase ${esc(f.label)}">${ICO_PLUS}</button></div>`;
+    } else if (f.type === 'choice') {
+      const opts = Array.isArray(f.options) ? f.options : [];
+      ctl = `<select class="v22-hr-choice" data-key="${esc(f.key)}" aria-label="${esc(f.label)}">`
+        + opts.map((o) => `<option value="${esc(o.value)}"${String(o.value) === String(v) ? ' selected' : ''}>${esc(o.label)}</option>`).join('')
+        + `</select>`;
     } else if (f.key === 'lowWins') {
       ctl = `<div class="v22-hr-seg" role="radiogroup" aria-label="${esc(f.label)}"><button type="button" class="v22-hr-seg-btn${!v ? ' is-active' : ''}" data-act="seg" data-val="0" role="radio" aria-checked="${!v}">Highest</button>`
         + `<button type="button" class="v22-hr-seg-btn${v ? ' is-active' : ''}" data-act="seg" data-val="1" role="radio" aria-checked="${!!v}">Lowest</button></div>`;
@@ -35767,6 +36973,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     else if (el.classList.contains('v22-hr-num')) {
       if (el.value === '' && e.type === 'input') return;
       setRule(el.dataset.key, Number(el.value), e.type === 'change');
+    } else if (el.classList.contains('v22-hr-choice')) {
+      const raw = el.value;
+      const n = Number(raw);
+      setRule(el.dataset.key, raw !== '' && Number.isFinite(n) && String(n) === raw ? n : raw, true);
     }
   }
   // ---- Variations merge (official + community + local house rules + popularity)
@@ -37064,7 +38274,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -37747,11 +38957,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     qwirkle:     { name: 'Qwirkle',     low: false, unit: 'Turn' },
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
     aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
+    backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
     oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
-    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend' };
+    'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
+    backgammon: 'backgammon' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -37784,7 +38996,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if (gameKeyOf(rec) === 'nertz' && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }
@@ -38267,6 +39479,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function roundLabel(gk, r, k, rec) {
     const names = (rec.players || []).map((p) => playerName(rec, p));
+    if (gk === 'backgammon' && r.detail) {
+      const d = r.detail;
+      const kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';
+      const cube = d.cube != null ? ' · cube ' + d.cube : '';
+      const pts = d.points != null ? ' · ' + d.points + ' pts' : '';
+      const who = d.winner ? ' (' + d.winner + ')' : '';
+      return 'Game ' + (k + 1) + who + ' · ' + kind + cube + pts;
+    }
     if (gk === 'hearts') return 'Hand ' + (r.handNumber || k + 1) + (r.passLabel ? ' (' + r.passLabel + ')' : '');
     if (gk === 'ohhell') return 'Round ' + (r.roundNumber || k + 1) + (r.cardsDealt ? ' (' + r.cardsDealt + ' cards' + (r.trump ? ', ' + r.trump : '') + ')' : '');
     if (r.mode === 'reset') return 'Scores reset';
@@ -39262,7 +40482,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

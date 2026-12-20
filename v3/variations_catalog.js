@@ -45,6 +45,7 @@
     'aeons-end': 'aeonsend',
     "aeon's end": 'aeonsend',
     'aeons_end': 'aeonsend',
+    'backgammon': 'backgammon',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -702,6 +703,32 @@
         aliases: ['Extinction'],
         differences: ['Expert rules.', 'Mages start at 8 life.', 'Gravehold starts at 25.', 'The nemesis starts with 10 more life.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, notes: 'Expert rules plus harder life totals.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9d. BACKGAMMON
+    // -----------------------------------------------------------------------
+    backgammon: [
+      {
+        key: 'match_5',
+        versionLabel: '5 point match',
+        name: '5 Point Match',
+        tagline: 'Standard match. Doubling cube and Crawford on.',
+        isDefault: true,
+        aliases: ['5 point match', '5 Point Match', 'Standard'],
+        differences: ['First to 5 points wins.', 'Doubling cube and Crawford rule on.'],
+        scoringOverrides: { targetScore: 5, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Highest match score wins.' }
+      },
+      {
+        key: 'unlimited',
+        versionLabel: 'Unlimited',
+        name: 'Unlimited',
+        tagline: 'Money session with no match target.',
+        isDefault: false,
+        aliases: ['Unlimited', 'Money'],
+        differences: ['No match target. Log the session when you stop.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
       }
     ],
 
