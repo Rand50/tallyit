@@ -33,11 +33,14 @@
     if (!s.rules || !s.rules.target) return 'Backgammon · Unlimited';
     return 'Backgammon · ' + s.rules.target + ' pt match';
   }
-  function checker(kind) {
-    var d = doc.createElement('span');
-    d.className = 'bg-checker bg-checker-' + kind;
-    d.setAttribute('aria-hidden', 'true');
-    return d;
+  function crest() {
+    var svg = doc.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('class', 'bg-crest');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = doc.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#bg-ico-crest');
+    svg.appendChild(use);
+    return svg;
   }
   function renderPlaques(s) {
     var box = $('bg-plaques'); if (!box) return;
@@ -48,7 +51,7 @@
       btn.className = 'bg-plaque' + (i === 0 ? ' is-ivory' : ' is-obsidian') + (selected === i ? ' is-pick' : '');
       btn.dataset.seat = String(i);
       btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
-      btn.appendChild(checker(i === 0 ? 'ivory' : 'obsidian'));
+      btn.appendChild(crest());
       var name = doc.createElement('span'); name.className = 'bg-plaque-name';
       name.textContent = (s.mode === 'teams') ? p.name : p.name;
       btn.appendChild(name);
@@ -80,8 +83,13 @@
     s.rounds.forEach(function (r, k) {
       var d = r.detail || {};
       var li = doc.createElement('li');
-      var kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';
-      li.textContent = (k + 1) + '. ' + (d.winner || '') + '  ' + kind + ' · cube ' + d.cube + ' · ' + d.points + '  (' + (d.running ? d.running.join('-') : '') + ')';
+      var num = doc.createElement('span'); num.className = 'bg-ledger-n';
+      num.textContent = (k + 1) + '.';
+      var who = doc.createElement('span'); who.className = 'bg-ledger-who';
+      who.textContent = d.winner || '';
+      var run = doc.createElement('span'); run.className = 'bg-ledger-run';
+      run.textContent = d.running ? d.running.join('-') : '';
+      li.appendChild(num); li.appendChild(who); li.appendChild(run);
       list.appendChild(li);
     });
   }
@@ -94,14 +102,17 @@
     var cubeVal = s.cube.offered != null ? s.cube.offered : s.cube.value;
     $('bg-cube-value').textContent = String(cubeVal);
     var owner = $('bg-owner');
-    owner.hidden = s.cube.owner == null;
-    if (s.cube.owner != null) owner.querySelector('span').textContent = s.players[s.cube.owner].name;
+    owner.hidden = false;
+    owner.classList.toggle('is-unclaimed', s.cube.owner == null);
+    owner.querySelector('span').textContent = s.cube.owner == null ? 'OWNER' : s.players[s.cube.owner].name;
+    owner.setAttribute('aria-label', s.cube.owner == null ? 'Cube unclaimed' : ('Cube owner ' + s.players[s.cube.owner].name));
     $('bg-crawford').hidden = !s.crawford.active;
     var hint = $('bg-cube-hint');
     var pick = $('bg-double-pick');
     var ans = $('bg-double-answer');
     pick.hidden = true; pick.textContent = '';
     ans.hidden = true;
+    var hintStatus = true;
     if (s.over) {
       hint.textContent = 'Match over';
     } else if (!s.rules.doublingCube) {
@@ -124,7 +135,9 @@
       hint.textContent = s.players[s.cube.owner].name + ' may double';
     } else {
       hint.textContent = 'Tap to double';
+      hintStatus = false;
     }
+    hint.classList.toggle('is-status', hintStatus);
     $('bg-cube').disabled = !!(s.over || !s.rules.doublingCube || s.crawford.active || s.cube.offered != null);
     var chips = $('bg-chips');
     chips.hidden = !!(s.over || s.cube.offered != null);
