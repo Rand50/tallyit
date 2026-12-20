@@ -105,8 +105,16 @@ require(path.join(ROOT, 'hearts_scoring.js'));
 require(path.join(ROOT, 'ohhell_scoring.js'));
 require(path.join(ROOT, 'qwirkle_scoring.js'));
 require(path.join(ROOT, 'spoons_scoring.js'));
+require(path.join(ROOT, 'backgammon_scoring.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
+global.BackgammonSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length !== 2) return { ok: false, error: 'Backgammon 1 vs 1 needs exactly 2 players.' };
+    return { ok: true, mode: 'solo', sides: list };
+  }
+};
 loadScript('v21_controller.js');
 
 const D = global.TallyDockUndo;
@@ -147,6 +155,9 @@ function begin(type) {
   ['Ann', 'Bo', 'Cy'].forEach((n) => {
     document.getElementById('new-player-name').value = n;
     global.addPlayer();
+  });
+  (ST.getState().players || []).forEach((name, i) => {
+    global.togglePlayer(i, type !== 'backgammon' || i < 2);
   });
   if (type === 'aeonsend') {
     require(path.join(ROOT, 'aeonsend_logic.js'));
@@ -418,7 +429,7 @@ t('aeonsend start uses setup picks and refuses a missing table', () => {
 
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);
