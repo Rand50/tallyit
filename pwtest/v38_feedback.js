@@ -8,11 +8,12 @@ const chromePath = require('./chrome_path');
 const PORT = +(process.env.PORT || 54438);
 const ROOT = process.env.ROOT || path.join(__dirname, '..');
 const MOCK = ['mock-social.js', 'mock-admin.js', 'mock-v38.js'].map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n');
-const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'other'];
-const NAMES = { flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan', ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle', spoons: 'Spoons', other: 'Custom game' };
+const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'other'];
+const NAMES = { flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan', ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle', spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride', other: 'Custom game' };
 const VPS = [
   { n: 'phone402', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34 },
   { n: 'phone402i0', w: 402, h: 874, s: 3, m: true, top: 0, bottom: 0 },
+  { n: 'ipad768', w: 768, h: 1024, s: 2, m: true, top: 24, bottom: 20 },
   { n: 'ipadP', w: 820, h: 1180, s: 2, m: true, top: 24, bottom: 20 },
   { n: 'ipadL', w: 1180, h: 820, s: 2, m: true, top: 24, bottom: 20 },
   { n: 'desk', w: 1440, h: 900, s: 1, m: false, top: 0, bottom: 0 },
@@ -47,8 +48,22 @@ async function open(b, vp, o = {}) {
 }
 const signIn = async (P, email, id) => { await P.evaluate(([email, id]) => window.__fireAuth('SIGNED_IN', { access_token: 'x', user: { id, email } }), [email, id]); await L.sleep(1200); };
 const start = async (P, g) => { await P.evaluate((g) => { try { window.ScoreTracker.discardActive && window.ScoreTracker.discardActive(); } catch (_) {} try { window.discardGame && window.discardGame(); } catch (_) {}
-  window.showView('new'); window.quickStart(g); const have = [...document.querySelectorAll('#player-chips .player-chip')].map((c) => c.textContent);
-  for (const nm of ['Audrey', 'Kit']) { if (have.some((t) => t.includes(nm))) continue; const i = document.getElementById('new-player-name'); if (i) { i.value = nm; window.addPlayer(); } } window.scrollTo(0, 0); }, g); await L.sleep(650); };
+  window.showView('new'); window.quickStart(g);
+  const names = () => [...document.querySelectorAll('#player-chips .player-chip')].map((c) => c.textContent);
+  const add = (nm) => { if (names().some((t) => t.includes(nm))) return; const i = document.getElementById('new-player-name'); if (i) { i.value = nm; window.addPlayer(); } };
+  for (const nm of (g === 'backgammon' ? ['Audrey'] : ['Audrey', 'Kit'])) add(nm);
+  const max = g === 'backgammon' ? 2 : g === 'aeonsend' ? 4 : g === 'tickettoride' ? 5 : 99;
+  const boxes = () => [...document.querySelectorAll('#player-chips input[type=checkbox]')];
+  while (boxes().filter((b) => b.checked).length + (document.getElementById('chip-self') ? 1 : 0) > max) {
+    const extra = boxes().filter((b) => b.checked).pop(); if (!extra) break;
+    extra.checked = false; if (window.togglePlayer) window.togglePlayer(+extra.dataset.player, false); else extra.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  window.scrollTo(0, 0); }, g); await L.sleep(650);
+  if (g === 'aeonsend') {
+    for (let i = 0; i < 4; i++) { const card = P.locator('#ae-setup .ae-mcard:not([disabled])').first(); if (!(await card.count())) break; await card.click(); await L.sleep(140); }
+    const nem = P.locator('#ae-setup .ae-ncard[data-key="rageborne"]'); if (await nem.count()) { await nem.click(); await L.sleep(140); }
+  }
+};
 const toEnd = async (P) => { await P.evaluate(() => window.scrollTo(0, 1e7)); await L.sleep(400); }; // the end of the scroll: the button is always out there
 const tapChip = async (P) => { await toEnd(P); await P.click('#tt-fb-chip'); };
 const play = async (P) => { await P.evaluate(() => window.startGame()); await L.sleep(800); await P.evaluate(() => window.scrollTo(0, 0)); await L.sleep(250); };
@@ -58,12 +73,14 @@ function chipInfo() {
   const vis = c.checkVisibility({ checkVisibilityCSS: true }) && getComputedStyle(c).pointerEvents !== 'none'; const r = c.getBoundingClientRect(); const cs = getComputedStyle(c);
   const scr = c.dataset.screen; const a = scr === 'setup' ? document.getElementById('v21-sticky-cta') : document.querySelector('#v262-ctl .v262-ctl-in'); const ar = a ? a.getBoundingClientRect() : null;
   const lab = c.querySelector('.tt-fb-lab'), ic = c.querySelector('svg');
-  const rgb = (s) => { const m = s.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
+  const rgb = (s) => { if (/^#/.test(s)) { const n = parseInt(s.slice(1), 16); return { r: n >> 16 & 255, g: n >> 8 & 255, b: n & 255, a: 1 }; } const m = s.match(/[\d.]+/g).map(Number); return { r: m[0], g: m[1], b: m[2], a: m.length > 3 ? m[3] : 1 }; };
   const lum = (o) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(o.r) + 0.7152 * f(o.g) + 0.0722 * f(o.b); };
   const cr = (x, y) => { const A = lum(rgb(x)), B = lum(rgb(y)); return Math.round((Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05) * 100) / 100; };
   return { exists: true, vis, game: c.dataset.game, screen: scr, r: [r.left, r.top, r.width, r.height].map((v) => Math.round(v * 10) / 10), right: r.right, bottom: r.bottom, aRight: ar && ar.right, aTop: ar && ar.top,
     label: c.getAttribute('aria-label'), open: c.classList.contains('is-open'), labW: lab ? Math.round(lab.getBoundingClientRect().width) : 0, labTr: lab ? getComputedStyle(lab).transitionDuration : '',
     bg: cs.backgroundColor, ink: cs.color, icon: ic ? getComputedStyle(ic).color : '', crInk: cr(cs.color, cs.backgroundColor), crIcon: ic ? cr(getComputedStyle(ic).color, cs.backgroundColor) : 0,
+    page: ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor), border: cs.borderTopColor,
+    crPage: (() => { const table = ({ aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', nertz: '#0c1d36' }[c.dataset.game] || getComputedStyle(document.body).backgroundColor); return Math.max(cr(cs.backgroundColor, table), cr(cs.borderTopColor, table), ic ? cr(getComputedStyle(ic).color, table) : 0); })(),
     anim: cs.animationName, hscroll: document.documentElement.scrollWidth > innerWidth || document.body.scrollWidth > innerWidth };
 }
 // raw: every visible interactive element (not the chip, not inside it) whose rect intersects the chip by > 1px both ways, pinned or not
@@ -111,7 +128,7 @@ let server;
   for (const vp of VPS) {
     if (only && !only.includes(vp.n)) continue;
     const { ctx, P, errs } = await open(b, vp);
-    const bad = { vis: [], size: [], anchor: [], theme: [], hscroll: [], endHits: [], restScan: [], restHits: [], endScan: [], label: [] };
+    const bad = { vis: [], size: [], anchor: [], theme: [], table: [], hscroll: [], endHits: [], restScan: [], restHits: [], endScan: [], label: [] };
     
     for (const g of GAMES) {
       for (const scr of ['setup', 'score']) {
@@ -137,11 +154,12 @@ let server;
           if (st === 'expanded' && ci.labW < 40) bad.label.push(tag + ' expanded label w' + ci.labW);
           if (Math.abs(ci.right - ci.aRight) > 1 || Math.abs(ci.aTop - ci.bottom - 8) > 1) bad.anchor.push(`${tag} ${st} right ${ci.right}/${ci.aRight} gap ${Math.round((ci.aTop - ci.bottom) * 10) / 10}`);
           if (ci.crIcon < 3 || ci.crInk < 4.5) bad.theme.push(`${tag} icon ${ci.crIcon} ink ${ci.crInk}`);
+          if (['aeonsend', 'backgammon', 'tickettoride', 'nertz'].includes(g) && ci.crPage < 3) bad.table.push(`${tag} chip vs table ${ci.crPage} bg ${ci.bg} border ${ci.border} page ${ci.page}`);
           if (ci.hscroll) bad.hscroll.push(tag + ' ' + st);
           // scroll end: nothing at all under the button, strict (raw rects + overlapScan)
           const end = await P.evaluate(L.overlapScan, { atBottom: true }); const ec = end.pairs.concat(end.covered).filter((s) => s.includes('tt-fb-chip')); if (ec.length) bad.endScan.push(tag + ' ' + st + ': ' + ec.join('; '));
           const eh = await P.evaluate(chipHits); if (eh.length) bad.endHits.push(tag + ' ' + st + ': ' + eh.join(', '));
-          if (SHOTS && ['catan', 'carcassonne', 'hearts', 'flip7', 'spoons', 'nertz'].includes(g) && (vp.n === 'phone402' || ((vp.n === 'ipadP' || vp.n === 'desk') && st === 'collapsed'))) {
+          if (SHOTS && ['catan', 'carcassonne', 'hearts', 'flip7', 'spoons', 'nertz', 'aeonsend', 'backgammon', 'tickettoride'].includes(g) && (vp.n === 'phone402' || ((vp.n === 'ipadP' || vp.n === 'ipad768' || vp.n === 'desk') && st === 'collapsed'))) {
             await P.screenshot({ path: path.join(SHOTS, `chip_${vp.n}_${g}_${scr}_${st}_end.png`) });
             await P.evaluate(() => window.scrollTo(0, 0)); await L.sleep(300); if (st === 'expanded') { await P.evaluate(() => { window.TallyItV38Feedback._hint(true); window.TallyItV38Feedback.sync(); }); await L.sleep(320); }
             await P.screenshot({ path: path.join(SHOTS, `chip_${vp.n}_${g}_${scr}_${st}_top.png`) });
@@ -152,10 +170,11 @@ let server;
         if (!th.bg || !th.ic) bad.theme.push(`${tag} not the ${g} palette ${JSON.stringify(th)}`);
       }
     }
-    check(`${vp.n}: the button shows on all 11 games' Setup and score screens, keyed to the game`, bad.vis.length === 0, bad.vis);
+    check(`${vp.n}: the button shows on all 14 games' Setup and score screens, keyed to the game`, bad.vis.length === 0, bad.vis);
     check(`${vp.n}: 44x44 or larger, accessible name "Send feedback", collapsed = icon only (44 wide), expanded = icon + "Feedback"`, bad.size.length === 0 && bad.label.length === 0, bad.size.concat(bad.label));
     check(`${vp.n}: right edge flush with the dock tray / Ready bar, 8px above it`, bad.anchor.length === 0, bad.anchor);
     check(`${vp.n}: per-game palette (surface + accent from the game's Log-sheet tokens); icon >= 3:1, label >= 4.5:1`, bad.theme.length === 0, bad.theme);
+    check(`${vp.n}: dark tabletop chips (Aeon's End, Backgammon, Ticket to Ride, Nertz) stay >= 3:1 against the table`, bad.table.length === 0, bad.table);
     check(`${vp.n}: no sideways scroll on any Setup or score screen with the button`, bad.hscroll.length === 0, bad.hscroll);
     check(`${vp.n}: at rest at the top, expanded and collapsed: the button covers no control (raw rects); where one would sit under it, it has stepped aside (hidden, not tappable)`, bad.restScan.length === 0 && bad.restHits.length === 0, bad.restScan.concat(bad.restHits));
     check(`${vp.n}: at scroll end, expanded and collapsed: no interactive element intersects the button (raw rects) and overlapScan is clean`, bad.endHits.length === 0 && bad.endScan.length === 0, bad.endHits.concat(bad.endScan));
@@ -290,8 +309,8 @@ let server;
     await ctx.close();
   }
   // ---------- 6. the Admin inbox ----------
-  if (!only || only.includes('phone402') || only.includes('desk')) {
-    for (const vp of [VPS[0], VPS[4]]) {
+  if (!only || only.includes('phone402') || only.includes('ipad768') || only.includes('desk')) {
+    for (const vp of VPS.filter((v) => ['phone402', 'ipad768', 'desk'].includes(v.n))) {
       if (only && !only.includes(vp.n)) continue;
       const nonA = await open(b, vp, { admin: false });
       const na = await nonA.P.evaluate(() => { window.TallyItV38Feedback.refreshTile && window.TallyItV38Feedback.refreshTile(); return new Promise((r) => setTimeout(() => r({ tile: !!document.getElementById('tt-fbx-tile') && document.getElementById('tt-fbx-tile').checkVisibility(), calls: window.__v38calls.filter((c) => c.fn !== 'submit_game_feedback').map((c) => c.fn) }), 500)); });
@@ -414,6 +433,30 @@ let server;
     notes.push(`carcassonne pixels: top ${S.true.bh}px off vs on ${dTop.n} px differ (max ${dTop.max}/765); 0-650px ${dAbove.n} (max ${dAbove.max}); repaint noise on a v38-off page ${noise.n} (max ${noise.max})`);
     check('carcassonne: layout of the score screen above the button is identical with v38 off and on (every box, page height): its last row already clears the button, so no room is added', !S.false.live && S.true.live && S.false.box.sig === S.true.box.sig && S.false.box.docH === S.true.box.docH, { live: [S.false.live, S.true.live], n: [S.false.box.n, S.true.box.n], docH: [S.false.box.docH, S.true.box.docH] });
     check(`carcassonne: the top (status bar to 24px under the banner) and everything above the button are byte-identical, or differ only by Chrome's repaint noise (seen on a v38-off page: ${noise.n} px, max ${noise.max}/765)`, within(dTop) && within(dAbove), { dTop, dAbove, noise });
+  }
+  // Required v42 screenshots (exact artifact paths)
+  {
+    fs.mkdirSync('/opt/cursor/artifacts', { recursive: true });
+    const phone = VPS[0];
+    const a = await open(b, phone); await start(a.P, 'tickettoride'); await play(a.P); await toEnd(a.P); await L.sleep(300);
+    const shotChip = await a.P.evaluate(chipInfo);
+    check('artifact: iPhone Ticket to Ride score shows the Feedback button', shotChip.vis && shotChip.game === 'tickettoride', shotChip);
+    await a.P.screenshot({ path: '/opt/cursor/artifacts/v42-feedback-iphone.png' });
+    await tapChip(a.P); await L.sleep(450);
+    await a.P.screenshot({ path: '/opt/cursor/artifacts/v42-feedback-sheet-iphone.png' });
+    await a.ctx.close();
+    const ipad = VPS.find((v) => v.n === 'ipad768');
+    const ib = await open(b, ipad, { admin: true });
+    await ib.P.evaluate(() => { const now = Date.now(); window.__v38seed([{ id: 'shot1', game_key: 'tickettoride', rating: 5, message: 'Rail map contrast is good.', build: 'v42-feedback-2026-12-20', device: { ua: 'iPad', w: 768, h: 1024, dpr: 2, standalone: false, lang: 'en-US' }, game_id: null, status: 'new', admin_note: null, created_at: new Date(now - 3600e3).toISOString(), updated_at: new Date().toISOString(), user_id: 'u1', display_name: 'Audrey', is_test_account: false }]); });
+    await ib.P.evaluate(() => window.openAdminScreen && window.openAdminScreen()); await L.sleep(1200);
+    await ib.P.click('#tt-fbx-tile'); await L.sleep(700);
+    await ib.P.screenshot({ path: '/opt/cursor/artifacts/v42-feedback-inbox-ipad.png' });
+    await ib.ctx.close();
+    const desk = VPS.find((v) => v.n === 'desk');
+    const d = await open(b, desk, { admin: true });
+    await start(d.P, 'backgammon'); await play(d.P); await toEnd(d.P); await L.sleep(300);
+    await d.P.screenshot({ path: '/opt/cursor/artifacts/v42-feedback-desktop.png' });
+    await d.ctx.close();
   }
   await b.close(); server.close();
   console.log(results.join('\n')); if (notes.length) console.log('\nNOTES\n' + notes.join('\n'));

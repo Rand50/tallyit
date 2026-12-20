@@ -12,8 +12,6 @@
    Gating: nothing shows unless the user is signed in and submit_game_feedback exists (probe: an empty game key, which the server
    refuses during validation, before the rate limit). A missing function (PGRST202 / 42883) hides everything; probe again after 30 s.
    ADDING A GAME = one line in GAMES below (key = game.type). Without a line a game still gets the chip in the neutral app colours.
-     Aeon's End, when ui/aeonsend lands:
-     aeonsend: ["Aeon's End", '#1b1713', '#f3e9da', '#c9b9a2', '#5a4a38', '#241e18', '#ffb347', '#1d1206', CINZEL],
    UI only: no engine.js edit, no scoring math. Reads ScoreTracker.getState() / getSetup() and TallyItV26HistoryEngine.user(). */
 (function (global) {
   'use strict';
@@ -22,7 +20,8 @@
   // [name, surface, ink, muted, line, field, accent, accent ink, heading font] = the game's Log-sheet palette (v30_notes.css --ls-*).
   const SYS = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif";
   const SERIF = "Georgia, 'Times New Roman', serif";
-  const CINZEL = "'Cinzel', Georgia, serif"; // used by the Aeon's End line above
+  const CINZEL = "'Cinzel', Georgia, serif";
+  const PALATINO = "'Palatino Linotype', Palatino, Georgia, serif";
   const GAMES = {
     catan: ['Catan', '#f4e6c4', '#3b2814', '#6a4d2a', 'rgba(59,40,20,.22)', '#fffaf0', '#8a3418', '#fff4dc', SERIF],
     '7wonders': ['7 Wonders', '#f8f0df', '#382515', '#7a5e42', 'rgba(56,37,21,.18)', '#fffaf0', '#9e4822', '#fff7ea', SERIF],
@@ -34,10 +33,12 @@
     ohhell: ['Oh Hell', '#fcf9f3', '#1f1c18', '#555a53', 'rgba(62,77,68,.2)', '#ffffff', '#115539', '#ffffff', SERIF],
     qwirkle: ['Qwirkle', '#ffffff', '#0e1a3a', '#5b6480', 'rgba(14,26,58,.14)', '#ffffff', '#7b4fd6', '#ffffff', SYS],
     spoons: ['Spoons', '#fff9ee', '#4a2c14', '#7a5a3e', 'rgba(110,69,32,.2)', '#ffffff', '#b6322c', '#ffffff', SERIF],
+    aeonsend: ["Aeon's End", '#241e18', '#f3e9da', '#c9b9a2', '#c9b9a2', '#1b1713', '#ffc45c', '#1d1206', CINZEL],
+    backgammon: ['Backgammon', '#3b2216', '#f6ead4', '#d8c4a4', '#c4a15a', '#2a1810', '#c4a15a', '#2a1810', PALATINO],
+    tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
-  void CINZEL;
 
   // ---------------- pure helpers (Node tests: v3/tests/v38_feedback_tests.js) ----------------
   const MSG_MAX = 500, NOTE_MAX = 1000, HINT_MS = 4000, REPROBE_MS = 30000, KEY_RE = /^[a-z0-9_]{1,40}$/;

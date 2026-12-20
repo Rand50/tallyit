@@ -4,21 +4,30 @@ const assert = require('assert'); const fs = require('fs'); const path = require
 const F = require('../v38_feedback.js');
 let pass = 0, fail = 0; const pending = [];
 function t(name, fn) { pending.push([name, fn]); }
-const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'other'];
+const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'other'];
+const TABLES = { aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', nertz: '#0c1d36' };
 const lum = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); };
 const cr = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); };
 
-t('registry: all 11 games have a name and a full palette (surf, ink, muted, line, field, acc, accInk, head font)', () => {
+t('registry: all 14 games have a name and a full palette (surf, ink, muted, line, field, acc, accInk, head font)', () => {
   for (const g of GAMES) { const p = F.palette(g); assert.strictEqual(p.length, 9, g); assert.ok(F.gameName(g) && F.gameName(g) !== g, g); }
   assert.strictEqual(F.gameName('app'), 'TallyIt'); assert.strictEqual(F.gameName('catan'), 'Catan');
+  assert.strictEqual(F.gameName('aeonsend'), "Aeon's End"); assert.strictEqual(F.gameName('backgammon'), 'Backgammon'); assert.strictEqual(F.gameName('tickettoride'), 'Ticket to Ride');
 });
-t('registry: unknown keys (Aeon\'s End before its line lands) fall back to the neutral app palette, never crash', () => {
-  assert.deepStrictEqual(F.palette('aeonsend'), F.APP); assert.strictEqual(F.gameName('aeonsend'), 'aeonsend');
+t('registry: unknown keys fall back to the neutral app palette, never crash', () => {
+  assert.deepStrictEqual(F.palette('notagame'), F.APP); assert.strictEqual(F.gameName('notagame'), 'notagame');
 });
 t('theme: icon accent >= 3:1 and label ink >= 4.5:1 on the button surface, every game and the app', () => {
   for (const g of GAMES.concat(['app'])) { const p = F.palette(g); const surf = p[1];
     if (/^#/.test(p[6]) && /^#/.test(surf)) assert.ok(cr(p[6], surf) >= 3, g + ' icon ' + cr(p[6], surf).toFixed(2));
     if (/^#/.test(p[2]) && /^#/.test(surf)) assert.ok(cr(p[2], surf) >= 4.5, g + ' ink ' + cr(p[2], surf).toFixed(2)); }
+});
+t('theme: dark tabletop games keep a visible chip edge (border or accent >= 3:1 against the table)', () => {
+  for (const [g, table] of Object.entries(TABLES)) {
+    const p = F.palette(g); const edge = /^#/.test(p[4]) ? p[4] : p[6];
+    assert.ok(cr(edge, table) >= 3, g + ' edge ' + cr(edge, table).toFixed(2) + ' vs ' + table);
+    assert.ok(cr(p[6], table) >= 3, g + ' accent ' + cr(p[6], table).toFixed(2) + ' vs ' + table);
+  }
 });
 t('theme: chipVars / lsVars map the palette onto --fb-* and --ls-* tokens', () => {
   const c = F.chipVars('catan'), l = F.lsVars('catan'), p = F.palette('catan');

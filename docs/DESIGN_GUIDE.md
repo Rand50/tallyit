@@ -31,7 +31,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 - `window.TallyDockUndo.canUndo(gameKey)` returns a boolean. `undo(gameKey)` returns true and re-renders. An unknown key returns false.
 - `register(gameKey, { canUndo, undo })` is how a game plugs in. Each change dispatches the document event **`tally:undo-change`** with `detail: { game, canUndo }`.
-- `gameKey` is `game.type`: `catan`, `flip7`, `carcassonne`, `nertz`, `rummikub`, `7wonders`, `hearts`, `ohhell`, `qwirkle`, `spoons`, and `other` for Custom.
+- `gameKey` is `game.type`: `catan`, `flip7`, `carcassonne`, `nertz`, `rummikub`, `7wonders`, `hearts`, `ohhell`, `qwirkle`, `spoons`, `aeonsend`, `backgammon`, `tickettoride`, and `other` for Custom.
 
 ### 1.2 Bottom nav: one structure, skinned per game
 
@@ -133,7 +133,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - **App-wide entry:** "Send feedback" in the three-dot header menu on every tab (game key `app`).
 - **Sheet:** uses the option A Log-sheet look (`.v30-ls`, `--ls-*`). It has a title ("Feedback on Catan", or "Feedback on TallyIt" from the menu), an optional 1–5 star rating (tap the chosen star again to clear it), a message box with an "N characters left" counter (500 characters, an emoji counts as 1), and Send feedback / Cancel. The states are sending (`aria-busy`), sent, rate-limited (10 in 24 hours; it says when you can send again and keeps your text) and error (keeps your text, offers Try again). An unsent note is kept when you close the sheet.
 - **Admin inbox:** a Feedback tile on Admin Stats opens a full-height panel. It has a game filter (with counts and average rating), All / New / Read / Done tabs with counts, 20 notes per page with Show more, and a detail view with stars, message, From / Game / Sent / Build / Device, New / Mark read / Mark done, and a private note.
-- **Adding a game:** add one line to `GAMES` in `v3/v38_feedback.js` (`key: [name, surf, ink, muted, line, field, acc, accInk, headFont]`, copied from the game's `--ls-*` tokens). The Setup and score detection, padding and sheet need no other change. A game without a line still works with the neutral app palette.
+- **Adding a game:** add one line to `GAMES` in `v3/v38_feedback.js` (`key: [name, surf, ink, muted, line, field, acc, accInk, headFont]`, copied from the game's `--ls-*` tokens). The Setup and score detection, padding and sheet need no other change. A game without a line still works with the neutral app palette. Dark tabletops (Aeon's End Gravehold, Backgammon mahogany, Ticket to Ride midnight) use a brass or lantern border so the chip stays visible against the table.
 
 ---
 
