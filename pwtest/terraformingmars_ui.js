@@ -128,10 +128,13 @@ async function addPlayer(P, name) {
         const img = tile.querySelector('img').getBoundingClientRect();
         const steps = [...tile.querySelectorAll('.tm-step')].map((b) => b.getBoundingClientRect());
         const overlap = steps.some((s) => !(img.right <= s.left || img.left >= s.right || img.bottom <= s.top || img.top >= s.bottom));
-        return { field: tile.dataset.field, overlap, imgTop: img.top, stepTop: Math.min(...steps.map((s) => s.top)) };
+        const score = tile.querySelector('.tm-tile-score').getBoundingClientRect();
+        const scoreOverlap = !(img.right <= score.left + 1 || img.left >= score.right - 1 || img.bottom <= score.top + 1 || img.top >= score.bottom - 1);
+        const stepOverlap = steps.some((s) => !(img.right <= s.left + 1 || img.left >= s.right - 1 || img.bottom <= s.top + 1 || img.top >= s.bottom - 1));
+        return { field: tile.dataset.field, overlap: stepOverlap || scoreOverlap };
       });
     });
-    check(T('VP hex tokens sit above the -/+ buttons with no overlap'), tileFit.every((t) => !t.overlap && t.imgTop < t.stepTop), tileFit);
+    check(T('VP hex tokens have no overlap with -/+ or the score box'), tileFit.every((t) => !t.overlap), tileFit);
     const jumps = await P.evaluate(() => [...document.querySelectorAll('#tm-tr .tm-jump')].map((b) => b.textContent.trim()));
     check(T('TR jumps are only -5 and +5'), jumps.join(',') === '−5,+5' || jumps.join(',') === '-5,+5', jumps);
     await P.evaluate(() => window.scrollTo(0, 0));

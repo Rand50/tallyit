@@ -27,10 +27,27 @@
     if (!text) { m.hidden = true; m.textContent = ''; return; }
     m.hidden = false; m.textContent = text;
   }
+  var cubeSeq = 0;
+  var CUBE_FACE = {
+    red: { t: '#ff7a70', l: '#d23a32', r: '#8e221c', e: '#ffd0cb' },
+    blue: { t: '#7eb0ff', l: '#2f6fd0', r: '#1c4588', e: '#d6e6ff' },
+    green: { t: '#7ee09a', l: '#2f9a4a', r: '#1c6430', e: '#d4f5de' },
+    yellow: { t: '#ffe08a', l: '#e0b42a', r: '#9a7614', e: '#fff3c4' },
+    black: { t: '#6a6a70', l: '#2a2a2c', r: '#141416', e: '#c8c8cc' }
+  };
   function cube(color) {
+    var face = CUBE_FACE[color] || CUBE_FACE.black;
+    var id = 'tm-cube-' + (++cubeSeq);
     var el = doc.createElement('span');
     el.className = 'tm-cube is-' + color;
     el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg class="tm-cube-svg" viewBox="0 0 32 36" focusable="false">'
+      + '<polygon points="16,2 30,10 16,18 2,10" fill="' + face.t + '" stroke="' + face.e + '" stroke-width="0.8"/>'
+      + '<polygon points="2,10 16,18 16,34 2,26" fill="' + face.l + '" stroke="' + face.e + '" stroke-width="0.8"/>'
+      + '<polygon points="16,18 30,10 30,26 16,34" fill="' + face.r + '" stroke="' + face.e + '" stroke-width="0.8"/>'
+      + '<polyline points="16,2 30,10" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1"/>'
+      + '</svg>';
+    el.dataset.cube = id;
     return el;
   }
   function player() {
@@ -85,7 +102,7 @@
       btn.appendChild(lab);
       if (owner != null) {
         btn.appendChild(cube(s.players[owner].color));
-        var vp = doc.createElement('span'); vp.className = 'tm-ms-vp'; vp.textContent = '+5 VP';
+        var vp = doc.createElement('span'); vp.className = 'tm-ms-vp'; vp.textContent = '+5';
         btn.appendChild(vp);
         btn.setAttribute('aria-label', m.name + ' claimed by ' + s.players[owner].name);
       } else {
@@ -107,7 +124,7 @@
     if (!A.awardsEnabled(s)) { wrap.hidden = true; return; }
     wrap.hidden = false;
     var funded = A.fundedCount(s);
-    if (h) h.textContent = 'Awards (' + funded + '/3 funded)';
+    if (h) h.textContent = s.players.length === 2 ? 'Awards (5 / 0 VP)' : 'Awards (5 / 2 VP)';
     if (note) note.textContent = A.awardPayoutNote(s);
     list.textContent = '';
     A.mapOf(s).awards.forEach(function (a) {
@@ -128,11 +145,11 @@
         [['first', '1st (+5)'], ['second', '2nd (+2)']].forEach(function (pair) {
           if (pair[0] === 'second' && s.players.length < 3) return;
           var slot = doc.createElement('div');
-          slot.className = 'tm-aw-slot';
+          slot.className = 'tm-aw-slot is-' + pair[0];
           var lab = doc.createElement('button');
           lab.type = 'button';
           lab.className = 'tm-aw-slot-btn';
-          lab.textContent = pair[1];
+          lab.textContent = pair[0] === 'first' ? '1st · +5' : '2nd · +2';
           lab.addEventListener('click', function () {
             awardPick[a.id] = pair[0];
             apply(A.toggleAwardSeat(s, a.id, pair[0], selected));
@@ -234,8 +251,9 @@
           apply(r);
         });
       });
-      var art = tile.querySelector('.tm-tile-art');
-      if (art) art.addEventListener('click', function () { openEdit(field); });
+      tile.querySelectorAll('.tm-tile-art, .tm-tile-score').forEach(function (art) {
+        art.addEventListener('click', function () { openEdit(field); });
+      });
     });
     var trInp = $('tm-tr-input');
     if (trInp) trInp.addEventListener('change', function () { commitEdit('tr', trInp.value); $('tm-tr-edit').hidden = true; });

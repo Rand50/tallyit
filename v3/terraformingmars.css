@@ -1,19 +1,19 @@
 /* Terraforming Mars — Tharsis Tabletop Ledger. Every rule starts with body.theme-terraformingmars. */
 body.theme-terraformingmars {
   --tm-iron: #1a100c;
-  --tm-panel: #24160f;
-  --tm-recess: #140c09;
-  --tm-line: #f4efe6;
-  --tm-line-dim: rgba(244, 239, 230, 0.55);
+  --tm-bronze: #8a5a32;
+  --tm-bronze-hi: #d7b07a;
+  --tm-bronze-lo: #4a2c18;
+  --tm-steel: #c5ced6;
+  --tm-steel-lo: #6d7882;
+  --tm-slate: #10161d;
+  --tm-slate-2: #171e27;
   --tm-ink: #f7f1e6;
   --tm-muted: #d8c4a8;
   --tm-gold: #e0b15a;
-  --tm-cube-red: #d23a32;
-  --tm-cube-blue: #2f6fd0;
-  --tm-cube-green: #2f9a4a;
-  --tm-cube-yellow: #e0b42a;
-  --tm-cube-black: #2a2a2c;
   --tm-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --tm-chamfer: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  --tm-plate: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
   background-color: #120b08;
   color: var(--tm-ink);
   font-family: var(--tm-sans);
@@ -50,7 +50,7 @@ body.theme-terraformingmars #tm-shell {
   width: 100%;
   min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: calc(12px + var(--tt-sat-c, 12px)) 12px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 28px);
+  padding: calc(10px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 20px);
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -69,86 +69,112 @@ body.theme-terraformingmars .tm-backdrop {
 }
 body.theme-terraformingmars #tm-shell > :not(.tm-backdrop) { position: relative; z-index: 1; }
 
-body.theme-terraformingmars .tm-head { text-align: center; margin: 0 0 10px; }
+body.theme-terraformingmars .tm-head { text-align: center; margin: 0 0 8px; }
 body.theme-terraformingmars .tm-title {
   margin: 0;
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--tm-ink);
+  color: #fff8ee;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
   white-space: nowrap;
 }
 body.theme-terraformingmars .tm-title-dot { color: var(--tm-gold); }
 body.theme-terraformingmars .tm-map-label {
-  margin: 4px 0 0;
+  margin: 3px 0 0;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--tm-muted);
 }
 
+body.theme-terraformingmars .tm-standings-frame {
+  margin: 0 0 18px;
+  padding: 2px;
+  background: linear-gradient(180deg, #e8eef2 0%, #8b97a1 42%, #d5dee4 100%);
+  clip-path: var(--tm-chamfer);
+}
 body.theme-terraformingmars .tm-standings {
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 4px 8px;
   padding: 8px 8px 10px;
-  margin: 0 0 10px;
-  background: rgba(20, 12, 9, 0.88);
-  border: 1.5px solid var(--tm-line);
-  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.08), transparent 28%),
+    linear-gradient(180deg, #1a222b 0%, #0d1218 100%);
+  clip-path: var(--tm-chamfer);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -8px 14px rgba(0,0,0,0.35);
 }
 body.theme-terraformingmars .tm-seat {
-  flex: 1 1 0;
-  min-width: 72px;
-  min-height: 64px;
-  display: flex;
-  flex-direction: column;
+  flex: 1 1 96px;
+  min-width: 88px;
+  min-height: 52px;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "name name"
+    "cube vp";
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 6px 4px;
+  column-gap: 6px;
+  row-gap: 2px;
+  padding: 4px 4px;
   border: 0;
   background: transparent;
-  color: var(--tm-ink);
+  color: #f4f7fa;
   cursor: pointer;
 }
-body.theme-terraformingmars .tm-seat.is-pick { outline: 2px solid var(--tm-gold); outline-offset: 1px; }
-body.theme-terraformingmars .tm-seat.is-lead .tm-seat-vp { color: var(--tm-gold); }
+body.theme-terraformingmars .tm-seat.is-pick .tm-cube-svg { filter: drop-shadow(0 0 4px rgba(255, 214, 120, 0.95)); }
+body.theme-terraformingmars .tm-seat.is-lead .tm-seat-vp { color: #ffe7a8; }
 body.theme-terraformingmars .tm-seat-name {
+  grid-area: name;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 12px;
   font-weight: 700;
+  text-align: center;
 }
 body.theme-terraformingmars .tm-seat-vp {
-  font-size: 18px;
+  grid-area: vp;
+  font-size: 22px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
+  color: #ffffff;
 }
 body.theme-terraformingmars .tm-cube {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  flex: 0 0 22px;
-  border-radius: 4px;
-  box-shadow: inset 2px 2px 0 rgba(255,255,255,0.28), inset -2px -3px 0 rgba(0,0,0,0.35);
+  grid-area: cube;
+  display: inline-flex;
+  width: 28px;
+  height: 32px;
+  flex: 0 0 28px;
 }
-body.theme-terraformingmars .tm-cube.is-red { background: var(--tm-cube-red); }
-body.theme-terraformingmars .tm-cube.is-blue { background: var(--tm-cube-blue); }
-body.theme-terraformingmars .tm-cube.is-green { background: var(--tm-cube-green); }
-body.theme-terraformingmars .tm-cube.is-yellow { background: var(--tm-cube-yellow); }
-body.theme-terraformingmars .tm-cube.is-black { background: var(--tm-cube-black); border: 1px solid #6a6660; }
+body.theme-terraformingmars .tm-cube-svg { width: 28px; height: 32px; display: block; }
+body.theme-terraformingmars .tm-ms .tm-cube,
+body.theme-terraformingmars .tm-chip .tm-cube { width: 22px; height: 26px; flex-basis: 22px; }
+body.theme-terraformingmars .tm-ms .tm-cube-svg,
+body.theme-terraformingmars .tm-chip .tm-cube-svg { width: 22px; height: 26px; }
 
+body.theme-terraformingmars .tm-board-frame {
+  position: relative;
+  margin-top: 42px;
+  padding: 3px;
+  overflow: visible;
+  background: linear-gradient(180deg, #f0d2a2 0%, #a56a38 38%, #6a3d20 72%, #e0b57a 100%);
+}
 body.theme-terraformingmars .tm-board {
-  padding: 12px 10px 14px;
-  background: rgba(28, 16, 12, 0.9);
-  border: 1.5px solid var(--tm-line);
-  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  position: relative;
+  padding: 8px 8px 10px;
+  background:
+    linear-gradient(180deg, rgba(255, 214, 150, 0.12), transparent 18%),
+    linear-gradient(180deg, #6a4226 0%, #3d2416 46%, #2a1810 100%);
+  clip-path: polygon(14px 8px, calc(100% - 14px) 8px, 100% 22px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 22px);
+  box-shadow: inset 0 0 0 1px rgba(255, 220, 170, 0.28), inset 0 10px 18px rgba(0,0,0,0.28);
 }
 
 body.theme-terraformingmars .tm-tr {
@@ -159,8 +185,9 @@ body.theme-terraformingmars .tm-tr {
     "edit edit edit edit edit";
   align-items: center;
   justify-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
+  gap: 4px;
+  margin: -58px 4px 0;
+  padding: 0 4px 6px;
 }
 body.theme-terraformingmars .tm-tr .tm-jump[data-tr="-5"] { grid-area: jumpm; }
 body.theme-terraformingmars .tm-tr-minus { grid-area: minus; }
@@ -169,16 +196,17 @@ body.theme-terraformingmars .tm-tr .tm-jump[data-tr="5"] { grid-area: jumpp; }
 body.theme-terraformingmars .tm-globe {
   grid-area: globe;
   position: relative;
-  width: 112px;
-  height: 112px;
+  z-index: 2;
+  width: 118px;
+  height: 118px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-globe-art {
-  width: 112px;
-  height: 112px;
+  width: 118px;
+  height: 118px;
   object-fit: contain;
   display: block;
 }
@@ -189,94 +217,106 @@ body.theme-terraformingmars .tm-globe-val {
   right: 0;
   text-align: center;
   color: #fff8ee;
-  text-shadow: 0 1px 2px rgba(0,0,0,0.7);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.75);
   pointer-events: none;
 }
-body.theme-terraformingmars .tm-globe-kicker { top: 34px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
-body.theme-terraformingmars .tm-globe-val { top: 48px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+body.theme-terraformingmars .tm-globe-kicker { top: 36px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; }
+body.theme-terraformingmars .tm-globe-val { top: 50px; font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
 body.theme-terraformingmars .tm-jump,
 body.theme-terraformingmars .tm-step {
   min-width: 44px;
   min-height: 44px;
-  border: 1.5px solid var(--tm-line-dim);
-  background: #2a1a12;
-  color: var(--tm-ink);
+  padding: 0;
+  border: 0;
+  color: #f4efe6;
   font-size: 16px;
   font-weight: 700;
-  border-radius: 10px;
   cursor: pointer;
+  background:
+    linear-gradient(180deg, #5a3a24 0%, #2a1a12 55%, #1a100c 100%);
+  clip-path: var(--tm-plate);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.35), inset 0 -2px 0 rgba(0,0,0,0.45);
 }
-body.theme-terraformingmars .tm-jump { min-width: 48px; font-size: 14px; }
+body.theme-terraformingmars .tm-jump { font-size: 13px; }
 
 body.theme-terraformingmars .tm-strip {
-  margin: 0 0 10px;
-  padding: 8px;
-  background: rgba(12, 8, 6, 0.72);
-  border: 1px solid var(--tm-line-dim);
+  margin: 0 0 8px;
+  padding: 7px 7px 8px;
+  background: linear-gradient(180deg, #151c24 0%, #0d1218 100%);
+  clip-path: var(--tm-plate);
+  box-shadow: inset 0 0 0 1px #3a4652, inset 0 8px 12px rgba(0,0,0,0.35);
 }
 body.theme-terraformingmars .tm-strip[hidden] { display: none; }
 body.theme-terraformingmars .tm-strip-h {
-  margin: 0 0 8px;
-  font-size: 14px;
+  margin: 0 0 6px;
+  font-size: 13px;
   font-weight: 700;
   text-align: center;
-  color: var(--tm-ink);
+  color: #e8eef2;
 }
 body.theme-terraformingmars .tm-ms-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
-  justify-content: center;
 }
+body.theme-terraformingmars .tm-ms:nth-child(4),
+body.theme-terraformingmars .tm-ms:nth-child(5) { grid-column: span 1; }
 body.theme-terraformingmars .tm-ms {
   min-height: 44px;
-  padding: 0 10px;
+  padding: 4px 5px;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  border: 1px solid var(--tm-line-dim);
-  background: #cfc8bc;
-  color: #1c140e;
-  font-size: 12px;
+  justify-content: center;
+  gap: 3px;
+  border: 0;
+  background: linear-gradient(180deg, #f2f5f7 0%, #c5ced6 48%, #9aa6b0 100%);
+  color: #1a2228;
+  font-size: 11px;
   font-weight: 700;
-  border-radius: 8px;
+  clip-path: var(--tm-plate);
+  box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 0 #6d7882;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-ms.is-lock { opacity: 0.42; }
-body.theme-terraformingmars .tm-ms-vp { color: #5a3a12; font-weight: 700; }
+body.theme-terraformingmars .tm-ms-vp { color: #3d2a10; font-weight: 700; font-size: 12px; }
+
 body.theme-terraformingmars .tm-aw-note {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   font-size: 12px;
-  color: var(--tm-muted);
+  color: #b7c2cb;
   text-align: center;
 }
 body.theme-terraformingmars .tm-aw {
   display: grid;
-  grid-template-columns: minmax(72px, 0.9fr) minmax(0, 1.4fr);
-  gap: 6px 8px;
+  grid-template-columns: minmax(78px, 0.8fr) minmax(0, 1.4fr);
+  gap: 2px 6px;
   align-items: center;
-  padding: 4px 0;
-  border-top: 1px solid rgba(244, 239, 230, 0.12);
+  min-height: 44px;
+  padding: 0;
+  border-top: 1px solid rgba(90, 108, 122, 0.35);
 }
 body.theme-terraformingmars .tm-aw:first-child { border-top: 0; }
 body.theme-terraformingmars .tm-aw-name {
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 2px 0 8px;
   border: 0;
   background: transparent;
-  color: var(--tm-ink);
-  font-size: 14px;
+  color: #e8eef2;
+  font-size: 13px;
   font-weight: 700;
   text-align: left;
   cursor: pointer;
 }
+body.theme-terraformingmars .tm-aw-name::before { content: "• "; color: #9aa8b3; }
 body.theme-terraformingmars .tm-aw.is-lock .tm-aw-name { opacity: 0.42; }
 body.theme-terraformingmars .tm-aw-places {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 body.theme-terraformingmars .tm-aw-slot {
   display: flex;
@@ -287,15 +327,23 @@ body.theme-terraformingmars .tm-aw-slot {
 }
 body.theme-terraformingmars .tm-aw-slot-btn {
   min-height: 44px;
-  min-width: 64px;
+  min-width: 72px;
   padding: 0 8px;
-  border: 1px solid #8a6230;
-  background: #3a2814;
-  color: var(--tm-gold);
+  border: 0;
   font-size: 12px;
   font-weight: 700;
-  border-radius: 8px;
   cursor: pointer;
+  clip-path: var(--tm-plate);
+}
+body.theme-terraformingmars .tm-aw-slot.is-first .tm-aw-slot-btn {
+  background: linear-gradient(180deg, #f0c56a 0%, #c48a2a 100%);
+  color: #2a1a08;
+  box-shadow: inset 0 1px 0 #ffe7a8, inset 0 -2px 0 #8a5a14;
+}
+body.theme-terraformingmars .tm-aw-slot.is-second .tm-aw-slot-btn {
+  background: linear-gradient(180deg, #c9844a 0%, #8a4e24 100%);
+  color: #fff4e4;
+  box-shadow: inset 0 1px 0 #e8b888, inset 0 -2px 0 #5a3014;
 }
 body.theme-terraformingmars .tm-aw-chips { display: flex; gap: 0; flex-wrap: wrap; justify-content: flex-end; }
 body.theme-terraformingmars .tm-chip {
@@ -305,74 +353,76 @@ body.theme-terraformingmars .tm-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid transparent;
+  border: 0;
   background: transparent;
   cursor: pointer;
 }
-body.theme-terraformingmars .tm-chip.is-on { border-color: var(--tm-gold); }
+body.theme-terraformingmars .tm-chip.is-on .tm-cube-svg { filter: drop-shadow(0 0 3px rgba(255, 214, 120, 0.95)); }
 
 body.theme-terraformingmars .tm-tiles {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: 6px;
 }
 body.theme-terraformingmars .tm-tile {
+  padding: 2px;
+  min-width: 0;
+  background: linear-gradient(180deg, #e0b57a 0%, #8a5a32 50%, #c49258 100%);
+  clip-path: var(--tm-plate);
+}
+body.theme-terraformingmars .tm-tile-row {
   display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "art"
-    "steps"
-    "lab";
+  grid-template-columns: 44px 44px 44px 44px;
   align-items: center;
-  justify-items: center;
-  gap: 8px;
-  padding: 10px 8px 8px;
-  background: #2a1a12;
-  border: 2px solid #3a2418;
-  border-radius: 12px;
+  justify-content: space-between;
+  gap: 1px;
+  padding: 6px 2px 2px;
+  background: linear-gradient(180deg, #5a3822 0%, #3a2416 100%);
+  clip-path: var(--tm-plate);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 150, 0.22);
 }
 body.theme-terraformingmars .tm-tile-art {
-  grid-area: art;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 56px;
-  width: 100%;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 body.theme-terraformingmars .tm-tile-art img {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   object-fit: contain;
   display: block;
-  flex: 0 0 48px;
+  margin: 0 auto;
 }
-body.theme-terraformingmars .tm-tile-steps {
-  grid-area: steps;
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  width: 100%;
+body.theme-terraformingmars .tm-tile-score {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 1px;
+  border: 0;
+  background: linear-gradient(180deg, #0b1016 0%, #171e27 100%);
+  clip-path: var(--tm-plate);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.55);
+  cursor: pointer;
 }
 body.theme-terraformingmars .tm-tile-val {
-  min-width: 28px;
-  font-size: 22px;
+  display: block;
+  font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  color: var(--tm-ink);
-  text-align: left;
+  color: #ffffff;
+  text-align: center;
+  line-height: 44px;
 }
 body.theme-terraformingmars .tm-tile-lab {
-  grid-area: lab;
-  margin: 2px 0 0;
+  margin: 0;
+  padding: 3px 4px 6px;
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-  color: var(--tm-muted);
+  color: #f0e2cc;
+  background: linear-gradient(180deg, #3a2416 0%, #2a1810 100%);
 }
 
 body.theme-terraformingmars .tm-edit {
@@ -391,8 +441,8 @@ body.theme-terraformingmars .tm-edit input {
   flex: 1;
   min-height: 44px;
   padding: 0 10px;
-  border: 1.5px solid var(--tm-line-dim);
-  background: #140c09;
+  border: 1px solid #8a97a1;
+  background: #0d1218;
   color: var(--tm-ink);
   font-size: 16px;
   font-weight: 700;
@@ -405,8 +455,8 @@ body.theme-terraformingmars .tm-msg {
   text-align: center;
 }
 
-body.theme-terraformingmars #v262-ctl { --v262-surf: #1c120e; --v262-fg: #f7f1e6; --v262-frame: #d8c4a8; --v262-acc: #c45a28; --v262-acc-ink: #fff6ea; --v262-danger: #e8a090; }
-body.theme-terraformingmars .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt-nav-line: #8a6230; --tt-nav-dot: #e0b15a; --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+body.theme-terraformingmars #v262-ctl { --v262-surf: #141a20; --v262-fg: #f7f1e6; --v262-frame: #c5ced6; --v262-acc: #c45a28; --v262-acc-ink: #fff6ea; --v262-danger: #e8a090; }
+body.theme-terraformingmars .bottom-nav { --tt-nav-bg: #0d1218; --tt-nav-fg: #e8d8c0; --tt-nav-line: #8a97a1; --tt-nav-dot: #e0b15a; --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 body.theme-terraformingmars .tt-dlg-card { --tt-dlg-acc: #c45a28; --tt-dlg-acc-ink: #fff6ea; }
 body.theme-terraformingmars #tm-shell button:focus-visible,
 body.theme-terraformingmars #tm-shell input:focus-visible { outline: 2px solid var(--tm-gold); outline-offset: 2px; }
