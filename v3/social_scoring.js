@@ -37,6 +37,7 @@
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
     aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
     backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
+    tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

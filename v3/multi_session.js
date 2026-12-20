@@ -45,6 +45,8 @@
     qwirkle:     'Qwirkle',
     spoons:      'Spoons',
     aeonsend:    "Aeon's End",
+    backgammon:  'Backgammon',
+    tickettoride:'Ticket to Ride',
     other:       'Custom'
   };
 

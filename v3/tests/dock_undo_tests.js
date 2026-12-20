@@ -106,12 +106,20 @@ require(path.join(ROOT, 'ohhell_scoring.js'));
 require(path.join(ROOT, 'qwirkle_scoring.js'));
 require(path.join(ROOT, 'spoons_scoring.js'));
 require(path.join(ROOT, 'backgammon_scoring.js'));
+require(path.join(ROOT, 'tickettoride_scoring.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length !== 2) return { ok: false, error: 'Backgammon 1 vs 1 needs exactly 2 players.' };
+    return { ok: true, mode: 'solo', sides: list };
+  }
+};
+global.TicketToRideSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 5) return { ok: false, error: 'Ticket to Ride needs 2 to 5 players.' };
     return { ok: true, mode: 'solo', sides: list };
   }
 };
@@ -427,9 +435,18 @@ t('aeonsend start uses setup picks and refuses a missing table', () => {
   assert.strictEqual(game.phase, 'turn');
 });
 
+t('tickettoride: one claimed route undoes to the opening ledger', () => {
+  roundTrip('tickettoride', () => {
+    const game = g();
+    const r = global.TallyItTicketToRide.claimRoute(game.ttr, 0, 3);
+    assert.ok(r && r.ok, r && r.error);
+    global.TicketToRideEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

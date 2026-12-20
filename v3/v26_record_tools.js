@@ -32,12 +32,14 @@
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
     aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
     backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
+    tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
     oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
     'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
-    backgammon: 'backgammon' };
+    backgammon: 'backgammon',
+    tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -70,7 +72,7 @@
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon' || gameKeyOf(rec) === 'tickettoride') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }
@@ -553,6 +555,14 @@
 
   function roundLabel(gk, r, k, rec) {
     const names = (rec.players || []).map((p) => playerName(rec, p));
+    if (gk === 'tickettoride' && r.detail) {
+      const d = r.detail;
+      const who = d.who ? ' (' + d.who + ')' : '';
+      if (d.kind === 'route') return 'Route ' + d.length + who + ' · +' + d.points;
+      if (d.kind === 'ticket') return (d.completed ? 'Ticket completed' : 'Ticket failed') + who + ' · ' + (d.points > 0 ? '+' : '') + d.points;
+      if (d.kind === 'stations') return 'Stations ' + d.unused + who + ' · +' + d.points;
+      if (d.kind === 'bonus') return (d.bonus === 'globetrotter' ? 'Globetrotter' : 'Longest Route') + who + (d.on ? ' · +' + d.points : ' · removed');
+    }
     if (gk === 'backgammon' && r.detail) {
       const d = r.detail;
       const kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';

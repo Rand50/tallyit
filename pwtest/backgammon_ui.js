@@ -36,7 +36,7 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       const r = im && im.getBoundingClientRect();
       return { n: cards.length, names: cards.map((x) => x.querySelector('.overlay').textContent.trim()), ok: !!(im && im.complete && im.naturalWidth > 0), src: im && im.getAttribute('src'), fit: im && getComputedStyle(im).objectFit, w: r && r.width, h: r && r.height, emb };
     });
-    check(T('Play shows 13 tiles including Backgammon A-Z'), tile.n === 13 && tile.names.includes('Backgammon'), tile.names);
+    check(T('Play shows 14 tiles including Backgammon A-Z'), tile.n === 14 && tile.names.includes('Backgammon'), tile.names);
     check(T('Backgammon tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/backgammon.svg' && tile.fit === 'cover', tile);
     const ratio = tile.emb && tile.w ? Math.min(tile.emb.w / tile.w, tile.emb.h / tile.h) : 0;
     check(T(`tile sharpness ${ratio.toFixed(2)}x >= 3.0`), vp.n !== 'phone402' || ratio >= 3, { ratio, tile });

@@ -40,6 +40,7 @@ body.theme-backgammon #qw-shell,
 body.theme-backgammon #sp-shell,
 body.theme-backgammon #ae-board,
 body.theme-backgammon #ae-shell,
+body.theme-backgammon #ttr-shell,
 body.theme-backgammon #dice-open-btn { display: none !important; }
 
 body.theme-backgammon #view-active {

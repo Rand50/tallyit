@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v40.1-backgammon-parlor-2026-12-20">
+<meta name="score-tracker-build" content="v41-tickettoride-2026-12-20">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -181,6 +181,8 @@ body.theme-catan .app-header { display: none; }
 #sp-shell { display: none; }
 /* Backgammon Mahogany & Brass Parlor: only shown with body.theme-backgammon */
 #bg-shell { display: none; }
+/* Ticket to Ride Golden Age Railway Ledger: only shown with body.theme-tickettoride */
+#ttr-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -267,7 +269,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -371,11 +373,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -383,7 +385,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -394,13 +396,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -633,7 +635,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -647,7 +649,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -664,7 +666,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -672,16 +674,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -8041,6 +8043,7 @@ body.theme-backgammon #qw-shell,
 body.theme-backgammon #sp-shell,
 body.theme-backgammon #ae-board,
 body.theme-backgammon #ae-shell,
+body.theme-backgammon #ttr-shell,
 body.theme-backgammon #dice-open-btn { display: none !important; }
 
 body.theme-backgammon #view-active {
@@ -8479,6 +8482,572 @@ body.theme-backgammon #v262-ctl { --v262-surf: #2a1810; --v262-fg: #f6ead4; --v2
 body.theme-backgammon .bottom-nav { --tt-nav-bg: #1a0e0a; --tt-nav-fg: #d8c4a4; --tt-nav-line: #8d6a2e; --tt-nav-dot: #c4a15a; --tt-nav-font: "Palatino Linotype", Palatino, Georgia, serif; }
 body.theme-backgammon .tt-dlg-card { --tt-dlg-acc: #c4a15a; --tt-dlg-acc-ink: #2a1810; }
 body.theme-backgammon #bg-shell button:focus-visible { outline: 2px solid var(--bg-brass); outline-offset: 2px; }
+
+</style>
+
+<!-- ===================== TICKET TO RIDE (Golden Age Railway Ledger; strictly scoped to body.theme-tickettoride) ===================== -->
+<style id="tickettoride-theme">
+
+body.theme-tickettoride {
+  --ttr-wood: #1a100c;
+  --ttr-wood-2: #2a1810;
+  --ttr-walnut: #24160f;
+  --ttr-ivory: #f3e6c8;
+  --ttr-ivory-2: #e7d3a4;
+  --ttr-gold: #d4b06a;
+  --ttr-brass: #c4a15a;
+  --ttr-brass-2: #8d6a2e;
+  --ttr-ink: #f6ead4;
+  --ttr-ink-soft: #d8c4a4;
+  --ttr-crimson: #6B1E1B;
+  --ttr-navy: #15365E;
+  --ttr-emerald: #1E4C2E;
+  --ttr-ochre: #9B7924;
+  --ttr-charcoal: #2B2A28;
+  --ttr-ok: #2f7a45;
+  --ttr-fail: #8B1E24;
+  --ttr-serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --ttr-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: #120b08;
+  background-image: linear-gradient(180deg, #1c120c 0%, #120b08 100%);
+  color: var(--ttr-ink);
+  font-family: var(--ttr-sans);
+  overflow-x: hidden;
+}
+body.theme-tickettoride .app-header,
+body.theme-tickettoride #generic-board,
+body.theme-tickettoride #catan-board,
+body.theme-tickettoride #flip7-board,
+body.theme-tickettoride #carc-board,
+body.theme-tickettoride #nz-shell,
+body.theme-tickettoride #rk-shell,
+body.theme-tickettoride #sw-shell,
+body.theme-tickettoride #ht-shell,
+body.theme-tickettoride #oh-shell,
+body.theme-tickettoride #qw-shell,
+body.theme-tickettoride #sp-shell,
+body.theme-tickettoride #bg-shell,
+body.theme-tickettoride #ae-board,
+body.theme-tickettoride #ae-shell,
+body.theme-tickettoride #dice-open-btn { display: none !important; }
+
+body.theme-tickettoride #view-active {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+}
+body.theme-tickettoride #ttr-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  margin: 0 auto;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + 8px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #1a100c;
+}
+body.theme-tickettoride #ttr-shell *,
+body.theme-tickettoride #ttr-shell *::before,
+body.theme-tickettoride #ttr-shell *::after { box-sizing: border-box; }
+body.theme-tickettoride .ttr-table-art {
+  position: absolute;
+  top: calc(48px + var(--tt-sat-c, 12px));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  object-position: top center;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-tickettoride #ttr-shell > :not(.ttr-table-art) { position: relative; z-index: 1; }
+body.theme-tickettoride .ttr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+body.theme-tickettoride .ttr-ico,
+body.theme-tickettoride .ttr-ticket-ico {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.theme-tickettoride .ttr-ticket-ico { width: 16px; height: 16px; color: var(--ttr-gold); }
+
+body.theme-tickettoride .ttr-topbar {
+  width: 100%;
+  padding: calc(6px + var(--tt-sat-c, 12px)) 10px 4px;
+  background: #140c08;
+}
+body.theme-tickettoride .ttr-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+body.theme-tickettoride .ttr-match {
+  margin: 0;
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--ttr-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ttr-gold);
+}
+body.theme-tickettoride .ttr-top-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: var(--ttr-gold);
+  font-family: var(--ttr-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-tickettoride .ttr-top-btn-end { color: #f0c9a0; }
+
+body.theme-tickettoride .ttr-board {
+  display: flex;
+  flex-direction: column;
+  margin: 0 8px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+}
+body.theme-tickettoride .ttr-map-window {
+  height: clamp(124px, 31vw, 200px);
+  pointer-events: none;
+}
+body.theme-tickettoride .ttr-final {
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  text-align: center;
+  background: rgba(107, 30, 27, 0.88);
+  border: 1px solid var(--ttr-brass);
+  color: var(--ttr-ivory);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+body.theme-tickettoride .ttr-final[hidden],
+body.theme-tickettoride .ttr-msg[hidden],
+body.theme-tickettoride .ttr-stations[hidden],
+body.theme-tickettoride .ttr-seal[hidden],
+body.theme-tickettoride .ttr-log-list[hidden],
+body.theme-tickettoride .ttr-sheet[hidden] { display: none; }
+
+body.theme-tickettoride .ttr-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: -18px;
+}
+body.theme-tickettoride .ttr-cards[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body.theme-tickettoride .ttr-cards[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+body.theme-tickettoride .ttr-cards[data-count="5"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+body.theme-tickettoride .ttr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 4px 5px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: var(--ttr-crimson);
+  color: var(--ttr-ivory);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 rgba(255, 226, 170, 0.18), 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+body.theme-tickettoride .ttr-card.is-red { background: linear-gradient(180deg, #7a2824 0%, #6B1E1B 100%); }
+body.theme-tickettoride .ttr-card.is-blue { background: linear-gradient(180deg, #1d4574 0%, #15365E 100%); }
+body.theme-tickettoride .ttr-card.is-green { background: linear-gradient(180deg, #27643c 0%, #1E4C2E 100%); }
+body.theme-tickettoride .ttr-card.is-yellow { background: linear-gradient(180deg, #b08c2e 0%, #9B7924 100%); }
+body.theme-tickettoride .ttr-card.is-black { background: linear-gradient(180deg, #3a3936 0%, #2B2A28 100%); }
+body.theme-tickettoride .ttr-card.is-pick {
+  box-shadow: 0 0 0 2px #f0d48a, 0 0 16px rgba(232, 196, 110, 0.7), inset 0 1px 0 rgba(255, 226, 170, 0.22);
+}
+body.theme-tickettoride .ttr-card-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ttr-serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ttr-ivory);
+}
+body.theme-tickettoride .ttr-card-mates {
+  display: block;
+  max-width: 100%;
+  padding: 1px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ttr-ivory-2);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+body.theme-tickettoride .ttr-card-score {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--ttr-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ttr-ivory);
+}
+body.theme-tickettoride .ttr-card-pts,
+body.theme-tickettoride .ttr-card-trains {
+  display: block;
+  font-family: var(--ttr-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--ttr-ivory-2);
+}
+body.theme-tickettoride .ttr-train {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin-top: 3px;
+  color: #f0b0a4;
+}
+body.theme-tickettoride .ttr-card.is-red .ttr-train { color: #f0b0a4; }
+body.theme-tickettoride .ttr-card.is-blue .ttr-train { color: #b7d0f0; }
+body.theme-tickettoride .ttr-card.is-green .ttr-train { color: #b7e0c4; }
+body.theme-tickettoride .ttr-card.is-yellow .ttr-train { color: #f3e0a0; }
+body.theme-tickettoride .ttr-card.is-black .ttr-train { color: #d8d4cc; }
+body.theme-tickettoride .ttr-train svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+body.theme-tickettoride .ttr-sec-h {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--ttr-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ttr-gold);
+}
+body.theme-tickettoride .ttr-claim {
+  margin-top: 8px;
+  padding: 8px 8px 8px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 10px;
+  background: rgba(22, 13, 9, 0.78);
+  box-shadow: inset 0 0 0 1px rgba(196, 161, 90, 0.18), 0 6px 14px rgba(0, 0, 0, 0.28);
+}
+body.theme-tickettoride .ttr-claim .ttr-sec-h {
+  width: fit-content;
+  margin: 0 auto 8px;
+  padding: 3px 16px;
+  border: 1px solid var(--ttr-brass);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #3a2818 0%, #24160f 100%);
+}
+body.theme-tickettoride .ttr-routes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+body.theme-tickettoride .ttr-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1.5px solid var(--ttr-brass-2);
+  border-radius: 8px;
+  background: linear-gradient(180deg, #2c1b12 0%, #1b100b 100%);
+  color: var(--ttr-gold);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 rgba(232, 206, 150, 0.12);
+}
+body.theme-tickettoride .ttr-track {
+  display: block;
+  width: 34px;
+  height: 22px;
+  flex: 0 0 34px;
+  color: #e0c070;
+  filter: drop-shadow(0 0 3px rgba(224, 192, 112, 0.55));
+}
+body.theme-tickettoride .ttr-track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+body.theme-tickettoride .ttr-track svg circle { fill: currentColor; stroke: none; }
+body.theme-tickettoride .ttr-route-copy { min-width: 0; text-align: left; }
+body.theme-tickettoride .ttr-route-len {
+  display: block;
+  font-family: var(--ttr-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ttr-gold);
+}
+body.theme-tickettoride .ttr-route-pts {
+  display: block;
+  font-family: var(--ttr-serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: #e7d3a4;
+}
+
+body.theme-tickettoride .ttr-stations {
+  margin-top: 6px;
+  padding: 6px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: rgba(22, 13, 9, 0.78);
+}
+body.theme-tickettoride .ttr-stations .ttr-sec-h { margin-bottom: 6px; }
+body.theme-tickettoride .ttr-station-row { display: flex; justify-content: center; gap: 6px; }
+body.theme-tickettoride .ttr-station {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: #24160f;
+  color: var(--ttr-gold);
+  font-family: var(--ttr-serif);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-tickettoride .ttr-station.is-on { background: #3a2818; color: var(--ttr-ivory); box-shadow: 0 0 0 2px #f0d48a; }
+
+body.theme-tickettoride .ttr-foot {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(92px, 0.78fr);
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+body.theme-tickettoride .ttr-tickets {
+  position: relative;
+  padding: 8px 10px 8px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 10px;
+  background: rgba(22, 13, 9, 0.8);
+  box-shadow: inset 0 0 0 1px rgba(196, 161, 90, 0.16);
+}
+body.theme-tickettoride .ttr-tickets .ttr-sec-h {
+  justify-content: flex-start;
+  margin: 0 0 6px;
+}
+body.theme-tickettoride .ttr-ticket-actions { display: flex; flex-direction: column; gap: 4px; }
+body.theme-tickettoride .ttr-ticket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--ttr-ivory);
+  font-family: var(--ttr-serif);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-tickettoride .ttr-ticket-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  font-size: 16px;
+  line-height: 1;
+  color: #f7edd4;
+}
+body.theme-tickettoride .ttr-ticket-btn.is-ok .ttr-ticket-mark { background: var(--ttr-ok); }
+body.theme-tickettoride .ttr-ticket-btn.is-fail .ttr-ticket-mark { background: var(--ttr-fail); }
+
+body.theme-tickettoride .ttr-bonus {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+body.theme-tickettoride .ttr-seal {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-tickettoride .ttr-seal-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.92) 66%, transparent 78%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 56%, rgba(0, 0, 0, 0.92) 66%, transparent 78%);
+}
+body.theme-tickettoride .ttr-seal-copy {
+  position: absolute;
+  inset: 24% 16% 22%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #f0d48a;
+  text-align: center;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgba(60, 16, 12, 0.7), 0 0 8px rgba(80, 20, 16, 0.45);
+}
+body.theme-tickettoride .ttr-seal-kicker {
+  font-family: var(--ttr-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+body.theme-tickettoride .ttr-seal-pts {
+  font-family: var(--ttr-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+body.theme-tickettoride .ttr-seal.is-on {
+  box-shadow: 0 0 0 2px #f0d48a, 0 0 14px rgba(232, 196, 110, 0.7);
+}
+
+body.theme-tickettoride .ttr-msg { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #f0c9a0; }
+body.theme-tickettoride .ttr-log { margin: 4px 8px 0; }
+body.theme-tickettoride .ttr-log-toggle {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--ttr-brass-2);
+  border-radius: 8px;
+  background: rgba(22, 13, 9, 0.72);
+  color: var(--ttr-gold);
+  font-family: var(--ttr-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+body.theme-tickettoride .ttr-log-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px 8px 6px;
+  max-height: 88px;
+  overflow: auto;
+  background: rgba(22, 13, 9, 0.86);
+  border: 1px solid var(--ttr-brass-2);
+  border-top: 0;
+  color: var(--ttr-ivory);
+}
+body.theme-tickettoride .ttr-log-list li { padding: 4px 0; border-top: 1px solid rgba(196, 161, 90, 0.2); font-size: 13px; }
+body.theme-tickettoride .ttr-log-list li:first-child { border-top: 0; }
+body.theme-tickettoride .ttr-log-empty { color: var(--ttr-ink-soft); }
+
+body.theme-tickettoride .ttr-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px 12px calc(var(--tt-sab, 0px) + 12px);
+  background: rgba(12, 8, 6, 0.62);
+}
+body.theme-tickettoride .ttr-sheet-card {
+  width: min(100%, 420px);
+  padding: 14px 12px 12px;
+  background: #24160f;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 12px;
+  color: var(--ttr-ivory);
+}
+body.theme-tickettoride .ttr-sheet-h {
+  margin: 0 0 8px;
+  text-align: center;
+  font-family: var(--ttr-serif);
+  font-size: 16px;
+  color: var(--ttr-gold);
+}
+body.theme-tickettoride .ttr-ticket-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+body.theme-tickettoride .ttr-chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: #1b100b;
+  color: var(--ttr-gold);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-tickettoride .ttr-chip.is-on { background: #3a2818; color: var(--ttr-ivory); box-shadow: 0 0 0 2px #f0d48a; }
+body.theme-tickettoride .ttr-custom-lab { display: block; margin: 8px 0 4px; font-size: 12px; font-weight: 700; color: var(--ttr-ink-soft); }
+body.theme-tickettoride .ttr-custom {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: #1b100b;
+  color: var(--ttr-ivory);
+  font-size: 16px;
+}
+body.theme-tickettoride .ttr-sheet-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 8px; margin-top: 10px; }
+body.theme-tickettoride .ttr-sheet-btn {
+  min-height: 44px;
+  border: 1.5px solid var(--ttr-brass);
+  border-radius: 8px;
+  background: #1b100b;
+  color: var(--ttr-gold);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-tickettoride .ttr-sheet-btn.is-go { background: #6B1E1B; border-color: #8d6a2e; color: var(--ttr-ivory); }
+
+body.theme-tickettoride #v262-ctl { --v262-surf: #24160f; --v262-fg: #f3e6c8; --v262-frame: #c4a15a; --v262-acc: #c4a15a; --v262-acc-ink: #24160f; --v262-danger: #e8a090; }
+body.theme-tickettoride .bottom-nav { --tt-nav-bg: #140c08; --tt-nav-fg: #d8c4a4; --tt-nav-line: #8d6a2e; --tt-nav-dot: #c4a15a; --tt-nav-font: "Palatino Linotype", Palatino, Georgia, serif; }
+body.theme-tickettoride .tt-dlg-card { --tt-dlg-acc: #c4a15a; --tt-dlg-acc-ink: #24160f; }
+body.theme-tickettoride #ttr-shell button:focus-visible,
+body.theme-tickettoride #ttr-shell input:focus-visible { outline: 2px solid var(--ttr-brass); outline-offset: 2px; }
 
 </style>
 
@@ -11896,6 +12465,62 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 #setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
 
+
+#setup-screen.setup-theme-tickettoride {
+  --st-bg: #e7d3a4;
+  --st-bg-image:
+    radial-gradient(rgba(90, 60, 24, 0.08) 0.6px, transparent 0.7px),
+    linear-gradient(180deg, #f3e6c8 0%, #e0c898 100%);
+  --st-card: #f7edd4;
+  --st-card-border: rgba(139, 30, 36, 0.45);
+  --st-surface: #f3e6c8;
+  --st-surface-border: rgba(31, 74, 54, 0.4);
+  --st-text: #2c2116;
+  --st-muted: #5c4a34;
+  --st-accent: #8B1E24;
+  --st-accent-soft: rgba(139, 30, 36, 0.12);
+  --st-accent-border: rgba(139, 30, 36, 0.45);
+  --st-cta-bg: linear-gradient(180deg, #9d2a30 0%, #8B1E24 100%);
+  --st-cta-text: #f7edd4;
+  --st-cta-shadow: 0 4px 0 #6e161b;
+  --st-sticky-bg: #e7d3a4;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #2c2116;
+  --st-input-placeholder: #7a6548;
+  --st-chip-bg: #f7edd4;
+  --st-chip-text: #2c2116;
+  --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+#setup-screen.setup-theme-tickettoride .v21-setup-head { gap: 6px; }
+#setup-screen.setup-theme-tickettoride .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
+#setup-screen.setup-theme-tickettoride .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-tickettoride #ttr-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-tickettoride #ttr-setup[hidden] { display: none; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-mode,
+#setup-screen.setup-theme-tickettoride .ttr-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-tickettoride .ttr-setup-mode.is-on,
+#setup-screen.setup-theme-tickettoride .ttr-setup-side.is-on {
+  background: var(--st-accent);
+  color: #f7edd4;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-tickettoride .ttr-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-tickettoride .ttr-setup-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -12743,6 +13368,15 @@ body.theme-backgammon .v26-hist-bar, body.theme-backgammon .v26-hist-foot { colo
 body.theme-backgammon .v26-hist-bar .v26-hist-iconbtn { background: rgba(246, 234, 212, 0.1); border-color: rgba(196, 161, 90, 0.4); color: #f6ead4; }
 body.theme-backgammon .v26-hist-foot .v26-hist-btn-ghost { color: #f6ead4; border-color: rgba(196, 161, 90, 0.4); }
 
+body.theme-tickettoride .v26-hist-sheet {
+  --v26-bg: #e7d3a4; --v26-bg2: #f3e6c8; --v26-surface: #f7edd4; --v26-surface2: #ead7ae; --v26-text: #2c2116; --v26-muted: #5c4a34;
+  --v26-border: rgba(90, 60, 24, 0.2); --v26-accent: #8B1E24; --v26-accent-ink: #f7edd4; --v26-win: #1F4A36; --v26-win-soft: rgba(31, 74, 54, 0.16);
+  --v26-neg: #8B1E24; --v26-bar: #1F4A36; --v26-input: #fffaf0;
+}
+body.theme-tickettoride .v26-hist-bar, body.theme-tickettoride .v26-hist-foot { color: #f3e6c8; }
+body.theme-tickettoride .v26-hist-bar .v26-hist-iconbtn { background: rgba(243, 230, 200, 0.1); border-color: rgba(243, 230, 200, 0.28); color: #f3e6c8; }
+body.theme-tickettoride .v26-hist-foot .v26-hist-btn-ghost { color: #f3e6c8; border-color: rgba(243, 230, 200, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -12779,6 +13413,7 @@ body.theme-ohhell { --v25-bg: #f5f0e6; }
 body.theme-qwirkle { --v25-bg: #fbf7ee; }
 body.theme-spoons { --v25-bg: #fbf3e4; }
 body.theme-backgammon { --v25-bg: #2a1810; }
+body.theme-tickettoride { --v25-bg: #1a100c; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -13213,6 +13848,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="qwirkle"] { --v27-cs: #ffffff; --v27-cs2: #fbf6ea; --v27-ct: #0e1a3a; --v27-cm: #5b6480; --v27-cb: rgba(14, 26, 58, 0.12); --v27-cw: #f47a13; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="spoons"] { --v27-cs: #fff9ee; --v27-cs2: #f3e6cf; --v27-ct: #4a2c14; --v27-cm: #7a5a3e; --v27-cb: rgba(110, 69, 32, 0.2); --v27-cw: #b57d43; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="backgammon"] { --v27-cs: #f4e6c8; --v27-cs2: #e7d3a8; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 50, 24, 0.22); --v27-cw: #8d6a2e; --v27-cwi: #f6ead4; --v27-ch: Palatino, Georgia, serif; }
+.v27-hl-card[data-game="tickettoride"] { --v27-cs: #f7edd4; --v27-cs2: #ead7ae; --v27-ct: #2c2116; --v27-cm: #5c4a34; --v27-cb: rgba(90, 60, 24, 0.2); --v27-cw: #1F4A36; --v27-cwi: #f3e6c8; --v27-ch: Palatino, Georgia, serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -13226,6 +13862,7 @@ body.theme-rummikub .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #848d9a; -
 body.theme-qwirkle .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #838b9d; --v27-link: #9d76eb; }
 body.theme-spoons .v26-hist-sheet { --v27-del: #fff0ee; --v27-dice: #fff9ee; --v27-link: #fff3d0; }
 body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4; --v27-link: #e8d3a4; }
+body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c8; --v27-link: #f3e6c8; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -13427,6 +14064,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #fff9ee; --tt-nav-fg: #4a2c14; --tt
 #setup-screen.setup-theme-qwirkle { --st-sticky-bg: rgb(251, 247, 238); }
 #setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(251, 243, 228); }
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
+#setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -13503,7 +14141,7 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #e3b37a; --tt-dlg-acc-ink: #3a220
 @media (min-width: 700px) { #setup-screen[class*="setup-theme-"] { background: none !important; padding-left: 0 !important; padding-right: 0 !important; border: 0 !important; box-shadow: none !important; } }
 
 /* ===== UI-012 (A): one 560px score column on every game ===== */
-#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
@@ -14210,7 +14848,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
 </style>
 </head>
 <body>
-<!-- Build: v40.1-backgammon-parlor-2026-12-20 -->
+<!-- Build: v41-tickettoride-2026-12-20 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -14329,7 +14967,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v40.1-backgammon-parlor-2026-12-20</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v41-tickettoride-2026-12-20</div>
         </div>
       </div>
     </div>
@@ -15834,6 +16472,101 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
   </div>
 </div>
 
+    <!-- Ticket to Ride Golden Age Railway Ledger: only visible with body.theme-tickettoride -->
+<div id="ttr-shell" class="ttr-shell" aria-label="Ticket to Ride">
+  <img class="ttr-table-art" src="assets/tickettoride/tabletop.jpg" alt="" width="720" height="1280" decoding="async" draggable="false">
+  <svg class="ttr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ttr-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="ttr-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      <symbol id="ttr-ico-ticket" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v1.2a1.8 1.8 0 0 0 0 3.6v1.2A2.5 2.5 0 0 1 17.5 17h-11A2.5 2.5 0 0 1 4 14.5v-1.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M9 8.2v7.6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="ttr-topbar">
+    <div class="ttr-topbar-in">
+      <button type="button" id="ttr-btn-play" class="ttr-top-btn" aria-label="Back to Play">
+        <svg class="ttr-ico" aria-hidden="true"><use href="#ttr-ico-back"/></svg><span>Play</span>
+      </button>
+      <p class="ttr-match" id="ttr-match-label">Ticket to Ride · USA</p>
+      <button type="button" id="ttr-btn-end" class="ttr-top-btn ttr-top-btn-end" aria-label="End or pause game">
+        <span>End</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ttr-board" id="ttr-board">
+    <div class="ttr-map-window" aria-hidden="true"></div>
+    <p class="ttr-final" id="ttr-final" hidden>Final Round</p>
+    <div class="ttr-cards" id="ttr-cards"></div>
+
+    <section class="ttr-claim" aria-label="Claim route">
+      <h2 class="ttr-sec-h"><span>Claim Route</span></h2>
+      <div class="ttr-routes" id="ttr-routes"></div>
+    </section>
+
+    <section class="ttr-stations" id="ttr-stations" hidden aria-label="Train stations">
+      <h2 class="ttr-sec-h"><span>Stations +4</span></h2>
+      <div class="ttr-station-row" id="ttr-station-row"></div>
+    </section>
+
+    <div class="ttr-foot">
+      <section class="ttr-tickets" aria-label="Destination tickets">
+        <h2 class="ttr-sec-h">
+          <svg class="ttr-ticket-ico" aria-hidden="true"><use href="#ttr-ico-ticket"/></svg>
+          <span>Destination Tickets</span>
+        </h2>
+        <div class="ttr-ticket-actions">
+          <button type="button" class="ttr-ticket-btn is-ok" id="ttr-ticket-plus">
+            <span class="ttr-ticket-mark" aria-hidden="true">+</span>
+            <span>+ Completed</span>
+          </button>
+          <button type="button" class="ttr-ticket-btn is-fail" id="ttr-ticket-minus">
+            <span class="ttr-ticket-mark" aria-hidden="true">-</span>
+            <span>- Failed</span>
+          </button>
+        </div>
+      </section>
+      <section class="ttr-bonus" id="ttr-bonus" aria-label="Bonus cards">
+        <button type="button" class="ttr-seal" id="ttr-longest" hidden>
+          <img class="ttr-seal-art" src="assets/tickettoride/seal_walnut.jpg" alt="" draggable="false">
+          <span class="ttr-seal-copy">
+            <span class="ttr-seal-kicker">Longest Route</span>
+            <span class="ttr-seal-pts">+10</span>
+          </span>
+        </button>
+        <button type="button" class="ttr-seal" id="ttr-globe" hidden>
+          <img class="ttr-seal-art" src="assets/tickettoride/seal_walnut.jpg" alt="" draggable="false">
+          <span class="ttr-seal-copy">
+            <span class="ttr-seal-kicker">Globetrotter</span>
+            <span class="ttr-seal-pts">+15</span>
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <p class="ttr-msg" id="ttr-msg" role="status" hidden></p>
+  </div>
+
+  <section class="ttr-log" aria-label="Conductor's log">
+    <button type="button" class="ttr-log-toggle" id="ttr-log-toggle" aria-expanded="false">Conductor's Log</button>
+    <ol class="ttr-log-list" id="ttr-log" hidden></ol>
+  </section>
+
+  <div class="ttr-sheet" id="ttr-ticket-sheet" role="dialog" aria-modal="true" aria-labelledby="ttr-ticket-title" hidden>
+    <div class="ttr-sheet-card">
+      <h2 class="ttr-sheet-h" id="ttr-ticket-title">Ticket value</h2>
+      <div class="ttr-ticket-chips" id="ttr-ticket-chips"></div>
+      <label class="ttr-custom-lab" for="ttr-ticket-custom">Custom ticket value</label>
+      <input class="ttr-custom" id="ttr-ticket-custom" type="number" inputmode="numeric" min="1" max="99" placeholder="Points">
+      <div class="ttr-sheet-actions">
+        <button type="button" class="ttr-sheet-btn" id="ttr-ticket-cancel">Cancel</button>
+        <button type="button" class="ttr-sheet-btn is-go" id="ttr-ticket-confirm">Confirm ticket</button>
+      </div>
+    </div>
+  </div>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -17126,6 +17859,7 @@ body.theme-aeonsend #ae-board .ae-b-next { flex: none; }
     spoons:      { id: 'spoons',      name: 'Spoons',       low: false },
     aeonsend:    { id: 'aeonsend',    name: "Aeon's End",   low: false },
     backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
+    tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -26245,6 +26979,779 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Ticket to Ride scoring (window.TallyItTicketToRide) + UI (window.TicketToRideUI) -->
+<script id="tickettoride-scoring">
+/* ==========================================================================
+   TallyIt — Ticket to Ride scoring (window.TallyItTicketToRide + module.exports)
+   USA Classic / Europe / custom trains, stations, bonuses. Solo and Teams.
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'tickettoride';
+  const COLORS = ['red', 'blue', 'green', 'yellow', 'black'];
+  const ROUTE_POINTS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 8: 21 };
+  const STARTING_TRAINS = [45, 40, 35];
+  const BONUS_CARDS = ['longest', 'globetrotter', 'both', 'none'];
+  const TICKET_CHIPS = [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21];
+  const STATION_POINTS = 4;
+  const LONGEST_POINTS = 10;
+  const GLOBETROTTER_POINTS = 15;
+  const TEAM_NAMES = ['Red Line', 'Blue Line', 'Green Line'];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function truthy(v, fallback) {
+    if (v === undefined || v === null || v === '') return fallback;
+    return !(v === false || v === 0 || v === '0' || v === 'false');
+  }
+
+  function normalizeRules(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    let edition = String(src.edition || '').toLowerCase();
+    if (edition !== 'europe' && edition !== 'usa' && edition !== 'custom') edition = 'usa';
+    let startingTrains = Number(src.startingTrains);
+    if (!STARTING_TRAINS.includes(startingTrains)) startingTrains = 45;
+    let route8 = src.route8;
+    let trainStations = src.trainStations;
+    let bonus = String(src.bonus || src.bonusCard || '').toLowerCase();
+    if (edition === 'europe') {
+      if (route8 === undefined) route8 = true;
+      if (trainStations === undefined) trainStations = true;
+      if (!bonus) bonus = 'longest';
+    } else if (edition === 'usa') {
+      if (route8 === undefined) route8 = false;
+      if (trainStations === undefined) trainStations = false;
+      if (!bonus) bonus = 'longest';
+    }
+    if (!BONUS_CARDS.includes(bonus)) bonus = 'longest';
+    return {
+      edition: edition,
+      startingTrains: startingTrains,
+      route8: truthy(route8, false),
+      trainStations: truthy(trainStations, false),
+      bonus: bonus
+    };
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function liveScore(player, rules) {
+    const stations = rules.trainStations ? (Number(player.unusedStations) || 0) * STATION_POINTS : 0;
+    const longest = (rules.bonus === 'longest' || rules.bonus === 'both') && player.longestRoute ? LONGEST_POINTS : 0;
+    const globe = (rules.bonus === 'globetrotter' || rules.bonus === 'both') && player.globetrotter ? GLOBETROTTER_POINTS : 0;
+    return (Number(player.routePoints) || 0)
+      + (Number(player.ticketsCompleted) || 0)
+      - (Number(player.ticketsFailed) || 0)
+      + stations + longest + globe;
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p) => { p.score = liveScore(p, state.rules); });
+    state.finalRound = state.players.some((p) => p.trains <= 2);
+    return state;
+  }
+
+  function memberOf(m) {
+    const name = String(nameOf(m) || '').trim();
+    if (!name) return null;
+    const o = { name: name };
+    if (m && m.userId != null) o.userId = m.userId;
+    if (m && m.user_id != null && o.userId == null) o.userId = m.user_id;
+    if (m && m.isSelf) o.isSelf = true;
+    return o;
+  }
+
+  function blankSeat(name, color, rules, extra) {
+    const o = {
+      name: name,
+      color: color,
+      score: 0,
+      trains: rules.startingTrains,
+      routePoints: 0,
+      ticketsCompleted: 0,
+      ticketsFailed: 0,
+      unusedStations: rules.trainStations ? 3 : 0,
+      longestRoute: false,
+      globetrotter: false
+    };
+    if (extra) Object.assign(o, extra);
+    o.score = liveScore(o, rules);
+    return o;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    const teams = opts.mode === 'teams' || src.some((p) => p && Array.isArray(p.members) && p.members.length);
+    const rules = normalizeRules(opts.houseRules || opts.rules || {});
+    if (teams) {
+      if (src.length < 2 || src.length > 3) return fail(null, 'Ticket to Ride teams need 2 or 3 teams');
+    } else if (src.length < 2 || src.length > 5) {
+      return fail(null, 'Ticket to Ride needs 2 to 5 players');
+    }
+    const seated = src.map((p, i) => {
+      const rawName = String(nameOf(p) || '').trim();
+      const name = rawName || (teams ? TEAM_NAMES[i] : ('Player ' + (i + 1)));
+      const extra = {};
+      if (p && p.userId != null) extra.userId = p.userId;
+      if (p && p.user_id != null && extra.userId == null) extra.userId = p.user_id;
+      if (p && p.isSelf) extra.isSelf = true;
+      if (teams) {
+        extra.members = (Array.isArray(p && p.members) ? p.members : []).map(memberOf).filter(Boolean);
+        extra.userId = null;
+        delete extra.isSelf;
+      }
+      return blankSeat(name, COLORS[i], rules, extra);
+    });
+    if (teams) {
+      if (seated.some((p) => !p.members.length)) return fail(null, 'Each team needs at least one player');
+      const names = seated.flatMap((p) => p.members.map((m) => m.name.toLowerCase()));
+      if (new Set(names).size !== names.length) return fail(null, 'Duplicate player name');
+    } else {
+      const names = seated.map((p) => p.name.toLowerCase());
+      if (new Set(names).size !== names.length) return fail(null, 'Duplicate player name');
+    }
+    const state = {
+      type: GAME_KEY,
+      gameKey: GAME_KEY,
+      id: opts.id || null,
+      startTime: opts.startTime || new Date().toISOString(),
+      players: seated,
+      mode: teams ? 'teams' : 'solo',
+      rules: rules,
+      rounds: [],
+      undoStack: [],
+      finalRound: false,
+      over: false,
+      winner: null,
+      lowWins: false
+    };
+    refreshScores(state);
+    return ok(state);
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function logRound(state, idx, prevScores, detail) {
+    const running = state.players.map((p) => p.score);
+    state.rounds.push({
+      ts: new Date().toISOString(),
+      by: idx,
+      mode: 'tickettoride',
+      prev: prevScores,
+      deltas: running.map((v, i) => v - prevScores[i]),
+      detail: Object.assign({ running: running.slice() }, detail)
+    });
+  }
+
+  function claimRoute(state, playerIndex, length) {
+    if (!state) return fail(state, 'No Ticket to Ride game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Pick a player');
+    const len = Number(length);
+    if (!ROUTE_POINTS[len]) return fail(state, 'Pick a route length');
+    if (len === 8 && !state.rules.route8) return fail(state, 'The 8-car route is off');
+    if (state.players[idx].trains < len) return fail(state, 'Not enough train cars');
+    const next = pushUndo(state);
+    const prev = next.players.map((p) => p.score);
+    next.players[idx].trains -= len;
+    next.players[idx].routePoints += ROUTE_POINTS[len];
+    refreshScores(next);
+    logRound(next, idx, prev, {
+      kind: 'route',
+      who: next.players[idx].name,
+      length: len,
+      points: ROUTE_POINTS[len],
+      trains: next.players[idx].trains
+    });
+    return ok(next);
+  }
+
+  function recordTicket(state, playerIndex, ticket) {
+    if (!state) return fail(state, 'No Ticket to Ride game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Pick a player');
+    const src = ticket && typeof ticket === 'object' ? ticket : {};
+    const value = Math.trunc(Number(src.value));
+    if (!Number.isFinite(value) || value < 1 || value > 99) return fail(state, 'Enter a ticket value from 1 to 99');
+    const completed = src.completed !== false && src.failed !== true;
+    const next = pushUndo(state);
+    const prev = next.players.map((p) => p.score);
+    if (completed) next.players[idx].ticketsCompleted += value;
+    else next.players[idx].ticketsFailed += value;
+    refreshScores(next);
+    logRound(next, idx, prev, {
+      kind: 'ticket',
+      who: next.players[idx].name,
+      completed: completed,
+      value: value,
+      points: completed ? value : -value
+    });
+    return ok(next);
+  }
+
+  function setStations(state, playerIndex, unused) {
+    if (!state) return fail(state, 'No Ticket to Ride game');
+    if (!state.rules.trainStations) return fail(state, 'Train stations are off');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Pick a player');
+    const n = Math.trunc(Number(unused));
+    if (!Number.isInteger(n) || n < 0 || n > 3) return fail(state, 'Unused stations must be 0 to 3');
+    if (state.players[idx].unusedStations === n) return ok(clone(state));
+    const next = pushUndo(state);
+    const prev = next.players.map((p) => p.score);
+    next.players[idx].unusedStations = n;
+    refreshScores(next);
+    logRound(next, idx, prev, {
+      kind: 'stations',
+      who: next.players[idx].name,
+      unused: n,
+      points: n * STATION_POINTS
+    });
+    return ok(next);
+  }
+
+  function toggleBonus(state, playerIndex, kind) {
+    if (!state) return fail(state, 'No Ticket to Ride game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Pick a player');
+    const key = String(kind || '').toLowerCase();
+    if (key !== 'longest' && key !== 'globetrotter') return fail(state, 'Pick Longest Route or Globetrotter');
+    if (key === 'longest' && state.rules.bonus !== 'longest' && state.rules.bonus !== 'both') {
+      return fail(state, 'Longest Route is off');
+    }
+    if (key === 'globetrotter' && state.rules.bonus !== 'globetrotter' && state.rules.bonus !== 'both') {
+      return fail(state, 'Globetrotter is off');
+    }
+    const next = pushUndo(state);
+    const prev = next.players.map((p) => p.score);
+    if (key === 'longest') next.players[idx].longestRoute = !next.players[idx].longestRoute;
+    else next.players[idx].globetrotter = !next.players[idx].globetrotter;
+    refreshScores(next);
+    logRound(next, idx, prev, {
+      kind: 'bonus',
+      who: next.players[idx].name,
+      bonus: key,
+      on: key === 'longest' ? next.players[idx].longestRoute : next.players[idx].globetrotter,
+      points: key === 'longest' ? LONGEST_POINTS : GLOBETROTTER_POINTS
+    });
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const prev = clone(state.undoStack[state.undoStack.length - 1]);
+    prev.undoStack = state.undoStack.slice(0, -1);
+    return ok(prev);
+  }
+
+  function standings(state) {
+    if (!state) return [];
+    const rows = state.players.map((p, i) => ({ index: i, name: p.name, score: p.score, userId: p.userId || null }));
+    rows.sort((a, b) => b.score - a.score || a.index - b.index);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0 && r.score !== rows[k - 1].score) place = k + 1;
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finish(state, opts) {
+    opts = opts || {};
+    if (!state) return { ok: false, record: null, error: 'No Ticket to Ride game' };
+    const ranked = standings(state);
+    const hi = Math.max.apply(null, state.players.map((p) => p.score));
+    const teamLabel = (p) => (state.mode === 'teams' && Array.isArray(p.members) && p.members.length)
+      ? (p.name + ' (' + p.members.map((m) => m.name).join(' & ') + ')')
+      : p.name;
+    const winnerNames = state.players.filter((p) => p.score === hi).map(teamLabel);
+    const editionLabel = state.rules.edition === 'europe' ? 'Europe' : (state.rules.edition === 'custom' ? 'Custom House Rules' : 'USA Classic');
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: editionLabel,
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winnerNames.join(', '),
+      winnerNames: winnerNames,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: p.score,
+          place: row ? row.place : i + 1,
+          isWinner: p.score === hi,
+          color: p.color,
+          trains: p.trains,
+          routePoints: p.routePoints,
+          ticketsCompleted: p.ticketsCompleted,
+          ticketsFailed: p.ticketsFailed,
+          unusedStations: p.unusedStations,
+          longestRoute: !!p.longestRoute,
+          globetrotter: !!p.globetrotter
+        };
+        if (state.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+          out.members = p.members.map((m) => ({ name: m.name, userId: m.userId || null, isSelf: !!m.isSelf }));
+          out.isTeam = true;
+        } else {
+          if (p.userId) out.userId = p.userId;
+          if (p.isSelf) out.isSelf = true;
+        }
+        return out;
+      }),
+      rounds: clone(state.rounds),
+      houseRules: clone(state.rules),
+      meta: {
+        game_key: GAME_KEY,
+        mode: state.mode === 'teams' ? 'teams' : 'solo',
+        tickettoride: {
+          rules: clone(state.rules),
+          finalRound: !!state.finalRound,
+          rounds: state.rounds.map((r) => clone(r.detail))
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, COLORS, ROUTE_POINTS, STARTING_TRAINS, BONUS_CARDS, TICKET_CHIPS,
+    STATION_POINTS, LONGEST_POINTS, GLOBETROTTER_POINTS, TEAM_NAMES,
+    createGame, claimRoute, recordTicket, setStations, toggleBonus,
+    canUndo, undo, standings, finish, normalizeRules, liveScore
+  };
+  global.TallyItTicketToRide = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="tickettoride-ui">
+/* Ticket to Ride UI (window.TicketToRideUI). Reads window.TallyItTicketToRide via the engine's current game. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var ticketValue = 10;
+  var ticketMode = 'completed';
+  var logOpen = false;
+
+  function api() { return global.TallyItTicketToRide || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'tickettoride' ? (g.ttr || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That play is not legal.');
+      return false;
+    }
+    closeTicketSheet();
+    if (global.TicketToRideEngineSync) global.TicketToRideEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('ttr-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function needSeat(s) {
+    if (selected < 0 || selected >= s.players.length) {
+      showMsg('Tap a player card first.');
+      return false;
+    }
+    return true;
+  }
+  function svgWrap(cls, markup) {
+    var wrap = doc.createElement('span');
+    wrap.className = cls;
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = markup;
+    return wrap;
+  }
+  function trainCar() {
+    return svgWrap('ttr-train', '<svg viewBox="0 0 72 18" focusable="false"><rect x="1.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="3.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="8.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="19.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="21.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="26.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="37.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="39.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="44.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="55.2" y="3.2" width="15.2" height="8.4" rx="1.2"/><rect x="57.4" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><rect x="62.2" y="4.8" width="3.2" height="2.6" rx="0.4" fill="#1a100c"/><circle cx="5.4" cy="14.1" r="1.7"/><circle cx="12.2" cy="14.1" r="1.7"/><circle cx="23.4" cy="14.1" r="1.7"/><circle cx="30.2" cy="14.1" r="1.7"/><circle cx="41.4" cy="14.1" r="1.7"/><circle cx="48.2" cy="14.1" r="1.7"/><circle cx="59.4" cy="14.1" r="1.7"/><circle cx="66.2" cy="14.1" r="1.7"/></svg>');
+  }
+  function trackIcon() {
+    return svgWrap('ttr-track', '<svg viewBox="0 0 48 24" focusable="false"><path d="M5 16 C 16 5, 28 21, 43 8"/><path d="M12 11.2l1.6 3.4M20 14.6l.4 3.6M28 13.4l1.2 3.5M36 10.2l1.8 3.2" stroke-width="1.3"/><circle cx="5" cy="16" r="2.2"/><circle cx="43" cy="8" r="2.2"/></svg>');
+  }
+  function renderCards(s) {
+    var box = $('ttr-cards'); if (!box) return;
+    box.textContent = '';
+    box.dataset.count = String(s.players.length);
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ttr-card is-' + p.color + (selected === i ? ' is-pick' : '');
+      btn.dataset.seat = String(i);
+      btn.setAttribute('aria-pressed', selected === i ? 'true' : 'false');
+      var name = doc.createElement('span'); name.className = 'ttr-card-name';
+      name.textContent = p.name;
+      btn.appendChild(name);
+      if (s.mode === 'teams' && Array.isArray(p.members) && p.members.length) {
+        var mates = doc.createElement('span'); mates.className = 'ttr-card-mates';
+        mates.textContent = p.members.map(function (m) { return m.name; }).join(' & ');
+        btn.appendChild(mates);
+      }
+      var score = doc.createElement('span'); score.className = 'ttr-card-score';
+      score.textContent = String(p.score);
+      btn.appendChild(score);
+      var pts = doc.createElement('span'); pts.className = 'ttr-card-pts';
+      pts.textContent = 'pts';
+      btn.appendChild(pts);
+      var trains = doc.createElement('span'); trains.className = 'ttr-card-trains';
+      trains.textContent = p.trains + ' trains';
+      btn.appendChild(trains);
+      btn.appendChild(trainCar());
+      btn.addEventListener('click', function () { selected = i; showMsg(''); render(); });
+      box.appendChild(btn);
+    });
+  }
+  function renderRoutes(s) {
+    var box = $('ttr-routes'); if (!box) return;
+    box.textContent = '';
+    var lens = s.rules.route8 ? [1, 2, 3, 4, 5, 6, 8] : [1, 2, 3, 4, 5, 6];
+    lens.forEach(function (len) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-route';
+      b.dataset.len = String(len);
+      b.appendChild(trackIcon());
+      var copy = doc.createElement('span');
+      copy.className = 'ttr-route-copy';
+      var n = doc.createElement('span'); n.className = 'ttr-route-len'; n.textContent = String(len);
+      var pts = doc.createElement('span'); pts.className = 'ttr-route-pts'; pts.textContent = '(+' + api().ROUTE_POINTS[len] + ')';
+      copy.appendChild(n); copy.appendChild(pts);
+      b.appendChild(copy);
+      b.addEventListener('click', function () {
+        var A = api(), cur = state(); if (!A || !cur) return;
+        if (!needSeat(cur)) return;
+        apply(A.claimRoute(cur, selected, len));
+      });
+      box.appendChild(b);
+    });
+  }
+  function renderChips() {
+    var box = $('ttr-ticket-chips'); if (!box) return;
+    box.textContent = '';
+    (api() && api().TICKET_CHIPS || [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21]).forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-chip' + (ticketValue === n ? ' is-on' : '');
+      b.dataset.value = String(n);
+      b.textContent = String(n);
+      b.addEventListener('click', function () {
+        ticketValue = n;
+        var inp = $('ttr-ticket-custom'); if (inp) inp.value = '';
+        renderChips();
+      });
+      box.appendChild(b);
+    });
+  }
+  function currentTicketValue() {
+    var inp = $('ttr-ticket-custom');
+    var custom = inp && String(inp.value || '').trim();
+    if (custom) return Number(custom);
+    return ticketValue;
+  }
+  function openTicketSheet(mode) {
+    var s = state(); if (!s) return;
+    if (!needSeat(s)) return;
+    ticketMode = mode;
+    var sheet = $('ttr-ticket-sheet');
+    var title = $('ttr-ticket-title');
+    if (title) title.textContent = mode === 'failed' ? 'Failed ticket value' : 'Completed ticket value';
+    renderChips();
+    if (sheet) sheet.hidden = false;
+  }
+  function closeTicketSheet() {
+    var sheet = $('ttr-ticket-sheet');
+    if (sheet) sheet.hidden = true;
+  }
+  function renderStations(s) {
+    var wrap = $('ttr-stations');
+    var row = $('ttr-station-row');
+    if (!wrap || !row) return;
+    wrap.hidden = !s.rules.trainStations;
+    row.textContent = '';
+    if (!s.rules.trainStations) return;
+    var p = s.players[selected] || s.players[0];
+    [0, 1, 2, 3].forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-station' + (p && p.unusedStations === n ? ' is-on' : '');
+      b.dataset.n = String(n);
+      b.textContent = String(n);
+      b.addEventListener('click', function () {
+        var A = api(), cur = state(); if (!A || !cur) return;
+        if (!needSeat(cur)) return;
+        apply(A.setStations(cur, selected, n));
+      });
+      row.appendChild(b);
+    });
+  }
+  function renderBonus(s) {
+    var longest = $('ttr-longest');
+    var globe = $('ttr-globe');
+    var showL = s.rules.bonus === 'longest' || s.rules.bonus === 'both';
+    var showG = s.rules.bonus === 'globetrotter' || s.rules.bonus === 'both';
+    if (longest) {
+      longest.hidden = !showL;
+      longest.classList.toggle('is-on', !!(s.players[selected] && s.players[selected].longestRoute));
+    }
+    if (globe) {
+      globe.hidden = !showG;
+      globe.classList.toggle('is-on', !!(s.players[selected] && s.players[selected].globetrotter));
+    }
+  }
+  function logLine(d) {
+    if (!d) return '';
+    if (d.kind === 'route') return d.who + ' claimed a ' + d.length + '-car route (+' + d.points + ')';
+    if (d.kind === 'ticket') return d.who + (d.completed ? ' completed a ' : ' failed a ') + d.value + ' ticket';
+    if (d.kind === 'stations') return d.who + ' has ' + d.unused + ' unused stations';
+    if (d.kind === 'bonus') return d.who + (d.on ? ' took ' : ' dropped ') + (d.bonus === 'globetrotter' ? 'Globetrotter' : 'Longest Route');
+    return d.who || 'Play';
+  }
+  function renderLog(s) {
+    var list = $('ttr-log');
+    var toggle = $('ttr-log-toggle');
+    if (!list) return;
+    list.hidden = !logOpen;
+    if (toggle) toggle.setAttribute('aria-expanded', logOpen ? 'true' : 'false');
+    list.textContent = '';
+    if (!s.rounds.length) {
+      var empty = doc.createElement('li');
+      empty.className = 'ttr-log-empty';
+      empty.textContent = 'No routes or tickets logged yet.';
+      list.appendChild(empty);
+      return;
+    }
+    s.rounds.slice().reverse().forEach(function (r) {
+      var li = doc.createElement('li');
+      li.textContent = logLine(r.detail);
+      list.appendChild(li);
+    });
+  }
+  function render() {
+    if (!doc || !$('ttr-shell')) return;
+    var A = api(), s = state();
+    if (!A || !s) return;
+    if (selected >= s.players.length) selected = 0;
+    var edition = s.rules.edition === 'europe' ? 'Europe' : (s.rules.startingTrains !== 45 || s.rules.route8 || s.rules.trainStations ? 'Custom' : 'USA');
+    $('ttr-match-label').textContent = 'Ticket to Ride · ' + edition;
+    $('ttr-final').hidden = !s.finalRound;
+    renderCards(s);
+    renderRoutes(s);
+    renderStations(s);
+    renderBonus(s);
+    renderLog(s);
+  }
+
+  function bind() {
+    var play = $('ttr-btn-play');
+    if (play) play.addEventListener('click', function () { if (global.showView) global.showView('new'); });
+    var end = $('ttr-btn-end');
+    if (end) end.addEventListener('click', function () { if (global.openEndGameModal) global.openEndGameModal(); });
+    var plus = $('ttr-ticket-plus');
+    if (plus) plus.addEventListener('click', function () { openTicketSheet('completed'); });
+    var minus = $('ttr-ticket-minus');
+    if (minus) minus.addEventListener('click', function () { openTicketSheet('failed'); });
+    var cancel = $('ttr-ticket-cancel');
+    if (cancel) cancel.addEventListener('click', closeTicketSheet);
+    var confirm = $('ttr-ticket-confirm');
+    if (confirm) confirm.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: currentTicketValue() }));
+    });
+    var sheet = $('ttr-ticket-sheet');
+    if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeTicketSheet(); });
+    var longest = $('ttr-longest');
+    if (longest) longest.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      apply(A.toggleBonus(s, selected, 'longest'));
+    });
+    var globe = $('ttr-globe');
+    if (globe) globe.addEventListener('click', function () {
+      var A = api(), s = state(); if (!A || !s) return;
+      if (!needSeat(s)) return;
+      apply(A.toggleBonus(s, selected, 'globetrotter'));
+    });
+    var logToggle = $('ttr-log-toggle');
+    if (logToggle) logToggle.addEventListener('click', function () { logOpen = !logOpen; render(); });
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
+  }
+
+  var setupMode = 'solo';
+  var teamCount = 2;
+  var teamOf = {};
+
+  function setupPlayers() {
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'tickettoride') return [];
+    var names = [];
+    var chips = doc.querySelectorAll('#player-chips .player-chip');
+    chips.forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (setupMode !== 'teams') {
+      if (list.length < 2 || list.length > 5) return { ok: false, error: 'Ticket to Ride needs 2 to 5 players.' };
+      return { ok: true, mode: 'solo', sides: list };
+    }
+    var buckets = [[], [], []];
+    list.forEach(function (p, i) {
+      var idx = teamOf[String(p.name || '').toLowerCase()];
+      if (idx == null) idx = i % teamCount;
+      if (idx >= teamCount) idx = teamCount - 1;
+      buckets[idx].push(p);
+    });
+    var sides = [];
+    var names = (api() && api().TEAM_NAMES) || ['Red Line', 'Blue Line', 'Green Line'];
+    for (var t = 0; t < teamCount; t++) {
+      if (!buckets[t].length) return { ok: false, error: 'Put at least one player on each active team.' };
+      sides.push({ name: names[t], members: buckets[t] });
+    }
+    if (sides.length < 2) return { ok: false, error: 'Teams need at least 2 teams.' };
+    return { ok: true, mode: 'teams', sides: sides };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-tickettoride');
+    var box = doc.getElementById('ttr-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'ttr-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    var names = setupPlayers();
+    names.forEach(function (n, i) {
+      var k = n.toLowerCase();
+      if (teamOf[k] == null) teamOf[k] = i % teamCount;
+    });
+    box.textContent = '';
+    var modes = doc.createElement('div');
+    modes.className = 'ttr-setup-modes';
+    modes.setAttribute('role', 'radiogroup');
+    modes.setAttribute('aria-label', 'Ticket to Ride sides');
+    [['solo', 'Solo'], ['teams', 'Teams']].forEach(function (pair) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-setup-mode' + (setupMode === pair[0] ? ' is-on' : '');
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
+      b.dataset.mode = pair[0];
+      b.textContent = pair[1];
+      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      modes.appendChild(b);
+    });
+    box.appendChild(modes);
+    if (setupMode !== 'teams') return;
+    var counts = doc.createElement('div');
+    counts.className = 'ttr-setup-modes';
+    [2, 3].forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'ttr-setup-mode' + (teamCount === n ? ' is-on' : '');
+      b.dataset.teams = String(n);
+      b.textContent = n + ' teams';
+      b.addEventListener('click', function () { teamCount = n; renderSetup(); });
+      counts.appendChild(b);
+    });
+    box.appendChild(counts);
+    var hint = doc.createElement('p');
+    hint.className = 'ttr-setup-hint';
+    hint.textContent = 'Assign each player to a railway line.';
+    box.appendChild(hint);
+    var labels = ['Red', 'Blue', 'Green'];
+    names.forEach(function (n) {
+      var row = doc.createElement('div');
+      row.className = 'ttr-setup-row';
+      var lab = doc.createElement('span');
+      lab.className = 'ttr-setup-name';
+      lab.textContent = n;
+      row.appendChild(lab);
+      for (var t = 0; t < teamCount; t++) {
+        (function (side) {
+          var b = doc.createElement('button');
+          b.type = 'button';
+          b.className = 'ttr-setup-side' + (teamOf[n.toLowerCase()] === side ? ' is-on' : '');
+          b.dataset.team = String(side);
+          b.dataset.player = n;
+          b.textContent = labels[side];
+          b.addEventListener('click', function () { teamOf[n.toLowerCase()] = side; renderSetup(); });
+          row.appendChild(b);
+        })(t);
+      }
+      box.appendChild(row);
+    });
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', watchSetup, { once: true });
+    else watchSetup();
+  }
+
+  global.TicketToRideUI = { render: render };
+  global.TicketToRideSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -28238,6 +29745,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     qwirkle:     'Qwirkle',
     spoons:      'Spoons',
     aeonsend:    "Aeon's End",
+    backgammon:  'Backgammon',
+    tickettoride:'Ticket to Ride',
     other:       'Custom'
   };
 
@@ -29128,6 +30637,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Normal', 'Beginner', 'Expert', 'Extinction'], target: () => null, detailedLabel: 'Turn' },
     { id: 'backgammon', name: 'Backgammon', img: 'assets/games/backgammon.svg', art: 'assets/games/backgammon.svg', icon: 'BG', minPlayers: 2, maxPlayers: 12, defaultPlayers: 2, artPos: 'center top',
       versions: ['5 point match', 'Unlimited'], target: (v) => (/unlimited/i.test(v || '') ? null : 5), detailedLabel: 'Game' },
+    { id: 'tickettoride', name: 'Ticket to Ride', img: 'assets/games/tickettoride.svg', art: 'assets/games/tickettoride.svg', icon: 'TR', minPlayers: 2, maxPlayers: 12, defaultPlayers: 4,
+      versions: ['USA Classic', 'Europe'], target: () => null, detailedLabel: 'Play' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -29171,6 +30682,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isAe = () => !!(currentGame && currentGame.type === 'aeonsend' && AEL());
   const BGL = () => global.TallyItBackgammon || null;
   const isBg = () => !!(currentGame && currentGame.type === 'backgammon' && BGL());
+  const TTRL = () => global.TallyItTicketToRide || null;
+  const isTtr = () => !!(currentGame && currentGame.type === 'tickettoride' && TTRL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -29407,7 +30920,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -29445,6 +30958,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-spoons', spon);
     const bgon = currentView === 'active' && isBg();
     document.body.classList.toggle('theme-backgammon', bgon);
+    const ttron = currentView === 'active' && isTtr();
+    document.body.classList.toggle('theme-tickettoride', ttron);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -29455,7 +30970,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -29615,7 +31130,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -29710,6 +31225,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.BackgammonSetup && global.BackgammonSetup.pending ? global.BackgammonSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Backgammon needs exactly 2 players.'); return null; }
     }
+    if (selectedGame === 'tickettoride') {
+      const pick = global.TicketToRideSetup && global.TicketToRideSetup.pending ? global.TicketToRideSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Ticket to Ride needs 2 to 5 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -29762,6 +31281,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'qwirkle' && QWL()) qwStartGame();
     if (g.id === 'spoons' && SPL()) spStartGame();
     if (g.id === 'backgammon') bgStartGame();
+    if (g.id === 'tickettoride') ttrStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -29949,6 +31469,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isQw()) qwPrepareFinish(finished);
       if (isSp()) spPrepareFinish(finished);
       if (isBg()) bgPrepareFinish(finished);
+      if (isTtr()) ttrPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -29988,7 +31509,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else renderGeneric();
     dockNotify();
   }
 
@@ -32070,6 +33591,50 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!currentGame.bg && BGL()) bgStartGame();
     if (global.BackgammonUI) global.BackgammonUI.render();
   }
+  function ttrApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.ttr = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score };
+      if (Array.isArray(p.members) && p.members.length) { row.members = p.members; row.userId = null; delete row.isSelf; }
+      else row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  global.TicketToRideEngineSync = ttrApply;
+  function ttrStartGame() {
+    const L = TTRL(); if (!L || !currentGame) return;
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (!hr.edition) hr.edition = /europe/i.test(currentGame.version || '') ? 'europe' : 'usa';
+    const pick = global.TicketToRideSetup && global.TicketToRideSetup.pending ? global.TicketToRideSetup.pending(currentGame.players) : { ok: true, mode: 'solo', sides: currentGame.players };
+    const started = L.createGame(pick.sides || currentGame.players, { id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, mode: pick.mode || 'solo' });
+    if (!started.ok) { alert(started.error || 'Could not start Ticket to Ride.'); return; }
+    ttrApply(started.state);
+  }
+  function renderTicketToRide() {
+    if (!currentGame) return;
+    if (!currentGame.ttr && TTRL()) ttrStartGame();
+    if (global.TicketToRideUI) global.TicketToRideUI.render();
+  }
+  function ttrPrepareFinish(finished) {
+    const L = TTRL(); if (!L || !currentGame || !currentGame.ttr) return finished;
+    const rec = L.finish(currentGame.ttr, { force: true });
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+    }
+    delete finished.ttr;
+    return finished;
+  }
+
   function bgPrepareFinish(finished) {
     const L = BGL(); if (!L || !currentGame || !currentGame.bg) return finished;
     const rec = L.finish(currentGame.bg, { force: true });
@@ -32991,6 +34556,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       bgApply(r.state);
       return true;
     });
+    reg('tickettoride', () => !!(TTRL() && currentGame && currentGame.ttr && TTRL().canUndo(currentGame.ttr)), () => {
+      if (!TTRL() || !currentGame || !currentGame.ttr) return false;
+      const r = TTRL().undo(currentGame.ttr);
+      if (!r || !r.ok) return false;
+      ttrApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -33652,6 +35224,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     "aeon's end": 'aeonsend',
     'aeons_end': 'aeonsend',
     'backgammon': 'backgammon',
+    'tickettoride': 'tickettoride',
+    'ticket to ride': 'tickettoride',
+    'ticket-to-ride': 'tickettoride',
+    'ticket_to_ride': 'tickettoride',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -34335,6 +35911,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Unlimited', 'Money'],
         differences: ['No match target. Log the session when you stop.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9e. TICKET TO RIDE
+    // -----------------------------------------------------------------------
+    tickettoride: [
+      {
+        key: 'usa_classic',
+        versionLabel: 'USA Classic',
+        name: 'USA Classic',
+        tagline: '45 trains, routes 1-6, destination tickets, Longest Route +10.',
+        isDefault: true,
+        aliases: ['USA Classic', 'USA', 'Standard'],
+        differences: ['2-5 players or teams.', '45 starting train cars.', 'Routes 1-6 score 1/2/4/7/10/15.', 'Longest Route +10, ties share it.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'usa', startingTrains: 45, route8: false, trainStations: false, bonus: 'longest' }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'europe',
+        versionLabel: 'Europe',
+        name: 'Europe',
+        tagline: 'Adds the 8-car route and train stations.',
+        isDefault: false,
+        aliases: ['Europe', 'Ticket to Ride Europe'],
+        differences: ['8-car routes score +21.', 'Each player starts with 3 stations worth +4 if unused.', 'Longest Route +10.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'europe', startingTrains: 45, route8: true, trainStations: true, bonus: 'longest' }, notes: 'Highest total wins.' }
       }
     ],
 
@@ -35388,7 +36990,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
       phase_10: 'phase10', 'phase-10': 'phase10',
       'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
-      backgammon: 'backgammon'
+      backgammon: 'backgammon',
+      tickettoride: 'tickettoride',
+      'ticket to ride': 'tickettoride',
+      'ticket-to-ride': 'tickettoride',
+      ticket_to_ride: 'tickettoride'
     };
     return aliases[k] || k;
   }
@@ -35665,6 +37271,40 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: true,
         hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
         diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      }
+    ],
+
+    tickettoride: [
+      {
+        key: 'startingTrains', label: 'Starting Train Cars', type: 'choice',
+        defaultValue: 45, options: [
+          { value: 45, label: '45' }, { value: 40, label: '40 Nordic' }, { value: 35, label: '35' }
+        ],
+        hint: 'USA and Europe start with 45 cars. Nordic Countries uses 40.',
+        diff: (v) => `Each player starts with ${v} train cars.`
+      },
+      {
+        key: 'route8', label: '8-Car Route (+21)', type: 'boolean',
+        defaultValue: false,
+        hint: 'Europe scores an 8-car route as 21 points.',
+        diff: (v) => v ? '8-car routes score +21.' : 'Routes stop at 6 cars.'
+      },
+      {
+        key: 'trainStations', label: 'Train Stations (+4 each)', type: 'boolean',
+        defaultValue: false,
+        hint: 'Europe: each unused station scores +4, up to 3 per player or team.',
+        diff: (v) => v ? 'Unused train stations score +4 each.' : 'Train stations off.'
+      },
+      {
+        key: 'bonus', label: 'Bonus Card', type: 'choice',
+        defaultValue: 'longest', options: [
+          { value: 'longest', label: 'Longest Route +10' },
+          { value: 'globetrotter', label: 'Globetrotter +15' },
+          { value: 'both', label: 'Both' },
+          { value: 'none', label: 'None' }
+        ],
+        hint: 'USA uses Longest Route. Europe can keep Longest Route. Ties share the bonus.',
+        diff: (v) => v === 'none' ? 'No end-game bonus card.' : v === 'both' ? 'Longest Route +10 and Globetrotter +15.' : v === 'globetrotter' ? 'Globetrotter +15.' : 'Longest Route +10.'
       }
     ],
 
@@ -38480,7 +40120,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -39164,12 +40804,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     spoons:      { name: 'Spoons',      low: false, unit: 'Round' },
     aeonsend:    { name: "Aeon's End",  low: false, unit: 'Turn' },
     backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
+    tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
     oh_hell: 'ohhell', 'oh-hell': 'ohhell', custom: 'other', settlers: 'catan',
     'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
-    backgammon: 'backgammon' };
+    backgammon: 'backgammon',
+    tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -39202,7 +40844,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function playerName(rec, p) {
     if (!p) return '';
-    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
+    if ((gameKeyOf(rec) === 'nertz' || gameKeyOf(rec) === 'backgammon' || gameKeyOf(rec) === 'tickettoride') && Array.isArray(p.members) && p.members.length && !p.name) return p.members.map((m) => m.name).join(' & ');
     return String(p.name || p.display_name || '').trim();
   }
   function playerUserId(p) { return (p && (p.userId || p.user_id)) || null; }
@@ -39685,6 +41327,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function roundLabel(gk, r, k, rec) {
     const names = (rec.players || []).map((p) => playerName(rec, p));
+    if (gk === 'tickettoride' && r.detail) {
+      const d = r.detail;
+      const who = d.who ? ' (' + d.who + ')' : '';
+      if (d.kind === 'route') return 'Route ' + d.length + who + ' · +' + d.points;
+      if (d.kind === 'ticket') return (d.completed ? 'Ticket completed' : 'Ticket failed') + who + ' · ' + (d.points > 0 ? '+' : '') + d.points;
+      if (d.kind === 'stations') return 'Stations ' + d.unused + who + ' · +' + d.points;
+      if (d.kind === 'bonus') return (d.bonus === 'globetrotter' ? 'Globetrotter' : 'Longest Route') + who + (d.on ? ' · +' + d.points : ' · removed');
+    }
     if (gk === 'backgammon' && r.detail) {
       const d = r.detail;
       const kind = d.winType === 'drop' ? 'Drop' : d.winType === 'gammon' ? 'Gammon' : d.winType === 'backgammon' ? 'Backgammon' : 'Single';
@@ -40688,7 +42338,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

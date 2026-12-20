@@ -1,0 +1,93 @@
+<div id="ttr-shell" class="ttr-shell" aria-label="Ticket to Ride">
+  <img class="ttr-table-art" src="assets/tickettoride/tabletop.jpg" alt="" width="720" height="1280" decoding="async" draggable="false">
+  <svg class="ttr-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="ttr-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
+      <symbol id="ttr-ico-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></symbol>
+      <symbol id="ttr-ico-ticket" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5v1.2a1.8 1.8 0 0 0 0 3.6v1.2A2.5 2.5 0 0 1 17.5 17h-11A2.5 2.5 0 0 1 4 14.5v-1.2a1.8 1.8 0 0 0 0-3.6z"/><path d="M9 8.2v7.6"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="ttr-topbar">
+    <div class="ttr-topbar-in">
+      <button type="button" id="ttr-btn-play" class="ttr-top-btn" aria-label="Back to Play">
+        <svg class="ttr-ico" aria-hidden="true"><use href="#ttr-ico-back"/></svg><span>Play</span>
+      </button>
+      <p class="ttr-match" id="ttr-match-label">Ticket to Ride · USA</p>
+      <button type="button" id="ttr-btn-end" class="ttr-top-btn ttr-top-btn-end" aria-label="End or pause game">
+        <span>End</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="ttr-board" id="ttr-board">
+    <div class="ttr-map-window" aria-hidden="true"></div>
+    <p class="ttr-final" id="ttr-final" hidden>Final Round</p>
+    <div class="ttr-cards" id="ttr-cards"></div>
+
+    <section class="ttr-claim" aria-label="Claim route">
+      <h2 class="ttr-sec-h"><span>Claim Route</span></h2>
+      <div class="ttr-routes" id="ttr-routes"></div>
+    </section>
+
+    <section class="ttr-stations" id="ttr-stations" hidden aria-label="Train stations">
+      <h2 class="ttr-sec-h"><span>Stations +4</span></h2>
+      <div class="ttr-station-row" id="ttr-station-row"></div>
+    </section>
+
+    <div class="ttr-foot">
+      <section class="ttr-tickets" aria-label="Destination tickets">
+        <h2 class="ttr-sec-h">
+          <svg class="ttr-ticket-ico" aria-hidden="true"><use href="#ttr-ico-ticket"/></svg>
+          <span>Destination Tickets</span>
+        </h2>
+        <div class="ttr-ticket-actions">
+          <button type="button" class="ttr-ticket-btn is-ok" id="ttr-ticket-plus">
+            <span class="ttr-ticket-mark" aria-hidden="true">+</span>
+            <span>+ Completed</span>
+          </button>
+          <button type="button" class="ttr-ticket-btn is-fail" id="ttr-ticket-minus">
+            <span class="ttr-ticket-mark" aria-hidden="true">-</span>
+            <span>- Failed</span>
+          </button>
+        </div>
+      </section>
+      <section class="ttr-bonus" id="ttr-bonus" aria-label="Bonus cards">
+        <button type="button" class="ttr-seal" id="ttr-longest" hidden>
+          <img class="ttr-seal-art" src="assets/tickettoride/seal_walnut.jpg" alt="" draggable="false">
+          <span class="ttr-seal-copy">
+            <span class="ttr-seal-kicker">Longest Route</span>
+            <span class="ttr-seal-pts">+10</span>
+          </span>
+        </button>
+        <button type="button" class="ttr-seal" id="ttr-globe" hidden>
+          <img class="ttr-seal-art" src="assets/tickettoride/seal_walnut.jpg" alt="" draggable="false">
+          <span class="ttr-seal-copy">
+            <span class="ttr-seal-kicker">Globetrotter</span>
+            <span class="ttr-seal-pts">+15</span>
+          </span>
+        </button>
+      </section>
+    </div>
+
+    <p class="ttr-msg" id="ttr-msg" role="status" hidden></p>
+  </div>
+
+  <section class="ttr-log" aria-label="Conductor's log">
+    <button type="button" class="ttr-log-toggle" id="ttr-log-toggle" aria-expanded="false">Conductor's Log</button>
+    <ol class="ttr-log-list" id="ttr-log" hidden></ol>
+  </section>
+
+  <div class="ttr-sheet" id="ttr-ticket-sheet" role="dialog" aria-modal="true" aria-labelledby="ttr-ticket-title" hidden>
+    <div class="ttr-sheet-card">
+      <h2 class="ttr-sheet-h" id="ttr-ticket-title">Ticket value</h2>
+      <div class="ttr-ticket-chips" id="ttr-ticket-chips"></div>
+      <label class="ttr-custom-lab" for="ttr-ticket-custom">Custom ticket value</label>
+      <input class="ttr-custom" id="ttr-ticket-custom" type="number" inputmode="numeric" min="1" max="99" placeholder="Points">
+      <div class="ttr-sheet-actions">
+        <button type="button" class="ttr-sheet-btn" id="ttr-ticket-cancel">Cancel</button>
+        <button type="button" class="ttr-sheet-btn is-go" id="ttr-ticket-confirm">Confirm ticket</button>
+      </div>
+    </div>
+  </div>
+</div>

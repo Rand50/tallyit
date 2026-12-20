@@ -738,3 +738,59 @@
 #setup-screen.setup-theme-backgammon .bg-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
 #setup-screen.setup-theme-backgammon .bg-setup-row { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
 #setup-screen.setup-theme-backgammon .bg-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }
+
+/* 13. TICKET TO RIDE — Golden Age Railway Poster */
+#setup-screen.setup-theme-tickettoride {
+  --st-bg: #e7d3a4;
+  --st-bg-image:
+    radial-gradient(rgba(90, 60, 24, 0.08) 0.6px, transparent 0.7px),
+    linear-gradient(180deg, #f3e6c8 0%, #e0c898 100%);
+  --st-card: #f7edd4;
+  --st-card-border: rgba(139, 30, 36, 0.45);
+  --st-surface: #f3e6c8;
+  --st-surface-border: rgba(31, 74, 54, 0.4);
+  --st-text: #2c2116;
+  --st-muted: #5c4a34;
+  --st-accent: #8B1E24;
+  --st-accent-soft: rgba(139, 30, 36, 0.12);
+  --st-accent-border: rgba(139, 30, 36, 0.45);
+  --st-cta-bg: linear-gradient(180deg, #9d2a30 0%, #8B1E24 100%);
+  --st-cta-text: #f7edd4;
+  --st-cta-shadow: 0 4px 0 #6e161b;
+  --st-sticky-bg: #e7d3a4;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #2c2116;
+  --st-input-placeholder: #7a6548;
+  --st-chip-bg: #f7edd4;
+  --st-chip-text: #2c2116;
+  --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+/* "Ticket to Ride" is wider than Backgammon; keep it fully visible beside Change Game on a 402px phone. */
+#setup-screen.setup-theme-tickettoride .v21-setup-head { gap: 6px; }
+#setup-screen.setup-theme-tickettoride .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
+#setup-screen.setup-theme-tickettoride .v21-change-game-btn { padding-left: 8px; padding-right: 8px; }
+#setup-screen.setup-theme-tickettoride #ttr-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-tickettoride #ttr-setup[hidden] { display: none; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-modes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-mode,
+#setup-screen.setup-theme-tickettoride .ttr-setup-side {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--st-surface-border);
+  background: var(--st-surface);
+  color: var(--st-text);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+#setup-screen.setup-theme-tickettoride .ttr-setup-mode.is-on,
+#setup-screen.setup-theme-tickettoride .ttr-setup-side.is-on {
+  background: var(--st-accent);
+  color: #f7edd4;
+  border-color: var(--st-accent);
+}
+#setup-screen.setup-theme-tickettoride .ttr-setup-hint { margin: 10px 0 6px; font-size: 14px; color: var(--st-muted); }
+#setup-screen.setup-theme-tickettoride .ttr-setup-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 6px 0; }
+#setup-screen.setup-theme-tickettoride .ttr-setup-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; font-size: 16px; font-weight: 600; }

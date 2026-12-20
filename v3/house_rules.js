@@ -89,7 +89,11 @@
       'mexican-train': 'mexican_train', mexicantrain: 'mexican_train',
       phase_10: 'phase10', 'phase-10': 'phase10',
       'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
-      backgammon: 'backgammon'
+      backgammon: 'backgammon',
+      tickettoride: 'tickettoride',
+      'ticket to ride': 'tickettoride',
+      'ticket-to-ride': 'tickettoride',
+      ticket_to_ride: 'tickettoride'
     };
     return aliases[k] || k;
   }
@@ -366,6 +370,40 @@
         defaultValue: true,
         hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
         diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      }
+    ],
+
+    tickettoride: [
+      {
+        key: 'startingTrains', label: 'Starting Train Cars', type: 'choice',
+        defaultValue: 45, options: [
+          { value: 45, label: '45' }, { value: 40, label: '40 Nordic' }, { value: 35, label: '35' }
+        ],
+        hint: 'USA and Europe start with 45 cars. Nordic Countries uses 40.',
+        diff: (v) => `Each player starts with ${v} train cars.`
+      },
+      {
+        key: 'route8', label: '8-Car Route (+21)', type: 'boolean',
+        defaultValue: false,
+        hint: 'Europe scores an 8-car route as 21 points.',
+        diff: (v) => v ? '8-car routes score +21.' : 'Routes stop at 6 cars.'
+      },
+      {
+        key: 'trainStations', label: 'Train Stations (+4 each)', type: 'boolean',
+        defaultValue: false,
+        hint: 'Europe: each unused station scores +4, up to 3 per player or team.',
+        diff: (v) => v ? 'Unused train stations score +4 each.' : 'Train stations off.'
+      },
+      {
+        key: 'bonus', label: 'Bonus Card', type: 'choice',
+        defaultValue: 'longest', options: [
+          { value: 'longest', label: 'Longest Route +10' },
+          { value: 'globetrotter', label: 'Globetrotter +15' },
+          { value: 'both', label: 'Both' },
+          { value: 'none', label: 'None' }
+        ],
+        hint: 'USA uses Longest Route. Europe can keep Longest Route. Ties share the bonus.',
+        diff: (v) => v === 'none' ? 'No end-game bonus card.' : v === 'both' ? 'Longest Route +10 and Globetrotter +15.' : v === 'globetrotter' ? 'Globetrotter +15.' : 'Longest Route +10.'
       }
     ],
 

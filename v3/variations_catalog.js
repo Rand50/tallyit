@@ -46,6 +46,10 @@
     "aeon's end": 'aeonsend',
     'aeons_end': 'aeonsend',
     'backgammon': 'backgammon',
+    'tickettoride': 'tickettoride',
+    'ticket to ride': 'tickettoride',
+    'ticket-to-ride': 'tickettoride',
+    'ticket_to_ride': 'tickettoride',
     'other': 'other',
     'custom': 'other',
     'mexican_train': 'mexican_train',
@@ -729,6 +733,32 @@
         aliases: ['Unlimited', 'Money'],
         differences: ['No match target. Log the session when you stop.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9e. TICKET TO RIDE
+    // -----------------------------------------------------------------------
+    tickettoride: [
+      {
+        key: 'usa_classic',
+        versionLabel: 'USA Classic',
+        name: 'USA Classic',
+        tagline: '45 trains, routes 1-6, destination tickets, Longest Route +10.',
+        isDefault: true,
+        aliases: ['USA Classic', 'USA', 'Standard'],
+        differences: ['2-5 players or teams.', '45 starting train cars.', 'Routes 1-6 score 1/2/4/7/10/15.', 'Longest Route +10, ties share it.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'usa', startingTrains: 45, route8: false, trainStations: false, bonus: 'longest' }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'europe',
+        versionLabel: 'Europe',
+        name: 'Europe',
+        tagline: 'Adds the 8-car route and train stations.',
+        isDefault: false,
+        aliases: ['Europe', 'Ticket to Ride Europe'],
+        differences: ['8-car routes score +21.', 'Each player starts with 3 stations worth +4 if unused.', 'Longest Route +10.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'europe', startingTrains: 45, route8: true, trainStations: true, bonus: 'longest' }, notes: 'Highest total wins.' }
       }
     ],
 
