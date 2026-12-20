@@ -206,15 +206,16 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
 /* ===== UI-019: desktop Play grid, 5 square columns so published box-art titles stay uncropped ===== */
 @media (min-width: 1200px) {
   #view-new { max-width: 980px !important; }
-  #v26-all-grid, #v26-fav-grid, #game-grid { grid-template-columns: repeat(5, minmax(0, 1fr)) !important; gap: 0.85rem !important; }
+  #v26-all-grid, #v26-fav-grid, #game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; gap: 0.9rem !important; }
   #game-grid .game-card, #v26-all-grid .game-card, #v26-fav-grid .game-card {
     height: auto !important;
     aspect-ratio: 1 / 1;
     max-width: 100%;
   }
+  #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
 }
-/* iPhone Play tiles: keep the 44px heart, give box-art titles a little more room at the top-right */
-#game-grid .game-card .v26-fav-btn { top: 10px; right: 5px; }
+/* Favorite heart sits on the left, below the box-art title band, and never collides with the top-right chevron */
+#game-grid .game-card .v26-fav-btn { top: 36px; left: 6px; right: auto; }
 #game-grid .game-card .overlay {
   background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.92) 100%);
   padding: 1.35rem .5rem .6rem;

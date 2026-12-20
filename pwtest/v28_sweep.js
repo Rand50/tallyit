@@ -227,7 +227,7 @@ let server;
     const hm = await P.evaluate(audit44, null);
     check(T('44px audit: Play + header menu (UI-003 / QA-003)'), hm.length === 0, hm.slice(0, 8));
     await P.keyboard.press('Escape'); await P.evaluate(() => window.closeHeaderMenu && window.closeHeaderMenu()); await L.sleep(200);
-    if (vp.n === 'desk') { const cols = await P.evaluate(() => getComputedStyle(document.getElementById('v26-all-grid')).gridTemplateColumns.split(' ').length); check(T('UI-019: desktop Play grid has 5 columns'), cols === 5, cols); }
+    if (vp.n === 'desk') { const cols = await P.evaluate(() => getComputedStyle(document.getElementById('v26-all-grid')).gridTemplateColumns.split(' ').length); check(T('UI-019: desktop Play grid has 4 columns'), cols === 4, cols); }
     check(T('no sideways scroll on Play / Friends / History'), await sw());
     check(T('zero console / page errors'), errs.length === 0, errs.slice(0, 6));
     check(T('no native dialogs were shown in the whole run'), dialogs.length === 0, dialogs);
