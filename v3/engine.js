@@ -2026,7 +2026,19 @@
       t.classList.toggle('is-done', shown && g.swDone.includes(k) && !active);
     });
     const at = document.querySelector(`#sw-cat-tabs .sw-cat-tab[data-cat="${cat}"]`);
-    if (at && at.scrollIntoView && at.parentElement) { const p = at.parentElement, l = at.offsetLeft - p.offsetLeft; if (l < p.scrollLeft || l + at.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = Math.max(0, l - 16); }
+    if (at && at.parentElement) {
+      const p = at.parentElement;
+      if (p.scrollWidth <= p.clientWidth + 1) p.scrollLeft = 0;
+      else {
+        const l = at.offsetLeft - p.offsetLeft;
+        if (l < p.scrollLeft || l + at.offsetWidth > p.scrollLeft + p.clientWidth) p.scrollLeft = Math.max(0, l - 16);
+        const treas = p.querySelector('.sw-cat-tab[data-cat="treasury"]');
+        if (treas && cat !== 'treasury') {
+          const tl = treas.offsetLeft - p.offsetLeft;
+          if (tl < p.scrollLeft) p.scrollLeft = Math.max(0, tl);
+        }
+      }
+    }
     // Active category card
     const card = byId('sw-cat-card'); card.dataset.cat = cat;
     byId('sw-cat-icon').innerHTML = `<svg><use href="#sw-ico-${cat}"/></svg>`;

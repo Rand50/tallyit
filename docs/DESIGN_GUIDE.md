@@ -98,13 +98,13 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - The surface is fully opaque, `--st-sticky-bg` per `#setup-screen.setup-theme-<key>`. No alpha.
 - Measured: 365px on iPhone 402 (card width) and 560px on iPad and desktop, 65px tall, radius 12px.
 
-### 1.8 Play grid: 6 columns on desktop
+### 1.8 Play grid: 4 square columns on desktop
 
-<img src="design-guide/desktop-1440-play-grid.svg" width="560" alt="Desktop 1440 Play grid, 6 columns">
+<img src="design-guide/desktop-1440-play-grid.svg" width="560" alt="Desktop 1440 Play grid, 5 square columns">
 
-- `@media (min-width: 1200px) { #v26-all-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }`
-- So **All games** has 6 columns at 1200px and up (6 at 1440) and **5 on iPad landscape (1180px)**, which is under the breakpoint. Below 1200px the grid is `repeat(auto-fill, minmax(120px, 1fr))`, gap 0.7rem. Measured: 2 columns on iPhone 402, 5 on iPad portrait.
-- **Favorites** (`#v26-fav-grid`) always uses auto-fill (`repeat(auto-fill, minmax(120px, 1fr))`) at every size. The 6-column rule does not apply to it.
+- `@media (min-width: 1200px) { #v26-all-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }` with square tiles (`aspect-ratio: 1 / 1`) and `object-fit: contain` so published box-art titles stay uncropped.
+- So **All games** has 4 columns at 1200px and up (4 at 1440). Below 1200px the grid is `repeat(auto-fill, minmax(120px, 1fr))`, gap 0.7rem. Measured: 2 columns on iPhone 402, 5 on iPad portrait.
+- **Favorites** (`#v26-fav-grid`) uses the same 4-column desktop rule at 1200px and up, and auto-fill below that.
 - Play, landing and login are game-agnostic (dark navy and cyan). Tiles use official or approved box art, and each has a 44px favourite heart.
 
 ### 1.9 Shared scale

@@ -91,7 +91,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
     await tap('#ae-board [data-act="endturn"]'); s = await S();
     const rsn = await P.evaluate(() => (document.querySelector('#ae-board .ae-note') || {}).textContent);
     check(T('End turn at round end reshuffles the discard (round 2, deck of 6) and says so'), s.deck.length === 6 && s.discard.length === 0 && s.turnRound === 2 && /reshuffled/i.test(rsn || ''), [s.deck.length, s.turnRound, rsn]);
-    check(T('turn deck slots show the new round: 6 unused slots, "Round 2" in the meta'), await P.evaluate(() => document.querySelectorAll('#ae-board .ae-tslots i:not(.used)').length === 6 && /Round 2/.test(document.querySelector('#ae-board .ae-tmeta').textContent)), rsn);
+    check(T('turn deck slots show the new round: 6 unused slots, "Rd 2" in the meta'), await P.evaluate(() => document.querySelectorAll('#ae-board .ae-tslots i:not(.used)').length === 6 && /Rd 2/.test(document.querySelector('#ae-board .ae-tmeta').textContent)), rsn);
     await tap('#ae-board [data-act="draw"]'); s = await S();
     check(T('the next Draw takes the first card of the new round (5 left, 1 drawn)'), s.deck.length === 5 && s.discard.length === 1, [s.deck.length, s.discard.length]);
     // manual override (secondary): tap the turn card -> chooser -> pick Kadir
