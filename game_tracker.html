@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v47-catan-event-die-2026-12-21">
+<meta name="score-tracker-build" content="v48-catan-event-die-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -1337,6 +1337,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .soc-refresh-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   padding: 0.36rem 0.68rem;
   border-radius: 999px;
@@ -1347,6 +1348,58 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   cursor: pointer;
   touch-action: manipulation;
   transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+
+#btn-refresh-social {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: #d5d9e2;
+}
+
+#btn-refresh-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+#btn-refresh-social:disabled,
+#btn-refresh-social[aria-busy="true"] {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.soc-refresh-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 12px);
+  transform: translateX(-50%) translateY(8px);
+  z-index: 70;
+  max-width: min(calc(100% - 24px), 360px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1c1f26;
+  color: #f4f4f6;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.soc-refresh-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .soc-refresh-btn:hover,
@@ -15533,8 +15586,8 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 .v24-sheet-foot { padding: 12px 0 calc(var(--tt-sab, 0px) + 4px); }
 .v24-done-btn { width: 100%; min-height: 48px !important; justify-content: center; }
 
-/* ===== UI-004 / QA-004 (B): Friends ===== */
-#btn-refresh-social { display: none !important; }
+/* ===== UI-004 / QA-004 (B): Friends. Refresh restored 2026-12-21: header control, 44px target. ===== */
+#btn-refresh-social { display: inline-flex !important; }
 .soc-profile-name-row #btn-save-display-name { display: none !important; }
 .soc-profile-name-row.tt-dirty #btn-save-display-name { display: inline-flex !important; align-items: center; justify-content: center; }
 #btn-copy-code { width: 44px !important; height: 44px !important; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: inherit; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; }
@@ -16610,7 +16663,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 </style>
 </head>
 <body>
-<!-- Build: v47-catan-event-die-2026-12-21 -->
+<!-- Build: v48-catan-event-die-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -16729,7 +16782,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v47-catan-event-die-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v48-catan-event-die-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18756,7 +18809,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 <section id="view-social" class="view" aria-label="Friends and Groups">
   <div class="soc-top-bar">
     <h2 class="soc-top-title">Friends</h2>
-    <button type="button" id="btn-refresh-social" class="soc-refresh-btn" hidden onclick="window.refreshSocial && refreshSocial(true)" aria-label="Refresh friends and requests">
+    <button type="button" id="btn-refresh-social" class="soc-refresh-btn" onclick="window.refreshFriendsScreen && refreshFriendsScreen()" aria-label="Refresh friends" title="Refresh friends">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
         <polyline points="21 3 21 9 15 9"/>
@@ -18764,6 +18817,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
       <span>Refresh</span>
     </button>
   </div>
+  <div id="soc-refresh-toast" class="soc-refresh-toast" hidden role="status" aria-live="polite"></div>
 
   <!-- Loading / Error / Demo States -->
   <div id="soc-loading-banner" class="soc-state-banner is-loading hidden" hidden role="status" aria-live="polite">
@@ -18772,7 +18826,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
   <div id="soc-error-banner" class="soc-state-banner is-error hidden" hidden role="alert">
     <span id="soc-error-text">Could not refresh friends. Check your connection.</span>
-    <button type="button" class="soc-state-retry" onclick="window.refreshSocial && refreshSocial(true)">Retry</button>
+    <button type="button" class="soc-state-retry" onclick="window.refreshFriendsScreen ? refreshFriendsScreen() : (window.refreshSocial && refreshSocial(true))">Retry</button>
   </div>
 
   <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status">
@@ -37712,8 +37766,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const sameId = (a, b) => !!a && !!b && String(a).toLowerCase() === String(b).toLowerCase();
   function setSocialLoading(on) {
     const btn = byId('btn-refresh-social');
-    if (btn) { btn.classList.toggle('is-loading', !!on); btn.setAttribute('aria-busy', on ? 'true' : 'false'); }
+    if (btn) {
+      btn.classList.toggle('is-loading', !!on);
+      btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      btn.disabled = !!on;
+    }
     setHidden(byId('soc-loading-banner'), !on);
+  }
+  let socToastTimer = null;
+  function showSocialToast(msg) {
+    const t = byId('soc-refresh-toast');
+    if (!t || !msg) return;
+    t.textContent = String(msg);
+    t.hidden = false;
+    t.classList.add('show');
+    clearTimeout(socToastTimer);
+    socToastTimer = setTimeout(() => { t.classList.remove('show'); t.hidden = true; }, 2800);
   }
   function showFriendsError(msg) {
     const banner = byId('soc-error-banner');
@@ -37783,6 +37851,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (stale()) return;
     if (silent) { if (currentView === 'history') renderHistory(); else if (currentView === 'new') renderHome(); updateNavDot(); return; }
     rerenderSocialViews();
+  }
+  let friendsRefreshBusy = false;
+  async function refreshFriendsScreen() {
+    if (friendsRefreshBusy) return;
+    const btn = byId('btn-refresh-social');
+    if (btn && (btn.disabled || btn.getAttribute('aria-busy') === 'true')) return;
+    if (!currentUser) { showSocialToast('Sign in to refresh friends.'); return; }
+    if (!SAPI()) { showSocialToast('Could not refresh friends. Check your connection.'); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showSocialToast('You are offline. Check your connection and try again.');
+      return;
+    }
+    friendsRefreshBusy = true;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-loading'); }
+    try {
+      await refreshSocial(true);
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-loading'); }
+      const feed = global.TallyItV30Feed;
+      if (feed && typeof feed.refresh === 'function') {
+        try { await feed.refresh(); } catch (_) {}
+      }
+      if (lastFriendsError) showSocialToast('Could not refresh friends. Check your connection.');
+    } catch (e) {
+      console.warn('[social] friends refresh failed', e);
+      showSocialToast('Could not refresh friends. Check your connection.');
+    } finally {
+      friendsRefreshBusy = false;
+      setSocialLoading(false);
+    }
   }
   function rerenderSocialViews() {
     updateNavDot();
@@ -38411,7 +38508,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, saveDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
-    addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial,
+    addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
@@ -49323,7 +49420,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
      on the first pass (exactly what a user pressing Cancel would do, so no state changes); the themed sheet then asks, and on OK
      the same tap is replayed with that answer.
    - Escape closes the topmost sheet first (Link players over History detail, Create Group). Browser Back closes Link players (QA-023, QA-010).
-   - Friends B (UI-004): Save only after an edit, Copy as an icon, Refresh removed.
+   - Friends B (UI-004): Save only after an edit, Copy as an icon. Refresh restored 2026-12-21 in the Friends header.
    - Setup: single-option version picker hidden (QA-021), one header row (UI-014). Custom: no app header, theme-custom (UI-013, QA-011).
    - Text glyphs used as icons inside controls become 1.75px-stroke SVGs (UI-011).
    UI only: no scoring math, no engine.js edits; every engine function is called through its existing global. */

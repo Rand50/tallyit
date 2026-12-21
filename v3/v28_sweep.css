@@ -154,8 +154,8 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 .v24-sheet-foot { padding: 12px 0 calc(var(--tt-sab, 0px) + 4px); }
 .v24-done-btn { width: 100%; min-height: 48px !important; justify-content: center; }
 
-/* ===== UI-004 / QA-004 (B): Friends ===== */
-#btn-refresh-social { display: none !important; }
+/* ===== UI-004 / QA-004 (B): Friends. Refresh restored 2026-12-21: header control, 44px target. ===== */
+#btn-refresh-social { display: inline-flex !important; }
 .soc-profile-name-row #btn-save-display-name { display: none !important; }
 .soc-profile-name-row.tt-dirty #btn-save-display-name { display: inline-flex !important; align-items: center; justify-content: center; }
 #btn-copy-code { width: 44px !important; height: 44px !important; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: inherit; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; }

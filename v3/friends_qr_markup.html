@@ -9,7 +9,7 @@
 <section id="view-social" class="view" aria-label="Friends and Groups">
   <div class="soc-top-bar">
     <h2 class="soc-top-title">Friends</h2>
-    <button type="button" id="btn-refresh-social" class="soc-refresh-btn" hidden onclick="window.refreshSocial && refreshSocial(true)" aria-label="Refresh friends and requests">
+    <button type="button" id="btn-refresh-social" class="soc-refresh-btn" onclick="window.refreshFriendsScreen && refreshFriendsScreen()" aria-label="Refresh friends" title="Refresh friends">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
         <polyline points="21 3 21 9 15 9"/>
@@ -17,6 +17,7 @@
       <span>Refresh</span>
     </button>
   </div>
+  <div id="soc-refresh-toast" class="soc-refresh-toast" hidden role="status" aria-live="polite"></div>
 
   <!-- Loading / Error / Demo States -->
   <div id="soc-loading-banner" class="soc-state-banner is-loading hidden" hidden role="status" aria-live="polite">
@@ -25,7 +26,7 @@
 
   <div id="soc-error-banner" class="soc-state-banner is-error hidden" hidden role="alert">
     <span id="soc-error-text">Could not refresh friends. Check your connection.</span>
-    <button type="button" class="soc-state-retry" onclick="window.refreshSocial && refreshSocial(true)">Retry</button>
+    <button type="button" class="soc-state-retry" onclick="window.refreshFriendsScreen ? refreshFriendsScreen() : (window.refreshSocial && refreshSocial(true))">Retry</button>
   </div>
 
   <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status">
