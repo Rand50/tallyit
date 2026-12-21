@@ -1,21 +1,14 @@
 /* ==========================================================================
    TallyIt — Euchre partnership scoring
    window.EuchreLogic + module.exports
-   Pure functions: every mutator returns { ok, state, error } and leaves the
-   input untouched. 2v2 race to 10 / 11 / 15.
+   Fast 2v2 score tracking: tap +1 / +2 / +4 on a team. Race to 10 / 11 / 15.
    ========================================================================== */
 (function (global) {
   'use strict';
 
   const GAME_KEY = 'euchre';
-  const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'];
   const TARGETS = [10, 11, 15];
-  const OUTCOMES = {
-    made: { points: 1, toMaker: true, alone: false },
-    march: { points: 2, toMaker: true, alone: false },
-    euchred: { points: 2, toMaker: false, alone: false },
-    lone: { points: 4, toMaker: true, alone: true }
-  };
+  const POINTS = [1, 2, 4];
 
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
@@ -29,18 +22,10 @@
     const b = state.players[t * 2 + 1] && state.players[t * 2 + 1].name;
     return [a, b].filter(Boolean).join(' & ');
   }
-  function dealerName(state) {
-    const p = state.players[state.dealerIndex];
-    return (p && p.name) || '';
-  }
   function snapshot(state) {
     return {
       scores: state.scores.slice(),
       hand: state.hand,
-      dealerIndex: state.dealerIndex,
-      trump: state.trump,
-      makerTeam: state.makerTeam,
-      alone: !!state.alone,
       winnerTeam: state.winnerTeam,
       historyLen: state.history.length
     };
@@ -63,22 +48,12 @@
     if (names.some((n) => !n)) return { ok: false, state: null, error: 'Every Euchre seat needs a player name.' };
     let targetScore = int(o.targetScore);
     if (!TARGETS.includes(targetScore)) targetScore = 10;
-    const stickTheDealer = o.stickTheDealer !== false;
-    const dealerRaw = int(o.dealerIndex);
-    const dealerIndex = Number.isFinite(dealerRaw) ? ((dealerRaw % 4) + 4) % 4 : 0;
-    const trump = SUITS.includes(o.trump) ? o.trump : 'spades';
-    const makerTeam = o.makerTeam === 1 ? 1 : 0;
     const state = {
       id: o.id || null,
       type: GAME_KEY,
       startTime: o.startTime || new Date().toISOString(),
       targetScore: targetScore,
-      stickTheDealer: stickTheDealer,
       hand: 1,
-      dealerIndex: dealerIndex,
-      trump: trump,
-      makerTeam: makerTeam,
-      alone: false,
       scores: [0, 0],
       history: [],
       undoStack: [],
@@ -102,54 +77,23 @@
     return null;
   }
 
-  function setTrump(state, suit) {
-    const err = guardLive(state); if (err) return fail(state, err);
-    if (!SUITS.includes(suit)) return fail(state, 'Pick spades, hearts, diamonds, or clubs.');
-    const next = clone(state);
-    next.trump = suit;
-    return ok(next);
-  }
-  function setMaker(state, team) {
+  function scoreHand(state, team, points) {
     const err = guardLive(state); if (err) return fail(state, err);
     const t = team === 1 || team === '1' ? 1 : team === 0 || team === '0' ? 0 : NaN;
-    if (t !== 0 && t !== 1) return fail(state, 'Pick which team made trump.');
-    const next = clone(state);
-    next.makerTeam = t;
-    return ok(next);
-  }
-  function setAlone(state, alone) {
-    const err = guardLive(state); if (err) return fail(state, err);
-    const next = clone(state);
-    next.alone = !!alone;
-    return ok(next);
-  }
-
-  function scoreHand(state, outcome) {
-    const err = guardLive(state); if (err) return fail(state, err);
-    const spec = OUTCOMES[outcome];
-    if (!spec) return fail(state, 'Pick Made It, March, Euchred, or Lone March.');
+    const pts = int(points);
+    if (t !== 0 && t !== 1) return fail(state, 'Pick which team scored.');
+    if (!POINTS.includes(pts)) return fail(state, 'Score +1, +2, or +4.');
     const next = clone(state);
     next.undoStack = next.undoStack || [];
     next.undoStack.push(snapshot(next));
-    const maker = next.makerTeam === 1 ? 1 : 0;
-    const scoringTeam = spec.toMaker ? maker : (1 - maker);
-    next.scores[scoringTeam] += spec.points;
-    const entry = {
+    next.scores[t] += pts;
+    next.history.push({
       hand: next.hand,
-      dealerIndex: next.dealerIndex,
-      dealer: dealerName(next),
-      trump: next.trump,
-      makerTeam: maker,
-      alone: spec.alone || !!next.alone,
-      outcome: outcome,
-      points: spec.points,
-      scoringTeam: scoringTeam,
+      points: pts,
+      scoringTeam: t,
       scores: next.scores.slice()
-    };
-    next.history.push(entry);
+    });
     next.hand += 1;
-    next.dealerIndex = (next.dealerIndex + 1) % 4;
-    next.alone = false;
     applyScores(next);
     detectWinner(next);
     return ok(next);
@@ -164,10 +108,6 @@
     const prev = next.undoStack.pop();
     next.scores = prev.scores.slice();
     next.hand = prev.hand;
-    next.dealerIndex = prev.dealerIndex;
-    next.trump = prev.trump;
-    next.makerTeam = prev.makerTeam;
-    next.alone = !!prev.alone;
     next.winnerTeam = prev.winnerTeam;
     next.history = next.history.slice(0, prev.historyLen);
     next.over = next.winnerTeam != null;
@@ -213,12 +153,11 @@
         detail: h,
         hand: h.hand || (i + 1)
       })),
-      houseRules: { targetScore: state.targetScore, stickTheDealer: !!state.stickTheDealer },
+      houseRules: { targetScore: state.targetScore },
       meta: {
         game_key: GAME_KEY,
         euchre: {
           targetScore: state.targetScore,
-          stickTheDealer: !!state.stickTheDealer,
           scores: state.scores.slice(),
           winnerTeam: winnerTeam,
           hands: clone(state.history || [])
@@ -229,9 +168,8 @@
   }
 
   const api = {
-    GAME_KEY, SUITS, TARGETS, OUTCOMES,
-    createGame, teamLabel, dealerName,
-    setTrump, setMaker, setAlone, scoreHand,
+    GAME_KEY, TARGETS, POINTS,
+    createGame, teamLabel, scoreHand,
     canUndo, undo, finish
   };
   global.EuchreLogic = api;

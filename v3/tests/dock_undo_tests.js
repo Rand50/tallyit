@@ -472,7 +472,7 @@ t('terraformingmars: one greenery step undoes to the opening ledger', () => {
 t('euchre: one made hand undoes to the opening table', () => {
   roundTrip('euchre', () => {
     const game = g();
-    const r = global.EuchreLogic.scoreHand(game.eu, 'made');
+    const r = global.EuchreLogic.scoreHand(game.eu, 0, 1);
     assert.ok(r && r.ok, r && r.error);
     global.EuchreEngineSync(r.state);
   });

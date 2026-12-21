@@ -1,26 +1,8 @@
-<!-- TallyIt Euchre Lakeside Card Room (#eu-shell). Driven by euchre.js over window.EuchreLogic. -->
+<!-- TallyIt Euchre Classic Card Club baize (#eu-shell). Driven by euchre.js over window.EuchreLogic. -->
 <div id="eu-shell" class="eu-shell" aria-label="Euchre">
-  <img class="eu-backdrop eu-backdrop-portrait" src="assets/euchre/euchre_lakeside_bg.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
-  <img class="eu-backdrop eu-backdrop-wide" src="assets/euchre/euchre_lakeside_bg_wide.webp" alt="" width="1600" height="900" decoding="async" draggable="false" aria-hidden="true">
-  <svg class="eu-defs" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <symbol id="eu-suit-spades" viewBox="0 0 24 24"><path d="M12 2.2C12 2.2 3.6 10.2 3.6 14.6c0 3.3 2.7 5.2 5.3 3.8-.5 2.3-2 3.8-3.6 4.8h13.4c-1.6-1-3.1-2.5-3.6-4.8 2.6 1.4 5.3-.5 5.3-3.8C20.4 10.2 12 2.2 12 2.2z"/></symbol>
-      <symbol id="eu-suit-hearts" viewBox="0 0 24 24"><path d="M12 21.2S3.2 14.4 3.2 8.8C3.2 5.7 5.6 3.6 8.3 3.6c1.8 0 3.2 1 3.7 2.5.5-1.5 1.9-2.5 3.7-2.5 2.7 0 5.1 2.1 5.1 5.2 0 5.6-8.8 12.4-8.8 12.4z"/></symbol>
-      <symbol id="eu-suit-diamonds" viewBox="0 0 24 24"><path d="M12 2.4 20.6 12 12 21.6 3.4 12z"/></symbol>
-      <symbol id="eu-suit-clubs" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4.1"/><circle cx="7.1" cy="13.4" r="4.1"/><circle cx="16.9" cy="13.4" r="4.1"/><path d="M10.6 14.8h2.8l1.1 6.4H9.5z"/></symbol>
-    </defs>
-  </svg>
-
   <header class="eu-head">
-    <div class="eu-head-copy">
-      <h1 class="eu-title">EUCHRE</h1>
-      <p class="eu-sub" id="eu-hand-label">HAND 1 · RACE TO 10</p>
-      <p class="eu-dealer" id="eu-dealer">Dealer: Rand</p>
-    </div>
-    <div class="eu-cube" id="eu-cube" aria-hidden="true">
-      <img class="eu-cube-art" src="assets/euchre/euchre_trump_cube.webp" alt="" width="355" height="360" decoding="async" draggable="false">
-      <svg class="eu-cube-suit is-spades" id="eu-cube-suit" viewBox="0 0 24 24" focusable="false"><use href="#eu-suit-spades"/></svg>
-    </div>
+    <h1 class="eu-title">EUCHRE</h1>
+    <p class="eu-sub" id="eu-hand-label">HAND 1 · RACE TO 10</p>
   </header>
 
   <div class="eu-scores" id="eu-scores">
@@ -28,42 +10,32 @@
       <h2 class="eu-team-name" id="eu-team-0-name">Rand &amp; Audrey</h2>
       <p class="eu-team-score" id="eu-score-0">0</p>
       <div class="eu-pips" id="eu-pips-0" aria-hidden="true"></div>
+      <div class="eu-card-acts">
+        <button type="button" class="eu-act" id="eu-t0-p1" data-team="0" data-points="1"><span>+1</span><small>Hand</small></button>
+        <button type="button" class="eu-act" id="eu-t0-p2" data-team="0" data-points="2"><span>+2</span><small>March / Euchre</small></button>
+        <button type="button" class="eu-act" id="eu-t0-p4" data-team="0" data-points="4"><span>+4</span><small>Lone</small></button>
+      </div>
     </article>
     <article class="eu-card eu-card-1" id="eu-team-1">
       <h2 class="eu-team-name" id="eu-team-1-name">Alex &amp; Sam</h2>
       <p class="eu-team-score" id="eu-score-1">0</p>
       <div class="eu-pips" id="eu-pips-1" aria-hidden="true"></div>
+      <div class="eu-card-acts">
+        <button type="button" class="eu-act" id="eu-t1-p1" data-team="1" data-points="1"><span>+1</span><small>Hand</small></button>
+        <button type="button" class="eu-act" id="eu-t1-p2" data-team="1" data-points="2"><span>+2</span><small>March / Euchre</small></button>
+        <button type="button" class="eu-act" id="eu-t1-p4" data-team="1" data-points="4"><span>+4</span><small>Lone</small></button>
+      </div>
     </article>
   </div>
 
-  <section class="eu-hand" id="eu-hand" aria-label="Score this hand">
-    <p class="eu-kicker">TRUMP SUIT</p>
-    <div class="eu-suits" id="eu-suits" role="radiogroup" aria-label="Trump suit">
-      <button type="button" class="eu-suit is-on" data-suit="spades" id="eu-trump-spades" aria-label="Spades trump" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-spades"/></svg></button>
-      <button type="button" class="eu-suit is-red" data-suit="hearts" id="eu-trump-hearts" aria-label="Hearts trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-hearts"/></svg></button>
-      <button type="button" class="eu-suit is-red" data-suit="diamonds" id="eu-trump-diamonds" aria-label="Diamonds trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-diamonds"/></svg></button>
-      <button type="button" class="eu-suit" data-suit="clubs" id="eu-trump-clubs" aria-label="Clubs trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-clubs"/></svg></button>
+  <p class="eu-recent" id="eu-recent" hidden></p>
+
+  <section class="eu-win" id="eu-win" hidden>
+    <p class="eu-win-text" id="eu-win-text"></p>
+    <div class="eu-win-acts">
+      <button type="button" class="eu-win-btn" id="eu-btn-log">Log</button>
+      <button type="button" class="eu-win-btn eu-win-btn-ghost" id="eu-btn-new">New Game</button>
     </div>
-    <div class="eu-maker-row">
-      <div class="eu-maker-block">
-        <p class="eu-kicker">MAKER</p>
-        <div class="eu-maker" role="radiogroup" aria-label="Maker team">
-          <button type="button" class="eu-maker-btn is-on" id="eu-maker-0" data-team="0" aria-pressed="true">Rand &amp; Audrey</button>
-          <button type="button" class="eu-maker-btn" id="eu-maker-1" data-team="1" aria-pressed="false">Alex &amp; Sam</button>
-        </div>
-      </div>
-      <div class="eu-alone-block">
-        <p class="eu-kicker">ALONE</p>
-        <button type="button" class="eu-alone tt-44-exempt" id="eu-alone" role="switch" aria-checked="false" aria-label="Going alone"><span class="eu-alone-knob"></span></button>
-      </div>
-    </div>
-    <div class="eu-actions" id="eu-actions">
-      <button type="button" class="eu-act eu-act-made" id="eu-btn-made" data-outcome="made"><span>+1</span><small>Made It</small></button>
-      <button type="button" class="eu-act eu-act-march" id="eu-btn-march" data-outcome="march"><span>+2</span><small>March</small></button>
-      <button type="button" class="eu-act eu-act-euchred" id="eu-btn-euchred" data-outcome="euchred"><span>+2</span><small>Euchred</small></button>
-      <button type="button" class="eu-act eu-act-lone" id="eu-btn-lone" data-outcome="lone"><span>+4</span><small>Lone March</small></button>
-    </div>
-    <p class="eu-win" id="eu-win" hidden></p>
-    <p class="eu-msg" id="eu-msg" hidden></p>
   </section>
+  <p class="eu-msg" id="eu-msg" hidden></p>
 </div>

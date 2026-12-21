@@ -22,19 +22,14 @@ function must(r) {
   return r.state;
 }
 
-t('createGame: 4 partners, race to 10, hand 1, dealer 0, spades, Stick the Dealer on', () => {
+t('createGame: 4 partners, race to 10, hand 1, empty history', () => {
   const s = game();
   assert.strictEqual(EU.GAME_KEY, 'euchre');
   assert.strictEqual(s.type, 'euchre');
   assert.strictEqual(s.players.length, 4);
   assert.deepStrictEqual(s.scores, [0, 0]);
   assert.strictEqual(s.targetScore, 10);
-  assert.strictEqual(s.stickTheDealer, true);
   assert.strictEqual(s.hand, 1);
-  assert.strictEqual(s.dealerIndex, 0);
-  assert.strictEqual(s.trump, 'spades');
-  assert.strictEqual(s.makerTeam, 0);
-  assert.strictEqual(s.alone, false);
   assert.deepStrictEqual(s.history, []);
   assert.strictEqual(s.winnerTeam, null);
   assert.strictEqual(EU.teamLabel(s, 0), 'Rand & Audrey');
@@ -43,97 +38,47 @@ t('createGame: 4 partners, race to 10, hand 1, dealer 0, spades, Stick the Deale
   assert.ok(!EU.createGame([]).ok);
 });
 
-t('+1 Made It awards the maker team and rotates the dealer', () => {
+t('+1 Hand adds one point to the tapped team', () => {
   let s = game();
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.scoreHand(s, 'made'));
+  s = must(EU.scoreHand(s, 0, 1));
   assert.deepStrictEqual(s.scores, [1, 0]);
   assert.strictEqual(s.hand, 2);
-  assert.strictEqual(s.dealerIndex, 1);
   assert.strictEqual(s.history.length, 1);
-  assert.strictEqual(s.history[0].outcome, 'made');
   assert.strictEqual(s.history[0].points, 1);
   assert.strictEqual(s.history[0].scoringTeam, 0);
   assert.strictEqual(s.winnerTeam, null);
 });
 
-t('+2 March awards the maker team two points', () => {
+t('+2 March / Euchre adds two points to the tapped team', () => {
   let s = game();
-  s = must(EU.setMaker(s, 1));
-  s = must(EU.scoreHand(s, 'march'));
+  s = must(EU.scoreHand(s, 1, 2));
   assert.deepStrictEqual(s.scores, [0, 2]);
-  assert.strictEqual(s.history[0].outcome, 'march');
-  assert.strictEqual(s.history[0].alone, false);
-});
-
-t('+2 Euchred credits the defending team, not the maker', () => {
-  let s = game();
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.scoreHand(s, 'euchred'));
-  assert.deepStrictEqual(s.scores, [0, 2]);
-  assert.strictEqual(s.history[0].scoringTeam, 1);
   assert.strictEqual(s.history[0].points, 2);
-  s = must(EU.setMaker(s, 1));
-  s = must(EU.scoreHand(s, 'euchred'));
-  assert.deepStrictEqual(s.scores, [2, 2]);
-  assert.strictEqual(s.dealerIndex, 2);
-  assert.strictEqual(s.hand, 3);
+  assert.strictEqual(s.history[0].scoringTeam, 1);
 });
 
-t('+4 Lone March awards the maker four and records alone', () => {
+t('+4 Lone adds four points to the tapped team', () => {
   let s = game();
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.setAlone(s, true));
-  s = must(EU.scoreHand(s, 'lone'));
+  s = must(EU.scoreHand(s, 0, 4));
   assert.deepStrictEqual(s.scores, [4, 0]);
-  assert.strictEqual(s.history[0].outcome, 'lone');
-  assert.strictEqual(s.history[0].alone, true);
   assert.strictEqual(s.history[0].points, 4);
-  assert.strictEqual(s.alone, false);
+  assert.strictEqual(s.history[0].scoringTeam, 0);
 });
 
-t('dealer rotates clockwise through all four seats', () => {
-  let s = game();
-  assert.strictEqual(EU.dealerName(s), 'Rand');
-  s = must(EU.scoreHand(s, 'made'));
-  assert.strictEqual(s.dealerIndex, 1);
-  assert.strictEqual(EU.dealerName(s), 'Audrey');
-  s = must(EU.scoreHand(s, 'made'));
-  assert.strictEqual(EU.dealerName(s), 'Alex');
-  s = must(EU.scoreHand(s, 'made'));
-  assert.strictEqual(EU.dealerName(s), 'Sam');
-  s = must(EU.scoreHand(s, 'made'));
-  assert.strictEqual(s.dealerIndex, 0);
-  assert.strictEqual(EU.dealerName(s), 'Rand');
+t('only +1, +2, and +4 are legal hand scores', () => {
+  const s = game();
+  assert.ok(!EU.scoreHand(s, 0, 3).ok);
+  assert.ok(!EU.scoreHand(s, 2, 1).ok);
 });
 
-t('trump can be set and is stored on the hand', () => {
+t('Undo restores scores, hand, and clears a winner', () => {
   let s = game();
-  s = must(EU.setTrump(s, 'hearts'));
-  assert.strictEqual(s.trump, 'hearts');
-  s = must(EU.scoreHand(s, 'made'));
-  assert.strictEqual(s.history[0].trump, 'hearts');
-  assert.ok(!EU.setTrump(s, 'jokers').ok);
-});
-
-t('Undo restores scores, hand, dealer, maker, trump, and clears a winner', () => {
-  let s = game();
-  s = must(EU.setTrump(s, 'clubs'));
-  s = must(EU.setMaker(s, 1));
-  s = must(EU.setAlone(s, true));
-  const before = JSON.parse(JSON.stringify({
-    scores: s.scores, hand: s.hand, dealerIndex: s.dealerIndex,
-    makerTeam: s.makerTeam, trump: s.trump, alone: s.alone
-  }));
-  s = must(EU.scoreHand(s, 'lone'));
+  s = must(EU.scoreHand(s, 1, 4));
+  const before = { scores: [0, 0], hand: 1 };
   assert.ok(EU.canUndo(s));
   s = must(EU.undo(s));
   assert.deepStrictEqual(s.scores, before.scores);
   assert.strictEqual(s.hand, before.hand);
-  assert.strictEqual(s.dealerIndex, before.dealerIndex);
-  assert.strictEqual(s.makerTeam, before.makerTeam);
-  assert.strictEqual(s.trump, before.trump);
-  assert.strictEqual(s.alone, before.alone);
   assert.strictEqual(s.history.length, 0);
   assert.strictEqual(s.winnerTeam, null);
   assert.ok(!EU.canUndo(s));
@@ -141,45 +86,37 @@ t('Undo restores scores, hand, dealer, maker, trump, and clears a winner', () =>
 
 t('win detection when a team reaches the target score', () => {
   let s = game(null, { targetScore: 10 });
-  for (let i = 0; i < 4; i++) {
-    s = must(EU.setMaker(s, 0));
-    s = must(EU.scoreHand(s, 'march'));
-  }
+  for (let i = 0; i < 4; i++) s = must(EU.scoreHand(s, 0, 2));
   assert.deepStrictEqual(s.scores, [8, 0]);
   assert.strictEqual(s.winnerTeam, null);
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.scoreHand(s, 'march'));
+  s = must(EU.scoreHand(s, 0, 2));
   assert.deepStrictEqual(s.scores, [10, 0]);
   assert.strictEqual(s.winnerTeam, 0);
-  assert.ok(!EU.scoreHand(s, 'made').ok);
+  assert.ok(!EU.scoreHand(s, 1, 1).ok);
   s = must(EU.undo(s));
   assert.strictEqual(s.winnerTeam, null);
   assert.deepStrictEqual(s.scores, [8, 0]);
 });
 
-t('defenders can win by euchring the makers', () => {
+t('either team can win by reaching the target', () => {
   let s = game(null, { targetScore: 10 });
   s.scores = [3, 8];
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.scoreHand(s, 'euchred'));
+  s.players[0].score = 3; s.players[1].score = 3;
+  s.players[2].score = 8; s.players[3].score = 8;
+  s = must(EU.scoreHand(s, 1, 2));
   assert.deepStrictEqual(s.scores, [3, 10]);
   assert.strictEqual(s.winnerTeam, 1);
 });
 
-t('target 11 and 15, Stick the Dealer can be turned off', () => {
-  const a = game(null, { targetScore: 11, stickTheDealer: false });
-  assert.strictEqual(a.targetScore, 11);
-  assert.strictEqual(a.stickTheDealer, false);
-  const b = game(null, { targetScore: 15 });
-  assert.strictEqual(b.targetScore, 15);
+t('target 11 and 15 are accepted', () => {
+  assert.strictEqual(game(null, { targetScore: 11 }).targetScore, 11);
+  assert.strictEqual(game(null, { targetScore: 15 }).targetScore, 15);
 });
 
 t('finish writes a History record with team scores on every partner', () => {
   let s = game(['Rand', 'Audrey', 'Alex', 'Sam'], { id: 'eu1', targetScore: 10 });
-  s = must(EU.setMaker(s, 0));
-  s = must(EU.scoreHand(s, 'lone'));
-  s = must(EU.setMaker(s, 1));
-  s = must(EU.scoreHand(s, 'march'));
+  s = must(EU.scoreHand(s, 0, 4));
+  s = must(EU.scoreHand(s, 1, 2));
   const fin = EU.finish(s);
   assert.ok(fin.ok, fin.error);
   const rec = fin.record;
@@ -202,9 +139,8 @@ t('catalog, house rules, and record tools register Euchre', () => {
   assert.strictEqual(Social.GAMES_META.euchre.name, 'Euchre');
   assert.strictEqual(VC.normalizeGameKey('euchre'), 'euchre');
   const schema = HR.getRuleSchema('euchre');
-  assert.ok(Array.isArray(schema) && schema.some((r) => r.key === 'stickTheDealer'));
+  assert.ok(Array.isArray(schema) && schema.some((r) => r.key === 'targetScore'));
   const defs = HR.getDefaultRules('euchre');
-  assert.strictEqual(defs.stickTheDealer, true);
   assert.strictEqual(defs.targetScore, 10);
   assert.strictEqual(RT.GAMES.euchre.name, 'Euchre');
   const vars = VC.getVariationsForGame('euchre');

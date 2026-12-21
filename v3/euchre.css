@@ -1,23 +1,22 @@
-/* Euchre — Lakeside Card Room & Brass Trump Cube. Every rule starts with body.theme-euchre. */
+/* Euchre — Classic Card Club forest baize. Every rule starts with body.theme-euchre. */
 body.theme-euchre {
-  --eu-cream: #faf4e8;
-  --eu-cream-2: #f5ecdc;
-  --eu-navy: #1b365d;
-  --eu-navy-2: #163056;
-  --eu-crimson: #9b2335;
-  --eu-crimson-2: #b4232c;
-  --eu-teal: #1f6b62;
-  --eu-brass: #c4a15a;
-  --eu-brass-2: #a7843d;
-  --eu-ink: #1c2430;
-  --eu-muted: #5c5348;
+  --eu-baize: #143322;
+  --eu-baize-deep: #0f281b;
+  --eu-header: #0e2418;
+  --eu-ivory: #f7f1e4;
+  --eu-ivory-2: #efe6d4;
+  --eu-crimson: #a8242c;
+  --eu-navy: #1a3a66;
+  --eu-ink: #f4efe4;
+  --eu-muted: #c9d4c8;
   --eu-serif: Georgia, "Times New Roman", serif;
   --eu-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  background-color: #c4a574;
-  background-image: url("./assets/euchre/euchre_lakeside_bg.webp");
-  background-size: cover;
-  background-position: 50% 85%;
-  background-repeat: no-repeat;
+  background-color: var(--eu-baize-deep);
+  background-image:
+    radial-gradient(ellipse at 50% 18%, rgba(255, 248, 230, 0.10) 0%, rgba(20, 51, 34, 0) 52%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.28) 0%, rgba(15, 40, 27, 0) 46%),
+    repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #143322 0%, #0f281b 100%);
   color: var(--eu-ink);
   font-family: var(--eu-sans);
   overflow-x: hidden;
@@ -25,20 +24,26 @@ body.theme-euchre {
 body.theme-euchre .app-header {
   position: relative;
   z-index: 3;
-  background: #faf4e8;
-  color: var(--eu-navy);
-  border-bottom: 1px solid rgba(27, 54, 93, 0.12);
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+  background: #0e2418;
+  color: #f7f1e4;
+  border-bottom: 1px solid rgba(247, 241, 228, 0.16);
 }
-body.theme-euchre .app-header .app-brand h1 { color: var(--eu-navy); }
+body.theme-euchre .app-header .app-brand h1,
+body.theme-euchre .app-header .app-brand-mark { color: #f7f1e4; }
 body.theme-euchre .app-header .v20-fs-btn,
 body.theme-euchre .app-header .v20-hmenu-btn {
-  background: #2c2824;
-  border-color: rgba(44, 40, 36, 0.9);
-  color: #faf4e8;
+  background: #143322;
+  border-color: rgba(247, 241, 228, 0.22);
+  color: #ffffff;
 }
 body.theme-euchre .app-header .v20-fs-btn svg,
-body.theme-euchre .app-header .v20-hmenu-btn svg { color: #faf4e8; stroke: #faf4e8; }
-body.theme-euchre .app-header .v20-hmenu-btn svg circle { fill: #faf4e8; }
+body.theme-euchre .app-header .v20-hmenu-btn svg { color: #ffffff; stroke: #ffffff; }
+body.theme-euchre .app-header .v20-hmenu-btn svg circle { fill: #ffffff; }
 body.theme-euchre #generic-board,
 body.theme-euchre #catan-board,
 body.theme-euchre #flip7-board,
@@ -59,7 +64,8 @@ body.theme-euchre #dice-open-btn { display: none !important; }
 body.theme-euchre #eu-shell { display: flex; }
 
 body.theme-euchre #view-active {
-  max-width: 560px;
+  max-width: none;
+  width: 100%;
   margin: 0 auto;
   padding: 0;
 }
@@ -67,260 +73,103 @@ body.theme-euchre #eu-shell {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px !important;
   min-height: calc(100dvh - 56px);
-  padding: calc(4px + var(--tt-sat-c, 8px)) 12px calc(var(--v262-dock-h, 78px) + var(--tt-nav-h, 64px) + var(--tt-fb-pad, 0px) + 10px);
+  margin: 0 auto;
+  padding: 12px 14px calc(var(--v262-dock-h, 78px) + var(--tt-nav-h, 64px) + var(--tt-fb-pad, 0px) + 12px);
   box-sizing: border-box;
 }
 body.theme-euchre #eu-shell *,
 body.theme-euchre #eu-shell *::before,
 body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
-body.theme-euchre .eu-backdrop {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 85%;
-  pointer-events: none;
-  z-index: 0;
-}
-body.theme-euchre .eu-backdrop-wide { display: none; }
-body.theme-euchre #eu-shell > :not(.eu-backdrop) { position: relative; z-index: 1; }
-body.theme-euchre .eu-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-body.theme-euchre .eu-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 92px;
-}
-body.theme-euchre .eu-head-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 6px 10px 8px 2px;
-  border-radius: 12px;
-  background: linear-gradient(180deg, rgba(250, 244, 232, 0.78) 0%, rgba(250, 244, 232, 0.42) 70%, rgba(250, 244, 232, 0) 100%);
-}
+body.theme-euchre .eu-head { text-align: center; padding: 4px 0 2px; }
 body.theme-euchre .eu-title {
   margin: 0;
   font-family: var(--eu-serif);
-  font-size: clamp(34px, 9vw, 46px);
+  font-size: clamp(28px, 7vw, 42px);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 0.95;
-  color: var(--eu-navy);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: #f7f1e4;
 }
 body.theme-euchre .eu-sub {
   margin: 6px 0 0;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--eu-navy);
+  color: #d5e0d4;
 }
-body.theme-euchre .eu-dealer {
-  margin: 3px 0 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--eu-muted);
-}
-body.theme-euchre .eu-cube {
-  position: relative;
-  flex: 0 0 92px;
-  width: 92px;
-  height: 92px;
-  filter: drop-shadow(0 8px 10px rgba(40, 28, 12, 0.28));
-}
-body.theme-euchre .eu-cube-art {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-body.theme-euchre .eu-cube-suit {
-  position: absolute;
-  left: 56%;
-  top: 54%;
-  width: 39px;
-  height: 39px;
-  transform: translate(-50%, -50%);
-  fill: #1a1a1a;
-}
-body.theme-euchre .eu-cube-suit.is-hearts,
-body.theme-euchre .eu-cube-suit.is-diamonds { fill: #b4232c; }
 
 body.theme-euchre .eu-scores {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 body.theme-euchre .eu-card {
-  background: #faf4e8;
-  background-image:
-    radial-gradient(rgba(90, 70, 40, 0.05) 0.6px, transparent 0.7px);
-  background-size: 3px 3px;
-  border-radius: 14px;
-  padding: 12px 10px 10px;
+  background: #f7f1e4;
+  border-radius: 16px;
+  padding: 14px 12px 12px;
   text-align: center;
-  box-shadow: 0 8px 18px rgba(40, 28, 12, 0.16);
-  border: 1px solid rgba(120, 90, 50, 0.18);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(247, 241, 228, 0.35);
   position: relative;
 }
 body.theme-euchre .eu-card::before {
   content: "";
   position: absolute;
-  inset: 6px;
-  border: 1px solid rgba(27, 54, 93, 0.28);
-  border-radius: 10px;
+  inset: 7px;
+  border: 1px solid rgba(26, 58, 102, 0.22);
+  border-radius: 11px;
   pointer-events: none;
 }
-body.theme-euchre .eu-card-0::before { border-color: rgba(155, 35, 53, 0.45); box-shadow: inset 0 0 0 1px rgba(155, 35, 53, 0.18); }
-body.theme-euchre .eu-card-1::before { border-color: rgba(27, 54, 93, 0.4); box-shadow: inset 0 0 0 1px rgba(27, 54, 93, 0.16); }
-body.theme-euchre .eu-card.is-lead { box-shadow: 0 0 0 2px rgba(196, 161, 90, 0.85), 0 8px 18px rgba(40, 28, 12, 0.16); }
-body.theme-euchre .eu-card.is-win { box-shadow: 0 0 0 3px #c4a15a, 0 8px 18px rgba(40, 28, 12, 0.18); }
+body.theme-euchre .eu-card-0::before { border-color: rgba(168, 36, 44, 0.38); }
+body.theme-euchre .eu-card-1::before { border-color: rgba(26, 58, 102, 0.38); }
+body.theme-euchre .eu-card.is-lead { box-shadow: 0 0 0 2px rgba(247, 241, 228, 0.55), 0 10px 22px rgba(0, 0, 0, 0.22); }
+body.theme-euchre .eu-card.is-win { box-shadow: 0 0 0 3px #f7f1e4, 0 10px 22px rgba(0, 0, 0, 0.24); }
 body.theme-euchre .eu-team-name {
   margin: 0;
   font-family: var(--eu-serif);
-  font-size: clamp(15px, 4.2vw, 20px);
+  font-size: clamp(18px, 4.6vw, 26px);
   font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
-body.theme-euchre .eu-card-0 .eu-team-name { color: var(--eu-crimson); }
-body.theme-euchre .eu-card-1 .eu-team-name { color: var(--eu-navy); }
+body.theme-euchre .eu-card-0 .eu-team-name,
+body.theme-euchre .eu-card-0 .eu-team-score { color: #a8242c; }
+body.theme-euchre .eu-card-1 .eu-team-name,
+body.theme-euchre .eu-card-1 .eu-team-score { color: #1a3a66; }
 body.theme-euchre .eu-team-score {
-  margin: 4px 0 8px;
+  margin: 6px 0 8px;
   font-family: var(--eu-serif);
-  font-size: clamp(48px, 14vw, 68px);
+  font-size: clamp(52px, 14vw, 84px);
   font-weight: 700;
   line-height: 0.9;
 }
-body.theme-euchre .eu-card-0 .eu-team-score { color: var(--eu-crimson); }
-body.theme-euchre .eu-card-1 .eu-team-score { color: var(--eu-navy); }
 body.theme-euchre .eu-pips {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
   min-height: 14px;
+  margin-bottom: 12px;
 }
 body.theme-euchre .eu-pip {
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
   border: 1.5px solid currentColor;
   background: transparent;
 }
-body.theme-euchre .eu-card-0 .eu-pip { color: var(--eu-crimson); }
-body.theme-euchre .eu-card-1 .eu-pip { color: var(--eu-navy); }
+body.theme-euchre .eu-card-0 .eu-pip { color: #a8242c; }
+body.theme-euchre .eu-card-1 .eu-pip { color: #1a3a66; }
 body.theme-euchre .eu-pip.is-on { background: currentColor; }
-
-body.theme-euchre .eu-hand {
-  position: relative;
-  background: #faf4e8;
-  background-image: radial-gradient(rgba(90, 70, 40, 0.05) 0.6px, transparent 0.7px);
-  background-size: 3px 3px;
-  border-radius: 16px;
-  padding: 12px 12px 12px;
-  box-shadow: 0 8px 18px rgba(40, 28, 12, 0.16);
-  border: 1px solid rgba(120, 90, 50, 0.18);
-}
-body.theme-euchre .eu-kicker {
-  margin: 0 0 6px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  color: var(--eu-navy);
-}
-body.theme-euchre .eu-suits {
+body.theme-euchre .eu-card-acts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
-  margin-bottom: 10px;
-}
-body.theme-euchre .eu-suit {
-  min-height: 52px;
-  border-radius: 10px;
-  border: 1.5px solid rgba(27, 54, 93, 0.18);
-  background: #fffaf1;
-  color: #1a1a1a;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-body.theme-euchre .eu-suit svg { width: 28px; height: 28px; fill: currentColor; }
-body.theme-euchre .eu-suit.is-red { color: #b4232c; }
-body.theme-euchre .eu-suit.is-on {
-  border-color: var(--eu-navy);
-  box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.18);
-  background: #fff;
-}
-body.theme-euchre .eu-maker-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 10px;
-  margin-bottom: 10px;
-}
-body.theme-euchre .eu-maker-block { flex: 1 1 auto; min-width: 0; }
-body.theme-euchre .eu-maker {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 0;
-  background: #efe6d4;
-  border-radius: 999px;
-  padding: 3px;
-}
-body.theme-euchre .eu-maker-btn {
-  min-height: 44px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--eu-navy);
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  padding: 0 6px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-body.theme-euchre .eu-maker-btn.is-on {
-  background: #fff;
-  color: var(--eu-crimson);
-  box-shadow: 0 1px 4px rgba(40, 28, 12, 0.12);
-}
-body.theme-euchre #eu-maker-1.is-on { color: var(--eu-navy); }
-body.theme-euchre .eu-alone-block { flex: 0 0 auto; text-align: center; }
-body.theme-euchre .eu-alone {
-  width: 52px;
-  min-width: 52px;
-  height: 32px;
-  min-height: 32px !important;
-  border: 0;
-  border-radius: 999px;
-  background: #d9d0c2;
-  position: relative;
-  padding: 0;
-}
-body.theme-euchre .eu-alone-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0,0,0,.2);
-}
-body.theme-euchre .eu-alone[aria-checked="true"] { background: #c4a15a; }
-body.theme-euchre .eu-alone[aria-checked="true"] .eu-alone-knob { left: 23px; }
-body.theme-euchre .eu-actions {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
 }
 body.theme-euchre .eu-act {
   min-height: 58px;
@@ -331,56 +180,94 @@ body.theme-euchre .eu-act {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  padding: 6px 2px;
-  box-shadow: 0 3px 0 rgba(20, 16, 10, 0.18);
+  gap: 2px;
+  padding: 8px 4px;
+  box-shadow: 0 3px 0 rgba(10, 16, 12, 0.22);
 }
-body.theme-euchre .eu-act span { font-size: 16px; font-weight: 800; line-height: 1; }
-body.theme-euchre .eu-act small { font-size: 10px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
-body.theme-euchre .eu-act-made { background: #1b365d; }
-body.theme-euchre .eu-act-march { background: #1f6b62; }
-body.theme-euchre .eu-act-euchred { background: #9b2335; }
-body.theme-euchre .eu-act-lone { background: #8a6420; color: #ffffff; }
+body.theme-euchre .eu-card-0 .eu-act { background: #a8242c; }
+body.theme-euchre .eu-card-1 .eu-act { background: #1a3a66; }
+body.theme-euchre .eu-act span { font-size: 20px; font-weight: 800; line-height: 1; }
+body.theme-euchre .eu-act small { font-size: 10px; font-weight: 700; line-height: 1.15; }
 body.theme-euchre .eu-act:disabled { opacity: 0.45; }
-body.theme-euchre .eu-win,
-body.theme-euchre .eu-msg {
-  margin: 8px 0 0;
+
+body.theme-euchre .eu-recent {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(14, 36, 24, 0.72);
+  color: #f4efe4;
+  font-size: 13px;
+  font-weight: 600;
   text-align: center;
-  font-weight: 700;
-  font-size: 14px;
+  line-height: 1.35;
 }
-body.theme-euchre .eu-win { color: var(--eu-navy); }
-body.theme-euchre .eu-msg { color: var(--eu-crimson); }
+body.theme-euchre .eu-recent[hidden],
 body.theme-euchre .eu-win[hidden],
 body.theme-euchre .eu-msg[hidden] { display: none; }
+body.theme-euchre .eu-win {
+  padding: 14px 12px;
+  border-radius: 14px;
+  background: #f7f1e4;
+  text-align: center;
+}
+body.theme-euchre .eu-win-text {
+  margin: 0 0 10px;
+  font-family: var(--eu-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: #143322;
+}
+body.theme-euchre .eu-win-acts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+body.theme-euchre .eu-win-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 10px;
+  background: #143322;
+  color: #f7f1e4;
+  font-weight: 800;
+}
+body.theme-euchre .eu-win-btn-ghost {
+  background: transparent;
+  color: #143322;
+  border: 1.5px solid #143322;
+}
+body.theme-euchre .eu-msg {
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: #f3c7c4;
+}
 
 body.theme-euchre #v262-ctl {
-  --v262-surf: #faf4e8;
-  --v262-fg: #1b365d;
-  --v262-frame: #c4a15a;
-  --v262-acc: #1b365d;
-  --v262-acc-ink: #faf4e8;
-  --v262-danger: #9b2335;
+  --v262-surf: #0e2418;
+  --v262-fg: #f7f1e4;
+  --v262-frame: rgba(247, 241, 228, 0.28);
+  --v262-acc: #f7f1e4;
+  --v262-acc-ink: #0e2418;
+  --v262-danger: #f0b4b0;
 }
 body.theme-euchre .bottom-nav {
-  --tt-nav-bg: #f5ecdc;
-  --tt-nav-fg: #1b365d;
-  --tt-nav-line: #c4a15a;
-  --tt-nav-dot: #9b2335;
+  --tt-nav-bg: #0e2418;
+  --tt-nav-fg: #f7f1e4;
+  --tt-nav-line: rgba(247, 241, 228, 0.22);
+  --tt-nav-dot: #f7f1e4;
   --tt-nav-font: Georgia, "Times New Roman", serif;
 }
-body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #1b365d; --tt-dlg-acc-ink: #faf4e8; }
-body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid var(--eu-navy); outline-offset: 2px; }
+body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #143322; --tt-dlg-acc-ink: #f7f1e4; }
+body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; outline-offset: 2px; }
 
-@media (min-width: 900px), (orientation: landscape) {
-  body.theme-euchre {
-    background-image: url("./assets/euchre/euchre_lakeside_bg_wide.webp");
-    background-position: center bottom;
-    background-size: cover;
+@media (min-width: 700px) {
+  body.theme-euchre #eu-shell { padding-left: 28px; padding-right: 28px; gap: 16px; }
+  body.theme-euchre .eu-scores {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px;
   }
-  body.theme-euchre .eu-backdrop-portrait { display: none; }
-  body.theme-euchre .eu-backdrop-wide {
-    display: block;
-    object-position: center bottom;
-  }
+  body.theme-euchre .eu-card { padding: 22px 18px 18px; }
+  body.theme-euchre .eu-act { min-height: 72px; }
+  body.theme-euchre .eu-act span { font-size: 24px; }
+  body.theme-euchre .eu-act small { font-size: 12px; }
 }

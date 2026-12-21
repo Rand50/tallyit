@@ -115,7 +115,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
-#setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(250, 244, 232); }
+#setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(14, 36, 24); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -193,6 +193,8 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 
 /* ===== UI-012 (A): one 560px score column on every game ===== */
 #sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell, #eu-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+body.theme-euchre #view-active { max-width: none !important; }
+body.theme-euchre #eu-shell { max-width: 1120px !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }

@@ -440,7 +440,7 @@ def _eu_scope(css):
         sel, br = m.group(1).strip(), m.group(2)
         if br == '{':
             if depth == 0 and sel.startswith('@media'):
-                if sel not in ('@media (min-width: 900px), (orientation: landscape)',):
+                if sel not in ('@media (min-width: 700px)',):
                     raise SystemExit('euchre.css: unexpected @media ' + sel)
             elif depth == 0 and not sel.startswith('@keyframes'):
                 for part in sel.split(','):
@@ -463,10 +463,8 @@ for _n, _t in [('markup', eu_markup), ('js', eu_js), ('logic', eu_logic)]:
 (D/'assets/euchre').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/euchre').glob('*.webp')):
     (D/'assets/euchre'/_p.name).write_bytes(_p.read_bytes())
-assert (V/'assets/euchre/euchre_lakeside_bg.webp').is_file() and (V/'assets/euchre/euchre_lakeside_bg.webp').stat().st_size > 20000, 'missing euchre lakeside art'
-assert (V/'assets/euchre/euchre_trump_cube.webp').is_file() and (V/'assets/euchre/euchre_tile.webp').is_file()
-assert (V/'assets/euchre/euchre_lakeside_bg_wide.webp').is_file() and (V/'assets/euchre/euchre_lakeside_bg_wide.webp').stat().st_size > 20000, 'missing euchre wide lakeside art'
-assert 'assets/euchre/euchre_lakeside_bg.webp' in eu_markup and 'assets/euchre/euchre_lakeside_bg_wide.webp' in eu_markup and 'assets/euchre/euchre_trump_cube.webp' in eu_markup
+assert (V/'assets/euchre/euchre_tile.webp').is_file() and (V/'assets/euchre/euchre_tile.webp').stat().st_size > 20000, 'missing euchre tile art'
+assert 'eu-shell' in eu_markup and 'eu-recent' in eu_markup
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()

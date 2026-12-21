@@ -3,8 +3,6 @@
   'use strict';
   var doc = global.document;
   var setupTarget = 10;
-  var setupStick = true;
-  var setupDealer = 0;
 
   function api() { return global.EuchreLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -28,9 +26,6 @@
     if (!text) { m.hidden = true; m.textContent = ''; return; }
     m.hidden = false; m.textContent = text;
   }
-  function suitClass(suit) {
-    return 'eu-cube-suit is-' + (suit || 'spades');
-  }
 
   function renderPips(el, score, target, team) {
     if (!el) return;
@@ -44,20 +39,23 @@
     el.setAttribute('aria-label', 'Team ' + (team + 1) + ' ' + score + ' of ' + n);
   }
 
+  function renderRecent(s, A) {
+    var el = $('eu-recent');
+    if (!el) return;
+    var hands = (s.history || []).slice(-4).reverse();
+    if (!hands.length) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = hands.map(function (h) {
+      return 'H' + h.hand + ' ' + A.teamLabel(s, h.scoringTeam) + ' +' + h.points;
+    }).join(' · ');
+  }
+
   function render() {
     var A = api();
     var s = state();
     if (!A || !s || !doc) return;
     var label = $('eu-hand-label');
     if (label) label.textContent = 'HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
-    var dealer = $('eu-dealer');
-    if (dealer) dealer.textContent = 'Dealer: ' + A.dealerName(s);
-    var cube = $('eu-cube-suit');
-    if (cube) {
-      cube.setAttribute('class', suitClass(s.trump));
-      var use = cube.querySelector('use');
-      if (use) use.setAttribute('href', '#eu-suit-' + s.trump);
-    }
     [0, 1].forEach(function (team) {
       var name = $('eu-team-' + team + '-name');
       if (name) name.textContent = A.teamLabel(s, team);
@@ -70,66 +68,38 @@
         card.classList.toggle('is-lead', lead && s.winnerTeam == null);
         card.classList.toggle('is-win', s.winnerTeam === team);
       }
-      var maker = $('eu-maker-' + team);
-      if (maker) {
-        maker.textContent = A.teamLabel(s, team);
-        maker.classList.toggle('is-on', s.makerTeam === team);
-        maker.setAttribute('aria-pressed', s.makerTeam === team ? 'true' : 'false');
-      }
     });
-    doc.querySelectorAll('#eu-suits .eu-suit').forEach(function (btn) {
-      var on = btn.getAttribute('data-suit') === s.trump;
-      btn.classList.toggle('is-on', on);
-      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    });
-    var alone = $('eu-alone');
-    if (alone) alone.setAttribute('aria-checked', s.alone ? 'true' : 'false');
+    renderRecent(s, A);
     var over = s.winnerTeam != null;
-    doc.querySelectorAll('#eu-actions .eu-act').forEach(function (btn) { btn.disabled = over; });
+    doc.querySelectorAll('#eu-shell .eu-act').forEach(function (btn) { btn.disabled = over; });
     var win = $('eu-win');
-    if (win) {
+    var winText = $('eu-win-text');
+    if (win && winText) {
       if (over) {
         win.hidden = false;
-        win.textContent = A.teamLabel(s, s.winnerTeam) + ' win the race to ' + s.targetScore + '.';
+        winText.textContent = A.teamLabel(s, s.winnerTeam) + ' win the race to ' + s.targetScore + '.';
       } else {
         win.hidden = true;
-        win.textContent = '';
+        winText.textContent = '';
       }
     }
   }
 
   function bind() {
     if (!doc) return;
-    doc.querySelectorAll('#eu-suits .eu-suit').forEach(function (btn) {
+    doc.querySelectorAll('#eu-shell .eu-act').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var s = state(); if (!s) return;
-        apply(api().setTrump(s, btn.getAttribute('data-suit')));
+        apply(api().scoreHand(s, Number(btn.getAttribute('data-team')), Number(btn.getAttribute('data-points'))));
       });
     });
-    [0, 1].forEach(function (team) {
-      var btn = $('eu-maker-' + team);
-      if (btn) btn.addEventListener('click', function () {
-        var s = state(); if (!s) return;
-        apply(api().setMaker(s, team));
-      });
+    var logBtn = $('eu-btn-log');
+    if (logBtn) logBtn.addEventListener('click', function () {
+      if (global.openEndGameModal) global.openEndGameModal();
     });
-    var alone = $('eu-alone');
-    if (alone) alone.addEventListener('click', function () {
-      var s = state(); if (!s) return;
-      apply(api().setAlone(s, !s.alone));
-    });
-    doc.querySelectorAll('#eu-actions .eu-act').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var s = state(); if (!s) return;
-        var outcome = btn.getAttribute('data-outcome');
-        if (outcome === 'lone' && !s.alone) {
-          var marked = api().setAlone(s, true);
-          if (!marked.ok) { showMsg(marked.error); return; }
-          s = marked.state;
-        }
-        if (outcome === 'march' && s.alone) outcome = 'lone';
-        apply(api().scoreHand(s, outcome));
-      });
+    var newBtn = $('eu-btn-new');
+    if (newBtn) newBtn.addEventListener('click', function () {
+      if (global.showView) global.showView('new');
     });
   }
 
@@ -145,13 +115,7 @@
   function pending(chosen) {
     var list = Array.isArray(chosen) ? chosen : [];
     if (list.length !== 4) return { ok: false, error: 'Euchre needs exactly 4 players — two partnerships of two.' };
-    return {
-      ok: true,
-      sides: list,
-      targetScore: setupTarget,
-      stickTheDealer: setupStick,
-      dealerIndex: setupDealer
-    };
+    return { ok: true, sides: list, targetScore: setupTarget };
   }
 
   function renderSetup() {
@@ -194,31 +158,6 @@
       pills.appendChild(b);
     });
     box.appendChild(pills);
-
-    var stick = doc.createElement('button');
-    stick.type = 'button';
-    stick.className = 'eu-setup-stick' + (setupStick ? ' is-on' : '');
-    stick.id = 'eu-setup-stick';
-    stick.setAttribute('aria-pressed', setupStick ? 'true' : 'false');
-    stick.textContent = setupStick ? 'Stick the Dealer: On' : 'Stick the Dealer: Off';
-    stick.addEventListener('click', function () { setupStick = !setupStick; renderSetup(); });
-    box.appendChild(stick);
-
-    var dLab = doc.createElement('p');
-    dLab.className = 'eu-setup-label';
-    dLab.textContent = 'First dealer';
-    box.appendChild(dLab);
-    var dealers = doc.createElement('div');
-    dealers.className = 'eu-setup-dealers';
-    (names.length ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4']).forEach(function (n, i) {
-      var b = doc.createElement('button');
-      b.type = 'button';
-      b.className = 'eu-setup-dealer' + (setupDealer === i ? ' is-on' : '');
-      b.textContent = n;
-      b.addEventListener('click', function () { setupDealer = i; renderSetup(); });
-      dealers.appendChild(b);
-    });
-    box.appendChild(dealers);
   }
 
   function watchSetup() {
@@ -240,7 +179,6 @@
   global.EuchreSetup = {
     pending: pending,
     render: renderSetup,
-    target: function () { return setupTarget; },
-    stick: function () { return setupStick; }
+    target: function () { return setupTarget; }
   };
 })(typeof window !== 'undefined' ? window : globalThis);

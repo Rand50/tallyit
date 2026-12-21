@@ -1,4 +1,4 @@
-// Euchre Option B UI suite: lakeside table, trump cube, 3 viewports.
+// Euchre baize score tracker: 3 viewports + Play tile.
 // ROOT=<repo> PORT=<port> [OUT=<shots dir>] node euchre_ui.js
 const path = require('path');
 const L = require('./lib262.js');
@@ -29,13 +29,8 @@ async function scoreUntil(P, a, b) {
       return g && g.eu ? g.eu.scores.slice() : [0, 0];
     });
     if (s[0] >= a && s[1] >= b) return s;
-    if (s[0] < a) {
-      await P.click('#eu-maker-0');
-      await P.click(s[0] + 2 <= a ? '#eu-btn-march' : '#eu-btn-made');
-    } else {
-      await P.click('#eu-maker-1');
-      await P.click(s[1] + 2 <= b ? '#eu-btn-march' : '#eu-btn-made');
-    }
+    if (s[0] < a) await P.click(s[0] + 2 <= a ? '#eu-t0-p2' : '#eu-t0-p1');
+    else await P.click(s[1] + 2 <= b ? '#eu-t1-p2' : '#eu-t1-p1');
     await L.sleep(80);
   }
   return P.evaluate(() => window.ScoreTracker.getState().currentGame.eu.scores.slice());
@@ -90,88 +85,73 @@ async function scoreUntil(P, a, b) {
       cls: document.getElementById('setup-screen').className,
       pairs: (document.querySelector('#eu-setup .eu-setup-pairs') || {}).textContent || '',
       pills: [...document.querySelectorAll('#eu-setup .eu-setup-pill')].map((b) => b.textContent.trim()),
-      stick: (document.getElementById('eu-setup-stick') || {}).textContent || ''
+      stick: !!document.getElementById('eu-setup-stick'),
+      dealer: document.querySelectorAll('#eu-setup .eu-setup-dealer').length
     }));
-    check(T('Setup uses setup-theme-euchre with pair labels, 10/11/15, Stick the Dealer on'),
-      /setup-theme-euchre/.test(setup.cls) && /Rand/.test(setup.pairs) && setup.pills.join(',') === '10,11,15' && /On/.test(setup.stick), setup);
+    check(T('Setup shows partnerships and Race to 10/11/15 only'),
+      /setup-theme-euchre/.test(setup.cls) && /Rand/.test(setup.pairs) && setup.pills.join(',') === '10,11,15' && !setup.stick && setup.dealer === 0, setup);
     check(T('Setup has no sideways scroll'), await overflow());
 
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
     const started = await P.evaluate(() => {
       const g = window.ScoreTracker.getState().currentGame;
-      const bgs = [...document.querySelectorAll('#eu-shell .eu-backdrop')];
-      const bg = bgs.find((im) => im.offsetParent !== null || getComputedStyle(im).display !== 'none') || bgs[0];
-      const cube = document.querySelector('#eu-shell .eu-cube-art');
+      const header = document.querySelector('.app-header').getBoundingClientRect();
       return {
         view: document.querySelector('.view.active') && document.querySelector('.view.active').id,
         body: document.body.className,
         type: g && g.type,
         scores: g && g.eu && g.eu.scores,
-        bg: bg && bg.naturalWidth,
-        bgSrc: bg && bg.getAttribute('src'),
-        cube: cube && cube.naturalWidth,
-        title: (document.querySelector('.eu-title') || {}).textContent
+        title: (document.querySelector('.eu-title') || {}).textContent,
+        trump: !!document.getElementById('eu-trump-spades'),
+        cube: !!document.getElementById('eu-cube'),
+        maker: !!document.getElementById('eu-maker-0'),
+        headerW: Math.round(header.width),
+        vw: innerWidth
       };
     });
-    check(T('Tracker opens Euchre lakeside table'), started.view === 'view-active' && /theme-euchre/.test(started.body) && started.type === 'euchre' && started.title === 'EUCHRE', started);
-    check(T('Lakeside background and trump cube load'), started.bg > 0 && started.cube > 0, started);
+    check(T('Tracker opens simplified Euchre baize table'), started.view === 'view-active' && /theme-euchre/.test(started.body) && started.type === 'euchre' && started.title === 'EUCHRE' && !started.trump && !started.cube && !started.maker, started);
+    check(T('Header spans the viewport'), started.headerW >= started.vw - 2, started);
     check(T('Tracker has no sideways scroll'), await overflow());
 
-    await P.click('#eu-trump-hearts');
+    const before = await P.evaluate(() => window.ScoreTracker.getState().currentGame.eu.scores.slice());
+    await P.click('#eu-t1-p2');
     await L.sleep(120);
-    const trump = await P.evaluate(() => {
-      const g = window.ScoreTracker.getState().currentGame;
-      const use = document.querySelector('#eu-cube-suit use');
-      return { trump: g.eu.trump, href: use && use.getAttribute('href'), cls: document.getElementById('eu-cube-suit').getAttribute('class') };
-    });
-    check(T('Tapping Hearts updates the 3D cube suit'), trump.trump === 'hearts' && trump.href === '#eu-suit-hearts' && /hearts/.test(trump.cls), trump);
-
-    await P.click('#eu-trump-spades');
-    await P.click('#eu-maker-0');
-    const beforeEuchre = await P.evaluate(() => {
-      const g = window.ScoreTracker.getState().currentGame.eu;
-      return { scores: g.scores.slice(), dealer: g.dealerIndex, hand: g.hand };
-    });
-    await P.click('#eu-btn-euchred');
-    await L.sleep(120);
-    const afterEuchre = await P.evaluate(() => {
-      const g = window.ScoreTracker.getState().currentGame.eu;
-      return { scores: g.scores.slice(), dealer: g.dealerIndex, hand: g.hand };
-    });
-    check(T('+2 Euchred credits the defending team and rotates the dealer'),
-      afterEuchre.scores[0] === beforeEuchre.scores[0] && afterEuchre.scores[1] === beforeEuchre.scores[1] + 2 && afterEuchre.dealer === (beforeEuchre.dealer + 1) % 4 && afterEuchre.hand === beforeEuchre.hand + 1,
-      { beforeEuchre, afterEuchre });
+    const after = await P.evaluate(() => window.ScoreTracker.getState().currentGame.eu.scores.slice());
+    check(T('+2 on team 2 adds two points'), after[0] === before[0] && after[1] === before[1] + 2, { before, after });
 
     await P.click('#v262-undo');
     await L.sleep(150);
-    const undone = await P.evaluate(() => {
-      const g = window.ScoreTracker.getState().currentGame.eu;
-      return { scores: g.scores.slice(), dealer: g.dealerIndex, hand: g.hand };
-    });
-    check(T('Undo reverts the euchre cleanly'), undone.scores[0] === beforeEuchre.scores[0] && undone.scores[1] === beforeEuchre.scores[1] && undone.dealer === beforeEuchre.dealer && undone.hand === beforeEuchre.hand, undone);
+    const undone = await P.evaluate(() => window.ScoreTracker.getState().currentGame.eu.scores.slice());
+    check(T('Undo reverts the hand cleanly'), undone[0] === before[0] && undone[1] === before[1], undone);
 
     await scoreUntil(P, 7, 5);
-    await P.click('#eu-trump-spades');
-    await P.click('#eu-maker-0');
     await L.sleep(150);
     const mid = await P.evaluate(() => {
       const g = window.ScoreTracker.getState().currentGame.eu;
-      const hand = document.getElementById('eu-hand').getBoundingClientRect();
+      const cards = document.getElementById('eu-scores').getBoundingClientRect();
+      const recent = document.getElementById('eu-recent');
       const dock = document.getElementById('v262-ctl').getBoundingClientRect();
       const nav = document.querySelector('.bottom-nav').getBoundingClientRect();
+      const c0 = document.getElementById('eu-team-0').getBoundingClientRect();
+      const c1 = document.getElementById('eu-team-1').getBoundingClientRect();
+      const shell = document.getElementById('eu-shell').getBoundingClientRect();
       return {
         scores: g.scores.slice(),
-        trump: g.trump,
         names: [document.getElementById('eu-team-0-name').textContent, document.getElementById('eu-team-1-name').textContent],
-        overlap: hand.bottom > dock.top + 1,
+        recent: recent && !recent.hidden ? recent.textContent : '',
+        overlap: Math.max(cards.bottom, recent && !recent.hidden ? recent.getBoundingClientRect().bottom : 0) > dock.top + 1,
         dockNav: dock.bottom > nav.top + 2,
-        handBottom: Math.round(hand.bottom),
-        dockTop: Math.round(dock.top)
+        stacked: c1.top >= c0.bottom - 2,
+        side: Math.abs(c0.top - c1.top) < 8 && c1.left >= c0.right - 2,
+        shellW: Math.round(shell.width)
       };
     });
-    check(T('Mid-game shows Rand & Audrey vs Alex & Sam with Spade trump'), mid.scores[0] >= 7 && mid.scores[1] >= 5 && mid.trump === 'spades' && /Rand/.test(mid.names[0]) && /Alex/.test(mid.names[1]), mid);
-    check(T('Hand-entry card does not overlap the dock'), !mid.overlap && !mid.dockNav, mid);
+    check(T('Mid-game shows Rand & Audrey vs Alex & Sam'), mid.scores[0] >= 7 && mid.scores[1] >= 5 && /Rand/.test(mid.names[0]) && /Alex/.test(mid.names[1]), mid);
+    check(T('Recent hands strip is visible'), /H\d/.test(mid.recent), mid);
+    if (vp.n === 'phone402') check(T('Phone stacks the two scorecards'), mid.stacked, mid);
+    else check(T('Tablet and desktop place scorecards side by side'), mid.side && mid.shellW > 560, mid);
+    check(T('Scorecards do not overlap the dock'), !mid.overlap && !mid.dockNav, mid);
     await P.screenshot({ path: `${OUT}/${SHOT[vp.n]}`, fullPage: false });
     check(T('Score screen has no sideways scroll'), await overflow());
     const pageErrs = errs.filter((e) => !/favicon|Download the React DevTools/i.test(e));

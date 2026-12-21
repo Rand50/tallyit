@@ -386,7 +386,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#faf4e8' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -3160,8 +3160,7 @@
     const pick = global.EuchreSetup && global.EuchreSetup.pending ? global.EuchreSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players, targetScore: 10, stickTheDealer: true, dealerIndex: 0 };
     const targetScore = (pick && pick.targetScore) || currentGame.target || 10;
     const started = L.createGame((pick && pick.sides) || currentGame.players, {
-      id: currentGame.id, startTime: currentGame.startTime, targetScore: targetScore,
-      stickTheDealer: pick && pick.stickTheDealer !== false, dealerIndex: (pick && pick.dealerIndex) || 0
+      id: currentGame.id, startTime: currentGame.startTime, targetScore: targetScore
     });
     if (!started.ok) { alert(started.error || 'Could not start Euchre.'); return; }
     euApply(started.state);
