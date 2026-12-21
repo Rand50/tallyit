@@ -6,6 +6,7 @@
   'use strict';
 
   const SEEN_KEY = 'tally_activity_seen_at';
+  const EMPTY = 'No activity yet — friend requests, shared game recaps, and game-night updates will show up here.';
   const GAME_NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
@@ -150,7 +151,7 @@
     return list;
   }
 
-  const PURE = { SEEN_KEY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
+  const PURE = { SEEN_KEY, EMPTY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
 
   const doc = global.document;
@@ -243,7 +244,7 @@
     const body = doc.getElementById('tt-act-body');
     if (!body) return;
     if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
-    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">No recent activity yet</p>'; return; }
+    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">' + EMPTY + '</p>'; return; }
     body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
       return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
         '<span class="tt-act-ic"><svg ' + S + '>' + iconFor(it) + '</svg></span>' +

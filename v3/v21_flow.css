@@ -188,6 +188,16 @@
 }
 .v21-setup-alert[hidden] { display: none !important; }
 
+.v62-solo-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: inherit;
+  opacity: 0.88;
+}
+.v62-solo-hint[hidden] { display: none !important; }
+
 .v21-start-btn {
   display: inline-flex;
   align-items: center;

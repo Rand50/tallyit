@@ -63,7 +63,8 @@ const vis = (P, sel) => P.evaluate((s) => { const e = document.querySelector(s);
 const txt = (P, sel) => P.evaluate((s) => { const e = document.querySelector(s); return e ? e.textContent.trim().replace(/\s+/g, ' ') : null; }, sel);
 const dis = (P, sel) => P.evaluate((s) => { const e = document.querySelector(s); return e ? e.disabled : null; }, sel);
 async function friends(P) { await P.evaluate(() => window.showView('social')); await L.sleep(500); }
-async function openSheet(P) { await friends(P); await P.click('#ad-entry-profile'); await L.sleep(250); }
+async function openDeleteMenu(P) { await P.evaluate(() => window.toggleHeaderMenu && window.toggleHeaderMenu()); await L.sleep(250); }
+async function openSheet(P) { await friends(P); await openDeleteMenu(P); await P.click('#ad-entry-menu'); await L.sleep(250); }
 async function type(P, v) { await P.fill('#ad-input', ''); if (v) await P.type('#ad-input', v); await L.sleep(60); }
 
 // History fixtures: a game with a deleted seat (deleted_at) and a guest who is also named "Deleted player"; a game whose creator is gone
@@ -135,25 +136,24 @@ let server;
   ]) {
     const { ctx, P } = await open(b, P402, cfg);
     await friends(P);
-    const prof = await vis(P, '#ad-entry-profile');
+    const prof = await P.evaluate(() => !!document.getElementById('ad-entry-profile') || !!document.querySelector('.soc-profile-card .ad-entry'));
     await P.evaluate(() => window.toggleHeaderMenu()); await L.sleep(300);
     const menu = await vis(P, '#ad-entry-menu');
-    const pd = await dis(P, '#ad-entry-profile'), md = await dis(P, '#ad-entry-menu');
-    const note = await vis(P, '#ad-entry-profile .ad-entry-note');
-    if (expect === 'hidden') check(T(`entry ${label}: no button on the profile card or in the menu`), !prof && !menu, { prof, menu });
-    else if (expect === 'disabled') check(T(`entry ${label}: both shown disabled with "Not available yet"`), prof && menu && pd && md && note && (await txt(P, '#ad-entry-profile')).includes('Not available yet'), { prof, menu, pd, md, note });
-    else check(T(`entry ${label}: shown and enabled in both places`), prof && menu && !pd && !md && !note, { prof, menu, pd, md });
+    const md = await dis(P, '#ad-entry-menu');
+    const note = await vis(P, '#ad-entry-menu .ad-entry-note');
+    check(T(`entry ${label}: Friends profile card has no Delete account`), !prof, { prof });
+    if (expect === 'hidden') check(T(`entry ${label}: hidden in the menu`), !menu, { menu });
+    else if (expect === 'disabled') check(T(`entry ${label}: menu item disabled with "Not available yet"`), menu && md && note && (await txt(P, '#ad-entry-menu')).includes('Not available yet'), { menu, md, note });
+    else check(T(`entry ${label}: shown and enabled in the menu`), menu && !md && !note, { menu, md, note });
     if (label === 'allowed') {
       const order = await P.evaluate(() => { const so = document.getElementById('btn-signout'), d = document.getElementById('ad-entry-menu'); return !!(so && d && (so.compareDocumentPosition(d) & Node.DOCUMENT_POSITION_FOLLOWING)); });
       check(T('menu item sits under Sign out'), order);
-      const lastInCard = await P.evaluate(() => { const c = document.querySelector('.soc-profile-card'); const kids = [...c.children].filter((k) => k.checkVisibility()); return kids[kids.length - 1] && kids[kids.length - 1].id; });
-      check(T('profile entry is the last thing in the profile card'), lastInCard === 'ad-entry-profile', lastInCard);
-      const h = await P.evaluate(() => [document.getElementById('ad-entry-profile'), document.getElementById('ad-entry-menu')].map((e) => Math.round(e.getBoundingClientRect().height)));
-      check(T('entry tap targets are at least 44px tall'), h.every((x) => x >= 44), h);
+      const h = await P.evaluate(() => Math.round(document.getElementById('ad-entry-menu').getBoundingClientRect().height));
+      check(T('menu Delete account tap target is at least 44px tall'), h >= 44, h);
       await P.evaluate(() => window.closeHeaderMenu());
       await P.evaluate(() => window.__fireAuth('SIGNED_OUT', null)); await L.sleep(800);
-      const after = await P.evaluate(() => ['ad-entry-profile', 'ad-entry-menu'].map((id) => document.getElementById(id).hidden));
-      check(T('signed out: both entries hidden'), after.every(Boolean), after);
+      const after = await P.evaluate(() => document.getElementById('ad-entry-menu').hidden);
+      check(T('signed out: menu entry hidden'), after === true, after);
     }
     await ctx.close();
   }
@@ -225,7 +225,7 @@ let server;
     }
     if (label === 'unavailable') {
       await P.click('#ad-cancel'); await L.sleep(150);
-      check(T('unavailable: entry now disabled with "Not available yet"'), (await dis(P, '#ad-entry-profile')) && (await txt(P, '#ad-entry-profile')).includes('Not available yet'));
+      check(T('unavailable: entry now disabled with "Not available yet"'), (await dis(P, '#ad-entry-menu')) && (await txt(P, '#ad-entry-menu')).includes('Not available yet'));
     }
     await ctx.close();
   }
@@ -357,7 +357,7 @@ let server;
     await shot('sheet_filled'); await lay('sheet filled', '#ad-modal');
     await P.click('#ad-confirm'); await L.sleep(300); await shot('reauth'); await lay('re-sign-in', '#ad-modal');
     await P.evaluate(() => window.__adSet({ del: [{ ok: false, error: 'delete_failed', prepared: true }, { ok: true }] }));
-    await P.click('#ad-cancel'); await L.sleep(150); await P.click('#ad-entry-profile'); await L.sleep(250); await type(P, 'DELETE');
+    await P.click('#ad-cancel'); await L.sleep(150); await openDeleteMenu(P); await P.click('#ad-entry-menu'); await L.sleep(250); await type(P, 'DELETE');
     await P.click('#ad-confirm'); await L.sleep(300); await P.evaluate(() => document.activeElement && document.activeElement.blur()); await shot('error'); await lay('error', '#ad-modal');
     // History before the goodbye (signed in)
     await P.click('#ad-cancel'); await L.sleep(150);
@@ -369,7 +369,7 @@ let server;
     await P.evaluate(() => window.TallyItV26History.close()); await L.sleep(100);
     await P.evaluate(() => window.showView('social')); await L.sleep(300);
     await P.evaluate(() => window.__adSet({ del: [{ ok: true }] }));
-    await P.click('#ad-entry-profile'); await L.sleep(250); await type(P, 'DELETE'); await P.click('#ad-confirm'); await L.sleep(900);
+    await openDeleteMenu(P); await P.click('#ad-entry-menu'); await L.sleep(250); await type(P, 'DELETE'); await P.click('#ad-confirm'); await L.sleep(900);
     await shot('goodbye'); await lay('goodbye', '#ad-bye');
     check(V('goodbye: no theme class, card centered'), await P.evaluate(() => ![...document.body.classList].some((c) => c.startsWith('theme-'))));
     const real = errs.filter((e) => !/favicon|404|Failed to load resource/.test(e));

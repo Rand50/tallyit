@@ -297,9 +297,12 @@ body.theme-wingspan .ws-step {
 body.theme-wingspan .ws-val {
   min-width: 52px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 6px 2px;
   border: 0;
-  background: transparent;
+  border-bottom: 1.5px dashed rgba(59, 109, 120, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(59, 109, 120, 0.16);
   color: inherit;
   font-family: var(--ws-serif);
   font-size: 32px;
@@ -309,6 +312,13 @@ body.theme-wingspan .ws-val {
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
+}
+body.theme-wingspan .ws-type-hint {
+  margin: 2px 4px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(30, 51, 56, 0.72);
 }
 body.theme-wingspan .ws-edit {
   min-width: 64px;

@@ -233,7 +233,7 @@
     <div class="auth-divider"><span>or</span></div>
 
     <form id="magic-link-form" novalidate>
-      <label class="auth-label" for="email">Email magic link</label>
+      <label class="auth-label" for="email">Sign in by email</label>
       <input
         id="email"
         class="auth-input"
@@ -244,7 +244,7 @@
         required
       >
       <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-gold">
-        Send magic link
+        Email me a sign-in link
       </button>
     </form>
 
@@ -533,7 +533,7 @@
     }
 
     setBusy(true);
-    setMsg('Sending magic link…', '');
+    setMsg('Sending your sign-in link…', '');
     try {
       const { error } = await sb.auth.signInWithOtp({
         email,
@@ -541,13 +541,13 @@
       });
       setBusy(false);
       if (error) {
-        setMsg(error.message || 'Could not send magic link.', 'error');
+        setMsg(error.message || 'Could not send the sign-in link.', 'error');
       } else {
-        setMsg('Check your email for your sign-in link.', 'success');
+        setMsg('Check your email and tap the sign-in link — no password needed.', 'success');
       }
     } catch (err) {
       setBusy(false);
-      setMsg((err && err.message) || 'Could not send magic link.', 'error');
+      setMsg((err && err.message) || 'Could not send the sign-in link.', 'error');
     }
   }
 

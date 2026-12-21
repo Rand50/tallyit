@@ -1,6 +1,6 @@
 /* TallyIt v29 - account deletion UI (window.TallyItAccountUI). Option A, Rand 2026-11-28.
    Calls window.TallyItAccount (v3/account_deletion.js, Backend) only; never edits its logic.
-   - entry points: #ad-entry-profile (Friends profile card) and #ad-entry-menu (header menu, under Sign out)
+   - entry point: #ad-entry-menu (header menu, under Sign out)
      hidden until canDeleteAccount() answers; hidden signed out and for reason 'admin'; shown if the check fails
      (the server refuses); disabled with "Not available yet" once any call reports unavailable
    - #ad-modal confirm sheet: Download my data (optional), type DELETE exactly, Cancel | Delete account
@@ -28,7 +28,7 @@
   var st = { access: 'unknown', unavailable: false, busy: false, dlBusy: false, step: 'confirm', lockErr: false, prevFocus: null, checkSeq: 0 };
   var $ = function (id) { return doc.getElementById(id); };
   var API = function () { return global.TallyItAccount || null; };
-  var entries = function () { return [$('ad-entry-profile'), $('ad-entry-menu')].filter(Boolean); };
+  var entries = function () { return [$('ad-entry-menu')].filter(Boolean); };
 
   function ss(op, k, v) { try { var s = global.sessionStorage; if (!s) return null; if (op === 'get') return s.getItem(k); if (op === 'set') s.setItem(k, v); else s.removeItem(k); } catch (_) {} return null; }
   async function signedInUser() {

@@ -123,7 +123,8 @@ const noSideways = (P) => P.evaluate(() => document.documentElement.scrollWidth 
       // ---- 3. delete-account sheet with the keyboard open ----
       await P.evaluate(() => window.showView('social')); await L.sleep(700);
       await P.evaluate(() => { const t = document.getElementById('soc-tab-friends'); if (t) t.click(); }); await L.sleep(300);
-      await P.click('#ad-entry-profile'); await L.sleep(350);
+      await P.evaluate(() => window.toggleHeaderMenu && window.toggleHeaderMenu()); await L.sleep(250);
+      await P.click('#ad-entry-menu'); await L.sleep(350);
       const geo = () => P.evaluate(() => { const t = document.getElementById('ad-title').getBoundingClientRect(), c = document.querySelector('#ad-modal .ad-card').getBoundingClientRect(), i = document.getElementById('ad-input').getBoundingClientRect(), a = document.querySelector('#ad-modal .ad-actions').getBoundingClientRect(), k = window.visualViewport.height;
         const hit = document.elementFromPoint(t.left + 40, t.top + t.height / 2); const cs = getComputedStyle(document.getElementById('ad-title'));
         return { vvH: k, title: [Math.round(t.top * 10) / 10, Math.round(t.bottom * 10) / 10], card: [Math.round(c.top), Math.round(c.bottom)], input: [Math.round(i.top), Math.round(i.bottom)], actions: [Math.round(a.top), Math.round(a.bottom)],

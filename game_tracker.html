@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v61-ux-polish-2026-12-21">
+<meta name="score-tracker-build" content="v62-beginner-polish-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -2002,6 +2002,36 @@ body.theme-catan #catan-board .cg-row[data-color="purple"] .cg-name { color: #4b
 
 
 body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 320px)); padding-right: max(6px, calc(50% - 320px)); }
+
+
+@media (max-width: 699px) {
+  body.theme-catan #catan-board { padding: calc(4px + var(--tt-sat-c)) 0 8px; }
+  body.theme-catan #catan-board .cg-frame { margin: 0 0 4px; padding: 3px; }
+  body.theme-catan #catan-board .cg-header-card { padding: 4px 10px 3px; }
+  body.theme-catan #catan-board .cg-title { font-size: 28px; line-height: 1.02; }
+  body.theme-catan #catan-board .cg-divider { margin: 2px auto; }
+  body.theme-catan #catan-board .cg-sub { font-size: 0.68rem; letter-spacing: 1.2px; }
+  body.theme-catan #catan-dice-slot.has-dice,
+  body.theme-catan #catan-dice-slot.v27-cb-has-board { margin: 0 auto 4px; gap: 8px; }
+  body.theme-catan .dice-open-btn { min-height: 44px; padding: 0 0.7rem; }
+  body.theme-catan #catan-board .cg-board { padding-top: 0; }
+  body.theme-catan #catan-board .cg-ribbon { height: 22px; margin: 0 -2px 1px; }
+  body.theme-catan #catan-board .cg-ribbon span { font-size: 0.92rem; letter-spacing: 1.2px; }
+  body.theme-catan #catan-board .cg-leader-card { padding: 0 8px; }
+  body.theme-catan #catan-board .cg-row { min-height: 44px; padding: 0 2px; column-gap: 6px; }
+  body.theme-catan #catan-board .cg-shield { width: 34px; height: 36px; }
+  body.theme-catan #catan-board .cg-name { font-size: 1.05rem; }
+  body.theme-catan #catan-board .cg-vp { font-size: 32px; }
+  body.theme-catan #catan-board .cg-adjust-card { padding: 2px 8px 1px; }
+  body.theme-catan #catan-board .cg-adjust-title { font-size: 0.72rem; letter-spacing: 1px; }
+  body.theme-catan #catan-board .cg-adjust-row { margin: 0; gap: 10px; }
+  body.theme-catan #catan-board .cg-adj-val { font-size: 1.8rem; }
+  body.theme-catan #catan-board .cg-selected { font-size: 0.72rem; }
+  body.theme-catan #catan-board .cg-actions { padding: 2px 3px 0; }
+  body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 3px; }
+  body.theme-catan #catan-board .cg-act-ic { height: 40px; }
+  body.theme-catan #catan-board .cg-act-title { font-size: 18px; }
+}
 
 </style>
 
@@ -10687,9 +10717,12 @@ body.theme-wingspan .ws-step {
 body.theme-wingspan .ws-val {
   min-width: 52px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 6px 2px;
   border: 0;
-  background: transparent;
+  border-bottom: 1.5px dashed rgba(59, 109, 120, 0.55);
+  border-radius: 10px;
+  background: rgba(255, 253, 248, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(59, 109, 120, 0.16);
   color: inherit;
   font-family: var(--ws-serif);
   font-size: 32px;
@@ -10699,6 +10732,13 @@ body.theme-wingspan .ws-val {
   text-align: center;
   cursor: pointer;
   touch-action: manipulation;
+}
+body.theme-wingspan .ws-type-hint {
+  margin: 2px 4px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(30, 51, 56, 0.72);
 }
 body.theme-wingspan .ws-edit {
   min-width: 64px;
@@ -12261,6 +12301,16 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   line-height: 1.35;
 }
 .v21-setup-alert[hidden] { display: none !important; }
+
+.v62-solo-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: inherit;
+  opacity: 0.88;
+}
+.v62-solo-hint[hidden] { display: none !important; }
 
 .v21-start-btn {
   display: inline-flex;
@@ -18182,7 +18232,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v61-ux-polish-2026-12-21 -->
+<!-- Build: v62-beginner-polish-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -18203,9 +18253,9 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
     </button>
     <div class="auth-divider"><span>or</span></div>
     <form id="magic-link-form" novalidate>
-      <label class="auth-label" for="email">Email magic link</label>
+      <label class="auth-label" for="email">Sign in by email</label>
       <input id="email" class="auth-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
-      <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-primary">Send magic link</button>
+      <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-primary">Email me a sign-in link</button>
     </form>
     <p id="login-msg" role="status" aria-live="polite"></p>
     <p class="auth-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
@@ -18306,7 +18356,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v61-ux-polish-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v62-beginner-polish-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18493,6 +18543,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
         </div>
+        <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 
       </div>
       <details id="v61-game-options" class="v61-game-options">
@@ -20151,6 +20202,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 
   <button type="button" class="ws-nectar-pill" id="ws-nectar-pill" hidden>Oceania Nectar</button>
 
+  <p class="ws-type-hint" id="ws-type-hint">Tap any number to type</p>
   <div class="ws-habitats" id="ws-habitats"></div>
   <p class="ws-msg" id="ws-msg" hidden></p>
 </div>
@@ -20427,12 +20479,6 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
     </div>
 
     <p id="soc-profile-msg" class="soc-status-msg" role="status" aria-live="polite"></p>
-
-    <!-- v29 account deletion entry (account_deletion_ui.js shows it once canDeleteAccount() answers; hidden signed out and for the admin) -->
-    <button type="button" id="ad-entry-profile" class="ad-entry" data-ad="open" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M6.5 7l.8 11.2A2 2 0 0 0 9.3 20h5.4a2 2 0 0 0 2-1.8L17.5 7"/></svg>
-      <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
-    </button>
   </div>
 
   <!-- Sub-tabs: Friends | Groups -->
@@ -36335,6 +36381,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* TallyIt v62: plain-English nudge when a multiplayer game is started with one player.
+   Solo-capable games (minPlayers < 2, including Wingspan) stay quiet.
+   The engine shows hintText inline and asks confirmText before Start Scoring. */
+(function (global) {
+  'use strict';
+  var HINT = 'Add at least one more player to track a multiplayer game.';
+  var CONFIRM = 'Start scoring with 1 player? Add another player first if this is a game night.';
+
+  function needsSoloNudge(game, count) {
+    var min = Number(game && game.minPlayers);
+    return min >= 2 && Number(count) === 1;
+  }
+  function hintText(game, count) {
+    return needsSoloNudge(game, count) ? HINT : '';
+  }
+  function confirmText(game, count) {
+    return needsSoloNudge(game, count) ? CONFIRM : '';
+  }
+
+  var api = { HINT: HINT, CONFIRM: CONFIRM, needsSoloNudge: needsSoloNudge, hintText: hintText, confirmText: confirmText };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  var root = typeof global !== 'undefined' ? global : globalThis;
+  root.TallyItV62 = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* Score Tracker engine — 7 Wonders Illuminated Papyrus Ledger (3–7p, category-by-category, auto Science, coin tiebreaker), Rummikub Classic Blue & Ivory Rack (2–6p, Points Up / Classic +/−, tile calculator), social layer (you, friends, groups, shared history), game-agnostic shell, per-game scoring, Catan wood/parchment theme, Flip 7 coastal card theme, Carcassonne sunlit meadow tally, Nertz Midnight Parlor & Gold Foil (Solo + unlimited Partners/Teams). */
 (function (global) {
   'use strict';
@@ -36344,25 +36415,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   // ---------------- Games ----------------
   const GAMES = [
-    { id: 'flip7', name: 'Flip 7', img: 'assets/games/flip7.svg', icon: '7',
+    { id: 'flip7', name: 'Flip 7', img: 'assets/games/flip7.svg', icon: '7', minPlayers: 2,
       versions: ['Standard (to 200)', 'With a Vengeance', 'Thematic / Promo'],
       target: () => 200, detailedLabel: 'Card Pad' },
     { id: '7wonders', name: '7 Wonders', img: 'assets/games/7wonders.svg', art: 'assets/games/7wonders.svg', icon: '7', minPlayers: 3, maxPlayers: 7, defaultPlayers: 4,
       theme: 'theme-seven-wonders', versions: ['Base Game', 'With Leaders', 'With Cities', 'With Armada'], target: () => null, detailedLabel: 'Categories' },
-    { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C',
+    { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C', minPlayers: 2,
       versions: ['Classic (current scoring)', 'Older edition (small cities)', 'With Inns & Cathedrals', 'With other expansions'],
       target: () => null, detailedLabel: 'Features' },
-    { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢',
+    { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢', minPlayers: 2,
       versions: ['Base (to 10 VP)', 'Cities & Knights (to 13 VP)', 'Seafarers (to 12 VP)', '5-6 Player (to 10 VP)'],
       target: (v) => { const m = /to (\d+)/i.exec(v || ''); return m ? Number(m[1]) : 10; },
       dice: { count: 2, sides: 6, robberSum: 7 } },
-    { id: 'ohhell', name: 'Oh Hell', img: 'assets/games/ohhell.svg', icon: 'OH',
+    { id: 'ohhell', name: 'Oh Hell', img: 'assets/games/ohhell.svg', icon: 'OH', minPlayers: 2,
       versions: ['Exact: 10+bid (miss=0)', '1 per trick +10 if exact', 'Other variant'],
       target: () => null, detailedLabel: 'Bid & Tricks' },
-    { id: 'hearts', name: 'Hearts', img: 'assets/games/hearts.svg', icon: 'H', low: true,
+    { id: 'hearts', name: 'Hearts', img: 'assets/games/hearts.svg', icon: 'H', low: true, minPlayers: 2,
       versions: ['Standard (to 100)', 'Short (to 50)', 'With Jack of Diamonds'],
       target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Hand' },
-    { id: 'nertz', name: 'Nertz', img: 'assets/games/nertz.svg', icon: 'N',
+    { id: 'nertz', name: 'Nertz', img: 'assets/games/nertz.svg', icon: 'N', minPlayers: 2,
       versions: ['Standard (to 100)', 'Long game (to 150)', 'Short game (to 50)'],
       target: (v) => (/150/.test(v || '') ? 150 : /50\b/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'rummikub', name: 'Rummikub', img: 'assets/games/rummikub.svg', art: 'assets/games/rummikub.svg', icon: '▦', low: true, minPlayers: 2, maxPlayers: 6,
@@ -36959,7 +37030,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
     v21RenderSetupAlert();
+    v21RenderSoloHint();
     v21FitSetupSpacer();
+  }
+  function v21RenderSoloHint() {
+    const el = byId('v62-solo-hint'); if (!el) return;
+    const g = gameById(selectedGame);
+    const onSetup = v21Step === 'setup';
+    const n = onSetup ? setupParticipants().length : 0;
+    const hard = onSetup ? v21SetupAlertText() : 'blocked';
+    const api = global.TallyItV62;
+    const msg = (!hard && api && typeof api.hintText === 'function') ? api.hintText(g, n) : '';
+    el.textContent = msg;
+    el.hidden = !msg;
   }
   function v21WingspanNectarOn() {
     if (selectedGame !== 'wingspan') return false;
@@ -37090,6 +37173,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
     }
+    const soloConfirm = global.TallyItV62 && typeof global.TallyItV62.confirmText === 'function'
+      ? global.TallyItV62.confirmText(gameById(selectedGame), chosen.length) : '';
+    if (soloConfirm && typeof global.confirm === 'function' && !global.confirm(soloConfirm)) return null;
     if (currentGame) {
       // v21: starting another game never replaces the open one; it stays in In Progress
       const S = SESS();
@@ -46843,7 +46929,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
 
     setBusy(true);
-    setMsg('Sending magic link…', '');
+    setMsg('Sending your sign-in link…', '');
     try {
       const { error } = await sb.auth.signInWithOtp({
         email,
@@ -46851,13 +46937,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       setBusy(false);
       if (error) {
-        setMsg(error.message || 'Could not send magic link.', 'error');
+        setMsg(error.message || 'Could not send the sign-in link.', 'error');
       } else {
-        setMsg('Check your email for your sign-in link.', 'success');
+        setMsg('Check your email and tap the sign-in link — no password needed.', 'success');
       }
     } catch (err) {
       setBusy(false);
-      setMsg((err && err.message) || 'Could not send magic link.', 'error');
+      setMsg((err && err.message) || 'Could not send the sign-in link.', 'error');
     }
   }
 
@@ -52651,7 +52737,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 <script id="account-deletion-ui">
 /* TallyIt v29 - account deletion UI (window.TallyItAccountUI). Option A, Rand 2026-11-28.
    Calls window.TallyItAccount (v3/account_deletion.js, Backend) only; never edits its logic.
-   - entry points: #ad-entry-profile (Friends profile card) and #ad-entry-menu (header menu, under Sign out)
+   - entry point: #ad-entry-menu (header menu, under Sign out)
      hidden until canDeleteAccount() answers; hidden signed out and for reason 'admin'; shown if the check fails
      (the server refuses); disabled with "Not available yet" once any call reports unavailable
    - #ad-modal confirm sheet: Download my data (optional), type DELETE exactly, Cancel | Delete account
@@ -52679,7 +52765,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var st = { access: 'unknown', unavailable: false, busy: false, dlBusy: false, step: 'confirm', lockErr: false, prevFocus: null, checkSeq: 0 };
   var $ = function (id) { return doc.getElementById(id); };
   var API = function () { return global.TallyItAccount || null; };
-  var entries = function () { return [$('ad-entry-profile'), $('ad-entry-menu')].filter(Boolean); };
+  var entries = function () { return [$('ad-entry-menu')].filter(Boolean); };
 
   function ss(op, k, v) { try { var s = global.sessionStorage; if (!s) return null; if (op === 'get') return s.getItem(k); if (op === 'set') s.setItem(k, v); else s.removeItem(k); } catch (_) {} return null; }
   async function signedInUser() {
@@ -58620,6 +58706,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   'use strict';
 
   const SEEN_KEY = 'tally_activity_seen_at';
+  const EMPTY = 'No activity yet — friend requests, shared game recaps, and game-night updates will show up here.';
   const GAME_NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
@@ -58764,7 +58851,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return list;
   }
 
-  const PURE = { SEEN_KEY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
+  const PURE = { SEEN_KEY, EMPTY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
 
   const doc = global.document;
@@ -58857,7 +58944,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const body = doc.getElementById('tt-act-body');
     if (!body) return;
     if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
-    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">No recent activity yet</p>'; return; }
+    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">' + EMPTY + '</p>'; return; }
     body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
       return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
         '<span class="tt-act-ic"><svg ' + S + '>' + iconFor(it) + '</svg></span>' +
