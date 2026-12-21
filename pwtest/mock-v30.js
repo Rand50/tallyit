@@ -27,7 +27,8 @@
       const players = (g) => [g.created_by].concat(parts(g.id).map((p) => p.user_id)).filter(Boolean);
       const friends = (a, b) => d.friendships.some((f) => f.status === 'accepted' && ((f.requester_id === a && f.addressee_id === b) || (f.requester_id === b && f.addressee_id === a)));
       const isPlayer = (g) => g.created_by === u || parts(g.id).some((p) => p.user_id === u);
-      const canView = (g) => isPlayer(g) || (g.is_posted && players(g).some((pid) => friends(pid, u)));
+      const sharing = (p) => p && p.share_with_friends !== false;
+      const canView = (g) => isPlayer(g) || (g.is_posted && (friends(g.created_by, u) || parts(g.id).some((p) => p.user_id && !p.deleted_at && sharing(p) && friends(p.user_id, u))));
       const name = (id) => { const p = d.profiles.find((x) => x.id === id); return p ? p.display_name : null; };
       return { d, u, parts, players, friends, isPlayer, canView, name };
     }
@@ -48,7 +49,8 @@
       const g = x.d.games.find((r) => r.id === gid); if (!g || !g.is_posted) return false;
       if (g.created_by === x.u) return true;
       if (x.friends(g.created_by, x.u)) return true;
-      return x.parts(g.id).some((p) => p.user_id && p.user_id !== x.u && !p.deleted_at && x.friends(p.user_id, x.u));
+      if (x.parts(g.id).some((p) => p.user_id === x.u && !p.deleted_at)) return true;
+      return x.parts(g.id).some((p) => p.user_id && p.user_id !== x.u && !p.deleted_at && p.share_with_friends !== false && x.friends(p.user_id, x.u));
     }
     function rxState(db, gid, uid) {
       const counts = { like: 0, gg: 0, trophy: 0, fire: 0, laugh: 0 }, mine = [];
@@ -124,7 +126,9 @@
       if (!x.u) return { data: { ok: false, error: 'not_signed_in', message: 'Sign in first.' }, error: null };
       // v30.1 contract (3c88a3a): include own posted games + is_mine (boolean, always present). sessionStorage.__v30_feed_rollback = the v30 body (no is_mine, own posts hidden).
       const rollback = !!sessionStorage.getItem('__v30_feed_rollback');
-      const all = x.d.games.filter((g) => g.is_posted && (rollback ? g.created_by !== x.u : true) && (g.created_by === x.u || x.players(g).some((pid) => pid !== x.u && x.friends(pid, x.u))))
+      const shareOn = (p) => p && p.user_id && !p.deleted_at && p.share_with_friends !== false;
+      const iSeat = (g) => x.parts(g.id).some((p) => p.user_id === x.u && !p.deleted_at);
+      const all = x.d.games.filter((g) => g.is_posted && (rollback ? g.created_by !== x.u : true) && (g.created_by === x.u || iSeat(g) || x.friends(g.created_by, x.u) || x.parts(g.id).some((p) => p.user_id !== x.u && shareOn(p) && x.friends(p.user_id, x.u))))
         .sort((a, b) => (a.posted_at < b.posted_at ? 1 : a.posted_at > b.posted_at ? -1 : (a.id < b.id ? 1 : -1)));
       let rest = all; if (args.p_before_posted_at) rest = all.filter((r) => r.posted_at < args.p_before_posted_at || (r.posted_at === args.p_before_posted_at && r.id < args.p_before_id));
       const lim = Math.min(Math.max(args.p_limit || 20, 1), 50); const page = rest.slice(0, lim); const more = rest.length > lim;
@@ -135,6 +139,8 @@
         delete s.note; delete s.photo_path; delete s.recorder_id; delete s.can_edit;
         const item = Object.assign(s, { recorder_is_friend: isF, via_friend_name: via, note_excerpt: ex, note_truncated: tr });
         if (!rollback) item.is_mine = mine; // always present on v30.1; omitted on rollback (client treats missing as false)
+        const seat = x.parts(g.id).find((p) => p.user_id === x.u && !p.deleted_at);
+        item.is_participant = !!seat; item.my_share_with_friends = seat ? seat.share_with_friends !== false : true;
         return item;
       });
       return { data: { ok: true, games, next_cursor: more ? { posted_at: page[page.length - 1].posted_at, id: page[page.length - 1].id } : null }, error: null };
@@ -143,6 +149,17 @@
       if (on() && fn === 'get_my_favorites') return { data: { ok: true, favorites: [] }, error: null }; // v26 live alongside v30
       if (on() && fn === 'list_feed_games' && sessionStorage.getItem('__v30_feed') === 'on') return feed(args || {});
       if (sessionStorage.getItem('__v40') === 'on' && ['list_feed_interactions', 'toggle_game_reaction', 'list_game_comments', 'add_game_comment', 'delete_game_comment'].includes(fn)) return v40(fn, args || {});
+      if (fn === 'set_participant_feed_share') {
+        if (sessionStorage.getItem('__v42') === 'off') return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.set_participant_feed_share' } };
+        window.__v30calls.push([fn, JSON.parse(JSON.stringify(args || {}))]);
+        const x = ctx();
+        if (!x.u) return { data: { ok: false, error: 'not_signed_in', message: 'Sign in first.' }, error: null };
+        if (!args || !args.p_game_id || typeof args.p_share !== 'boolean') return { data: { ok: false, error: 'invalid_input', message: 'Pick a game.' }, error: null };
+        const seat = x.parts(args.p_game_id).find((p) => p.user_id === x.u && !p.deleted_at);
+        if (!seat) return { data: { ok: false, error: 'forbidden', message: 'Only a player in this game can change sharing.' }, error: null };
+        seat.share_with_friends = !!args.p_share; saveSdb(x.d);
+        return { data: { ok: true, game_id: args.p_game_id, share_with_friends: seat.share_with_friends }, error: null };
+      }
       if (!on() || !FNS.includes(fn)) return rpc0(fn, args);
       window.__v30calls.push([fn, JSON.parse(JSON.stringify(args || {}))]);
       if (sessionStorage.getItem('__v30_rpc_down') && fn !== 'get_game_detail') return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } };

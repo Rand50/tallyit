@@ -1,7 +1,7 @@
 /* TallyIt v30 - game notes + posting (UI, Layout C3). window.TallyItV30
-   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Log and post" beside "Log game".
-     TallyLogSheet.logGame({ posted: true }) logs and posts; logGame() logs privately (the default).
-   - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Post / Unpost).
+   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Share with friends" beside "Players only".
+     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only (the default).
+   - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Share with friends / Players only).
      Friends and other players read only ("By <recorder>").
    - History list: muted people mark on posted games, then a camera or note mark, with screen-reader text.
    - Friends: a friend row opens that friend's posted games (F1), pages of 10, read-only detail.
@@ -79,7 +79,7 @@
   }
   function marksAria(m) {
     const a = [];
-    if (m.includes('posted')) a.push('Posted to friends.');
+    if (m.includes('posted')) a.push('Shared with friends.');
     if (m.includes('photo')) a.push('Has a photo' + (m.includes('note') ? ' and note.' : '.'));
     else if (m.includes('note')) a.push('Has a note.');
     return a.join(' ');
@@ -127,7 +127,7 @@
     check: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/>',
     chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>'
   };
-  const HINT = 'Posted: friends see date, players, scores, note and photo.';
+  const HINT = 'Share with friends: friends see date, players, scores, note and photo. Players only stays in History.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
   const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
@@ -358,7 +358,7 @@
       head.insertAdjacentHTML('afterend', fieldsHtml('log'));
       LOG = Fields($('[data-v30-fields="log"]', m));
       const pair = doc.createElement('div'); pair.className = 'v30-pair';
-      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Log and post</span></button>';
+      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Share with friends</span></button>';
       acts.insertBefore(pair, save); pair.appendChild(save);
       pair.insertAdjacentHTML('afterend', '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>');
       doc.getElementById('btn-v30-log-post').addEventListener('click', logAndPost);
@@ -372,14 +372,20 @@
     if (live) ensureLog();
     m.classList.toggle('v30-ls', live); m.classList.toggle('v30-can-post', live);
     const f = $('[data-v30-fields="log"]', m); if (f) f.hidden = !live;
+    const save = doc.getElementById('btn-v21-end-save');
+    const title = save && $('.v21-sheet-btn-title', save);
+    if (title) title.textContent = live ? 'Players only' : 'Log game';
     if (!live) { const p = $('.v30-pair', m); if (p) p.style.display = ''; }
   }
   function onLogOpen() {
     check(); syncLogSheet();
     if (!on() || !LOG) return;
     const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
-    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Log and post'; }
-    if (save) save.disabled = false;
+    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Share with friends'; }
+    if (save) {
+      save.disabled = false;
+      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Players only';
+    }
     LOG.reset({ game: gk(curGame()) });
   }
   function beforeLog(opts) {
@@ -391,7 +397,7 @@
   function logAndPost() {
     const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
     if (LOG && LOG.busy()) return;
-    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); $('span', b).textContent = 'Posting\u2026'; }
+    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); $('span', b).textContent = 'Sharing\u2026'; }
     if (save) save.disabled = true;
     beforeLog({ posted: true });
     const H = global.TallyItV28Hooks, L = global.TallyLogSheet;
@@ -556,14 +562,15 @@
       const fail = !posted ? failedFor(sid, d.localId) : null;
       const sub = root.__v30Err ? 'Couldn\u2019t update. Try again.' : fail ? POST_FAILED : posted ? POSTED_SUB : PRIVATE_SUB;
       const vis = doc.createElement('section'); vis.className = 'v26-hist-sec v30-sec v30-vis'; vis.setAttribute('data-v30', 'vis'); vis.setAttribute('aria-label', 'Friends');
-      vis.innerHTML = '<div class="v26-hist-sec-h"><h3>Friends</h3></div><div class="v30-vcard"><div class="v30-vtxt" id="v30-vt"><b>' + (posted ? 'Posted to friends' : 'Private') + '</b><span>' + esc(sub) + '</span></div>' +
-        '<button type="button" class="v30-vbtn" data-v30-act="' + (posted ? 'unpost' : 'post') + '" aria-describedby="v30-vt"' + (root.__v30Busy ? ' disabled aria-busy="true"' : '') + '>' + (posted ? 'Unpost' : ic(P.people) + 'Post to friends') + '</button></div>';
+      vis.innerHTML = '<div class="v26-hist-sec-h"><h3>Friends</h3></div><div class="v30-vcard"><div class="v30-vtxt" id="v30-vt"><b>' + (posted ? 'Share with friends' : 'Players only') + '</b><span>' + esc(sub) + '</span></div>' +
+        '<button type="button" class="v30-vbtn" data-v30-act="' + (posted ? 'unpost' : 'post') + '" aria-describedby="v30-vt"' + (root.__v30Busy ? ' disabled aria-busy="true"' : '') + '>' + (posted ? 'Players only' : ic(P.people) + 'Share with friends') + '</button></div>';
       anchor.after(vis);
       if (fail) { fail.seen = true; pend.put(fail.localId, fail); syncStatus(); }
       const nf = failedFor(sid, d.localId, 'noteFail'); // the recorder has seen this game: drop the note-failure line
       if (nf && !nf.noteSeen) { nf.noteSeen = true; pend.put(nf.localId, nf); syncStatus(); }
     }
     try { const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateDetail === 'function') X.decorateDetail(root, d); } catch (_) {}
+    try { const S = global.TallyItV42Sharing; if (S && typeof S.decorateDetail === 'function') S.decorateDetail(root, d); } catch (_) {}
   }
   function redecorateDetail() { const D = DET(), st = D && D._state && D._state(); if (lastDet && st && st.mode === 'view' && st.data && lastDet.root.isConnected && !lastDet.root.hidden) decorateDetail(lastDet.root, st.data); }
   async function togglePosted(root, want) {
@@ -727,7 +734,7 @@
     if (!s.games.length) {
       if (s.busy) { body.innerHTML = '<p class="v30-fs-quiet" role="status">Loading games\u2026</p>'; return; }
       if (s.err) { body.innerHTML = '<div class="v30-fs-empty" role="status"><b>Couldn\u2019t load ' + esc(s.name) + '\u2019s games.</b><span>Check your connection and try again.</span><button type="button" class="v30-fs-more" data-v30-more="1">Try again</button></div>'; return; }
-      body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Log and post.</span></div>'; return;
+      body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Share with friends.</span></div>'; return;
     }
     const keep = doc.activeElement && body.contains(doc.activeElement) ? doc.activeElement.getAttribute('data-game-id') || (doc.activeElement.hasAttribute('data-v30-more') ? 'more' : '') : '';
     let cards = '';

@@ -39,7 +39,7 @@ function feedSeed(opts) {
   add(16, DEE, 'nertz', 2, [['Dee', 94, DEE], ['Zach', 81, ZED], ['Kit', 60]], Object.assign({ note: 'Zach\u2019s first time at our table. He went out first twice.' }, ph(16)));
   add(17, ZED, 'flip7', 5, [['Zach', 212, ZED], ['Rand', 187, ME], ['Audrey', 164, AUD]], Object.assign({ note: 'First bust-free round in weeks. ' + 'Zach called seven cards on the last round and nobody believed him until the flip, and then the whole table went quiet for a second before the cheering started. Rematch next Friday at Audrey\u2019s, bring snacks this time and the spare deck.' }, ph(17)));
   add(18, ZED, 'rummikub', 26, [['Zach', 0, ZED], ['Maya', -34], ['Kit', -52]], ph(18));
-  add(20, DEE, 'catan', 4, [['Dee', 10, DEE], ['Rand', 8, ME], ['Lee', 6]], { note: 'Rand sat in, nobody else Rand knows.' }); // I sat in it but no friend played or recorded: never in the feed
+  add(20, DEE, 'catan', 4, [['Dee', 10, DEE], ['Rand', 8, ME], ['Lee', 6]], { note: 'Rand sat in, nobody else Rand knows.' }); // I sat in it: v42 shows it on my Feed so I can share or hide it
   add(21, ME, 'catan', 1, [['Rand', 10, ME], ['Audrey', 8, AUD], ['Kit', 6]], { note: 'Longest Road swung twice.' }); // my own posted game: is_mine, first in the Feed
   // seed() also has game 1 (Rand, posted, 30h): unpost it here so the Feed has exactly one own card (21)
   d.games.forEach((g) => { if (g.id === gid(1)) { g.is_posted = false; g.posted_at = null; } });

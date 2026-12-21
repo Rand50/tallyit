@@ -46,7 +46,7 @@ t('marks: posted then photo', JSON.stringify(V.marksFor({ is_posted: true, has_n
 t('marks: note only', JSON.stringify(V.marksFor({ is_posted: false, has_note: true })) === '["note"]');
 t('marks: nothing for a plain private game', V.marksFor({ is_posted: false }).length === 0 && V.marksFor(null).length === 0);
 t('marks: the F1 sheet drops the posted mark (every game there is posted)', JSON.stringify(V.marksFor({ is_posted: true, has_note: true }, { noPosted: true })) === '["note"]');
-t('marks aria: posted + photo', V.marksAria(['posted', 'photo']) === 'Posted to friends. Has a photo.');
+t('marks aria: posted + photo', V.marksAria(['posted', 'photo']) === 'Shared with friends. Has a photo.');
 t('marks aria: note', V.marksAria(['note']) === 'Has a note.');
 
 const rec = V.recordFromSummary({ game_id: 'g1', game_type: 'hearts', version: 'Standard', ended_at: '2026-11-29T20:00:00Z', winner_name: 'Maya', recorder_id: 'r1', recorder_name: 'Audrey',

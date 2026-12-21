@@ -92,10 +92,10 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
         return { post: r('#btn-v30-log-post'), save: r('#btn-v21-end-save'), keep: r('#btn-v21-end-cancel'), add: r('.v30-add'), note: r('#v30-log-note'), hint: r(hint), hintOne: hint && hint.scrollWidth <= hint.clientWidth, hintTxt: hint && hint.textContent,
           desc: getComputedStyle(document.querySelector('#btn-v21-end-save .v21-sheet-btn-desc')).display, ph: document.getElementById('v30-log-note').placeholder, max: document.getElementById('v30-log-note').getAttribute('data-max'), ml: document.getElementById('v30-log-note').maxLength,
           nav: getComputedStyle(document.querySelector('.bottom-nav')).visibility, describedby: document.getElementById('btn-v30-log-post').getAttribute('aria-describedby') }; });
-      check('Log sheet (v30): Close | Add photo | Log and post | Log game | Keep playing', JSON.stringify(btns) === '["Close","Add photo","Log and post","Log game","Keep playing"]', btns);
-      check('Log sheet: Log and post left, Log game right, equal halves, both 52px, same row', g.post && g.save && g.post.x < g.save.x && Math.abs(g.post.w - g.save.w) < 0.6 && g.post.h === 52 && g.save.h === 52 && g.post.y === g.save.y, g);
-      check('Log sheet: 88px photo square beside the note (16px text, 500 max, game placeholder), one hint line, Keep playing 44px, nav hidden',
-        g.add.w === 88 && g.add.h === 88 && g.note.x > g.add.x && g.max === '500' && g.ml === -1 && /Longest Road/.test(g.ph) && g.hintOne && g.hintTxt === 'Posted: friends see date, players, scores, note and photo.' && g.desc === 'none' && g.keep.h >= 44 && g.nav === 'hidden' && g.describedby === 'v30-log-hint', g);
+      check('Log sheet (v30): Close | Add photo | Share with friends | Players only | Keep playing', JSON.stringify(btns) === '["Close","Add photo","Share with friends","Players only","Keep playing"]', btns);
+      check('Log sheet: Share with friends left, Players only right, equal halves, both >= 52px, same row', g.post && g.save && g.post.x < g.save.x && Math.abs(g.post.w - g.save.w) < 0.6 && g.post.h >= 52 && g.save.h >= 52 && g.post.y === g.save.y, g);
+      check('Log sheet: 88px photo square beside the note (16px text, 500 max, game placeholder), hint line, Keep playing 44px, nav hidden',
+        g.add.w === 88 && g.add.h === 88 && g.note.x > g.add.x && g.max === '500' && g.ml === -1 && /Longest Road/.test(g.ph) && /Share with friends/.test(g.hintTxt) && /Players only/.test(g.hintTxt) && g.desc === 'none' && g.keep.h >= 44 && g.nav === 'hidden' && g.describedby === 'v30-log-hint', g);
       check('Log sheet: every control >= 44px', (await P.evaluate(audit44, '#v21-end-game-modal')).length === 0, await P.evaluate(audit44, '#v21-end-game-modal'));
       // 500-character cap counted in code points ([...text].length, like the server's char_length); "N left" from 450
       const noteSt = () => P.evaluate(() => { const t = document.getElementById('v30-log-note'), c = document.getElementById('v30-log-count'), sh = document.querySelector('#v21-end-game-modal .v21-modal-sheet').getBoundingClientRect();
@@ -135,7 +135,7 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
       // plain Log game: private, note saved
       await start(P, 'qwirkle'); await logOpen(P);
       const reset = await P.evaluate(() => ({ note: document.getElementById('v30-log-note').value, prev: document.querySelector('#v21-end-game-modal .v30-prev').hidden, post: document.getElementById('btn-v30-log-post').textContent.trim() }));
-      check('Log sheet reopens empty (no note, no photo) with Log and post ready', reset.note === '' && reset.prev && reset.post === 'Log and post', reset);
+      check('Log sheet reopens empty (no note, no photo) with Share with friends ready', reset.note === '' && reset.prev && reset.post === 'Share with friends', reset);
       await P.fill('#v30-log-note', 'Private qwirkle night.');
       await P.click('#btn-v21-end-save'); await L.sleep(2000);
       const sp2 = await calls(P, 'set_game_posted'), un2 = await calls(P, 'update_game_note');
@@ -145,7 +145,7 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
       await P.click('#nav-history'); await L.sleep(1500);
       const h = await hist(P);
       const mine = h.find((x) => x.sid === db.id), q = h.find((x) => x.sid === db2.id), g1 = h.find((x) => x.sid === gid(1)), g2 = h.find((x) => x.sid === gid(2));
-      check('History list: posted mark then camera on the posted game with a photo; aria says so', mine && mine.marks.join() === 'posted,photo' && /won by [^.]+\. Posted to friends\. Has a photo\. Open details$/.test(mine.aria), mine);
+      check('History list: posted mark then camera on the posted game with a photo; aria says so', mine && mine.marks.join() === 'posted,photo' && /won by [^.]+\. Shared with friends\. Has a photo\. Open details$/.test(mine.aria), mine);
       check('History list: a private game with a note shows only the note mark', q && q.marks.join() === 'note' && /\. Has a note\. Open details$/.test(q.aria), q);
       check('History list: a friend-recorded posted game you played shows the posted mark too', g2 && g2.marks.join() === 'posted,note', g2);
       check('History list: seeded posted game with photo', g1 && g1.marks.join() === 'posted,photo', g1);
@@ -154,22 +154,22 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
       // ---------- detail: recorder ----------
       await P.click(`#history-list .v27-hl-card[data-shared-id="${db.id}"]`); await L.sleep(1500);
       let d = await detail(P);
-      check('detail (recorder): Note under Winner with text + photo, Edit note, Friends "Posted to friends" + Unpost', d && d.note === 'Robber sat on the 8 all night.' && d.photo && /__v30photo/.test(d.photoSrc) && d.editNote && /^Posted to friends Friends of every player see/.test(d.vis) && d.vbtn === 'Unpost'
+      check('detail (recorder): Note under Winner with text + photo, Edit note, Friends "Share with friends" + Players only', d && d.note === 'Robber sat on the 8 all night.' && d.photo && /__v30photo/.test(d.photoSrc) && d.editNote && /^Share with friends Friends of every player see/.test(d.vis) && d.vbtn === 'Players only'
         && d.order.indexOf('note') === d.order.indexOf('v26-hist-winner') + 1 && d.order.indexOf('vis') === d.order.indexOf('note') + 1, d);
       check('detail (recorder): signed URL asked for 600 s (thumb)', (await calls(P, 'sign')).some((c) => c[1].ttl === 600 && /\.webp$/.test(c[1].path)), await calls(P, 'sign'));
       check('detail (recorder): every control >= 44px', (await P.evaluate(audit44, '#v26-hist-sheet')).length === 0, await P.evaluate(audit44, '#v26-hist-sheet'));
       await P.click('.v30-vbtn'); await L.sleep(800);
       d = await detail(P);
       const sp3 = await calls(P, 'set_game_posted');
-      check('Unpost: one tap, no confirm, card flips to Private / Post to friends', /^Private Only the players can see this game\.$/.test(d.vis) && d.vbtn === 'Post to friends' && sp3[sp3.length - 1][1].p_posted === false, { d, last: sp3[sp3.length - 1] });
+      check('Players only: one tap, no confirm, card flips to Players only / Share with friends', /^Players only Only the players can see this game\.$/.test(d.vis) && d.vbtn === 'Share with friends' && sp3[sp3.length - 1][1].p_posted === false, { d, last: sp3[sp3.length - 1] });
       await P.evaluate(() => sessionStorage.setItem('__v30_post_fail', '1'));
       await P.click('.v30-vbtn'); await L.sleep(800);
       d = await detail(P);
-      check('Post failure: card keeps Private with "Couldn\'t update. Try again."', /^Private Couldn.t update\. Try again\.$/.test(d.vis) && d.vbtn === 'Post to friends', d);
+      check('Post failure: card keeps Players only with "Couldn\'t update. Try again."', /^Players only Couldn.t update\. Try again\.$/.test(d.vis) && d.vbtn === 'Share with friends', d);
       await P.evaluate(() => sessionStorage.removeItem('__v30_post_fail'));
       await P.click('.v30-vbtn'); await L.sleep(800);
       d = await detail(P);
-      check('Post again: Posted to friends', /^Posted to friends/.test(d.vis) && d.vbtn === 'Unpost', d);
+      check('Share again: Share with friends', /^Share with friends/.test(d.vis) && d.vbtn === 'Players only', d);
       // full-screen photo: refreshes an expired URL
       await P.evaluate(() => { window.TallyItV30._urls.forEach((v) => { v.expires_at = Date.now() - 1000; }); });
       const signs0 = (await calls(P, 'sign')).length;
@@ -241,7 +241,7 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
       check('F1: Back closes the sheet and returns focus to the friend row', await P.evaluate(() => !document.getElementById('v30-fs') && document.activeElement && document.activeElement.classList.contains('v30-fopen')));
       await P.click('.v30-fopen[aria-label^="Open Zach"]'); await L.sleep(1000);
       const em = await P.evaluate(() => { const s = document.getElementById('v30-fs'); return s && s.querySelector('.v30-fs-empty') && s.querySelector('.v30-fs-empty').textContent; });
-      check('F1 empty state: "Zach hasn\'t posted a game yet."', /^Zach hasn.t posted a game yet\.Games show here when Zach picks Log and post\.$/.test(em || ''), em);
+      check('F1 empty state: "Zach hasn\'t posted a game yet."', /^Zach hasn.t posted a game yet\.Games show here when Zach picks Share with friends\.$/.test(em || ''), em);
       await P.keyboard.press('Escape'); await L.sleep(300);
       check('F1: Escape closes it', await P.evaluate(() => !document.getElementById('v30-fs')));
       // ---------- pending post: retried on 'online' ----------
