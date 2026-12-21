@@ -92,18 +92,19 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       check('active segment is a solid fill (no gradient)', await P.evaluate(() => getComputedStyle(document.querySelector('#soc-tab-feed')).backgroundImage === 'none'));
       await L.sleep(800);
       let c = await cards(P);
-      check('page 1: 10 cards, newest post first; own post (21) first, no-friend and own-seat-only games excluded', JSON.stringify(c.map((x) => x.id)) === JSON.stringify([21, 16, 17, 18, 2, 3, 4, 5, 6, 7].map(gid)), c.map((x) => x.id));
+      check('page 1: 10 cards, newest post first; own post (21) first, a game you sat in (20) included, no-friend game excluded', JSON.stringify(c.map((x) => x.id)) === JSON.stringify([21, 16, 20, 17, 18, 2, 3, 4, 5, 6].map(gid)), c.map((x) => x.id));
       check('own card: quiet "You posted 1h ago" in place of a friend name, no "with", not a chip', c[0].id === gid(21) && c[0].by === 'You posted 1h ago' && c[0].mine && !c[0].played && /You posted /.test(c[0].aria) && !/You played/.test(c[0].aria), c[0]);
       check('card: non-friend poster reads "Dee posted 2h ago · with Zach"', c[1].by === 'Deeposted 2h ago \u00b7 with Zach', c[1].by);
-      check('card: friend poster has no "with" ("Zach posted 5h ago")', c[2].by === 'Zachposted 5h ago', c[2].by);
-      check('a game you sat in where no friend played or recorded is not in the Feed', !c.some((x) => x.id === gid(20)));
-      check('card: note excerpt clamps to 2 lines and ends with an ellipsis when truncated', c[2].lines === 2 && /\u2026$/.test(c[2].note) && c[1].lines >= 1 && c[1].lines <= 2, [c[2].lines, c[2].note.slice(-20), c[1].lines]);
-      check('card: 64px thumbs load from one batch of signed links (ttl 600)', c[0].th === '' && c[1].th.startsWith('img:/__v30photo/') && c[2].th.startsWith('img:/__v30photo/') && c[3].th.startsWith('img:/__v30photo/') && (await calls(P, 'signMany')).length >= 1 && (await calls(P, 'signMany'))[0][1].ttl === 600 && (await calls(P, 'signMany'))[0][1].paths.length === 3, { th: c.slice(0, 3).map((x) => x.th), s: await calls(P, 'signMany') });
+      check('card: friend poster has no "with" ("Zach posted 5h ago")', c[3].by === 'Zachposted 5h ago', c[3].by);
+      check('a game you sat in is in the Feed even when no friend played or recorded', c.some((x) => x.id === gid(20)));
+      check('a posted game with no friend and no seat of yours stays out of the Feed', !c.some((x) => x.id === gid(19)));
+      check('card: note excerpt clamps to 2 lines and ends with an ellipsis when truncated', c[3].lines === 2 && /\u2026$/.test(c[3].note) && c[1].lines >= 1 && c[1].lines <= 2, [c[3].lines, c[3].note.slice(-20), c[1].lines]);
+      check('card: 64px thumbs load from one batch of signed links (ttl 600)', c[0].th === '' && c[1].th.startsWith('img:/__v30photo/') && c[3].th.startsWith('img:/__v30photo/') && c[4].th.startsWith('img:/__v30photo/') && (await calls(P, 'signMany')).length >= 1 && (await calls(P, 'signMany'))[0][1].ttl === 600 && (await calls(P, 'signMany'))[0][1].paths.length === 3, { th: c.slice(0, 5).map((x) => x.th), s: await calls(P, 'signMany') });
       const th = await P.evaluate(() => { const r = document.querySelector('#soc-panel-feed img.v30-fd-th').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; });
       check('thumb is 64 x 64', th[0] === 64 && th[1] === 64, th);
-      check('card: "You played in this game" and "you" only where the viewer played', c[2].played && c[4].played && !c[1].played && !c[5].played && !c[0].played && JSON.stringify(c[2].you) === '["Rand"]' && c[1].you.length === 0, c.map((x) => [x.played, x.you]));
+      check('card: "You played in this game" and "you" only where the viewer played', c[2].played && c[3].played && c[5].played && !c[1].played && !c[4].played && !c[0].played && JSON.stringify(c[3].you) === '["Rand"]' && c[1].you.length === 0, c.map((x) => [x.played, x.you]));
       check('card: no posted / note / photo marks and no "Shared by" in the Feed', c.every((x) => x.marks === 0 && !x.shared));
-      check('card: one tap target with a full label', /^You posted Catan, /.test(c[0].aria) && /^Dee posted Nertz, .*won by Dee, with your friend Zach\. Has a note and photo\. Open details$/.test(c[1].aria) && /You played\. Open details$/.test(c[2].aria) && await P.evaluate(() => [...document.querySelectorAll('.v30-fd-card')].every((k) => !k.querySelector('button, a, [role=button]'))), [c[0].aria, c[1].aria]);
+      check('card: one tap target with a full label', /^You posted Catan, /.test(c[0].aria) && /^Dee posted Nertz, .*won by Dee, with your friend Zach\. Has a note and photo\. Open details$/.test(c[1].aria) && /You played\. Open details$/.test(c[3].aria) && await P.evaluate(() => [...document.querySelectorAll('.v30-fd-card')].every((k) => [...k.querySelectorAll('button, a, [role=button]')].every((b) => b.closest('[data-v42]')))), [c[0].aria, c[1].aria, c[3] && c[3].aria]);
       check('status line reads "Updated h:mm AM/PM"; one header Refresh, no Feed-strip Refresh', /^Updated \d{1,2}:\d{2} (AM|PM)$/.test(await P.textContent('.v30-fd-status')) && await P.isVisible('#btn-refresh-social') && !(await P.$('[data-fd="refresh"]')));
       const typo = await P.evaluate(() => {
         const b = document.querySelector('#btn-refresh-social');
@@ -117,7 +118,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       // pages
       await P.click('[data-fd="more"]'); await L.sleep(700);
       c = await cards(P); const fc = await calls(P, 'list_feed_games'); const last = fc[fc.length - 1][1];
-      check('Show more games: next 7 appended (17), cursor = last card (posted_at, id), end of list line', c.length === 17 && last.p_before_id === gid(7) && !!last.p_before_posted_at && /That\u2019s every posted game\./.test(await panelText(P)) && !(await P.$('[data-fd="more"]')), { n: c.length, last });
+      check('Show more games: next 8 appended (18), cursor = last card (posted_at, id), end of list line', c.length === 18 && last.p_before_id === gid(6) && !!last.p_before_posted_at && /That\u2019s every posted game\./.test(await panelText(P)) && !(await P.$('[data-fd="more"]')), { n: c.length, last });
       // open: not played -> read-only detail; played -> own History entry
       await P.click(`.v30-fd-card[data-game-id="${gid(3)}"]`); await L.sleep(1200);
       const d1 = await P.evaluate(() => { const r = document.getElementById('v26-hist-sheet'); return r && !r.hidden ? { by: (r.querySelector('.v30-by') || {}).textContent || '', edit: !!r.querySelector('[data-v30-act="edit"]'), vis: !!r.querySelector('[data-v30="vis"]'), del: !!r.querySelector('.v26-hist-del') } : null; });
@@ -150,11 +151,11 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       check('load-more error: cards stay, "Could not load more games." with Retry', (await cards(P)).length === 10 && /Could not load more games\./.test(await panelText(P)) && await P.isVisible('.v30-fd-more-err [data-fd="more"]'));
       await P.evaluate(() => sessionStorage.removeItem('__v30_feed_more_fail'));
       await P.click('.v30-fd-more-err [data-fd="more"]'); await L.sleep(700);
-      check('load-more Retry: next page arrives', (await cards(P)).length === 17);
+      check('load-more Retry: next page arrives', (await cards(P)).length === 18);
       // refresh error with cards on screen
       await P.evaluate(() => sessionStorage.setItem('__v30_feed_fail', '1'));
       await P.click('#btn-refresh-social'); await L.sleep(700);
-      check('refresh error: cards stay, error banner with Retry, status "Not updated"', (await cards(P)).length === 17 && /Could not load posted games\. Check your connection\./.test(await panelText(P)) && (await P.textContent('.v30-fd-status')) === 'Not updated');
+      check('refresh error: cards stay, error banner with Retry, status "Not updated"', (await cards(P)).length === 18 && /Could not load posted games\. Check your connection\./.test(await panelText(P)) && (await P.textContent('.v30-fd-status')) === 'Not updated');
       await P.evaluate(() => sessionStorage.removeItem('__v30_feed_fail'));
       await P.click('[data-fd="retry"]'); await L.sleep(700);
       check('Retry clears the error', !/Could not load/.test(await panelText(P)) && (await cards(P)).length === 10);
@@ -186,8 +187,8 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       // own card opens your History entry; Unpost removes it from the Feed cache at once; a re-post returns on the next refresh
       const ownHid = await P.evaluate((sid) => { const e = window.TallyItV26HistoryEngine.entries().find((x) => String(x.sharedGameId || '') === sid); return e ? e.id : null; }, gid(21));
       await P.click(`.v30-fd-card[data-game-id="${gid(21)}"]`); await L.sleep(1200);
-      const dOwn = await P.evaluate(() => { const r = document.getElementById('v26-hist-sheet'); return r && !r.hidden ? { edit: !!r.querySelector('[data-v30-act="edit"]'), vis: (r.querySelector('.v30-vbtn') || {}).textContent || '', posted: /Posted to friends/.test(r.innerText) } : null; });
-      check('own card opens your History entry (Edit note, Unpost)', !!ownHid && opens[opens.length - 1] === ownHid && dOwn && dOwn.edit && /Unpost/.test(dOwn.vis) && dOwn.posted, { ownHid, opens, dOwn });
+      const dOwn = await P.evaluate(() => { const r = document.getElementById('v26-hist-sheet'); return r && !r.hidden ? { edit: !!r.querySelector('[data-v30-act="edit"]'), vis: (r.querySelector('.v30-vbtn') || {}).textContent || '', posted: /Share with friends/.test(r.innerText) } : null; });
+      check('own card opens your History entry (Edit note, Players only)', !!ownHid && opens[opens.length - 1] === ownHid && dOwn && dOwn.edit && /Players only/.test(dOwn.vis) && dOwn.posted, { ownHid, opens, dOwn });
       await P.click('[data-v30-act="unpost"]'); await L.sleep(1200);
       await P.evaluate(() => window.TallyItV26History.close()); await L.sleep(400);
       const afterUn = await cards(P);
@@ -224,7 +225,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
     {
       const { ctx, P, errs } = await open(b, { data: T.feedSeed({ noFriends: true, noPosts: true }) }); await friends(P);
       const t = await panelText(P);
-      check('empty, no friends and no own posts: "Posted games show up here" + Add a friend, no Refresh bar', /Posted games show up here/.test(t) && /Add a friend, or pick Log and post on a game of your own, and it appears in this list\./.test(t) && !(await P.$('[data-fd="refresh"]')), t);
+      check('empty, no friends and no own posts: "Posted games show up here" + Add a friend, no Refresh bar', /Posted games show up here/.test(t) && /Add a friend, or pick Share with friends on a game of your own, and it appears in this list\./.test(t) && !(await P.$('[data-fd="refresh"]')), t);
       await P.click('[data-fd="add"]'); await L.sleep(400);
       check('Add a friend: Friends segment, focus in the add-friend field', (await shape(P)).active === 'soc-tab-friends' && await P.evaluate(() => document.activeElement && document.activeElement.id === 'soc-add-friend-input'));
       check('no-friends run: no errors', errs.length === 0, errs);
@@ -233,7 +234,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
     {
       const { ctx, P, errs } = await open(b, { data: T.feedSeed({ noFriends: true }) }); await friends(P);
       const c = await cards(P);
-      check('no friends, but an own post: the own card shows (not the empty state)', c.length === 1 && c[0].id === gid(21) && c[0].by === 'You posted 1h ago' && !/Posted games show up here/.test(await panelText(P)), c);
+      check('no friends, but an own post: the own card shows (not the empty state)', c.some((x) => x.id === gid(21) && x.by === 'You posted 1h ago') && c.some((x) => x.id === gid(20)) && !/Posted games show up here/.test(await panelText(P)), c);
       check('no-friends with an own post: no errors', errs.length === 0, errs);
       await ctx.close();
     }
@@ -249,7 +250,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
     {
       const { ctx, P, errs } = await open(b, { data: T.feedSeed({ noPosts: true }) }); await friends(P);
       const t = await panelText(P);
-      check('empty, friends but no posts: "No posted games yet" + Start a game', /No posted games yet/.test(t) && /When you or a friend pick Log and post, the game shows up here, newest first\./.test(t) && await P.isVisible('[data-fd="start"]'), t);
+      check('empty, friends but no posts: "No posted games yet" + Start a game', /No posted games yet/.test(t) && /When you or a friend pick Share with friends, the game shows up here, newest first\./.test(t) && await P.isVisible('[data-fd="start"]'), t);
       await P.click('[data-fd="start"]'); await L.sleep(500);
       check('Start a game: Play opens', await P.evaluate(() => document.getElementById('view-new').classList.contains('active')));
       check('no-posts run: no errors', errs.length === 0, errs);
@@ -271,7 +272,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       await P.click('#btn-refresh-social'); await L.sleep(900);
       const cb = await cards(P);
       check('SocialAPI.listFeedGames(cursor, 10) is used when present', JSON.stringify(await P.evaluate(() => window.__lf)) === '[[null,10]]', await P.evaluate(() => window.__lf));
-      check('SocialAPI.getGamePhotoUrls: one batch per page (ttl 600); a failed path shows the camera placeholder', JSON.stringify(await P.evaluate(() => window.__batch)) === '[[3,600]]' && cb[1].th.startsWith('img:/__v30photo/batch-') && cb[2].th === 'ph', { b: await P.evaluate(() => window.__batch), th: cb.slice(0, 4).map((x) => x.th) });
+      check('SocialAPI.getGamePhotoUrls: one batch per page (ttl 600); a failed path shows the camera placeholder', JSON.stringify(await P.evaluate(() => window.__batch)) === '[[3,600]]' && cb[1].th.startsWith('img:/__v30photo/batch-') && cb[3].th === 'ph', { b: await P.evaluate(() => window.__batch), th: cb.slice(0, 5).map((x) => x.th) });
       await P.evaluate(() => { window.SocialAPI.listFeedGames = async () => ({ ok: false, error: 'not_signed_in', terminal: true }); });
       await P.click('#btn-refresh-social'); await L.sleep(700);
       check('listFeedGames terminal -> error state (cards stay, banner, Retry)', /Could not load posted games/.test(await panelText(P)) && (await cards(P)).length === 10);
