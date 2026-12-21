@@ -55,7 +55,7 @@
     var s = state();
     if (!A || !s || !doc) return;
     var label = $('eu-hand-label');
-    if (label) label.textContent = 'HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
+    if (label) label.textContent = 'EUCHRE SCORE TRACKER · HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
     [0, 1].forEach(function (team) {
       var name = $('eu-team-' + team + '-name');
       if (name) name.textContent = A.teamLabel(s, team);

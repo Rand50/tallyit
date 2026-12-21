@@ -91,6 +91,8 @@ async function scoreUntil(P, a, b) {
     check(T('Setup shows partnerships and Race to 10/11/15 only'),
       /setup-theme-euchre/.test(setup.cls) && /Rand/.test(setup.pairs) && setup.pills.join(',') === '10,11,15' && !setup.stick && setup.dealer === 0, setup);
     check(T('Setup has no sideways scroll'), await overflow());
+    const SETUP_SHOT = { phone402: 'euchre_setup_phone402.png', ipadP: 'euchre_setup_ipadP.png', desk: 'euchre_setup_desk1440.png' };
+    await P.screenshot({ path: `${OUT}/${SETUP_SHOT[vp.n]}`, fullPage: false });
 
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
