@@ -514,7 +514,9 @@
       ctx.font = '600 22px ' + FONT;
       const label = r.variation;
       const tw = Math.min(520, ctx.measureText(label).width + 28);
-      roundRect(ctx, 80, y - 24, tw, 36, 10);
+      const pillTop = y - 24;
+      const pillH = 36;
+      roundRect(ctx, 80, pillTop, tw, pillH, 10);
       ctx.fillStyle = PARCHMENT2;
       ctx.fill();
       ctx.strokeStyle = GOLD;
@@ -522,7 +524,8 @@
       ctx.stroke();
       ctx.fillStyle = NAVY;
       ctx.fillText(fitText(ctx, label, tw - 24), 94, y);
-      y += 28;
+      // 16px gap between the pill bottom and the date/duration line.
+      y = pillTop + pillH + 16 + 20;
     }
 
     ctx.fillStyle = MUTED;
@@ -569,7 +572,13 @@
 
     const rows = r.standings.slice(0, 8);
     const diceH = r.dice ? 210 : 0;
-    const noteH = r.note ? 100 : 0;
+    let noteLines = [];
+    if (r.note) {
+      ctx.font = 'italic 22px ' + FONT;
+      noteLines = wrapLines(ctx, '"' + r.note + '"', 880, 2);
+    }
+    const noteBoxH = noteLines.length ? (noteLines.length === 1 ? 56 : 84) : 0;
+    const noteH = noteBoxH ? noteBoxH + 16 : 0;
     const footerH = 64;
     const avail = CARD_H - 72 - y - diceH - noteH - footerH;
     const rowH = Math.max(48, Math.min(72, Math.floor(avail / Math.max(rows.length, 1))));
@@ -630,15 +639,17 @@
       y += diceH;
     }
 
-    if (r.note) {
+    if (noteLines.length) {
       ctx.fillStyle = PARCHMENT2;
-      roundRect(ctx, 72, y, CARD_W - 144, 76, 12);
+      roundRect(ctx, 72, y, CARD_W - 144, noteBoxH, 12);
       ctx.fill();
       ctx.fillStyle = INK;
       ctx.font = 'italic 22px ' + FONT;
-      const lines = wrapLines(ctx, '"' + r.note + '"', 880, 2);
-      lines.forEach((ln, i) => ctx.fillText(ln, 96, y + 32 + i * 26));
-      y += 92;
+      const lineH = 26;
+      const textH = noteLines.length * lineH;
+      const firstBaseline = y + Math.round((noteBoxH - textH) / 2) + 20;
+      noteLines.forEach((ln, i) => ctx.fillText(ln, 96, firstBaseline + i * lineH));
+      y += noteBoxH + 16;
     }
 
     ctx.fillStyle = MUTED;
