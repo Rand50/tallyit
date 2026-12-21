@@ -1,0 +1,65 @@
+/* TallyIt v40 - Feed reactions and comments. Shared scale: 44px taps, 12/16 radius, type 12/14/16/18,
+   1.75px stroke icons, solid surfaces, no blur, no emoji. Inert until v40_feed_interactions.js adds .v40-ix.
+   Active and disabled states use each card's --v27-* palette so light parchment cards keep dark ink
+   (the app --accent is alabaster #f4f1ea and disappears on cream). */
+.v40-ix { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--v27-cb, rgba(255,255,255,.12)); min-width: 0; }
+.v40-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.v40-rxs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
+.v40-rx, .v40-cbtn, .v40-send, .v40-del, .v40-retry, .v40-who {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 44px; min-height: 44px; margin: 0; padding: 0 10px;
+  border-radius: 12px; border: 1px solid var(--v27-cb, rgba(255,255,255,.18));
+  background: var(--v27-cs2, #1a1d24); color: var(--v27-ct, #f1f5f9);
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer;
+}
+.v40-rx { padding: 0 8px; }
+.v40-rx.is-on, .v40-cbtn.is-on {
+  border-color: var(--v27-ct, #3b2814);
+  color: var(--v27-ct, #3b2814);
+  background: var(--v27-cs2, #e6d2a3);
+  box-shadow: inset 0 0 0 1px var(--v27-ct, #3b2814);
+}
+.v40-ic { width: 18px; height: 18px; flex: none; }
+.v40-n { font-size: 12px; font-weight: 700; min-width: 0.8em; }
+.v40-cbtn { margin-left: auto; }
+.v40-who { width: 100%; justify-content: flex-start; margin-top: 4px; padding: 0 4px; border: 0; background: transparent; color: var(--v27-cm, #94a3b8); font-size: 14px; font-weight: 400; }
+.v40-err { margin: 6px 0 0; font-size: 14px; line-height: 1.35; color: var(--v27-cm, #94a3b8); }
+.v40-err[hidden] { display: none !important; }
+.v40-thread { margin-top: 10px; display: grid; gap: 10px; min-width: 0; }
+.v40-c { min-width: 0; }
+.v40-c-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.v40-c-h b { font-size: 16px; font-weight: 700; color: var(--v27-ct, #f1f5f9); }
+.v40-c-h span { font-size: 12px; color: var(--v27-cm, #94a3b8); }
+.v40-c-b { margin: 4px 0 0; font-size: 16px; line-height: 1.4; color: var(--v27-ct, #f1f5f9); overflow-wrap: anywhere; }
+.v40-del { margin-left: auto; font-size: 14px; }
+.v40-msg { margin: 0; font-size: 14px; line-height: 1.4; color: var(--v27-cm, #94a3b8); }
+.v40-compose { display: grid; gap: 8px; min-width: 0; }
+.v40-in {
+  box-sizing: border-box; width: 100%; min-height: 44px; max-height: 160px; resize: none;
+  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v27-cb, rgba(255,255,255,.18));
+  background: var(--v27-cs, #14161b); color: var(--v27-ct, #f1f5f9);
+  font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1.4;
+}
+.v40-compose-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.v40-left { font-size: 12px; color: var(--v27-cm, #94a3b8); min-height: 12px; }
+.v40-send { background: var(--v27-cw, #c99a3e); border-color: transparent; color: var(--v27-cwi, #1f1300); }
+.v40-send:disabled {
+  opacity: 1; cursor: default;
+  background: var(--v27-cs2, #e6d2a3);
+  border-color: var(--v27-cb, rgba(59, 40, 20, 0.2));
+  color: var(--v27-ct, #3b2814);
+}
+.v40-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.v40-sec { margin-top: 8px; }
+.v40-sec .v40-ix { border-top: 0; padding-top: 0; margin-top: 0; }
+#v26-hist-sheet .v40-rx, #v26-hist-sheet .v40-cbtn, #v26-hist-sheet .v40-del, #v26-hist-sheet .v40-in {
+  background: var(--v26-hist-surf, #14161b); color: var(--v26-hist-ink, #f1f5f9); border-color: var(--v26-hist-line, rgba(255,255,255,.18));
+}
+#v26-hist-sheet .v40-rx.is-on, #v26-hist-sheet .v40-cbtn.is-on {
+  background: var(--v26-hist-surf2, #1a1d24); color: var(--v26-hist-ink, #f1f5f9);
+  border-color: var(--v26-hist-ink, #f1f5f9); box-shadow: inset 0 0 0 1px var(--v26-hist-ink, #f1f5f9);
+}
+#v26-hist-sheet .v40-send { background: #d4a853; color: #0c0d10; border-color: transparent; }
+#v26-hist-sheet .v40-send:disabled { background: #1a1d24; border-color: rgba(255,255,255,.18); color: #f1f5f9; }
+@media (prefers-reduced-motion: reduce) { .v40-rx, .v40-cbtn { transition: none; } }

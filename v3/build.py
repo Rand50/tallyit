@@ -988,6 +988,22 @@ if 'id="game-friends-css"' not in html:
 assert html.count('id="game-friends"') == 1 and html.count('id="game-friends-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('game friends ok', len(html))
+# ---- v40 Feed reactions + comments. Hidden unless list_feed_interactions exists and the user is signed in. ----
+_v40_css = (V/'v40_feed_interactions.css').read_text()
+_v40_js = (V/'v40_feed_interactions.js').read_text(); assert 'global.TallyItV40FeedInteractions' in _v40_js
+for _n, _t in [('css', _v40_css), ('js', _v40_js)]:
+    assert not _emoji.search(_t), 'emoji in v40 ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v40_css, flags=re.S)): raise SystemExit('v40_feed_interactions.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v40-feed-ix-css"' not in html:
+    _v40_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v40_css)
+    _v40_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v40_css_out)
+    html = html.replace('</head>', '<style id="v40-feed-ix-css">\n' + _v40_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v40-feed-ix">\n' + _v40_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v40-feed-ix"') == 1 and html.count('id="v40-feed-ix-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v40 feed interactions ok', len(html))
 # ---- optional game timer: one shared pill above the dock on every active game ----
 _gt_css = (V/'game_timer.css').read_text()
 _gt_js = (V/'game_timer.js').read_text(); assert 'global.TallyItGameTimer' in _gt_js

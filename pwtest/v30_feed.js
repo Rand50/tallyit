@@ -104,16 +104,16 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       check('card: "You played in this game" and "you" only where the viewer played', c[2].played && c[4].played && !c[1].played && !c[5].played && !c[0].played && JSON.stringify(c[2].you) === '["Rand"]' && c[1].you.length === 0, c.map((x) => [x.played, x.you]));
       check('card: no posted / note / photo marks and no "Shared by" in the Feed', c.every((x) => x.marks === 0 && !x.shared));
       check('card: one tap target with a full label', /^You posted Catan, /.test(c[0].aria) && /^Dee posted Nertz, .*won by Dee, with your friend Zach\. Has a note and photo\. Open details$/.test(c[1].aria) && /You played\. Open details$/.test(c[2].aria) && await P.evaluate(() => [...document.querySelectorAll('.v30-fd-card')].every((k) => !k.querySelector('button, a, [role=button]'))), [c[0].aria, c[1].aria]);
-      check('status line reads "Updated h:mm AM/PM"; Refresh is there', /^Updated \d{1,2}:\d{2} (AM|PM)$/.test(await P.textContent('.v30-fd-status')) && await P.isVisible('[data-fd="refresh"]'));
+      check('status line reads "Updated h:mm AM/PM"; one header Refresh, no Feed-strip Refresh', /^Updated \d{1,2}:\d{2} (AM|PM)$/.test(await P.textContent('.v30-fd-status')) && await P.isVisible('#btn-refresh-social') && !(await P.$('[data-fd="refresh"]')));
       const typo = await P.evaluate(() => {
-        const b = document.querySelector('[data-fd="refresh"]');
+        const b = document.querySelector('#btn-refresh-social');
         const t = (b && b.querySelector('span')) || b;
         const cs = t ? getComputedStyle(t) : {};
         const bcs = b ? getComputedStyle(b) : {};
         const r = b ? b.getBoundingClientRect() : {};
         return { size: cs.fontSize, weight: String(cs.fontWeight), family: cs.fontFamily, btnFamily: bcs.fontFamily, h: r.height, lh: cs.lineHeight };
       });
-      check('Refresh label is computed 12px/600, height >= 44px, family still the .soc-refresh-btn stack', typo.size === '12px' && typo.weight === '600' && typo.h >= 43.5 && typo.family === typo.btnFamily && /apple-system|BlinkMacSystemFont|system-ui|sans-serif/i.test(typo.family), typo);
+      check('header Refresh is at least 44px tall', typo.h >= 43.5, typo);
       // pages
       await P.click('[data-fd="more"]'); await L.sleep(700);
       c = await cards(P); const fc = await calls(P, 'list_feed_games'); const last = fc[fc.length - 1][1];
@@ -133,7 +133,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       await P.evaluate(() => window.TallyItV26History.close()); await L.sleep(300);
       // refresh + auto-refresh
       const n0 = (await calls(P, 'list_feed_games')).length;
-      await P.click('[data-fd="refresh"]'); await L.sleep(800);
+      await P.click('#btn-refresh-social'); await L.sleep(800);
       check('Refresh: page 1 reloaded (10 cards, cursor reset)', (await calls(P, 'list_feed_games')).length === n0 + 1 && (await cards(P)).length === 10 && !!(await P.$('[data-fd="more"]')));
       await P.evaluate(() => { window.TallyItV30Feed._state.at = Date.now() - 61000; }); await L.sleep(6500);
       check('auto-refresh once the data is 60s old (Feed on screen, page 1 only)', (await calls(P, 'list_feed_games')).length === n0 + 2);
@@ -141,7 +141,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       check('no auto-refresh before 60s', (await calls(P, 'list_feed_games')).length === n0 + 2);
       // expired links are never reused
       await P.evaluate((p) => { window.TallyItV30._urls.set(p, { url: '/__v30photo/stale', expires_at: Date.now() - 1000 }); }, (await P.getAttribute('img.v30-fd-th', 'data-path')));
-      await P.click('[data-fd="refresh"]'); await L.sleep(900);
+      await P.click('#btn-refresh-social'); await L.sleep(900);
       const sm = await calls(P, 'signMany');
       check('expired thumb link is not reused: a fresh batch signs it again', sm.length >= 2 && !(await cards(P)).some((x) => /stale/.test(x.th)), sm.length);
       // load-more error and retry
@@ -153,7 +153,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       check('load-more Retry: next page arrives', (await cards(P)).length === 17);
       // refresh error with cards on screen
       await P.evaluate(() => sessionStorage.setItem('__v30_feed_fail', '1'));
-      await P.click('[data-fd="refresh"]'); await L.sleep(700);
+      await P.click('#btn-refresh-social'); await L.sleep(700);
       check('refresh error: cards stay, error banner with Retry, status "Not updated"', (await cards(P)).length === 17 && /Could not load posted games\. Check your connection\./.test(await panelText(P)) && (await P.textContent('.v30-fd-status')) === 'Not updated');
       await P.evaluate(() => sessionStorage.removeItem('__v30_feed_fail'));
       await P.click('[data-fd="retry"]'); await L.sleep(700);
@@ -171,9 +171,9 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       await ctx.setOffline(true); await L.sleep(500);
       const offTxt = await panelText(P); c = await cards(P);
       check('offline: banner "You\u2019re offline. Showing the games from h:mm.", cards stay, thumbs are placeholders', /You\u2019re offline\. Showing the games from \d{1,2}:\d{2} (AM|PM)\./.test(offTxt) && c.length === 10 && c[1].th === 'ph' && c[0].th === '', { offTxt: offTxt.slice(0, 200), th: c[0] && c[0].th });
-      check('offline: Refresh and Show more are disabled', (await P.getAttribute('[data-fd="refresh"]', 'aria-disabled')) === 'true' && (await P.getAttribute('[data-fd="more"]', 'aria-disabled')) === 'true' && /^Last updated/.test(await P.textContent('.v30-fd-status')));
-      const n1 = (await calls(P, 'list_feed_games')).length; await P.click('[data-fd="refresh"]', { force: true }); await L.sleep(300);
-      check('offline: tapping Refresh does nothing', (await calls(P, 'list_feed_games')).length === n1);
+      check('offline: Show more is disabled', (await P.getAttribute('[data-fd="more"]', 'aria-disabled')) === 'true' && /^Last updated/.test(await P.textContent('.v30-fd-status')));
+      const n1 = (await calls(P, 'list_feed_games')).length; await P.click('#btn-refresh-social'); await L.sleep(300);
+      check('offline: tapping header Refresh does not reload the Feed', (await calls(P, 'list_feed_games')).length === n1);
       const cache = await P.evaluate(() => JSON.parse(localStorage.getItem('tt_v30_feed_cache') || 'null'));
       check('cache: last first page kept for this user (10 games, timestamp)', cache && cache.uid === ME && cache.games.length === 10 && cache.at > 0, cache && { uid: cache.uid, n: cache.games.length });
       await ctx.setOffline(false); await L.sleep(1500);
@@ -199,7 +199,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       await P.evaluate(() => window.TallyItV26History.close()); await L.sleep(300);
       await friends(P); await L.sleep(400);
       check('re-post does not put the card back until Refresh', !(await cards(P)).some((x) => x.id === gid(21)));
-      await P.click('[data-fd="refresh"]'); await L.sleep(900);
+      await P.click('#btn-refresh-social'); await L.sleep(900);
       const afterRe = await cards(P);
       check('Refresh after re-post brings the own card back at the top, still "You posted"', afterRe[0] && afterRe[0].id === gid(21) && afterRe[0].by === 'You posted just now' && afterRe.length === 10, afterRe[0]);
       // sign out clears the cache and restores the Friends tab
@@ -268,12 +268,12 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
         window.SocialAPI.listFeedGames = async (cursor, limit) => { window.__lf.push([cursor, limit]); const { data, error } = await window.sb.rpc('list_feed_games', { p_before_posted_at: cursor ? cursor.posted_at : null, p_before_id: cursor ? cursor.id : null, p_limit: limit || 10 }); if (error) return { ok: false, error: error.message, retry: true }; return data && data.ok ? { ok: true, games: data.games, next_cursor: data.next_cursor } : { ok: false, error: 'x', retry: true }; };
         window.TallyItV30._urls.clear();
       }, gid(17));
-      await P.click('[data-fd="refresh"]'); await L.sleep(900);
+      await P.click('#btn-refresh-social'); await L.sleep(900);
       const cb = await cards(P);
       check('SocialAPI.listFeedGames(cursor, 10) is used when present', JSON.stringify(await P.evaluate(() => window.__lf)) === '[[null,10]]', await P.evaluate(() => window.__lf));
       check('SocialAPI.getGamePhotoUrls: one batch per page (ttl 600); a failed path shows the camera placeholder', JSON.stringify(await P.evaluate(() => window.__batch)) === '[[3,600]]' && cb[1].th.startsWith('img:/__v30photo/batch-') && cb[2].th === 'ph', { b: await P.evaluate(() => window.__batch), th: cb.slice(0, 4).map((x) => x.th) });
       await P.evaluate(() => { window.SocialAPI.listFeedGames = async () => ({ ok: false, error: 'not_signed_in', terminal: true }); });
-      await P.click('[data-fd="refresh"]'); await L.sleep(700);
+      await P.click('#btn-refresh-social'); await L.sleep(700);
       check('listFeedGames terminal -> error state (cards stay, banner, Retry)', /Could not load posted games/.test(await panelText(P)) && (await cards(P)).length === 10);
       await P.evaluate(() => { window.SocialAPI.listFeedGames = async () => ({ ok: false, unavailable: true }); });
       await P.click('[data-fd="retry"]'); await L.sleep(700);
