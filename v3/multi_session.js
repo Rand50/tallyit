@@ -49,6 +49,7 @@
     tickettoride:'Ticket to Ride',
     terraformingmars:'Terraforming Mars',
     euchre:      'Euchre',
+    wingspan:    'Wingspan',
     other:       'Custom'
   };
 

@@ -98,7 +98,8 @@
       'terraforming mars': 'terraformingmars',
       'terraforming-mars': 'terraformingmars',
       terraforming_mars: 'terraformingmars',
-      euchre: 'euchre'
+      euchre: 'euchre',
+      wingspan: 'wingspan'
     };
     return aliases[k] || k;
   }
@@ -422,6 +423,15 @@
         ],
         hint: 'USA uses Longest Route. Europe can keep Longest Route. Ties share the bonus.',
         diff: (v) => v === 'none' ? 'No end-game bonus card.' : v === 'both' ? 'Longest Route +10 and Globetrotter +15.' : v === 'globetrotter' ? 'Globetrotter +15.' : 'Longest Route +10.'
+      }
+    ],
+
+    wingspan: [
+      {
+        key: 'oceaniaNectar', label: 'Oceania Nectar', type: 'boolean',
+        defaultValue: false,
+        hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
+        diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
       }
     ],
 

@@ -37,7 +37,7 @@ const NEMS = { rageborne: ['Rageborne', 'Fury', 1, 70], carapace: ['Carapace Que
       const r = im && im.getBoundingClientRect(), rr = ref.getBoundingClientRect();
       return { n: cards.length, names: cards.map((x) => x.querySelector('.overlay').textContent.trim()), ok: !!(im && im.complete && im.naturalWidth > 0), src: im && im.getAttribute('src'), w: r && r.width, h: r && r.height, rw: rr.width, rh: rr.height, emb };
     });
-    check(T('Play shows 16 tiles, Aeon\'s End among them A-Z'), tile.n === 16 && tile.names[1] === "Aeon's End", tile.names);
+    check(T('Play shows 17 tiles, Aeon\'s End among them A-Z'), tile.n === 17 && tile.names[1] === "Aeon's End", tile.names);
     check(T('Aeon\'s End tile is the flat box cover (assets/games/aeonsend.svg), loaded, same box as the other photo tiles'), tile.ok && tile.src === 'assets/games/aeonsend.svg' && Math.abs(tile.w - tile.rw) < 1 && Math.abs(tile.h - tile.rh) < 1, tile);
     check(T(`tile art sharp at ${vp.s}x (cover ${tile.emb}px wide >= ${Math.round(tile.w * vp.s * (420 / 420))})`), tile.emb >= tile.w * vp.s, tile);
     // ---- Setup ----
