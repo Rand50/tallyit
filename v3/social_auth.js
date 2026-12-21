@@ -404,18 +404,44 @@
     }
   }
 
+  function cleanDisplayName(newName) {
+    return String(newName || '').trim().slice(0, 40);
+  }
+
+  function saveLocalDisplayName(user, cleaned) {
+    const profile = buildFallbackProfile(user, cleaned);
+    return { ok: true, profile, isFallback: true, local: true };
+  }
+
+  function saveSignedOutDisplayName(cleaned) {
+    const saved = readLocal('anon', 'profile', null);
+    const profile = {
+      id: 'anon',
+      display_name: cleaned,
+      email: null,
+      friend_code: (saved && saved.friend_code) || deterministicLocalCode(cleaned, 'anon'),
+      is_fallback: true,
+      local: true
+    };
+    writeLocal('anon', 'profile', profile);
+    cachedProfile = profile;
+    return { ok: true, profile, isFallback: true, local: true };
+  }
+
+  function getLocalDisplayName() {
+    const saved = readLocal('anon', 'profile', null);
+    return saved && saved.display_name ? String(saved.display_name) : '';
+  }
+
   async function updateDisplayName(newName) {
-    const cleaned = String(newName || '').trim().slice(0, 40);
+    const cleaned = cleanDisplayName(newName);
     if (!cleaned) return { ok: false, error: 'Display name cannot be empty.' };
 
     const user = await getAuthUser();
-    if (!user) return { ok: false, error: 'Not signed in.' };
+    if (!user) return saveSignedOutDisplayName(cleaned);
 
     const client = getClient();
-    if (!client || migrationReady === false) {
-      const profile = buildFallbackProfile(user, cleaned);
-      return { ok: true, profile, isFallback: true };
-    }
+    if (!client || migrationReady === false) return saveLocalDisplayName(user, cleaned);
 
     try {
       const { data, error } = await client
@@ -426,18 +452,31 @@
         .single();
 
       if (error) {
-        if (isMissingMigrationError(error)) migrationReady = false;
-        const profile = buildFallbackProfile(user, cleaned);
-        return { ok: true, profile, isFallback: true, warning: error.message };
+        if (isMissingMigrationError(error)) {
+          migrationReady = false;
+          return saveLocalDisplayName(user, cleaned);
+        }
+        return {
+          ok: false,
+          error: 'Could not save your name on the server.',
+          warning: error.message || 'The server rejected the name.'
+        };
+      }
+
+      if (!data || !data.display_name) {
+        return { ok: false, error: 'Could not save your name on the server.', warning: 'The server did not return the saved name.' };
       }
 
       migrationReady = true;
       cachedProfile = data;
       writeLocal(user.id, 'profile', data);
-      return { ok: true, profile: data, isFallback: false };
+      return { ok: true, profile: data, isFallback: false, local: false };
     } catch (err) {
-      const profile = buildFallbackProfile(user, cleaned);
-      return { ok: true, profile, isFallback: true, warning: err && err.message };
+      return {
+        ok: false,
+        error: 'Could not save your name on the server.',
+        warning: (err && err.message) || 'The save did not reach the server.'
+      };
     }
   }
 
@@ -1600,6 +1639,8 @@
   global.SocialAPI = {
     ensureProfile,
     updateDisplayName,
+    cleanDisplayName,
+    getLocalDisplayName,
     lookupUser,
     lookupProfileById,
     listFriends,
