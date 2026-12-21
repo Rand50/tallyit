@@ -187,6 +187,8 @@ body.theme-catan .app-header { display: none; }
 #tm-shell { display: none; }
 /* Euchre Lakeside Card Room: only shown with body.theme-euchre */
 #eu-shell { display: none; }
+/* Wingspan Three Habitats Board: only shown with body.theme-wingspan */
+#ws-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -342,6 +344,11 @@ __TM_CSS__
 <!-- ===================== EUCHRE (Lakeside Card Room; strictly scoped to body.theme-euchre) ===================== -->
 <style id="euchre-theme">
 __EU_CSS__
+</style>
+
+<!-- ===================== WINGSPAN (Three Habitats Board; strictly scoped to body.theme-wingspan) ===================== -->
+<style id="wingspan-theme">
+__WS_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -635,6 +642,9 @@ __TM_MARKUP__
 
     <!-- Euchre Lakeside Card Room: only visible with body.theme-euchre -->
 __EU_MARKUP__
+
+    <!-- Wingspan Three Habitats Board: only visible with body.theme-wingspan -->
+__WS_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -933,6 +943,13 @@ __EU_LOGIC__
 </script>
 <script id="euchre-ui">
 __EU_JS__
+</script>
+<!-- Wingspan scoring (window.WingspanLogic) + UI (window.WingspanUI) -->
+<script id="wingspan-logic">
+__WS_LOGIC__
+</script>
+<script id="wingspan-ui">
+__WS_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

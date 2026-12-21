@@ -44,6 +44,8 @@
       versions: ['Tharsis', 'Hellas', 'Elysium'], target: () => null, detailedLabel: 'Final Scoring' },
     { id: 'euchre', name: 'Euchre', img: 'assets/euchre/euchre_tile.webp', art: 'assets/euchre/euchre_tile.webp', icon: 'EU', minPlayers: 4, maxPlayers: 4, defaultPlayers: 4,
       versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
+    { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3,
+      versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -94,6 +96,8 @@
   const isTm = () => !!(currentGame && currentGame.type === 'terraformingmars' && TML());
   const EUL = () => global.EuchreLogic || null;
   const isEu = () => !!(currentGame && currentGame.type === 'euchre' && EUL());
+  const WSL = () => global.WingspanLogic || null;
+  const isWs = () => !!(currentGame && currentGame.type === 'wingspan' && WSL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -333,7 +337,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -377,6 +381,8 @@
     document.body.classList.toggle('theme-terraformingmars', tmon);
     const euon = currentView === 'active' && isEu();
     document.body.classList.toggle('theme-euchre', euon);
+    const wson = currentView === 'active' && isWs();
+    document.body.classList.toggle('theme-wingspan', wson);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -387,7 +393,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -563,7 +569,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -714,6 +720,10 @@
       const pick = global.EuchreSetup && global.EuchreSetup.pending ? global.EuchreSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Euchre needs exactly 4 players.'); return null; }
     }
+    if (selectedGame === 'wingspan') {
+      const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wingspan needs 1 to 7 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -774,6 +784,7 @@
     if (g.id === 'tickettoride') ttrStartGame();
     if (g.id === 'terraformingmars') tmStartGame();
     if (g.id === 'euchre') euStartGame();
+    if (g.id === 'wingspan') wsStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1007,6 +1018,7 @@
       if (isTtr()) ttrPrepareFinish(finished);
       if (isTm()) tmPrepareFinish(finished);
       if (isEu()) euPrepareFinish(finished);
+      if (isWs()) wsPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1053,7 +1065,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else renderGeneric();
     dockNotify();
   }
 
@@ -3331,6 +3343,55 @@
     return finished;
   }
 
+  global.WingspanEngineSync = wsApply;
+  function wsApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.ws = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score, birds: p.birds, foodOnCards: p.foodOnCards, eggs: p.eggs, roundGoals: p.roundGoals, tuckedCards: p.tuckedCards, bonusCards: p.bonusCards, nectar: p.nectar };
+      row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), oceaniaNectar: !!next.oceaniaNectar };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function wsStartGame() {
+    const L = WSL(); if (!L || !currentGame) return;
+    const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(currentGame.players) : { ok: true, oceaniaNectar: false, sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar;
+    else if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, version: currentGame.version, oceaniaNectar: hr.oceaniaNectar
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Wingspan.'); return; }
+    wsApply(started.state);
+  }
+  function renderWingspan() {
+    if (!currentGame) return;
+    if (!currentGame.ws && WSL()) wsStartGame();
+    if (global.WingspanUI) global.WingspanUI.render();
+  }
+  function wsPrepareFinish(finished) {
+    const L = WSL(); if (!L || !currentGame || !currentGame.ws) return finished;
+    const rec = L.finish(currentGame.ws);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.ws;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -4423,6 +4484,13 @@
       const r = EUL().undo(currentGame.eu);
       if (!r || !r.ok) return false;
       euApply(r.state);
+      return true;
+    });
+    reg('wingspan', () => !!(WSL() && currentGame && currentGame.ws && WSL().canUndo(currentGame.ws)), () => {
+      if (!WSL() || !currentGame || !currentGame.ws) return false;
+      const r = WSL().undo(currentGame.ws);
+      if (!r || !r.ok) return false;
+      wsApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

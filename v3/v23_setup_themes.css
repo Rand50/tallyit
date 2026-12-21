@@ -916,3 +916,52 @@
   color: #143322;
   border-color: #f7f1e4;
 }
+
+/* 16. WINGSPAN — Three Habitats Board */
+#setup-screen.setup-theme-wingspan {
+  --st-bg: #FAF8F3;
+  --st-bg-image: radial-gradient(ellipse at 88% 0%, rgba(168, 206, 214, 0.5) 0%, rgba(250, 248, 243, 0) 42%), linear-gradient(180deg, #E7F1F3 0%, #FAF8F3 32%, #FAF8F3 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(59, 109, 120, 0.22);
+  --st-surface: #F4F0E6;
+  --st-surface-border: rgba(59, 109, 120, 0.18);
+  --st-text: #1E3338;
+  --st-muted: #4E646A;
+  --st-accent: #3B6D78;
+  --st-accent-soft: rgba(59, 109, 120, 0.14);
+  --st-accent-border: rgba(59, 109, 120, 0.4);
+  --st-cta-bg: #3B6D78;
+  --st-cta-text: #F7FBFC;
+  --st-cta-shadow: 0 4px 0 #2C5560;
+  --st-sticky-bg: #FAF8F3;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #1E3338;
+  --st-input-placeholder: #6A7E84;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #1E3338;
+  --st-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-wingspan #ws-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-wingspan #ws-setup[hidden] { display: none; }
+#setup-screen.setup-theme-wingspan .ws-setup-hint,
+#setup-screen.setup-theme-wingspan .ws-setup-note {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--st-muted);
+}
+#setup-screen.setup-theme-wingspan .ws-setup-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(59, 109, 120, 0.35);
+  background: #FFFDF8;
+  color: #1E3338;
+  font-size: 16px;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-wingspan .ws-setup-pill.is-on {
+  background: #3B6D78;
+  color: #F7FBFC;
+  border-color: #2C5560;
+}

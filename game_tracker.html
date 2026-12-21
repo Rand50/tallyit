@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v58-share-recap-2026-12-21">
+<meta name="score-tracker-build" content="v60-wingspan-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -187,6 +187,8 @@ body.theme-catan .app-header { display: none; }
 #tm-shell { display: none; }
 /* Euchre Lakeside Card Room: only shown with body.theme-euchre */
 #eu-shell { display: none; }
+/* Wingspan Three Habitats Board: only shown with body.theme-wingspan */
+#ws-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -275,7 +277,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -379,11 +381,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -391,7 +393,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -402,13 +404,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -668,7 +670,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -682,7 +684,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -699,7 +701,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -707,16 +709,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -10384,6 +10386,404 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
 
 </style>
 
+<!-- ===================== WINGSPAN (Three Habitats Board; strictly scoped to body.theme-wingspan) ===================== -->
+<style id="wingspan-theme">
+
+body.theme-wingspan {
+  --ws-linen: #FAF8F3;
+  --ws-ivory: #FFFDF8;
+  --ws-ink: #1E3338;
+  --ws-muted: #4E646A;
+  --ws-line: rgba(59, 109, 120, 0.22);
+  --ws-teal: #3B6D78;
+  --ws-teal-deep: #2C5560;
+  --ws-forest-ink: #243828;
+  --ws-grass-ink: #4A3C14;
+  --ws-wet-ink: #1C3C42;
+  --ws-serif: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  --ws-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ws-linen);
+  background-image:
+    radial-gradient(ellipse at 92% -4%, rgba(156, 198, 210, 0.62) 0%, rgba(250, 248, 243, 0) 46%),
+    radial-gradient(ellipse at 8% 0%, rgba(214, 226, 196, 0.34) 0%, rgba(250, 248, 243, 0) 38%),
+    linear-gradient(180deg, #D7E8EC 0%, #EAF2F1 16%, #FAF8F3 34%, #FAF8F3 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--ws-ink);
+  font-family: var(--ws-sans);
+  overflow-x: hidden;
+}
+body.theme-wingspan .app-header,
+body.theme-wingspan #generic-board,
+body.theme-wingspan #catan-board,
+body.theme-wingspan #flip7-board,
+body.theme-wingspan #carc-board,
+body.theme-wingspan #nz-shell,
+body.theme-wingspan #rk-shell,
+body.theme-wingspan #sw-shell,
+body.theme-wingspan #ht-shell,
+body.theme-wingspan #oh-shell,
+body.theme-wingspan #qw-shell,
+body.theme-wingspan #sp-shell,
+body.theme-wingspan #bg-shell,
+body.theme-wingspan #ae-board,
+body.theme-wingspan #ae-shell,
+body.theme-wingspan #ttr-shell,
+body.theme-wingspan #tm-shell,
+body.theme-wingspan #eu-shell,
+body.theme-wingspan #dice-open-btn { display: none !important; }
+body.theme-wingspan #ws-shell { display: flex; }
+
+body.theme-wingspan #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  background: transparent;
+}
+body.theme-wingspan #ws-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  margin: 0 auto;
+  padding: calc(8px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 12px);
+  box-sizing: border-box;
+  overflow: visible;
+  background: transparent;
+}
+body.theme-wingspan #ws-shell *,
+body.theme-wingspan #ws-shell *::before,
+body.theme-wingspan #ws-shell *::after { box-sizing: border-box; }
+
+body.theme-wingspan .ws-bird {
+  position: absolute;
+  top: calc(0px + var(--tt-sat, 0px));
+  right: 2px;
+  width: 108px;
+  height: auto;
+  pointer-events: none;
+  z-index: 1;
+  background: transparent;
+}
+body.theme-wingspan #ws-shell > :not(.ws-bird) { position: relative; z-index: 2; }
+
+body.theme-wingspan .ws-head {
+  text-align: center;
+  padding: 2px 112px 18px 12px;
+  margin: 0 0 10px;
+  min-height: 108px;
+}
+body.theme-wingspan .ws-brand {
+  margin: 0;
+  font-family: var(--ws-serif);
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  color: #1A3338;
+}
+body.theme-wingspan .ws-kicker {
+  margin: 4px 0 0;
+  font-family: var(--ws-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ws-muted);
+}
+
+body.theme-wingspan .ws-board {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 2px 2px 8px;
+  margin: 0 0 6px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+body.theme-wingspan .ws-board::-webkit-scrollbar { display: none; }
+body.theme-wingspan .ws-seat {
+  flex: 1 1 0;
+  min-width: 96px;
+  min-height: 68px;
+  border: 1px solid rgba(90, 110, 108, 0.18);
+  border-radius: 16px;
+  background: var(--ws-ivory);
+  color: var(--ws-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 6px 14px rgba(40, 60, 64, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wingspan .ws-seat-name {
+  font-family: var(--ws-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-wingspan .ws-seat-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+}
+body.theme-wingspan .ws-seat-score {
+  font-family: var(--ws-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-wingspan .ws-seat.is-pick {
+  background: var(--ws-teal);
+  border-color: var(--ws-teal-deep);
+  color: #F7FBFC;
+  box-shadow: 0 8px 18px rgba(44, 85, 96, 0.22);
+}
+body.theme-wingspan .ws-seat-mark {
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+body.theme-wingspan .ws-seat.is-pick .ws-seat-mark { display: block; }
+body.theme-wingspan .ws-seat-mark svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-wingspan .ws-nectar-pill {
+  align-self: center;
+  min-height: 44px;
+  margin: 0 0 10px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ws-line);
+  background: var(--ws-ivory);
+  color: var(--ws-teal-deep);
+  font-family: var(--ws-serif);
+  font-size: 14px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+body.theme-wingspan .ws-nectar-pill.is-on {
+  background: var(--ws-teal);
+  border-color: var(--ws-teal-deep);
+  color: #F7FBFC;
+}
+body.theme-wingspan .ws-nectar-pill[hidden] { display: none; }
+
+body.theme-wingspan .ws-habitats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-wingspan .ws-hab {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 6px 10px 8px;
+  border: 1px solid rgba(80, 90, 70, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 8px 18px rgba(40, 55, 50, 0.06);
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+}
+body.theme-wingspan .ws-hab.is-forest {
+  background-image:
+    linear-gradient(90deg, rgba(250, 248, 243, 0.78) 0%, rgba(250, 248, 243, 0.46) 52%, rgba(250, 248, 243, 0.16) 100%),
+    url("assets/wingspan/wingspan-habitat-forest.jpg");
+  color: var(--ws-forest-ink);
+}
+body.theme-wingspan .ws-hab.is-grassland {
+  background-image:
+    linear-gradient(90deg, rgba(255, 250, 236, 0.80) 0%, rgba(255, 250, 236, 0.48) 52%, rgba(255, 250, 236, 0.18) 100%),
+    url("assets/wingspan/wingspan-habitat-grassland.jpg");
+  color: var(--ws-grass-ink);
+}
+body.theme-wingspan .ws-hab.is-wetland {
+  background-image:
+    linear-gradient(90deg, rgba(248, 252, 252, 0.92) 0%, rgba(244, 250, 250, 0.72) 46%, rgba(236, 246, 247, 0.38) 72%, rgba(232, 242, 244, 0.22) 100%),
+    url("assets/wingspan/wingspan-habitat-wetland.jpg");
+  background-position: center, 118% center;
+  color: var(--ws-wet-ink);
+}
+body.theme-wingspan .ws-hab.is-nectar {
+  background: linear-gradient(180deg, #F3E6C8 0%, #EBD7A8 100%);
+  color: #5A4318;
+}
+body.theme-wingspan .ws-row { position: relative; z-index: 1; }
+
+body.theme-wingspan .ws-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(52px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 2px;
+}
+body.theme-wingspan .ws-row + .ws-row { border-top: 1px solid rgba(50, 70, 60, 0.14); }
+body.theme-wingspan .ws-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 1px solid rgba(80, 90, 70, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+body.theme-wingspan .ws-badge svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.theme-wingspan .ws-lab {
+  font-family: var(--ws-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.2;
+  min-width: 0;
+}
+body.theme-wingspan .ws-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(40, 60, 55, 0.28);
+  background: #FFFDF8;
+  color: var(--ws-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wingspan .ws-val {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--ws-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wingspan .ws-edit {
+  min-width: 64px;
+}
+body.theme-wingspan .ws-edit input {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ws-teal);
+  background: #FFFDF8;
+  color: var(--ws-ink);
+  font-family: var(--ws-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+body.theme-wingspan .ws-msg {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: #8A2E2A;
+}
+body.theme-wingspan .ws-msg[hidden] { display: none; }
+
+body.theme-wingspan #v262-ctl {
+  --v262-surf: #FFFDF8;
+  --v262-fg: #1E3338;
+  --v262-frame: #C9D4D2;
+  --v262-acc: #3B6D78;
+  --v262-acc-ink: #F7FBFC;
+  --v262-acc-frame: #2C5560;
+  --v262-danger: #8A3A32;
+}
+body.theme-wingspan .bottom-nav {
+  --tt-nav-bg: #FAF8F3;
+  --tt-nav-fg: #3B6D78;
+  --tt-nav-line: rgba(59, 109, 120, 0.22);
+  --tt-nav-dot: #3B6D78;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-wingspan .tt-dlg-card { --tt-dlg-acc: #3B6D78; --tt-dlg-acc-ink: #F7FBFC; }
+body.theme-wingspan #ws-shell button:focus-visible,
+body.theme-wingspan #ws-shell input:focus-visible { outline: 2px solid var(--ws-teal); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  body.theme-wingspan #ws-shell { padding-left: 24px; padding-right: 24px; }
+  body.theme-wingspan .ws-brand { font-size: 48px; }
+  body.theme-wingspan .ws-bird { width: 140px; right: 8px; }
+  body.theme-wingspan .ws-head { padding-right: 150px; padding-bottom: 22px; min-height: 128px; }
+  body.theme-wingspan .ws-habitats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  body.theme-wingspan .ws-hab.is-nectar { grid-column: 1 / -1; }
+  body.theme-wingspan .ws-seat { min-height: 84px; }
+  body.theme-wingspan .ws-seat-score { font-size: 32px; }
+  body.theme-wingspan .ws-row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "badge lab lab"
+      "minus val plus";
+    row-gap: 4px;
+  }
+  body.theme-wingspan .ws-badge { grid-area: badge; }
+  body.theme-wingspan .ws-lab { grid-area: lab; }
+  body.theme-wingspan .ws-step[aria-label^="Decrease"] { grid-area: minus; }
+  body.theme-wingspan .ws-step[aria-label^="Increase"] { grid-area: plus; justify-self: end; }
+  body.theme-wingspan .ws-val,
+  body.theme-wingspan .ws-edit { grid-area: val; justify-self: center; }
+}
+@media (min-width: 1100px) {
+  body.theme-wingspan #ws-shell { padding-left: 32px; padding-right: 32px; }
+  body.theme-wingspan .ws-row { min-height: 64px; }
+  body.theme-wingspan .ws-val { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-wingspan .ws-seat,
+  body.theme-wingspan .ws-step,
+  body.theme-wingspan .ws-val { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -13993,6 +14393,55 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   border-color: #f7f1e4;
 }
 
+
+#setup-screen.setup-theme-wingspan {
+  --st-bg: #FAF8F3;
+  --st-bg-image: radial-gradient(ellipse at 88% 0%, rgba(168, 206, 214, 0.5) 0%, rgba(250, 248, 243, 0) 42%), linear-gradient(180deg, #E7F1F3 0%, #FAF8F3 32%, #FAF8F3 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(59, 109, 120, 0.22);
+  --st-surface: #F4F0E6;
+  --st-surface-border: rgba(59, 109, 120, 0.18);
+  --st-text: #1E3338;
+  --st-muted: #4E646A;
+  --st-accent: #3B6D78;
+  --st-accent-soft: rgba(59, 109, 120, 0.14);
+  --st-accent-border: rgba(59, 109, 120, 0.4);
+  --st-cta-bg: #3B6D78;
+  --st-cta-text: #F7FBFC;
+  --st-cta-shadow: 0 4px 0 #2C5560;
+  --st-sticky-bg: #FAF8F3;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #1E3338;
+  --st-input-placeholder: #6A7E84;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #1E3338;
+  --st-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-wingspan #ws-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-wingspan #ws-setup[hidden] { display: none; }
+#setup-screen.setup-theme-wingspan .ws-setup-hint,
+#setup-screen.setup-theme-wingspan .ws-setup-note {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--st-muted);
+}
+#setup-screen.setup-theme-wingspan .ws-setup-pill {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(59, 109, 120, 0.35);
+  background: #FFFDF8;
+  color: #1E3338;
+  font-size: 16px;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-wingspan .ws-setup-pill.is-on {
+  background: #3B6D78;
+  color: #F7FBFC;
+  border-color: #2C5560;
+}
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -14867,6 +15316,15 @@ body.theme-euchre .v26-hist-bar, body.theme-euchre .v26-hist-foot { color: #faf4
 body.theme-euchre .v26-hist-bar .v26-hist-iconbtn { background: rgba(250, 244, 232, 0.12); border-color: rgba(196, 161, 90, 0.45); color: #faf4e8; }
 body.theme-euchre .v26-hist-foot .v26-hist-btn-ghost { color: #faf4e8; border-color: rgba(250, 244, 232, 0.35); }
 
+body.theme-wingspan .v26-hist-sheet {
+  --v26-bg: #FAF8F3; --v26-bg2: #F4F0E6; --v26-surface: #FFFDF8; --v26-surface2: #F4F0E6; --v26-text: #1E3338; --v26-muted: #4E646A;
+  --v26-border: rgba(59, 109, 120, 0.22); --v26-accent: #3B6D78; --v26-accent-ink: #F7FBFC; --v26-win: #3B6D78; --v26-win-soft: rgba(59, 109, 120, 0.14);
+  --v26-neg: #8A3A32; --v26-bar: #2C5560; --v26-input: #FFFDF8;
+}
+body.theme-wingspan .v26-hist-bar, body.theme-wingspan .v26-hist-foot { color: #F7FBFC; }
+body.theme-wingspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
+body.theme-wingspan .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -14906,6 +15364,7 @@ body.theme-backgammon { --v25-bg: #2a1810; }
 body.theme-tickettoride { --v25-bg: #1a100c; }
 body.theme-terraformingmars { --v25-bg: #120b08; }
 body.theme-euchre { --v25-bg: #0f281b; }
+body.theme-wingspan { --v25-bg: #FAF8F3; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -15346,6 +15805,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="tickettoride"] { --v27-cs: #f7edd4; --v27-cs2: #ead7ae; --v27-ct: #2c2116; --v27-cm: #5c4a34; --v27-cb: rgba(90, 60, 24, 0.2); --v27-cw: #1F4A36; --v27-cwi: #f3e6c8; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="terraformingmars"] { --v27-cs: #24160f; --v27-cs2: #2a1a12; --v27-ct: #f7f1e6; --v27-cm: #d8c4a8; --v27-cb: rgba(244, 239, 230, 0.22); --v27-cw: #e0b15a; --v27-cwi: #1a100c; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -15362,6 +15822,7 @@ body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4;
 body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c8; --v27-link: #f3e6c8; }
 body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7f1e6; --v27-link: #e0b15a; }
 body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v27-link: #f3d48a; }
+body.theme-wingspan .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -15567,6 +16028,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
 #setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(14, 36, 24); }
+#setup-screen.setup-theme-wingspan { --st-sticky-bg: rgb(250, 248, 243); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -15656,7 +16118,7 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 @media (min-width: 700px) { #setup-screen[class*="setup-theme-"] { background: none !important; padding-left: 0 !important; padding-right: 0 !important; border: 0 !important; box-shadow: none !important; } }
 
 /* ===== UI-012 (A): one 560px score column on every game ===== */
-#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell, #eu-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell, #eu-shell, #ws-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 body.theme-euchre #view-active { max-width: none !important; }
 body.theme-euchre #eu-shell { max-width: 1120px !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
@@ -16005,6 +16467,7 @@ body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 body.theme-euchre { --ls-surf: #143322; --ls-ink: #f7f1e4; --ls-muted: #c9d4c8; --ls-line: rgba(247,241,228,.22); --ls-field: #0e2418; --ls-acc: #f7f1e4; --ls-acc-ink: #143322; --ls-head-font: Georgia, 'Times New Roman', serif; }
+body.theme-wingspan { --ls-surf: #FFFDF8; --ls-ink: #1E3338; --ls-muted: #4E646A; --ls-line: rgba(59,109,120,.22); --ls-field: #FAF8F3; --ls-acc: #3B6D78; --ls-acc-ink: #F7FBFC; --ls-head-font: "EB Garamond", Georgia, serif; }
 /* Custom (body.theme-custom) keeps the neutral defaults */
 
 /* TallyIt v30 - Friends Feed (option 3). Structure only: colours come from the app tokens (Friends page is app-neutral)
@@ -17680,7 +18143,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v58-share-recap-2026-12-21 -->
+<!-- Build: v60-wingspan-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -17804,7 +18267,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v58-share-recap-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v60-wingspan-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -19627,6 +20090,23 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
   <p class="eu-msg" id="eu-msg" hidden></p>
 </div>
 
+    <!-- Wingspan Three Habitats Board: only visible with body.theme-wingspan -->
+<div id="ws-shell" class="ws-shell" aria-label="Wingspan score tracker">
+  <img class="ws-bird" src="assets/wingspan/wingspan-bluebird.png" alt="" width="520" height="438" decoding="async" draggable="false" aria-hidden="true">
+
+  <header class="ws-head">
+    <h1 class="ws-brand">TallyIt</h1>
+    <p class="ws-kicker">Wingspan Score Tracker</p>
+  </header>
+
+  <div class="ws-board" id="ws-board" role="tablist" aria-label="Players"></div>
+
+  <button type="button" class="ws-nectar-pill" id="ws-nectar-pill" hidden>Oceania Nectar</button>
+
+  <div class="ws-habitats" id="ws-habitats"></div>
+  <p class="ws-msg" id="ws-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -20988,6 +21468,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
     tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
+    wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -32260,6 +32741,534 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Wingspan scoring (window.WingspanLogic) + UI (window.WingspanUI) -->
+<script id="wingspan-logic">
+/* ==========================================================================
+   TallyIt — Wingspan end-of-game scoring (window.WingspanLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. Optional Oceania Nectar row.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'wingspan';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 7;
+  const MAX_SCORE = 999;
+  const BASE_CATS = [
+    { key: 'birds', label: 'Birds', habitat: 'forest' },
+    { key: 'foodOnCards', label: 'Food on Cards', habitat: 'forest' },
+    { key: 'eggs', label: 'Eggs', habitat: 'grassland' },
+    { key: 'roundGoals', label: 'Round Goals', habitat: 'grassland' },
+    { key: 'tuckedCards', label: 'Tucked Cards', habitat: 'wetland' },
+    { key: 'bonusCards', label: 'Bonus Cards', habitat: 'wetland' }
+  ];
+  const NECTAR_CAT = { key: 'nectar', label: 'Nectar', habitat: 'nectar' };
+  const HABITATS = [
+    { key: 'forest', label: 'Forest', cats: ['birds', 'foodOnCards'] },
+    { key: 'grassland', label: 'Grassland', cats: ['eggs', 'roundGoals'] },
+    { key: 'wetland', label: 'Wetland', cats: ['tuckedCards', 'bonusCards'] }
+  ];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function truthy(v, fallback) {
+    if (v === undefined || v === null || v === '') return fallback;
+    return !(v === false || v === 0 || v === '0' || v === 'false');
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function catsOf(state) {
+    return state && state.oceaniaNectar ? BASE_CATS.concat([NECTAR_CAT]) : BASE_CATS.slice();
+  }
+  function catKeys(state) { return catsOf(state).map((c) => c.key); }
+
+  function emptyScores(nectar) {
+    const o = { birds: 0, foodOnCards: 0, eggs: 0, roundGoals: 0, tuckedCards: 0, bonusCards: 0, nectar: 0 };
+    if (!nectar) o.nectar = 0;
+    return o;
+  }
+
+  function playerTotal(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    let t = 0;
+    BASE_CATS.forEach((c) => { t += Math.max(0, int(p[c.key]) || 0); });
+    if (state.oceaniaNectar) t += Math.max(0, int(p.nectar) || 0);
+    return t;
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Wingspan needs 1 to 7 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const hr = opts.houseRules && typeof opts.houseRules === 'object' ? opts.houseRules : {};
+    const oceaniaNectar = truthy(opts.oceaniaNectar != null ? opts.oceaniaNectar : hr.oceaniaNectar, false);
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || (oceaniaNectar ? 'Oceania Nectar' : 'Base Game'),
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      oceaniaNectar: oceaniaNectar,
+      houseRules: { oceaniaNectar: oceaniaNectar },
+      selected: 0,
+      players: src.map((p, i) => {
+        const row = Object.assign({ name: names[i], score: 0 }, emptyScores(oceaniaNectar));
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function setScore(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Wingspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const keys = catKeys(state);
+    if (keys.indexOf(key) < 0 && !(key === 'nectar' && state.oceaniaNectar)) {
+      if (key === 'nectar' && !state.oceaniaNectar) return fail(state, 'Nectar scoring is off');
+      return fail(state, 'Unknown Wingspan category');
+    }
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Score must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    next.rounds = (next.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: idx,
+      mode: 'category',
+      detail: { key: key, value: n, who: next.players[idx].name }
+    }]);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Wingspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const cur = Math.max(0, int(state.players[idx][key]) || 0);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setScore(state, idx, key, Math.max(0, cur + d));
+  }
+
+  function setOceaniaNectar(state, on) {
+    if (!state) return fail(state, 'No Wingspan game');
+    const nextOn = !!on;
+    if (!!state.oceaniaNectar === nextOn) return ok(clone(state));
+    const next = pushUndo(state);
+    next.oceaniaNectar = nextOn;
+    next.houseRules = Object.assign({}, next.houseRules || {}, { oceaniaNectar: nextOn });
+    next.version = nextOn ? 'Oceania Nectar' : 'Base Game';
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Wingspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => ({
+      index: i, name: p.name, score: playerTotal(state, i), userId: p.userId || null
+    }));
+    rows.sort((a, b) => b.score - a.score || a.index - b.index);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0 && r.score !== rows[k - 1].score) place = k + 1;
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Wingspan game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const cats = catsOf(state);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || (state.oceaniaNectar ? 'Oceania Nectar' : 'Base Game'),
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: playerTotal(state, i),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          birds: Math.max(0, int(p.birds) || 0),
+          foodOnCards: Math.max(0, int(p.foodOnCards) || 0),
+          eggs: Math.max(0, int(p.eggs) || 0),
+          roundGoals: Math.max(0, int(p.roundGoals) || 0),
+          tuckedCards: Math.max(0, int(p.tuckedCards) || 0),
+          bonusCards: Math.max(0, int(p.bonusCards) || 0)
+        };
+        if (state.oceaniaNectar) out.nectar = Math.max(0, int(p.nectar) || 0);
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      houseRules: { oceaniaNectar: !!state.oceaniaNectar },
+      meta: {
+        game_key: GAME_KEY,
+        wingspan: {
+          oceaniaNectar: !!state.oceaniaNectar,
+          categories: cats.map((c) => c.key)
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, MAX_SCORE, BASE_CATS, NECTAR_CAT, HABITATS,
+    createGame, catsOf, catKeys, playerTotal, setScore, adjustScore, setOceaniaNectar,
+    selectPlayer, canUndo, undo, standings, finish
+  };
+  global.WingspanLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="wingspan-ui">
+/* Wingspan UI (window.WingspanUI). Reads window.WingspanLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+  var setupNectar = false;
+
+  function api() { return global.WingspanLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'wingspan' ? (g.ws || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.WingspanEngineSync) global.WingspanEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('ws-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var ICO = {
+    birds: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c2.2-1.2 3.6-3.4 4.2-6.2.4 1.6 1.6 2.8 3.2 3.2"/><path d="M8.2 10.2c1.8-3.4 4.6-5.4 8.2-5.6 1.6 1.8 2.2 4.2 1.4 6.6-2.2.8-4.6.6-6.6-.6"/><path d="M16.8 6.2c1.4-.2 2.8.4 3.6 1.6"/><circle cx="15.2" cy="7.4" r="0.7" fill="currentColor" stroke="none"/><path d="M9.2 16.8c.2 1.6-.4 3-1.6 4"/><path d="M12.4 16.2c.6 1.6.4 3.2-.6 4.4"/></svg>',
+    foodOnCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8"/><path d="M12 9.2c-2.2-1.2-3.6-3.2-4-5.6 2.4.4 4 2 4.8 4.2"/><path d="M12 9.2c2.2-1.2 3.6-3.2 4-5.6-2.4.4-4 2-4.8 4.2"/><path d="M12 13c-2-.8-3.4-2.4-4-4.4 2.2.3 3.6 1.6 4.4 3.4"/><path d="M12 13c2-.8 3.4-2.4 4-4.4-2.2.3-3.6 1.6-4.4 3.4"/><path d="M12 16.6c-1.8-.6-3.1-1.8-3.6-3.6 2 .3 3.3 1.4 4 3"/><path d="M12 16.6c1.8-.6 3.1-1.8 3.6-3.6-2 .3-3.3 1.4-4 3"/></svg>',
+    eggs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c3.4 0 6.2 4.2 6.2 8.6 0 4-2.6 7.2-6.2 7.2S5.8 16.4 5.8 12.4C5.8 8 8.6 3.8 12 3.8z"/><circle cx="10.2" cy="11.2" r="0.7" fill="currentColor" stroke="none"/><circle cx="13.4" cy="13.6" r="0.55" fill="currentColor" stroke="none"/><circle cx="11.1" cy="15.4" r="0.45" fill="currentColor" stroke="none"/></svg>',
+    roundGoals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8"/></svg>',
+    tuckedCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14.5c1.6-3.8 4.6-6.2 8.4-6.6 2.8 1.4 4.6 3.8 5.2 6.8-2.4 2.2-5.6 3.2-9 2.8-2-.3-3.6-1.3-4.6-3z"/><path d="M7.2 15.8c1.4 1.6 3.4 2.4 5.6 2.2"/><path d="M9.4 12.2c.8-1.6 2.2-2.6 4-2.8"/></svg>',
+    bonusCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 4.6c-5.2.8-9.4 4.6-11.2 9.8L5.2 19l4.2-1.4c5.2-1.8 9-6 9.8-11.2z"/><path d="M8.4 15.2c2.2-2.4 4.8-4.2 7.8-5.2"/></svg>',
+    nectar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.1 4.1 6 7.2 6 10.8a6 6 0 1 1-12 0c0-3.6 2.9-6.7 6-10.8z"/></svg>'
+  };
+  var HAB_ART = {
+    forest: '<svg viewBox="0 0 72 88" aria-hidden="true"><path d="M50 86c-2-18 2-34 10-48" fill="none" stroke="#4d6b3c" stroke-width="1.4"/><path d="M58 42c-8 2-14-2-16-8 8-1 14 2 16 8z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/><path d="M54 54c-8 1-13-3-14-9 7 0 12 3 14 9z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/><path d="M52 66c-7 1-12-2-13-8 7 0 11 3 13 8z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/></svg>',
+    grassland: '<svg viewBox="0 0 72 88" aria-hidden="true"><path d="M18 86c2-16 0-28-4-40" fill="none" stroke="#8a7030" stroke-width="1.3"/><path d="M30 86c1-18 4-32 2-46" fill="none" stroke="#8a7030" stroke-width="1.3"/><path d="M44 86c-1-16 2-30 6-44" fill="none" stroke="#8a7030" stroke-width="1.3"/><path d="M56 86c2-14 0-26-2-38" fill="none" stroke="#8a7030" stroke-width="1.3"/><path d="M26 48c-4-2-6-6-6-10 4 1 7 4 8 8" fill="none" stroke="#8a7030" stroke-width="1.2"/><path d="M34 44c4-3 6-7 6-12-4 2-7 6-8 10" fill="none" stroke="#8a7030" stroke-width="1.2"/></svg>',
+    wetland: '<svg viewBox="0 0 72 88" aria-hidden="true"><path d="M28 86V38" fill="none" stroke="#2f5c62" stroke-width="1.4"/><path d="M40 86V32" fill="none" stroke="#2f5c62" stroke-width="1.4"/><path d="M52 86V42" fill="none" stroke="#2f5c62" stroke-width="1.4"/><ellipse cx="28" cy="34" rx="3.2" ry="8" fill="none" stroke="#2f5c62" stroke-width="1.3"/><ellipse cx="40" cy="28" rx="3.2" ry="8" fill="none" stroke="#2f5c62" stroke-width="1.3"/><ellipse cx="52" cy="38" rx="3.2" ry="8" fill="none" stroke="#2f5c62" stroke-width="1.3"/></svg>',
+    nectar: '<svg viewBox="0 0 72 88" aria-hidden="true"><path d="M36 18c8 10 14 18 14 28a14 14 0 1 1-28 0c0-10 6-18 14-28z" fill="none" stroke="#8a6a28" stroke-width="1.4"/></svg>'
+  };
+  var FEATHER = '<span class="ws-seat-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-6 1-11 6-13 12l-3 4 4-1c6-2 11-7 12-15z"/><path d="M8 16l6-6"/></svg></span>';
+
+  function player() {
+    var s = state();
+    if (!s) return null;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function renderBoard(s, A) {
+    var box = $('ws-board'); if (!box) return;
+    box.textContent = '';
+    var ranked = A.standings(s);
+    var lead = ranked[0] ? ranked[0].score : 0;
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ws-seat' + (selected === i ? ' is-pick' : '') + (A.playerTotal(s, i) === lead && lead > 0 ? ' is-lead' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.dataset.seat = String(i);
+      var name = doc.createElement('span'); name.className = 'ws-seat-name'; name.textContent = p.name;
+      var line = doc.createElement('span'); line.className = 'ws-seat-line';
+      var score = doc.createElement('span'); score.className = 'ws-seat-score'; score.textContent = String(A.playerTotal(s, i));
+      line.innerHTML = FEATHER;
+      line.insertBefore(score, line.firstChild);
+      btn.appendChild(name);
+      btn.appendChild(line);
+      btn.addEventListener('click', function () { selected = i; editing = null; render(); });
+      box.appendChild(btn);
+    });
+  }
+
+  function rowEl(s, A, cat) {
+    var p = player();
+    var val = p ? (Number(p[cat.key]) || 0) : 0;
+    var row = doc.createElement('div');
+    row.className = 'ws-row';
+    row.dataset.cat = cat.key;
+    var badge = doc.createElement('span');
+    badge.className = 'ws-badge';
+    badge.innerHTML = ICO[cat.key] || '';
+    var lab = doc.createElement('span');
+    lab.className = 'ws-lab';
+    lab.textContent = cat.label;
+    var minus = doc.createElement('button');
+    minus.type = 'button';
+    minus.className = 'ws-step';
+    minus.setAttribute('aria-label', 'Decrease ' + cat.label);
+    minus.textContent = '\u2212';
+    minus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, -1)); });
+    var plus = doc.createElement('button');
+    plus.type = 'button';
+    plus.className = 'ws-step';
+    plus.setAttribute('aria-label', 'Increase ' + cat.label);
+    plus.textContent = '+';
+    plus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, 1)); });
+    row.appendChild(badge);
+    row.appendChild(lab);
+    row.appendChild(minus);
+    if (editing === cat.key) {
+      var wrap = doc.createElement('label');
+      wrap.className = 'ws-edit';
+      var inp = doc.createElement('input');
+      inp.type = 'number';
+      inp.inputMode = 'numeric';
+      inp.min = '0';
+      inp.step = '1';
+      inp.value = String(val);
+      inp.setAttribute('aria-label', cat.label + ' score');
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { commitEdit(cat.key, inp.value); }
+        if (ev.key === 'Escape') { editing = null; render(); }
+      });
+      inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
+      wrap.appendChild(inp);
+      row.appendChild(wrap);
+      setTimeout(function () { try { inp.focus(); inp.select(); } catch (_) {} }, 0);
+    } else {
+      var num = doc.createElement('button');
+      num.type = 'button';
+      num.className = 'ws-val';
+      num.setAttribute('aria-label', cat.label + ' ' + val + ', tap to type a score');
+      num.textContent = String(val);
+      num.addEventListener('click', function () { editing = cat.key; render(); });
+      row.appendChild(num);
+    }
+    row.appendChild(plus);
+    return row;
+  }
+
+  function commitEdit(key, raw) {
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    apply(A.setScore(s, selected, key, n));
+  }
+
+  function renderHabitats(s, A) {
+    var host = $('ws-habitats'); if (!host) return;
+    host.textContent = '';
+    A.HABITATS.forEach(function (hab) {
+      var band = doc.createElement('section');
+      band.className = 'ws-hab is-' + hab.key;
+      band.setAttribute('aria-label', hab.label);
+      hab.cats.forEach(function (key) {
+        var cat = A.BASE_CATS.filter(function (c) { return c.key === key; })[0];
+        if (cat) band.appendChild(rowEl(s, A, cat));
+      });
+      host.appendChild(band);
+    });
+    if (s.oceaniaNectar) {
+      var nectar = doc.createElement('section');
+      nectar.className = 'ws-hab is-nectar';
+      nectar.setAttribute('aria-label', 'Nectar');
+      nectar.appendChild(rowEl(s, A, A.NECTAR_CAT));
+      host.appendChild(nectar);
+    }
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc) return;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    renderBoard(s, A);
+    var pill = $('ws-nectar-pill');
+    if (pill) {
+      pill.hidden = !s.oceaniaNectar;
+      pill.classList.toggle('is-on', !!s.oceaniaNectar);
+      pill.setAttribute('aria-pressed', s.oceaniaNectar ? 'true' : 'false');
+      pill.textContent = 'Oceania Nectar on';
+    }
+    renderHabitats(s, A);
+  }
+
+  function bind() {
+    var pill = $('ws-nectar-pill');
+    if (pill && !pill.dataset.bound) {
+      pill.dataset.bound = '1';
+      pill.addEventListener('click', function () {
+        var A = api(); var s = state();
+        if (!A || !s) return;
+        apply(A.setOceaniaNectar(s, !s.oceaniaNectar));
+      });
+    }
+  }
+
+  function setupPlayers() {
+    var setup = eng() && eng().getSetup && eng().getSetup();
+    if (!setup || setup.game !== 'wingspan') return [];
+    var names = [];
+    doc.querySelectorAll('#player-chips .player-chip').forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/\u00d7/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 7) return { ok: false, error: 'Wingspan needs 1 to 7 players.' };
+    return { ok: true, oceaniaNectar: !!setupNectar, sides: list };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-wingspan');
+    var box = doc.getElementById('ws-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'ws-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    box.textContent = '';
+    var hint = doc.createElement('p');
+    hint.className = 'ws-setup-hint';
+    hint.textContent = 'Highest total wins. Score Birds, Food on Cards, Eggs, Round Goals, Tucked Cards, and Bonus Cards.';
+    box.appendChild(hint);
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ws-setup-pill' + (setupNectar ? ' is-on' : '');
+    btn.setAttribute('aria-pressed', setupNectar ? 'true' : 'false');
+    btn.textContent = setupNectar ? 'Oceania Nectar on' : 'Oceania Nectar off';
+    btn.addEventListener('click', function () { setupNectar = !setupNectar; renderSetup(); });
+    box.appendChild(btn);
+    var note = doc.createElement('p');
+    note.className = 'ws-setup-note';
+    note.textContent = setupNectar
+      ? 'Adds a Nectar row. Enter nectar points directly, including habitat majority.'
+      : 'Base game stays on the six habitat categories.';
+    box.appendChild(note);
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { bind(); watchSetup(); }, { once: true });
+    else { bind(); watchSetup(); }
+  }
+
+  global.WingspanUI = { render: render };
+  global.WingspanSetup = { pending: pending, render: renderSetup, nectar: function () { return setupNectar; } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -34370,6 +35379,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     tickettoride:'Ticket to Ride',
     terraformingmars:'Terraforming Mars',
     euchre:      'Euchre',
+    wingspan:    'Wingspan',
     other:       'Custom'
   };
 
@@ -35326,6 +36336,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Tharsis', 'Hellas', 'Elysium'], target: () => null, detailedLabel: 'Final Scoring' },
     { id: 'euchre', name: 'Euchre', img: 'assets/euchre/euchre_tile.webp', art: 'assets/euchre/euchre_tile.webp', icon: 'EU', minPlayers: 4, maxPlayers: 4, defaultPlayers: 4,
       versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
+    { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3,
+      versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -35376,6 +36388,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isTm = () => !!(currentGame && currentGame.type === 'terraformingmars' && TML());
   const EUL = () => global.EuchreLogic || null;
   const isEu = () => !!(currentGame && currentGame.type === 'euchre' && EUL());
+  const WSL = () => global.WingspanLogic || null;
+  const isWs = () => !!(currentGame && currentGame.type === 'wingspan' && WSL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -35615,7 +36629,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -35659,6 +36673,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-terraformingmars', tmon);
     const euon = currentView === 'active' && isEu();
     document.body.classList.toggle('theme-euchre', euon);
+    const wson = currentView === 'active' && isWs();
+    document.body.classList.toggle('theme-wingspan', wson);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -35669,7 +36685,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -35845,7 +36861,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -35996,6 +37012,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.EuchreSetup && global.EuchreSetup.pending ? global.EuchreSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Euchre needs exactly 4 players.'); return null; }
     }
+    if (selectedGame === 'wingspan') {
+      const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wingspan needs 1 to 7 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -36056,6 +37076,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'tickettoride') ttrStartGame();
     if (g.id === 'terraformingmars') tmStartGame();
     if (g.id === 'euchre') euStartGame();
+    if (g.id === 'wingspan') wsStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -36289,6 +37310,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isTtr()) ttrPrepareFinish(finished);
       if (isTm()) tmPrepareFinish(finished);
       if (isEu()) euPrepareFinish(finished);
+      if (isWs()) wsPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -36335,7 +37357,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else renderGeneric();
     dockNotify();
   }
 
@@ -38613,6 +39635,55 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.WingspanEngineSync = wsApply;
+  function wsApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.ws = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score, birds: p.birds, foodOnCards: p.foodOnCards, eggs: p.eggs, roundGoals: p.roundGoals, tuckedCards: p.tuckedCards, bonusCards: p.bonusCards, nectar: p.nectar };
+      row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), oceaniaNectar: !!next.oceaniaNectar };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function wsStartGame() {
+    const L = WSL(); if (!L || !currentGame) return;
+    const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(currentGame.players) : { ok: true, oceaniaNectar: false, sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar;
+    else if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, version: currentGame.version, oceaniaNectar: hr.oceaniaNectar
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Wingspan.'); return; }
+    wsApply(started.state);
+  }
+  function renderWingspan() {
+    if (!currentGame) return;
+    if (!currentGame.ws && WSL()) wsStartGame();
+    if (global.WingspanUI) global.WingspanUI.render();
+  }
+  function wsPrepareFinish(finished) {
+    const L = WSL(); if (!L || !currentGame || !currentGame.ws) return finished;
+    const rec = L.finish(currentGame.ws);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.ws;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -39707,6 +40778,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       euApply(r.state);
       return true;
     });
+    reg('wingspan', () => !!(WSL() && currentGame && currentGame.ws && WSL().canUndo(currentGame.ws)), () => {
+      if (!WSL() || !currentGame || !currentGame.ws) return false;
+      const r = WSL().undo(currentGame.ws);
+      if (!r || !r.ok) return false;
+      wsApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -40557,6 +41635,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'mexican-train': 'mexican_train',
     'mexicantrain': 'mexican_train',
     'euchre': 'euchre',
+    'wingspan': 'wingspan',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -41293,6 +42372,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Europe', 'Ticket to Ride Europe'],
         differences: ['8-car routes score +21.', 'Each player starts with 3 stations worth +4 if unused.', 'Longest Route +10.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'europe', startingTrains: 45, route8: true, trainStations: true, bonus: 'longest' }, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9f. WINGSPAN
+    // -----------------------------------------------------------------------
+    wingspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Birds, food, eggs, round goals, tucked cards, and bonus cards.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Base'],
+        differences: ['1-7 players.', 'Six habitat categories.', 'Highest total wins.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'oceania_nectar',
+        versionLabel: 'Oceania Nectar',
+        name: 'Oceania Nectar',
+        tagline: 'Adds a Nectar row for Oceania nectar and habitat majority.',
+        isDefault: false,
+        aliases: ['Oceania Nectar', 'Oceania', 'Nectar'],
+        differences: ['Nectar points are entered directly, including habitat majority.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: true }, notes: 'Highest total wins. Nectar is included.' }
       }
     ],
 
@@ -42356,7 +43461,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       'terraforming mars': 'terraformingmars',
       'terraforming-mars': 'terraformingmars',
       terraforming_mars: 'terraformingmars',
-      euchre: 'euchre'
+      euchre: 'euchre',
+      wingspan: 'wingspan'
     };
     return aliases[k] || k;
   }
@@ -42680,6 +43786,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ],
         hint: 'USA uses Longest Route. Europe can keep Longest Route. Ties share the bonus.',
         diff: (v) => v === 'none' ? 'No end-game bonus card.' : v === 'both' ? 'Longest Route +10 and Globetrotter +15.' : v === 'globetrotter' ? 'Globetrotter +15.' : 'Longest Route +10.'
+      }
+    ],
+
+    wingspan: [
+      {
+        key: 'oceaniaNectar', label: 'Oceania Nectar', type: 'boolean',
+        defaultValue: false,
+        hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
+        diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
       }
     ],
 
@@ -45508,7 +46623,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -46195,6 +47310,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
     terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
+    wingspan:    { name: 'Wingspan',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -46203,7 +47319,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     backgammon: 'backgammon',
     tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
-    euchre: 'euchre' };
+    euchre: 'euchre',
+    wingspan: 'wingspan' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -46597,7 +47714,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -46772,6 +47889,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (extra.eliminations.length) {
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
+      }
+    } else if (gk === 'wingspan') {
+      const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar) || players.some((p) => p.nectar != null);
+      if (players.some((p) => p.birds != null || p.eggs != null || p.bonusCards != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'birds', label: 'Birds', values: players.map((p) => num(p.birds)) },
+          { key: 'foodOnCards', label: 'Food on Cards', values: players.map((p) => num(p.foodOnCards)) },
+          { key: 'eggs', label: 'Eggs', values: players.map((p) => num(p.eggs)) },
+          { key: 'roundGoals', label: 'Round Goals', values: players.map((p) => num(p.roundGoals)) },
+          { key: 'tuckedCards', label: 'Tucked Cards', values: players.map((p) => num(p.tuckedCards)) },
+          { key: 'bonusCards', label: 'Bonus Cards', values: players.map((p) => num(p.bonusCards)) }
+        ];
+        if (nectarOn) categories.push({ key: 'nectar', label: 'Nectar', values: players.map((p) => num(p.nectar)) });
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -46958,6 +48090,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
       }
       if (scoreEdits.length) errors.push('Spoons scores come from the elimination order; edit that instead');
+    } else if (gk === 'wingspan') {
+      const WS_KEYS = ['birds', 'foodOnCards', 'eggs', 'roundGoals', 'tuckedCards', 'bonusCards', 'nectar'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!WS_KEYS.includes(c.key)) { errors.push('Unknown Wingspan category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Wingspan scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.birds != null)) errors.push('Wingspan totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -47043,7 +48189,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let scores = rec.players.map((p) => num(p.score));
     const extra = {};
     if (gk === 'spoons') extra.eliminations = spoonsEliminations(rec);
-    else if (gk === '7wonders') {
+    else if (gk === 'wingspan') {
+      const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar);
+      rec.players.forEach((p) => {
+        p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
+      });
+      scores = rec.players.map((p) => num(p.score));
+    } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {
         rec.players.forEach((p) => { const c = L.swComputePlayerTotal(p, rec.expansions || (rec.meta && rec.meta.expansions)); p.score = c.total; p.coins = c.coins; p.tiebreakCoins = c.coins; p.treasuryVp = c.treasuryVp; p.scienceVp = c.scienceVp; });
@@ -47750,7 +48902,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -53538,6 +54690,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],
     terraformingmars: ['Terraforming Mars', '#24160f', '#f7f1e6', '#d8c4a8', '#e0b15a', '#140c09', '#c45a28', '#fff6ea', SYS],
     euchre: ['Euchre', '#143322', '#f7f1e4', '#c9d4c8', 'rgba(247,241,228,.22)', '#0e2418', '#f7f1e4', '#143322', SERIF],
+    wingspan: ['Wingspan', '#FFFDF8', '#1E3338', '#4E646A', 'rgba(59,109,120,.22)', '#FAF8F3', '#3B6D78', '#F7FBFC', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -56250,7 +57403,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -57070,7 +58223,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
@@ -57384,7 +58537,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -57843,7 +58996,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

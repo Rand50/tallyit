@@ -109,6 +109,7 @@ require(path.join(ROOT, 'backgammon_scoring.js'));
 require(path.join(ROOT, 'tickettoride_scoring.js'));
 require(path.join(ROOT, 'terraformingmars_logic.js'));
 require(path.join(ROOT, 'euchre_logic.js'));
+require(path.join(ROOT, 'wingspan_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -137,6 +138,13 @@ global.EuchreSetup = {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length !== 4) return { ok: false, error: 'Euchre needs exactly 4 players.' };
     return { ok: true, sides: list, targetScore: 10, stickTheDealer: true, dealerIndex: 0 };
+  }
+};
+global.WingspanSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 7) return { ok: false, error: 'Wingspan needs 1 to 7 players.' };
+    return { ok: true, oceaniaNectar: false, sides: list };
   }
 };
 loadScript('v21_controller.js');
@@ -478,9 +486,18 @@ t('euchre: one made hand undoes to the opening table', () => {
   });
 });
 
+t('wingspan: one Birds step undoes to the opening board', () => {
+  roundTrip('wingspan', () => {
+    const game = g();
+    const r = global.WingspanLogic.adjustScore(game.ws, 0, 'birds', 1);
+    assert.ok(r && r.ok, r && r.error);
+    global.WingspanEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

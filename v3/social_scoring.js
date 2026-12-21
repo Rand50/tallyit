@@ -40,6 +40,7 @@
     tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
+    wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

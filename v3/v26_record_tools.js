@@ -35,6 +35,7 @@
     tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
     terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
+    wingspan:    { name: 'Wingspan',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -43,7 +44,8 @@
     backgammon: 'backgammon',
     tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
-    euchre: 'euchre' };
+    euchre: 'euchre',
+    wingspan: 'wingspan' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -437,7 +439,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -612,6 +614,21 @@
       if (extra.eliminations.length) {
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
+      }
+    } else if (gk === 'wingspan') {
+      const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar) || players.some((p) => p.nectar != null);
+      if (players.some((p) => p.birds != null || p.eggs != null || p.bonusCards != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'birds', label: 'Birds', values: players.map((p) => num(p.birds)) },
+          { key: 'foodOnCards', label: 'Food on Cards', values: players.map((p) => num(p.foodOnCards)) },
+          { key: 'eggs', label: 'Eggs', values: players.map((p) => num(p.eggs)) },
+          { key: 'roundGoals', label: 'Round Goals', values: players.map((p) => num(p.roundGoals)) },
+          { key: 'tuckedCards', label: 'Tucked Cards', values: players.map((p) => num(p.tuckedCards)) },
+          { key: 'bonusCards', label: 'Bonus Cards', values: players.map((p) => num(p.bonusCards)) }
+        ];
+        if (nectarOn) categories.push({ key: 'nectar', label: 'Nectar', values: players.map((p) => num(p.nectar)) });
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -798,6 +815,20 @@
         }
       }
       if (scoreEdits.length) errors.push('Spoons scores come from the elimination order; edit that instead');
+    } else if (gk === 'wingspan') {
+      const WS_KEYS = ['birds', 'foodOnCards', 'eggs', 'roundGoals', 'tuckedCards', 'bonusCards', 'nectar'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!WS_KEYS.includes(c.key)) { errors.push('Unknown Wingspan category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Wingspan scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.birds != null)) errors.push('Wingspan totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -883,7 +914,13 @@
     let scores = rec.players.map((p) => num(p.score));
     const extra = {};
     if (gk === 'spoons') extra.eliminations = spoonsEliminations(rec);
-    else if (gk === '7wonders') {
+    else if (gk === 'wingspan') {
+      const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar);
+      rec.players.forEach((p) => {
+        p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
+      });
+      scores = rec.players.map((p) => num(p.score));
+    } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {
         rec.players.forEach((p) => { const c = L.swComputePlayerTotal(p, rec.expansions || (rec.meta && rec.meta.expansions)); p.score = c.total; p.coins = c.coins; p.tiebreakCoins = c.coins; p.treasuryVp = c.treasuryVp; p.scienceVp = c.scienceVp; });

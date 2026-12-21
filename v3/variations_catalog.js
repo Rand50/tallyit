@@ -60,6 +60,7 @@
     'mexican-train': 'mexican_train',
     'mexicantrain': 'mexican_train',
     'euchre': 'euchre',
+    'wingspan': 'wingspan',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -796,6 +797,32 @@
         aliases: ['Europe', 'Ticket to Ride Europe'],
         differences: ['8-car routes score +21.', 'Each player starts with 3 stations worth +4 if unused.', 'Longest Route +10.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 5, lowWins: false, houseRules: { edition: 'europe', startingTrains: 45, route8: true, trainStations: true, bonus: 'longest' }, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9f. WINGSPAN
+    // -----------------------------------------------------------------------
+    wingspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Birds, food, eggs, round goals, tucked cards, and bonus cards.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Base'],
+        differences: ['1-7 players.', 'Six habitat categories.', 'Highest total wins.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'oceania_nectar',
+        versionLabel: 'Oceania Nectar',
+        name: 'Oceania Nectar',
+        tagline: 'Adds a Nectar row for Oceania nectar and habitat majority.',
+        isDefault: false,
+        aliases: ['Oceania Nectar', 'Oceania', 'Nectar'],
+        differences: ['Nectar points are entered directly, including habitat majority.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: true }, notes: 'Highest total wins. Nectar is included.' }
       }
     ],
 
