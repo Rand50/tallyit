@@ -39,7 +39,14 @@ t('signed out: claim and preview blocked locally (v39 lockdown), no RPC', async 
   const h = make({ user: null, rpc: () => assert.fail('no rpc while signed out') });
   assert.strictEqual((await h.api.claimGameParticipant(TOK)).code, 'not_signed_in');
   assert.strictEqual((await h.api.previewParticipantClaim('https://tallyit.fun/?claim=' + TOK)).code, 'not_signed_in');
+  assert.strictEqual((await h.api.previewParticipantClaim(TOK)).code, 'not_signed_in');
   assert.strictEqual(h.calls.length, 0);
+});
+t('previewParticipantClaim requires a signed-in user in source and built page', () => {
+  const needle = "return jsonRpc('preview_participant_claim', { p_token: t }, { requireUser: true });";
+  assert.ok(src.includes(needle), 'v3/v24_backend.js');
+  const html = fs.readFileSync(__dirname + '/../game_tracker.html', 'utf8');
+  assert.ok(html.includes(needle), 'game_tracker.html');
 });
 t('signed in: preview sends the token', async () => {
   const h = make({ rpc: (n) => ({ data: { ok: true, status: 'open', participant_name: 'Zach H' } }) });
