@@ -498,9 +498,13 @@ for _n, _t in [('markup', ws_markup), ('js', ws_js), ('logic', ws_logic), ('art'
 (D/'assets/games').mkdir(parents=True, exist_ok=True)
 (D/'assets/games/wingspan.svg').write_bytes((V/'assets/games/wingspan.svg').read_bytes())
 (D/'assets/wingspan').mkdir(parents=True, exist_ok=True)
-for _p in sorted((V/'assets/wingspan').glob('*.webp')):
-    (D/'assets/wingspan'/_p.name).write_bytes(_p.read_bytes())
+for _p in sorted((V/'assets/wingspan').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/wingspan'/_p.name).write_bytes(_p.read_bytes())
 assert (V/'assets/wingspan/wingspan_tile.webp').is_file() and (V/'assets/wingspan/wingspan_tile.webp').stat().st_size > 20000, 'missing wingspan tile art'
+assert (V/'assets/wingspan/wingspan-bluebird.png').is_file() and (V/'assets/wingspan/wingspan-bluebird.png').stat().st_size > 20000, 'missing wingspan bluebird art'
+assert (V/'assets/wingspan/wingspan-habitat-forest.jpg').is_file() and (V/'assets/wingspan/wingspan-habitat-grassland.jpg').is_file() and (V/'assets/wingspan/wingspan-habitat-wetland.jpg').is_file(), 'missing wingspan habitat art'
+assert 'assets/wingspan/wingspan-bluebird.png' in ws_markup
 assert b'data:image/webp;base64,' in (V/'assets/games/wingspan.svg').read_bytes()
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo

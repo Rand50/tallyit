@@ -30,13 +30,13 @@
   }
 
   var ICO = {
-    birds: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14c4-1 7-4 8-8 3 2 6 2 8 1-1 4-1 7 1 10-4 0-7 1-9 3-2-2-5-4-8-6z"/><circle cx="14.5" cy="8.5" r="0.7" fill="currentColor" stroke="none"/></svg>',
-    foodOnCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20c0-6 0-10 0-14"/><path d="M12 10c-3-1-5-3-6-6 3 0 5 2 6 4"/><path d="M12 12c3-1 5-3 6-6-3 0-5 2-6 4"/><path d="M12 15c-2.5-.6-4.5-2-5.5-4.5 2.6.2 4.4 1.6 5.5 3.2"/><path d="M12 15c2.5-.6 4.5-2 5.5-4.5-2.6.2-4.4 1.6-5.5 3.2"/></svg>',
-    eggs: '<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="5.2" ry="7"/><path d="M12 3.5v2"/></svg>',
-    roundGoals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>',
-    tuckedCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="10" height="14" rx="1.5"/><path d="M16 8h2.5A1.5 1.5 0 0 1 20 9.5v9A1.5 1.5 0 0 1 18.5 20H9"/></svg>',
-    bonusCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.1 5.1 5.4.5-4.1 3.6 1.3 5.3L12 15.8 7.3 18l1.3-5.3L4.5 9.1l5.4-.5z"/></svg>',
-    nectar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.2 6 11a6 6 0 1 1-12 0c0-3.8 3-7 6-11z"/></svg>'
+    birds: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c2.2-1.2 3.6-3.4 4.2-6.2.4 1.6 1.6 2.8 3.2 3.2"/><path d="M8.2 10.2c1.8-3.4 4.6-5.4 8.2-5.6 1.6 1.8 2.2 4.2 1.4 6.6-2.2.8-4.6.6-6.6-.6"/><path d="M16.8 6.2c1.4-.2 2.8.4 3.6 1.6"/><circle cx="15.2" cy="7.4" r="0.7" fill="currentColor" stroke="none"/><path d="M9.2 16.8c.2 1.6-.4 3-1.6 4"/><path d="M12.4 16.2c.6 1.6.4 3.2-.6 4.4"/></svg>',
+    foodOnCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V8"/><path d="M12 9.2c-2.2-1.2-3.6-3.2-4-5.6 2.4.4 4 2 4.8 4.2"/><path d="M12 9.2c2.2-1.2 3.6-3.2 4-5.6-2.4.4-4 2-4.8 4.2"/><path d="M12 13c-2-.8-3.4-2.4-4-4.4 2.2.3 3.6 1.6 4.4 3.4"/><path d="M12 13c2-.8 3.4-2.4 4-4.4-2.2.3-3.6 1.6-4.4 3.4"/><path d="M12 16.6c-1.8-.6-3.1-1.8-3.6-3.6 2 .3 3.3 1.4 4 3"/><path d="M12 16.6c1.8-.6 3.1-1.8 3.6-3.6-2 .3-3.3 1.4-4 3"/></svg>',
+    eggs: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c3.4 0 6.2 4.2 6.2 8.6 0 4-2.6 7.2-6.2 7.2S5.8 16.4 5.8 12.4C5.8 8 8.6 3.8 12 3.8z"/><circle cx="10.2" cy="11.2" r="0.7" fill="currentColor" stroke="none"/><circle cx="13.4" cy="13.6" r="0.55" fill="currentColor" stroke="none"/><circle cx="11.1" cy="15.4" r="0.45" fill="currentColor" stroke="none"/></svg>',
+    roundGoals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.8"/></svg>',
+    tuckedCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 14.5c1.6-3.8 4.6-6.2 8.4-6.6 2.8 1.4 4.6 3.8 5.2 6.8-2.4 2.2-5.6 3.2-9 2.8-2-.3-3.6-1.3-4.6-3z"/><path d="M7.2 15.8c1.4 1.6 3.4 2.4 5.6 2.2"/><path d="M9.4 12.2c.8-1.6 2.2-2.6 4-2.8"/></svg>',
+    bonusCards: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.2 4.6c-5.2.8-9.4 4.6-11.2 9.8L5.2 19l4.2-1.4c5.2-1.8 9-6 9.8-11.2z"/><path d="M8.4 15.2c2.2-2.4 4.8-4.2 7.8-5.2"/></svg>',
+    nectar: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c3.1 4.1 6 7.2 6 10.8a6 6 0 1 1-12 0c0-3.6 2.9-6.7 6-10.8z"/></svg>'
   };
   var HAB_ART = {
     forest: '<svg viewBox="0 0 72 88" aria-hidden="true"><path d="M50 86c-2-18 2-34 10-48" fill="none" stroke="#4d6b3c" stroke-width="1.4"/><path d="M58 42c-8 2-14-2-16-8 8-1 14 2 16 8z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/><path d="M54 54c-8 1-13-3-14-9 7 0 12 3 14 9z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/><path d="M52 66c-7 1-12-2-13-8 7 0 11 3 13 8z" fill="none" stroke="#4d6b3c" stroke-width="1.3"/></svg>',
@@ -65,11 +65,13 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
       btn.dataset.seat = String(i);
-      btn.innerHTML = FEATHER;
       var name = doc.createElement('span'); name.className = 'ws-seat-name'; name.textContent = p.name;
+      var line = doc.createElement('span'); line.className = 'ws-seat-line';
       var score = doc.createElement('span'); score.className = 'ws-seat-score'; score.textContent = String(A.playerTotal(s, i));
+      line.innerHTML = FEATHER;
+      line.insertBefore(score, line.firstChild);
       btn.appendChild(name);
-      btn.appendChild(score);
+      btn.appendChild(line);
       btn.addEventListener('click', function () { selected = i; editing = null; render(); });
       box.appendChild(btn);
     });
@@ -149,10 +151,6 @@
       var band = doc.createElement('section');
       band.className = 'ws-hab is-' + hab.key;
       band.setAttribute('aria-label', hab.label);
-      var art = doc.createElement('div');
-      art.className = 'ws-hab-art';
-      art.innerHTML = HAB_ART[hab.key] || '';
-      band.appendChild(art);
       hab.cats.forEach(function (key) {
         var cat = A.BASE_CATS.filter(function (c) { return c.key === key; })[0];
         if (cat) band.appendChild(rowEl(s, A, cat));
@@ -163,10 +161,6 @@
       var nectar = doc.createElement('section');
       nectar.className = 'ws-hab is-nectar';
       nectar.setAttribute('aria-label', 'Nectar');
-      var artN = doc.createElement('div');
-      artN.className = 'ws-hab-art';
-      artN.innerHTML = HAB_ART.nectar;
-      nectar.appendChild(artN);
       nectar.appendChild(rowEl(s, A, A.NECTAR_CAT));
       host.appendChild(nectar);
     }
