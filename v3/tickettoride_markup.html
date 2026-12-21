@@ -1,5 +1,5 @@
 <div id="ttr-shell" class="ttr-shell" aria-label="Ticket to Ride">
-  <img class="ttr-table-art" src="assets/tickettoride/tabletop.jpg" alt="" width="720" height="1280" decoding="async" draggable="false">
+  <div class="ttr-table-art" aria-hidden="true"></div>
   <svg class="ttr-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="ttr-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
@@ -21,7 +21,17 @@
   </div>
 
   <div class="ttr-board" id="ttr-board">
-    <div class="ttr-map-window" aria-hidden="true"></div>
+    <div class="ttr-map-window" aria-hidden="true">
+      <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice">
+        <rect width="640" height="220" fill="#102033"/>
+        <path d="M70 150 L120 92 L190 78 L250 96 L310 70 L380 88 L450 62 L530 90 L575 128 L540 168 L470 176 L390 160 L320 178 L240 166 L160 180 Z" fill="#1b3348" stroke="#c4a15a" stroke-width="2"/>
+        <path d="M120 92 L190 120 L250 96 L310 128 L380 88 L450 118 L530 90" fill="none" stroke="#d4b06a" stroke-width="2.2"/>
+        <path d="M190 78 L210 150 L250 96 L280 168 L310 70 L340 160 L380 88 L420 170 L450 62" fill="none" stroke="#e7d3a4" stroke-width="1.4" opacity=".85"/>
+        <circle cx="120" cy="92" r="4" fill="#f3e6c8"/><circle cx="190" cy="78" r="4" fill="#f3e6c8"/><circle cx="310" cy="70" r="4" fill="#f3e6c8"/>
+        <circle cx="450" cy="62" r="4" fill="#f3e6c8"/><circle cx="530" cy="90" r="4" fill="#f3e6c8"/><circle cx="250" cy="96" r="4" fill="#f3e6c8"/>
+        <circle cx="380" cy="88" r="4" fill="#f3e6c8"/><circle cx="160" cy="180" r="4" fill="#f3e6c8"/><circle cx="390" cy="160" r="4" fill="#f3e6c8"/>
+      </svg>
+    </div>
     <p class="ttr-final" id="ttr-final" hidden>Final Round</p>
     <div class="ttr-cards" id="ttr-cards"></div>
 
@@ -44,11 +54,11 @@
         <div class="ttr-ticket-actions">
           <button type="button" class="ttr-ticket-btn is-ok" id="ttr-ticket-plus">
             <span class="ttr-ticket-mark" aria-hidden="true">+</span>
-            <span>+ Completed</span>
+            <span>Completed</span>
           </button>
           <button type="button" class="ttr-ticket-btn is-fail" id="ttr-ticket-minus">
             <span class="ttr-ticket-mark" aria-hidden="true">-</span>
-            <span>- Failed</span>
+            <span>Failed</span>
           </button>
         </div>
       </section>

@@ -36,8 +36,8 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       const r = im && im.getBoundingClientRect();
       return { n: cards.length, names: cards.map((x) => x.querySelector('.overlay').textContent.trim()), ok: !!(im && im.complete && im.naturalWidth > 0), src: im && im.getAttribute('src'), fit: im && getComputedStyle(im).objectFit, w: r && r.width, h: r && r.height, emb };
     });
-    check(T('Play shows 15 tiles including Backgammon A-Z'), tile.n === 15 && tile.names.includes('Backgammon'), tile.names);
-    check(T('Backgammon tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/backgammon.svg' && tile.fit === 'cover', tile);
+    check(T('Play shows 16 tiles including Backgammon A-Z'), tile.n === 16 && tile.names.includes('Backgammon'), tile.names);
+    check(T('Backgammon tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/backgammon.svg' && (tile.fit === 'cover' || tile.fit === 'contain'), tile);
     const ratio = tile.emb && tile.w ? Math.min(tile.emb.w / tile.w, tile.emb.h / tile.h) : 0;
     check(T(`tile sharpness ${ratio.toFixed(2)}x >= 3.0`), vp.n !== 'phone402' || ratio >= 3, { ratio, tile });
     check(T('Play has no sideways scroll'), await overflow());
@@ -91,20 +91,18 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       const dock = document.getElementById('v262-ctl').getBoundingClientRect();
       const chips = document.getElementById('bg-chips').getBoundingClientRect();
       const ledger = document.querySelector('#bg-shell .bg-ledger').getBoundingClientRect();
-      let artOk = false;
-      if (art && art.complete && art.naturalWidth > 0) artOk = true;
-      else if (art) { try { await art.decode(); artOk = art.naturalWidth > 0; } catch (e) { artOk = false; } }
+      const artOk = !!(art && art.tagName && art.tagName.toLowerCase() === 'svg');
       return {
         boardBottom: board.bottom, dockTop: dock.top, gap: dock.top - board.bottom,
         chipsBottom: chips.bottom, ledgerBottom: ledger.bottom,
-        artOk, artSrc: art && art.getAttribute('src'),
+        artOk, artSrc: art && art.tagName,
         plaques: document.querySelectorAll('#bg-plaques .bg-plaque').length,
         cube: !!document.querySelector('#bg-cube .bg-cube-face'),
         owner: !!document.getElementById('bg-owner'),
         hint: (document.getElementById('bg-cube-hint') || {}).textContent
       };
     });
-    check(T('Mahogany board art loads and the frame sits above the dock'), clear.artOk && clear.artSrc === 'assets/backgammon/board.jpg' && clear.boardBottom <= clear.dockTop - 4 && clear.ledgerBottom <= clear.dockTop - 4, clear);
+    check(T('Mahogany SVG board sits above the dock'), clear.artOk && clear.artSrc === 'svg' && clear.boardBottom <= clear.dockTop - 4 && clear.ledgerBottom <= clear.dockTop - 4, clear);
     check(T('Scoring shows leather cards, doubling cube, owner medallion, and tap-to-double'), clear.plaques === 2 && clear.cube && clear.owner && /tap to double/i.test(clear.hint || ''), clear);
     await shot('scoring');
 

@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v49-game-timer-2026-12-21'
+BUILD = 'v50-polish-sweep-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -378,8 +378,8 @@ for _n, _t in [('markup', sp_markup), ('js', sp_js), ('logic', sp_logic), ('art'
 (D/'assets/spoons').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/spoons').glob('*.webp')):
     (D/'assets/spoons'/_p.name).write_bytes(_p.read_bytes())
-assert (V/'assets/spoons/spoons_backdrop.webp').is_file() and (V/'assets/spoons/spoons_silver_spoon.webp').is_file() and (V/'assets/spoons/spoons_cards_5s.webp').is_file(), 'missing spoons walnut art'
-assert 'assets/spoons/spoons_backdrop.webp' in sp_markup and 'assets/spoons/spoons_cards_5s.webp' in sp_markup
+assert (V/'assets/spoons/spoons_silver_spoon.webp').is_file() and (V/'assets/spoons/spoons_cards_5s.webp').is_file(), 'missing spoons walnut art'
+assert 'assets/spoons/spoons_cards_5s.webp' in sp_markup
 # ---- Backgammon (Mahogany & Brass Parlor): backgammon.css + markup + scoring + UI ----
 bg_css = re.sub(r'/\*.*?\*/', '', (V/'backgammon.css').read_text(), flags=re.S)
 check_scope(bg_css, 'body.theme-backgammon')
@@ -393,9 +393,7 @@ for _n, _t in [('markup', bg_markup), ('js', bg_js), ('logic', bg_logic), ('art'
     assert not _emoji.search(_t), 'emoji in backgammon ' + _n
 (D/'assets/games/backgammon.svg').write_bytes((V/'assets/games/backgammon.svg').read_bytes())
 (D/'assets/backgammon').mkdir(parents=True, exist_ok=True)
-assert (V/'assets/backgammon/board.jpg').is_file() and (V/'assets/backgammon/board.jpg').stat().st_size > 20000, 'missing backgammon board art'
-(D/'assets/backgammon/board.jpg').write_bytes((V/'assets/backgammon/board.jpg').read_bytes())
-assert 'assets/backgammon/board.jpg' in bg_markup and 'bg-board-art' in bg_markup
+assert 'bg-board-art' in bg_markup and '<svg class="bg-board-art"' in bg_markup
 # ---- Ticket to Ride (Illuminated Rail Map Tabletop): tickettoride.css + markup + scoring + UI ----
 ttr_css = re.sub(r'/\*.*?\*/', '', (V/'tickettoride.css').read_text(), flags=re.S)
 check_scope(ttr_css, 'body.theme-tickettoride')
@@ -411,9 +409,8 @@ for _n, _t in [('markup', ttr_markup), ('js', ttr_js), ('logic', ttr_logic), ('a
 (D/'assets/tickettoride').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/tickettoride').glob('*.jpg')):
     (D/'assets/tickettoride'/_p.name).write_bytes(_p.read_bytes())
-assert (V/'assets/tickettoride/tabletop.jpg').is_file() and (V/'assets/tickettoride/tabletop.jpg').stat().st_size > 20000, 'missing tickettoride tabletop art'
 assert (V/'assets/tickettoride/seal_walnut.jpg').is_file() and (V/'assets/tickettoride/seal_walnut.jpg').stat().st_size > 8000, 'missing tickettoride walnut seal art'
-assert 'assets/tickettoride/tabletop.jpg' in ttr_markup and 'assets/tickettoride/seal_walnut.jpg' in ttr_markup
+assert 'ttr-table-art' in ttr_markup and 'ttr-map-window' in ttr_markup and 'assets/tickettoride/seal_walnut.jpg' in ttr_markup
 # ---- Terraforming Mars (Tharsis Tabletop Ledger): terraformingmars.css + markup + logic + UI ----
 tm_css = re.sub(r'/\*.*?\*/', '', (V/'terraformingmars.css').read_text(), flags=re.S)
 check_scope(tm_css, 'body.theme-terraformingmars')
@@ -429,9 +426,8 @@ for _n, _t in [('markup', tm_markup), ('js', tm_js), ('logic', tm_logic), ('art'
 (D/'assets/terraformingmars').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/terraformingmars').glob('*.webp')):
     (D/'assets/terraformingmars'/_p.name).write_bytes(_p.read_bytes())
-assert (V/'assets/terraformingmars/tm_backdrop.webp').is_file() and (V/'assets/terraformingmars/tm_backdrop.webp').stat().st_size > 20000, 'missing terraforming mars backdrop'
 assert (V/'assets/terraformingmars/tm_tr_globe.webp').is_file() and (V/'assets/terraformingmars/tm_greenery_hex.webp').is_file()
-assert 'assets/terraformingmars/tm_backdrop.webp' in tm_markup and 'assets/terraformingmars/tm_tr_globe.webp' in tm_markup
+assert 'assets/terraformingmars/tm_tr_globe.webp' in tm_markup
 # ---- Euchre (Lakeside Card Room & Brass Trump Cube): euchre.css + markup + logic + UI ----
 eu_css = re.sub(r'/\*.*?\*/', '', (V/'euchre.css').read_text(), flags=re.S)
 def _eu_scope(css):

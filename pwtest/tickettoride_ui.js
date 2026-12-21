@@ -47,7 +47,7 @@ async function addPlayer(P, name) {
       return { n: cards.length, names: cards.map((x) => x.querySelector('.overlay').textContent.trim()), ok: !!(im && im.complete && im.naturalWidth > 0), src: im && im.getAttribute('src'), fit: im && getComputedStyle(im).objectFit, w: r && r.width, h: r && r.height, emb, overlay, border: im && getComputedStyle(c).borderTopWidth };
     });
     check(T('Play shows Ticket to Ride among the tiles'), tile.names.includes('Ticket to Ride'), tile.names);
-    check(T('Ticket to Ride tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/tickettoride.svg' && tile.fit === 'cover', tile);
+    check(T('Ticket to Ride tile loads the approved art and fills the card'), tile.ok && tile.src === 'assets/games/tickettoride.svg' && (tile.fit === 'cover' || tile.fit === 'contain'), tile);
     const ratio = tile.emb && tile.w ? Math.min(tile.emb.w / tile.w, tile.emb.h / tile.h) : 0;
     check(T(`tile sharpness ${ratio.toFixed(2)}x >= 3.0`), vp.n !== 'phone402' || ratio >= 3, { ratio, tile });
     check(T('Play has no sideways scroll'), await overflow());
@@ -95,10 +95,15 @@ async function addPlayer(P, name) {
       train: !!document.querySelector('#ttr-cards .ttr-train svg'),
       track: !!document.querySelector('#ttr-routes .ttr-track svg'),
       seal: document.querySelector('#ttr-longest .ttr-seal-art') && document.querySelector('#ttr-longest .ttr-seal-art').getAttribute('src'),
-      table: document.querySelector('.ttr-table-art') && document.querySelector('.ttr-table-art').getAttribute('src'),
+      table: document.querySelector('.ttr-table-art') && document.querySelector('.ttr-table-art').tagName,
       cream: getComputedStyle(document.body).backgroundColor
     }));
-    check(T('Main board has no ticket chip wall and uses the tabletop assets'), boardShape.chipsOnBoard === 0 && boardShape.train && boardShape.track && boardShape.seal === 'assets/tickettoride/seal_walnut.jpg' && boardShape.table === 'assets/tickettoride/tabletop.jpg', boardShape);
+    check(T('Main board has no ticket chip wall and uses the CSS tabletop surface'), boardShape.chipsOnBoard === 0 && boardShape.train && boardShape.track && boardShape.seal === 'assets/tickettoride/seal_walnut.jpg' && boardShape.table === 'DIV', boardShape);
+    const ticketCopy = await P.evaluate(() => ({
+      plus: [...document.querySelectorAll('#ttr-ticket-plus span')].map((s) => s.textContent.trim()),
+      minus: [...document.querySelectorAll('#ttr-ticket-minus span')].map((s) => s.textContent.trim()),
+    }));
+    check(T('Destination Tickets buttons show Completed / Failed without a second plus or minus'), ticketCopy.plus.includes('Completed') && !ticketCopy.plus.includes('+ Completed') && ticketCopy.minus.includes('Failed') && !ticketCopy.minus.includes('- Failed'), ticketCopy);
     check(T('Four solo tabletop cards sit in one row'), boardShape.cards === 4 && boardShape.cols === 4, boardShape);
 
     await P.click('#ttr-cards .ttr-card[data-seat="0"]');

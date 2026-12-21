@@ -52,7 +52,7 @@
 /* Setup header with Change Game back link */
 .v21-setup-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
@@ -77,13 +77,16 @@
 
 .v21-setup-game-name {
   margin: 0;
-  font-size: 19px;
+  font-size: clamp(15px, 4.2vw, 19px);
   font-weight: 700;
   color: var(--v21-text);
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 
 .v21-change-game-btn {
@@ -166,10 +169,24 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--v21-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: break-word;
+  line-height: 1.25;
 }
+
+.v21-setup-alert {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(214, 90, 74, 0.7);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.v21-setup-alert[hidden] { display: none !important; }
 
 .v21-start-btn {
   display: inline-flex;

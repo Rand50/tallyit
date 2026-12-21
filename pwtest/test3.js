@@ -106,10 +106,10 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   // ---- Choose game
   await page.click('#nav-new');
   const cards = await page.$$eval('#game-grid .game-card .overlay', (e) => e.map((x) => x.textContent.trim()));
-  check('choose game shows all 15 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(['7 Wonders', "Aeon's End", 'Backgammon', 'Carcassonne', 'Catan', 'Custom', 'Flip 7', 'Hearts', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Spoons', 'Terraforming Mars', 'Ticket to Ride']), cards);
+  check('choose game shows all 16 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(['7 Wonders', "Aeon's End", 'Backgammon', 'Carcassonne', 'Catan', 'Custom', 'Euchre', 'Flip 7', 'Hearts', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Spoons', 'Terraforming Mars', 'Ticket to Ride']), cards);
   await page.waitForFunction(() => [...document.querySelectorAll('#game-grid .game-art')].every((i) => i.complete));
   const art = await page.$$eval('#game-grid .game-card', (e) => e.map((x) => { const i = x.querySelector('img.game-art'); return i && i.complete && i.naturalWidth > 0 && ['cover','contain'].includes(getComputedStyle(i).objectFit) ? 1 : 0; }).join(''));
-  check('box art loaded on all 15 game tiles', art === '111111111111111', art);
+  check('box art loaded on all 16 game tiles', art === '1111111111111111', art);
   await toSetup(page);
   for (const n of ['Rand', 'Alex', 'Sam']) { await toSetup(page); await page.fill('#new-player-name', n); await page.press('#new-player-name', 'Enter'); }
   check('3 players added (Enter once each)', (await st()).players.length === 3, (await st()).players);
@@ -259,14 +259,13 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   await page.click('#btn-v21-start-scoring');
   await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
   t = await theme(page);
-  check('catan: theme ON, parchment, serif fonts, wood bg image', t.catan && t.parchmentVisible >= 3 && t.medievalFonts > 0 && t.catanBoardVisible && /wood-bg\.svg/.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)), t);
+  check('catan: theme ON, parchment, serif fonts, linen CSS surface (no photo wood)', t.catan && t.parchmentVisible >= 3 && t.medievalFonts > 0 && t.catanBoardVisible && !/wood-bg\.svg/.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)), t);
   check('catan: generic board + neutral header hidden', !(await page.isVisible('#generic-board')) && !(await page.isVisible('.app-header')));
   check('catan: header text', (await page.textContent('#catan-title')) === 'Catan' /* v28 UI-016 */ && (await page.textContent('#catan-sub')) === 'FIRST TO 13 VICTORY POINTS');
   check('catan: VICTORY POINTS ribbon', /victory points/i.test(await page.textContent('.cg-ribbon')));
   const imgs = await page.$$eval('#catan-board img', (a) => a.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
   check('catan: all images loaded (3 shields + 5 icons)', imgs.length === 8 && imgs.every((i) => i.ok), imgs);
-  const bgOk = await page.evaluate(() => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = './assets/catan/wood-bg.svg'; }));
-  check('catan: wood-bg.svg loads', bgOk);
+  check('catan: body background is a CSS linen surface', /gradient/i.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)));
   const rows = await page.$$eval('#leaderboard .cg-row', (e) => e.map((r) => ({ shield: r.querySelector('.cg-shield').getAttribute('src'), stars: r.querySelectorAll('.cg-stars svg').length, vp: r.querySelector('.cg-vp').textContent, vpLabel: /VP/.test(r.textContent) })));
   check('catan: distinct shields, 0 stars at 0 VP, no VP label', rows.length === 3 && new Set(rows.map((r) => r.shield)).size === 3 && rows.every((r) => r.stars === 0 && r.vp === '0' && !r.vpLabel), rows);
   const acts = await page.$$eval('#score-form .cg-act', (e) => e.map((a) => a.querySelector('.cg-act-title').textContent + '|' + a.querySelector('.cg-act-vp').textContent.trim() + '|' + !!a.querySelector('.cg-act-chev svg')));
@@ -354,12 +353,9 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   const ccLook = await page.evaluate(() => { const b = getComputedStyle(document.body); return { img: b.backgroundImage, size: b.backgroundSize, pos: b.backgroundPosition, att: b.backgroundAttachment,
     gen: getComputedStyle(document.getElementById('generic-board')).display, hdr: getComputedStyle(document.querySelector('.app-header')).display,
     catanBoard: getComputedStyle(document.getElementById('catan-board')).display, f7Board: getComputedStyle(document.getElementById('flip7-board')).display, meta: document.querySelector('meta[name=theme-color]').content }; });
-  check('carc: meadow-bg.svg body bg (cover / center top, v24.2 scroll not fixed = no iOS repaint blur), generic+Catan+Flip7 boards + navy header hidden',
-    /assets\/carcassonne\/meadow-bg\.svg/.test(ccLook.img) && ccLook.size === 'cover' && ccLook.pos === '50% 0%' && ccLook.att === 'scroll' && ccLook.gen === 'none' && ccLook.hdr === 'none' && ccLook.catanBoard === 'none' && ccLook.f7Board === 'none', ccLook);
-  const ccBg = await page.evaluate(async () => { const r = await fetch('./assets/carcassonne/meadow-bg.svg', { cache: 'no-store' }); const txt = await r.text();
-    const ok = await new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = './assets/carcassonne/meadow-bg.svg'; });
-    return { status: r.status, bytes: txt.length, dataUri: /<image[^>]+href="data:image\/jpeg;base64,/.test(txt), ok }; });
-  check('carc: meadow-bg.svg 200 + data-URI jpeg + loads as image', ccBg.status === 200 && ccBg.dataUri && ccBg.ok && ccBg.bytes > 50000 && ccBg.bytes < 200000, ccBg);
+  check('carc: parchment CSS body bg (center top, v24.2 scroll not fixed = no iOS repaint blur), generic+Catan+Flip7 boards + navy header hidden',
+    /gradient/i.test(ccLook.img) && !/meadow-bg\.svg/.test(ccLook.img) && /^scroll/.test(ccLook.att) && ccLook.gen === 'none' && ccLook.hdr === 'none' && ccLook.catanBoard === 'none' && ccLook.f7Board === 'none', ccLook);
+  check('carc: no photographic meadow backdrop behind the tally', !/meadow-bg\.svg/.test(ccLook.img), ccLook);
   const ccHead = await page.evaluate(() => { const t = document.getElementById('cc-title'), s = document.getElementById('cc-sub'), cs = getComputedStyle(t), b = getComputedStyle(document.querySelector('.cc-banner'));
     return { title: t.innerText.trim(), sub: s.innerText.trim(), font: cs.fontFamily, color: cs.color, olives: document.querySelectorAll('.cc-banner .cc-olive').length, bannerBg: b.backgroundImage, stitch: getComputedStyle(document.querySelector('.cc-banner'), '::before').borderTopStyle }; });
   check('carc: CARCASSONNE / FINAL SCORE TALLY parchment banner, walnut Cinzel, 2 olive branches, dashed stitching',
@@ -784,7 +780,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   check('v12 choose game: Flip 7 uses assets/games/flip7.svg, loaded, cover-fit (no contain blur backdrop)', nzCard('flip7').src === 'assets/games/flip7.svg' && nzCard('flip7').ok && nzCard('flip7').fit === 'cover' && !nzCard('flip7').bg, nzCard('flip7'));
   { const fs = require('fs'); const svg = fs.readFileSync(path.join(ROOT, 'assets/games/flip7.svg'), 'utf8');
     check('v13 Flip 7 tile: official full-bleed cover art (420x520 SVG wrapping a base64 JPEG data URI, no hand-drawn vectors)', /width="420" height="520"/.test(svg) && /href="data:image\/jpeg;base64,/.test(svg) && !/<path|<text|<rect/.test(svg) && svg.length > 50000, svg.length); }
-  check('v11 choose game: zero broken images on all 15 tiles', tiles.length === 15 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
+  check('v11 choose game: zero broken images on all 16 tiles', tiles.length === 16 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
   check('v11 choose game: neutral shell (no theme-nertz)', !(await nzThemeOn()) && neutral(await theme(N)));
   await N.evaluate(() => document.getElementById('game-grid').scrollIntoView({ block: 'start' })); await settle(N);
   await N.screenshot({ path: path.join(__dirname, 'v13-choose-game.png') });
@@ -987,7 +983,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     check('v14: obsidian ink shell (#0c0d10)', hp.bodyBg === 'rgb(12, 13, 16)', hp.bodyBg);
     // v24.2: Home (and its quick-pick pills) is gone; Play's game grid is the landing page
     const noHome = await H.evaluate(() => ({ home: !!document.getElementById('view-home'), navHome: !!document.getElementById('nav-home'), pills: document.querySelectorAll('.home-quick-chip').length, tiles: document.querySelectorAll('#game-grid .game-card').length }));
-    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 15 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 15, noHome);
+    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 16 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 16, noHome);
     let pillOk = '';
     for (const id of ['catan', 'carcassonne', 'flip7', 'nertz', 'hearts']) {
       await H.click(`#game-grid .game-card[data-game="${id}"]`); await H.waitForTimeout(120);
@@ -2142,7 +2138,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     await P.click('#nav-new'); await w();
     const ch = await P.evaluate(() => ({ step: window.ScoreTracker.getSetup().step, header: document.querySelectorAll('.v21-stepper, .v21-step').length, cues: document.querySelectorAll('#game-grid .game-card .v21-tile-cue').length,
       sub: document.querySelector('.v21-choose-sub') ? document.querySelector('.v21-choose-sub').textContent.trim() : '', players: getComputedStyle(document.getElementById('v21-setup-step')).display }));
-    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 15 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 15 && ch.sub === '' && ch.players === 'none', ch);
+    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 16 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 16 && ch.sub === '' && ch.players === 'none', ch);
     for (const n of ['Ann', 'Ben', 'Cy']) { await pick('flip7'); await P.fill('#new-player-name', n); await P.press('#new-player-name', 'Enter'); }
     await P.click('#btn-v21-change-game'); await w();
     check('v21 Change Game returns to the tile grid (step choose)', (await P.evaluate(() => window.ScoreTracker.getSetup().step)) === 'choose' && await vis('#game-grid'));
@@ -2371,7 +2367,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     check('v22 Request a Game submits via TallyItV22Backend (signed in: requester id captured, local fallback works)', sub.ok && sub.row && sub.row.requester_id === 'user-test-123', sub);
     await P.evaluate(() => window.closeRequestGameModal()); await w(100);
     await P.click('#btn-v22-game-search-clear'); await w(100);
-    check('v22 Game Search clear restores all 15 games, hides empty state + clear button', (await gridVis(P)).length === 15 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
+    check('v22 Game Search clear restores all 16 games, hides empty state + clear button', (await gridVis(P)).length === 16 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
 
     // ---- v23 themed Setup for all 9 games
     const T9 = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'other'];

@@ -443,6 +443,7 @@
     }
     if (v === 'home') v = 'new';
     if (!byId('view-' + v)) v = 'new';
+    if (v !== currentView) v21ClearSetupAlerts(v === 'new' ? selectedGame : null);
     if (v === 'new' && !v21HoldStep) v21Step = 'choose';
     // v21: leaving a game for Home / Play never traps you in it: the game auto-pauses into In Progress
     if (v === 'new' && currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
@@ -572,14 +573,57 @@
     if (art) { const src = g.img || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
+  function v21ClearSetupAlerts(nextGame) {
+    const dlg = byId('tt-dlg');
+    if (dlg && !dlg.hidden) {
+      const cancel = dlg.querySelector('[data-act="cancel"]');
+      if (cancel) cancel.click();
+      else { dlg.hidden = true; document.documentElement.classList.remove('tt-dlg-open'); }
+    }
+    const ae = global.AeonsEndUI;
+    if (ae && typeof ae.resetSetup === 'function' && nextGame !== 'aeonsend') ae.resetSetup();
+    const alertEl = byId('v21-setup-alert');
+    if (alertEl) { alertEl.hidden = true; alertEl.textContent = ''; }
+  }
+  function v21SetupAlertText() {
+    const chosen = setupParticipants(), g = gameById(selectedGame);
+    const gMax = g.maxPlayers, gMin = g.id === '7wonders' ? g.minPlayers : 0;
+    if (gMin && chosen.length && chosen.length < gMin) return `${g.name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`;
+    if (gMax && chosen.length > gMax) return `${g.name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`;
+    return '';
+  }
+  function v21RenderSetupAlert() {
+    let el = byId('v21-setup-alert');
+    const host = byId('setup-players-section') || byId('setup-screen');
+    if (!el && host) {
+      el = document.createElement('p');
+      el.id = 'v21-setup-alert';
+      el.className = 'v21-setup-alert';
+      el.setAttribute('role', 'alert');
+      host.appendChild(el);
+    }
+    if (!el) return;
+    const msg = v21Step === 'setup' ? v21SetupAlertText() : '';
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
     const ver = v21ShortVersion(selectedVersion || g.versions[0]);
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    v21RenderSetupAlert();
+    v21FitSetupSpacer();
+  }
+  function v21FitSetupSpacer() {
+    const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
+    if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
+    const ctaH = Math.ceil(cta.getBoundingClientRect().height);
+    spacer.style.height = (ctaH > 76 ? ctaH + 16 : 76) + 'px';
   }
   function v21BackToGames() {
+    v21ClearSetupAlerts(null);
     v21Step = 'choose'; v25Fx(() => { renderNew(); window.scrollTo(0, 0); });
     const card = document.querySelector(`#game-grid .game-card[data-game="${selectedGame}"]`);
     if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
@@ -604,6 +648,7 @@
   // v21: tapping a tile selects it AND jumps straight to Guided Setup
   function selectGame(id) {
     if (gameById(id).id !== id) return;
+    v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup';
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }

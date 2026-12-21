@@ -55,7 +55,7 @@ html.v262-ctl-on { --v262-dock-h: 78px; --v262-dock-stack: calc(82px + var(--tt-
 body.theme-flip7 #v262-ctl { --v262-surf: #f1ece0; --v262-fg: #223266; --v262-frame: #223266; --v262-acc: #ffc815; --v262-acc-ink: #223266; --v262-acc-frame: #223266; --v262-danger: #a3175f; }
 body.theme-hearts #v262-ctl { --v262-surf: #fcf9f3; --v262-fg: #1f1c18; --v262-frame: rgba(154,27,34,0.45); --v262-acc: #9a1b22; --v262-acc-ink: #ffffff; --v262-danger: #9a1b22; }
 body.theme-ohhell #v262-ctl { --v262-surf: #fcf9f3; --v262-fg: #1f1c18; --v262-frame: rgba(17,85,57,0.44); --v262-acc: #115539; --v262-acc-ink: #ffffff; --v262-danger: #9a1b22; }
-body.theme-catan #v262-ctl { --v262-surf: #1c0f07; --v262-mat: linear-gradient(rgba(28,15,7,0.92), rgba(28,15,7,0.92)), url('./assets/catan/wood-bg.svg'); --v262-fg: #f0cf7a; --v262-frame: #b8893a; --v262-acc: #c99a3e; --v262-acc-ink: #2b1a0d; --v262-danger: #ff9a86; }
+body.theme-catan #v262-ctl { --v262-surf: #1c0f07; --v262-mat: linear-gradient(rgba(28,15,7,0.92), rgba(28,15,7,0.92)), linear-gradient(180deg, #5a3820 0%, #2b1a0d 100%); --v262-fg: #f0cf7a; --v262-frame: #b8893a; --v262-acc: #c99a3e; --v262-acc-ink: #2b1a0d; --v262-danger: #ff9a86; }
 body.theme-nertz #v262-ctl { --v262-surf: #081529; --v262-fg: #e6c677; --v262-frame: rgba(214,179,101,0.62); --v262-acc: #e6c677; --v262-acc-ink: #071222; --v262-danger: #ff9a8c; }
 body.theme-carcassonne #v262-ctl { --v262-surf: #eedcb4; --v262-fg: #23160a; --v262-frame: rgba(102,70,30,0.68); --v262-acc: #357a2f; --v262-acc-ink: #ffffff; --v262-danger: #8e2a1c; }
 body.theme-seven-wonders #v262-ctl { --v262-surf: #f8f0df; --v262-fg: #382515; --v262-frame: rgba(110,76,42,0.52); --v262-acc: #9e4822; --v262-acc-ink: #fbf3e1; --v262-danger: #8e2a1c; }
