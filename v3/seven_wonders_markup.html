@@ -10,7 +10,7 @@
     <defs>
       <!-- Corner Greek-key filigree -->
       <symbol id="sw-ico-corner" viewBox="0 0 36 36">
-        <path d="M2 34V2h32M6 34V6h28M6 12h8v-6M12 6v8H6M2 22h10v-6H8v3h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        <path d="M1.5 34.5V1.5H34.5M6.5 34.5V6.5H34.5M6.5 13.5H14.5V6.5M11 13.5V10H6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
       </symbol>
 
       <!-- Laurel wreath (for #1 leader) -->
@@ -105,6 +105,10 @@
     </defs>
   </svg>
 
+  <div class="sw-banner" role="img" aria-label="Ancient wonders at golden hour">
+    <img src="assets/7wonders/7wonders-banner-panorama.jpg" alt="" draggable="false" decoding="async">
+  </div>
+
   <div class="sw-folio">
     <!-- Subtle bronze-ink corner accents -->
     <svg class="sw-corner tl" aria-hidden="true"><use href="#sw-ico-corner"/></svg>
@@ -137,6 +141,8 @@
       </div>
     </header>
 
+    <div class="sw-body">
+    <div class="sw-col-standings">
     <!-- OPTIONAL EXPANSIONS DRAWER (Leaders / Cities / Armada, OFF by default) -->
     <div id="sw-exp-bar" class="sw-exp-bar" hidden role="region" aria-label="7 Wonders expansions">
       <label class="sw-exp-chip" data-exp="leaders">
@@ -158,7 +164,9 @@
 
     <!-- COMPACT LIVE RANKED LEADERBOARD (3-7 players) -->
     <section id="sw-leaderboard" class="sw-leaderboard" data-count="4" aria-label="Live standings"></section>
+    </div>
 
+    <div class="sw-col-score">
     <!-- CATEGORY-BY-CATEGORY STRIP -->
     <div class="sw-section-rule">
       <span class="sw-section-label">Score Breakdown</span>
@@ -244,5 +252,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 20c4.5-2.5 7-6.8 6.5-12.5-.2-1.8-.8-3.4-1.8-4.5M14.5 14l-3.5-.8M14.5 10.2l-3.4.3M13.5 6.8l-2.8 1.2"/></svg>
       </button>
     </footer>
+    </div>
+    </div>
   </div>
 </div>

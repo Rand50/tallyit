@@ -399,8 +399,8 @@
 #setup-screen.setup-theme-7wonders {
   --st-bg: #eadbc0;
   --st-bg-image:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 249, 236, 0.65) 0%, transparent 52%),
-    linear-gradient(180deg, #f3e9d3 0%, #ead8b8 100%);
+    linear-gradient(rgba(243, 232, 209, 0.72), rgba(234, 219, 192, 0.86)),
+    url('./assets/7wonders/7wonders-papyrus-texture.jpg');
   --st-card: linear-gradient(180deg, #f8f0df 0%, #f2e6cd 60%, #eadbbf 100%);
   --st-card-border: rgba(122, 82, 42, 0.48);
   --st-surface: rgba(232, 216, 183, 0.56);
@@ -421,6 +421,46 @@
   --st-chip-text: #382515;
   --st-font-display: Georgia, "Palatino Linotype", Palatino, serif;
   --st-font-body: Georgia, "Iowan Old Style", Palatino, serif;
+  background-size: auto, 720px auto;
+}
+
+#setup-screen.setup-theme-7wonders::before {
+  content: "";
+  display: block;
+  height: 108px;
+  margin: -12px -12px 10px;
+  background:
+    linear-gradient(to bottom, rgba(244, 234, 214, 0) 62%, #f4ead6 100%),
+    url('./assets/7wonders/7wonders-banner-panorama.jpg') center 42% / cover no-repeat;
+}
+
+@media (min-width: 820px) {
+  #setup-screen.setup-theme-7wonders#setup-screen.setup-theme-7wonders {
+    max-width: none !important;
+    width: 100% !important;
+    background-color: #eadbc0 !important;
+    background-image:
+      linear-gradient(rgba(243, 232, 209, 0.78), rgba(234, 219, 192, 0.9)),
+      url('./assets/7wonders/7wonders-papyrus-texture.jpg') !important;
+    background-size: auto, 840px auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  #setup-screen.setup-theme-7wonders::before {
+    height: 188px;
+    margin: 0 0 16px;
+    border-radius: 0;
+  }
+
+  #setup-screen.setup-theme-7wonders .card,
+  #setup-screen.setup-theme-7wonders .v23-setup-card {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* 3. FLIP 7 — Coastal Teal & Warm Cream Cards */

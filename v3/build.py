@@ -2,20 +2,28 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v66-euchre-option-a-2026-12-21'
+BUILD = 'v67-7wonders-option-a-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
 def check_scope(css, scope):
     depth = 0
+    media = False
     for m in re.finditer(r'([^{}]*)([{}])', css):
         sel, br = m.group(1).strip(), m.group(2)
         if br == '{':
-            if depth == 0 and not sel.startswith('@keyframes'):
+            if depth == 0 and sel.startswith('@') and not sel.startswith('@keyframes'):
+                media = True
+            elif depth == 0 and not sel.startswith('@keyframes'):
                 for part in sel.split(','):
-                    if not part.strip().startswith(scope): raise SystemExit('unscoped: ' + part)
+                    if part.strip() and not part.strip().startswith(scope): raise SystemExit('unscoped: ' + part)
+            elif media and depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith(scope): raise SystemExit('unscoped: ' + part)
             depth += 1
-        else: depth -= 1
+        else:
+            depth -= 1
+            if depth == 0: media = False
 def check_catan_scope(css):
     # Phone-only tightening lives in one @media. Every selector inside it stays on body.theme-catan.
     depth = 0
@@ -64,6 +72,13 @@ for _id in ['sw-leaderboard', 'sw-cat-tabs', 'sw-cat-card', 'sw-cat-icon', 'sw-c
 sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
+(D/'assets/7wonders').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/7wonders').glob('*.jpg')):
+    (D/'assets/7wonders'/_p.name).write_bytes(_p.read_bytes())
+assert (V/'assets/7wonders/7wonders-banner-panorama.jpg').stat().st_size > 40000, 'missing 7 wonders banner'
+assert (V/'assets/7wonders/7wonders-papyrus-texture.jpg').stat().st_size > 20000, 'missing 7 wonders papyrus texture'
+assert 'assets/7wonders/7wonders-banner-panorama.jpg' in sw_markup
+assert 'assets/7wonders/7wonders-papyrus-texture.jpg' in sw_css
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
 if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
