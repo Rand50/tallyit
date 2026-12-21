@@ -7,25 +7,25 @@
 
   // ---------------- Games ----------------
   const GAMES = [
-    { id: 'flip7', name: 'Flip 7', img: 'assets/games/flip7.svg', icon: '7',
+    { id: 'flip7', name: 'Flip 7', img: 'assets/games/flip7.svg', icon: '7', minPlayers: 2,
       versions: ['Standard (to 200)', 'With a Vengeance', 'Thematic / Promo'],
       target: () => 200, detailedLabel: 'Card Pad' },
     { id: '7wonders', name: '7 Wonders', img: 'assets/games/7wonders.svg', art: 'assets/games/7wonders.svg', icon: '7', minPlayers: 3, maxPlayers: 7, defaultPlayers: 4,
       theme: 'theme-seven-wonders', versions: ['Base Game', 'With Leaders', 'With Cities', 'With Armada'], target: () => null, detailedLabel: 'Categories' },
-    { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C',
+    { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C', minPlayers: 2,
       versions: ['Classic (current scoring)', 'Older edition (small cities)', 'With Inns & Cathedrals', 'With other expansions'],
       target: () => null, detailedLabel: 'Features' },
-    { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢',
+    { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢', minPlayers: 2,
       versions: ['Base (to 10 VP)', 'Cities & Knights (to 13 VP)', 'Seafarers (to 12 VP)', '5-6 Player (to 10 VP)'],
       target: (v) => { const m = /to (\d+)/i.exec(v || ''); return m ? Number(m[1]) : 10; },
       dice: { count: 2, sides: 6, robberSum: 7 } },
-    { id: 'ohhell', name: 'Oh Hell', img: 'assets/games/ohhell.svg', icon: 'OH',
+    { id: 'ohhell', name: 'Oh Hell', img: 'assets/games/ohhell.svg', icon: 'OH', minPlayers: 2,
       versions: ['Exact: 10+bid (miss=0)', '1 per trick +10 if exact', 'Other variant'],
       target: () => null, detailedLabel: 'Bid & Tricks' },
-    { id: 'hearts', name: 'Hearts', img: 'assets/games/hearts.svg', icon: 'H', low: true,
+    { id: 'hearts', name: 'Hearts', img: 'assets/games/hearts.svg', icon: 'H', low: true, minPlayers: 2,
       versions: ['Standard (to 100)', 'Short (to 50)', 'With Jack of Diamonds'],
       target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Hand' },
-    { id: 'nertz', name: 'Nertz', img: 'assets/games/nertz.svg', icon: 'N',
+    { id: 'nertz', name: 'Nertz', img: 'assets/games/nertz.svg', icon: 'N', minPlayers: 2,
       versions: ['Standard (to 100)', 'Long game (to 150)', 'Short game (to 50)'],
       target: (v) => (/150/.test(v || '') ? 150 : /50\b/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'rummikub', name: 'Rummikub', img: 'assets/games/rummikub.svg', art: 'assets/games/rummikub.svg', icon: '▦', low: true, minPlayers: 2, maxPlayers: 6,
@@ -622,7 +622,19 @@
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
     v21RenderSetupAlert();
+    v21RenderSoloHint();
     v21FitSetupSpacer();
+  }
+  function v21RenderSoloHint() {
+    const el = byId('v62-solo-hint'); if (!el) return;
+    const g = gameById(selectedGame);
+    const onSetup = v21Step === 'setup';
+    const n = onSetup ? setupParticipants().length : 0;
+    const hard = onSetup ? v21SetupAlertText() : 'blocked';
+    const api = global.TallyItV62;
+    const msg = (!hard && api && typeof api.hintText === 'function') ? api.hintText(g, n) : '';
+    el.textContent = msg;
+    el.hidden = !msg;
   }
   function v21WingspanNectarOn() {
     if (selectedGame !== 'wingspan') return false;
@@ -753,6 +765,9 @@
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
     }
+    const soloConfirm = global.TallyItV62 && typeof global.TallyItV62.confirmText === 'function'
+      ? global.TallyItV62.confirmText(gameById(selectedGame), chosen.length) : '';
+    if (soloConfirm && typeof global.confirm === 'function' && !global.confirm(soloConfirm)) return null;
     if (currentGame) {
       // v21: starting another game never replaces the open one; it stays in In Progress
       const S = SESS();

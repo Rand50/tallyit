@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v61-ux-polish-2026-12-21'
+BUILD = 'v62-beginner-polish-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -16,7 +16,26 @@ def check_scope(css, scope):
                     if not part.strip().startswith(scope): raise SystemExit('unscoped: ' + part)
             depth += 1
         else: depth -= 1
-check_scope(catan_css, 'body.theme-catan')
+def check_catan_scope(css):
+    # Phone-only tightening lives in one @media. Every selector inside it stays on body.theme-catan.
+    depth = 0
+    media = False
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel == '@media (max-width: 699px)':
+                media = True
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-catan'): raise SystemExit('unscoped: ' + part)
+            elif media and depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-catan'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+            if depth == 0: media = False
+check_catan_scope(catan_css)
 check_scope(flip7_css, 'body.theme-flip7')
 carc_css = re.sub(r'/\*.*?\*/', '', (V/'carcassonne.css').read_text(), flags=re.S)
 check_scope(carc_css, 'body.theme-carcassonne')
@@ -530,7 +549,7 @@ html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).repl
            .replace('__SOCIAL_AUTH__', (V/'social_auth.js').read_text()) \
            .replace('__SOCIAL_UI__', (V/'social_ui.js').read_text()) \
            .replace('__DICE_CSS__', dice_css).replace('__DICE_TRIGGER__', dice_trigger).replace('__DICE_MODAL__', dice_modal) \
-           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'engine.js').read_text()) \
+           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'engine.js').read_text()) \
            .replace('__V20_CSS__', v20_css).replace('__V20_REQ_TRIGGER__', v20['REQUEST_GAME_TRIGGER']).replace('__V20_VAR_BAR__', v20['VARIATION_BAR']) \
            .replace('__V20_ADMIN_TRIGGER__', v20['ADMIN_TRIGGER']).replace('__V20_FS_TRIGGER__', v20['FULLSCREEN_TRIGGER']).replace('__V20_ADMIN_SCREEN__', v20['ADMIN_SCREEN']) \
            .replace('__V20_REQ_MODAL__', v20['REQUEST_GAME_MODAL']).replace('__V20_VAR_MODAL__', v20['VARIATIONS_MODAL']).replace('__V20_IOS_POPOVER__', v20['IOS_FULLSCREEN_POPOVER']) \
@@ -789,7 +808,7 @@ for _id in ['gen-undo', 'f7-undo', 'cc-undo', 'btn-undo', 'nz-undo', 'rk-undo', 
 (D/'game_tracker.html').write_text(html)
 print('v28 sweep ok', len(html))
 # ---- v29 account deletion: Backend's adapter (window.TallyItAccount) + UI (option A sheet, goodbye view) ----
-# Markup lives in shell.html (#ad-modal, #ad-bye, #ad-entry-menu) and friends_qr_markup.html (#ad-entry-profile).
+# Markup lives in shell.html (#ad-modal, #ad-bye, #ad-entry-menu). Delete account is only in the header menu.
 _ad_css = (V/'account_deletion.css').read_text()
 _ad_api = (V/'account_deletion.js').read_text(); assert 'global.TallyItAccount' in _ad_api
 _ad_ui = (V/'account_deletion_ui.js').read_text(); assert 'global.TallyItAccountUI' in _ad_ui
@@ -799,7 +818,8 @@ _ad_css_nc = re.sub(r'/\*.*?\*/', '', _ad_css, flags=re.S)
 if re.search(r'theme-|backdrop-filter|blur\(', _ad_css_nc): raise SystemExit('account_deletion.css must stay neutral: no theme-*, no blur')
 html = (D/'game_tracker.html').read_text()
 assert html.count('</head>') == 1 and html.rstrip().endswith('</html>')  # the v27 Catan markup comment mentions </body>, so the last one is the real tag
-assert 'id="ad-modal"' in html and 'id="ad-entry-profile"' in html and 'id="ad-entry-menu"' in html and 'id="ad-bye"' in html
+assert 'id="ad-modal"' in html and 'id="ad-entry-menu"' in html and 'id="ad-bye"' in html
+assert 'ad-entry-profile' not in html
 if 'id="account-deletion-css"' not in html:
     _ad_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ad_css)
     _ad_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ad_css_out)

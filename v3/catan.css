@@ -149,3 +149,34 @@ body.theme-catan #catan-board .cg-row[data-color="purple"] .cg-name { color: #4b
 
 /* v24.2 device pass: centered tab cluster on wide screens, keeps the 6px phone gutter */
 body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 320px)); padding-right: max(6px, calc(50% - 320px)); }
+
+/* v62 phone: tighter header, dice row, VP card, and category rows so 3–4 scores clear the dock.
+   iPad (820) and desktop stay on the rules above. Category rows and player rows stay 44px taps. */
+@media (max-width: 699px) {
+  body.theme-catan #catan-board { padding: calc(4px + var(--tt-sat-c)) 0 8px; }
+  body.theme-catan #catan-board .cg-frame { margin: 0 0 4px; padding: 3px; }
+  body.theme-catan #catan-board .cg-header-card { padding: 4px 10px 3px; }
+  body.theme-catan #catan-board .cg-title { font-size: 28px; line-height: 1.02; }
+  body.theme-catan #catan-board .cg-divider { margin: 2px auto; }
+  body.theme-catan #catan-board .cg-sub { font-size: 0.68rem; letter-spacing: 1.2px; }
+  body.theme-catan #catan-dice-slot.has-dice,
+  body.theme-catan #catan-dice-slot.v27-cb-has-board { margin: 0 auto 4px; gap: 8px; }
+  body.theme-catan .dice-open-btn { min-height: 44px; padding: 0 0.7rem; }
+  body.theme-catan #catan-board .cg-board { padding-top: 0; }
+  body.theme-catan #catan-board .cg-ribbon { height: 22px; margin: 0 -2px 1px; }
+  body.theme-catan #catan-board .cg-ribbon span { font-size: 0.92rem; letter-spacing: 1.2px; }
+  body.theme-catan #catan-board .cg-leader-card { padding: 0 8px; }
+  body.theme-catan #catan-board .cg-row { min-height: 44px; padding: 0 2px; column-gap: 6px; }
+  body.theme-catan #catan-board .cg-shield { width: 34px; height: 36px; }
+  body.theme-catan #catan-board .cg-name { font-size: 1.05rem; }
+  body.theme-catan #catan-board .cg-vp { font-size: 32px; }
+  body.theme-catan #catan-board .cg-adjust-card { padding: 2px 8px 1px; }
+  body.theme-catan #catan-board .cg-adjust-title { font-size: 0.72rem; letter-spacing: 1px; }
+  body.theme-catan #catan-board .cg-adjust-row { margin: 0; gap: 10px; }
+  body.theme-catan #catan-board .cg-adj-val { font-size: 1.8rem; }
+  body.theme-catan #catan-board .cg-selected { font-size: 0.72rem; }
+  body.theme-catan #catan-board .cg-actions { padding: 2px 3px 0; }
+  body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 3px; }
+  body.theme-catan #catan-board .cg-act-ic { height: 40px; }
+  body.theme-catan #catan-board .cg-act-title { font-size: 18px; }
+}
