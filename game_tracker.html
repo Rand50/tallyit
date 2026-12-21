@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v53-catan-stats-board-2026-12-21">
+<meta name="score-tracker-build" content="v55-catan-stats-board-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -14771,6 +14771,7 @@ body.theme-catan .v26-hist-bar, body.theme-catan .v26-hist-foot { color: #f0cf7a
 body.theme-catan .v26-hist-bar .v26-hist-iconbtn { background: rgba(240, 207, 122, 0.08); border-color: rgba(240, 207, 122, 0.25); color: #f0cf7a; }
 body.theme-catan .v26-hist-foot .v26-hist-btn-ghost { color: #f0cf7a; border-color: rgba(240, 207, 122, 0.3); }
 body.theme-catan .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h, body.theme-catan .v26-hist-col > .v26-hist-legend, body.theme-catan .v26-hist-ro { color: #f0cf7a; }
+body.theme-catan .v26-hist-col .gf-hist-h { color: #f0cf7a; }
 body.theme-catan .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h .v26-hist-hint { color: #d8bd85; }
 
 body.theme-ohhell .v26-hist-sheet {
@@ -15904,15 +15905,15 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc { color: var(--ls-acc-ink); opacity: 1; }
 .v30-ls .v21-sheet-cancel { min-height: 44px; border-radius: 12px; color: var(--ls-ink); font-family: var(--ls-body-font); }
 
-/* the pair: Log and post (outline) | Log game (filled), two exactly equal halves, then one hint line */
+/* the pair: Share with friends (outline) | Players only (filled), two exactly equal halves, then one hint line */
 .v30-ls .v21-sheet-actions { gap: 8px; }
 .v30-pair { display: contents; }
 .v30-post, .v30-hint { display: none; }
 .v30-ls.v30-can-post .v30-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .v30-ls.v30-can-post .v30-post { display: inline-flex; }
 .v30-ls.v30-can-post .v30-hint { display: block; }
-.v30-ls.v30-can-post .v30-pair > button { height: 52px; min-width: 0; min-height: 52px; width: auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font: 600 16px/1.2 var(--ls-body-font); padding: 0 12px; box-sizing: border-box; cursor: pointer; margin: 0; }
+.v30-ls.v30-can-post .v30-pair > button { height: 52px; min-width: 0; min-height: 52px; width: auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 600 14px/1.2 var(--ls-body-font); padding: 0 8px; box-sizing: border-box; cursor: pointer; margin: 0; text-align: center; white-space: normal; }
 .v30-pair > button svg { width: 18px; height: 18px; flex: none; }
 .v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-copy { display: contents; }
 .v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-title { font: inherit; }
@@ -15921,7 +15922,7 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-post svg { color: var(--ls-acc); }
 .v30-post[aria-busy="true"] { color: var(--ls-muted); }
 .v30-ls #btn-v21-end-save:disabled { opacity: .55; cursor: default; }
-.v30-hint { margin: 0; font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v30-hint { margin: 0; font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); white-space: normal; }
 
 /* ---------- History detail: Note + Friends sections (use the --v26-* tokens the detail already has) ---------- */
 .v30-sec { margin-top: 12px; }
@@ -17017,6 +17018,26 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 #btn-menu-edit-name { min-height: 44px; }
 
 </style>
+<style id="v42-sharing-css">
+/* TallyIt v42 - per-player sharing. Compact pill, 44px tap, monochrome icons, no blur, no emoji. */
+.v42-share { margin-top: 10px; display: grid; gap: 4px; min-width: 0; }
+.v42-sec { margin-top: 12px; }
+.v42-pill {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px;
+  min-width: 44px; min-height: 44px; width: 100%; margin: 0; padding: 0 12px;
+  border-radius: 12px; border: 1px solid var(--v27-cb, var(--v26-border, rgba(255,255,255,.18)));
+  background: var(--v27-cs2, var(--v26-surface, #1a1d24)); color: var(--v27-ct, var(--v26-text, #f1f5f9));
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer;
+}
+.v42-pill span { flex: 1 1 auto; min-width: 0; text-align: left; }
+.v42-pill b { font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.v42-pill.is-on { box-shadow: inset 0 0 0 1px var(--v27-ct, var(--v26-text, #f1f5f9)); }
+.v42-ic { width: 18px; height: 18px; flex: none; }
+.v42-hint { margin: 0; font-size: 12px; line-height: 1.35; color: var(--v27-cm, var(--v26-muted, #94a3b8)); }
+.v42-pill[aria-busy="true"] { opacity: .55; cursor: default; }
+
+</style>
 <style id="v53-catan-logged-css">
 /* v53 logged Catan roll stats + generated board. Neutral; no blur, no emoji. */
 .v53-cl-card { margin: 10px 0 0; min-width: 0; max-width: 100%; }
@@ -17060,7 +17081,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v53-catan-stats-board-2026-12-21 -->
+<!-- Build: v55-catan-stats-board-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -17184,7 +17205,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v53-catan-stats-board-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v55-catan-stats-board-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -19111,17 +19132,17 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
     <div class="v20-kpi-card is-accent">
       <div class="v20-kpi-label">All-Time Games</div>
       <div id="kpi-games-total" class="v20-kpi-val">—</div>
-      <div class="v20-kpi-foot">Games started</div>
+      <div class="v20-kpi-foot">Games logged</div>
     </div>
     <div class="v20-kpi-card">
       <div class="v20-kpi-label">Last 7 Days</div>
       <div id="kpi-games-7d" class="v20-kpi-val">—</div>
-      <div class="v20-kpi-foot">Weekly velocity</div>
+      <div class="v20-kpi-foot">Logged this week</div>
     </div>
     <div class="v20-kpi-card">
       <div class="v20-kpi-label">Last 30 Days</div>
       <div id="kpi-games-30d" class="v20-kpi-val">—</div>
-      <div class="v20-kpi-foot">Monthly plays</div>
+      <div class="v20-kpi-foot">Logged this month</div>
     </div>
     <div class="v20-kpi-card">
       <div class="v20-kpi-label">Registered Users</div>
@@ -39123,6 +39144,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const REQUEST_STATUSES = ['new', 'reviewing', 'planned', 'built', 'declined'];
   const LS_REQUESTS = 'gst_v20_game_requests';
   const LS_PLAYS = 'gst_v20_play_events';
+  const LS_CACHE = 'gst_cache';
   const POPULARITY_TTL_MS = 60 * 1000;
   const MIGRATION_RETRY_MS = 30 * 1000;
 
@@ -39251,8 +39273,65 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return { ok: true, rows, byGame: groupPopularityRows(rows), isFallback: true };
   }
 
+  function loggedGameKey(g) {
+    return String((g && (g.type || g.game_type || g.game_key)) || 'other').trim().toLowerCase() || 'other';
+  }
+  function loggedVariationKey(g) {
+    const meta = g && g.meta && typeof g.meta === 'object' ? g.meta : {};
+    const raw = (g && (g.v22VariationKey || g.variation_key || g.variationKey || meta.variation_key || meta.variationKey)) || '';
+    const vk = String(raw).trim();
+    return vk || 'standard';
+  }
+  function loggedPlayerCount(g) {
+    if (g && Array.isArray(g.players) && g.players.length) return g.players.length;
+    if (g && Array.isArray(g.participants) && g.participants.length) return g.participants.length;
+    const n = Number(g && (g.player_count || g.playerCount));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function loggedPlayedAt(g) {
+    return (g && (g.endTime || g.ended_at || g.created_at || g.startTime)) || null;
+  }
+  function isLoggedGame(g) {
+    return !!(g && loggedPlayedAt(g) && (g.type || g.game_type || g.game_key));
+  }
+  function readLoggedGames() {
+    const out = [];
+    const seen = new Set();
+    const add = (arr) => {
+      (arr || []).forEach((g) => {
+        if (!isLoggedGame(g)) return;
+        const k = String(g.id || g.client_game_id || g.endTime || '');
+        if (k && seen.has(k)) return;
+        if (k) seen.add(k);
+        out.push(g);
+      });
+    };
+    try {
+      if (global.ScoreTracker && typeof global.ScoreTracker.getState === 'function') {
+        const st = global.ScoreTracker.getState();
+        if (st && Array.isArray(st.history)) add(st.history);
+      }
+    } catch (_) {}
+    const cache = readLocal(LS_CACHE, null);
+    add(cache && Array.isArray(cache.history) ? cache.history : []);
+    return out;
+  }
+  function loggedPlayRow(g) {
+    const ts = loggedPlayedAt(g);
+    return {
+      id: g.id || g.client_game_id || null,
+      game_key: loggedGameKey(g),
+      variation_key: loggedVariationKey(g),
+      player_count: loggedPlayerCount(g),
+      user_id: g.created_by || g.createdBy || null,
+      user_name: g.created_by_name || g.createdByName || g.sharedByName || null,
+      user_email: null,
+      created_at: ts
+    };
+  }
+
   function buildLocalAdminStats() {
-    const events = readLocal(LS_PLAYS, []);
+    const games = readLoggedGames();
     const requests = readLocal(LS_REQUESTS, []);
     const now = Date.now();
     const d7 = now - 7 * 86400000;
@@ -39264,16 +39343,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const varMap = new Map();
     const dayCounts = new Map();
 
-    events.forEach((ev) => {
-      const ts = Date.parse(ev.created_at || '') || now;
+    games.forEach((g) => {
+      const ts = Date.parse(loggedPlayedAt(g) || '') || now;
       const in7 = ts >= d7;
       const in30 = ts >= d30;
       if (in7) plays7d++;
       if (in30) plays30d++;
 
-      const gk = String(ev.game_key || 'other').toLowerCase();
-      const vk = String(ev.variation_key || 'standard');
-      const pc = Number(ev.player_count || 2);
+      const gk = loggedGameKey(g);
+      const vk = loggedVariationKey(g);
+      const pc = loggedPlayerCount(g);
 
       const gm = gameMap.get(gk) || { game_key: gk, play_count: 0, plays_7d: 0, plays_30d: 0, _players: 0 };
       gm.play_count++;
@@ -39314,12 +39393,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return {
       generated_at: new Date().toISOString(),
       totals: {
-        total_plays: events.length,
+        total_plays: games.length,
         plays_7d: plays7d,
         plays_30d: plays30d,
-        shared_games_total: 0,
-        shared_games_7d: 0,
-        shared_games_30d: 0,
+        shared_games_total: games.length,
+        shared_games_7d: plays7d,
+        shared_games_30d: plays30d,
         users_total: 1,
         users_7d: 0,
         users_30d: 0,
@@ -39334,6 +39413,121 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       daily_plays_30d,
       recent_game_requests: requests.slice(0, 50)
     };
+  }
+
+  function pageLocal(rows, args) {
+    const a = args || {};
+    const limit = Math.min(Math.max(Math.floor(Number(a.p_limit) || 50), 1), 200);
+    const offset = Math.max(Math.floor(Number(a.p_offset) || 0), 0);
+    const sort = String(a.p_sort || '').toLowerCase();
+    const dir = String(a.p_dir || 'desc').toLowerCase() === 'asc' ? 1 : -1;
+    const search = String(a.p_search || '').trim().toLowerCase();
+    let out = rows.slice();
+    if (search) {
+      out = out.filter((r) => JSON.stringify(r).toLowerCase().includes(search));
+    }
+    if (sort) {
+      out.sort((x, y) => {
+        const av = x[sort], bv = y[sort];
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        return String(av).localeCompare(String(bv)) * dir;
+      });
+    }
+    const total = out.length;
+    const sliced = out.slice(offset, offset + limit);
+    return { ok: true, rows: sliced, total, limit, offset, has_more: offset + sliced.length < total };
+  }
+
+  function localAdminList(name, args) {
+    const a = Object.assign({}, args || {});
+    const games = readLoggedGames();
+    const now = Date.now();
+    const windowMs = a.p_window === '7d' ? 7 * 86400000 : a.p_window === '30d' ? 30 * 86400000 : null;
+    const inWindow = (g) => {
+      if (!windowMs) return true;
+      const ts = Date.parse(loggedPlayedAt(g) || '') || 0;
+      return ts >= now - windowMs;
+    };
+    if (name === 'admin_list_plays') {
+      let rows = games.filter(inWindow).map(loggedPlayRow);
+      if (a.p_game_key) rows = rows.filter((r) => r.game_key === String(a.p_game_key).toLowerCase());
+      if (a.p_variation_key) rows = rows.filter((r) => r.variation_key === String(a.p_variation_key));
+      if (a.p_date) rows = rows.filter((r) => String(r.created_at || '').slice(0, 10) === String(a.p_date));
+      if (!a.p_sort) { a.p_sort = 'created_at'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_game_breakdown') {
+      const map = new Map();
+      games.forEach((g) => {
+        const gk = loggedGameKey(g);
+        const ts = Date.parse(loggedPlayedAt(g) || '') || now;
+        const row = map.get(gk) || { game_key: gk, play_count: 0, plays_7d: 0, plays_30d: 0, avg_players: 0, unique_players: 0, first_played_at: null, last_played_at: null, _players: 0, _users: new Set() };
+        row.play_count++;
+        if (ts >= now - 7 * 86400000) row.plays_7d++;
+        if (ts >= now - 30 * 86400000) row.plays_30d++;
+        row._players += loggedPlayerCount(g);
+        if (g.created_by || g.createdBy) row._users.add(g.created_by || g.createdBy);
+        const iso = loggedPlayedAt(g);
+        if (!row.first_played_at || iso < row.first_played_at) row.first_played_at = iso;
+        if (!row.last_played_at || iso > row.last_played_at) row.last_played_at = iso;
+        map.set(gk, row);
+      });
+      const rows = [...map.values()].map((r) => ({
+        game_key: r.game_key, play_count: r.play_count, plays_7d: r.plays_7d, plays_30d: r.plays_30d,
+        avg_players: r.play_count ? Math.round((r._players / r.play_count) * 10) / 10 : 0,
+        unique_players: r._users.size, first_played_at: r.first_played_at, last_played_at: r.last_played_at
+      }));
+      if (!a.p_sort) { a.p_sort = 'play_count'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_variation_breakdown') {
+      const map = new Map();
+      games.forEach((g) => {
+        const gk = loggedGameKey(g);
+        if (a.p_game_key && gk !== String(a.p_game_key).toLowerCase()) return;
+        const vk = loggedVariationKey(g);
+        const key = gk + '||' + vk;
+        const ts = Date.parse(loggedPlayedAt(g) || '') || now;
+        const row = map.get(key) || { game_key: gk, variation_key: vk, play_count: 0, plays_7d: 0, plays_30d: 0, avg_players: 0, last_played_at: null, _players: 0 };
+        row.play_count++;
+        if (ts >= now - 7 * 86400000) row.plays_7d++;
+        if (ts >= now - 30 * 86400000) row.plays_30d++;
+        row._players += loggedPlayerCount(g);
+        const iso = loggedPlayedAt(g);
+        if (!row.last_played_at || iso > row.last_played_at) row.last_played_at = iso;
+        map.set(key, row);
+      });
+      const rows = [...map.values()].map((r) => ({
+        game_key: r.game_key, variation_key: r.variation_key, play_count: r.play_count, plays_7d: r.plays_7d, plays_30d: r.plays_30d,
+        avg_players: r.play_count ? Math.round((r._players / r.play_count) * 10) / 10 : 0, last_played_at: r.last_played_at
+      }));
+      if (!a.p_sort) { a.p_sort = 'play_count'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_daily_plays') {
+      const days = Math.min(Math.max(Math.floor(Number(a.p_days) || 30), 1), 365);
+      const counts = new Map();
+      const users = new Map();
+      games.forEach((g) => {
+        const ts = Date.parse(loggedPlayedAt(g) || '');
+        if (!ts) return;
+        const day = new Date(ts).toISOString().slice(0, 10);
+        counts.set(day, (counts.get(day) || 0) + 1);
+        if (!users.has(day)) users.set(day, new Set());
+        if (g.created_by || g.createdBy) users.get(day).add(g.created_by || g.createdBy);
+      });
+      const rows = [];
+      for (let i = days - 1; i >= 0; i--) {
+        const dayStr = new Date(now - i * 86400000).toISOString().slice(0, 10);
+        rows.push({ date: dayStr, play_count: counts.get(dayStr) || 0, unique_players: users.has(dayStr) ? users.get(dayStr).size : 0 });
+      }
+      if (!a.p_sort) { a.p_sort = 'date'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    return null;
   }
 
   // ---------------------------------------------------------------------------
@@ -39651,7 +39845,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     getAdminStats,
     updateGameRequestStatus,
     clearCache,
-    isMigrationReady: () => migrationReady
+    isMigrationReady: () => migrationReady,
+    localAdminList,
+    readLoggedGames
   };
 })(window);
 
@@ -43720,17 +43916,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function localPlayList(name, args) {
+    const be = global.TallyItBackend;
+    if (!be || typeof be.localAdminList !== 'function') return null;
+    if (!/^admin_list_(plays|game_breakdown|variation_breakdown|daily_plays)$/.test(name)) return null;
+    try { return be.localAdminList(name, args || {}); } catch (_) { return null; }
+  }
+
   async function callList(name, args) {
     const r = await callRpc(name, args);
-    if (!r || r.ok !== true) return r && r.ok === false ? r : { ok: false, error: 'Unexpected reply.' };
-    return {
-      ok: true,
-      rows: Array.isArray(r.rows) ? r.rows : [],
-      total: Number(r.total) || 0,
-      limit: Number(r.limit) || (args && args.p_limit) || DEFAULT_LIMIT,
-      offset: Number(r.offset) || 0,
-      has_more: r.has_more === true
-    };
+    if (r && r.ok === true) {
+      return {
+        ok: true,
+        rows: Array.isArray(r.rows) ? r.rows : [],
+        total: Number(r.total) || 0,
+        limit: Number(r.limit) || (args && args.p_limit) || DEFAULT_LIMIT,
+        offset: Number(r.offset) || 0,
+        has_more: r.has_more === true
+      };
+    }
+    if (r && r.unavailable) {
+      const local = localPlayList(name, args);
+      if (local && local.ok) return local;
+    }
+    return r && r.ok === false ? r : { ok: false, error: 'Unexpected reply.' };
   }
 
   // ---------------------------------------------------------------- list helpers
@@ -50883,9 +51092,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 </script>
 <script id="v30-notes">
 /* TallyIt v30 - game notes + posting (UI, Layout C3). window.TallyItV30
-   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Log and post" beside "Log game".
-     TallyLogSheet.logGame({ posted: true }) logs and posts; logGame() logs privately (the default).
-   - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Post / Unpost).
+   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Share with friends" beside "Players only".
+     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only (the default).
+   - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Share with friends / Players only).
      Friends and other players read only ("By <recorder>").
    - History list: muted people mark on posted games, then a camera or note mark, with screen-reader text.
    - Friends: a friend row opens that friend's posted games (F1), pages of 10, read-only detail.
@@ -50963,7 +51172,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function marksAria(m) {
     const a = [];
-    if (m.includes('posted')) a.push('Posted to friends.');
+    if (m.includes('posted')) a.push('Shared with friends.');
     if (m.includes('photo')) a.push('Has a photo' + (m.includes('note') ? ' and note.' : '.'));
     else if (m.includes('note')) a.push('Has a note.');
     return a.join(' ');
@@ -51011,7 +51220,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     check: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/>',
     chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>'
   };
-  const HINT = 'Posted: friends see date, players, scores, note and photo.';
+  const HINT = 'Share with friends: friends see date, players, scores, note and photo. Players only stays in History.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
   const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
@@ -51242,7 +51451,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       head.insertAdjacentHTML('afterend', fieldsHtml('log'));
       LOG = Fields($('[data-v30-fields="log"]', m));
       const pair = doc.createElement('div'); pair.className = 'v30-pair';
-      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Log and post</span></button>';
+      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Share with friends</span></button>';
       acts.insertBefore(pair, save); pair.appendChild(save);
       pair.insertAdjacentHTML('afterend', '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>');
       doc.getElementById('btn-v30-log-post').addEventListener('click', logAndPost);
@@ -51256,14 +51465,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (live) ensureLog();
     m.classList.toggle('v30-ls', live); m.classList.toggle('v30-can-post', live);
     const f = $('[data-v30-fields="log"]', m); if (f) f.hidden = !live;
+    const save = doc.getElementById('btn-v21-end-save');
+    const title = save && $('.v21-sheet-btn-title', save);
+    if (title) title.textContent = live ? 'Players only' : 'Log game';
     if (!live) { const p = $('.v30-pair', m); if (p) p.style.display = ''; }
   }
   function onLogOpen() {
     check(); syncLogSheet();
     if (!on() || !LOG) return;
     const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
-    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Log and post'; }
-    if (save) save.disabled = false;
+    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Share with friends'; }
+    if (save) {
+      save.disabled = false;
+      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Players only';
+    }
     LOG.reset({ game: gk(curGame()) });
   }
   function beforeLog(opts) {
@@ -51275,7 +51490,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function logAndPost() {
     const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
     if (LOG && LOG.busy()) return;
-    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); $('span', b).textContent = 'Posting\u2026'; }
+    if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); $('span', b).textContent = 'Sharing\u2026'; }
     if (save) save.disabled = true;
     beforeLog({ posted: true });
     const H = global.TallyItV28Hooks, L = global.TallyLogSheet;
@@ -51440,14 +51655,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const fail = !posted ? failedFor(sid, d.localId) : null;
       const sub = root.__v30Err ? 'Couldn\u2019t update. Try again.' : fail ? POST_FAILED : posted ? POSTED_SUB : PRIVATE_SUB;
       const vis = doc.createElement('section'); vis.className = 'v26-hist-sec v30-sec v30-vis'; vis.setAttribute('data-v30', 'vis'); vis.setAttribute('aria-label', 'Friends');
-      vis.innerHTML = '<div class="v26-hist-sec-h"><h3>Friends</h3></div><div class="v30-vcard"><div class="v30-vtxt" id="v30-vt"><b>' + (posted ? 'Posted to friends' : 'Private') + '</b><span>' + esc(sub) + '</span></div>' +
-        '<button type="button" class="v30-vbtn" data-v30-act="' + (posted ? 'unpost' : 'post') + '" aria-describedby="v30-vt"' + (root.__v30Busy ? ' disabled aria-busy="true"' : '') + '>' + (posted ? 'Unpost' : ic(P.people) + 'Post to friends') + '</button></div>';
+      vis.innerHTML = '<div class="v26-hist-sec-h"><h3>Friends</h3></div><div class="v30-vcard"><div class="v30-vtxt" id="v30-vt"><b>' + (posted ? 'Share with friends' : 'Players only') + '</b><span>' + esc(sub) + '</span></div>' +
+        '<button type="button" class="v30-vbtn" data-v30-act="' + (posted ? 'unpost' : 'post') + '" aria-describedby="v30-vt"' + (root.__v30Busy ? ' disabled aria-busy="true"' : '') + '>' + (posted ? 'Players only' : ic(P.people) + 'Share with friends') + '</button></div>';
       anchor.after(vis);
       if (fail) { fail.seen = true; pend.put(fail.localId, fail); syncStatus(); }
       const nf = failedFor(sid, d.localId, 'noteFail'); // the recorder has seen this game: drop the note-failure line
       if (nf && !nf.noteSeen) { nf.noteSeen = true; pend.put(nf.localId, nf); syncStatus(); }
     }
     try { const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateDetail === 'function') X.decorateDetail(root, d); } catch (_) {}
+    try { const S = global.TallyItV42Sharing; if (S && typeof S.decorateDetail === 'function') S.decorateDetail(root, d); } catch (_) {}
   }
   function redecorateDetail() { const D = DET(), st = D && D._state && D._state(); if (lastDet && st && st.mode === 'view' && st.data && lastDet.root.isConnected && !lastDet.root.hidden) decorateDetail(lastDet.root, st.data); }
   async function togglePosted(root, want) {
@@ -51611,7 +51827,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!s.games.length) {
       if (s.busy) { body.innerHTML = '<p class="v30-fs-quiet" role="status">Loading games\u2026</p>'; return; }
       if (s.err) { body.innerHTML = '<div class="v30-fs-empty" role="status"><b>Couldn\u2019t load ' + esc(s.name) + '\u2019s games.</b><span>Check your connection and try again.</span><button type="button" class="v30-fs-more" data-v30-more="1">Try again</button></div>'; return; }
-      body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Log and post.</span></div>'; return;
+      body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Share with friends.</span></div>'; return;
     }
     const keep = doc.activeElement && body.contains(doc.activeElement) ? doc.activeElement.getAttribute('data-game-id') || (doc.activeElement.hasAttribute('data-v30-more') ? 'more' : '') : '';
     let cards = '';
@@ -51980,6 +52196,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
+    const Sh = global.TallyItV42Sharing; if (Sh && typeof Sh.decorateFeed === 'function') { try { Sh.decorateFeed(list, games); } catch (_) {} }
     const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
     $$('img.v30-fd-th[data-path]', list).forEach(armThumb);
   }
@@ -52000,8 +52217,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (loading || (F.st === 'idle' && !F.at && !F.err && m === 'live')) h += '<div class="soc-state-banner is-loading" role="status" aria-live="polite"><span>Loading posted games\u2026</span></div><div class="v30-fd-cards" aria-busy="true">' + skel(3) + '</div>';
       else if (F.err) h += '<div class="soc-state-banner is-error" role="alert"><span>Could not load posted games. Check your connection.</span><button type="button" class="soc-state-retry" data-fd="retry">Retry</button></div>';
       else if (off) h += '<div class="soc-state-banner is-offline" role="status"><span><svg class="v30-fd-ic" ' + S + '>' + P.off + '</svg>You\u2019re offline. Posted games show when you reconnect.</span></div>';
-      else if (noFriends) h += '<div class="v30-fd-empty"><h3>Posted games show up here</h3><p>Add a friend, or pick Log and post on a game of your own, and it appears in this list.</p><button type="button" class="v30-fd-act" data-fd="add">Add a friend</button></div>';
-      else h += '<div class="v30-fd-empty"><h3>No posted games yet</h3><p>When you or a friend pick Log and post, the game shows up here, newest first.</p><button type="button" class="v30-fd-act quiet" data-fd="start">Start a game</button></div>';
+      else if (noFriends) h += '<div class="v30-fd-empty"><h3>Posted games show up here</h3><p>Add a friend, or pick Share with friends on a game of your own, and it appears in this list.</p><button type="button" class="v30-fd-act" data-fd="add">Add a friend</button></div>';
+      else h += '<div class="v30-fd-empty"><h3>No posted games yet</h3><p>When you or a friend pick Share with friends, the game shows up here, newest first.</p><button type="button" class="v30-fd-act quiet" data-fd="start">Start a game</button></div>';
     } else {
       if (off) h += '<div class="soc-state-banner is-offline" role="status"><span><svg class="v30-fd-ic" ' + S + '>' + P.off + '</svg>You\u2019re offline. Showing the games from ' + esc(at) + '.</span></div>';
       else if (F.err) h += '<div class="soc-state-banner is-error" role="alert"><span>Could not load posted games. Check your connection.</span><button type="button" class="soc-state-retry" data-fd="retry">Retry</button></div>';
@@ -52053,7 +52270,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       else if (k === 'start') { if (global.showView) global.showView('new'); }
       return;
     }
-    if (e.target.closest && e.target.closest('[data-v40]')) return;
+    if (e.target.closest && (e.target.closest('[data-v40]') || e.target.closest('[data-v42]'))) return;
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {
@@ -54685,6 +54902,237 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentName: currentName
   };
 })(window);
+
+</script>
+<script id="v42-sharing">
+/* TallyIt v42 - per-player game sharing. window.TallyItV42Sharing
+   Creator posting stays games.is_posted (Share with friends / Players only).
+   Each linked participant can turn Share with my friends ON or OFF for one game.
+   Missing RPC (PGRST202 / 42883) hides the participant toggle. */
+(function (global) {
+  'use strict';
+
+  const LOG_POST = 'Share with friends';
+  const LOG_PRIVATE = 'Players only';
+
+  function creatorTitle(posted) { return posted ? 'Share with friends' : 'Players only'; }
+  function creatorAction(posted) { return posted ? 'Players only' : 'Share with friends'; }
+  function shareToggleLabel() { return 'Share with my friends'; }
+  function hiddenHint(shareOn) { return shareOn ? '' : 'Hidden from your friends'; }
+  function liveSeat(s) { return !!(s && s.user_id && !s.deleted_at); }
+  function mySeat(uid, game) {
+    return ((game && game.seats) || []).find((s) => liveSeat(s) && s.user_id === uid) || null;
+  }
+  function playerCanSee(uid, game) {
+    if (!uid || !game) return false;
+    if (game.created_by === uid) return true;
+    return !!mySeat(uid, game);
+  }
+  // Feed membership for a posted game:
+  //   viewer recorded it, OR viewer is a live participant, OR an accepted friend recorded it,
+  //   OR an accepted friend has a live seat with share_with_friends = true.
+  // Players only (is_posted false) never appears in anyone's Feed.
+  function feedVisible(uid, game, isFriend) {
+    if (!uid || !game || game.is_posted !== true) return false;
+    if (game.created_by === uid) return true;
+    if (mySeat(uid, game)) return true;
+    const friend = typeof isFriend === 'function' ? isFriend : () => false;
+    if (game.created_by && friend(uid, game.created_by)) return true;
+    return ((game.seats) || []).some((s) => liveSeat(s) && s.user_id !== uid && s.share_with_friends !== false && friend(uid, s.user_id));
+  }
+  function feedFlags(uid, game) {
+    const seat = mySeat(uid, game);
+    return { is_participant: !!seat, my_share_with_friends: seat ? seat.share_with_friends !== false : true };
+  }
+  function showShareToggle(x) { return !!(x && x.is_participant === true && x.is_posted === true); }
+  function rpcResult(r) {
+    if (!r) return { ok: false, error: 'offline', retry: true };
+    const e = r.error;
+    if (e) {
+      const code = String(e.code || '').toUpperCase(), msg = String(e.message || '').toLowerCase();
+      if (code === 'PGRST202' || code === '42883' || msg.includes('could not find the function')) return { ok: false, unavailable: true };
+      return { ok: false, error: e.message || 'error', retry: true };
+    }
+    const d = r.data;
+    if (d && d.ok === true) return Object.assign({ ok: true }, d);
+    const er = (d && d.error) || 'error';
+    return er === 'not_signed_in' || er === 'invalid_input' || er === 'forbidden' || er === 'not_found'
+      ? { ok: false, error: er, terminal: true, message: d && d.message }
+      : { ok: false, error: er, retry: true, message: d && d.message };
+  }
+
+  const PURE = { LOG_POST, LOG_PRIVATE, creatorTitle, creatorAction, shareToggleLabel, hiddenHint, playerCanSee, feedVisible, feedFlags, showShareToggle, rpcResult };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const $ = (s, r) => (r || doc).querySelector(s);
+  const $$ = (s, r) => Array.prototype.slice.call((r || doc).querySelectorAll(s));
+  const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const IC_PEOPLE = '<svg class="v42-ic" ' + S + '><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2a5 5 0 0 1 5.5 5"/></svg>';
+  const IC_HIDE = '<svg class="v42-ic" ' + S + '><path d="M3 3l18 18"/><path d="M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-4.8"/><path d="M9.9 5.1A10.8 10.8 0 0 1 12 5c5 0 9.3 3.1 11 7-.5 1.2-1.2 2.3-2.1 3.2"/><path d="M6.1 6.1C4.2 7.4 2.7 9.1 2 12c1.7 3.9 6 7 11 7 1.4 0 2.7-.3 3.9-.7"/></svg>';
+
+  let AV = null, probing = null;
+  const STATE = new Map(); // game id -> { is_participant, my_share_with_friends, is_posted }
+
+  const client = () => global.sb || (global.TallyItV30 && TallyItV30._client && TallyItV30._client()) || null;
+  const user = () => {
+    try { const E = global.TallyItV26HistoryEngine; return (E && E.user && E.user()) || null; } catch (_) { return null; }
+  };
+
+  async function rpc(name, args) {
+    const c = client(); if (!c) return { ok: false, error: 'offline', retry: true };
+    try { return rpcResult(await c.rpc(name, args)); } catch (e) { return { ok: false, error: (e && e.message) || 'offline', retry: true }; }
+  }
+  async function probe() {
+    if (AV !== null) return AV;
+    if (probing) return probing;
+    probing = (async () => {
+      const r = await rpc('set_participant_feed_share', { p_game_id: '00000000-0000-0000-0000-000000000000', p_share: true });
+      if (r.unavailable) AV = false;
+      else if (r.ok || r.terminal || r.error === 'not_found' || r.error === 'forbidden' || r.error === 'invalid_input') AV = true;
+      probing = null;
+      return AV;
+    })();
+    return probing;
+  }
+
+  function remember(id, patch) {
+    const k = String(id || ''); if (!k) return;
+    STATE.set(k, Object.assign({}, STATE.get(k) || {}, patch));
+  }
+  function fromFeedItem(x) {
+    if (!x) return null;
+    const id = String(x.game_id || x.id || '');
+    if (!id) return null;
+    const part = x.is_participant === true || x.i_played === true;
+    const share = x.my_share_with_friends !== false;
+    remember(id, { is_participant: part, my_share_with_friends: share, is_posted: x.is_posted !== false });
+    return STATE.get(id);
+  }
+
+  async function loadSeat(sid) {
+    const u = user(); const c = client(); if (!u || !c || !sid) return null;
+    try {
+      const { data, error } = await c.from('game_participants').select('user_id,share_with_friends,deleted_at').eq('game_id', sid).eq('user_id', u.id).maybeSingle();
+      if (error) {
+        const msg = String(error.message || '').toLowerCase();
+        if (error.code === 'PGRST204' || error.code === '42703' || msg.includes('share_with_friends')) { AV = false; return null; }
+        return STATE.get(String(sid)) || null;
+      }
+      if (!data || data.deleted_at) { remember(sid, { is_participant: false, my_share_with_friends: true }); return STATE.get(String(sid)); }
+      remember(sid, { is_participant: true, my_share_with_friends: data.share_with_friends !== false });
+      return STATE.get(String(sid));
+    } catch (_) { return STATE.get(String(sid)) || null; }
+  }
+
+  function pillHtml(id, st, posted) {
+    const on = st.my_share_with_friends !== false;
+    const hint = hiddenHint(on);
+    return '<div class="v42-share" data-v42="1" data-game-id="' + esc(id) + '">' +
+      '<button type="button" class="v42-pill' + (on ? ' is-on' : '') + '" data-v42="1" data-v42-act="toggle" data-game-id="' + esc(id) + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="Share with my friends">' +
+      (on ? IC_PEOPLE : IC_HIDE) + '<span>Share with my friends</span><b>' + (on ? 'On' : 'Off') + '</b></button>' +
+      (hint ? '<p class="v42-hint">' + esc(hint) + '</p>' : '') +
+      (posted ? '' : '') +
+      '</div>';
+  }
+
+  function paint(host, id, st, posted) {
+    if (!host || !st || !showShareToggle({ is_participant: st.is_participant, is_posted: posted })) {
+      if (host) $$('[data-v42]', host).forEach((n) => n.remove());
+      return;
+    }
+    $$('[data-v42]', host).forEach((n) => n.remove());
+    host.insertAdjacentHTML('beforeend', pillHtml(id, st, posted));
+  }
+
+  async function decorateFeed(list, games) {
+    if (!list) return;
+    const ready = await probe(); if (ready === false) return;
+    $$('.v30-fd-card', list).forEach((card, i) => {
+      const g = games[i]; if (!g) return;
+      const st = fromFeedItem(g);
+      paint(card, String(g.game_id), st, g.is_posted !== false);
+    });
+  }
+
+  function sidOf(d) { return String((d && (d.sharedId || (d.record && d.record.sharedGameId) || (d.game && d.game.id))) || ''); }
+  function postedOf(d) {
+    if (d && d.game && typeof d.game.is_posted === 'boolean') return d.game.is_posted;
+    try { const f = global.TallyItV30 && TallyItV30._flags && TallyItV30._flags.get(sidOf(d)); if (f && typeof f.is_posted === 'boolean') return f.is_posted; } catch (_) {}
+    return false;
+  }
+
+  async function decorateDetail(root, d) {
+    if (!root) return;
+    $$('[data-v42]', root).forEach((n) => n.remove());
+    const ready = await probe(); if (ready === false) return;
+    const sid = sidOf(d); if (!sid || !d || !d.ok) return;
+    const posted = postedOf(d);
+    let st = STATE.get(sid);
+    if (!st || typeof st.is_participant !== 'boolean') st = await loadSeat(sid);
+    if (d.game && typeof d.game.is_participant === 'boolean') remember(sid, { is_participant: d.game.is_participant, my_share_with_friends: d.game.my_share_with_friends !== false });
+    st = STATE.get(sid) || st;
+    const col = $('.v26-hist-body .v26-hist-col', root); if (!col) return;
+    const anchor = $('[data-v30="vis"]', root) || $('.v26-hist-winner', col);
+    if (!anchor) return;
+    if (!showShareToggle({ is_participant: !!(st && st.is_participant), is_posted: posted })) return;
+    const wrap = doc.createElement('section');
+    wrap.className = 'v26-hist-sec v42-sec';
+    wrap.setAttribute('data-v42', '1');
+    wrap.setAttribute('aria-label', 'Share with my friends');
+    wrap.innerHTML = pillHtml(sid, st, posted);
+    anchor.after(wrap);
+  }
+
+  async function toggle(id, btn) {
+    const sid = String(id || ''); if (!sid) return;
+    const st = STATE.get(sid) || { is_participant: true, my_share_with_friends: true };
+    const next = st.my_share_with_friends === false;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    const r = await rpc('set_participant_feed_share', { p_game_id: sid, p_share: next });
+    if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); }
+    if (r.unavailable) { AV = false; $$('[data-v42]').forEach((n) => n.remove()); return; }
+    if (!r.ok) return;
+    remember(sid, { my_share_with_friends: r.share_with_friends !== false, is_participant: true });
+    try {
+      const Fd = global.TallyItV30Feed;
+      if (Fd && Fd._state && Array.isArray(Fd._state.games)) {
+        Fd._state.games.forEach((g) => { if (String(g.game_id) === sid) { g.my_share_with_friends = r.share_with_friends !== false; g.is_participant = true; } });
+        if (typeof Fd.sync === 'function') Fd.sync();
+      }
+    } catch (_) {}
+    const sheet = doc.getElementById('v26-hist-sheet');
+    if (sheet && !sheet.hidden) {
+      const D = global.TallyItV26History, s = D && D._state && D._state();
+      if (s && s.data) decorateDetail(sheet, s.data);
+    }
+  }
+
+  function onClick(e) {
+    const b = e.target.closest && e.target.closest('[data-v42-act="toggle"]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    toggle(b.getAttribute('data-game-id'), b);
+  }
+
+  function hookDetail() {
+    const V = global.TallyItV30; if (!V || typeof V.decorateDetail !== 'function' || V.decorateDetail.__v42) return;
+    const orig = V.decorateDetail.bind(V);
+    const w = function (root, d) { const out = orig(root, d); try { decorateDetail(root, d); } catch (_) {} return out; };
+    w.__v42 = true; V.decorateDetail = w;
+  }
+  function init() {
+    hookDetail();
+    doc.addEventListener('click', onClick, true);
+    const V = global.TallyItV30; if (V && V.onChange) V.onChange(() => { hookDetail(); });
+    setTimeout(() => { hookDetail(); probe(); }, 1600);
+  }
+
+  global.TallyItV42Sharing = { probe, decorateFeed, decorateDetail, toggle, _state: STATE, pure: PURE };
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script id="v53-catan-logged">

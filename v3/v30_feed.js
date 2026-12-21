@@ -305,6 +305,7 @@
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
+    const Sh = global.TallyItV42Sharing; if (Sh && typeof Sh.decorateFeed === 'function') { try { Sh.decorateFeed(list, games); } catch (_) {} }
     const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
     $$('img.v30-fd-th[data-path]', list).forEach(armThumb);
   }
@@ -325,8 +326,8 @@
       if (loading || (F.st === 'idle' && !F.at && !F.err && m === 'live')) h += '<div class="soc-state-banner is-loading" role="status" aria-live="polite"><span>Loading posted games\u2026</span></div><div class="v30-fd-cards" aria-busy="true">' + skel(3) + '</div>';
       else if (F.err) h += '<div class="soc-state-banner is-error" role="alert"><span>Could not load posted games. Check your connection.</span><button type="button" class="soc-state-retry" data-fd="retry">Retry</button></div>';
       else if (off) h += '<div class="soc-state-banner is-offline" role="status"><span><svg class="v30-fd-ic" ' + S + '>' + P.off + '</svg>You\u2019re offline. Posted games show when you reconnect.</span></div>';
-      else if (noFriends) h += '<div class="v30-fd-empty"><h3>Posted games show up here</h3><p>Add a friend, or pick Log and post on a game of your own, and it appears in this list.</p><button type="button" class="v30-fd-act" data-fd="add">Add a friend</button></div>';
-      else h += '<div class="v30-fd-empty"><h3>No posted games yet</h3><p>When you or a friend pick Log and post, the game shows up here, newest first.</p><button type="button" class="v30-fd-act quiet" data-fd="start">Start a game</button></div>';
+      else if (noFriends) h += '<div class="v30-fd-empty"><h3>Posted games show up here</h3><p>Add a friend, or pick Share with friends on a game of your own, and it appears in this list.</p><button type="button" class="v30-fd-act" data-fd="add">Add a friend</button></div>';
+      else h += '<div class="v30-fd-empty"><h3>No posted games yet</h3><p>When you or a friend pick Share with friends, the game shows up here, newest first.</p><button type="button" class="v30-fd-act quiet" data-fd="start">Start a game</button></div>';
     } else {
       if (off) h += '<div class="soc-state-banner is-offline" role="status"><span><svg class="v30-fd-ic" ' + S + '>' + P.off + '</svg>You\u2019re offline. Showing the games from ' + esc(at) + '.</span></div>';
       else if (F.err) h += '<div class="soc-state-banner is-error" role="alert"><span>Could not load posted games. Check your connection.</span><button type="button" class="soc-state-retry" data-fd="retry">Retry</button></div>';
@@ -378,7 +379,7 @@
       else if (k === 'start') { if (global.showView) global.showView('new'); }
       return;
     }
-    if (e.target.closest && e.target.closest('[data-v40]')) return;
+    if (e.target.closest && (e.target.closest('[data-v40]') || e.target.closest('[data-v42]'))) return;
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {

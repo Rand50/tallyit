@@ -1861,7 +1861,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     const attach = (pg, errs) => { pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); }); pg.on('dialog', (d) => d.accept()); };
     const boot = async (pg, session, seed) => {
       await pg.goto(U20, { waitUntil: 'networkidle' });
-      await pg.evaluate((sd) => { localStorage.clear(); if (sd) localStorage.setItem('gst_v20_play_events', JSON.stringify(sd.plays || [])), localStorage.setItem('gst_v20_game_requests', JSON.stringify(sd.reqs || [])); }, seed || null);
+      await pg.evaluate((payload) => { localStorage.clear(); const sd = payload.seed; if (sd) { localStorage.setItem('gst_v20_play_events', JSON.stringify(sd.plays || [])); localStorage.setItem('gst_v20_game_requests', JSON.stringify(sd.reqs || [])); if (sd.history) localStorage.setItem('gst_cache', JSON.stringify({ userId: payload.userId || null, players: [], history: sd.history, pendingSync: false })); } }, { seed: seed || null, userId: session && session.user && session.user.id });
       await pg.reload({ waitUntil: 'networkidle' });
       await pg.evaluate((s) => window.__fireAuth('SIGNED_IN', s), session); await pg.waitForTimeout(700);
     };
@@ -1986,7 +1986,9 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
       { id: 'local-req-b', game_name: 'Splendor', website_url: 'https://www.spacecowboys.fr/splendor', requester_id: null, requester_email: null, status: 'reviewing', created_at: new Date(now - 2 * 86400000).toISOString() },
       { id: 'local-req-c', game_name: 'Cascadia', website_url: null, requester_id: 'u2', requester_email: 'bo@example.com', status: 'planned', created_at: new Date(now - 3 * 86400000).toISOString() }
     ];
-    await boot(B, ADMIN, { plays: seedPlays, reqs });
+    const seedHistory = seedPlays.map((p) => ({ id: p.id, type: p.game_key, version: p.variation_key, players: Array.from({ length: p.player_count }, (_, i) => ({ name: 'P' + (i + 1), score: i === 0 ? 10 : 4 })), endTime: p.created_at, startTime: p.created_at, winner: 'P1', v22VariationKey: p.variation_key }));
+    const unloggedStarts = seedPlays.concat(Array.from({ length: 25 }, (_, i) => ({ id: 'unlogged-' + i, game_key: 'flip7', variation_key: 'standard', player_count: 3, created_at: new Date(now - i * 3600000).toISOString() })));
+    await boot(B, ADMIN, { plays: unloggedStarts, reqs, history: seedHistory });
     check('v20.1 admin item lives inside the closed header menu (not visible until menu opens)', !(await shown(B, '#btn-open-admin')) && (await B.evaluate(() => !!document.querySelector('#v20-header-menu #btn-open-admin') && !document.getElementById('btn-open-admin').hidden)));
     await B.click('#btn-header-menu'); await B.waitForTimeout(200);
     check('v20 admin trigger visible ONLY for randw50@gmail.com', await shown(B, '#btn-open-admin'));
@@ -2001,7 +2003,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
       opts: [...document.querySelectorAll('#admin-requests-list .v20-status-select')[0].options].map((o) => o.value), pills: [...document.querySelectorAll('#admin-req-filters .v20-filter-pill')].map((p) => p.dataset.filter),
       banner: document.getElementById('admin-status-banner').hidden ? '' : document.getElementById('admin-status-banner').textContent }));
     check('v20 Admin screen opens as the only active view', adm.open && adm.otherViews.length === 1 && adm.otherViews[0] === 'admin-screen', adm.otherViews);
-    check('v20 Admin KPIs render (8 all-time, 7d/30d, users, 3 requests / 1 new)', adm.total === '8' && Number(adm.d7) >= 6 && adm.d30 === '8' && adm.users !== '—' && adm.rq === '3' && adm.rqNew === '1 new' && adm.social !== '—', adm);
+    check('v20 Admin KPIs render logged games only (8 all-time, 7d/30d, users, 3 requests / 1 new)', adm.total === '8' && Number(adm.d7) >= 6 && adm.d30 === '8' && adm.users !== '—' && adm.rq === '3' && adm.rqNew === '1 new' && adm.social !== '—', adm);
     check('v20 Admin 30-day chart: 30 columns, non-zero bars + peak', adm.cols === 30 && adm.nonZero >= 3 && /Peak: 2\/day/.test(adm.peak), { cols: adm.cols, nz: adm.nonZero, peak: adm.peak });
     check('v20 Admin Top Games: Catan then 7 Wonders', adm.games[0] === 'Catan' && adm.games[1] === '7 Wonders', adm.games);
     check('v20 Admin Top Variations: Cities & Knights leads', adm.vars[0] === 'Cities & Knights' && adm.vars.length === 3, adm.vars);

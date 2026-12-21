@@ -57,15 +57,15 @@
 .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc { color: var(--ls-acc-ink); opacity: 1; }
 .v30-ls .v21-sheet-cancel { min-height: 44px; border-radius: 12px; color: var(--ls-ink); font-family: var(--ls-body-font); }
 
-/* the pair: Log and post (outline) | Log game (filled), two exactly equal halves, then one hint line */
+/* the pair: Share with friends (outline) | Players only (filled), two exactly equal halves, then one hint line */
 .v30-ls .v21-sheet-actions { gap: 8px; }
 .v30-pair { display: contents; }
 .v30-post, .v30-hint { display: none; }
 .v30-ls.v30-can-post .v30-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .v30-ls.v30-can-post .v30-post { display: inline-flex; }
 .v30-ls.v30-can-post .v30-hint { display: block; }
-.v30-ls.v30-can-post .v30-pair > button { height: 52px; min-width: 0; min-height: 52px; width: auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  font: 600 16px/1.2 var(--ls-body-font); padding: 0 12px; box-sizing: border-box; cursor: pointer; margin: 0; }
+.v30-ls.v30-can-post .v30-pair > button { height: 52px; min-width: 0; min-height: 52px; width: auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  font: 600 14px/1.2 var(--ls-body-font); padding: 0 8px; box-sizing: border-box; cursor: pointer; margin: 0; text-align: center; white-space: normal; }
 .v30-pair > button svg { width: 18px; height: 18px; flex: none; }
 .v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-copy { display: contents; }
 .v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-title { font: inherit; }
@@ -74,7 +74,7 @@
 .v30-post svg { color: var(--ls-acc); }
 .v30-post[aria-busy="true"] { color: var(--ls-muted); }
 .v30-ls #btn-v21-end-save:disabled { opacity: .55; cursor: default; }
-.v30-hint { margin: 0; font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.v30-hint { margin: 0; font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); white-space: normal; }
 
 /* ---------- History detail: Note + Friends sections (use the --v26-* tokens the detail already has) ---------- */
 .v30-sec { margin-top: 12px; }

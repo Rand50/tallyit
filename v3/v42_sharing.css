@@ -1,0 +1,17 @@
+/* TallyIt v42 - per-player sharing. Compact pill, 44px tap, monochrome icons, no blur, no emoji. */
+.v42-share { margin-top: 10px; display: grid; gap: 4px; min-width: 0; }
+.v42-sec { margin-top: 12px; }
+.v42-pill {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px;
+  min-width: 44px; min-height: 44px; width: 100%; margin: 0; padding: 0 12px;
+  border-radius: 12px; border: 1px solid var(--v27-cb, var(--v26-border, rgba(255,255,255,.18)));
+  background: var(--v27-cs2, var(--v26-surface, #1a1d24)); color: var(--v27-ct, var(--v26-text, #f1f5f9));
+  font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer;
+}
+.v42-pill span { flex: 1 1 auto; min-width: 0; text-align: left; }
+.v42-pill b { font-size: 12px; font-weight: 700; letter-spacing: 0; }
+.v42-pill.is-on { box-shadow: inset 0 0 0 1px var(--v27-ct, var(--v26-text, #f1f5f9)); }
+.v42-ic { width: 18px; height: 18px; flex: none; }
+.v42-hint { margin: 0; font-size: 12px; line-height: 1.35; color: var(--v27-cm, var(--v26-muted, #94a3b8)); }
+.v42-pill[aria-busy="true"] { opacity: .55; cursor: default; }

@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v53-catan-stats-board-2026-12-21'
+BUILD = 'v55-catan-stats-board-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -184,7 +184,7 @@ v20 = {n: v20_block(n) for n in ['REQUEST_GAME_TRIGGER', 'VARIATION_BAR', 'ADMIN
 # Inbox filters must match TallyItBackend.REQUEST_STATUSES (SQL CHECK: new | reviewing | planned | built | declined)
 filters_new = ''.join('\n      <button type="button" class="v20-filter-pill%s" data-filter="%s" role="tab" aria-selected="%s" onclick="window.setAdminRequestFilter && setAdminRequestFilter(\'%s\')">%s</button>' % (' is-active' if k == 'all' else '', k, 'true' if k == 'all' else 'false', k, lbl)
                       for k, lbl in [('all', 'All'), ('new', 'New'), ('reviewing', 'Reviewing'), ('planned', 'Planned'), ('built', 'Built'), ('declined', 'Declined')])
-v20['ADMIN_SCREEN'] = v20['ADMIN_SCREEN'].replace('>Completed plays<', '>Games started<')
+v20['ADMIN_SCREEN'] = v20['ADMIN_SCREEN'].replace('>Completed plays<', '>Games logged<')
 v20['ADMIN_TRIGGER'] = v20['ADMIN_TRIGGER'].replace('id="btn-open-admin"', 'id="btn-open-admin" role="menuitem"', 1).replace('onclick="window.openAdminScreen && openAdminScreen()"', 'onclick="window.closeHeaderMenu && closeHeaderMenu(); window.openAdminScreen && openAdminScreen()"', 1)
 assert 'closeHeaderMenu' in v20['ADMIN_TRIGGER']
 v20['ADMIN_SCREEN'] = re.sub(r'(<div id="admin-req-filters"[^>]*>).*?(\s*</div>)', lambda m: m.group(1) + filters_new + m.group(2), v20['ADMIN_SCREEN'], count=1, flags=re.S)
@@ -1040,6 +1040,22 @@ if 'id="display-name-css"' not in html:
 assert html.count('id="display-name"') == 1 and html.count('id="display-name-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('display name ok', len(html))
+# ---- v42 per-player sharing. Hidden unless set_participant_feed_share exists and the user is signed in. ----
+_v42_css = (V/'v42_sharing.css').read_text()
+_v42_js = (V/'v42_sharing.js').read_text(); assert 'global.TallyItV42Sharing' in _v42_js
+for _n, _t in [('css', _v42_css), ('js', _v42_js)]:
+    assert not _emoji.search(_t), 'emoji in v42 ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v42_css, flags=re.S)): raise SystemExit('v42_sharing.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v42-sharing-css"' not in html:
+    _v42_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v42_css)
+    _v42_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v42_css_out)
+    html = html.replace('</head>', '<style id="v42-sharing-css">\n' + _v42_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v42-sharing">\n' + _v42_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v42-sharing"') == 1 and html.count('id="v42-sharing-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v42 sharing ok', len(html))
 # ---- v53 logged Catan roll stats + generated board on History detail and Feed ----
 _v53_css = (V/'v53_catan_logged.css').read_text()
 _v53_js = (V/'v53_catan_logged.js').read_text(); assert 'global.TallyItCatanLogged' in _v53_js
@@ -1056,5 +1072,4 @@ if 'id="v53-catan-logged-css"' not in html:
 assert html.count('id="v53-catan-logged"') == 1 and html.count('id="v53-catan-logged-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v53 catan logged ok', len(html))
-
 

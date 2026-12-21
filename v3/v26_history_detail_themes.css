@@ -40,6 +40,7 @@ body.theme-catan .v26-hist-bar, body.theme-catan .v26-hist-foot { color: #f0cf7a
 body.theme-catan .v26-hist-bar .v26-hist-iconbtn { background: rgba(240, 207, 122, 0.08); border-color: rgba(240, 207, 122, 0.25); color: #f0cf7a; }
 body.theme-catan .v26-hist-foot .v26-hist-btn-ghost { color: #f0cf7a; border-color: rgba(240, 207, 122, 0.3); }
 body.theme-catan .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h, body.theme-catan .v26-hist-col > .v26-hist-legend, body.theme-catan .v26-hist-ro { color: #f0cf7a; }
+body.theme-catan .v26-hist-col .gf-hist-h { color: #f0cf7a; }
 body.theme-catan .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h .v26-hist-hint { color: #d8bd85; }
 
 body.theme-ohhell .v26-hist-sheet {

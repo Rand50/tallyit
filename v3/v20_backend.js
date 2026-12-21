@@ -25,6 +25,7 @@
   const REQUEST_STATUSES = ['new', 'reviewing', 'planned', 'built', 'declined'];
   const LS_REQUESTS = 'gst_v20_game_requests';
   const LS_PLAYS = 'gst_v20_play_events';
+  const LS_CACHE = 'gst_cache';
   const POPULARITY_TTL_MS = 60 * 1000;
   const MIGRATION_RETRY_MS = 30 * 1000;
 
@@ -153,8 +154,65 @@
     return { ok: true, rows, byGame: groupPopularityRows(rows), isFallback: true };
   }
 
+  function loggedGameKey(g) {
+    return String((g && (g.type || g.game_type || g.game_key)) || 'other').trim().toLowerCase() || 'other';
+  }
+  function loggedVariationKey(g) {
+    const meta = g && g.meta && typeof g.meta === 'object' ? g.meta : {};
+    const raw = (g && (g.v22VariationKey || g.variation_key || g.variationKey || meta.variation_key || meta.variationKey)) || '';
+    const vk = String(raw).trim();
+    return vk || 'standard';
+  }
+  function loggedPlayerCount(g) {
+    if (g && Array.isArray(g.players) && g.players.length) return g.players.length;
+    if (g && Array.isArray(g.participants) && g.participants.length) return g.participants.length;
+    const n = Number(g && (g.player_count || g.playerCount));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  function loggedPlayedAt(g) {
+    return (g && (g.endTime || g.ended_at || g.created_at || g.startTime)) || null;
+  }
+  function isLoggedGame(g) {
+    return !!(g && loggedPlayedAt(g) && (g.type || g.game_type || g.game_key));
+  }
+  function readLoggedGames() {
+    const out = [];
+    const seen = new Set();
+    const add = (arr) => {
+      (arr || []).forEach((g) => {
+        if (!isLoggedGame(g)) return;
+        const k = String(g.id || g.client_game_id || g.endTime || '');
+        if (k && seen.has(k)) return;
+        if (k) seen.add(k);
+        out.push(g);
+      });
+    };
+    try {
+      if (global.ScoreTracker && typeof global.ScoreTracker.getState === 'function') {
+        const st = global.ScoreTracker.getState();
+        if (st && Array.isArray(st.history)) add(st.history);
+      }
+    } catch (_) {}
+    const cache = readLocal(LS_CACHE, null);
+    add(cache && Array.isArray(cache.history) ? cache.history : []);
+    return out;
+  }
+  function loggedPlayRow(g) {
+    const ts = loggedPlayedAt(g);
+    return {
+      id: g.id || g.client_game_id || null,
+      game_key: loggedGameKey(g),
+      variation_key: loggedVariationKey(g),
+      player_count: loggedPlayerCount(g),
+      user_id: g.created_by || g.createdBy || null,
+      user_name: g.created_by_name || g.createdByName || g.sharedByName || null,
+      user_email: null,
+      created_at: ts
+    };
+  }
+
   function buildLocalAdminStats() {
-    const events = readLocal(LS_PLAYS, []);
+    const games = readLoggedGames();
     const requests = readLocal(LS_REQUESTS, []);
     const now = Date.now();
     const d7 = now - 7 * 86400000;
@@ -166,16 +224,16 @@
     const varMap = new Map();
     const dayCounts = new Map();
 
-    events.forEach((ev) => {
-      const ts = Date.parse(ev.created_at || '') || now;
+    games.forEach((g) => {
+      const ts = Date.parse(loggedPlayedAt(g) || '') || now;
       const in7 = ts >= d7;
       const in30 = ts >= d30;
       if (in7) plays7d++;
       if (in30) plays30d++;
 
-      const gk = String(ev.game_key || 'other').toLowerCase();
-      const vk = String(ev.variation_key || 'standard');
-      const pc = Number(ev.player_count || 2);
+      const gk = loggedGameKey(g);
+      const vk = loggedVariationKey(g);
+      const pc = loggedPlayerCount(g);
 
       const gm = gameMap.get(gk) || { game_key: gk, play_count: 0, plays_7d: 0, plays_30d: 0, _players: 0 };
       gm.play_count++;
@@ -216,12 +274,12 @@
     return {
       generated_at: new Date().toISOString(),
       totals: {
-        total_plays: events.length,
+        total_plays: games.length,
         plays_7d: plays7d,
         plays_30d: plays30d,
-        shared_games_total: 0,
-        shared_games_7d: 0,
-        shared_games_30d: 0,
+        shared_games_total: games.length,
+        shared_games_7d: plays7d,
+        shared_games_30d: plays30d,
         users_total: 1,
         users_7d: 0,
         users_30d: 0,
@@ -236,6 +294,121 @@
       daily_plays_30d,
       recent_game_requests: requests.slice(0, 50)
     };
+  }
+
+  function pageLocal(rows, args) {
+    const a = args || {};
+    const limit = Math.min(Math.max(Math.floor(Number(a.p_limit) || 50), 1), 200);
+    const offset = Math.max(Math.floor(Number(a.p_offset) || 0), 0);
+    const sort = String(a.p_sort || '').toLowerCase();
+    const dir = String(a.p_dir || 'desc').toLowerCase() === 'asc' ? 1 : -1;
+    const search = String(a.p_search || '').trim().toLowerCase();
+    let out = rows.slice();
+    if (search) {
+      out = out.filter((r) => JSON.stringify(r).toLowerCase().includes(search));
+    }
+    if (sort) {
+      out.sort((x, y) => {
+        const av = x[sort], bv = y[sort];
+        if (av == null && bv == null) return 0;
+        if (av == null) return 1;
+        if (bv == null) return -1;
+        if (typeof av === 'number' && typeof bv === 'number') return (av - bv) * dir;
+        return String(av).localeCompare(String(bv)) * dir;
+      });
+    }
+    const total = out.length;
+    const sliced = out.slice(offset, offset + limit);
+    return { ok: true, rows: sliced, total, limit, offset, has_more: offset + sliced.length < total };
+  }
+
+  function localAdminList(name, args) {
+    const a = Object.assign({}, args || {});
+    const games = readLoggedGames();
+    const now = Date.now();
+    const windowMs = a.p_window === '7d' ? 7 * 86400000 : a.p_window === '30d' ? 30 * 86400000 : null;
+    const inWindow = (g) => {
+      if (!windowMs) return true;
+      const ts = Date.parse(loggedPlayedAt(g) || '') || 0;
+      return ts >= now - windowMs;
+    };
+    if (name === 'admin_list_plays') {
+      let rows = games.filter(inWindow).map(loggedPlayRow);
+      if (a.p_game_key) rows = rows.filter((r) => r.game_key === String(a.p_game_key).toLowerCase());
+      if (a.p_variation_key) rows = rows.filter((r) => r.variation_key === String(a.p_variation_key));
+      if (a.p_date) rows = rows.filter((r) => String(r.created_at || '').slice(0, 10) === String(a.p_date));
+      if (!a.p_sort) { a.p_sort = 'created_at'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_game_breakdown') {
+      const map = new Map();
+      games.forEach((g) => {
+        const gk = loggedGameKey(g);
+        const ts = Date.parse(loggedPlayedAt(g) || '') || now;
+        const row = map.get(gk) || { game_key: gk, play_count: 0, plays_7d: 0, plays_30d: 0, avg_players: 0, unique_players: 0, first_played_at: null, last_played_at: null, _players: 0, _users: new Set() };
+        row.play_count++;
+        if (ts >= now - 7 * 86400000) row.plays_7d++;
+        if (ts >= now - 30 * 86400000) row.plays_30d++;
+        row._players += loggedPlayerCount(g);
+        if (g.created_by || g.createdBy) row._users.add(g.created_by || g.createdBy);
+        const iso = loggedPlayedAt(g);
+        if (!row.first_played_at || iso < row.first_played_at) row.first_played_at = iso;
+        if (!row.last_played_at || iso > row.last_played_at) row.last_played_at = iso;
+        map.set(gk, row);
+      });
+      const rows = [...map.values()].map((r) => ({
+        game_key: r.game_key, play_count: r.play_count, plays_7d: r.plays_7d, plays_30d: r.plays_30d,
+        avg_players: r.play_count ? Math.round((r._players / r.play_count) * 10) / 10 : 0,
+        unique_players: r._users.size, first_played_at: r.first_played_at, last_played_at: r.last_played_at
+      }));
+      if (!a.p_sort) { a.p_sort = 'play_count'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_variation_breakdown') {
+      const map = new Map();
+      games.forEach((g) => {
+        const gk = loggedGameKey(g);
+        if (a.p_game_key && gk !== String(a.p_game_key).toLowerCase()) return;
+        const vk = loggedVariationKey(g);
+        const key = gk + '||' + vk;
+        const ts = Date.parse(loggedPlayedAt(g) || '') || now;
+        const row = map.get(key) || { game_key: gk, variation_key: vk, play_count: 0, plays_7d: 0, plays_30d: 0, avg_players: 0, last_played_at: null, _players: 0 };
+        row.play_count++;
+        if (ts >= now - 7 * 86400000) row.plays_7d++;
+        if (ts >= now - 30 * 86400000) row.plays_30d++;
+        row._players += loggedPlayerCount(g);
+        const iso = loggedPlayedAt(g);
+        if (!row.last_played_at || iso > row.last_played_at) row.last_played_at = iso;
+        map.set(key, row);
+      });
+      const rows = [...map.values()].map((r) => ({
+        game_key: r.game_key, variation_key: r.variation_key, play_count: r.play_count, plays_7d: r.plays_7d, plays_30d: r.plays_30d,
+        avg_players: r.play_count ? Math.round((r._players / r.play_count) * 10) / 10 : 0, last_played_at: r.last_played_at
+      }));
+      if (!a.p_sort) { a.p_sort = 'play_count'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    if (name === 'admin_list_daily_plays') {
+      const days = Math.min(Math.max(Math.floor(Number(a.p_days) || 30), 1), 365);
+      const counts = new Map();
+      const users = new Map();
+      games.forEach((g) => {
+        const ts = Date.parse(loggedPlayedAt(g) || '');
+        if (!ts) return;
+        const day = new Date(ts).toISOString().slice(0, 10);
+        counts.set(day, (counts.get(day) || 0) + 1);
+        if (!users.has(day)) users.set(day, new Set());
+        if (g.created_by || g.createdBy) users.get(day).add(g.created_by || g.createdBy);
+      });
+      const rows = [];
+      for (let i = days - 1; i >= 0; i--) {
+        const dayStr = new Date(now - i * 86400000).toISOString().slice(0, 10);
+        rows.push({ date: dayStr, play_count: counts.get(dayStr) || 0, unique_players: users.has(dayStr) ? users.get(dayStr).size : 0 });
+      }
+      if (!a.p_sort) { a.p_sort = 'date'; a.p_dir = a.p_dir || 'desc'; }
+      return pageLocal(rows, a);
+    }
+    return null;
   }
 
   // ---------------------------------------------------------------------------
@@ -553,6 +726,8 @@
     getAdminStats,
     updateGameRequestStatus,
     clearCache,
-    isMigrationReady: () => migrationReady
+    isMigrationReady: () => migrationReady,
+    localAdminList,
+    readLoggedGames
   };
 })(window);
