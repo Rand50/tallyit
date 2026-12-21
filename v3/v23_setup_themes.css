@@ -965,3 +965,14 @@
   color: #F7FBFC;
   border-color: #2C5560;
 }
+
+#setup-screen[class*="setup-theme-"] .v61-game-options {
+  background: var(--st-surface);
+  border-color: var(--st-surface-border);
+}
+#setup-screen[class*="setup-theme-"] .v61-game-options-sum {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .v61-game-options-mode {
+  color: var(--st-muted);
+}

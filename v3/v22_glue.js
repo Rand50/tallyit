@@ -244,6 +244,15 @@
     hr.dirty = true;
     if (rerender) renderKnobs();
     renderDiffs();
+    if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
+      const want = hr.rules.oceaniaNectar ? 'Oceania Nectar' : 'Base Game';
+      try {
+        const STT = ST();
+        if (STT && typeof STT.setSetupVersion === 'function') STT.setSetupVersion(want);
+      } catch (_) {}
+    } else {
+      try { if (typeof global.v21RefreshSetupMeta === 'function') global.v21RefreshSetupMeta(); } catch (_) {}
+    }
   }
   function onKnobClick(e) {
     const btn = e.target.closest('button[data-act]'); if (!btn) return;
@@ -473,7 +482,7 @@
 
   const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, refreshBuiltNotifications, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation,
-    submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame,
+    submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame, setRule,
     _state: () => ({ gameQuery, friendsQuery, historyQuery, built: built.slice(), hr: { ...hr, rules: { ...(hr.rules || {}) } }, community: { ...community }, adminRows: adminRows.slice(), user }) };
   global.TallyItV22 = api;
   Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
