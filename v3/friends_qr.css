@@ -24,6 +24,7 @@
 .soc-refresh-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.35rem;
   padding: 0.36rem 0.68rem;
   border-radius: 999px;
@@ -34,6 +35,58 @@
   cursor: pointer;
   touch-action: manipulation;
   transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+
+#btn-refresh-social {
+  display: inline-flex;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  gap: 6px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: #d5d9e2;
+}
+
+#btn-refresh-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+#btn-refresh-social:disabled,
+#btn-refresh-social[aria-busy="true"] {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.soc-refresh-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 12px);
+  transform: translateX(-50%) translateY(8px);
+  z-index: 70;
+  max-width: min(calc(100% - 24px), 360px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #1c1f26;
+  color: #f4f4f6;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.soc-refresh-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
 }
 
 .soc-refresh-btn:hover,

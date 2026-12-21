@@ -6,7 +6,7 @@
      on the first pass (exactly what a user pressing Cancel would do, so no state changes); the themed sheet then asks, and on OK
      the same tap is replayed with that answer.
    - Escape closes the topmost sheet first (Link players over History detail, Create Group). Browser Back closes Link players (QA-023, QA-010).
-   - Friends B (UI-004): Save only after an edit, Copy as an icon, Refresh removed.
+   - Friends B (UI-004): Save only after an edit, Copy as an icon. Refresh restored 2026-12-21 in the Friends header.
    - Setup: single-option version picker hidden (QA-021), one header row (UI-014). Custom: no app header, theme-custom (UI-013, QA-011).
    - Text glyphs used as icons inside controls become 1.75px-stroke SVGs (UI-011).
    UI only: no scoring math, no engine.js edits; every engine function is called through its existing global. */

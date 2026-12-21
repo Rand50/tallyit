@@ -40,6 +40,7 @@ Terraforming Mars, Aeon's End, a 3D dice roller + roll distribution, possibly pe
 Context: combined sweep report (QA FINDINGS + UI FINDINGS in /workspace/review-full-sweep/), live main e5a30a4.
 - UI-001/QA-002 Catan sheet: A - hide dock and bottom nav while any sheet is open, at every size (as on iPhone).
 - UI-004/QA-004 Friends: B - all controls 44px, Save shown only after an edit, Copy as an icon, Refresh removed.
+- 2026-12-21 (Rand): Friends header Refresh restored. One 44px control reloads friends, requests, groups, shared games and the Feed.
 - UI-007/QA-008/QA-020 Undo: B - Undo becomes a 4th dock slot on every game (slot order as in UI's Undo option B mockup). Supersedes the 3-slot dock decision. Spoons keeps one Undo only; Custom has Undo from the start.
 - UI-008/QA-007 Bottom nav: B - one shared nav structure skinned per game; buttons >=44px on every game. Carcassonne nav may change to the shared structure; Carcassonne top stays as is.
 - UI-009/QA-022 Log sheet: A - two buttons only, Log game and Keep playing.
