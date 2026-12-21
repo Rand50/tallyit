@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v55-catan-stats-board-2026-12-21'
+BUILD = 'v56-player-stats-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1072,4 +1072,21 @@ if 'id="v53-catan-logged-css"' not in html:
 assert html.count('id="v53-catan-logged"') == 1 and html.count('id="v53-catan-logged-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v53 catan logged ok', len(html))
+# ---- v56 player stats + head-to-head. Client-side from logged History games. No SQL. ----
+_ps_css = (V/'player_stats.css').read_text()
+_ps_js = (V/'player_stats.js').read_text(); assert 'global.TallyItPlayerStats' in _ps_js
+for _n, _t in [('css', _ps_css), ('js', _ps_js)]:
+    assert not _emoji.search(_t), 'emoji in player stats ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _ps_css, flags=re.S)): raise SystemExit('player_stats.css: no blur')
+if re.search(r'theme-', re.sub(r'/\*.*?\*/', '', _ps_css, flags=re.S)): raise SystemExit('player_stats.css must stay neutral')
+html = (D/'game_tracker.html').read_text()
+if 'id="player-stats-css"' not in html:
+    _ps_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ps_css)
+    _ps_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ps_css_out)
+    html = html.replace('</head>', '<style id="player-stats-css">\n' + _ps_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="player-stats">\n' + _ps_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="player-stats"') == 1 and html.count('id="player-stats-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('player stats ok', len(html))
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v55-catan-stats-board-2026-12-21">
+<meta name="score-tracker-build" content="v56-player-stats-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -17079,9 +17079,365 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 .v53-cl-enlarge-svg svg { display: block; width: 100%; height: auto; }
 
 </style>
+<style id="player-stats-css">
+/* Player stats + head-to-head. Neutral History/Friends chrome. No theme-*, no blur, no emoji. */
+#ps-hist-seg[hidden] { display: none !important; }
+#ps-hist-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 12px;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+}
+#view-history.v27-hl-on #ps-hist-seg {
+  margin-top: 0;
+}
+.ps-seg-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted, #8b909c);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.ps-seg-btn.is-on {
+  background: var(--accent, #f4f1ea);
+  color: var(--accent-ink, #0c0d10);
+}
+.ps-seg-btn:focus-visible,
+.ps-view-stats:focus-visible,
+.ps-h2h-pill:focus-visible,
+.ps-empty-go:focus-visible,
+.ps-sheet-x:focus-visible,
+.ps-h2h-sum:focus-visible {
+  outline: 2px solid var(--accent-brass, #d4a853);
+  outline-offset: 2px;
+}
+
+#view-history.ps-stats-on #v27-hl-tools,
+#view-history.ps-stats-on #history-list,
+#view-history.ps-stats-on #history-filter-bar,
+#view-history.ps-stats-on #v22-history-search-wrap {
+  display: none !important;
+}
+
+.ps-panel {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 0 calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 20px);
+}
+.ps-panel[hidden] { display: none !important; }
+
+.ps-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.ps-kpi {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
+.ps-kpi-v {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text, #f4f4f6);
+  overflow-wrap: anywhere;
+}
+.ps-kpi-l {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted, #8b909c);
+}
+
+.ps-sec { margin: 0 0 16px; min-width: 0; }
+.ps-h {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text, #f4f4f6);
+}
+.ps-muted {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #8b909c);
+}
+
+.ps-table {
+  min-width: 0;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ps-tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 0.7fr));
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text, #f4f4f6);
+}
+.ps-tr:first-child { border-top: 0; }
+.ps-th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #8b909c);
+}
+.ps-gname {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ps-score-k {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted, #8b909c);
+}
+
+.ps-h2h-list { display: grid; gap: 8px; }
+.ps-h2h {
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  min-width: 0;
+}
+.ps-h2h-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: 2px 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.ps-h2h-sum::-webkit-details-marker { display: none; }
+.ps-h2h-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text, #f4f4f6);
+  overflow-wrap: anywhere;
+}
+.ps-h2h-rec {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text, #f4f4f6);
+  justify-self: end;
+}
+.ps-h2h-meta {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted, #8b909c);
+}
+.ps-h2h-games {
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+.ps-h2h-games li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text, #f4f4f6);
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.ps-empty {
+  padding: 28px 8px 12px;
+  text-align: left;
+}
+.ps-empty-t {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text, #f4f4f6);
+}
+.ps-empty-s {
+  margin: 8px 0 0;
+  max-width: 36em;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #8b909c);
+}
+.ps-empty-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent, #f4f1ea);
+  color: var(--accent-ink, #0c0d10);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ps-view-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  background: var(--surface2, #1c1f26);
+  color: var(--text, #f4f4f6);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ps-view-stats[hidden] { display: none !important; }
+
+.ps-h2h-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface2, #1c1f26);
+  color: var(--text, #f4f4f6);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ps-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  background: #080a0e;
+  opacity: 0.72;
+}
+.ps-scrim[hidden] { display: none !important; }
+.ps-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 9410;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: calc(12px + var(--tt-sat, 0px)) 12px calc(12px + var(--tt-sab, 0px));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.ps-sheet[hidden] { display: none !important; }
+.ps-sheet-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(88dvh, 720px);
+  overflow: auto;
+  box-sizing: border-box;
+  background: #14161b;
+  color: #f2f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 16px;
+}
+.ps-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#ps-h2h-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ps-sheet-x {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #f2f3f5;
+  cursor: pointer;
+}
+.ps-ic { width: 20px; height: 20px; display: block; }
+.ps-h2h-hero { margin: 0 0 16px; }
+.ps-h2h-hero-rec {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f2f3f5;
+}
+.ps-h2h-hero-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #8b909c;
+}
+.ps-recent {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.ps-recent li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+.ps-recent-g { font-weight: 600; overflow-wrap: anywhere; }
+.ps-recent-d { color: #8b909c; font-size: 12px; }
+
+@media (min-width: 700px) {
+  .ps-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ps-sheet { align-items: center; }
+  #view-history .ps-panel { max-width: min(1120px, 100%); }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v55-catan-stats-board-2026-12-21 -->
+<!-- Build: v56-player-stats-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -17205,7 +17561,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v55-catan-stats-board-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v56-player-stats-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -55593,6 +55949,829 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   };
   global.TallyItCatanLogged = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="player-stats">
+/* TallyIt player stats + head-to-head (window.TallyItPlayerStats).
+   Pure functions compute from logged games already in History (local + synced).
+   No SQL. UI: History Games | Stats, Friends profile View Stats, friend W-L pill + sheet.
+   Node tests: v3/tests/v56_player_stats_tests.js */
+(function (global) {
+  'use strict';
+
+  const GAME_NAMES = {
+    flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
+    ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
+    spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+  };
+  const LOW_DEFAULT = { hearts: true, rummikub: true };
+  const COOP_TYPES = { aeonsend: true };
+
+  function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function cleanName(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
+  function normName(v) {
+    return cleanName(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, '').trim();
+  }
+  function userIdOf(p) {
+    if (!p || typeof p !== 'object') return null;
+    const v = p.user_id != null && p.user_id !== '' ? p.user_id : (p.userId != null && p.userId !== '' ? p.userId : null);
+    return v == null || v === '' ? null : String(v);
+  }
+  function nameOf(p) {
+    if (typeof p === 'string') return cleanName(p);
+    if (!p || typeof p !== 'object') return '';
+    return cleanName(p.display_name || p.displayName || p.name || '');
+  }
+  function gameKeyOf(rec) {
+    const RT = recordTools();
+    if (RT && RT.gameKeyOf) { try { return RT.gameKeyOf(rec); } catch (_) {} }
+    const k = String((rec && (rec.game_key || rec.type || rec.game_type)) || 'other').trim().toLowerCase();
+    return GAME_NAMES[k] ? k : 'other';
+  }
+  function gameNameOf(gk, rec) {
+    if (rec && rec.gameName) return String(rec.gameName);
+    return GAME_NAMES[gk] || gk || 'Custom';
+  }
+  function recordTools() {
+    if (global.TallyItRecordTools) return global.TallyItRecordTools;
+    try { if (typeof require === 'function') return require('./v26_record_tools.js'); } catch (_) {}
+    return null;
+  }
+  function isLow(rec, gk) {
+    if (!rec) return !!LOW_DEFAULT[gk];
+    if (typeof rec.lowWins === 'boolean') return rec.lowWins;
+    if (typeof rec.low === 'boolean') return rec.low;
+    if (rec.meta && typeof rec.meta.low === 'boolean') return rec.meta.low;
+    if (gk === 'rummikub') return rec.rkScoringMode === 'points_up';
+    return !!LOW_DEFAULT[gk];
+  }
+  function isCoop(rec, gk) {
+    if (COOP_TYPES[gk]) return true;
+    const meta = rec && rec.meta;
+    if (meta && (meta.coop === true || meta.cooperative === true || meta.mode === 'coop')) return true;
+    return false;
+  }
+  function whenMs(rec) {
+    const t = Date.parse((rec && (rec.endTime || rec.playedAt || rec.played_at || rec.ended_at || rec.startTime || rec.created_at)) || '');
+    return Number.isFinite(t) ? t : 0;
+  }
+  function durationMsOf(rec) {
+    if (!rec || typeof rec !== 'object') return 0;
+    const msCands = [rec.durationMs, rec.duration_ms, rec.meta && rec.meta.durationMs, rec.meta && rec.meta.duration_ms];
+    for (let i = 0; i < msCands.length; i++) {
+      const n = Number(msCands[i]);
+      if (Number.isFinite(n) && n > 0) return Math.round(n);
+    }
+    const secCands = [
+      rec.duration_seconds, rec.durationSeconds,
+      rec.meta && rec.meta.duration_seconds,
+      rec.payload && rec.payload.duration_seconds,
+      rec.payload && rec.payload.meta && rec.payload.meta.duration_seconds,
+      rec.summary && rec.summary.duration_seconds
+    ];
+    for (let i = 0; i < secCands.length; i++) {
+      const n = Number(secCands[i]);
+      if (Number.isFinite(n) && n > 0) return Math.round(n * 1000);
+    }
+    return 0;
+  }
+
+  function isIncomplete(rec) {
+    if (!rec || typeof rec !== 'object') return true;
+    if (rec.inProgress || rec.in_progress || rec.draft || rec.open) return true;
+    const st = String(rec.status || rec.state || '').toLowerCase();
+    if (st === 'active' || st === 'draft' || st === 'in_progress' || st === 'open' || st === 'playing') return true;
+    const players = seatList(rec);
+    if (!players.length) return true;
+    const hasEnd = !!(rec.endTime || rec.playedAt || rec.played_at || rec.ended_at);
+    const hasWinner = !!(rec.winner || (Array.isArray(rec.winnerNames) && rec.winnerNames.length) || (Array.isArray(rec.winner_names) && rec.winner_names.length));
+    const hasScore = players.some((p) => p && typeof p === 'object' && p.score != null && p.score !== '');
+    const hasResult = !!(rec.meta && rec.meta.result);
+    if (!hasEnd && !hasWinner && !hasScore && !hasResult) return true;
+    return false;
+  }
+
+  function seatList(rec) {
+    if (!rec) return [];
+    if (Array.isArray(rec.players) && rec.players.length) return rec.players;
+    if (Array.isArray(rec.participants) && rec.participants.length) return rec.participants;
+    if (Array.isArray(rec.game_participants) && rec.game_participants.length) return rec.game_participants;
+    return [];
+  }
+
+  function expandSeats(rec) {
+    const seats = [];
+    seatList(rec).forEach((raw, idx) => {
+      const p = typeof raw === 'string' ? { name: raw } : (raw || {});
+      const members = Array.isArray(p.members) ? p.members : [];
+      if (members.length) {
+        members.forEach((m, mi) => {
+          seats.push({
+            index: idx, memberIndex: mi, team: true,
+            name: nameOf(m) || nameOf(p),
+            userId: userIdOf(m),
+            score: Number(p.score) || 0,
+            isWinner: !!(p.isWinner ?? p.is_winner),
+            raw: m, teamRaw: p
+          });
+        });
+      } else {
+        seats.push({
+          index: idx, memberIndex: -1, team: false,
+          name: nameOf(p),
+          userId: userIdOf(p),
+          score: Number(p.score) || 0,
+          isWinner: !!(p.isWinner ?? p.is_winner),
+          raw: p, teamRaw: null
+        });
+      }
+    });
+    return seats;
+  }
+
+  function identityOf(user) {
+    const u = user || {};
+    return {
+      id: u.id != null && u.id !== '' ? String(u.id) : (u.userId != null && u.userId !== '' ? String(u.userId) : null),
+      name: cleanName(u.displayName || u.display_name || u.name || ''),
+      norm: ''
+    };
+  }
+
+  function findMe(rec, ident) {
+    const seats = expandSeats(rec);
+    if (ident.id) {
+      const byId = seats.find((s) => s.userId && s.userId === ident.id);
+      if (byId) return byId;
+      if (ident.norm) {
+        const unlinked = seats.find((s) => !s.userId && normName(s.name) === ident.norm);
+        if (unlinked) return unlinked;
+      }
+      return null;
+    }
+    if (ident.norm) {
+      const byName = seats.find((s) => normName(s.name) === ident.norm);
+      if (byName) return byName;
+    }
+    return null;
+  }
+
+  function describe(rec) {
+    const RT = recordTools();
+    if (RT && RT.describeRecord) {
+      try { return RT.describeRecord(rec); } catch (_) {}
+    }
+    return null;
+  }
+
+  function applyDescribe(rec, seats) {
+    const d = describe(rec);
+    if (!d || !Array.isArray(d.players)) return { seats, lowWins: isLow(rec, gameKeyOf(rec)), winnerNames: rec.winnerNames || [] };
+    const next = seats.map((s) => {
+      const row = d.players[s.index];
+      if (!row) return s;
+      let win = !!row.isWinner;
+      if (s.team && Array.isArray(row.members) && s.userId) {
+        const mem = row.members.find((m) => String(m.userId || '') === s.userId);
+        if (mem && typeof row.isWinner === 'boolean') win = !!row.isWinner;
+      }
+      return Object.assign({}, s, {
+        score: row.score != null ? Number(row.score) || 0 : s.score,
+        isWinner: win,
+        name: s.name || row.name
+      });
+    });
+    return { seats: next, lowWins: !!d.lowWins, winnerNames: d.winnerNames || [], described: d };
+  }
+
+  function sideKey(seat) {
+    return (seat && seat.team ? 't' : 'p') + String(seat && seat.index);
+  }
+  function winningSideCount(seats) {
+    const keys = new Set();
+    (seats || []).forEach((s) => { if (s && s.isWinner) keys.add(sideKey(s)); });
+    return keys.size;
+  }
+
+  function outcomeFor(me, seats, coop) {
+    if (!me) return null;
+    if (coop) return me.isWinner ? 'win' : 'loss';
+    const nWin = winningSideCount(seats);
+    if (me.isWinner && nWin === 1) return 'win';
+    if (me.isWinner && nWin > 1) return 'tie';
+    if (!me.isWinner && nWin === 0) return 'tie';
+    return 'loss';
+  }
+
+  function sameSide(a, b, coop) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (coop) return true;
+    if (a.team && b.team && a.index === b.index) return true;
+    return false;
+  }
+
+  function opponentKey(seat) {
+    if (seat.userId) return 'id:' + seat.userId;
+    const n = normName(seat.name);
+    return n ? 'name:' + n : '';
+  }
+
+  function h2hResult(me, opp) {
+    if (me.isWinner && !opp.isWinner) return 'W';
+    if (!me.isWinner && opp.isWinner) return 'L';
+    return 'T';
+  }
+
+  function formatPlayTime(ms) {
+    const n = Math.max(0, Math.round(Number(ms) || 0));
+    if (n <= 0) return '';
+    const totalMin = Math.round(n / 60000);
+    if (totalMin < 1) return '< 1m';
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h > 0) return m ? h + 'h ' + m + 'm' : h + 'h';
+    return m + 'm';
+  }
+
+  function winRatePct(wins, played) {
+    if (!played) return null;
+    return Math.round((wins / played) * 100);
+  }
+
+  function betterScore(low, a, b) {
+    if (a == null) return b;
+    if (b == null) return a;
+    return low ? Math.min(a, b) : Math.max(a, b);
+  }
+
+  function computePlayerStats(games, user, opts) {
+    opts = opts || {};
+    const ident = identityOf(user);
+    ident.norm = normName(ident.name);
+    const list = Array.isArray(games) ? games.filter((g) => !isIncomplete(g)) : [];
+    const mine = [];
+    list.forEach((rec) => {
+      const me = findMe(rec, ident);
+      if (!me) return;
+      const gk = gameKeyOf(rec);
+      const expanded = expandSeats(rec);
+      const applied = applyDescribe(rec, expanded);
+      const me2 = applied.seats.find((s) => (me.userId && s.userId === me.userId) || (s.index === me.index && s.memberIndex === me.memberIndex)) || applied.seats.find((s) => normName(s.name) === normName(me.name));
+      if (!me2) return;
+      const coop = isCoop(rec, gk);
+      const outcome = outcomeFor(me2, applied.seats, coop);
+      mine.push({
+        rec, gk, gameName: gameNameOf(gk, rec), me: me2, seats: applied.seats,
+        coop, lowWins: applied.lowWins, outcome, when: whenMs(rec), durationMs: durationMsOf(rec),
+        id: rec.id || rec.sharedGameId || null
+      });
+    });
+    mine.sort((a, b) => a.when - b.when);
+
+    const played = mine.length;
+    const wins = mine.filter((g) => g.outcome === 'win').length;
+    const losses = mine.filter((g) => g.outcome === 'loss').length;
+    const ties = mine.filter((g) => g.outcome === 'tie').length;
+    let currentStreak = 0;
+    for (let i = mine.length - 1; i >= 0; i--) {
+      if (mine[i].outcome === 'win') currentStreak++;
+      else break;
+    }
+    let bestStreak = 0, run = 0;
+    mine.forEach((g) => {
+      if (g.outcome === 'win') { run++; if (run > bestStreak) bestStreak = run; }
+      else run = 0;
+    });
+    const playTimeMs = mine.reduce((s, g) => s + (g.durationMs || 0), 0);
+
+    const byGameMap = new Map();
+    mine.forEach((g) => {
+      let row = byGameMap.get(g.gk);
+      if (!row) {
+        row = { gameKey: g.gk, gameName: g.gameName, played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score') };
+        byGameMap.set(g.gk, row);
+      }
+      row.played++;
+      if (g.outcome === 'win') row.wins++;
+      else if (g.outcome === 'loss') row.losses++;
+      else row.ties++;
+      row.lowWins = row.lowWins || g.lowWins;
+      row.coop = row.coop || g.coop;
+      row.scoreLabel = row.coop ? 'Co-op' : (row.lowWins ? 'Best Score' : 'High Score');
+      if (!row.coop) row.bestScore = betterScore(row.lowWins, row.bestScore, g.me.score);
+    });
+    const byGame = [...byGameMap.values()].map((r) => Object.assign(r, { winRate: winRatePct(r.wins, r.played) }))
+      .sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+
+    const h2hMap = new Map();
+    mine.forEach((g) => {
+      if (g.coop) return;
+      g.seats.forEach((opp) => {
+        if (sameSide(g.me, opp, g.coop)) return;
+        if (g.me.userId && opp.userId && g.me.userId === opp.userId) return;
+        if (!opp.userId && ident.norm && normName(opp.name) === ident.norm) return;
+        const key = opponentKey(opp);
+        if (!key) return;
+        let row = h2hMap.get(key);
+        if (!row) {
+          row = {
+            key, userId: opp.userId, name: opp.name, wins: 0, losses: 0, ties: 0, played: 0,
+            byGame: new Map(), recent: []
+          };
+          h2hMap.set(key, row);
+        }
+        if (opp.name && (!row.name || row.name === 'Player')) row.name = opp.name;
+        if (opp.userId && !row.userId) row.userId = opp.userId;
+        const res = h2hResult(g.me, opp);
+        row.played++;
+        if (res === 'W') row.wins++;
+        else if (res === 'L') row.losses++;
+        else row.ties++;
+        let bg = row.byGame.get(g.gk);
+        if (!bg) { bg = { gameKey: g.gk, gameName: g.gameName, wins: 0, losses: 0, ties: 0, played: 0 }; row.byGame.set(g.gk, bg); }
+        bg.played++;
+        if (res === 'W') bg.wins++;
+        else if (res === 'L') bg.losses++;
+        else bg.ties++;
+        row.recent.push({
+          id: g.id, gameKey: g.gk, gameName: g.gameName, when: g.when, result: res,
+          myScore: g.me.score, theirScore: opp.score, outcome: g.outcome
+        });
+      });
+    });
+
+    const headToHead = [...h2hMap.values()].map((r) => {
+      r.recent.sort((a, b) => b.when - a.when);
+      const byGameArr = [...r.byGame.values()].sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+      return {
+        key: r.key, userId: r.userId, name: r.name,
+        wins: r.wins, losses: r.losses, ties: r.ties, played: r.played,
+        winRate: winRatePct(r.wins, r.played),
+        recordLabel: formatRecord(r.wins, r.losses, r.ties),
+        byGame: byGameArr, recent: r.recent.slice(0, opts.recentLimit || 8)
+      };
+    }).sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
+
+    return {
+      empty: played === 0,
+      overview: {
+        gamesPlayed: played,
+        wins, losses, ties,
+        winRate: winRatePct(wins, played),
+        currentWinStreak: currentStreak,
+        bestWinStreak: bestStreak,
+        playTimeMs,
+        playTimeLabel: formatPlayTime(playTimeMs)
+      },
+      byGame,
+      headToHead,
+      games: mine
+    };
+  }
+
+  function formatRecord(w, l, t) {
+    const parts = [String(w) + 'W', String(l) + 'L'];
+    if (t) parts.push(String(t) + 'T');
+    return parts.join(' \u2013 ');
+  }
+
+  function findHeadToHead(stats, friend) {
+    if (!stats || !Array.isArray(stats.headToHead) || !friend) return null;
+    const id = friend.userId || friend.user_id || friend.id;
+    if (id) {
+      const hit = stats.headToHead.find((r) => r.userId && String(r.userId) === String(id));
+      if (hit) return hit;
+    }
+    const n = normName(friend.displayName || friend.display_name || friend.name || '');
+    if (!n) return null;
+    return stats.headToHead.find((r) => normName(r.name) === n) || null;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function renderEmptyHtml() {
+    return '<div class="ps-empty" role="status">'
+      + '<p class="ps-empty-t">No logged games yet</p>'
+      + '<p class="ps-empty-s">Finish a game and log it to History. Your wins, streaks, and head-to-head records will show up here.</p>'
+      + '<button type="button" class="ps-empty-go" data-ps="play">Log your first game</button>'
+      + '</div>';
+  }
+
+  function kpi(label, value) {
+    return '<div class="ps-kpi"><div class="ps-kpi-v">' + esc(value) + '</div><div class="ps-kpi-l">' + esc(label) + '</div></div>';
+  }
+
+  function renderStatsHtml(stats) {
+    if (!stats || stats.empty) return renderEmptyHtml();
+    const o = stats.overview;
+    const rate = o.winRate == null ? '\u2014' : String(o.winRate) + '%';
+    const time = o.playTimeLabel || '\u2014';
+    let html = '<div class="ps-kpis" role="group" aria-label="Overview">'
+      + kpi('Games Played', o.gamesPlayed)
+      + kpi('Wins', o.wins)
+      + kpi('Win Rate', rate)
+      + kpi('Current Streak', o.currentWinStreak)
+      + kpi('Best Streak', o.bestWinStreak)
+      + kpi('Play Time', time)
+      + '</div>';
+
+    html += '<section class="ps-sec" aria-labelledby="ps-bygame-h"><h3 id="ps-bygame-h" class="ps-h">By Game</h3>';
+    html += '<div class="ps-table" role="table">';
+    html += '<div class="ps-tr ps-th" role="row"><span role="columnheader">Game</span><span role="columnheader">Played</span><span role="columnheader">Wins</span><span role="columnheader">Win Rate</span><span role="columnheader">Best</span></div>';
+    stats.byGame.forEach((r) => {
+      const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
+      const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
+      html += '<div class="ps-tr" role="row">'
+        + '<span class="ps-gname" role="cell">' + esc(r.gameName) + '<span class="ps-score-k">' + esc(r.scoreLabel) + '</span></span>'
+        + '<span role="cell">' + r.played + '</span>'
+        + '<span role="cell">' + r.wins + '</span>'
+        + '<span role="cell">' + wr + '</span>'
+        + '<span role="cell" title="' + esc(r.scoreLabel) + '">' + esc(best) + '</span>'
+        + '</div>';
+    });
+    html += '</div></section>';
+
+    html += '<section class="ps-sec" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    if (!stats.headToHead.length) {
+      html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
+    } else {
+      html += '<div class="ps-h2h-list">';
+      stats.headToHead.forEach((r) => {
+        html += '<details class="ps-h2h"><summary class="ps-h2h-sum"><span class="ps-h2h-name">' + esc(r.name) + '</span>'
+          + '<span class="ps-h2h-rec">' + esc(r.recordLabel) + '</span>'
+          + '<span class="ps-h2h-meta">' + r.played + (r.played === 1 ? ' game' : ' games') + (r.winRate == null ? '' : ' \u00b7 ' + r.winRate + '%') + '</span></summary>'
+          + '<ul class="ps-h2h-games">';
+        r.byGame.forEach((g) => {
+          html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
+        });
+        html += '</ul></details>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  function renderH2hHtml(row) {
+    if (!row) {
+      return '<p class="ps-muted">You have not logged a competitive game with this friend yet.</p>';
+    }
+    const wr = row.winRate == null ? '\u2014' : String(row.winRate) + '%';
+    let html = '<div class="ps-h2h-hero"><div class="ps-h2h-hero-rec">' + esc(row.recordLabel) + '</div>'
+      + '<div class="ps-h2h-hero-sub">' + row.played + (row.played === 1 ? ' game together' : ' games together') + ' \u00b7 ' + wr + ' win rate</div></div>';
+    html += '<h3 class="ps-h">By Game</h3><ul class="ps-h2h-games">';
+    row.byGame.forEach((g) => {
+      html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
+    });
+    html += '</ul>';
+    html += '<h3 class="ps-h">Recent games</h3><ul class="ps-recent">';
+    row.recent.forEach((g) => {
+      const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+      const tag = g.result === 'W' ? 'Win' : g.result === 'L' ? 'Loss' : 'Tie';
+      html += '<li><span class="ps-recent-g">' + esc(g.gameName) + '</span><span class="ps-recent-r">' + esc(tag) + '</span>'
+        + '<span class="ps-recent-s">' + esc(String(g.myScore)) + '\u2013' + esc(String(g.theirScore)) + '</span>'
+        + '<span class="ps-recent-d">' + esc(when) + '</span></li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+
+  const PURE = {
+    normName, isIncomplete, durationMsOf, formatPlayTime, formatRecord, winRatePct,
+    computePlayerStats, findHeadToHead, renderStatsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) {
+    global.TallyItPlayerStats = PURE;
+    return;
+  }
+
+  const SVG = {
+    close: '<svg class="ps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+
+  let histMode = 'games';
+  let sheetFriend = null;
+  let lastFocus = null;
+  let refreshing = false;
+
+  function byId(id) { return doc.getElementById(id); }
+  function state() {
+    try { return global.ScoreTracker && ScoreTracker.getState ? ScoreTracker.getState() : null; } catch (_) { return null; }
+  }
+  function currentUser() {
+    const E = global.TallyItV26HistoryEngine;
+    try { if (E && E.user) return E.user(); } catch (_) {}
+    return null;
+  }
+  function displayName() {
+    const st = state();
+    const social = st && st.social;
+    const prof = social && social.profile;
+    if (prof && prof.display_name) return String(prof.display_name);
+    if (st && st.selfPlayer && st.selfPlayer.name) return String(st.selfPlayer.name);
+    const label = byId('soc-display-name-label');
+    return label ? String(label.textContent || '').trim() : '';
+  }
+  function signedIn() { return !!currentUser(); }
+  function historyGames() {
+    const E = global.TallyItV26HistoryEngine;
+    try { if (E && E.entries) return E.entries() || []; } catch (_) {}
+    const st = state();
+    return (st && Array.isArray(st.history)) ? st.history : [];
+  }
+  function meUser() {
+    const u = currentUser() || {};
+    return { id: u.id || null, displayName: displayName() };
+  }
+  function statsNow() {
+    return computePlayerStats(historyGames(), meUser());
+  }
+  function friendsAccepted() {
+    const st = state();
+    const fr = st && st.social && st.social.friends;
+    return (fr && Array.isArray(fr.accepted)) ? fr.accepted : [];
+  }
+
+  function ensureHistSeg() {
+    const view = byId('view-history');
+    if (!view) return null;
+    let seg = byId('ps-hist-seg');
+    if (seg) return seg;
+    const card = view.querySelector('.card') || view;
+    const h2 = card.querySelector('h2');
+    seg = doc.createElement('div');
+    seg.id = 'ps-hist-seg';
+    seg.className = 'ps-seg';
+    seg.setAttribute('role', 'tablist');
+    seg.setAttribute('aria-label', 'History sections');
+    seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="games" aria-selected="true">Games</button>'
+      + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>';
+    if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
+    else card.insertBefore(seg, card.firstChild);
+    seg.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ps-mode]');
+      if (!b) return;
+      setHistMode(b.getAttribute('data-ps-mode'));
+    });
+    return seg;
+  }
+
+  function ensureStatsPanel() {
+    const view = byId('view-history');
+    if (!view) return null;
+    let panel = byId('ps-stats-panel');
+    if (panel) return panel;
+    const list = byId('history-list');
+    panel = doc.createElement('div');
+    panel.id = 'ps-stats-panel';
+    panel.className = 'ps-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-label', 'My Stats');
+    if (list && list.parentNode) list.parentNode.appendChild(panel);
+    else (view.querySelector('.card') || view).appendChild(panel);
+    panel.addEventListener('click', (e) => {
+      const go = e.target.closest('[data-ps="play"]');
+      if (go && global.showView) global.showView('new');
+    });
+    return panel;
+  }
+
+  function setHistMode(mode) {
+    histMode = mode === 'stats' ? 'stats' : 'games';
+    const view = byId('view-history');
+    if (view) view.classList.toggle('ps-stats-on', histMode === 'stats');
+    const seg = ensureHistSeg();
+    if (seg) {
+      seg.hidden = !signedIn();
+      [...seg.querySelectorAll('[data-ps-mode]')].forEach((b) => {
+        const on = b.getAttribute('data-ps-mode') === histMode;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    const panel = ensureStatsPanel();
+    const tools = byId('v27-hl-tools');
+    const list = byId('history-list');
+    if (histMode === 'stats') {
+      if (tools) tools.hidden = true;
+      if (list) list.hidden = true;
+      if (panel) { panel.hidden = false; paintStats(); }
+    } else {
+      if (panel) panel.hidden = true;
+      if (list) list.hidden = false;
+      if (tools && list && list.getAttribute('data-v27-count') !== '0') tools.hidden = false;
+    }
+  }
+
+  function setHtml(el, html) {
+    if (!el) return;
+    if (el.getAttribute('data-ps-html') === html) return;
+    el.setAttribute('data-ps-html', html);
+    el.innerHTML = html;
+  }
+
+  function paintStats() {
+    const panel = ensureStatsPanel();
+    if (!panel) return;
+    if (!signedIn()) {
+      setHtml(panel, '<div class="ps-empty" role="status"><p class="ps-empty-t">Sign in to see your stats</p><p class="ps-empty-s">Stats are counted from games logged to your account.</p></div>');
+      return;
+    }
+    setHtml(panel, renderStatsHtml(statsNow()));
+  }
+
+  function ensureProfileBtn() {
+    const card = doc.querySelector('#view-social .soc-profile-card');
+    if (!card) return;
+    let btn = byId('ps-view-stats');
+    if (!btn) {
+      btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.id = 'ps-view-stats';
+      btn.className = 'ps-view-stats';
+      btn.textContent = 'View Stats';
+      const msg = byId('soc-profile-msg');
+      if (msg) card.insertBefore(btn, msg);
+      else card.appendChild(btn);
+      btn.addEventListener('click', openMyStats);
+    }
+    btn.hidden = !signedIn();
+  }
+
+  function openMyStats() {
+    if (global.showView) global.showView('history');
+    setHistMode('stats');
+    const panel = byId('ps-stats-panel');
+    if (panel) panel.scrollIntoView({ block: 'start' });
+  }
+
+  function friendFromRow(row) {
+    if (!row) return null;
+    const inc = row.querySelector('[onclick*="includeFriendInNextGame"]');
+    let id = null;
+    if (inc) {
+      const m = /includeFriendInNextGame\('([^']+)'\)/.exec(inc.getAttribute('onclick') || '');
+      if (m) id = m[1];
+    }
+    const nameEl = row.querySelector('.soc-row-name');
+    const name = nameEl ? nameEl.textContent.trim() : '';
+    const friends = friendsAccepted();
+    const hit = friends.find((f) => String(f.userId || f.id) === String(id)) || friends.find((f) => normName(f.displayName || f.name) === normName(name));
+    return hit || { userId: id, displayName: name, name: name };
+  }
+
+  function paintFriendPills() {
+    const list = byId('soc-friends-list');
+    if (!list || !signedIn()) return;
+    const stats = statsNow();
+    [...list.querySelectorAll('.soc-row')].forEach((row) => {
+      const friend = friendFromRow(row);
+      const rec = findHeadToHead(stats, friend);
+      let pill = row.querySelector('.ps-h2h-pill');
+      if (!rec) { if (pill) pill.remove(); return; }
+      if (!pill) {
+        pill = doc.createElement('button');
+        pill.type = 'button';
+        pill.className = 'ps-h2h-pill';
+        const info = row.querySelector('.soc-row-info') || row.querySelector('.soc-row-main');
+        if (info) info.appendChild(pill);
+        else row.appendChild(pill);
+      }
+      if (pill.textContent !== rec.recordLabel) pill.textContent = rec.recordLabel;
+      const aria = 'Head-to-head vs ' + (friend.displayName || friend.name || rec.name) + ', ' + rec.recordLabel;
+      if (pill.getAttribute('aria-label') !== aria) pill.setAttribute('aria-label', aria);
+      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openH2h(friend, rec); };
+    });
+  }
+
+  function ensureSheet() {
+    let sheet = byId('ps-h2h-sheet');
+    if (sheet) return sheet;
+    const scrim = doc.createElement('div');
+    scrim.id = 'ps-h2h-scrim';
+    scrim.className = 'ps-scrim';
+    scrim.hidden = true;
+    scrim.addEventListener('click', closeH2h);
+    sheet = doc.createElement('div');
+    sheet.id = 'ps-h2h-sheet';
+    sheet.className = 'ps-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'ps-h2h-title');
+    sheet.innerHTML = '<div class="ps-sheet-card">'
+      + '<div class="ps-sheet-head"><h2 id="ps-h2h-title">Head-to-Head</h2>'
+      + '<button type="button" class="ps-sheet-x" aria-label="Close">' + SVG.close + '</button></div>'
+      + '<div id="ps-h2h-body" class="ps-sheet-body"></div></div>';
+    sheet.querySelector('.ps-sheet-x').addEventListener('click', closeH2h);
+    sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeH2h(); } });
+    doc.body.appendChild(scrim);
+    doc.body.appendChild(sheet);
+    return sheet;
+  }
+
+  function openH2h(friend, rec) {
+    const sheet = ensureSheet();
+    const scrim = byId('ps-h2h-scrim');
+    sheetFriend = friend;
+    lastFocus = doc.activeElement;
+    const name = (friend && (friend.displayName || friend.name)) || (rec && rec.name) || 'Friend';
+    byId('ps-h2h-title').textContent = 'Head-to-Head vs ' + name;
+    setHtml(byId('ps-h2h-body'), renderH2hHtml(rec || findHeadToHead(statsNow(), friend)));
+    sheet.hidden = false;
+    scrim.hidden = false;
+    const x = sheet.querySelector('.ps-sheet-x');
+    if (x) x.focus();
+  }
+
+  function closeH2h() {
+    const sheet = byId('ps-h2h-sheet');
+    const scrim = byId('ps-h2h-scrim');
+    if (sheet) sheet.hidden = true;
+    if (scrim) scrim.hidden = true;
+    sheetFriend = null;
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (_) {}
+  }
+
+  let obs = null;
+  let refreshTimer = null;
+
+  function refresh() {
+    if (refreshing) return;
+    refreshing = true;
+    if (obs) obs.disconnect();
+    try { refreshNow(); } finally {
+      refreshing = false;
+      watch();
+    }
+  }
+
+  function scheduleRefresh() {
+    if (refreshTimer) return;
+    refreshTimer = setTimeout(() => { refreshTimer = null; refresh(); }, 40);
+  }
+
+  function refreshNow() {
+    if (!signedIn()) {
+      const btn = byId('ps-view-stats');
+      if (btn) btn.hidden = true;
+      const seg = byId('ps-hist-seg');
+      if (seg) seg.hidden = true;
+      if (histMode === 'stats') setHistMode('games');
+    }
+    ensureHistSeg();
+    ensureStatsPanel();
+    ensureProfileBtn();
+    if (histMode === 'stats') {
+      const tools = byId('v27-hl-tools');
+      const list = byId('history-list');
+      if (tools && !tools.hidden) tools.hidden = true;
+      if (list && !list.hidden) list.hidden = true;
+      paintStats();
+    }
+    paintFriendPills();
+    if (sheetFriend && byId('ps-h2h-sheet') && !byId('ps-h2h-sheet').hidden) {
+      setHtml(byId('ps-h2h-body'), renderH2hHtml(findHeadToHead(statsNow(), sheetFriend)));
+    }
+  }
+
+  function watch() {
+    if (!obs) return;
+    const hist = byId('view-history');
+    const friends = byId('soc-friends-list');
+    const social = byId('view-social');
+    if (hist) obs.observe(hist, { childList: true, subtree: true });
+    if (friends) obs.observe(friends, { childList: true, subtree: true });
+    if (social) obs.observe(social, { childList: true, subtree: false });
+  }
+
+  function boot() {
+    obs = new MutationObserver(() => { scheduleRefresh(); });
+    refresh();
+    doc.addEventListener('click', (e) => {
+      const nav = e.target.closest && e.target.closest('.bottom-nav button, [data-view]');
+      if (nav) setTimeout(refresh, 50);
+    });
+    global.addEventListener('tally:display-name', () => refresh());
+  }
+
+  const api = Object.assign({}, PURE, {
+    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow
+  });
+  global.TallyItPlayerStats = api;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
