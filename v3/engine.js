@@ -3494,8 +3494,22 @@
   const sameId = (a, b) => !!a && !!b && String(a).toLowerCase() === String(b).toLowerCase();
   function setSocialLoading(on) {
     const btn = byId('btn-refresh-social');
-    if (btn) { btn.classList.toggle('is-loading', !!on); btn.setAttribute('aria-busy', on ? 'true' : 'false'); }
+    if (btn) {
+      btn.classList.toggle('is-loading', !!on);
+      btn.setAttribute('aria-busy', on ? 'true' : 'false');
+      btn.disabled = !!on;
+    }
     setHidden(byId('soc-loading-banner'), !on);
+  }
+  let socToastTimer = null;
+  function showSocialToast(msg) {
+    const t = byId('soc-refresh-toast');
+    if (!t || !msg) return;
+    t.textContent = String(msg);
+    t.hidden = false;
+    t.classList.add('show');
+    clearTimeout(socToastTimer);
+    socToastTimer = setTimeout(() => { t.classList.remove('show'); t.hidden = true; }, 2800);
   }
   function showFriendsError(msg) {
     const banner = byId('soc-error-banner');
@@ -3565,6 +3579,35 @@
     if (stale()) return;
     if (silent) { if (currentView === 'history') renderHistory(); else if (currentView === 'new') renderHome(); updateNavDot(); return; }
     rerenderSocialViews();
+  }
+  let friendsRefreshBusy = false;
+  async function refreshFriendsScreen() {
+    if (friendsRefreshBusy) return;
+    const btn = byId('btn-refresh-social');
+    if (btn && (btn.disabled || btn.getAttribute('aria-busy') === 'true')) return;
+    if (!currentUser) { showSocialToast('Sign in to refresh friends.'); return; }
+    if (!SAPI()) { showSocialToast('Could not refresh friends. Check your connection.'); return; }
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      showSocialToast('You are offline. Check your connection and try again.');
+      return;
+    }
+    friendsRefreshBusy = true;
+    if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-loading'); }
+    try {
+      await refreshSocial(true);
+      if (btn) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.classList.add('is-loading'); }
+      const feed = global.TallyItV30Feed;
+      if (feed && typeof feed.refresh === 'function') {
+        try { await feed.refresh(); } catch (_) {}
+      }
+      if (lastFriendsError) showSocialToast('Could not refresh friends. Check your connection.');
+    } catch (e) {
+      console.warn('[social] friends refresh failed', e);
+      showSocialToast('Could not refresh friends. Check your connection.');
+    } finally {
+      friendsRefreshBusy = false;
+      setSocialLoading(false);
+    }
   }
   function rerenderSocialViews() {
     updateNavDot();
@@ -4193,7 +4236,7 @@
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, saveDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
-    addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial,
+    addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
