@@ -588,6 +588,22 @@
     }
   }
 
+  async function lookupProfileById(userId) {
+    const id = String(userId || '').trim();
+    if (!id) return null;
+    const user = await getAuthUser();
+    if (!user) return null;
+    const client = getClient();
+    if (shouldSkipSupabase(client)) return null;
+    try {
+      const { data, error } = await client.from('profiles').select('id, display_name, friend_code').eq('id', id).maybeSingle();
+      if (error || !data) return null;
+      return data;
+    } catch (_) {
+      return null;
+    }
+  }
+
   async function sendFriendRequest(identifier) {
     const parsed = parseFriendQrInput(identifier);
     if (!parsed.ok) return { ok: false, error: 'Enter a friend email or friend code.' };
@@ -1576,6 +1592,7 @@
     ensureProfile,
     updateDisplayName,
     lookupUser,
+    lookupProfileById,
     listFriends,
     sendFriendRequest,
     respondFriendRequest,
