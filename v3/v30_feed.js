@@ -181,10 +181,28 @@
     items.forEach((x) => v._urls.set(x.path, { url: x.url, expires_at: x.expires_at }));
     if (FAILED.size) render(); else applyThumbs();
   }
+  function thumbPlaceholder() {
+    const ph = doc.createElement('span');
+    ph.className = 'v30-fd-th ph'; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', 'Photo not loaded');
+    ph.innerHTML = '<svg class="v30-fd-ic" ' + S + '>' + P.cam + '</svg>';
+    return ph;
+  }
+  function failThumb(img) {
+    const p = img && img.getAttribute('data-path'); if (p) FAILED.add(p);
+    if (img && img.isConnected) img.replaceWith(thumbPlaceholder());
+  }
+  function armThumb(img) {
+    if (!img || img.__v30Fail) return;
+    img.__v30Fail = true;
+    img.addEventListener('error', () => failThumb(img));
+  }
   function applyThumbs() {
     const v = V(), panel = doc.getElementById('soc-panel-feed'); if (!panel) return;
     $$('img.v30-fd-th[data-path]', panel).forEach((img) => {
-      const hit = v && v._urls && v._urls.get(img.getAttribute('data-path'));
+      armThumb(img);
+      const p = img.getAttribute('data-path');
+      if (FAILED.has(p)) { failThumb(img); return; }
+      const hit = v && v._urls && v._urls.get(p);
       if (hit && v.pure.urlFresh(hit)) { if (img.getAttribute('src') !== hit.url) img.setAttribute('src', hit.url); }
     });
   }
@@ -287,6 +305,7 @@
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
+    $$('img.v30-fd-th[data-path]', list).forEach(armThumb);
   }
   const skel = (n) => Array.from({ length: n }, () => '<article class="v27-hl-card v30-fd-sk" data-game="other" aria-hidden="true"><div class="r1"><i class="art"></i><div class="nm"><i class="a"></i><i class="b"></i></div><i class="d"></i></div><i class="l" style="width:70%"></i><i class="l" style="width:62%"></i><i class="l" style="width:48%"></i></article>').join('');
   function render() {
@@ -299,8 +318,7 @@
     let h = '';
     if (!noFriends) {
       const status = loading ? 'Updating\u2026' : off ? (at ? 'Last updated ' + at : 'Offline') : F.err ? 'Not updated' : at ? 'Updated ' + at : '';
-      h += '<div class="v30-fd-bar"><p class="v30-fd-status" role="status">' + esc(status) + '</p><button type="button" class="soc-refresh-btn v30-fd-refresh' + (loading ? ' is-loading' : '') + '" data-fd="refresh" aria-label="Refresh feed"' +
-        (off ? ' aria-disabled="true"' : '') + (loading ? ' aria-busy="true"' : '') + '><svg ' + S + '>' + P.refresh + '</svg><span>Refresh</span></button></div>';
+      h += '<div class="v30-fd-bar"><p class="v30-fd-status" role="status">' + esc(status) + '</p></div>';
     }
     if (!F.games.length) {
       if (loading || (F.st === 'idle' && !F.at && !F.err && m === 'live')) h += '<div class="soc-state-banner is-loading" role="status" aria-live="polite"><span>Loading posted games\u2026</span></div><div class="v30-fd-cards" aria-busy="true">' + skel(3) + '</div>';

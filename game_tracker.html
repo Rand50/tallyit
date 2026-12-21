@@ -16663,7 +16663,9 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 </style>
 <style id="v40-feed-ix-css">
 /* TallyIt v40 - Feed reactions and comments. Shared scale: 44px taps, 12/16 radius, type 12/14/16/18,
-   1.75px stroke icons, solid surfaces, no blur, no emoji. Inert until v40_feed_interactions.js adds .v40-ix. */
+   1.75px stroke icons, solid surfaces, no blur, no emoji. Inert until v40_feed_interactions.js adds .v40-ix.
+   Active and disabled states use each card's --v27-* palette so light parchment cards keep dark ink
+   (the app --accent is alabaster #f4f1ea and disappears on cream). */
 .v40-ix { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--v27-cb, rgba(255,255,255,.12)); min-width: 0; }
 .v40-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
 .v40-rxs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; }
@@ -16676,7 +16678,12 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
   font-family: inherit; font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer;
 }
 .v40-rx { padding: 0 8px; }
-.v40-rx.is-on, .v40-cbtn.is-on { border-color: var(--accent, #d4a853); color: var(--accent, #d4a853); background: var(--v27-cs, #14161b); }
+.v40-rx.is-on, .v40-cbtn.is-on {
+  border-color: var(--v27-ct, #3b2814);
+  color: var(--v27-ct, #3b2814);
+  background: var(--v27-cs2, #e6d2a3);
+  box-shadow: inset 0 0 0 1px var(--v27-ct, #3b2814);
+}
 .v40-ic { width: 18px; height: 18px; flex: none; }
 .v40-n { font-size: 12px; font-weight: 700; min-width: 0.8em; }
 .v40-cbtn { margin-left: auto; }
@@ -16693,22 +16700,32 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 .v40-msg { margin: 0; font-size: 14px; line-height: 1.4; color: var(--v27-cm, #94a3b8); }
 .v40-compose { display: grid; gap: 8px; min-width: 0; }
 .v40-in {
-  box-sizing: border-box; width: 100%; min-height: 44px; max-height: 160px; resize: vertical;
+  box-sizing: border-box; width: 100%; min-height: 44px; max-height: 160px; resize: none;
   padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v27-cb, rgba(255,255,255,.18));
   background: var(--v27-cs, #14161b); color: var(--v27-ct, #f1f5f9);
   font-family: inherit; font-size: 16px; font-weight: 400; line-height: 1.4;
 }
 .v40-compose-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .v40-left { font-size: 12px; color: var(--v27-cm, #94a3b8); min-height: 12px; }
-.v40-send { background: var(--accent, #d4a853); border-color: transparent; color: #0c0d10; }
-.v40-send:disabled { opacity: 0.45; cursor: default; }
+.v40-send { background: var(--v27-cw, #c99a3e); border-color: transparent; color: var(--v27-cwi, #1f1300); }
+.v40-send:disabled {
+  opacity: 1; cursor: default;
+  background: var(--v27-cs2, #e6d2a3);
+  border-color: var(--v27-cb, rgba(59, 40, 20, 0.2));
+  color: var(--v27-ct, #3b2814);
+}
 .v40-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .v40-sec { margin-top: 8px; }
 .v40-sec .v40-ix { border-top: 0; padding-top: 0; margin-top: 0; }
-#v26-hist-sheet .v40-rx, #v26-hist-sheet .v40-cbtn, #v26-hist-sheet .v40-send, #v26-hist-sheet .v40-del, #v26-hist-sheet .v40-in {
+#v26-hist-sheet .v40-rx, #v26-hist-sheet .v40-cbtn, #v26-hist-sheet .v40-del, #v26-hist-sheet .v40-in {
   background: var(--v26-hist-surf, #14161b); color: var(--v26-hist-ink, #f1f5f9); border-color: var(--v26-hist-line, rgba(255,255,255,.18));
 }
-#v26-hist-sheet .v40-send { background: var(--accent, #d4a853); color: #0c0d10; border-color: transparent; }
+#v26-hist-sheet .v40-rx.is-on, #v26-hist-sheet .v40-cbtn.is-on {
+  background: var(--v26-hist-surf2, #1a1d24); color: var(--v26-hist-ink, #f1f5f9);
+  border-color: var(--v26-hist-ink, #f1f5f9); box-shadow: inset 0 0 0 1px var(--v26-hist-ink, #f1f5f9);
+}
+#v26-hist-sheet .v40-send { background: #d4a853; color: #0c0d10; border-color: transparent; }
+#v26-hist-sheet .v40-send:disabled { background: #1a1d24; border-color: rgba(255,255,255,.18); color: #f1f5f9; }
 @media (prefers-reduced-motion: reduce) { .v40-rx, .v40-cbtn { transition: none; } }
 
 </style>
@@ -51324,10 +51341,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     items.forEach((x) => v._urls.set(x.path, { url: x.url, expires_at: x.expires_at }));
     if (FAILED.size) render(); else applyThumbs();
   }
+  function thumbPlaceholder() {
+    const ph = doc.createElement('span');
+    ph.className = 'v30-fd-th ph'; ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', 'Photo not loaded');
+    ph.innerHTML = '<svg class="v30-fd-ic" ' + S + '>' + P.cam + '</svg>';
+    return ph;
+  }
+  function failThumb(img) {
+    const p = img && img.getAttribute('data-path'); if (p) FAILED.add(p);
+    if (img && img.isConnected) img.replaceWith(thumbPlaceholder());
+  }
+  function armThumb(img) {
+    if (!img || img.__v30Fail) return;
+    img.__v30Fail = true;
+    img.addEventListener('error', () => failThumb(img));
+  }
   function applyThumbs() {
     const v = V(), panel = doc.getElementById('soc-panel-feed'); if (!panel) return;
     $$('img.v30-fd-th[data-path]', panel).forEach((img) => {
-      const hit = v && v._urls && v._urls.get(img.getAttribute('data-path'));
+      armThumb(img);
+      const p = img.getAttribute('data-path');
+      if (FAILED.has(p)) { failThumb(img); return; }
+      const hit = v && v._urls && v._urls.get(p);
       if (hit && v.pure.urlFresh(hit)) { if (img.getAttribute('src') !== hit.url) img.setAttribute('src', hit.url); }
     });
   }
@@ -51430,6 +51465,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
+    $$('img.v30-fd-th[data-path]', list).forEach(armThumb);
   }
   const skel = (n) => Array.from({ length: n }, () => '<article class="v27-hl-card v30-fd-sk" data-game="other" aria-hidden="true"><div class="r1"><i class="art"></i><div class="nm"><i class="a"></i><i class="b"></i></div><i class="d"></i></div><i class="l" style="width:70%"></i><i class="l" style="width:62%"></i><i class="l" style="width:48%"></i></article>').join('');
   function render() {
@@ -51442,8 +51478,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let h = '';
     if (!noFriends) {
       const status = loading ? 'Updating\u2026' : off ? (at ? 'Last updated ' + at : 'Offline') : F.err ? 'Not updated' : at ? 'Updated ' + at : '';
-      h += '<div class="v30-fd-bar"><p class="v30-fd-status" role="status">' + esc(status) + '</p><button type="button" class="soc-refresh-btn v30-fd-refresh' + (loading ? ' is-loading' : '') + '" data-fd="refresh" aria-label="Refresh feed"' +
-        (off ? ' aria-disabled="true"' : '') + (loading ? ' aria-busy="true"' : '') + '><svg ' + S + '>' + P.refresh + '</svg><span>Refresh</span></button></div>';
+      h += '<div class="v30-fd-bar"><p class="v30-fd-status" role="status">' + esc(status) + '</p></div>';
     }
     if (!F.games.length) {
       if (loading || (F.st === 'idle' && !F.at && !F.err && m === 'live')) h += '<div class="soc-state-banner is-loading" role="status" aria-live="polite"><span>Loading posted games\u2026</span></div><div class="v30-fd-cards" aria-busy="true">' + skel(3) + '</div>';
