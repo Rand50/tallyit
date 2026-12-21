@@ -125,3 +125,12 @@ body.theme-terraformingmars .v26-hist-sheet {
 body.theme-terraformingmars .v26-hist-bar, body.theme-terraformingmars .v26-hist-foot { color: #f7f1e6; }
 body.theme-terraformingmars .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 241, 230, 0.1); border-color: rgba(216, 196, 168, 0.35); color: #f7f1e6; }
 body.theme-terraformingmars .v26-hist-foot .v26-hist-btn-ghost { color: #f7f1e6; border-color: rgba(216, 196, 168, 0.4); }
+
+body.theme-euchre .v26-hist-sheet {
+  --v26-bg: #f5ecdc; --v26-bg2: #faf4e8; --v26-surface: #faf4e8; --v26-surface2: #f5ecdc; --v26-text: #1b365d; --v26-muted: #5c5348;
+  --v26-border: rgba(27, 54, 93, 0.2); --v26-accent: #9b2335; --v26-accent-ink: #faf4e8; --v26-win: #1b365d; --v26-win-soft: rgba(27, 54, 93, 0.12);
+  --v26-neg: #9b2335; --v26-bar: #1b365d; --v26-input: #fffaf1;
+}
+body.theme-euchre .v26-hist-bar, body.theme-euchre .v26-hist-foot { color: #faf4e8; }
+body.theme-euchre .v26-hist-bar .v26-hist-iconbtn { background: rgba(250, 244, 232, 0.12); border-color: rgba(196, 161, 90, 0.45); color: #faf4e8; }
+body.theme-euchre .v26-hist-foot .v26-hist-btn-ghost { color: #faf4e8; border-color: rgba(250, 244, 232, 0.35); }

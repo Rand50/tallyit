@@ -858,3 +858,71 @@
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-yellow { background: #e0b42a; }
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-black { background: #2a2a2c; }
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-on { border-color: #f7f1e6; }
+
+/* 15. EUCHRE — Lakeside Card Room */
+#setup-screen.setup-theme-euchre {
+  --st-bg: #e8d3a8;
+  --st-bg-image: url("assets/euchre/euchre_lakeside_bg.webp");
+  --st-card: #faf4e8;
+  --st-card-border: rgba(27, 54, 93, 0.22);
+  --st-surface: #f5ecdc;
+  --st-surface-border: rgba(27, 54, 93, 0.18);
+  --st-text: #1b365d;
+  --st-muted: #5c5348;
+  --st-accent: #9b2335;
+  --st-accent-soft: rgba(155, 35, 53, 0.12);
+  --st-accent-border: rgba(196, 161, 90, 0.7);
+  --st-cta-bg: #1b365d;
+  --st-cta-text: #faf4e8;
+  --st-cta-shadow: 0 4px 0 #12243f;
+  --st-sticky-bg: #faf4e8;
+  --st-input-bg: #fffaf1;
+  --st-input-text: #1b365d;
+  --st-input-placeholder: #7a7064;
+  --st-chip-bg: #f5ecdc;
+  --st-chip-text: #1b365d;
+  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-euchre {
+  background-size: cover;
+  background-position: center top;
+}
+#setup-screen.setup-theme-euchre #eu-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
+#setup-screen.setup-theme-euchre .eu-setup-pairs {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-label {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-pills,
+#setup-screen.setup-theme-euchre .eu-setup-dealers { display: flex; flex-wrap: wrap; gap: 8px; }
+#setup-screen.setup-theme-euchre .eu-setup-pill,
+#setup-screen.setup-theme-euchre .eu-setup-dealer,
+#setup-screen.setup-theme-euchre .eu-setup-stick {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(27, 54, 93, 0.22);
+  background: #fffaf1;
+  color: #1b365d;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-euchre .eu-setup-pill.is-on,
+#setup-screen.setup-theme-euchre .eu-setup-dealer.is-on,
+#setup-screen.setup-theme-euchre .eu-setup-stick.is-on {
+  background: #1b365d;
+  color: #faf4e8;
+  border-color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-stick { width: 100%; margin-top: 10px; }

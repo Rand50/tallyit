@@ -185,6 +185,8 @@ body.theme-catan .app-header { display: none; }
 #ttr-shell { display: none; }
 /* Terraforming Mars Tharsis Tabletop Ledger: only shown with body.theme-terraformingmars */
 #tm-shell { display: none; }
+/* Euchre Lakeside Card Room: only shown with body.theme-euchre */
+#eu-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -335,6 +337,11 @@ __TTR_CSS__
 <!-- ===================== TERRAFORMING MARS (Tharsis Tabletop Ledger; strictly scoped to body.theme-terraformingmars) ===================== -->
 <style id="terraformingmars-theme">
 __TM_CSS__
+</style>
+
+<!-- ===================== EUCHRE (Lakeside Card Room; strictly scoped to body.theme-euchre) ===================== -->
+<style id="euchre-theme">
+__EU_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -620,6 +627,9 @@ __TTR_MARKUP__
 
     <!-- Terraforming Mars Tharsis Tabletop Ledger: only visible with body.theme-terraformingmars -->
 __TM_MARKUP__
+
+    <!-- Euchre Lakeside Card Room: only visible with body.theme-euchre -->
+__EU_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -911,6 +921,13 @@ __TM_LOGIC__
 </script>
 <script id="terraformingmars-ui">
 __TM_JS__
+</script>
+<!-- Euchre scoring (window.EuchreLogic) + UI (window.EuchreUI) -->
+<script id="euchre-logic">
+__EU_LOGIC__
+</script>
+<script id="euchre-ui">
+__EU_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

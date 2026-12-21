@@ -108,6 +108,7 @@ require(path.join(ROOT, 'spoons_scoring.js'));
 require(path.join(ROOT, 'backgammon_scoring.js'));
 require(path.join(ROOT, 'tickettoride_scoring.js'));
 require(path.join(ROOT, 'terraformingmars_logic.js'));
+require(path.join(ROOT, 'euchre_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -129,6 +130,13 @@ global.TerraformingMarsSetup = {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 5) return { ok: false, error: 'Terraforming Mars needs 1 to 5 players.' };
     return { ok: true, map: 'tharsis', sides: list };
+  }
+};
+global.EuchreSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length !== 4) return { ok: false, error: 'Euchre needs exactly 4 players.' };
+    return { ok: true, sides: list, targetScore: 10, stickTheDealer: true, dealerIndex: 0 };
   }
 };
 loadScript('v21_controller.js');
@@ -168,12 +176,12 @@ function scored(game) {
 
 function begin(type) {
   global.selectGame(type);
-  ['Ann', 'Bo', 'Cy'].forEach((n) => {
+  ['Ann', 'Bo', 'Cy'].concat(type === 'euchre' ? ['Dee'] : []).forEach((n) => {
     document.getElementById('new-player-name').value = n;
     global.addPlayer();
   });
   (ST.getState().players || []).forEach((name, i) => {
-    global.togglePlayer(i, type !== 'backgammon' || i < 2);
+    global.togglePlayer(i, type === 'euchre' ? i < 4 : type !== 'backgammon' || i < 2);
   });
   if (type === 'aeonsend') {
     require(path.join(ROOT, 'aeonsend_logic.js'));
@@ -461,9 +469,18 @@ t('terraformingmars: one greenery step undoes to the opening ledger', () => {
   });
 });
 
+t('euchre: one made hand undoes to the opening table', () => {
+  roundTrip('euchre', () => {
+    const game = g();
+    const r = global.EuchreLogic.scoreHand(game.eu, 'made');
+    assert.ok(r && r.ok, r && r.error);
+    global.EuchreEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

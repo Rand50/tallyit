@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v44-spoons-walnut-2026-12-20">
+<meta name="score-tracker-build" content="v45-euchre-2026-12-20">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -185,6 +185,8 @@ body.theme-catan .app-header { display: none; }
 #ttr-shell { display: none; }
 /* Terraforming Mars Tharsis Tabletop Ledger: only shown with body.theme-terraformingmars */
 #tm-shell { display: none; }
+/* Euchre Lakeside Card Room: only shown with body.theme-euchre */
+#eu-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -273,7 +275,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -377,11 +379,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -389,7 +391,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -400,13 +402,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -666,7 +668,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -680,7 +682,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -697,7 +699,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -705,16 +707,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -9802,6 +9804,389 @@ body.theme-terraformingmars #tm-shell input:focus-visible { outline: 2px solid v
 
 </style>
 
+<!-- ===================== EUCHRE (Lakeside Card Room; strictly scoped to body.theme-euchre) ===================== -->
+<style id="euchre-theme">
+
+body.theme-euchre {
+  --eu-cream: #faf4e8;
+  --eu-cream-2: #f5ecdc;
+  --eu-navy: #1b365d;
+  --eu-navy-2: #163056;
+  --eu-crimson: #9b2335;
+  --eu-crimson-2: #b4232c;
+  --eu-teal: #1f6b62;
+  --eu-brass: #c4a15a;
+  --eu-brass-2: #a7843d;
+  --eu-ink: #1c2430;
+  --eu-muted: #5c5348;
+  --eu-serif: Georgia, "Times New Roman", serif;
+  --eu-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: #c4a574;
+  background-image: url("./assets/euchre/euchre_lakeside_bg.webp");
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  color: var(--eu-ink);
+  font-family: var(--eu-sans);
+  overflow-x: hidden;
+}
+body.theme-euchre .app-header {
+  position: relative;
+  z-index: 3;
+  background: #faf4e8;
+  color: var(--eu-navy);
+  border-bottom: 1px solid rgba(27, 54, 93, 0.12);
+}
+body.theme-euchre .app-header .app-brand h1,
+body.theme-euchre .app-header .v20-hmenu-btn { color: var(--eu-navy); }
+body.theme-euchre #generic-board,
+body.theme-euchre #catan-board,
+body.theme-euchre #flip7-board,
+body.theme-euchre #carc-board,
+body.theme-euchre #nz-shell,
+body.theme-euchre #rk-shell,
+body.theme-euchre #sw-shell,
+body.theme-euchre #ht-shell,
+body.theme-euchre #oh-shell,
+body.theme-euchre #qw-shell,
+body.theme-euchre #sp-shell,
+body.theme-euchre #bg-shell,
+body.theme-euchre #ae-board,
+body.theme-euchre #ae-shell,
+body.theme-euchre #ttr-shell,
+body.theme-euchre #tm-shell,
+body.theme-euchre #dice-open-btn { display: none !important; }
+body.theme-euchre #eu-shell { display: flex; }
+
+body.theme-euchre #view-active {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0;
+}
+body.theme-euchre #eu-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: calc(100dvh - 56px);
+  padding: calc(4px + var(--tt-sat-c, 8px)) 12px calc(var(--v262-dock-h, 78px) + var(--tt-nav-h, 64px) + var(--tt-fb-pad, 0px) + 10px);
+  box-sizing: border-box;
+}
+body.theme-euchre #eu-shell *,
+body.theme-euchre #eu-shell *::before,
+body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
+body.theme-euchre .eu-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-euchre #eu-shell > :not(.eu-backdrop) { position: relative; z-index: 1; }
+body.theme-euchre .eu-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+body.theme-euchre .eu-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 92px;
+}
+body.theme-euchre .eu-head-copy { flex: 1 1 auto; min-width: 0; padding-top: 4px; }
+body.theme-euchre .eu-title {
+  margin: 0;
+  font-family: var(--eu-serif);
+  font-size: clamp(34px, 9vw, 46px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: var(--eu-navy);
+}
+body.theme-euchre .eu-sub {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--eu-navy);
+}
+body.theme-euchre .eu-dealer {
+  margin: 3px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--eu-muted);
+}
+body.theme-euchre .eu-cube {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  filter: drop-shadow(0 8px 10px rgba(40, 28, 12, 0.28));
+}
+body.theme-euchre .eu-cube-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+body.theme-euchre .eu-cube-suit {
+  position: absolute;
+  left: 46%;
+  top: 54%;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  fill: #1a1a1a;
+}
+body.theme-euchre .eu-cube-suit.is-hearts,
+body.theme-euchre .eu-cube-suit.is-diamonds { fill: #b4232c; }
+
+body.theme-euchre .eu-scores {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+body.theme-euchre .eu-card {
+  background: #faf4e8;
+  background-image:
+    radial-gradient(rgba(90, 70, 40, 0.05) 0.6px, transparent 0.7px);
+  background-size: 3px 3px;
+  border-radius: 14px;
+  padding: 12px 10px 10px;
+  text-align: center;
+  box-shadow: 0 8px 18px rgba(40, 28, 12, 0.16);
+  border: 1px solid rgba(120, 90, 50, 0.18);
+  position: relative;
+}
+body.theme-euchre .eu-card::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(27, 54, 93, 0.28);
+  border-radius: 10px;
+  pointer-events: none;
+}
+body.theme-euchre .eu-card-0::before { border-color: rgba(155, 35, 53, 0.45); box-shadow: inset 0 0 0 1px rgba(155, 35, 53, 0.18); }
+body.theme-euchre .eu-card-1::before { border-color: rgba(27, 54, 93, 0.4); box-shadow: inset 0 0 0 1px rgba(27, 54, 93, 0.16); }
+body.theme-euchre .eu-card.is-lead { box-shadow: 0 0 0 2px rgba(196, 161, 90, 0.85), 0 8px 18px rgba(40, 28, 12, 0.16); }
+body.theme-euchre .eu-card.is-win { box-shadow: 0 0 0 3px #c4a15a, 0 8px 18px rgba(40, 28, 12, 0.18); }
+body.theme-euchre .eu-team-name {
+  margin: 0;
+  font-family: var(--eu-serif);
+  font-size: clamp(15px, 4.2vw, 20px);
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+body.theme-euchre .eu-card-0 .eu-team-name { color: var(--eu-crimson); }
+body.theme-euchre .eu-card-1 .eu-team-name { color: var(--eu-navy); }
+body.theme-euchre .eu-team-score {
+  margin: 4px 0 8px;
+  font-family: var(--eu-serif);
+  font-size: clamp(48px, 14vw, 68px);
+  font-weight: 700;
+  line-height: 0.9;
+}
+body.theme-euchre .eu-card-0 .eu-team-score { color: var(--eu-crimson); }
+body.theme-euchre .eu-card-1 .eu-team-score { color: var(--eu-navy); }
+body.theme-euchre .eu-pips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-height: 14px;
+}
+body.theme-euchre .eu-pip {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: transparent;
+}
+body.theme-euchre .eu-card-0 .eu-pip { color: var(--eu-crimson); }
+body.theme-euchre .eu-card-1 .eu-pip { color: var(--eu-navy); }
+body.theme-euchre .eu-pip.is-on { background: currentColor; }
+
+body.theme-euchre .eu-hand {
+  position: relative;
+  background: #faf4e8;
+  background-image: radial-gradient(rgba(90, 70, 40, 0.05) 0.6px, transparent 0.7px);
+  background-size: 3px 3px;
+  border-radius: 16px;
+  padding: 12px 12px 12px;
+  box-shadow: 0 8px 18px rgba(40, 28, 12, 0.16);
+  border: 1px solid rgba(120, 90, 50, 0.18);
+}
+body.theme-euchre .eu-hand::before,
+body.theme-euchre .eu-hand::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+body.theme-euchre .eu-hand::before {
+  top: 7px; left: 7px;
+  border-top: 1.5px solid rgba(155, 35, 53, 0.55);
+  border-left: 1.5px solid rgba(155, 35, 53, 0.55);
+  border-top-left-radius: 8px;
+}
+body.theme-euchre .eu-hand::after {
+  right: 7px; bottom: 7px;
+  border-right: 1.5px solid rgba(27, 54, 93, 0.5);
+  border-bottom: 1.5px solid rgba(27, 54, 93, 0.5);
+  border-bottom-right-radius: 8px;
+}
+body.theme-euchre .eu-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--eu-navy);
+}
+body.theme-euchre .eu-suits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+body.theme-euchre .eu-suit {
+  min-height: 52px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(27, 54, 93, 0.18);
+  background: #fffaf1;
+  color: #1a1a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+body.theme-euchre .eu-suit svg { width: 28px; height: 28px; fill: currentColor; }
+body.theme-euchre .eu-suit.is-red { color: #b4232c; }
+body.theme-euchre .eu-suit.is-on {
+  border-color: var(--eu-navy);
+  box-shadow: 0 0 0 2px rgba(27, 54, 93, 0.18);
+  background: #fff;
+}
+body.theme-euchre .eu-maker-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+body.theme-euchre .eu-maker-block { flex: 1 1 auto; min-width: 0; }
+body.theme-euchre .eu-maker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+  background: #efe6d4;
+  border-radius: 999px;
+  padding: 3px;
+}
+body.theme-euchre .eu-maker-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--eu-navy);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-euchre .eu-maker-btn.is-on {
+  background: #fff;
+  color: var(--eu-crimson);
+  box-shadow: 0 1px 4px rgba(40, 28, 12, 0.12);
+}
+body.theme-euchre #eu-maker-1.is-on { color: var(--eu-navy); }
+body.theme-euchre .eu-alone-block { flex: 0 0 auto; text-align: center; }
+body.theme-euchre .eu-alone {
+  width: 52px;
+  min-width: 52px;
+  height: 32px;
+  min-height: 32px !important;
+  border: 0;
+  border-radius: 999px;
+  background: #d9d0c2;
+  position: relative;
+  padding: 0;
+}
+body.theme-euchre .eu-alone-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,.2);
+}
+body.theme-euchre .eu-alone[aria-checked="true"] { background: #c4a15a; }
+body.theme-euchre .eu-alone[aria-checked="true"] .eu-alone-knob { left: 23px; }
+body.theme-euchre .eu-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+body.theme-euchre .eu-act {
+  min-height: 58px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  padding: 6px 2px;
+  box-shadow: 0 3px 0 rgba(20, 16, 10, 0.18);
+}
+body.theme-euchre .eu-act span { font-size: 16px; font-weight: 800; line-height: 1; }
+body.theme-euchre .eu-act small { font-size: 10px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
+body.theme-euchre .eu-act-made { background: #1b365d; }
+body.theme-euchre .eu-act-march { background: #1f6b62; }
+body.theme-euchre .eu-act-euchred { background: #9b2335; }
+body.theme-euchre .eu-act-lone { background: #c4a15a; color: #2a2114; }
+body.theme-euchre .eu-act:disabled { opacity: 0.45; }
+body.theme-euchre .eu-win,
+body.theme-euchre .eu-msg {
+  margin: 8px 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+}
+body.theme-euchre .eu-win { color: var(--eu-navy); }
+body.theme-euchre .eu-msg { color: var(--eu-crimson); }
+body.theme-euchre .eu-win[hidden],
+body.theme-euchre .eu-msg[hidden] { display: none; }
+
+body.theme-euchre #v262-ctl {
+  --v262-surf: #faf4e8;
+  --v262-fg: #1b365d;
+  --v262-frame: #c4a15a;
+  --v262-acc: #1b365d;
+  --v262-acc-ink: #faf4e8;
+  --v262-danger: #9b2335;
+}
+body.theme-euchre .bottom-nav {
+  --tt-nav-bg: #f5ecdc;
+  --tt-nav-fg: #1b365d;
+  --tt-nav-line: #c4a15a;
+  --tt-nav-dot: #9b2335;
+  --tt-nav-font: Georgia, "Times New Roman", serif;
+}
+body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #1b365d; --tt-dlg-acc-ink: #faf4e8; }
+body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid var(--eu-navy); outline-offset: 2px; }
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -13336,6 +13721,74 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-black { background: #2a2a2c; }
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-on { border-color: #f7f1e6; }
 
+
+#setup-screen.setup-theme-euchre {
+  --st-bg: #e8d3a8;
+  --st-bg-image: url("assets/euchre/euchre_lakeside_bg.webp");
+  --st-card: #faf4e8;
+  --st-card-border: rgba(27, 54, 93, 0.22);
+  --st-surface: #f5ecdc;
+  --st-surface-border: rgba(27, 54, 93, 0.18);
+  --st-text: #1b365d;
+  --st-muted: #5c5348;
+  --st-accent: #9b2335;
+  --st-accent-soft: rgba(155, 35, 53, 0.12);
+  --st-accent-border: rgba(196, 161, 90, 0.7);
+  --st-cta-bg: #1b365d;
+  --st-cta-text: #faf4e8;
+  --st-cta-shadow: 0 4px 0 #12243f;
+  --st-sticky-bg: #faf4e8;
+  --st-input-bg: #fffaf1;
+  --st-input-text: #1b365d;
+  --st-input-placeholder: #7a7064;
+  --st-chip-bg: #f5ecdc;
+  --st-chip-text: #1b365d;
+  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-euchre {
+  background-size: cover;
+  background-position: center top;
+}
+#setup-screen.setup-theme-euchre #eu-setup { margin: 12px 0 4px; }
+#setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
+#setup-screen.setup-theme-euchre .eu-setup-pairs {
+  margin: 0 0 10px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-label {
+  margin: 10px 0 6px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-pills,
+#setup-screen.setup-theme-euchre .eu-setup-dealers { display: flex; flex-wrap: wrap; gap: 8px; }
+#setup-screen.setup-theme-euchre .eu-setup-pill,
+#setup-screen.setup-theme-euchre .eu-setup-dealer,
+#setup-screen.setup-theme-euchre .eu-setup-stick {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(27, 54, 93, 0.22);
+  background: #fffaf1;
+  color: #1b365d;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-euchre .eu-setup-pill.is-on,
+#setup-screen.setup-theme-euchre .eu-setup-dealer.is-on,
+#setup-screen.setup-theme-euchre .eu-setup-stick.is-on {
+  background: #1b365d;
+  color: #faf4e8;
+  border-color: #1b365d;
+}
+#setup-screen.setup-theme-euchre .eu-setup-stick { width: 100%; margin-top: 10px; }
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -14200,6 +14653,15 @@ body.theme-terraformingmars .v26-hist-bar, body.theme-terraformingmars .v26-hist
 body.theme-terraformingmars .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 241, 230, 0.1); border-color: rgba(216, 196, 168, 0.35); color: #f7f1e6; }
 body.theme-terraformingmars .v26-hist-foot .v26-hist-btn-ghost { color: #f7f1e6; border-color: rgba(216, 196, 168, 0.4); }
 
+body.theme-euchre .v26-hist-sheet {
+  --v26-bg: #f5ecdc; --v26-bg2: #faf4e8; --v26-surface: #faf4e8; --v26-surface2: #f5ecdc; --v26-text: #1b365d; --v26-muted: #5c5348;
+  --v26-border: rgba(27, 54, 93, 0.2); --v26-accent: #9b2335; --v26-accent-ink: #faf4e8; --v26-win: #1b365d; --v26-win-soft: rgba(27, 54, 93, 0.12);
+  --v26-neg: #9b2335; --v26-bar: #1b365d; --v26-input: #fffaf1;
+}
+body.theme-euchre .v26-hist-bar, body.theme-euchre .v26-hist-foot { color: #faf4e8; }
+body.theme-euchre .v26-hist-bar .v26-hist-iconbtn { background: rgba(250, 244, 232, 0.12); border-color: rgba(196, 161, 90, 0.45); color: #faf4e8; }
+body.theme-euchre .v26-hist-foot .v26-hist-btn-ghost { color: #faf4e8; border-color: rgba(250, 244, 232, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -14238,6 +14700,7 @@ body.theme-spoons { --v25-bg: #140c09; }
 body.theme-backgammon { --v25-bg: #2a1810; }
 body.theme-tickettoride { --v25-bg: #1a100c; }
 body.theme-terraformingmars { --v25-bg: #120b08; }
+body.theme-euchre { --v25-bg: #c4a574; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -14677,6 +15140,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="backgammon"] { --v27-cs: #f4e6c8; --v27-cs2: #e7d3a8; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 50, 24, 0.22); --v27-cw: #8d6a2e; --v27-cwi: #f6ead4; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="tickettoride"] { --v27-cs: #f7edd4; --v27-cs2: #ead7ae; --v27-ct: #2c2116; --v27-cm: #5c4a34; --v27-cb: rgba(90, 60, 24, 0.2); --v27-cw: #1F4A36; --v27-cwi: #f3e6c8; --v27-ch: Palatino, Georgia, serif; }
 .v27-hl-card[data-game="terraformingmars"] { --v27-cs: #24160f; --v27-cs2: #2a1a12; --v27-ct: #f7f1e6; --v27-cm: #d8c4a8; --v27-cb: rgba(244, 239, 230, 0.22); --v27-cw: #e0b15a; --v27-cwi: #1a100c; }
+.v27-hl-card[data-game="euchre"] { --v27-cs: #faf4e8; --v27-cs2: #f5ecdc; --v27-ct: #1b365d; --v27-cm: #5c5348; --v27-cb: rgba(27, 54, 93, 0.18); --v27-cw: #9b2335; --v27-cwi: #faf4e8; --v27-ch: Georgia, 'Times New Roman', serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -14692,6 +15156,7 @@ body.theme-spoons .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f4efe6; --v
 body.theme-backgammon .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6ead4; --v27-link: #e8d3a4; }
 body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c8; --v27-link: #f3e6c8; }
 body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7f1e6; --v27-link: #e0b15a; }
+body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v27-link: #f3d48a; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -14895,6 +15360,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
+#setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(250, 244, 232); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -14971,7 +15437,7 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 @media (min-width: 700px) { #setup-screen[class*="setup-theme-"] { background: none !important; padding-left: 0 !important; padding-right: 0 !important; border: 0 !important; box-shadow: none !important; } }
 
 /* ===== UI-012 (A): one 560px score column on every game ===== */
-#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
+#sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell, #eu-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
@@ -15280,6 +15746,7 @@ body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; -
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+body.theme-euchre { --ls-surf: #faf4e8; --ls-ink: #1b365d; --ls-muted: #5c5348; --ls-line: rgba(27,54,93,.22); --ls-field: #fffaf1; --ls-acc: #9b2335; --ls-acc-ink: #faf4e8; --ls-head-font: Georgia, 'Times New Roman', serif; }
 /* Custom (body.theme-custom) keeps the neutral defaults */
 
 /* TallyIt v30 - Friends Feed (option 3). Structure only: colours come from the app tokens (Friends page is app-neutral)
@@ -15854,7 +16321,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 </style>
 </head>
 <body>
-<!-- Build: v44-spoons-walnut-2026-12-20 -->
+<!-- Build: v45-euchre-2026-12-20 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -15973,7 +16440,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v44-spoons-walnut-2026-12-20</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v45-euchre-2026-12-20</div>
         </div>
       </div>
     </div>
@@ -17754,6 +18221,75 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
   </section>
 </div>
 
+    <!-- Euchre Lakeside Card Room: only visible with body.theme-euchre -->
+<div id="eu-shell" class="eu-shell" aria-label="Euchre">
+  <img class="eu-backdrop" src="assets/euchre/euchre_lakeside_bg.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
+  <svg class="eu-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="eu-suit-spades" viewBox="0 0 24 24"><path d="M12 2.2C12 2.2 3.6 10.2 3.6 14.6c0 3.3 2.7 5.2 5.3 3.8-.5 2.3-2 3.8-3.6 4.8h13.4c-1.6-1-3.1-2.5-3.6-4.8 2.6 1.4 5.3-.5 5.3-3.8C20.4 10.2 12 2.2 12 2.2z"/></symbol>
+      <symbol id="eu-suit-hearts" viewBox="0 0 24 24"><path d="M12 21.2S3.2 14.4 3.2 8.8C3.2 5.7 5.6 3.6 8.3 3.6c1.8 0 3.2 1 3.7 2.5.5-1.5 1.9-2.5 3.7-2.5 2.7 0 5.1 2.1 5.1 5.2 0 5.6-8.8 12.4-8.8 12.4z"/></symbol>
+      <symbol id="eu-suit-diamonds" viewBox="0 0 24 24"><path d="M12 2.4 20.6 12 12 21.6 3.4 12z"/></symbol>
+      <symbol id="eu-suit-clubs" viewBox="0 0 24 24"><circle cx="12" cy="7.2" r="4.1"/><circle cx="7.1" cy="13.4" r="4.1"/><circle cx="16.9" cy="13.4" r="4.1"/><path d="M10.6 14.8h2.8l1.1 6.4H9.5z"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="eu-head">
+    <div class="eu-head-copy">
+      <h1 class="eu-title">EUCHRE</h1>
+      <p class="eu-sub" id="eu-hand-label">HAND 1 · RACE TO 10</p>
+      <p class="eu-dealer" id="eu-dealer">Dealer: Rand</p>
+    </div>
+    <div class="eu-cube" id="eu-cube" aria-hidden="true">
+      <img class="eu-cube-art" src="assets/euchre/euchre_trump_cube.webp" alt="" width="355" height="360" decoding="async" draggable="false">
+      <svg class="eu-cube-suit is-spades" id="eu-cube-suit" viewBox="0 0 24 24" focusable="false"><use href="#eu-suit-spades"/></svg>
+    </div>
+  </header>
+
+  <div class="eu-scores" id="eu-scores">
+    <article class="eu-card eu-card-0" id="eu-team-0">
+      <h2 class="eu-team-name" id="eu-team-0-name">Rand &amp; Audrey</h2>
+      <p class="eu-team-score" id="eu-score-0">0</p>
+      <div class="eu-pips" id="eu-pips-0" aria-hidden="true"></div>
+    </article>
+    <article class="eu-card eu-card-1" id="eu-team-1">
+      <h2 class="eu-team-name" id="eu-team-1-name">Alex &amp; Sam</h2>
+      <p class="eu-team-score" id="eu-score-1">0</p>
+      <div class="eu-pips" id="eu-pips-1" aria-hidden="true"></div>
+    </article>
+  </div>
+
+  <section class="eu-hand" id="eu-hand" aria-label="Score this hand">
+    <p class="eu-kicker">TRUMP SUIT</p>
+    <div class="eu-suits" id="eu-suits" role="radiogroup" aria-label="Trump suit">
+      <button type="button" class="eu-suit is-on" data-suit="spades" id="eu-trump-spades" aria-label="Spades trump" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-spades"/></svg></button>
+      <button type="button" class="eu-suit is-red" data-suit="hearts" id="eu-trump-hearts" aria-label="Hearts trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-hearts"/></svg></button>
+      <button type="button" class="eu-suit is-red" data-suit="diamonds" id="eu-trump-diamonds" aria-label="Diamonds trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-diamonds"/></svg></button>
+      <button type="button" class="eu-suit" data-suit="clubs" id="eu-trump-clubs" aria-label="Clubs trump" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#eu-suit-clubs"/></svg></button>
+    </div>
+    <div class="eu-maker-row">
+      <div class="eu-maker-block">
+        <p class="eu-kicker">MAKER</p>
+        <div class="eu-maker" role="radiogroup" aria-label="Maker team">
+          <button type="button" class="eu-maker-btn is-on" id="eu-maker-0" data-team="0" aria-pressed="true">Rand &amp; Audrey</button>
+          <button type="button" class="eu-maker-btn" id="eu-maker-1" data-team="1" aria-pressed="false">Alex &amp; Sam</button>
+        </div>
+      </div>
+      <div class="eu-alone-block">
+        <p class="eu-kicker">ALONE</p>
+        <button type="button" class="eu-alone tt-44-exempt" id="eu-alone" role="switch" aria-checked="false" aria-label="Going alone"><span class="eu-alone-knob"></span></button>
+      </div>
+    </div>
+    <div class="eu-actions" id="eu-actions">
+      <button type="button" class="eu-act eu-act-made" id="eu-btn-made" data-outcome="made"><span>+1</span><small>Made It</small></button>
+      <button type="button" class="eu-act eu-act-march" id="eu-btn-march" data-outcome="march"><span>+2</span><small>March</small></button>
+      <button type="button" class="eu-act eu-act-euchred" id="eu-btn-euchred" data-outcome="euchred"><span>+2</span><small>Euchred</small></button>
+      <button type="button" class="eu-act eu-act-lone" id="eu-btn-lone" data-outcome="lone"><span>+4</span><small>Lone March</small></button>
+    </div>
+    <p class="eu-win" id="eu-win" hidden></p>
+    <p class="eu-msg" id="eu-msg" hidden></p>
+  </section>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -19048,6 +19584,7 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
     backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
     tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
+    euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -29884,6 +30421,498 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Euchre scoring (window.EuchreLogic) + UI (window.EuchreUI) -->
+<script id="euchre-logic">
+/* ==========================================================================
+   TallyIt — Euchre partnership scoring
+   window.EuchreLogic + module.exports
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. 2v2 race to 10 / 11 / 15.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'euchre';
+  const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'];
+  const TARGETS = [10, 11, 15];
+  const OUTCOMES = {
+    made: { points: 1, toMaker: true, alone: false },
+    march: { points: 2, toMaker: true, alone: false },
+    euchred: { points: 2, toMaker: false, alone: false },
+    lone: { points: 4, toMaker: true, alone: true }
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+
+  function teamLabel(state, team) {
+    const t = team === 1 ? 1 : 0;
+    const a = state.players[t * 2] && state.players[t * 2].name;
+    const b = state.players[t * 2 + 1] && state.players[t * 2 + 1].name;
+    return [a, b].filter(Boolean).join(' & ');
+  }
+  function dealerName(state) {
+    const p = state.players[state.dealerIndex];
+    return (p && p.name) || '';
+  }
+  function snapshot(state) {
+    return {
+      scores: state.scores.slice(),
+      hand: state.hand,
+      dealerIndex: state.dealerIndex,
+      trump: state.trump,
+      makerTeam: state.makerTeam,
+      alone: !!state.alone,
+      winnerTeam: state.winnerTeam,
+      historyLen: state.history.length
+    };
+  }
+  function applyScores(state) {
+    state.players.forEach((p, i) => { p.score = state.scores[i < 2 ? 0 : 1]; });
+  }
+  function detectWinner(state) {
+    if (state.scores[0] >= state.targetScore) state.winnerTeam = 0;
+    else if (state.scores[1] >= state.targetScore) state.winnerTeam = 1;
+    else state.winnerTeam = null;
+    state.over = state.winnerTeam != null;
+  }
+
+  function createGame(players, opts) {
+    const o = opts || {};
+    const list = Array.isArray(players) ? players : [];
+    if (list.length !== 4) return { ok: false, state: null, error: 'Euchre needs exactly 4 players in two partnerships.' };
+    const names = list.map(nameOf);
+    if (names.some((n) => !n)) return { ok: false, state: null, error: 'Every Euchre seat needs a player name.' };
+    let targetScore = int(o.targetScore);
+    if (!TARGETS.includes(targetScore)) targetScore = 10;
+    const stickTheDealer = o.stickTheDealer !== false;
+    const dealerRaw = int(o.dealerIndex);
+    const dealerIndex = Number.isFinite(dealerRaw) ? ((dealerRaw % 4) + 4) % 4 : 0;
+    const trump = SUITS.includes(o.trump) ? o.trump : 'spades';
+    const makerTeam = o.makerTeam === 1 ? 1 : 0;
+    const state = {
+      id: o.id || null,
+      type: GAME_KEY,
+      startTime: o.startTime || new Date().toISOString(),
+      targetScore: targetScore,
+      stickTheDealer: stickTheDealer,
+      hand: 1,
+      dealerIndex: dealerIndex,
+      trump: trump,
+      makerTeam: makerTeam,
+      alone: false,
+      scores: [0, 0],
+      history: [],
+      undoStack: [],
+      winnerTeam: null,
+      over: false,
+      players: list.map((p, i) => {
+        const row = { name: names[i], score: 0, team: i < 2 ? 0 : 1 };
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      })
+    };
+    return ok(state);
+  }
+
+  function guardLive(state) {
+    if (!state || state.type !== GAME_KEY) return 'No Euchre game is open.';
+    if (state.winnerTeam != null) return 'This Euchre game is already over.';
+    return null;
+  }
+
+  function setTrump(state, suit) {
+    const err = guardLive(state); if (err) return fail(state, err);
+    if (!SUITS.includes(suit)) return fail(state, 'Pick spades, hearts, diamonds, or clubs.');
+    const next = clone(state);
+    next.trump = suit;
+    return ok(next);
+  }
+  function setMaker(state, team) {
+    const err = guardLive(state); if (err) return fail(state, err);
+    const t = team === 1 || team === '1' ? 1 : team === 0 || team === '0' ? 0 : NaN;
+    if (t !== 0 && t !== 1) return fail(state, 'Pick which team made trump.');
+    const next = clone(state);
+    next.makerTeam = t;
+    return ok(next);
+  }
+  function setAlone(state, alone) {
+    const err = guardLive(state); if (err) return fail(state, err);
+    const next = clone(state);
+    next.alone = !!alone;
+    return ok(next);
+  }
+
+  function scoreHand(state, outcome) {
+    const err = guardLive(state); if (err) return fail(state, err);
+    const spec = OUTCOMES[outcome];
+    if (!spec) return fail(state, 'Pick Made It, March, Euchred, or Lone March.');
+    const next = clone(state);
+    next.undoStack = next.undoStack || [];
+    next.undoStack.push(snapshot(next));
+    const maker = next.makerTeam === 1 ? 1 : 0;
+    const scoringTeam = spec.toMaker ? maker : (1 - maker);
+    next.scores[scoringTeam] += spec.points;
+    const entry = {
+      hand: next.hand,
+      dealerIndex: next.dealerIndex,
+      dealer: dealerName(next),
+      trump: next.trump,
+      makerTeam: maker,
+      alone: spec.alone || !!next.alone,
+      outcome: outcome,
+      points: spec.points,
+      scoringTeam: scoringTeam,
+      scores: next.scores.slice()
+    };
+    next.history.push(entry);
+    next.hand += 1;
+    next.dealerIndex = (next.dealerIndex + 1) % 4;
+    next.alone = false;
+    applyScores(next);
+    detectWinner(next);
+    return ok(next);
+  }
+
+  function canUndo(state) {
+    return !!(state && Array.isArray(state.undoStack) && state.undoStack.length);
+  }
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo.');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    next.scores = prev.scores.slice();
+    next.hand = prev.hand;
+    next.dealerIndex = prev.dealerIndex;
+    next.trump = prev.trump;
+    next.makerTeam = prev.makerTeam;
+    next.alone = !!prev.alone;
+    next.winnerTeam = prev.winnerTeam;
+    next.history = next.history.slice(0, prev.historyLen);
+    next.over = next.winnerTeam != null;
+    applyScores(next);
+    return ok(next);
+  }
+
+  function finish(state) {
+    if (!state || state.type !== GAME_KEY) return { ok: false, record: null, error: 'No Euchre game is open.' };
+    const winnerTeam = state.winnerTeam;
+    const winners = winnerTeam == null
+      ? []
+      : state.players.filter((p) => p.team === winnerTeam).map((p) => p.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: 'Race to ' + state.targetScore,
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: state.targetScore,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const team = i < 2 ? 0 : 1;
+        const row = {
+          name: p.name,
+          score: state.scores[team],
+          team: team,
+          place: winnerTeam == null ? 1 : (team === winnerTeam ? 1 : 2),
+          isWinner: winnerTeam != null && team === winnerTeam
+        };
+        if (p.userId) row.userId = p.userId;
+        if (p.isSelf) row.isSelf = true;
+        return row;
+      }),
+      rounds: (state.history || []).map((h, i) => ({
+        ts: null,
+        by: h.scoringTeam,
+        mode: 'hand',
+        deltas: [0, 1, 2, 3].map((seat) => ((seat < 2 ? 0 : 1) === h.scoringTeam ? h.points : 0)),
+        detail: h,
+        hand: h.hand || (i + 1)
+      })),
+      houseRules: { targetScore: state.targetScore, stickTheDealer: !!state.stickTheDealer },
+      meta: {
+        game_key: GAME_KEY,
+        euchre: {
+          targetScore: state.targetScore,
+          stickTheDealer: !!state.stickTheDealer,
+          scores: state.scores.slice(),
+          winnerTeam: winnerTeam,
+          hands: clone(state.history || [])
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, SUITS, TARGETS, OUTCOMES,
+    createGame, teamLabel, dealerName,
+    setTrump, setMaker, setAlone, scoreHand,
+    canUndo, undo, finish
+  };
+  global.EuchreLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="euchre-ui">
+/* Euchre UI (window.EuchreUI). Reads window.EuchreLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var setupTarget = 10;
+  var setupStick = true;
+  var setupDealer = 0;
+
+  function api() { return global.EuchreLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'euchre' ? (g.eu || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That hand could not be scored.');
+      return false;
+    }
+    if (global.EuchreEngineSync) global.EuchreEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('eu-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function suitClass(suit) {
+    return 'eu-cube-suit is-' + (suit || 'spades');
+  }
+
+  function renderPips(el, score, target, team) {
+    if (!el) return;
+    el.textContent = '';
+    var n = Math.max(1, target || 10);
+    for (var i = 0; i < n; i++) {
+      var pip = doc.createElement('span');
+      pip.className = 'eu-pip' + (i < score ? ' is-on' : '');
+      el.appendChild(pip);
+    }
+    el.setAttribute('aria-label', 'Team ' + (team + 1) + ' ' + score + ' of ' + n);
+  }
+
+  function render() {
+    var A = api();
+    var s = state();
+    if (!A || !s || !doc) return;
+    var label = $('eu-hand-label');
+    if (label) label.textContent = 'HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
+    var dealer = $('eu-dealer');
+    if (dealer) dealer.textContent = 'Dealer: ' + A.dealerName(s);
+    var cube = $('eu-cube-suit');
+    if (cube) {
+      cube.setAttribute('class', suitClass(s.trump));
+      var use = cube.querySelector('use');
+      if (use) use.setAttribute('href', '#eu-suit-' + s.trump);
+    }
+    [0, 1].forEach(function (team) {
+      var name = $('eu-team-' + team + '-name');
+      if (name) name.textContent = A.teamLabel(s, team);
+      var score = $('eu-score-' + team);
+      if (score) score.textContent = String(s.scores[team]);
+      renderPips($('eu-pips-' + team), s.scores[team], s.targetScore, team);
+      var card = $('eu-team-' + team);
+      if (card) {
+        var lead = s.scores[team] > s.scores[1 - team];
+        card.classList.toggle('is-lead', lead && s.winnerTeam == null);
+        card.classList.toggle('is-win', s.winnerTeam === team);
+      }
+      var maker = $('eu-maker-' + team);
+      if (maker) {
+        maker.textContent = A.teamLabel(s, team);
+        maker.classList.toggle('is-on', s.makerTeam === team);
+        maker.setAttribute('aria-pressed', s.makerTeam === team ? 'true' : 'false');
+      }
+    });
+    doc.querySelectorAll('#eu-suits .eu-suit').forEach(function (btn) {
+      var on = btn.getAttribute('data-suit') === s.trump;
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var alone = $('eu-alone');
+    if (alone) alone.setAttribute('aria-checked', s.alone ? 'true' : 'false');
+    var over = s.winnerTeam != null;
+    doc.querySelectorAll('#eu-actions .eu-act').forEach(function (btn) { btn.disabled = over; });
+    var win = $('eu-win');
+    if (win) {
+      if (over) {
+        win.hidden = false;
+        win.textContent = A.teamLabel(s, s.winnerTeam) + ' win the race to ' + s.targetScore + '.';
+      } else {
+        win.hidden = true;
+        win.textContent = '';
+      }
+    }
+  }
+
+  function bind() {
+    if (!doc) return;
+    doc.querySelectorAll('#eu-suits .eu-suit').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = state(); if (!s) return;
+        apply(api().setTrump(s, btn.getAttribute('data-suit')));
+      });
+    });
+    [0, 1].forEach(function (team) {
+      var btn = $('eu-maker-' + team);
+      if (btn) btn.addEventListener('click', function () {
+        var s = state(); if (!s) return;
+        apply(api().setMaker(s, team));
+      });
+    });
+    var alone = $('eu-alone');
+    if (alone) alone.addEventListener('click', function () {
+      var s = state(); if (!s) return;
+      apply(api().setAlone(s, !s.alone));
+    });
+    doc.querySelectorAll('#eu-actions .eu-act').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var s = state(); if (!s) return;
+        var outcome = btn.getAttribute('data-outcome');
+        if (outcome === 'lone' && !s.alone) {
+          var marked = api().setAlone(s, true);
+          if (!marked.ok) { showMsg(marked.error); return; }
+          s = marked.state;
+        }
+        if (outcome === 'march' && s.alone) outcome = 'lone';
+        apply(api().scoreHand(s, outcome));
+      });
+    });
+  }
+
+  function setupPlayers() {
+    var names = [];
+    doc.querySelectorAll('#player-chips .player-chip').forEach(function (c) {
+      var t = (c.textContent || '').replace(/You/g, '').replace(/\u00d7/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length !== 4) return { ok: false, error: 'Euchre needs exactly 4 players — two partnerships of two.' };
+    return {
+      ok: true,
+      sides: list,
+      targetScore: setupTarget,
+      stickTheDealer: setupStick,
+      dealerIndex: setupDealer
+    };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var host = doc.getElementById('setup-players-section');
+    if (!scr || !host) return;
+    var on = scr.classList.contains('setup-theme-euchre');
+    var box = doc.getElementById('eu-setup');
+    if (!on) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = doc.createElement('div');
+      box.id = 'eu-setup';
+      host.parentNode.insertBefore(box, host.nextSibling);
+    }
+    box.hidden = false;
+    box.textContent = '';
+    var names = setupPlayers();
+    var pair = doc.createElement('p');
+    pair.className = 'eu-setup-pairs';
+    var t1 = names.length >= 2 ? names[0] + ' & ' + names[1] : 'Team 1';
+    var t2 = names.length >= 4 ? names[2] + ' & ' + names[3] : 'Team 2';
+    pair.textContent = t1 + '  vs  ' + t2;
+    box.appendChild(pair);
+
+    var tLab = doc.createElement('p');
+    tLab.className = 'eu-setup-label';
+    tLab.textContent = 'Race to';
+    box.appendChild(tLab);
+    var pills = doc.createElement('div');
+    pills.className = 'eu-setup-pills';
+    pills.setAttribute('role', 'radiogroup');
+    pills.setAttribute('aria-label', 'Target score');
+    [10, 11, 15].forEach(function (n) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'eu-setup-pill' + (setupTarget === n ? ' is-on' : '');
+      b.setAttribute('data-target', String(n));
+      b.textContent = String(n);
+      b.addEventListener('click', function () { setupTarget = n; renderSetup(); });
+      pills.appendChild(b);
+    });
+    box.appendChild(pills);
+
+    var stick = doc.createElement('button');
+    stick.type = 'button';
+    stick.className = 'eu-setup-stick' + (setupStick ? ' is-on' : '');
+    stick.id = 'eu-setup-stick';
+    stick.setAttribute('aria-pressed', setupStick ? 'true' : 'false');
+    stick.textContent = setupStick ? 'Stick the Dealer: On' : 'Stick the Dealer: Off';
+    stick.addEventListener('click', function () { setupStick = !setupStick; renderSetup(); });
+    box.appendChild(stick);
+
+    var dLab = doc.createElement('p');
+    dLab.className = 'eu-setup-label';
+    dLab.textContent = 'First dealer';
+    box.appendChild(dLab);
+    var dealers = doc.createElement('div');
+    dealers.className = 'eu-setup-dealers';
+    (names.length ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4']).forEach(function (n, i) {
+      var b = doc.createElement('button');
+      b.type = 'button';
+      b.className = 'eu-setup-dealer' + (setupDealer === i ? ' is-on' : '');
+      b.textContent = n;
+      b.addEventListener('click', function () { setupDealer = i; renderSetup(); });
+      dealers.appendChild(b);
+    });
+    box.appendChild(dealers);
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var chips = doc.getElementById('player-chips');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    if (chips) mo.observe(chips, { childList: true, subtree: true });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { bind(); watchSetup(); }, { once: true });
+    else { bind(); watchSetup(); }
+  }
+
+  global.EuchreUI = { render: render };
+  global.EuchreSetup = {
+    pending: pending,
+    render: renderSetup,
+    target: function () { return setupTarget; },
+    stick: function () { return setupStick; }
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -31880,6 +32909,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     backgammon:  'Backgammon',
     tickettoride:'Ticket to Ride',
     terraformingmars:'Terraforming Mars',
+    euchre:      'Euchre',
     other:       'Custom'
   };
 
@@ -32834,6 +33864,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['USA Classic', 'Europe'], target: () => null, detailedLabel: 'Play' },
     { id: 'terraformingmars', name: 'Terraforming Mars', img: 'assets/games/terraformingmars.svg', art: 'assets/games/terraformingmars.svg', icon: 'TM', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2,
       versions: ['Tharsis', 'Hellas', 'Elysium'], target: () => null, detailedLabel: 'Final Scoring' },
+    { id: 'euchre', name: 'Euchre', img: 'assets/euchre/euchre_tile.webp', art: 'assets/euchre/euchre_tile.webp', icon: 'EU', minPlayers: 4, maxPlayers: 4, defaultPlayers: 4,
+      versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -32881,6 +33913,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isTtr = () => !!(currentGame && currentGame.type === 'tickettoride' && TTRL());
   const TML = () => global.TerraformingMarsLogic || null;
   const isTm = () => !!(currentGame && currentGame.type === 'terraformingmars' && TML());
+  const EUL = () => global.EuchreLogic || null;
+  const isEu = () => !!(currentGame && currentGame.type === 'euchre' && EUL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -33120,7 +34154,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -33162,6 +34196,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-tickettoride', ttron);
     const tmon = currentView === 'active' && isTm();
     document.body.classList.toggle('theme-terraformingmars', tmon);
+    const euon = currentView === 'active' && isEu();
+    document.body.classList.toggle('theme-euchre', euon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -33172,7 +34208,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#faf4e8' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -33347,7 +34383,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -33450,6 +34486,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.TerraformingMarsSetup && global.TerraformingMarsSetup.pending ? global.TerraformingMarsSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Terraforming Mars needs 1 to 5 players.'); return null; }
     }
+    if (selectedGame === 'euchre') {
+      const pick = global.EuchreSetup && global.EuchreSetup.pending ? global.EuchreSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Euchre needs exactly 4 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -33504,6 +34544,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'backgammon') bgStartGame();
     if (g.id === 'tickettoride') ttrStartGame();
     if (g.id === 'terraformingmars') tmStartGame();
+    if (g.id === 'euchre') euStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -33683,6 +34724,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!rows.length) return '';
       return rows.filter((r) => r.score === rows[0].score && r.mc === rows[0].mc).map((r) => r.name).join(', ');
     }
+    if (game.type === 'euchre') {
+      if (game.eu && EUL()) {
+        const w = game.eu.winnerTeam;
+        if (w == null) {
+          const scores = game.eu.scores || [0, 0];
+          if (scores[0] === scores[1]) return '';
+          return EUL().teamLabel(game.eu, scores[0] > scores[1] ? 0 : 1);
+        }
+        return EUL().teamLabel(game.eu, w);
+      }
+      const scores = (game.players || []).map((p) => Number(p.score) || 0);
+      if (scores.length < 4) return '';
+      if (scores[0] === scores[2]) return '';
+      const team = scores[0] > scores[2] ? 0 : 1;
+      return [game.players[team * 2], game.players[team * 2 + 1]].map((p) => p && p.name).filter(Boolean).join(', ');
+    }
     const scores = game.players.map((p) => p.score);
     const best = isLowGame(game) ? Math.min(...scores) : Math.max(...scores);
     return game.players.filter((p) => p.score === best).map((p) => p.name).join(', ');
@@ -33716,6 +34773,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isBg()) bgPrepareFinish(finished);
       if (isTtr()) ttrPrepareFinish(finished);
       if (isTm()) tmPrepareFinish(finished);
+      if (isEu()) euPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -33755,7 +34813,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else renderGeneric();
     dockNotify();
   }
 
@@ -35905,6 +36963,53 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!currentGame.tm && TML()) tmStartGame();
     if (global.TerraformingMarsUI) global.TerraformingMarsUI.render();
   }
+  global.EuchreEngineSync = euApply;
+  function euApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.eu = next;
+    currentGame.players = next.players.map((p, i) => {
+      const row = { ...(currentGame.players[i] || {}), name: p.name, score: p.score, team: p.team };
+      row.userId = p.userId || (currentGame.players[i] && currentGame.players[i].userId);
+      return row;
+    });
+    currentGame.rounds = (next.history || []).slice();
+    currentGame.winner = next.winnerTeam == null ? null : EUL().teamLabel(next, next.winnerTeam);
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function euStartGame() {
+    const L = EUL(); if (!L || !currentGame) return;
+    const pick = global.EuchreSetup && global.EuchreSetup.pending ? global.EuchreSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players, targetScore: 10, stickTheDealer: true, dealerIndex: 0 };
+    const targetScore = (pick && pick.targetScore) || currentGame.target || 10;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id, startTime: currentGame.startTime, targetScore: targetScore,
+      stickTheDealer: pick && pick.stickTheDealer !== false, dealerIndex: (pick && pick.dealerIndex) || 0
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Euchre.'); return; }
+    euApply(started.state);
+  }
+  function renderEuchre() {
+    if (!currentGame) return;
+    if (!currentGame.eu && EUL()) euStartGame();
+    if (global.EuchreUI) global.EuchreUI.render();
+  }
+  function euPrepareFinish(finished) {
+    const L = EUL(); if (!L || !currentGame || !currentGame.eu) return finished;
+    const rec = L.finish(currentGame.eu);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.target = rec.record.target;
+    }
+    delete finished.eu;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -36869,6 +37974,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const r = TML().undo(currentGame.tm);
       if (!r || !r.ok) return false;
       tmApply(r.state);
+      return true;
+    });
+    reg('euchre', () => !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+      if (!EUL() || !currentGame || !currentGame.eu) return false;
+      const r = EUL().undo(currentGame.eu);
+      if (!r || !r.ok) return false;
+      euApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
@@ -39344,7 +40456,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       terraformingmars: 'terraformingmars',
       'terraforming mars': 'terraformingmars',
       'terraforming-mars': 'terraformingmars',
-      terraforming_mars: 'terraformingmars'
+      terraforming_mars: 'terraformingmars',
+      euchre: 'euchre'
     };
     return aliases[k] || k;
   }
@@ -39750,7 +40863,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       },
       {
         key: 'stickTheDealer', label: 'Stick the Dealer', type: 'boolean',
-        defaultValue: false,
+        defaultValue: true,
         hint: 'Dealer must call trump if everyone passes twice.',
         diff: (v) => v ? 'Stick the Dealer enabled (dealer must call trump).' : 'Dealer may pass.'
       },
@@ -42483,7 +43596,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -43169,6 +44282,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     backgammon:  { name: 'Backgammon',  low: false, unit: 'Game' },
     tickettoride:{ name: 'Ticket to Ride', low: false, unit: 'Play' },
     terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
+    euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -43176,7 +44290,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'aeons-end': 'aeonsend', "aeon's end": 'aeonsend', aeons_end: 'aeonsend',
     backgammon: 'backgammon',
     tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
-    terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars' };
+    terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
+    euchre: 'euchre' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -44723,7 +45838,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -50465,6 +51580,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     backgammon: ['Backgammon', '#3b2216', '#f6ead4', '#d8c4a4', '#c4a15a', '#2a1810', '#c4a15a', '#2a1810', PALATINO],
     tickettoride: ['Ticket to Ride', '#2a1810', '#f6ead4', '#d8c4a4', '#d4b06a', '#1a100c', '#d4b06a', '#1a100c', PALATINO],
     terraformingmars: ['Terraforming Mars', '#24160f', '#f7f1e6', '#d8c4a8', '#e0b15a', '#140c09', '#c45a28', '#fff6ea', SYS],
+    euchre: ['Euchre', '#faf4e8', '#1b365d', '#5c5348', 'rgba(27,54,93,.22)', '#fffaf1', '#9b2335', '#faf4e8', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];

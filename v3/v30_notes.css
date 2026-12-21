@@ -156,4 +156,5 @@ body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; -
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+body.theme-euchre { --ls-surf: #faf4e8; --ls-ink: #1b365d; --ls-muted: #5c5348; --ls-line: rgba(27,54,93,.22); --ls-field: #fffaf1; --ls-acc: #9b2335; --ls-acc-ink: #faf4e8; --ls-head-font: Georgia, 'Times New Roman', serif; }
 /* Custom (body.theme-custom) keeps the neutral defaults */
