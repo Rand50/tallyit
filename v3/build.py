@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v45-euchre-2026-12-20'
+BUILD = 'v46-game-friend-requests-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -971,4 +971,22 @@ if 'id="v38-feedback-css"' not in html:
 assert html.count('id="v38-feedback"') == 1 and html.count('id="v38-feedback-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v38 feedback ok', len(html))
+# ---- co-player friend requests: History player list + active-game Players sheet.
+# Reuses send_friend_request with the co-player friend_code (profiles RLS already lets participants read it). ----
+_gf_css = (V/'game_friends.css').read_text()
+_gf_js = (V/'game_friends.js').read_text(); assert 'global.TallyItGameFriends' in _gf_js
+for _n, _t in [('css', _gf_css), ('js', _gf_js)]:
+    assert not _emoji.search(_t), 'emoji in game friends ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _gf_css, flags=re.S)): raise SystemExit('game_friends.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="game-friends-css"' not in html:
+    _gf_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _gf_css)
+    _gf_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _gf_css_out)
+    html = html.replace('</head>', '<style id="game-friends-css">\n' + _gf_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="game-friends">\n' + _gf_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="game-friends"') == 1 and html.count('id="game-friends-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('game friends ok', len(html))
+
 
