@@ -41,6 +41,78 @@
         thumb_path: ok && n ? n.thumb_path : null, can_edit: g.created_by === x.u, note_updated_at: ok && n ? n.updated_at : null };
     }
     function syncFlags(gid, n) { const d = sdb(); const g = (d.games || []).find((r) => r.id === gid); if (g) { g.has_note = !!(n && n.note); g.has_photo = !!(n && n.photo_path); saveSdb(d); } }
+    const v40db = () => { const d = JSON.parse(sessionStorage.getItem('__v40db') || '{}'); d.reactions = d.reactions || []; d.comments = d.comments || []; return d; };
+    const v40save = (d) => sessionStorage.setItem('__v40db', JSON.stringify(d));
+    const RX = ['like', 'gg', 'trophy', 'fire', 'laugh'];
+    function canIx(x, gid) {
+      const g = x.d.games.find((r) => r.id === gid); if (!g || !g.is_posted) return false;
+      if (g.created_by === x.u) return true;
+      if (x.friends(g.created_by, x.u)) return true;
+      return x.parts(g.id).some((p) => p.user_id && p.user_id !== x.u && !p.deleted_at && x.friends(p.user_id, x.u));
+    }
+    function rxState(db, gid, uid) {
+      const counts = { like: 0, gg: 0, trophy: 0, fire: 0, laugh: 0 }, mine = [];
+      db.reactions.filter((r) => r.game_id === gid).forEach((r) => { counts[r.reaction] = (counts[r.reaction] || 0) + 1; if (r.user_id === uid && mine.indexOf(r.reaction) < 0) mine.push(r.reaction); });
+      return { counts, my_reactions: mine };
+    }
+    function reactors(db, x, gid, rx) {
+      return db.reactions.filter((r) => r.game_id === gid && r.reaction === rx).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 3)
+        .map((r) => ({ user_id: r.user_id, display_name: x.name(r.user_id) || 'Player' }));
+    }
+    function cItem(x, c, rec) {
+      return { id: c.id, game_id: c.game_id, user_id: c.user_id, display_name: x.name(c.user_id) || 'Player', body: c.body, created_at: c.created_at, is_mine: c.user_id === x.u, can_delete: c.user_id === x.u || rec === x.u };
+    }
+    async function v40(fn, args) {
+      window.__v30calls.push([fn, JSON.parse(JSON.stringify(args || {}))]);
+      if (sessionStorage.getItem('__v40_fail') || (fn === 'toggle_game_reaction' && sessionStorage.getItem('__v40_toggle_fail'))) return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } };
+      const x = ctx(); if (!x.u) return { data: { ok: false, error: 'not_signed_in', message: 'Sign in first.' }, error: null };
+      const db = v40db();
+      if (fn === 'list_feed_interactions') {
+        const ids = Array.isArray(args.p_game_ids) ? args.p_game_ids : [];
+        const items = {};
+        ids.slice(0, 50).forEach((id) => {
+          if (!canIx(x, id)) return;
+          const st = rxState(db, id, x.u); const cs = db.comments.filter((c) => c.game_id === id).sort((a, b) => (a.created_at < b.created_at ? -1 : 1));
+          const g = x.d.games.find((r) => r.id === id);
+          items[id] = { counts: st.counts, my_reactions: st.my_reactions, reactors: { like: reactors(db, x, id, 'like'), gg: reactors(db, x, id, 'gg'), trophy: reactors(db, x, id, 'trophy'), fire: reactors(db, x, id, 'fire'), laugh: reactors(db, x, id, 'laugh') },
+            comment_count: cs.length, comment_preview: cs.slice(-2).map((c) => cItem(x, c, g && g.created_by)) };
+        });
+        return { data: { ok: true, items }, error: null };
+      }
+      if (fn === 'toggle_game_reaction') {
+        const rx = String(args.p_reaction || ''), gid = args.p_game_id;
+        if (!RX.includes(rx) || !canIx(x, gid)) return { data: { ok: false, error: 'not_found' }, error: null };
+        const i = db.reactions.findIndex((r) => r.game_id === gid && r.user_id === x.u && r.reaction === rx);
+        let active = false;
+        if (i >= 0) db.reactions.splice(i, 1); else { db.reactions.push({ game_id: gid, user_id: x.u, reaction: rx, created_at: now() }); active = true; }
+        v40save(db); const st = rxState(db, gid, x.u);
+        return { data: { ok: true, active, counts: st.counts, my_reactions: st.my_reactions }, error: null };
+      }
+      if (fn === 'list_game_comments') {
+        const gid = args.p_game_id; if (!canIx(x, gid)) return { data: { ok: false, error: 'not_found' }, error: null };
+        const g = x.d.games.find((r) => r.id === gid); const lim = Math.min(Math.max(args.p_limit || 50, 1), 100);
+        const comments = db.comments.filter((c) => c.game_id === gid).sort((a, b) => (a.created_at < b.created_at ? -1 : 1)).slice(0, lim).map((c) => cItem(x, c, g && g.created_by));
+        return { data: { ok: true, comments }, error: null };
+      }
+      if (fn === 'add_game_comment') {
+        const gid = args.p_game_id, body = String(args.p_body || '').trim();
+        if (!canIx(x, gid)) return { data: { ok: false, error: 'not_found' }, error: null };
+        if (!body) return { data: { ok: false, error: 'invalid_input', reason: 'empty' }, error: null };
+        if (body.length > 500) return { data: { ok: false, error: 'invalid_input', reason: 'too_long' }, error: null };
+        const g = x.d.games.find((r) => r.id === gid);
+        const c = { id: 'c-' + Date.now() + '-' + Math.random().toString(16).slice(2), game_id: gid, user_id: x.u, body, created_at: now() };
+        db.comments.push(c); v40save(db);
+        return { data: { ok: true, comment: cItem(x, c, g && g.created_by) }, error: null };
+      }
+      if (fn === 'delete_game_comment') {
+        const c = db.comments.find((r) => r.id === args.p_comment_id); if (!c || !canIx(x, c.game_id)) return { data: { ok: false, error: 'not_found' }, error: null };
+        const g = x.d.games.find((r) => r.id === c.game_id);
+        if (c.user_id !== x.u && (!g || g.created_by !== x.u)) return { data: { ok: false, error: 'forbidden' }, error: null };
+        db.comments = db.comments.filter((r) => r.id !== c.id); v40save(db);
+        return { data: { ok: true }, error: null };
+      }
+      return { data: null, error: { code: 'PGRST202', message: 'unknown rpc ' + fn } };
+    }
     // list_feed_games: posted, and either I recorded it (is_mine) or a friend played or recorded it (my own seat alone does not
     // count). is_mine is the own-post flag (STM-40; field mapping lives in TallyItV30Feed.pure.isMine). via_friend_name null when
     // the recorder is my friend or the card is mine; newest posted_at first, ties by id; keyset cursor
@@ -70,6 +142,7 @@
     c.rpc = async function (fn, args) {
       if (on() && fn === 'get_my_favorites') return { data: { ok: true, favorites: [] }, error: null }; // v26 live alongside v30
       if (on() && fn === 'list_feed_games' && sessionStorage.getItem('__v30_feed') === 'on') return feed(args || {});
+      if (sessionStorage.getItem('__v40') === 'on' && ['list_feed_interactions', 'toggle_game_reaction', 'list_game_comments', 'add_game_comment', 'delete_game_comment'].includes(fn)) return v40(fn, args || {});
       if (!on() || !FNS.includes(fn)) return rpc0(fn, args);
       window.__v30calls.push([fn, JSON.parse(JSON.stringify(args || {}))]);
       if (sessionStorage.getItem('__v30_rpc_down') && fn !== 'get_game_detail') return { data: null, error: { code: '', message: 'TypeError: Failed to fetch' } };
