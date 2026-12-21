@@ -9824,7 +9824,7 @@ body.theme-euchre {
   background-color: #c4a574;
   background-image: url("./assets/euchre/euchre_lakeside_bg.webp");
   background-size: cover;
-  background-position: center top;
+  background-position: 50% 85%;
   background-repeat: no-repeat;
   color: var(--eu-ink);
   font-family: var(--eu-sans);
@@ -9837,8 +9837,16 @@ body.theme-euchre .app-header {
   color: var(--eu-navy);
   border-bottom: 1px solid rgba(27, 54, 93, 0.12);
 }
-body.theme-euchre .app-header .app-brand h1,
-body.theme-euchre .app-header .v20-hmenu-btn { color: var(--eu-navy); }
+body.theme-euchre .app-header .app-brand h1 { color: var(--eu-navy); }
+body.theme-euchre .app-header .v20-fs-btn,
+body.theme-euchre .app-header .v20-hmenu-btn {
+  background: #2c2824;
+  border-color: rgba(44, 40, 36, 0.9);
+  color: #faf4e8;
+}
+body.theme-euchre .app-header .v20-fs-btn svg,
+body.theme-euchre .app-header .v20-hmenu-btn svg { color: #faf4e8; stroke: #faf4e8; }
+body.theme-euchre .app-header .v20-hmenu-btn svg circle { fill: #faf4e8; }
 body.theme-euchre #generic-board,
 body.theme-euchre #catan-board,
 body.theme-euchre #flip7-board,
@@ -9881,10 +9889,11 @@ body.theme-euchre .eu-backdrop {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: 50% 85%;
   pointer-events: none;
   z-index: 0;
 }
+body.theme-euchre .eu-backdrop-wide { display: none; }
 body.theme-euchre #eu-shell > :not(.eu-backdrop) { position: relative; z-index: 1; }
 body.theme-euchre .eu-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -9895,7 +9904,13 @@ body.theme-euchre .eu-head {
   gap: 8px;
   min-height: 92px;
 }
-body.theme-euchre .eu-head-copy { flex: 1 1 auto; min-width: 0; padding-top: 4px; }
+body.theme-euchre .eu-head-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 10px 8px 2px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, rgba(250, 244, 232, 0.78) 0%, rgba(250, 244, 232, 0.42) 70%, rgba(250, 244, 232, 0) 100%);
+}
 body.theme-euchre .eu-title {
   margin: 0;
   font-family: var(--eu-serif);
@@ -9933,10 +9948,10 @@ body.theme-euchre .eu-cube-art {
 }
 body.theme-euchre .eu-cube-suit {
   position: absolute;
-  left: 46%;
+  left: 56%;
   top: 54%;
-  width: 34px;
-  height: 34px;
+  width: 39px;
+  height: 39px;
   transform: translate(-50%, -50%);
   fill: #1a1a1a;
 }
@@ -10018,26 +10033,6 @@ body.theme-euchre .eu-hand {
   padding: 12px 12px 12px;
   box-shadow: 0 8px 18px rgba(40, 28, 12, 0.16);
   border: 1px solid rgba(120, 90, 50, 0.18);
-}
-body.theme-euchre .eu-hand::before,
-body.theme-euchre .eu-hand::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  pointer-events: none;
-}
-body.theme-euchre .eu-hand::before {
-  top: 7px; left: 7px;
-  border-top: 1.5px solid rgba(155, 35, 53, 0.55);
-  border-left: 1.5px solid rgba(155, 35, 53, 0.55);
-  border-top-left-radius: 8px;
-}
-body.theme-euchre .eu-hand::after {
-  right: 7px; bottom: 7px;
-  border-right: 1.5px solid rgba(27, 54, 93, 0.5);
-  border-bottom: 1.5px solid rgba(27, 54, 93, 0.5);
-  border-bottom-right-radius: 8px;
 }
 body.theme-euchre .eu-kicker {
   margin: 0 0 6px;
@@ -10153,7 +10148,7 @@ body.theme-euchre .eu-act small { font-size: 10px; font-weight: 700; line-height
 body.theme-euchre .eu-act-made { background: #1b365d; }
 body.theme-euchre .eu-act-march { background: #1f6b62; }
 body.theme-euchre .eu-act-euchred { background: #9b2335; }
-body.theme-euchre .eu-act-lone { background: #c4a15a; color: #2a2114; }
+body.theme-euchre .eu-act-lone { background: #8a6420; color: #ffffff; }
 body.theme-euchre .eu-act:disabled { opacity: 0.45; }
 body.theme-euchre .eu-win,
 body.theme-euchre .eu-msg {
@@ -10184,6 +10179,19 @@ body.theme-euchre .bottom-nav {
 }
 body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #1b365d; --tt-dlg-acc-ink: #faf4e8; }
 body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid var(--eu-navy); outline-offset: 2px; }
+
+@media (min-width: 900px), (orientation: landscape) {
+  body.theme-euchre {
+    background-image: url("./assets/euchre/euchre_lakeside_bg_wide.webp");
+    background-position: center bottom;
+    background-size: cover;
+  }
+  body.theme-euchre .eu-backdrop-portrait { display: none; }
+  body.theme-euchre .eu-backdrop-wide {
+    display: block;
+    object-position: center bottom;
+  }
+}
 
 </style>
 
@@ -18223,7 +18231,8 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 
     <!-- Euchre Lakeside Card Room: only visible with body.theme-euchre -->
 <div id="eu-shell" class="eu-shell" aria-label="Euchre">
-  <img class="eu-backdrop" src="assets/euchre/euchre_lakeside_bg.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
+  <img class="eu-backdrop eu-backdrop-portrait" src="assets/euchre/euchre_lakeside_bg.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
+  <img class="eu-backdrop eu-backdrop-wide" src="assets/euchre/euchre_lakeside_bg_wide.webp" alt="" width="1600" height="900" decoding="async" draggable="false" aria-hidden="true">
   <svg class="eu-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="eu-suit-spades" viewBox="0 0 24 24"><path d="M12 2.2C12 2.2 3.6 10.2 3.6 14.6c0 3.3 2.7 5.2 5.3 3.8-.5 2.3-2 3.8-3.6 4.8h13.4c-1.6-1-3.1-2.5-3.6-4.8 2.6 1.4 5.3-.5 5.3-3.8C20.4 10.2 12 2.2 12 2.2z"/></symbol>

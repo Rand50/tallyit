@@ -100,7 +100,8 @@ async function scoreUntil(P, a, b) {
     await L.sleep(700);
     const started = await P.evaluate(() => {
       const g = window.ScoreTracker.getState().currentGame;
-      const bg = document.querySelector('#eu-shell .eu-backdrop');
+      const bgs = [...document.querySelectorAll('#eu-shell .eu-backdrop')];
+      const bg = bgs.find((im) => im.offsetParent !== null || getComputedStyle(im).display !== 'none') || bgs[0];
       const cube = document.querySelector('#eu-shell .eu-cube-art');
       return {
         view: document.querySelector('.view.active') && document.querySelector('.view.active').id,
@@ -108,6 +109,7 @@ async function scoreUntil(P, a, b) {
         type: g && g.type,
         scores: g && g.eu && g.eu.scores,
         bg: bg && bg.naturalWidth,
+        bgSrc: bg && bg.getAttribute('src'),
         cube: cube && cube.naturalWidth,
         title: (document.querySelector('.eu-title') || {}).textContent
       };

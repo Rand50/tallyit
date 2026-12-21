@@ -47,6 +47,7 @@ const ASSETS = [
   './assets/terraformingmars/tm_mc_hex.webp',
   './assets/terraformingmars/tm_box_tile.webp',
   './assets/euchre/euchre_lakeside_bg.webp',
+  './assets/euchre/euchre_lakeside_bg_wide.webp',
   './assets/euchre/euchre_trump_cube.webp',
   './assets/euchre/euchre_tile.webp',
   './assets/tickettoride/poster.jpg',
