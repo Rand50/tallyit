@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v47-friends-refresh-2026-12-21'
+BUILD = 'v48-catan-event-die-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)

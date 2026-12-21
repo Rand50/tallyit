@@ -46,7 +46,7 @@ ok('loading state disables the button and sets aria-busy', /function setSocialLo
 
 const cache = /const CACHE_NAME = '([^']+)'/.exec(sw);
 const buildName = /^BUILD\s*=\s*'([^']+)'/m.exec(build);
-ok('CACHE_NAME is the friends-refresh build', cache && cache[1] === 'v47-friends-refresh-2026-12-21', cache && cache[1]);
+ok('CACHE_NAME is a dated build slug', cache && /^v\d+(?:\.\d+)?[a-z0-9-]*-\d{4}-\d{2}-\d{2}$/.test(cache[1]), cache && cache[1]);
 ok('BUILD matches CACHE_NAME', cache && buildName && cache[1] === buildName[1], { cache: cache && cache[1], build: buildName && buildName[1] });
 
 console.log(pass + ' passed, ' + fail + ' failed');

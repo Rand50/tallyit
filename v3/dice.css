@@ -208,8 +208,8 @@ body.theme-catan .dice-title {
 }
 
 .dice-close-btn {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: 1px solid var(--dm-border);
   background: var(--dm-surface);
@@ -759,3 +759,252 @@ body.theme-catan #die-2 .pip {
 }
 
 .dice-foot-btn.danger svg { color: #f28b8b; }
+
+/* ---------- Catan Cities & Knights Event Die ---------- */
+.dice-event-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  width: 100%;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dice-event-toggle:not([hidden]):not(.hidden) { display: inline-flex; }
+
+.dice-event-toggle-mark {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1.5px solid var(--dm-muted);
+  background: transparent;
+}
+
+.dice-event-toggle.is-on {
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.12);
+}
+
+.dice-event-toggle.is-on .dice-event-toggle-mark {
+  border-color: var(--dm-brass);
+  background: var(--dm-brass);
+}
+
+.dice-stage.is-event-die {
+  --die-sz: 54px;
+  --die-half: 27px;
+  gap: 0.72rem;
+}
+
+.die-caption {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dm-muted);
+  line-height: 1;
+}
+
+.die-event-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  grid-template-columns: none;
+  grid-template-rows: none;
+}
+
+.die-event-face svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.die-event-face.is-barbarian {
+  background: linear-gradient(145deg, #3a3d45 0%, #1c1e24 100%);
+  border-color: #0e1014;
+  color: #e8e4d8;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.12), inset 0 -2px 5px rgba(0, 0, 0, 0.45);
+}
+
+.die-event-face.is-trade {
+  background: linear-gradient(145deg, #f0d36a 0%, #c89a22 100%);
+  border-color: #8d6a12;
+  color: #3d2a06;
+}
+
+.die-event-face.is-politics {
+  background: linear-gradient(145deg, #5b8fd4 0%, #2b5798 100%);
+  border-color: #1b3a6b;
+  color: #eef4ff;
+}
+
+.die-event-face.is-science {
+  background: linear-gradient(145deg, #6fbf73 0%, #2f7d3a 100%);
+  border-color: #1d5424;
+  color: #f1fff2;
+}
+
+#die-3.is-rolling {
+  animation: diceTumbleC 540ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@keyframes diceTumbleC {
+  0%   { transform: translateY(0)     rotateX(0deg)    rotateY(0deg)    rotateZ(0deg); }
+  26%  { transform: translateY(-16px) rotateX(160deg)  rotateY(-140deg) rotateZ(35deg); }
+  56%  { transform: translateY(-7px)  rotateX(360deg)  rotateY(-300deg) rotateZ(-18deg); }
+  82%  { transform: translateY(-3px)  rotateX(540deg)  rotateY(-430deg) rotateZ(8deg); }
+  100% { transform: translateY(0)     rotateX(706deg)  rotateY(-524deg) rotateZ(0deg); }
+}
+
+body.theme-catan .dice-stage.is-event-die #die-1 .die-face {
+  background: linear-gradient(145deg, #fbf8f0 0%, #e7dec9 100%);
+  border-color: #cbbda0;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -2px 5px rgba(95, 78, 52, 0.25);
+}
+
+body.theme-catan .dice-stage.is-event-die #die-1 .pip {
+  background: #1b1d24;
+  box-shadow: inset 0 1.5px 2px rgba(0, 0, 0, 0.65), 0 0.5px 0 rgba(255, 255, 255, 0.6);
+}
+
+body.theme-catan .dice-stage.is-event-die #die-1 .die-face.f1 .pip {
+  background: #b92b27;
+}
+
+body.theme-catan .dice-stage.is-event-die #die-2 .die-face {
+  background: linear-gradient(145deg, #c23925 0%, #8c2113 100%);
+  border-color: #6b160b;
+  box-shadow: inset 0 2px 3px rgba(255, 195, 165, 0.35), inset 0 -2px 5px rgba(40, 6, 2, 0.45);
+}
+
+body.theme-catan .dice-stage.is-event-die #die-2 .pip {
+  background: #f9ebc8;
+  box-shadow: inset 0 1px 1.5px rgba(70, 42, 8, 0.45), 0 0.5px 0 rgba(255, 255, 255, 0.2);
+}
+
+.dice-readout { flex-wrap: wrap; }
+
+.dice-event-tag,
+.dice-red-callout {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dice-event-tag[data-event="barbarian"] {
+  background: rgba(40, 42, 48, 0.55);
+  border: 1px solid rgba(210, 206, 196, 0.35);
+  color: #ece7da;
+}
+
+.dice-event-tag[data-event="trade"] {
+  background: rgba(212, 168, 83, 0.18);
+  border: 1px solid rgba(212, 168, 83, 0.5);
+  color: #f0d48a;
+}
+
+.dice-event-tag[data-event="politics"] {
+  background: rgba(70, 120, 190, 0.2);
+  border: 1px solid rgba(110, 160, 220, 0.5);
+  color: #b9d4f5;
+}
+
+.dice-event-tag[data-event="science"] {
+  background: rgba(70, 150, 80, 0.2);
+  border: 1px solid rgba(110, 190, 120, 0.5);
+  color: #bfe8c2;
+}
+
+.dice-red-callout {
+  background: rgba(194, 57, 37, 0.18);
+  border: 1px solid rgba(194, 57, 37, 0.5);
+  color: #f0b2a6;
+}
+
+.dice-event-chips {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36rem;
+  margin-top: 0.5rem;
+}
+
+.dice-event-chips:not([hidden]):not(.hidden) { display: grid; }
+
+.dice-event-chip {
+  min-height: 44px;
+  padding: 0.35rem 0.2rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dice-event-chip.is-on {
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.14);
+}
+
+.dice-event-stats { display: none; }
+.dice-event-stats:not([hidden]):not(.hidden) { display: block; }
+
+.dice-event-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36rem;
+}
+
+.dice-event-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 44px;
+  padding: 0.35rem 0.2rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-muted);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dice-event-stat b {
+  color: var(--dm-text);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .dice-stage.is-event-die {
+    --die-sz: 50px;
+    --die-half: 25px;
+    gap: 0.55rem;
+  }
+  .die-event-face svg { width: 22px; height: 22px; }
+}

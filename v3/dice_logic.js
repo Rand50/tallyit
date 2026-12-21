@@ -12,6 +12,8 @@
    - Manual roll logging (sum keypad OR explicit dice array), Undo, Clear
    - Exact combinatorial probability distribution for any NdS + live analytics
    - Compact `buildDiceSummary(game)` for `finished.meta.diceStats`
+   - Catan Cities & Knights Event Die: 6 faces (3 barbarian, 1 trade, 1 politics,
+     1 science), White/Red production dice, toggle persistence, event stats
    ========================================================================== */
 
 (function (global) {
@@ -27,6 +29,17 @@
   const DICE_CONFIGS = {
     catan: { count: 2, sides: 6, robberSum: 7 }
   };
+
+  // Official C&K Event Die: 3 barbarian ships + Trade / Politics / Science gates.
+  const EVENT_DIE_FACES = Object.freeze(['barbarian', 'barbarian', 'barbarian', 'trade', 'politics', 'science']);
+  const EVENT_DIE_IDS = Object.freeze(['barbarian', 'trade', 'politics', 'science']);
+  const EVENT_FACE_FOR_ID = Object.freeze({ barbarian: 1, trade: 4, politics: 5, science: 6 });
+  const EVENT_DIE_LABELS = Object.freeze({
+    barbarian: 'Barbarian',
+    trade: 'Trade',
+    politics: 'Politics',
+    science: 'Science'
+  });
 
   // Memoized combinatorial way-counts keyed by `${count}d${sides}`
   const WAYS_CACHE = new Map();
@@ -97,6 +110,91 @@
     return getDiceConfig(game, options.gamesCatalog) || normalizeConfig(DEFAULT_DICE_CONFIG);
   }
 
+  function variationKeyOf(game) {
+    if (!game || typeof game !== 'object') return '';
+    const ov = game.scoringOverrides && typeof game.scoringOverrides === 'object' ? game.scoringOverrides : null;
+    return String(game.v22VariationKey || game.variationKey || (ov && ov.variationKey) || '').trim().toLowerCase();
+  }
+
+  function isCitiesKnightsGame(game) {
+    if (!game || game.type !== 'catan') return false;
+    if (variationKeyOf(game) === 'cities_knights') return true;
+    const label = String(game.version || game.v22VariationName || game.variationName || '');
+    return /cities\s*&\s*knights|\bc\s*&\s*k\b/i.test(label);
+  }
+
+  function defaultEventDieEnabled(game) {
+    return isCitiesKnightsGame(game);
+  }
+
+  function isEventDieEnabled(game) {
+    if (!game || game.type !== 'catan') return false;
+    if (typeof game.eventDieEnabled === 'boolean') return game.eventDieEnabled;
+    return defaultEventDieEnabled(game);
+  }
+
+  function setEventDieEnabled(game, on) {
+    if (!game || typeof game !== 'object') return false;
+    game.eventDieEnabled = !!on;
+    return game.eventDieEnabled;
+  }
+
+  function eventDieFromFace(face) {
+    const n = parseInt(face, 10);
+    if (!Number.isInteger(n) || n < 1 || n > 6) return null;
+    return EVENT_DIE_FACES[n - 1];
+  }
+
+  function normalizeEventDie(raw) {
+    if (raw == null || raw === '') return null;
+    const id = String(raw).trim().toLowerCase();
+    return EVENT_DIE_IDS.indexOf(id) >= 0 ? id : null;
+  }
+
+  function eventFaceFor(id, face) {
+    const n = parseInt(face, 10);
+    if (Number.isInteger(n) && n >= 1 && n <= 6 && eventDieFromFace(n) === id) return n;
+    return EVENT_FACE_FOR_ID[id] || null;
+  }
+
+  function attachEventDie(entry, game, opts, rng) {
+    if (!entry || !isEventDieEnabled(game)) return entry;
+    const options = opts || {};
+    if (Array.isArray(entry.dice) && entry.dice.length >= 2) {
+      entry.whiteDie = entry.dice[0];
+      entry.redDie = entry.dice[1];
+    }
+    const forced = normalizeEventDie(options.eventDie);
+    if (forced) {
+      entry.eventDie = forced;
+      entry.eventFace = eventFaceFor(forced, options.eventFace);
+      return entry;
+    }
+    if (options.eventDie === null || options.skipEventDie) return entry;
+    if (entry.source === 'digital') {
+      const face = rollDie(6, rng);
+      entry.eventFace = face;
+      entry.eventDie = eventDieFromFace(face);
+    }
+    return entry;
+  }
+
+  function emptyEventCounts() {
+    return { barbarian: 0, trade: 0, politics: 0, science: 0 };
+  }
+
+  function summarizeEventDie(rolls) {
+    const counts = emptyEventCounts();
+    let total = 0;
+    (rolls || []).forEach((r) => {
+      const id = r && normalizeEventDie(r.eventDie);
+      if (!id) return;
+      counts[id]++;
+      total++;
+    });
+    return { total, counts };
+  }
+
   // ---------------- Fair RNG ----------------
   function getCryptoObj() {
     if (global.crypto && typeof global.crypto.getRandomValues === 'function') {
@@ -157,6 +255,7 @@
       source: 'digital',
       ts: new Date().toISOString()
     };
+    attachEventDie(entry, game, opts, rng);
     ensureDiceRolls(game).push(entry);
     return entry;
   }
@@ -198,6 +297,7 @@
       source: 'manual',
       ts: new Date().toISOString()
     };
+    attachEventDie(entry, game, opts, null);
     ensureDiceRolls(game).push(entry);
     return entry;
   }
@@ -309,6 +409,7 @@
     }
 
     const recent = rolls.slice(-12).reverse();
+    const eventDie = summarizeEventDie(rolls);
 
     return {
       config: cfg,
@@ -319,7 +420,8 @@
       hotSums,
       counts,
       rows,
-      recent
+      recent,
+      eventDie
     };
   }
 
@@ -331,7 +433,7 @@
   function buildDiceSummary(game, opts) {
     const dist = getDistribution(game, opts);
     if (!dist.totalRolls) return null;
-    return {
+    const summary = {
       config: {
         count: dist.config.count,
         sides: dist.config.sides,
@@ -343,10 +445,15 @@
       manualCount: dist.manualCount,
       counts: dist.counts
     };
+    if (dist.eventDie && dist.eventDie.total > 0) summary.eventDie = dist.eventDie;
+    return summary;
   }
 
   const api = {
     DEFAULT_DICE_CONFIG,
+    EVENT_DIE_FACES,
+    EVENT_DIE_IDS,
+    EVENT_DIE_LABELS,
     getDiceConfig,
     registerDiceConfig,
     ensureDiceRolls,
@@ -357,7 +464,13 @@
     clearRolls,
     computeExactWays,
     getDistribution,
-    buildDiceSummary
+    buildDiceSummary,
+    isCitiesKnightsGame,
+    defaultEventDieEnabled,
+    isEventDieEnabled,
+    setEventDieEnabled,
+    eventDieFromFace,
+    normalizeEventDie
   };
 
   global.DiceLogic = api;
