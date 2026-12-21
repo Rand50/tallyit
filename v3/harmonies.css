@@ -48,15 +48,18 @@ body.theme-harmonies #ws-shell,
 body.theme-harmonies #dice-open-btn { display: none !important; }
 body.theme-harmonies #hm-shell { display: flex; }
 
-body.theme-harmonies.theme-harmonies #view-active.view.active {
+body.theme-harmonies #view-active {
   max-width: none;
   width: 100%;
-  max-height: none !important;
-  height: auto !important;
   margin: 0;
   padding: 0;
-  overflow: visible !important;
   background: transparent;
+}
+body.theme-harmonies.theme-harmonies #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
 }
 body.theme-harmonies #hm-shell {
   position: relative;
@@ -66,31 +69,32 @@ body.theme-harmonies #hm-shell {
   max-width: 100%;
   min-height: 0;
   margin: 0;
-  padding: calc(10px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + var(--tt-gt-pad, 0px) + var(--tt-fb-pad, 0px) + 8px);
+  padding: calc(2px + var(--tt-sat, 0px)) 0 4px;
   box-sizing: border-box;
   overflow: visible;
   background: transparent;
 }
+body.theme-harmonies #hm-shell > * { flex: 0 0 auto; }
 body.theme-harmonies #hm-shell *,
 body.theme-harmonies #hm-shell *::before,
 body.theme-harmonies #hm-shell *::after { box-sizing: border-box; }
 
 body.theme-harmonies .hm-head {
   text-align: center;
-  padding: 2px 8px 8px;
+  padding: 0 14px 4px;
   margin: 0;
 }
 body.theme-harmonies .hm-brand {
   margin: 0;
   font-family: var(--hm-serif);
-  font-size: 40px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
   color: #163844;
 }
 body.theme-harmonies .hm-kicker {
-  margin: 8px 0 0;
+  margin: 3px 0 0;
   font-family: var(--hm-serif);
   font-size: 12px;
   font-weight: 700;
@@ -100,22 +104,20 @@ body.theme-harmonies .hm-kicker {
 }
 
 body.theme-harmonies .hm-board {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
   width: 100%;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  padding: 2px 0 6px;
+  max-width: none;
+  overflow: hidden;
+  padding: 2px 14px 4px;
   margin: 0;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
 }
 body.theme-harmonies .hm-board::-webkit-scrollbar { display: none; }
 body.theme-harmonies .hm-seat {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 70px;
+  min-height: 58px;
   border: 1px solid rgba(90, 80, 60, 0.16);
   border-radius: 18px;
   background: var(--hm-ivory);
@@ -132,10 +134,12 @@ body.theme-harmonies .hm-seat {
 }
 body.theme-harmonies .hm-seat-name {
   font-family: var(--hm-serif);
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   max-width: 100%;
+  min-height: 1.2em;
+  flex: 0 0 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -149,7 +153,7 @@ body.theme-harmonies .hm-seat-line {
 }
 body.theme-harmonies .hm-seat-score {
   font-family: var(--hm-serif);
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -178,8 +182,8 @@ body.theme-harmonies .hm-seat-mark svg {
 }
 
 body.theme-harmonies .hm-type-hint {
-  margin: 0 4px 4px;
-  font-size: 13px;
+  margin: 0 14px 4px;
+  font-size: 12px;
   line-height: 1.35;
   font-weight: 600;
   color: rgba(26, 51, 64, 0.72);
@@ -189,22 +193,24 @@ body.theme-harmonies .hm-type-hint {
 body.theme-harmonies .hm-bands {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
   width: 100%;
   min-width: 0;
 }
 body.theme-harmonies .hm-band {
   position: relative;
   overflow: hidden;
-  border-radius: 26px;
-  padding: 4px 8px 6px;
-  border: 1px solid rgba(80, 70, 50, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 22px rgba(60, 50, 30, 0.06);
+  width: 100%;
+  border-radius: 36px 36px 0 0;
+  padding: 2px 12px 4px;
+  border: 0;
+  box-shadow: none;
   background-repeat: no-repeat, no-repeat;
   background-size: cover, cover;
   background-position: center, center 60%;
   min-width: 0;
 }
+body.theme-harmonies .hm-band + .hm-band { margin-top: -16px; }
 body.theme-harmonies .hm-band.is-forest {
   background-image:
     linear-gradient(180deg, rgba(255, 250, 240, 0.42) 0%, rgba(255, 248, 236, 0.28) 42%, rgba(255, 248, 236, 0.5) 100%),
@@ -226,11 +232,11 @@ body.theme-harmonies .hm-band.is-river {
 body.theme-harmonies .hm-row { position: relative; z-index: 1; }
 body.theme-harmonies .hm-row {
   display: grid;
-  grid-template-columns: 46px minmax(0, 1fr) 44px minmax(58px, auto) 44px;
+  grid-template-columns: 36px minmax(0, 1fr) 40px minmax(52px, auto) 40px;
   align-items: center;
   gap: 8px;
-  min-height: 56px;
-  padding: 3px 2px;
+  min-height: 44px;
+  padding: 1px 2px;
 }
 body.theme-harmonies .hm-row + .hm-row { border-top: 1px solid rgba(40, 50, 40, 0.12); }
 body.theme-harmonies .hm-row.is-spirit {
@@ -241,8 +247,8 @@ body.theme-harmonies .hm-row.is-spirit {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
 }
 body.theme-harmonies .hm-badge {
-  width: 46px;
-  height: 46px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #FFFDF8;
   border: 1px solid rgba(80, 70, 50, 0.14);
@@ -269,7 +275,7 @@ body.theme-harmonies .hm-lab {
   justify-content: center;
   min-width: 0;
   font-family: var(--hm-serif);
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.15;
 }
@@ -284,8 +290,8 @@ body.theme-harmonies .hm-lab-sub {
   color: rgba(26, 51, 64, 0.62);
 }
 body.theme-harmonies .hm-step {
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   border: 1.5px solid rgba(40, 50, 45, 0.28);
   background: rgba(255, 253, 248, 0.92);
@@ -300,8 +306,8 @@ body.theme-harmonies .hm-step {
   touch-action: manipulation;
 }
 body.theme-harmonies .hm-val {
-  min-width: 58px;
-  min-height: 48px;
+  min-width: 52px;
+  min-height: 40px;
   padding: 0 4px 2px;
   border: 0;
   border-bottom: 1.5px dashed rgba(28, 92, 104, 0.55);
@@ -310,7 +316,7 @@ body.theme-harmonies .hm-val {
   box-shadow: inset 0 0 0 1px rgba(28, 92, 104, 0.12);
   color: inherit;
   font-family: var(--hm-serif);
-  font-size: 32px;
+  font-size: 26px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -335,8 +341,8 @@ body.theme-harmonies #hm-shell input {
   scroll-margin-bottom: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 16px);
 }
 body.theme-harmonies .hm-foot {
-  margin-top: 14px;
-  padding: 8px 8px 4px;
+  margin-top: 4px;
+  padding: 4px 14px 2px;
   border-top: 1px solid rgba(40, 50, 40, 0.16);
 }
 body.theme-harmonies .hm-total {
@@ -344,23 +350,23 @@ body.theme-harmonies .hm-total {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  min-height: 52px;
+  min-height: 36px;
 }
 body.theme-harmonies .hm-total-lab {
   font-family: var(--hm-serif);
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 700;
 }
 body.theme-harmonies .hm-total-num {
   font-family: var(--hm-serif);
-  font-size: 42px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: #163844;
 }
 body.theme-harmonies .hm-lead {
-  margin: 0 0 6px;
+  margin: 0 0 2px;
   font-size: 13px;
   font-weight: 700;
   color: var(--hm-teal-deep);
@@ -415,44 +421,33 @@ body.theme-harmonies #hm-shell button:focus-visible,
 body.theme-harmonies #hm-shell input:focus-visible { outline: 2px solid var(--hm-teal); outline-offset: 2px; }
 
 @media (min-width: 700px) {
-  body.theme-harmonies #hm-shell { padding-left: 28px; padding-right: 28px; }
-  body.theme-harmonies .hm-head { padding-top: 18px; padding-bottom: 18px; }
-  body.theme-harmonies .hm-brand { font-size: 64px; }
-  body.theme-harmonies .hm-kicker { font-size: 14px; letter-spacing: 0.18em; }
-  body.theme-harmonies .hm-board { gap: 14px; max-width: none; }
-  body.theme-harmonies .hm-seat { min-height: 108px; border-radius: 22px; }
-  body.theme-harmonies .hm-seat-name { font-size: 26px; }
-  body.theme-harmonies .hm-seat-score { font-size: 48px; }
-  body.theme-harmonies .hm-bands {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    align-items: stretch;
-  }
-  body.theme-harmonies .hm-band { min-height: 460px; padding: 14px 14px 16px; }
-  body.theme-harmonies .hm-row {
-    grid-template-columns: 46px minmax(0, 1fr) 44px;
-    grid-template-areas:
-      "badge lab lab"
-      "minus val plus";
-    row-gap: 6px;
-    min-height: 96px;
-  }
-  body.theme-harmonies .hm-badge { grid-area: badge; }
-  body.theme-harmonies .hm-lab { grid-area: lab; font-size: 22px; }
-  body.theme-harmonies .hm-step[aria-label^="Decrease"] { grid-area: minus; }
-  body.theme-harmonies .hm-step[aria-label^="Increase"] { grid-area: plus; justify-self: end; }
-  body.theme-harmonies .hm-val,
-  body.theme-harmonies .hm-edit { grid-area: val; justify-self: center; }
-  body.theme-harmonies .hm-total-num { font-size: 56px; }
+  body.theme-harmonies .hm-head { padding: 16px 28px 10px; }
+  body.theme-harmonies .hm-brand { font-size: 56px; }
+  body.theme-harmonies .hm-kicker { font-size: 14px; letter-spacing: 0.18em; margin-top: 6px; }
+  body.theme-harmonies .hm-board { gap: 14px; padding: 4px 28px 10px; }
+  body.theme-harmonies .hm-seat { min-height: 96px; border-radius: 22px; }
+  body.theme-harmonies .hm-seat-name { font-size: 24px; }
+  body.theme-harmonies .hm-seat-score { font-size: 44px; }
+  body.theme-harmonies .hm-type-hint { margin: 0 28px 8px; font-size: 14px; }
+  body.theme-harmonies .hm-bands { display: flex; flex-direction: column; }
+  body.theme-harmonies .hm-band { min-height: 132px; padding: 10px 28px 12px; border-radius: 48px 48px 0 0; }
+  body.theme-harmonies .hm-band + .hm-band { margin-top: -22px; }
+  body.theme-harmonies .hm-row { min-height: 56px; }
+  body.theme-harmonies .hm-badge { width: 44px; height: 44px; }
+  body.theme-harmonies .hm-lab { font-size: 22px; }
+  body.theme-harmonies .hm-val { font-size: 32px; min-height: 44px; }
+  body.theme-harmonies .hm-foot { margin-top: 8px; padding: 8px 28px 4px; }
+  body.theme-harmonies .hm-total-num { font-size: 48px; }
 }
 @media (min-width: 1100px) {
-  body.theme-harmonies #hm-shell { padding-left: 48px; padding-right: 48px; }
-  body.theme-harmonies .hm-board { max-width: 1100px; }
-  body.theme-harmonies .hm-bands { gap: 22px; }
-  body.theme-harmonies .hm-band { min-height: 300px; border-radius: 28px; }
+  body.theme-harmonies .hm-head { padding-left: 48px; padding-right: 48px; }
+  body.theme-harmonies .hm-brand { font-size: 64px; }
+  body.theme-harmonies .hm-board { padding-left: 48px; padding-right: 48px; max-width: none; }
+  body.theme-harmonies .hm-type-hint { margin-left: 48px; margin-right: 48px; }
+  body.theme-harmonies .hm-band { min-height: 118px; padding-left: 48px; padding-right: 48px; }
   body.theme-harmonies .hm-lab { font-size: 24px; }
   body.theme-harmonies .hm-val { font-size: 36px; }
+  body.theme-harmonies .hm-foot { padding-left: 48px; padding-right: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.theme-harmonies .hm-seat,
