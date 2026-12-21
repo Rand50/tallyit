@@ -7,6 +7,8 @@
 
   const LOG_POST = 'Share with friends';
   const LOG_PRIVATE = 'Players only';
+  const LOG_SAVE = 'Save to History';
+  const LOG_SHARE = 'Also share with friends';
 
   function creatorTitle(posted) { return posted ? 'Share with friends' : 'Players only'; }
   function creatorAction(posted) { return posted ? 'Players only' : 'Share with friends'; }
@@ -54,7 +56,7 @@
       : { ok: false, error: er, retry: true, message: d && d.message };
   }
 
-  const PURE = { LOG_POST, LOG_PRIVATE, creatorTitle, creatorAction, shareToggleLabel, hiddenHint, playerCanSee, feedVisible, feedFlags, showShareToggle, rpcResult };
+  const PURE = { LOG_POST, LOG_PRIVATE, LOG_SAVE, LOG_SHARE, creatorTitle, creatorAction, shareToggleLabel, hiddenHint, playerCanSee, feedVisible, feedFlags, showShareToggle, rpcResult };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
   const doc = global.document;
   if (!doc || !doc.createElement) return;

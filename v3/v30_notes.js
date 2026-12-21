@@ -1,6 +1,6 @@
 /* TallyIt v30 - game notes + posting (UI, Layout C3). window.TallyItV30
-   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Share with friends" beside "Players only".
-     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only (the default).
+   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), one primary "Save to History" button, and an optional "Also share with friends" checkbox (off by default).
+     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only unless the share checkbox is checked.
    - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Share with friends / Players only).
      Friends and other players read only ("By <recorder>").
    - History list: muted people mark on posted games, then a camera or note mark, with screen-reader text.
@@ -127,7 +127,7 @@
     check: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/>',
     chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>'
   };
-  const HINT = 'Share with friends: friends see date, players, scores, note and photo. Players only stays in History.';
+  const HINT = 'Friends see players, scores, note & photo. Otherwise saved to History only.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
   const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
@@ -350,6 +350,10 @@
   let INTENT = null; // { at, posted, note, photo }
   const curGame = () => { const T = global.ScoreTracker; try { const s = T && T.getState && T.getState(); return (s && s.currentGame) || null; } catch (_) { return null; } };
   const gk = (g) => { const t = String((g && g.type) || 'other'); return t === 'custom' ? 'other' : t; };
+  function shareWanted() {
+    const box = doc.getElementById('v30-share-friends');
+    return !!(box && box.checked);
+  }
   function ensureLog() {
     const m = doc.getElementById('v21-end-game-modal'); if (!m) return null;
     if (!$('[data-v30-fields="log"]', m)) {
@@ -357,12 +361,11 @@
       if (!head || !acts || !save) return null;
       head.insertAdjacentHTML('afterend', fieldsHtml('log'));
       LOG = Fields($('[data-v30-fields="log"]', m));
-      const pair = doc.createElement('div'); pair.className = 'v30-pair';
-      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Share with friends</span></button>';
-      acts.insertBefore(pair, save); pair.appendChild(save);
-      pair.insertAdjacentHTML('afterend', '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>');
-      doc.getElementById('btn-v30-log-post').addEventListener('click', logAndPost);
-      save.addEventListener('click', () => beforeLog({ posted: false }), true);
+      const share = doc.createElement('div'); share.className = 'v30-share';
+      share.innerHTML = '<label class="v30-share-lab"><input type="checkbox" id="v30-share-friends"> <span>Also share with friends</span></label>' +
+        '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>';
+      acts.parentNode.insertBefore(share, acts);
+      save.addEventListener('click', () => beforeLog({ posted: shareWanted() }), true);
     }
     return m;
   }
@@ -372,26 +375,27 @@
     if (live) ensureLog();
     m.classList.toggle('v30-ls', live); m.classList.toggle('v30-can-post', live);
     const f = $('[data-v30-fields="log"]', m); if (f) f.hidden = !live;
+    const share = $('.v30-share', m); if (share) share.hidden = !live;
     const save = doc.getElementById('btn-v21-end-save');
     const title = save && $('.v21-sheet-btn-title', save);
-    if (title) title.textContent = live ? 'Players only' : 'Log game';
-    if (!live) { const p = $('.v30-pair', m); if (p) p.style.display = ''; }
+    if (title) title.textContent = 'Save to History';
   }
   function onLogOpen() {
     check(); syncLogSheet();
-    if (!on() || !LOG) return;
-    const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
-    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Share with friends'; }
+    const save = doc.getElementById('btn-v21-end-save');
     if (save) {
       save.disabled = false;
-      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Players only';
+      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Save to History';
     }
+    const box = doc.getElementById('v30-share-friends'); if (box) box.checked = false;
+    if (!on() || !LOG) return;
     LOG.reset({ game: gk(curGame()) });
   }
   function beforeLog(opts) {
-    const posted = !!(opts && opts.posted) && on();
+    const explicit = !!(opts && Object.prototype.hasOwnProperty.call(opts, 'posted'));
+    const posted = on() && (explicit ? !!opts.posted : shareWanted());
     if (!on() || !LOG) { INTENT = null; return; }
-    if (INTENT && Date.now() - INTENT.at < 1500 && INTENT.posted && !posted) return; // the plain click capture after Log and post
+    if (INTENT && Date.now() - INTENT.at < 1500 && INTENT.posted && !posted) return;
     INTENT = { at: Date.now(), posted, note: LOG.note(), photo: LOG.photo(), game: curGame() ? String(curGame().id || '') : '' };
   }
   function logAndPost() {

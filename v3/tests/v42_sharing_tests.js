@@ -37,7 +37,8 @@ function game(over) {
 
 t('creator labels: Share with friends when posted', S.creatorTitle(true) === 'Share with friends' && S.creatorAction(true) === 'Players only');
 t('creator labels: Players only when private', S.creatorTitle(false) === 'Players only' && S.creatorAction(false) === 'Share with friends');
-t('log sheet labels stay one tap: Share with friends | Players only', S.LOG_POST === 'Share with friends' && S.LOG_PRIVATE === 'Players only');
+t('log sheet labels: Save to History, optional Also share with friends', S.LOG_SAVE === 'Save to History' && S.LOG_SHARE === 'Also share with friends');
+t('history creator labels stay Share with friends / Players only', S.LOG_POST === 'Share with friends' && S.LOG_PRIVATE === 'Players only');
 t('participant toggle copy', S.shareToggleLabel(true) === 'Share with my friends' && S.shareToggleLabel(false) === 'Share with my friends' && S.hiddenHint(false) === 'Hidden from your friends' && S.hiddenHint(true) === '');
 
 t('Share with friends (is_posted true): creator sees the game', S.feedVisible(CHRISTIAN, game(), isFriend));

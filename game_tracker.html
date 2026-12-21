@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v60-wingspan-2026-12-21">
+<meta name="score-tracker-build" content="v61-ux-polish-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -12696,6 +12696,42 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   color: var(--v21-text);
 }
 
+
+#setup-players-section h3 { margin-top: 0.85rem; }
+.v61-game-options {
+  margin: 14px 0 4px;
+  border: 1px solid var(--v21-border);
+  border-radius: 14px;
+  background: var(--v21-surface);
+  overflow: hidden;
+}
+.v61-game-options-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 15px/1.2 var(--v21-font);
+  color: var(--v21-text);
+}
+.v61-game-options-sum::-webkit-details-marker { display: none; }
+.v61-game-options-sum::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+.v61-game-options[open] > .v61-game-options-sum::after { transform: rotate(225deg); margin-top: 4px; }
+.v61-game-options-mode { color: var(--v21-muted); font-weight: 600; }
+.v61-game-options-body { padding: 4px 14px 14px; }
+.v61-game-options-body #version-select { width: 100%; }
+
 #view-new #v21-choose-header { margin: 0 0 12px; }
 #view-new #v21-setup-header { margin: 0 0 4px; }
 #view-new[data-v21-step="setup"] #version-select { margin-bottom: 2px; }
@@ -14440,6 +14476,17 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   background: #3B6D78;
   color: #F7FBFC;
   border-color: #2C5560;
+}
+
+#setup-screen[class*="setup-theme-"] .v61-game-options {
+  background: var(--st-surface);
+  border-color: var(--st-surface-border);
+}
+#setup-screen[class*="setup-theme-"] .v61-game-options-sum {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .v61-game-options-mode {
+  color: var(--st-muted);
 }
 
 </style>
@@ -16367,22 +16414,14 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc { color: var(--ls-acc-ink); opacity: 1; }
 .v30-ls .v21-sheet-cancel { min-height: 44px; border-radius: 12px; color: var(--ls-ink); font-family: var(--ls-body-font); }
 
-/* the pair: Share with friends (outline) | Players only (filled), two exactly equal halves, then one hint line */
+/* Save to History is the one primary action; Also share with friends is an optional checkbox */
 .v30-ls .v21-sheet-actions { gap: 8px; }
-.v30-pair { display: contents; }
-.v30-post, .v30-hint { display: none; }
-.v30-ls.v30-can-post .v30-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.v30-ls.v30-can-post .v30-post { display: inline-flex; }
+.v30-share, .v30-hint { display: none; }
+.v30-ls.v30-can-post .v30-share { display: grid; gap: 6px; margin: 0 0 12px; }
 .v30-ls.v30-can-post .v30-hint { display: block; }
-.v30-ls.v30-can-post .v30-pair > button { height: 52px; min-width: 0; min-height: 52px; width: auto; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  font: 600 14px/1.2 var(--ls-body-font); padding: 0 8px; box-sizing: border-box; cursor: pointer; margin: 0; text-align: center; white-space: normal; }
-.v30-pair > button svg { width: 18px; height: 18px; flex: none; }
-.v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-copy { display: contents; }
-.v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-title { font: inherit; }
-.v30-ls.v30-can-post #btn-v21-end-save .v21-sheet-btn-desc { display: none; }
-.v30-post { background: transparent; color: var(--ls-ink); border: 1.5px solid var(--ls-muted); }
-.v30-post svg { color: var(--ls-acc); }
-.v30-post[aria-busy="true"] { color: var(--ls-muted); }
+.v30-share-lab { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 600 14px/1.2 var(--ls-body-font); color: var(--ls-ink); cursor: pointer; }
+.v30-share-lab input { width: 20px; height: 20px; margin: 0; flex: 0 0 auto; accent-color: var(--ls-acc); }
+.v30-ls #btn-v21-end-save { width: 100%; }
 .v30-ls #btn-v21-end-save:disabled { opacity: .55; cursor: default; }
 .v30-hint { margin: 0; font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); white-space: normal; }
 
@@ -18143,7 +18182,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v60-wingspan-2026-12-21 -->
+<!-- Build: v61-ux-polish-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -18180,9 +18219,9 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
       <span class="v262-lbl">Undo</span>
     </button>
-    <button type="button" id="v262-leave" class="v262-btn v262-leave" aria-label="Leave game and go to Play" onclick="window.TallyItV262 && TallyItV262.leave()">
-      <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
-      <span class="v262-lbl">Leave</span>
+    <button type="button" id="v262-leave" class="v262-btn v262-leave" aria-label="Pause game and go to Play" onclick="window.TallyItV262 && TallyItV262.leave()">
+      <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+      <span class="v262-lbl">Pause</span>
     </button>
     <button type="button" id="v262-log" class="v262-btn v262-log" aria-label="Log game to History" onclick="window.TallyItV262 && TallyItV262.log()">
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
@@ -18267,7 +18306,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v60-wingspan-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v61-ux-polish-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18418,8 +18457,53 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
           <div id="v23-hero-sub" class="small"></div>
         </div>
       </div>
-      <label class="small" for="version-select">Version / Scoring rules</label>
-      <select id="version-select"></select>
+      <div id="setup-players-section">
+        <h3 style="margin-top:1.1rem">Players</h3>
+
+        <!-- Signed-in user pre-selected as a (You) chip + selected friends/guests -->
+        <div class="player-list" id="player-chips"></div>
+        <div id="setup-active-group-note" class="soc-active-group-note hidden" hidden>
+          <span id="setup-active-group-label"></span>
+          <button type="button" class="soc-setup-link" onclick="clearSetupGroup && clearSetupGroup()">Clear group</button>
+        </div>
+
+        <!-- One-tap Group Presets -->
+        <div id="setup-groups-wrap" class="soc-setup-block hidden" hidden>
+          <div class="soc-setup-label">
+            <span>Load a Group</span>
+            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('groups')">Manage</button>
+          </div>
+          <div class="soc-strip" id="setup-group-presets" role="list" aria-label="Group presets"></div>
+        </div>
+
+        <!-- Quick-pick from Accepted Friends -->
+        <div id="setup-friends-wrap" class="soc-setup-block hidden" hidden>
+          <div class="soc-setup-label">
+            <span>Quick-add Friends</span>
+            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('friends')">All friends</button>
+          </div>
+          <div class="soc-strip" id="setup-friend-picks" role="list" aria-label="Quick add friends"></div>
+        </div>
+
+        <!-- Casual guest name input -->
+        <div class="soc-setup-block">
+          <div class="soc-setup-label"><span>Add Casual Guest</span></div>
+          <div class="flex" style="flex-wrap:nowrap">
+            <input type="text" id="new-player-name" placeholder="Type guest name..." autocomplete="off" style="flex:1">
+            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+          </div>
+        </div>
+
+      </div>
+      <details id="v61-game-options" class="v61-game-options">
+        <summary class="v61-game-options-sum">
+          <span class="v61-game-options-label">Game options</span>
+          <span class="v61-game-options-dot" aria-hidden="true">·</span>
+          <span id="v61-game-options-mode" class="v61-game-options-mode">Standard</span>
+        </summary>
+        <div class="v61-game-options-body">
+          <label class="small" for="version-select">Version / Scoring rules</label>
+          <select id="version-select"></select>
 <div id="v20-variation-bar" class="v20-var-bar" hidden>
   <span id="var-pop-pill" class="v20-var-pop-pill">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -18478,44 +18562,8 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
     </div>
   </div>
 </div>
-      <div id="setup-players-section">
-        <h3 style="margin-top:1.1rem">Players</h3>
-
-        <!-- Signed-in user pre-selected as a (You) chip + selected friends/guests -->
-        <div class="player-list" id="player-chips"></div>
-        <div id="setup-active-group-note" class="soc-active-group-note hidden" hidden>
-          <span id="setup-active-group-label"></span>
-          <button type="button" class="soc-setup-link" onclick="clearSetupGroup && clearSetupGroup()">Clear group</button>
         </div>
-
-        <!-- One-tap Group Presets -->
-        <div id="setup-groups-wrap" class="soc-setup-block hidden" hidden>
-          <div class="soc-setup-label">
-            <span>Load a Group</span>
-            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('groups')">Manage</button>
-          </div>
-          <div class="soc-strip" id="setup-group-presets" role="list" aria-label="Group presets"></div>
-        </div>
-
-        <!-- Quick-pick from Accepted Friends -->
-        <div id="setup-friends-wrap" class="soc-setup-block hidden" hidden>
-          <div class="soc-setup-label">
-            <span>Quick-add Friends</span>
-            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('friends')">All friends</button>
-          </div>
-          <div class="soc-strip" id="setup-friend-picks" role="list" aria-label="Quick add friends"></div>
-        </div>
-
-        <!-- Casual guest name input -->
-        <div class="soc-setup-block">
-          <div class="soc-setup-label"><span>Add Casual Guest</span></div>
-          <div class="flex" style="flex-wrap:nowrap">
-            <input type="text" id="new-player-name" placeholder="Type guest name..." autocomplete="off" style="flex:1">
-            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
-          </div>
-        </div>
-
-      </div>
+      </details>
       </div>
     </div>
 <div id="v21-setup-spacer" class="v21-setup-spacer hidden" hidden aria-hidden="true"></div>
@@ -20721,7 +20769,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
           <polyline points="8.5 12.5 11 15 15.5 9.5"/>
         </svg>
         <span class="v21-sheet-btn-copy">
-          <span class="v21-sheet-btn-title">Log game</span>
+          <span class="v21-sheet-btn-title">Save to History</span>
           <span class="v21-sheet-btn-desc">Final scores go to History and leaderboards.</span>
         </span>
       </button>
@@ -33008,7 +33056,6 @@ window.SocialUI = (function () {
   var doc = global.document;
   var selected = 0;
   var editing = null;
-  var setupNectar = false;
 
   function api() { return global.WingspanLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -33053,8 +33100,17 @@ window.SocialUI = (function () {
   function player() {
     var s = state();
     if (!s) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
     if (selected < 0 || selected >= s.players.length) selected = 0;
     return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
   }
 
   function renderBoard(s, A) {
@@ -33076,7 +33132,10 @@ window.SocialUI = (function () {
       line.insertBefore(score, line.firstChild);
       btn.appendChild(name);
       btn.appendChild(line);
-      btn.addEventListener('click', function () { selected = i; editing = null; render(); });
+      btn.addEventListener('click', function () { pickSeat(i); });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickSeat(i); }
+      });
       box.appendChild(btn);
     });
   }
@@ -33210,43 +33269,29 @@ window.SocialUI = (function () {
     return names;
   }
 
+  function nectarFromSetup() {
+    try {
+      var setup = eng() && eng().getSetup && eng().getSetup();
+      if (setup && /oceania/i.test(setup.version || '')) return true;
+    } catch (_) {}
+    try {
+      var v22 = global.TallyItV22 && global.TallyItV22._state && global.TallyItV22._state();
+      if (v22 && v22.hr && v22.hr.gameKey === 'wingspan' && v22.hr.rules && v22.hr.rules.oceaniaNectar) return true;
+    } catch (_) {}
+    return false;
+  }
+
   function pending(chosen) {
     var list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 7) return { ok: false, error: 'Wingspan needs 1 to 7 players.' };
-    return { ok: true, oceaniaNectar: !!setupNectar, sides: list };
+    return { ok: true, oceaniaNectar: nectarFromSetup(), sides: list };
   }
 
   function renderSetup() {
     var scr = doc.getElementById('setup-screen');
-    var host = doc.getElementById('setup-players-section');
-    if (!scr || !host) return;
-    var on = scr.classList.contains('setup-theme-wingspan');
     var box = doc.getElementById('ws-setup');
-    if (!on) { if (box) box.hidden = true; return; }
-    if (!box) {
-      box = doc.createElement('div');
-      box.id = 'ws-setup';
-      host.parentNode.insertBefore(box, host.nextSibling);
-    }
-    box.hidden = false;
-    box.textContent = '';
-    var hint = doc.createElement('p');
-    hint.className = 'ws-setup-hint';
-    hint.textContent = 'Highest total wins. Score Birds, Food on Cards, Eggs, Round Goals, Tucked Cards, and Bonus Cards.';
-    box.appendChild(hint);
-    var btn = doc.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ws-setup-pill' + (setupNectar ? ' is-on' : '');
-    btn.setAttribute('aria-pressed', setupNectar ? 'true' : 'false');
-    btn.textContent = setupNectar ? 'Oceania Nectar on' : 'Oceania Nectar off';
-    btn.addEventListener('click', function () { setupNectar = !setupNectar; renderSetup(); });
-    box.appendChild(btn);
-    var note = doc.createElement('p');
-    note.className = 'ws-setup-note';
-    note.textContent = setupNectar
-      ? 'Adds a Nectar row. Enter nectar points directly, including habitat majority.'
-      : 'Base game stays on the six habitat categories.';
-    box.appendChild(note);
+    if (box) box.hidden = true;
+    if (!scr) return;
   }
 
   function watchSetup() {
@@ -33265,7 +33310,7 @@ window.SocialUI = (function () {
   }
 
   global.WingspanUI = { render: render };
-  global.WingspanSetup = { pending: pending, render: renderSetup, nectar: function () { return setupNectar; } };
+  global.WingspanSetup = { pending: pending, render: renderSetup, nectar: nectarFromSetup };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -36909,11 +36954,29 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
-    const ver = v21ShortVersion(selectedVersion || g.versions[0]);
+    const ver = v21SetupModeLabel();
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    v61UpdateGameOptionsSummary(ver);
     v21RenderSetupAlert();
     v21FitSetupSpacer();
+  }
+  function v21WingspanNectarOn() {
+    if (selectedGame !== 'wingspan') return false;
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'wingspan' && st.hr.rules && st.hr.rules.oceaniaNectar) return true;
+    } catch (_) {}
+    return /oceania/i.test(selectedVersion || '');
+  }
+  function v21SetupModeLabel() {
+    const g = gameById(selectedGame);
+    if (selectedGame === 'wingspan') return v21WingspanNectarOn() ? 'Oceania Nectar' : 'Base Game';
+    return v21ShortVersion(selectedVersion || g.versions[0]);
+  }
+  function v61UpdateGameOptionsSummary(ver) {
+    const mode = byId('v61-game-options-mode');
+    if (mode) mode.textContent = ver || v21SetupModeLabel();
   }
   function v21FitSetupSpacer() {
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
@@ -36939,7 +37002,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!selectedVersion || !g.versions.includes(selectedVersion)) selectedVersion = g.versions[0];
     const sel = byId('version-select');
     sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
-    sel.onchange = () => { selectedVersion = sel.value; v21UpdateSetupMeta(); if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion); };
+    sel.onchange = () => {
+      selectedVersion = sel.value;
+      if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
+        try { V22().setRule('oceaniaNectar', /oceania/i.test(selectedVersion)); } catch (_) {}
+      }
+      v21UpdateSetupMeta();
+      if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion);
+    };
     renderSetupPlayers();
     if (V20() && V20().onSetupRendered) { try { V20().onSetupRendered(selectedGame, selectedVersion); } catch (_) {} }
     v21ApplyStep();
@@ -39654,10 +39724,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const L = WSL(); if (!L || !currentGame) return;
     const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(currentGame.players) : { ok: true, oceaniaNectar: false, sides: currentGame.players };
     const hr = { ...(currentGame.houseRules || {}) };
-    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar;
-    else if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
+    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar || !!hr.oceaniaNectar;
+    if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
     const started = L.createGame((pick && pick.sides) || currentGame.players, {
-      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, version: currentGame.version, oceaniaNectar: hr.oceaniaNectar
+      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr,
+      version: hr.oceaniaNectar ? 'Oceania Nectar' : (currentGame.version || 'Base Game'),
+      oceaniaNectar: hr.oceaniaNectar
     });
     if (!started.ok) { alert(started.error || 'Could not start Wingspan.'); return; }
     wsApply(started.state);
@@ -40148,9 +40220,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
         <button type="button" class="chip-remove" aria-label="Remove ${esc(f.name)}" onclick="removeSetupFriend('${esc(f.userId)}')">×</button></span>`));
     players.forEach((p, i) => {
-      if (hide.has(lc(p))) return;
-      chips.push(`<label class="player-chip"><input type="checkbox" data-player="${i}" ${deselected.has(p) ? '' : 'checked'} onchange="togglePlayer(${i}, this.checked)"> ${esc(p)}
-          <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="event.preventDefault(); removePlayer(${i})">×</button></label>`);
+      if (hide.has(lc(p)) || deselected.has(p)) return;
+      chips.push(`<span class="player-chip"><span>${esc(p)}</span>
+          <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="removePlayer(${i})">×</button></span>`);
     });
     if (selfPlayer && !selfIncluded) chips.push(`<button type="button" class="soc-friend-pick soc-add-self" id="btn-add-self" onclick="addSelf()"><span>+</span><span>Add me (${esc(selfPlayer.name)})</span></button>`);
     chipsEl.innerHTML = chips.length ? chips.join('') : '<span class="small">Add players below</span>';
@@ -40803,7 +40875,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
-    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames,
+    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,
@@ -40821,7 +40893,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 
@@ -45295,6 +45367,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     hr.dirty = true;
     if (rerender) renderKnobs();
     renderDiffs();
+    if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
+      const want = hr.rules.oceaniaNectar ? 'Oceania Nectar' : 'Base Game';
+      try {
+        const STT = ST();
+        if (STT && typeof STT.setSetupVersion === 'function') STT.setSetupVersion(want);
+      } catch (_) {}
+    } else {
+      try { if (typeof global.v21RefreshSetupMeta === 'function') global.v21RefreshSetupMeta(); } catch (_) {}
+    }
   }
   function onKnobClick(e) {
     const btn = e.target.closest('button[data-act]'); if (!btn) return;
@@ -45524,7 +45605,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, refreshBuiltNotifications, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation,
-    submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame,
+    submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame, setRule,
     _state: () => ({ gameQuery, friendsQuery, historyQuery, built: built.slice(), hr: { ...hr, rules: { ...(hr.rules || {}) } }, community: { ...community }, adminRows: adminRows.slice(), user }) };
   global.TallyItV22 = api;
   Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
@@ -52886,8 +52967,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 </script>
 <script id="v30-notes">
 /* TallyIt v30 - game notes + posting (UI, Layout C3). window.TallyItV30
-   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), and "Share with friends" beside "Players only".
-     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only (the default).
+   - Log sheet: optional note (500 characters, counted as code points like the server's char_length; "N left" from 450) + one photo (88px square), one primary "Save to History" button, and an optional "Also share with friends" checkbox (off by default).
+     TallyLogSheet.logGame({ posted: true }) logs and shares with friends; logGame() logs for players only unless the share checkbox is checked.
    - History detail: Note section under Winner (photo opens full screen); recorder gets Edit note and the Friends card (Share with friends / Players only).
      Friends and other players read only ("By <recorder>").
    - History list: muted people mark on posted games, then a camera or note mark, with screen-reader text.
@@ -53014,7 +53095,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     check: '<circle cx="12" cy="12" r="9"/><polyline points="8.5 12.5 11 15 15.5 9.5"/>',
     chev: '<path d="M9 6l6 6-6 6"/>', back: '<path d="M15 6l-6 6 6 6"/>'
   };
-  const HINT = 'Share with friends: friends see date, players, scores, note and photo. Players only stays in History.';
+  const HINT = 'Friends see players, scores, note & photo. Otherwise saved to History only.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
   const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
@@ -53237,6 +53318,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   let INTENT = null; // { at, posted, note, photo }
   const curGame = () => { const T = global.ScoreTracker; try { const s = T && T.getState && T.getState(); return (s && s.currentGame) || null; } catch (_) { return null; } };
   const gk = (g) => { const t = String((g && g.type) || 'other'); return t === 'custom' ? 'other' : t; };
+  function shareWanted() {
+    const box = doc.getElementById('v30-share-friends');
+    return !!(box && box.checked);
+  }
   function ensureLog() {
     const m = doc.getElementById('v21-end-game-modal'); if (!m) return null;
     if (!$('[data-v30-fields="log"]', m)) {
@@ -53244,12 +53329,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!head || !acts || !save) return null;
       head.insertAdjacentHTML('afterend', fieldsHtml('log'));
       LOG = Fields($('[data-v30-fields="log"]', m));
-      const pair = doc.createElement('div'); pair.className = 'v30-pair';
-      pair.innerHTML = '<button type="button" id="btn-v30-log-post" class="v30-post" aria-describedby="v30-log-hint">' + ic(P.people) + '<span>Share with friends</span></button>';
-      acts.insertBefore(pair, save); pair.appendChild(save);
-      pair.insertAdjacentHTML('afterend', '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>');
-      doc.getElementById('btn-v30-log-post').addEventListener('click', logAndPost);
-      save.addEventListener('click', () => beforeLog({ posted: false }), true);
+      const share = doc.createElement('div'); share.className = 'v30-share';
+      share.innerHTML = '<label class="v30-share-lab"><input type="checkbox" id="v30-share-friends"> <span>Also share with friends</span></label>' +
+        '<p class="v30-hint" id="v30-log-hint">' + HINT + '</p>';
+      acts.parentNode.insertBefore(share, acts);
+      save.addEventListener('click', () => beforeLog({ posted: shareWanted() }), true);
     }
     return m;
   }
@@ -53259,26 +53343,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (live) ensureLog();
     m.classList.toggle('v30-ls', live); m.classList.toggle('v30-can-post', live);
     const f = $('[data-v30-fields="log"]', m); if (f) f.hidden = !live;
+    const share = $('.v30-share', m); if (share) share.hidden = !live;
     const save = doc.getElementById('btn-v21-end-save');
     const title = save && $('.v21-sheet-btn-title', save);
-    if (title) title.textContent = live ? 'Players only' : 'Log game';
-    if (!live) { const p = $('.v30-pair', m); if (p) p.style.display = ''; }
+    if (title) title.textContent = 'Save to History';
   }
   function onLogOpen() {
     check(); syncLogSheet();
-    if (!on() || !LOG) return;
-    const b = doc.getElementById('btn-v30-log-post'), save = doc.getElementById('btn-v21-end-save');
-    if (b) { b.disabled = false; b.removeAttribute('aria-busy'); $('span', b).textContent = 'Share with friends'; }
+    const save = doc.getElementById('btn-v21-end-save');
     if (save) {
       save.disabled = false;
-      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Players only';
+      const title = $('.v21-sheet-btn-title', save); if (title) title.textContent = 'Save to History';
     }
+    const box = doc.getElementById('v30-share-friends'); if (box) box.checked = false;
+    if (!on() || !LOG) return;
     LOG.reset({ game: gk(curGame()) });
   }
   function beforeLog(opts) {
-    const posted = !!(opts && opts.posted) && on();
+    const explicit = !!(opts && Object.prototype.hasOwnProperty.call(opts, 'posted'));
+    const posted = on() && (explicit ? !!opts.posted : shareWanted());
     if (!on() || !LOG) { INTENT = null; return; }
-    if (INTENT && Date.now() - INTENT.at < 1500 && INTENT.posted && !posted) return; // the plain click capture after Log and post
+    if (INTENT && Date.now() - INTENT.at < 1500 && INTENT.posted && !posted) return;
     INTENT = { at: Date.now(), posted, note: LOG.note(), photo: LOG.photo(), game: curGame() ? String(curGame().id || '') : '' };
   }
   function logAndPost() {
@@ -56709,6 +56794,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const LOG_POST = 'Share with friends';
   const LOG_PRIVATE = 'Players only';
+  const LOG_SAVE = 'Save to History';
+  const LOG_SHARE = 'Also share with friends';
 
   function creatorTitle(posted) { return posted ? 'Share with friends' : 'Players only'; }
   function creatorAction(posted) { return posted ? 'Players only' : 'Share with friends'; }
@@ -56756,7 +56843,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       : { ok: false, error: er, retry: true, message: d && d.message };
   }
 
-  const PURE = { LOG_POST, LOG_PRIVATE, creatorTitle, creatorAction, shareToggleLabel, hiddenHint, playerCanSee, feedVisible, feedFlags, showShareToggle, rpcResult };
+  const PURE = { LOG_POST, LOG_PRIVATE, LOG_SAVE, LOG_SHARE, creatorTitle, creatorAction, shareToggleLabel, hiddenHint, playerCanSee, feedVisible, feedFlags, showShareToggle, rpcResult };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
   const doc = global.document;
   if (!doc || !doc.createElement) return;

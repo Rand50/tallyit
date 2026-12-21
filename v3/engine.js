@@ -617,11 +617,29 @@
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
-    const ver = v21ShortVersion(selectedVersion || g.versions[0]);
+    const ver = v21SetupModeLabel();
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    v61UpdateGameOptionsSummary(ver);
     v21RenderSetupAlert();
     v21FitSetupSpacer();
+  }
+  function v21WingspanNectarOn() {
+    if (selectedGame !== 'wingspan') return false;
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'wingspan' && st.hr.rules && st.hr.rules.oceaniaNectar) return true;
+    } catch (_) {}
+    return /oceania/i.test(selectedVersion || '');
+  }
+  function v21SetupModeLabel() {
+    const g = gameById(selectedGame);
+    if (selectedGame === 'wingspan') return v21WingspanNectarOn() ? 'Oceania Nectar' : 'Base Game';
+    return v21ShortVersion(selectedVersion || g.versions[0]);
+  }
+  function v61UpdateGameOptionsSummary(ver) {
+    const mode = byId('v61-game-options-mode');
+    if (mode) mode.textContent = ver || v21SetupModeLabel();
   }
   function v21FitSetupSpacer() {
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
@@ -647,7 +665,14 @@
     if (!selectedVersion || !g.versions.includes(selectedVersion)) selectedVersion = g.versions[0];
     const sel = byId('version-select');
     sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
-    sel.onchange = () => { selectedVersion = sel.value; v21UpdateSetupMeta(); if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion); };
+    sel.onchange = () => {
+      selectedVersion = sel.value;
+      if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
+        try { V22().setRule('oceaniaNectar', /oceania/i.test(selectedVersion)); } catch (_) {}
+      }
+      v21UpdateSetupMeta();
+      if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion);
+    };
     renderSetupPlayers();
     if (V20() && V20().onSetupRendered) { try { V20().onSetupRendered(selectedGame, selectedVersion); } catch (_) {} }
     v21ApplyStep();
@@ -3362,10 +3387,12 @@
     const L = WSL(); if (!L || !currentGame) return;
     const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(currentGame.players) : { ok: true, oceaniaNectar: false, sides: currentGame.players };
     const hr = { ...(currentGame.houseRules || {}) };
-    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar;
-    else if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
+    if (pick && typeof pick.oceaniaNectar === 'boolean') hr.oceaniaNectar = pick.oceaniaNectar || !!hr.oceaniaNectar;
+    if (/oceania/i.test(currentGame.version || '')) hr.oceaniaNectar = true;
     const started = L.createGame((pick && pick.sides) || currentGame.players, {
-      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr, version: currentGame.version, oceaniaNectar: hr.oceaniaNectar
+      id: currentGame.id, startTime: currentGame.startTime, houseRules: hr,
+      version: hr.oceaniaNectar ? 'Oceania Nectar' : (currentGame.version || 'Base Game'),
+      oceaniaNectar: hr.oceaniaNectar
     });
     if (!started.ok) { alert(started.error || 'Could not start Wingspan.'); return; }
     wsApply(started.state);
@@ -3856,9 +3883,9 @@
     setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
         <button type="button" class="chip-remove" aria-label="Remove ${esc(f.name)}" onclick="removeSetupFriend('${esc(f.userId)}')">×</button></span>`));
     players.forEach((p, i) => {
-      if (hide.has(lc(p))) return;
-      chips.push(`<label class="player-chip"><input type="checkbox" data-player="${i}" ${deselected.has(p) ? '' : 'checked'} onchange="togglePlayer(${i}, this.checked)"> ${esc(p)}
-          <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="event.preventDefault(); removePlayer(${i})">×</button></label>`);
+      if (hide.has(lc(p)) || deselected.has(p)) return;
+      chips.push(`<span class="player-chip"><span>${esc(p)}</span>
+          <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="removePlayer(${i})">×</button></span>`);
     });
     if (selfPlayer && !selfIncluded) chips.push(`<button type="button" class="soc-friend-pick soc-add-self" id="btn-add-self" onclick="addSelf()"><span>+</span><span>Add me (${esc(selfPlayer.name)})</span></button>`);
     chipsEl.innerHTML = chips.length ? chips.join('') : '<span class="small">Add players below</span>';
@@ -4511,7 +4538,7 @@
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
-    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames,
+    pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,
@@ -4529,7 +4556,7 @@
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 

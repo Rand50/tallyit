@@ -621,3 +621,39 @@
   background: rgba(255, 255, 255, 0.05);
   color: var(--v21-text);
 }
+
+/* v61: Players first, then a collapsed Game options row */
+#setup-players-section h3 { margin-top: 0.85rem; }
+.v61-game-options {
+  margin: 14px 0 4px;
+  border: 1px solid var(--v21-border);
+  border-radius: 14px;
+  background: var(--v21-surface);
+  overflow: hidden;
+}
+.v61-game-options-sum {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 15px/1.2 var(--v21-font);
+  color: var(--v21-text);
+}
+.v61-game-options-sum::-webkit-details-marker { display: none; }
+.v61-game-options-sum::after {
+  content: "";
+  margin-left: auto;
+  width: 8px;
+  height: 8px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+.v61-game-options[open] > .v61-game-options-sum::after { transform: rotate(225deg); margin-top: 4px; }
+.v61-game-options-mode { color: var(--v21-muted); font-weight: 600; }
+.v61-game-options-body { padding: 4px 14px 14px; }
+.v61-game-options-body #version-select { width: 100%; }

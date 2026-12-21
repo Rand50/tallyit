@@ -4,7 +4,6 @@
   var doc = global.document;
   var selected = 0;
   var editing = null;
-  var setupNectar = false;
 
   function api() { return global.WingspanLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -49,8 +48,17 @@
   function player() {
     var s = state();
     if (!s) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
     if (selected < 0 || selected >= s.players.length) selected = 0;
     return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
   }
 
   function renderBoard(s, A) {
@@ -72,7 +80,10 @@
       line.insertBefore(score, line.firstChild);
       btn.appendChild(name);
       btn.appendChild(line);
-      btn.addEventListener('click', function () { selected = i; editing = null; render(); });
+      btn.addEventListener('click', function () { pickSeat(i); });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickSeat(i); }
+      });
       box.appendChild(btn);
     });
   }
@@ -206,43 +217,29 @@
     return names;
   }
 
+  function nectarFromSetup() {
+    try {
+      var setup = eng() && eng().getSetup && eng().getSetup();
+      if (setup && /oceania/i.test(setup.version || '')) return true;
+    } catch (_) {}
+    try {
+      var v22 = global.TallyItV22 && global.TallyItV22._state && global.TallyItV22._state();
+      if (v22 && v22.hr && v22.hr.gameKey === 'wingspan' && v22.hr.rules && v22.hr.rules.oceaniaNectar) return true;
+    } catch (_) {}
+    return false;
+  }
+
   function pending(chosen) {
     var list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 7) return { ok: false, error: 'Wingspan needs 1 to 7 players.' };
-    return { ok: true, oceaniaNectar: !!setupNectar, sides: list };
+    return { ok: true, oceaniaNectar: nectarFromSetup(), sides: list };
   }
 
   function renderSetup() {
     var scr = doc.getElementById('setup-screen');
-    var host = doc.getElementById('setup-players-section');
-    if (!scr || !host) return;
-    var on = scr.classList.contains('setup-theme-wingspan');
     var box = doc.getElementById('ws-setup');
-    if (!on) { if (box) box.hidden = true; return; }
-    if (!box) {
-      box = doc.createElement('div');
-      box.id = 'ws-setup';
-      host.parentNode.insertBefore(box, host.nextSibling);
-    }
-    box.hidden = false;
-    box.textContent = '';
-    var hint = doc.createElement('p');
-    hint.className = 'ws-setup-hint';
-    hint.textContent = 'Highest total wins. Score Birds, Food on Cards, Eggs, Round Goals, Tucked Cards, and Bonus Cards.';
-    box.appendChild(hint);
-    var btn = doc.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ws-setup-pill' + (setupNectar ? ' is-on' : '');
-    btn.setAttribute('aria-pressed', setupNectar ? 'true' : 'false');
-    btn.textContent = setupNectar ? 'Oceania Nectar on' : 'Oceania Nectar off';
-    btn.addEventListener('click', function () { setupNectar = !setupNectar; renderSetup(); });
-    box.appendChild(btn);
-    var note = doc.createElement('p');
-    note.className = 'ws-setup-note';
-    note.textContent = setupNectar
-      ? 'Adds a Nectar row. Enter nectar points directly, including habitat majority.'
-      : 'Base game stays on the six habitat categories.';
-    box.appendChild(note);
+    if (box) box.hidden = true;
+    if (!scr) return;
   }
 
   function watchSetup() {
@@ -261,5 +258,5 @@
   }
 
   global.WingspanUI = { render: render };
-  global.WingspanSetup = { pending: pending, render: renderSetup, nectar: function () { return setupNectar; } };
+  global.WingspanSetup = { pending: pending, render: renderSetup, nectar: nectarFromSetup };
 })(typeof window !== 'undefined' ? window : globalThis);
