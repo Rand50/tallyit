@@ -15482,7 +15482,7 @@ body button svg[fill="none"], body button svg[fill="none"] *, body [role="button
 .tt-icon-btn svg { width: 20px; height: 20px; }
 
 /* ===== UI-003 / QA-003: header icon buttons 44, menu rows 44 ===== */
-#btn-fullscreen-toggle, #btn-header-menu, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
+#btn-fullscreen-toggle, #btn-header-menu, #btn-activity, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
 #v20-header-menu button, .v20-hmenu-item { min-height: 44px !important; }
 
 /* ===== UI-010: one 44px close / back on every sheet ===== */
@@ -17077,6 +17077,528 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 .v53-cl-enlarge-panel { position: relative; z-index: 1; width: min(560px, 100%); max-height: calc(100% - 24px); overflow: auto; padding: 12px; border-radius: 16px; background: #1a140c; }
 .v53-cl-enlarge-x { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; margin: 0 0 8px auto; padding: 0 12px; border: 0; border-radius: 12px; background: #2a2118; color: #f5e8c4; font-size: 14px; font-weight: 600; }
 .v53-cl-enlarge-svg svg { display: block; width: 100%; height: auto; }
+
+</style>
+<style id="player-stats-css">
+/* Player stats + head-to-head. Neutral History/Friends chrome. No theme-*, no blur, no emoji. */
+#ps-hist-seg[hidden] { display: none !important; }
+#ps-hist-seg {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 12px;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+}
+#view-history.v27-hl-on #ps-hist-seg {
+  margin-top: 0;
+}
+.ps-seg-btn {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted, #8b909c);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+.ps-seg-btn.is-on {
+  background: var(--accent, #f4f1ea);
+  color: var(--accent-ink, #0c0d10);
+}
+.ps-seg-btn:focus-visible,
+.ps-view-stats:focus-visible,
+.ps-h2h-pill:focus-visible,
+.ps-empty-go:focus-visible,
+.ps-sheet-x:focus-visible,
+.ps-h2h-sum:focus-visible {
+  outline: 2px solid var(--accent-brass, #d4a853);
+  outline-offset: 2px;
+}
+
+#view-history.ps-stats-on #v27-hl-tools,
+#view-history.ps-stats-on #history-list,
+#view-history.ps-stats-on #history-filter-bar,
+#view-history.ps-stats-on #v22-history-search-wrap {
+  display: none !important;
+}
+
+.ps-panel {
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 0 calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 20px);
+}
+.ps-panel[hidden] { display: none !important; }
+
+.ps-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.ps-kpi {
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
+.ps-kpi-v {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text, #f4f4f6);
+  overflow-wrap: anywhere;
+}
+.ps-kpi-l {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--muted, #8b909c);
+}
+
+.ps-sec { margin: 0 0 16px; min-width: 0; }
+.ps-h {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text, #f4f4f6);
+}
+.ps-muted {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #8b909c);
+}
+
+.ps-table {
+  min-width: 0;
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ps-tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 0.7fr));
+  gap: 6px;
+  align-items: center;
+  padding: 8px 12px;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  font-size: 14px;
+  line-height: 1.3;
+  color: var(--text, #f4f4f6);
+}
+.ps-tr:first-child { border-top: 0; }
+.ps-th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #8b909c);
+}
+.ps-gname {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.ps-score-k {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted, #8b909c);
+}
+
+.ps-h2h-list { display: grid; gap: 8px; }
+.ps-h2h {
+  background: var(--surface, #14161b);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  min-width: 0;
+}
+.ps-h2h-sum {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  gap: 2px 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.ps-h2h-sum::-webkit-details-marker { display: none; }
+.ps-h2h-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text, #f4f4f6);
+  overflow-wrap: anywhere;
+}
+.ps-h2h-rec {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text, #f4f4f6);
+  justify-self: end;
+}
+.ps-h2h-meta {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted, #8b909c);
+}
+.ps-h2h-games {
+  margin: 0;
+  padding: 0 12px 12px;
+  list-style: none;
+}
+.ps-h2h-games li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text, #f4f4f6);
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+
+.ps-empty {
+  padding: 28px 8px 12px;
+  text-align: left;
+}
+.ps-empty-t {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text, #f4f4f6);
+}
+.ps-empty-s {
+  margin: 8px 0 0;
+  max-width: 36em;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted, #8b909c);
+}
+.ps-empty-go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 16px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--accent, #f4f1ea);
+  color: var(--accent-ink, #0c0d10);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ps-view-stats {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin: 12px 0 0;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.14));
+  background: var(--surface2, #1c1f26);
+  color: var(--text, #f4f4f6);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ps-view-stats[hidden] { display: none !important; }
+
+.ps-h2h-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--surface2, #1c1f26);
+  color: var(--text, #f4f4f6);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ps-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9400;
+  background: #080a0e;
+  opacity: 0.72;
+}
+.ps-scrim[hidden] { display: none !important; }
+.ps-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 9410;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: calc(12px + var(--tt-sat, 0px)) 12px calc(12px + var(--tt-sab, 0px));
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.ps-sheet[hidden] { display: none !important; }
+.ps-sheet-card {
+  pointer-events: auto;
+  width: 100%;
+  max-width: 480px;
+  max-height: min(88dvh, 720px);
+  overflow: auto;
+  box-sizing: border-box;
+  background: #14161b;
+  color: #f2f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 16px;
+}
+.ps-sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+#ps-h2h-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.ps-sheet-x {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #f2f3f5;
+  cursor: pointer;
+}
+.ps-ic { width: 20px; height: 20px; display: block; }
+.ps-h2h-hero { margin: 0 0 16px; }
+.ps-h2h-hero-rec {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f2f3f5;
+}
+.ps-h2h-hero-sub {
+  margin-top: 4px;
+  font-size: 14px;
+  color: #8b909c;
+}
+.ps-recent {
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+.ps-recent li {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) auto auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 14px;
+}
+.ps-recent-g { font-weight: 600; overflow-wrap: anywhere; }
+.ps-recent-d { color: #8b909c; font-size: 12px; }
+
+@media (min-width: 700px) {
+  .ps-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ps-sheet { align-items: center; }
+  #view-history .ps-panel { max-width: min(1120px, 100%); }
+}
+
+</style>
+<style id="activity-inbox-css">
+/* TallyIt v57 - Activity Inbox. Neutral chrome: 44px taps, 12/16 radius, type 12/14/16/18,
+   1.75px stroke icons, solid surfaces, no blur, no emoji. */
+
+#btn-activity {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--v20-border-hi, rgba(255,255,255,.16));
+  background: #14161b;
+  color: var(--v20-muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#btn-activity svg { width: 20px; height: 20px; display: block; }
+#btn-activity:hover, #btn-activity:active, #btn-activity[aria-expanded="true"] {
+  color: var(--v20-brass, #d4a853);
+  border-color: var(--v20-brass-border, rgba(212,168,83,.45));
+  background: var(--v20-brass-soft, rgba(212,168,83,.12));
+}
+#btn-activity .tt-act-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  box-shadow: 0 0 0 2px #14161b;
+}
+#btn-activity .tt-act-dot[hidden] { display: none !important; }
+
+#tt-act-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 460;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: rgba(8, 9, 11, 0.72);
+  color: #f4f1ea;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+}
+#tt-act-sheet[hidden] { display: none !important; }
+
+.tt-act-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: #0c0d10;
+  min-width: 0;
+}
+.tt-act-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--tt-sat-c, 0px) + 12px) 12px 10px;
+  background: #0c0d10;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.tt-act-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tt-act-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: #14161b;
+  color: #f4f1ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.tt-act-close svg { width: 20px; height: 20px; }
+.tt-act-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px calc(20px + var(--tt-sab, 0px));
+}
+.tt-act-empty, .tt-act-status {
+  margin: 24px 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c4c0b6;
+}
+.tt-act-list { list-style: none; margin: 0; padding: 0; }
+.tt-act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tt-act-item:hover, .tt-act-item:active { background: #14161b; }
+.tt-act-ic {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #14161b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4f1ea;
+}
+.tt-act-ic svg { width: 20px; height: 20px; }
+.tt-act-copy { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+.tt-act-line { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.tt-act-meta { margin: 4px 0 0; font-size: 12px; font-weight: 400; line-height: 1.35; color: #c4c0b6; }
+.tt-act-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+@media (min-width: 700px) {
+  #tt-act-sheet { align-items: center; padding: 24px; }
+  .tt-act-panel {
+    width: min(560px, 100%);
+    height: min(720px, calc(100vh - 48px));
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+  }
+  .tt-act-bar { padding-top: 12px; }
+}
 
 </style>
 <style id="v58-share-recap-css">
@@ -34832,6 +35354,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   let players = [], history = [], pendingSync = false, syncInFlight = false;
   let currentGame = null, currentView = 'new';
   let selectedGame = 'flip7', selectedVersion = null;
+  let rematchRoster = null; // v57: exact player order for a rematch start
   // v23 Hearts / Oh Hell ledgers
   const HTL = () => global.TallyItHearts || null;
   const OHL = () => global.TallyItOhHell || null;
@@ -35409,13 +35932,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function selectGame(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup';
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null;
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null;
+    selectedGame = id; selectedVersion = null; rematchRoster = null;
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -35555,6 +36078,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     scoringPlayer = null; padMode = 'simple'; f7 = null;
     currentGame.v20Recorded = true;
     if (SESS()) SESS().createSession(currentGame);
+    rematchRoster = null;
     persistActive();
     if (V20() && V20().onGameStarted) { try { V20().onGameStarted(currentGame); } catch (_) {} }
     showView('active');
@@ -38529,6 +39053,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return set;
   }
   function setupParticipants() {
+    if (rematchRoster && rematchRoster.length) {
+      return rematchRoster.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      });
+    }
     const out = [], seen = new Set();
     const push = (pt) => { const k = lc(pt.name); if (!k || seen.has(k)) return; seen.add(k); out.push(pt); };
     if (selfPlayer && selfIncluded) push({ name: selfPlayer.name, userId: selfPlayer.userId, isSelf: true });
@@ -38604,6 +39136,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function clearSetupGroup() { setupGroup = null; renderSetupPlayers(); }
   function startGameWithGroup(groupId) { if (applyGroupPreset(groupId)) v21OpenSetup(); }
+  // v57: preload Setup from a finished game so Rematch keeps type, version, and linked seats in order.
+  function applyRematchSetup(spec) {
+    if (!spec || !spec.type) return false;
+    const g = gameById(spec.type);
+    if (!g || g.id !== spec.type) return false;
+    const uid = currentUser ? String(currentUser.id) : null;
+    const roster = (Array.isArray(spec.players) ? spec.players : []).map((p) => {
+      const name = String((p && (p.name || p.display_name)) || '').trim();
+      const userId = (p && (p.userId || p.user_id)) || null;
+      const isSelf = !!(p && p.isSelf) || !!(uid && userId && String(userId) === uid);
+      return name ? { name, userId, isSelf } : null;
+    }).filter(Boolean);
+    if (!roster.length) return false;
+    rematchRoster = roster;
+    selectedGame = g.id;
+    selectedVersion = spec.version && g.versions.includes(spec.version) ? spec.version : (spec.version || g.versions[0]);
+    setupGroup = null;
+    const selfSeat = roster.find((p) => p.isSelf);
+    selfIncluded = !!selfSeat;
+    setupFriends = roster.filter((p) => p.userId && !p.isSelf).map((p) => ({ name: p.name, userId: p.userId }));
+    const guests = roster.filter((p) => !p.userId).map((p) => p.name);
+    guests.forEach((n) => { if (!players.some((x) => lc(x) === lc(n))) players.push(n); });
+    const keep = new Set(guests.map(lc));
+    players.forEach((p) => { if (keep.has(lc(p))) deselected.delete(p); else deselected.add(p); });
+    v21Step = 'setup';
+    const wantVersion = selectedVersion;
+    v21OpenSetup();
+    if (wantVersion && g.versions.includes(wantVersion)) selectedVersion = wantVersion;
+    const sel = byId('version-select');
+    if (sel && selectedVersion) sel.value = selectedVersion;
+    renderSetupPlayers();
+    return true;
+  }
 
   // ----- Friends & Groups view -----
   function socMsg(id, text, tone) { const el = byId(id); if (el) { el.textContent = text || ''; el.dataset.tone = tone || ''; } }
@@ -39174,11 +39739,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
-    startGameWithGroup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
+    startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 
@@ -55670,6 +56235,1576 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   };
   global.TallyItCatanLogged = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="player-stats">
+/* TallyIt player stats + head-to-head (window.TallyItPlayerStats).
+   Pure functions compute from logged games already in History (local + synced).
+   No SQL. UI: History Games | Stats, Friends profile View Stats, friend W-L pill + sheet.
+   Node tests: v3/tests/v56_player_stats_tests.js */
+(function (global) {
+  'use strict';
+
+  const GAME_NAMES = {
+    flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
+    ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
+    spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+  };
+  const LOW_DEFAULT = { hearts: true, rummikub: true };
+  const COOP_TYPES = { aeonsend: true };
+
+  function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  function cleanName(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
+  function normName(v) {
+    return cleanName(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, '').trim();
+  }
+  function userIdOf(p) {
+    if (!p || typeof p !== 'object') return null;
+    const v = p.user_id != null && p.user_id !== '' ? p.user_id : (p.userId != null && p.userId !== '' ? p.userId : null);
+    return v == null || v === '' ? null : String(v);
+  }
+  function nameOf(p) {
+    if (typeof p === 'string') return cleanName(p);
+    if (!p || typeof p !== 'object') return '';
+    return cleanName(p.display_name || p.displayName || p.name || '');
+  }
+  function gameKeyOf(rec) {
+    const RT = recordTools();
+    if (RT && RT.gameKeyOf) { try { return RT.gameKeyOf(rec); } catch (_) {} }
+    const k = String((rec && (rec.game_key || rec.type || rec.game_type)) || 'other').trim().toLowerCase();
+    return GAME_NAMES[k] ? k : 'other';
+  }
+  function gameNameOf(gk, rec) {
+    if (rec && rec.gameName) return String(rec.gameName);
+    return GAME_NAMES[gk] || gk || 'Custom';
+  }
+  function recordTools() {
+    if (global.TallyItRecordTools) return global.TallyItRecordTools;
+    try { if (typeof require === 'function') return require('./v26_record_tools.js'); } catch (_) {}
+    return null;
+  }
+  function isLow(rec, gk) {
+    if (!rec) return !!LOW_DEFAULT[gk];
+    if (typeof rec.lowWins === 'boolean') return rec.lowWins;
+    if (typeof rec.low === 'boolean') return rec.low;
+    if (rec.meta && typeof rec.meta.low === 'boolean') return rec.meta.low;
+    if (gk === 'rummikub') return rec.rkScoringMode === 'points_up';
+    return !!LOW_DEFAULT[gk];
+  }
+  function isCoop(rec, gk) {
+    if (COOP_TYPES[gk]) return true;
+    const meta = rec && rec.meta;
+    if (meta && (meta.coop === true || meta.cooperative === true || meta.mode === 'coop')) return true;
+    return false;
+  }
+  function whenMs(rec) {
+    const t = Date.parse((rec && (rec.endTime || rec.playedAt || rec.played_at || rec.ended_at || rec.startTime || rec.created_at)) || '');
+    return Number.isFinite(t) ? t : 0;
+  }
+  function durationMsOf(rec) {
+    if (!rec || typeof rec !== 'object') return 0;
+    const msCands = [rec.durationMs, rec.duration_ms, rec.meta && rec.meta.durationMs, rec.meta && rec.meta.duration_ms];
+    for (let i = 0; i < msCands.length; i++) {
+      const n = Number(msCands[i]);
+      if (Number.isFinite(n) && n > 0) return Math.round(n);
+    }
+    const secCands = [
+      rec.duration_seconds, rec.durationSeconds,
+      rec.meta && rec.meta.duration_seconds,
+      rec.payload && rec.payload.duration_seconds,
+      rec.payload && rec.payload.meta && rec.payload.meta.duration_seconds,
+      rec.summary && rec.summary.duration_seconds
+    ];
+    for (let i = 0; i < secCands.length; i++) {
+      const n = Number(secCands[i]);
+      if (Number.isFinite(n) && n > 0) return Math.round(n * 1000);
+    }
+    return 0;
+  }
+
+  function isIncomplete(rec) {
+    if (!rec || typeof rec !== 'object') return true;
+    if (rec.inProgress || rec.in_progress || rec.draft || rec.open) return true;
+    const st = String(rec.status || rec.state || '').toLowerCase();
+    if (st === 'active' || st === 'draft' || st === 'in_progress' || st === 'open' || st === 'playing') return true;
+    const players = seatList(rec);
+    if (!players.length) return true;
+    const hasEnd = !!(rec.endTime || rec.playedAt || rec.played_at || rec.ended_at);
+    const hasWinner = !!(rec.winner || (Array.isArray(rec.winnerNames) && rec.winnerNames.length) || (Array.isArray(rec.winner_names) && rec.winner_names.length));
+    const hasScore = players.some((p) => p && typeof p === 'object' && p.score != null && p.score !== '');
+    const hasResult = !!(rec.meta && rec.meta.result);
+    if (!hasEnd && !hasWinner && !hasScore && !hasResult) return true;
+    return false;
+  }
+
+  function seatList(rec) {
+    if (!rec) return [];
+    if (Array.isArray(rec.players) && rec.players.length) return rec.players;
+    if (Array.isArray(rec.participants) && rec.participants.length) return rec.participants;
+    if (Array.isArray(rec.game_participants) && rec.game_participants.length) return rec.game_participants;
+    return [];
+  }
+
+  function expandSeats(rec) {
+    const seats = [];
+    seatList(rec).forEach((raw, idx) => {
+      const p = typeof raw === 'string' ? { name: raw } : (raw || {});
+      const members = Array.isArray(p.members) ? p.members : [];
+      if (members.length) {
+        members.forEach((m, mi) => {
+          seats.push({
+            index: idx, memberIndex: mi, team: true,
+            name: nameOf(m) || nameOf(p),
+            userId: userIdOf(m),
+            score: Number(p.score) || 0,
+            isWinner: !!(p.isWinner ?? p.is_winner),
+            raw: m, teamRaw: p
+          });
+        });
+      } else {
+        seats.push({
+          index: idx, memberIndex: -1, team: false,
+          name: nameOf(p),
+          userId: userIdOf(p),
+          score: Number(p.score) || 0,
+          isWinner: !!(p.isWinner ?? p.is_winner),
+          raw: p, teamRaw: null
+        });
+      }
+    });
+    return seats;
+  }
+
+  function identityOf(user) {
+    const u = user || {};
+    return {
+      id: u.id != null && u.id !== '' ? String(u.id) : (u.userId != null && u.userId !== '' ? String(u.userId) : null),
+      name: cleanName(u.displayName || u.display_name || u.name || ''),
+      norm: ''
+    };
+  }
+
+  function findMe(rec, ident) {
+    const seats = expandSeats(rec);
+    if (ident.id) {
+      const byId = seats.find((s) => s.userId && s.userId === ident.id);
+      if (byId) return byId;
+      if (ident.norm) {
+        const unlinked = seats.find((s) => !s.userId && normName(s.name) === ident.norm);
+        if (unlinked) return unlinked;
+      }
+      return null;
+    }
+    if (ident.norm) {
+      const byName = seats.find((s) => normName(s.name) === ident.norm);
+      if (byName) return byName;
+    }
+    return null;
+  }
+
+  function describe(rec) {
+    const RT = recordTools();
+    if (RT && RT.describeRecord) {
+      try { return RT.describeRecord(rec); } catch (_) {}
+    }
+    return null;
+  }
+
+  function applyDescribe(rec, seats) {
+    const d = describe(rec);
+    if (!d || !Array.isArray(d.players)) return { seats, lowWins: isLow(rec, gameKeyOf(rec)), winnerNames: rec.winnerNames || [] };
+    const next = seats.map((s) => {
+      const row = d.players[s.index];
+      if (!row) return s;
+      let win = !!row.isWinner;
+      if (s.team && Array.isArray(row.members) && s.userId) {
+        const mem = row.members.find((m) => String(m.userId || '') === s.userId);
+        if (mem && typeof row.isWinner === 'boolean') win = !!row.isWinner;
+      }
+      return Object.assign({}, s, {
+        score: row.score != null ? Number(row.score) || 0 : s.score,
+        isWinner: win,
+        name: s.name || row.name
+      });
+    });
+    return { seats: next, lowWins: !!d.lowWins, winnerNames: d.winnerNames || [], described: d };
+  }
+
+  function sideKey(seat) {
+    return (seat && seat.team ? 't' : 'p') + String(seat && seat.index);
+  }
+  function winningSideCount(seats) {
+    const keys = new Set();
+    (seats || []).forEach((s) => { if (s && s.isWinner) keys.add(sideKey(s)); });
+    return keys.size;
+  }
+
+  function outcomeFor(me, seats, coop) {
+    if (!me) return null;
+    if (coop) return me.isWinner ? 'win' : 'loss';
+    const nWin = winningSideCount(seats);
+    if (me.isWinner && nWin === 1) return 'win';
+    if (me.isWinner && nWin > 1) return 'tie';
+    if (!me.isWinner && nWin === 0) return 'tie';
+    return 'loss';
+  }
+
+  function sameSide(a, b, coop) {
+    if (!a || !b) return false;
+    if (a === b) return true;
+    if (coop) return true;
+    if (a.team && b.team && a.index === b.index) return true;
+    return false;
+  }
+
+  function opponentKey(seat) {
+    if (seat.userId) return 'id:' + seat.userId;
+    const n = normName(seat.name);
+    return n ? 'name:' + n : '';
+  }
+
+  function h2hResult(me, opp) {
+    if (me.isWinner && !opp.isWinner) return 'W';
+    if (!me.isWinner && opp.isWinner) return 'L';
+    return 'T';
+  }
+
+  function formatPlayTime(ms) {
+    const n = Math.max(0, Math.round(Number(ms) || 0));
+    if (n <= 0) return '';
+    const totalMin = Math.round(n / 60000);
+    if (totalMin < 1) return '< 1m';
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h > 0) return m ? h + 'h ' + m + 'm' : h + 'h';
+    return m + 'm';
+  }
+
+  function winRatePct(wins, played) {
+    if (!played) return null;
+    return Math.round((wins / played) * 100);
+  }
+
+  function betterScore(low, a, b) {
+    if (a == null) return b;
+    if (b == null) return a;
+    return low ? Math.min(a, b) : Math.max(a, b);
+  }
+
+  function computePlayerStats(games, user, opts) {
+    opts = opts || {};
+    const ident = identityOf(user);
+    ident.norm = normName(ident.name);
+    const list = Array.isArray(games) ? games.filter((g) => !isIncomplete(g)) : [];
+    const mine = [];
+    list.forEach((rec) => {
+      const me = findMe(rec, ident);
+      if (!me) return;
+      const gk = gameKeyOf(rec);
+      const expanded = expandSeats(rec);
+      const applied = applyDescribe(rec, expanded);
+      const me2 = applied.seats.find((s) => (me.userId && s.userId === me.userId) || (s.index === me.index && s.memberIndex === me.memberIndex)) || applied.seats.find((s) => normName(s.name) === normName(me.name));
+      if (!me2) return;
+      const coop = isCoop(rec, gk);
+      const outcome = outcomeFor(me2, applied.seats, coop);
+      mine.push({
+        rec, gk, gameName: gameNameOf(gk, rec), me: me2, seats: applied.seats,
+        coop, lowWins: applied.lowWins, outcome, when: whenMs(rec), durationMs: durationMsOf(rec),
+        id: rec.id || rec.sharedGameId || null
+      });
+    });
+    mine.sort((a, b) => a.when - b.when);
+
+    const played = mine.length;
+    const wins = mine.filter((g) => g.outcome === 'win').length;
+    const losses = mine.filter((g) => g.outcome === 'loss').length;
+    const ties = mine.filter((g) => g.outcome === 'tie').length;
+    let currentStreak = 0;
+    for (let i = mine.length - 1; i >= 0; i--) {
+      if (mine[i].outcome === 'win') currentStreak++;
+      else break;
+    }
+    let bestStreak = 0, run = 0;
+    mine.forEach((g) => {
+      if (g.outcome === 'win') { run++; if (run > bestStreak) bestStreak = run; }
+      else run = 0;
+    });
+    const playTimeMs = mine.reduce((s, g) => s + (g.durationMs || 0), 0);
+
+    const byGameMap = new Map();
+    mine.forEach((g) => {
+      let row = byGameMap.get(g.gk);
+      if (!row) {
+        row = { gameKey: g.gk, gameName: g.gameName, played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score') };
+        byGameMap.set(g.gk, row);
+      }
+      row.played++;
+      if (g.outcome === 'win') row.wins++;
+      else if (g.outcome === 'loss') row.losses++;
+      else row.ties++;
+      row.lowWins = row.lowWins || g.lowWins;
+      row.coop = row.coop || g.coop;
+      row.scoreLabel = row.coop ? 'Co-op' : (row.lowWins ? 'Best Score' : 'High Score');
+      if (!row.coop) row.bestScore = betterScore(row.lowWins, row.bestScore, g.me.score);
+    });
+    const byGame = [...byGameMap.values()].map((r) => Object.assign(r, { winRate: winRatePct(r.wins, r.played) }))
+      .sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+
+    const h2hMap = new Map();
+    mine.forEach((g) => {
+      if (g.coop) return;
+      g.seats.forEach((opp) => {
+        if (sameSide(g.me, opp, g.coop)) return;
+        if (g.me.userId && opp.userId && g.me.userId === opp.userId) return;
+        if (!opp.userId && ident.norm && normName(opp.name) === ident.norm) return;
+        const key = opponentKey(opp);
+        if (!key) return;
+        let row = h2hMap.get(key);
+        if (!row) {
+          row = {
+            key, userId: opp.userId, name: opp.name, wins: 0, losses: 0, ties: 0, played: 0,
+            byGame: new Map(), recent: []
+          };
+          h2hMap.set(key, row);
+        }
+        if (opp.name && (!row.name || row.name === 'Player')) row.name = opp.name;
+        if (opp.userId && !row.userId) row.userId = opp.userId;
+        const res = h2hResult(g.me, opp);
+        row.played++;
+        if (res === 'W') row.wins++;
+        else if (res === 'L') row.losses++;
+        else row.ties++;
+        let bg = row.byGame.get(g.gk);
+        if (!bg) { bg = { gameKey: g.gk, gameName: g.gameName, wins: 0, losses: 0, ties: 0, played: 0 }; row.byGame.set(g.gk, bg); }
+        bg.played++;
+        if (res === 'W') bg.wins++;
+        else if (res === 'L') bg.losses++;
+        else bg.ties++;
+        row.recent.push({
+          id: g.id, gameKey: g.gk, gameName: g.gameName, when: g.when, result: res,
+          myScore: g.me.score, theirScore: opp.score, outcome: g.outcome
+        });
+      });
+    });
+
+    const headToHead = [...h2hMap.values()].map((r) => {
+      r.recent.sort((a, b) => b.when - a.when);
+      const byGameArr = [...r.byGame.values()].sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+      return {
+        key: r.key, userId: r.userId, name: r.name,
+        wins: r.wins, losses: r.losses, ties: r.ties, played: r.played,
+        winRate: winRatePct(r.wins, r.played),
+        recordLabel: formatRecord(r.wins, r.losses, r.ties),
+        byGame: byGameArr, recent: r.recent.slice(0, opts.recentLimit || 8)
+      };
+    }).sort((a, b) => b.played - a.played || a.name.localeCompare(b.name));
+
+    return {
+      empty: played === 0,
+      overview: {
+        gamesPlayed: played,
+        wins, losses, ties,
+        winRate: winRatePct(wins, played),
+        currentWinStreak: currentStreak,
+        bestWinStreak: bestStreak,
+        playTimeMs,
+        playTimeLabel: formatPlayTime(playTimeMs)
+      },
+      byGame,
+      headToHead,
+      games: mine
+    };
+  }
+
+  function formatRecord(w, l, t) {
+    const parts = [String(w) + 'W', String(l) + 'L'];
+    if (t) parts.push(String(t) + 'T');
+    return parts.join(' \u2013 ');
+  }
+
+  function findHeadToHead(stats, friend) {
+    if (!stats || !Array.isArray(stats.headToHead) || !friend) return null;
+    const id = friend.userId || friend.user_id || friend.id;
+    if (id) {
+      const hit = stats.headToHead.find((r) => r.userId && String(r.userId) === String(id));
+      if (hit) return hit;
+    }
+    const n = normName(friend.displayName || friend.display_name || friend.name || '');
+    if (!n) return null;
+    return stats.headToHead.find((r) => normName(r.name) === n) || null;
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function renderEmptyHtml() {
+    return '<div class="ps-empty" role="status">'
+      + '<p class="ps-empty-t">No logged games yet</p>'
+      + '<p class="ps-empty-s">Finish a game and log it to History. Your wins, streaks, and head-to-head records will show up here.</p>'
+      + '<button type="button" class="ps-empty-go" data-ps="play">Log your first game</button>'
+      + '</div>';
+  }
+
+  function kpi(label, value) {
+    return '<div class="ps-kpi"><div class="ps-kpi-v">' + esc(value) + '</div><div class="ps-kpi-l">' + esc(label) + '</div></div>';
+  }
+
+  function renderStatsHtml(stats) {
+    if (!stats || stats.empty) return renderEmptyHtml();
+    const o = stats.overview;
+    const rate = o.winRate == null ? '\u2014' : String(o.winRate) + '%';
+    const time = o.playTimeLabel || '\u2014';
+    let html = '<div class="ps-kpis" role="group" aria-label="Overview">'
+      + kpi('Games Played', o.gamesPlayed)
+      + kpi('Wins', o.wins)
+      + kpi('Win Rate', rate)
+      + kpi('Current Streak', o.currentWinStreak)
+      + kpi('Best Streak', o.bestWinStreak)
+      + kpi('Play Time', time)
+      + '</div>';
+
+    html += '<section class="ps-sec" aria-labelledby="ps-bygame-h"><h3 id="ps-bygame-h" class="ps-h">By Game</h3>';
+    html += '<div class="ps-table" role="table">';
+    html += '<div class="ps-tr ps-th" role="row"><span role="columnheader">Game</span><span role="columnheader">Played</span><span role="columnheader">Wins</span><span role="columnheader">Win Rate</span><span role="columnheader">Best</span></div>';
+    stats.byGame.forEach((r) => {
+      const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
+      const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
+      html += '<div class="ps-tr" role="row">'
+        + '<span class="ps-gname" role="cell">' + esc(r.gameName) + '<span class="ps-score-k">' + esc(r.scoreLabel) + '</span></span>'
+        + '<span role="cell">' + r.played + '</span>'
+        + '<span role="cell">' + r.wins + '</span>'
+        + '<span role="cell">' + wr + '</span>'
+        + '<span role="cell" title="' + esc(r.scoreLabel) + '">' + esc(best) + '</span>'
+        + '</div>';
+    });
+    html += '</div></section>';
+
+    html += '<section class="ps-sec" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    if (!stats.headToHead.length) {
+      html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
+    } else {
+      html += '<div class="ps-h2h-list">';
+      stats.headToHead.forEach((r) => {
+        html += '<details class="ps-h2h"><summary class="ps-h2h-sum"><span class="ps-h2h-name">' + esc(r.name) + '</span>'
+          + '<span class="ps-h2h-rec">' + esc(r.recordLabel) + '</span>'
+          + '<span class="ps-h2h-meta">' + r.played + (r.played === 1 ? ' game' : ' games') + (r.winRate == null ? '' : ' \u00b7 ' + r.winRate + '%') + '</span></summary>'
+          + '<ul class="ps-h2h-games">';
+        r.byGame.forEach((g) => {
+          html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
+        });
+        html += '</ul></details>';
+      });
+      html += '</div>';
+    }
+    html += '</section>';
+    return html;
+  }
+
+  function renderH2hHtml(row) {
+    if (!row) {
+      return '<p class="ps-muted">You have not logged a competitive game with this friend yet.</p>';
+    }
+    const wr = row.winRate == null ? '\u2014' : String(row.winRate) + '%';
+    let html = '<div class="ps-h2h-hero"><div class="ps-h2h-hero-rec">' + esc(row.recordLabel) + '</div>'
+      + '<div class="ps-h2h-hero-sub">' + row.played + (row.played === 1 ? ' game together' : ' games together') + ' \u00b7 ' + wr + ' win rate</div></div>';
+    html += '<h3 class="ps-h">By Game</h3><ul class="ps-h2h-games">';
+    row.byGame.forEach((g) => {
+      html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
+    });
+    html += '</ul>';
+    html += '<h3 class="ps-h">Recent games</h3><ul class="ps-recent">';
+    row.recent.forEach((g) => {
+      const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+      const tag = g.result === 'W' ? 'Win' : g.result === 'L' ? 'Loss' : 'Tie';
+      html += '<li><span class="ps-recent-g">' + esc(g.gameName) + '</span><span class="ps-recent-r">' + esc(tag) + '</span>'
+        + '<span class="ps-recent-s">' + esc(String(g.myScore)) + '\u2013' + esc(String(g.theirScore)) + '</span>'
+        + '<span class="ps-recent-d">' + esc(when) + '</span></li>';
+    });
+    html += '</ul>';
+    return html;
+  }
+
+  const PURE = {
+    normName, isIncomplete, durationMsOf, formatPlayTime, formatRecord, winRatePct,
+    computePlayerStats, findHeadToHead, renderStatsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) {
+    global.TallyItPlayerStats = PURE;
+    return;
+  }
+
+  const SVG = {
+    close: '<svg class="ps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+  };
+
+  let histMode = 'games';
+  let sheetFriend = null;
+  let lastFocus = null;
+  let refreshing = false;
+
+  function byId(id) { return doc.getElementById(id); }
+  function state() {
+    try { return global.ScoreTracker && ScoreTracker.getState ? ScoreTracker.getState() : null; } catch (_) { return null; }
+  }
+  function currentUser() {
+    const E = global.TallyItV26HistoryEngine;
+    try { if (E && E.user) return E.user(); } catch (_) {}
+    return null;
+  }
+  function displayName() {
+    const st = state();
+    const social = st && st.social;
+    const prof = social && social.profile;
+    if (prof && prof.display_name) return String(prof.display_name);
+    if (st && st.selfPlayer && st.selfPlayer.name) return String(st.selfPlayer.name);
+    const label = byId('soc-display-name-label');
+    return label ? String(label.textContent || '').trim() : '';
+  }
+  function signedIn() { return !!currentUser(); }
+  function historyGames() {
+    const E = global.TallyItV26HistoryEngine;
+    try { if (E && E.entries) return E.entries() || []; } catch (_) {}
+    const st = state();
+    return (st && Array.isArray(st.history)) ? st.history : [];
+  }
+  function meUser() {
+    const u = currentUser() || {};
+    return { id: u.id || null, displayName: displayName() };
+  }
+  function statsNow() {
+    return computePlayerStats(historyGames(), meUser());
+  }
+  function friendsAccepted() {
+    const st = state();
+    const fr = st && st.social && st.social.friends;
+    return (fr && Array.isArray(fr.accepted)) ? fr.accepted : [];
+  }
+
+  function ensureHistSeg() {
+    const view = byId('view-history');
+    if (!view) return null;
+    let seg = byId('ps-hist-seg');
+    if (seg) return seg;
+    const card = view.querySelector('.card') || view;
+    const h2 = card.querySelector('h2');
+    seg = doc.createElement('div');
+    seg.id = 'ps-hist-seg';
+    seg.className = 'ps-seg';
+    seg.setAttribute('role', 'tablist');
+    seg.setAttribute('aria-label', 'History sections');
+    seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="games" aria-selected="true">Games</button>'
+      + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>';
+    if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
+    else card.insertBefore(seg, card.firstChild);
+    seg.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-ps-mode]');
+      if (!b) return;
+      setHistMode(b.getAttribute('data-ps-mode'));
+    });
+    return seg;
+  }
+
+  function ensureStatsPanel() {
+    const view = byId('view-history');
+    if (!view) return null;
+    let panel = byId('ps-stats-panel');
+    if (panel) return panel;
+    const list = byId('history-list');
+    panel = doc.createElement('div');
+    panel.id = 'ps-stats-panel';
+    panel.className = 'ps-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-label', 'My Stats');
+    if (list && list.parentNode) list.parentNode.appendChild(panel);
+    else (view.querySelector('.card') || view).appendChild(panel);
+    panel.addEventListener('click', (e) => {
+      const go = e.target.closest('[data-ps="play"]');
+      if (go && global.showView) global.showView('new');
+    });
+    return panel;
+  }
+
+  function setHistMode(mode) {
+    histMode = mode === 'stats' ? 'stats' : 'games';
+    const view = byId('view-history');
+    if (view) view.classList.toggle('ps-stats-on', histMode === 'stats');
+    const seg = ensureHistSeg();
+    if (seg) {
+      seg.hidden = !signedIn();
+      [...seg.querySelectorAll('[data-ps-mode]')].forEach((b) => {
+        const on = b.getAttribute('data-ps-mode') === histMode;
+        b.classList.toggle('is-on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
+    const panel = ensureStatsPanel();
+    const tools = byId('v27-hl-tools');
+    const list = byId('history-list');
+    if (histMode === 'stats') {
+      if (tools) tools.hidden = true;
+      if (list) list.hidden = true;
+      if (panel) { panel.hidden = false; paintStats(); }
+    } else {
+      if (panel) panel.hidden = true;
+      if (list) list.hidden = false;
+      if (tools && list && list.getAttribute('data-v27-count') !== '0') tools.hidden = false;
+    }
+  }
+
+  function setHtml(el, html) {
+    if (!el) return;
+    if (el.getAttribute('data-ps-html') === html) return;
+    el.setAttribute('data-ps-html', html);
+    el.innerHTML = html;
+  }
+
+  function paintStats() {
+    const panel = ensureStatsPanel();
+    if (!panel) return;
+    if (!signedIn()) {
+      setHtml(panel, '<div class="ps-empty" role="status"><p class="ps-empty-t">Sign in to see your stats</p><p class="ps-empty-s">Stats are counted from games logged to your account.</p></div>');
+      return;
+    }
+    setHtml(panel, renderStatsHtml(statsNow()));
+  }
+
+  function ensureProfileBtn() {
+    const card = doc.querySelector('#view-social .soc-profile-card');
+    if (!card) return;
+    let btn = byId('ps-view-stats');
+    if (!btn) {
+      btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.id = 'ps-view-stats';
+      btn.className = 'ps-view-stats';
+      btn.textContent = 'View Stats';
+      const msg = byId('soc-profile-msg');
+      if (msg) card.insertBefore(btn, msg);
+      else card.appendChild(btn);
+      btn.addEventListener('click', openMyStats);
+    }
+    btn.hidden = !signedIn();
+  }
+
+  function openMyStats() {
+    if (global.showView) global.showView('history');
+    setHistMode('stats');
+    const panel = byId('ps-stats-panel');
+    if (panel) panel.scrollIntoView({ block: 'start' });
+  }
+
+  function friendFromRow(row) {
+    if (!row) return null;
+    const inc = row.querySelector('[onclick*="includeFriendInNextGame"]');
+    let id = null;
+    if (inc) {
+      const m = /includeFriendInNextGame\('([^']+)'\)/.exec(inc.getAttribute('onclick') || '');
+      if (m) id = m[1];
+    }
+    const nameEl = row.querySelector('.soc-row-name');
+    const name = nameEl ? nameEl.textContent.trim() : '';
+    const friends = friendsAccepted();
+    const hit = friends.find((f) => String(f.userId || f.id) === String(id)) || friends.find((f) => normName(f.displayName || f.name) === normName(name));
+    return hit || { userId: id, displayName: name, name: name };
+  }
+
+  function paintFriendPills() {
+    const list = byId('soc-friends-list');
+    if (!list || !signedIn()) return;
+    const stats = statsNow();
+    [...list.querySelectorAll('.soc-row')].forEach((row) => {
+      const friend = friendFromRow(row);
+      const rec = findHeadToHead(stats, friend);
+      let pill = row.querySelector('.ps-h2h-pill');
+      if (!rec) { if (pill) pill.remove(); return; }
+      if (!pill) {
+        pill = doc.createElement('button');
+        pill.type = 'button';
+        pill.className = 'ps-h2h-pill';
+        const info = row.querySelector('.soc-row-info') || row.querySelector('.soc-row-main');
+        if (info) info.appendChild(pill);
+        else row.appendChild(pill);
+      }
+      if (pill.textContent !== rec.recordLabel) pill.textContent = rec.recordLabel;
+      const aria = 'Head-to-head vs ' + (friend.displayName || friend.name || rec.name) + ', ' + rec.recordLabel;
+      if (pill.getAttribute('aria-label') !== aria) pill.setAttribute('aria-label', aria);
+      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openH2h(friend, rec); };
+    });
+  }
+
+  function ensureSheet() {
+    let sheet = byId('ps-h2h-sheet');
+    if (sheet) return sheet;
+    const scrim = doc.createElement('div');
+    scrim.id = 'ps-h2h-scrim';
+    scrim.className = 'ps-scrim';
+    scrim.hidden = true;
+    scrim.addEventListener('click', closeH2h);
+    sheet = doc.createElement('div');
+    sheet.id = 'ps-h2h-sheet';
+    sheet.className = 'ps-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'ps-h2h-title');
+    sheet.innerHTML = '<div class="ps-sheet-card">'
+      + '<div class="ps-sheet-head"><h2 id="ps-h2h-title">Head-to-Head</h2>'
+      + '<button type="button" class="ps-sheet-x" aria-label="Close">' + SVG.close + '</button></div>'
+      + '<div id="ps-h2h-body" class="ps-sheet-body"></div></div>';
+    sheet.querySelector('.ps-sheet-x').addEventListener('click', closeH2h);
+    sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeH2h(); } });
+    doc.body.appendChild(scrim);
+    doc.body.appendChild(sheet);
+    return sheet;
+  }
+
+  function openH2h(friend, rec) {
+    const sheet = ensureSheet();
+    const scrim = byId('ps-h2h-scrim');
+    sheetFriend = friend;
+    lastFocus = doc.activeElement;
+    const name = (friend && (friend.displayName || friend.name)) || (rec && rec.name) || 'Friend';
+    byId('ps-h2h-title').textContent = 'Head-to-Head vs ' + name;
+    setHtml(byId('ps-h2h-body'), renderH2hHtml(rec || findHeadToHead(statsNow(), friend)));
+    sheet.hidden = false;
+    scrim.hidden = false;
+    const x = sheet.querySelector('.ps-sheet-x');
+    if (x) x.focus();
+  }
+
+  function closeH2h() {
+    const sheet = byId('ps-h2h-sheet');
+    const scrim = byId('ps-h2h-scrim');
+    if (sheet) sheet.hidden = true;
+    if (scrim) scrim.hidden = true;
+    sheetFriend = null;
+    if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (_) {}
+  }
+
+  let obs = null;
+  let refreshTimer = null;
+
+  function refresh() {
+    if (refreshing) return;
+    refreshing = true;
+    if (obs) obs.disconnect();
+    try { refreshNow(); } finally {
+      refreshing = false;
+      watch();
+    }
+  }
+
+  function scheduleRefresh() {
+    if (refreshTimer) return;
+    refreshTimer = setTimeout(() => { refreshTimer = null; refresh(); }, 40);
+  }
+
+  function refreshNow() {
+    if (!signedIn()) {
+      const btn = byId('ps-view-stats');
+      if (btn) btn.hidden = true;
+      const seg = byId('ps-hist-seg');
+      if (seg) seg.hidden = true;
+      if (histMode === 'stats') setHistMode('games');
+    }
+    ensureHistSeg();
+    ensureStatsPanel();
+    ensureProfileBtn();
+    if (histMode === 'stats') {
+      const tools = byId('v27-hl-tools');
+      const list = byId('history-list');
+      if (tools && !tools.hidden) tools.hidden = true;
+      if (list && !list.hidden) list.hidden = true;
+      paintStats();
+    }
+    paintFriendPills();
+    if (sheetFriend && byId('ps-h2h-sheet') && !byId('ps-h2h-sheet').hidden) {
+      setHtml(byId('ps-h2h-body'), renderH2hHtml(findHeadToHead(statsNow(), sheetFriend)));
+    }
+  }
+
+  function watch() {
+    if (!obs) return;
+    const hist = byId('view-history');
+    const friends = byId('soc-friends-list');
+    const social = byId('view-social');
+    if (hist) obs.observe(hist, { childList: true, subtree: true });
+    if (friends) obs.observe(friends, { childList: true, subtree: true });
+    if (social) obs.observe(social, { childList: true, subtree: false });
+  }
+
+  function boot() {
+    obs = new MutationObserver(() => { scheduleRefresh(); });
+    refresh();
+    doc.addEventListener('click', (e) => {
+      const nav = e.target.closest && e.target.closest('.bottom-nav button, [data-view]');
+      if (nav) setTimeout(refresh, 50);
+    });
+    global.addEventListener('tally:display-name', () => refresh());
+  }
+
+  const api = Object.assign({}, PURE, {
+    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow
+  });
+  global.TallyItPlayerStats = api;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="rematch">
+/* TallyIt v57 - one-tap Rematch from History detail. window.TallyItRematch
+   Builds a fresh start payload from a finished game: same type, version/mode,
+   and players in order with linked user_ids. Scores, timer, dice stats, and
+   any generated Catan board are never copied. Aeon's End stays on Setup
+   because each mage and the nemesis still have to be picked. */
+(function (global) {
+  'use strict';
+
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
+  const NAMES = {
+    catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
+    '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
+    aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+  };
+
+  function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+  function gameType(rec) {
+    const t = String((rec && (rec.type || rec.game_type || rec.game_key || rec.gameKey)) || '').trim();
+    if (t === 'custom') return 'other';
+    return t;
+  }
+  function isPlayable(rec) { return PLAYABLE.indexOf(gameType(rec)) >= 0; }
+  function gameName(type) { return NAMES[type] || 'Game'; }
+  function uidOf(p) { return (p && (p.userId || p.user_id)) || null; }
+  function nameOf(p) {
+    if (p == null) return '';
+    if (typeof p === 'string') return String(p).trim();
+    return String(p.name || p.display_name || p.displayName || '').trim();
+  }
+  function seatOf(p, selfId) {
+    const name = nameOf(p);
+    if (!name) return null;
+    const userId = typeof p === 'object' ? uidOf(p) : null;
+    const isSelf = !!(p && p.isSelf) || !!(selfId && userId && String(userId) === String(selfId));
+    const o = { name: name, userId: userId, user_id: userId };
+    if (isSelf) o.isSelf = true;
+    if (p && (p.handle || p.friendCode || p.friend_code)) o.handle = p.handle || p.friendCode || p.friend_code;
+    if (p && (p.avatar || p.avatar_url)) o.avatar = p.avatar || p.avatar_url;
+    if (p && (p.displayName || p.display_name)) o.displayName = p.displayName || p.display_name;
+    return o;
+  }
+  function seatsFromRecord(rec, selfId) {
+    const raw = (rec && (rec.players || rec.participants || rec.game_participants)) || [];
+    const out = [];
+    (Array.isArray(raw) ? raw : []).forEach((p) => {
+      if (p && typeof p === 'object') {
+        const team = p.partners || p.members;
+        if (Array.isArray(team) && team.length) {
+          team.forEach((m) => { const s = seatOf(m, selfId); if (s) out.push(s); });
+          return;
+        }
+      }
+      const s = seatOf(p, selfId);
+      if (s) out.push(s);
+    });
+    return out;
+  }
+  function versionOf(rec) {
+    if (!rec) return '';
+    const v = rec.version || (rec.payload && rec.payload.version) || rec.v22VariationName || '';
+    return String(v || '').trim();
+  }
+  function nertzModeOf(rec) {
+    if (!rec) return 'solo';
+    if (rec.nertzMode === 'teams' || rec.nertz_mode === 'teams') return 'teams';
+    const players = rec.players || [];
+    if (players.some((p) => p && (p.isTeam || (Array.isArray(p.partners) && p.partners.length) || (Array.isArray(p.members) && p.members.length)))) return 'teams';
+    return 'solo';
+  }
+  function nertzTeamsOf(rec, selfId) {
+    if (nertzModeOf(rec) !== 'teams') return null;
+    return (rec.players || []).map((t) => {
+      const members = (t && (t.partners || t.members)) || [];
+      return {
+        name: nameOf(t) || 'Team',
+        partners: members.map((m) => seatOf(m, selfId)).filter(Boolean)
+      };
+    }).filter((t) => t.partners.length);
+  }
+  function needsSetup(type) { return type === 'aeonsend'; }
+
+  function buildPayload(rec, opts) {
+    opts = opts || {};
+    const type = gameType(rec);
+    if (!isPlayable(rec)) return { ok: false, error: 'unsupported' };
+    const selfId = opts.selfId || null;
+    const players = seatsFromRecord(rec, selfId);
+    if (!players.length) return { ok: false, error: 'no_players' };
+    const version = versionOf(rec);
+    const payload = {
+      ok: true,
+      type: type,
+      gameName: gameName(type),
+      version: version,
+      players: players,
+      nertzMode: type === 'nertz' ? nertzModeOf(rec) : null,
+      nertzTeams: type === 'nertz' ? nertzTeamsOf(rec, selfId) : null,
+      needsSetup: needsSetup(type),
+      houseRules: rec.houseRules ? clone(rec.houseRules) : null,
+      v22VariationKey: rec.v22VariationKey || null,
+      v22VariationName: rec.v22VariationName || null,
+      lowWins: typeof rec.lowWins === 'boolean' ? rec.lowWins : null,
+      target: rec.target != null ? rec.target : (rec.payload && rec.payload.target) || null
+    };
+    return payload;
+  }
+
+  // Fresh session shape used by tests: never copies scores, rounds, timer, dice, or board.
+  function freshSession(payload, nowIso) {
+    const p = payload && payload.ok ? payload : payload;
+    if (!p || !p.type) return null;
+    const startTime = nowIso || new Date().toISOString();
+    return {
+      type: p.type,
+      version: p.version || null,
+      startTime: startTime,
+      endTime: null,
+      winner: null,
+      players: (p.players || []).map((pt) => {
+        const row = { name: pt.name, score: 0 };
+        if (pt.userId || pt.user_id) row.userId = pt.userId || pt.user_id;
+        if (pt.isSelf) row.isSelf = true;
+        return row;
+      }),
+      rounds: [],
+      duration_seconds: 0,
+      meta: {},
+      diceStats: null,
+      catanBoard: null
+    };
+  }
+
+  const PURE = {
+    PLAYABLE, NAMES, gameType, isPlayable, gameName, seatsFromRecord, versionOf,
+    nertzModeOf, nertzTeamsOf, needsSetup, buildPayload, freshSession
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const STYLE_ID = 'tt-rematch-css';
+  const CSS = [
+    '.tt-rematch-wrap{margin:14px 0 4px}',
+    '#v26-hist-sheet .tt-rematch-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 16px;',
+    'border-radius:12px;border:1px solid var(--v26-accent,#f4f1ea);background:var(--v26-accent,#f4f1ea);color:var(--v26-accent-ink,#0c0d10);font-family:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer}',
+    '.tt-rematch-btn:active{transform:translateY(1px)}',
+    '.tt-rematch-btn svg{width:20px;height:20px;flex:none}',
+    '#v26-hist-sheet[data-mode="edit"] .tt-rematch-wrap,#v26-hist-sheet[data-mode="review"] .tt-rematch-wrap{display:none}'
+  ].join('');
+
+  function ensureCss() {
+    if (doc.getElementById(STYLE_ID)) return;
+    const s = doc.createElement('style');
+    s.id = STYLE_ID;
+    s.textContent = CSS;
+    doc.head.appendChild(s);
+  }
+
+  function selfId() {
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      const u = E && E.user && E.user();
+      return u && (u.id || u.user_id) || null;
+    } catch (_) { return null; }
+  }
+
+  function currentRecord() {
+    try {
+      const H = global.TallyItV26History;
+      const st = H && H._state && H._state();
+      if (st && st.data && st.data.ok && st.data.record) return st.data.record;
+    } catch (_) {}
+    return null;
+  }
+
+  function btnHtml() {
+    return '<div class="tt-rematch-wrap"><button type="button" class="tt-rematch-btn" data-tt-rematch="1" aria-label="Rematch">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg><span>Rematch</span></button></div>';
+  }
+
+  function decorate(root) {
+    const host = root || doc.getElementById('v26-hist-sheet');
+    if (!host || host.hidden) return;
+    if (host.getAttribute('data-mode') && host.getAttribute('data-mode') !== 'view') return;
+    if (host.querySelector('[data-tt-rematch]')) return;
+    const rec = currentRecord();
+    if (!rec || !isPlayable(rec)) return;
+    const payload = buildPayload(rec, { selfId: selfId() });
+    if (!payload.ok) return;
+    const head = host.querySelector('.v26-hist-head');
+    if (!head || !head.parentNode) return;
+    head.insertAdjacentHTML('afterend', btnHtml());
+  }
+
+  function closeHistory() {
+    try { if (global.TallyItV26History && TallyItV26History.close) TallyItV26History.close(); } catch (_) {}
+  }
+
+  function restoreNertzTeams(payload) {
+    if (!payload || payload.type !== 'nertz' || payload.nertzMode !== 'teams') return;
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      const N = global.NertzLogic;
+      if (!g || !N || typeof N.nzSetMode !== 'function') return;
+      N.nzSetMode(g, 'teams', { groupMembers: g.nzRoster || payload.players });
+      if (payload.nertzTeams && payload.nertzTeams.length && Array.isArray(g.players)) {
+        payload.nertzTeams.forEach((team, i) => {
+          if (!g.players[i] || !team.partners) return;
+          g.players[i].partners = team.partners.map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+          if (team.name) g.players[i].name = team.name;
+        });
+      }
+      if (ScoreTracker.persistActive) ScoreTracker.persistActive();
+      if (typeof global.renderNertz === 'function') global.renderNertz();
+    } catch (_) {}
+  }
+
+  function freshCatanBoard(payload) {
+    if (!payload || payload.type !== 'catan') return;
+    try {
+      const Board = global.TallyItCatanBoard;
+      const Logged = global.TallyItCatanLogged;
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      if (!Board || typeof Board.generateBoard !== 'function' || !g) return;
+      const size = /5-6|56/.test(String(payload.version || g.version || '')) ? '56' : '34';
+      const board = Board.generateBoard({ size: size, mode: 'balanced' });
+      if (Logged && typeof Logged.attachToGame === 'function') Logged.attachToGame(g, board);
+      else {
+        g.meta = Object.assign({}, g.meta || {}, { catanBoard: board });
+      }
+      if (g.meta) { delete g.meta.diceStats; }
+      if (ScoreTracker.persistActive) ScoreTracker.persistActive();
+    } catch (_) {}
+  }
+
+  function clearCarriedStats() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      if (!g) return;
+      (g.players || []).forEach((p) => { if (p) p.score = 0; });
+      g.rounds = [];
+      g.winner = null;
+      g.endTime = null;
+      g.duration_seconds = 0;
+      if (g.meta) {
+        delete g.meta.diceStats;
+        delete g.meta.duration_seconds;
+      }
+      if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
+        try { TallyItGameTimer.clearSession(g.sessionId || g.id); } catch (_) {}
+      }
+      if (typeof global.resetDiceRolls === 'function') {
+        try { global.resetDiceRolls(); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  function start(rec) {
+    const payload = buildPayload(rec || currentRecord(), { selfId: selfId() });
+    if (!payload.ok) return payload;
+    closeHistory();
+    const apply = (global.ScoreTracker && ScoreTracker.applyRematchSetup) || global.applyRematchSetup;
+    if (typeof apply !== 'function') return { ok: false, error: 'unavailable' };
+    const applied = apply({ type: payload.type, version: payload.version, players: payload.players });
+    if (!applied) return { ok: false, error: 'setup_failed' };
+    if (payload.needsSetup) return { ok: true, started: false, payload: payload };
+    let game = null;
+    try { game = typeof global.startGame === 'function' ? global.startGame() : null; } catch (_) { game = null; }
+    if (!game) return { ok: true, started: false, payload: payload };
+    clearCarriedStats();
+    restoreNertzTeams(payload);
+    freshCatanBoard(payload);
+    try { if (global.ScoreTracker && ScoreTracker.persistActive) ScoreTracker.persistActive(); } catch (_) {}
+    return { ok: true, started: true, payload: payload, game: game };
+  }
+
+  function onClick(e) {
+    const btn = e.target && e.target.closest && e.target.closest('[data-tt-rematch]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    start(currentRecord());
+  }
+
+  function init() {
+    ensureCss();
+    doc.addEventListener('click', onClick, true);
+    const kick = () => { try { decorate(); } catch (_) {} };
+    if (global.MutationObserver) {
+      const obs = new MutationObserver(kick);
+      obs.observe(doc.body, { childList: true, subtree: true });
+    }
+    kick();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+
+  global.TallyItRematch = {
+    buildPayload, freshSession, start, decorate, isPlayable, PLAYABLE, pure: PURE
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="activity-inbox">
+/* TallyIt v57 - lightweight Activity Inbox. window.TallyItActivityInbox
+   Reads existing signed-in endpoints/tables: list_feed_games, list_feed_interactions,
+   list_game_comments, games / game_participants, game_reactions, game_comments, profiles.
+   No SQL migration. Unauthenticated or offline: empty list, no console errors. */
+(function (global) {
+  'use strict';
+
+  const SEEN_KEY = 'tally_activity_seen_at';
+  const GAME_NAMES = {
+    catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
+    '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
+    aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom', custom: 'Custom'
+  };
+  const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
+
+  function gameName(type) { return GAME_NAMES[String(type || '')] || 'game'; }
+  function reactionLabel(k) { return RX_LABEL[k] || ''; }
+  function ts(iso) { const n = Date.parse(iso || ''); return Number.isFinite(n) ? n : 0; }
+
+  function activityWhen(iso, now) {
+    const d = new Date(iso); if (!iso || isNaN(d.getTime())) return '';
+    const n = new Date(now == null ? Date.now() : now), diff = n.getTime() - d.getTime();
+    const dayStart = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const days = Math.round((dayStart(n) - dayStart(d)) / 864e5);
+    if (days <= 0) {
+      if (diff < 60e3) return 'just now';
+      if (diff < 3600e3) return Math.floor(diff / 60e3) + 'm ago';
+      return Math.floor(diff / 3600e3) + 'h ago';
+    }
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[d.getMonth()] + ' ' + d.getDate();
+  }
+
+  function itemKey(it) {
+    if (!it) return '';
+    if (it.kind === 'reaction') return 'rx:' + it.gameId + ':' + it.actorId + ':' + it.reaction;
+    if (it.kind === 'comment') return 'c:' + (it.commentId || (it.gameId + ':' + it.actorId + ':' + it.at));
+    if (it.kind === 'logged') return 'g:' + it.gameId;
+    return String(it.id || '');
+  }
+
+  function dedupe(items) {
+    const seen = new Set(), out = [];
+    (items || []).forEach((it) => {
+      const k = itemKey(it);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push(it);
+    });
+    return out;
+  }
+
+  function sortRecent(items) {
+    return (items || []).slice().sort((a, b) => ts(b.at) - ts(a.at) || String(itemKey(a)).localeCompare(String(itemKey(b))));
+  }
+
+  function lineFor(it) {
+    if (!it) return '';
+    const who = it.actorName || 'A friend';
+    const game = gameName(it.gameType);
+    if (it.kind === 'reaction') return who + ' reacted ' + (reactionLabel(it.reaction) || 'to') + ' on your ' + game + ' game';
+    if (it.kind === 'comment') {
+      const body = String(it.body || '').trim();
+      return who + ' commented on your ' + game + ' game' + (body ? ': \'' + body + '\'' : '');
+    }
+    if (it.kind === 'logged') return who + ' logged ' + game + ' with you';
+    return '';
+  }
+
+  function hasUnread(items, seenAt) {
+    const cut = ts(seenAt);
+    return (items || []).some((it) => ts(it.at) > cut);
+  }
+
+  function aggregate(input, opts) {
+    opts = opts || {};
+    const selfId = opts.selfId ? String(opts.selfId) : '';
+    const now = opts.now;
+    const games = Array.isArray(input && input.games) ? input.games : [];
+    const reactions = Array.isArray(input && input.reactions) ? input.reactions : [];
+    const comments = Array.isArray(input && input.comments) ? input.comments : [];
+    const byId = {};
+    games.forEach((g) => { if (g && (g.game_id || g.id)) byId[String(g.game_id || g.id)] = g; });
+
+    const items = [];
+    reactions.forEach((r) => {
+      if (!r) return;
+      const gid = String(r.game_id || r.gameId || '');
+      const actor = String(r.user_id || r.userId || '');
+      if (!gid || !actor || (selfId && actor === selfId)) return;
+      const g = byId[gid] || {};
+      const mine = g.is_mine === true || g.created_by === selfId || g.createdBy === selfId;
+      if (!mine && opts.requireMine !== false) return;
+      items.push({
+        kind: 'reaction',
+        gameId: gid,
+        gameType: g.game_type || g.type || r.game_type,
+        actorId: actor,
+        actorName: r.display_name || r.actorName || 'A friend',
+        reaction: r.reaction,
+        at: r.created_at || r.at || g.posted_at || g.ended_at || '',
+        openId: gid
+      });
+    });
+    comments.forEach((c) => {
+      if (!c) return;
+      const gid = String(c.game_id || c.gameId || '');
+      const actor = String(c.user_id || c.userId || '');
+      if (!gid || (selfId && actor === selfId) || c.is_mine) return;
+      const g = byId[gid] || {};
+      const mine = g.is_mine === true || g.created_by === selfId || g.createdBy === selfId;
+      if (!mine && opts.requireMine !== false) return;
+      items.push({
+        kind: 'comment',
+        gameId: gid,
+        commentId: c.id || c.commentId || '',
+        gameType: g.game_type || g.type || c.game_type,
+        actorId: actor,
+        actorName: c.display_name || c.actorName || 'A friend',
+        body: c.body || '',
+        at: c.created_at || c.at || '',
+        openId: gid
+      });
+    });
+    games.forEach((g) => {
+      if (!g) return;
+      const gid = String(g.game_id || g.id || '');
+      if (!gid) return;
+      const mine = g.is_mine === true;
+      const played = g.i_played === true || g.iPlayed === true;
+      if (mine || !played) return;
+      items.push({
+        kind: 'logged',
+        gameId: gid,
+        gameType: g.game_type || g.type,
+        actorId: g.recorder_id || g.created_by || '',
+        actorName: g.recorder_name || g.createdByName || 'A friend',
+        at: g.posted_at || g.ended_at || g.at || '',
+        openId: gid
+      });
+    });
+    const list = sortRecent(dedupe(items)).map((it) => {
+      it.line = lineFor(it);
+      it.when = activityWhen(it.at, now);
+      return it;
+    });
+    return list;
+  }
+
+  const PURE = { SEEN_KEY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const IC = {
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    like: '<path d="M7 11v9H4v-9h3zm0 0l3.2-6.2A2 2 0 0 1 12 4h.2A1.8 1.8 0 0 1 14 5.8V9h4.2a2 2 0 0 1 2 2.3l-.8 6A2 2 0 0 1 17.4 19H7"/>',
+    gg: '<path d="M10.2 8.2A4 4 0 1 0 10.2 16H12v-3.2H9.6"/><path d="M18.4 8.2A4 4 0 1 0 18.4 16H20.2v-3.2h-2.4"/>',
+    trophy: '<path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 9.5"/><path d="M16 6h2.5A2.5 2.5 0 0 1 16 9.5"/><path d="M12 12v3"/><path d="M9 19h6"/><path d="M10 15h4v4h-4z"/>',
+    fire: '<path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.4-2.6-5.2-3.4-8.4-.2 2.2-1.4 3.4-2.6 4.2C11.2 8.4 10 6.2 10 4c-3.2 2.6-5 5.6-5 9.2C5 17.8 8 21 12 21z"/>',
+    laugh: '<circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8 14.2c1.2 1.6 2.6 2.3 4 2.3s2.8-.7 4-2.3"/>',
+    comment: '<path d="M5 6h14v9H9l-4 3V6z"/>',
+    logged: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>'
+  };
+
+  let items = [];
+  let loading = false;
+  let sheet = null;
+  let btn = null;
+
+  function user() {
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      return (E && E.user && E.user()) || null;
+    } catch (_) { return null; }
+  }
+  function client() { return global.sb || null; }
+  function online() { return global.navigator ? global.navigator.onLine !== false : true; }
+  function seenAt() { try { return global.localStorage.getItem(SEEN_KEY) || ''; } catch (_) { return ''; } }
+  function markSeen() { try { global.localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch (_) {} paintDot(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function paintDot() {
+    if (!btn) return;
+    const dot = btn.querySelector('.tt-act-dot');
+    if (!dot) return;
+    const on = hasUnread(items, seenAt());
+    dot.hidden = !on;
+    btn.setAttribute('aria-label', on ? 'Activity, unread' : 'Activity');
+  }
+
+  function ensureButton() {
+    const actions = doc.querySelector('.app-header-actions');
+    if (!actions) return null;
+    btn = doc.getElementById('btn-activity');
+    if (btn) return btn;
+    btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-activity';
+    btn.setAttribute('aria-label', 'Activity');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg ' + S + '>' + IC.bell + '</svg><span class="tt-act-dot" hidden></span>';
+    const menu = actions.querySelector('.v20-hmenu-wrap');
+    if (menu) actions.insertBefore(btn, menu);
+    else actions.appendChild(btn);
+    btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    return btn;
+  }
+
+  function ensureSheet() {
+    sheet = doc.getElementById('tt-act-sheet');
+    if (sheet) return sheet;
+    sheet = doc.createElement('div');
+    sheet.id = 'tt-act-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'tt-act-title');
+    sheet.innerHTML = '<div class="tt-act-panel"><div class="tt-act-bar">' +
+      '<h2 id="tt-act-title" class="tt-act-title">Activity</h2>' +
+      '<button type="button" class="tt-act-close" data-tt-act="close" aria-label="Close activity"><svg ' + S + '>' + IC.close + '</svg></button>' +
+      '</div><div class="tt-act-body" id="tt-act-body"></div></div>';
+    doc.body.appendChild(sheet);
+    sheet.addEventListener('click', onSheetClick);
+    sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    return sheet;
+  }
+
+  function iconFor(it) {
+    if (it.kind === 'reaction') return IC[it.reaction] || IC.trophy;
+    if (it.kind === 'comment') return IC.comment;
+    return IC.logged;
+  }
+
+  function renderBody() {
+    const body = doc.getElementById('tt-act-body');
+    if (!body) return;
+    if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
+    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">No recent activity yet</p>'; return; }
+    body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
+      return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
+        '<span class="tt-act-ic"><svg ' + S + '>' + iconFor(it) + '</svg></span>' +
+        '<span class="tt-act-copy"><p class="tt-act-line">' + esc(it.line) + '</p>' +
+        '<p class="tt-act-meta">' + esc(it.when || '') + '</p></span></button></li>';
+    }).join('') + '</ul>';
+  }
+
+  async function rpc(fn, args) {
+    const c = client();
+    if (!c || typeof c.rpc !== 'function') return { data: null, error: { message: 'offline' } };
+    try { return await c.rpc(fn, args || {}); } catch (e) { return { data: null, error: { message: (e && e.message) || 'offline' } }; }
+  }
+
+  async function trySelect(table, build) {
+    const c = client();
+    if (!c || typeof c.from !== 'function') return null;
+    try {
+      const q = build(c.from(table));
+      const res = await q;
+      if (!res || res.error) return null;
+      return Array.isArray(res.data) ? res.data : null;
+    } catch (_) { return null; }
+  }
+
+  async function load() {
+    const u = user();
+    if (!u || !online()) { items = []; paintDot(); return items; }
+    loading = true;
+    if (sheet && !sheet.hidden) renderBody();
+    const selfId = String(u.id || '');
+    let games = [];
+    try {
+      const feed = await rpc('list_feed_games', { p_limit: 50 });
+      if (feed && feed.data && feed.data.ok && Array.isArray(feed.data.games)) games = feed.data.games;
+    } catch (_) { games = []; }
+
+    if (!games.length) {
+      const rows = await trySelect('games', (q) => q.select('id, created_by, game_type, ended_at, posted_at, is_posted, game_participants(user_id, display_name, deleted_at)').order('ended_at', { ascending: false }).limit(50));
+      if (rows) {
+        games = rows.map((g) => {
+          const parts = g.game_participants || [];
+          const played = parts.some((p) => p && String(p.user_id) === selfId && !p.deleted_at);
+          return {
+            game_id: g.id, game_type: g.game_type, ended_at: g.ended_at, posted_at: g.posted_at,
+            is_mine: String(g.created_by) === selfId, i_played: played || String(g.created_by) === selfId,
+            recorder_name: null, created_by: g.created_by
+          };
+        });
+      }
+    }
+
+    const mineIds = games.filter((g) => g && g.is_mine).map((g) => g.game_id).filter(Boolean).slice(0, 50);
+    let reactions = [];
+    let comments = [];
+
+    if (mineIds.length) {
+      const tableRx = await trySelect('game_reactions', (q) => q.select('game_id, user_id, reaction, created_at').in('game_id', mineIds).order('created_at', { ascending: false }).limit(80));
+      if (tableRx && tableRx.length) reactions = tableRx;
+      const tableC = await trySelect('game_comments', (q) => q.select('id, game_id, user_id, body, created_at').in('game_id', mineIds).order('created_at', { ascending: false }).limit(80));
+      if (tableC && tableC.length) comments = tableC;
+    }
+
+    if (!reactions.length && mineIds.length) {
+      try {
+        const ix = await rpc('list_feed_interactions', { p_game_ids: mineIds });
+        const map = ix && ix.data && ix.data.ok && ix.data.items ? ix.data.items : {};
+        Object.keys(map).forEach((gid) => {
+          const it = map[gid] || {};
+          const reactors = it.reactors || {};
+          Object.keys(reactors).forEach((rk) => {
+            (reactors[rk] || []).forEach((r) => {
+              const g = games.find((x) => String(x.game_id) === String(gid));
+              reactions.push({ game_id: gid, user_id: r.user_id, display_name: r.display_name, reaction: rk, created_at: r.created_at || (g && (g.posted_at || g.ended_at)) || '' });
+            });
+          });
+          (it.comment_preview || []).forEach((c) => comments.push(c));
+        });
+      } catch (_) {}
+    }
+
+    if (mineIds.length) {
+      for (let i = 0; i < mineIds.length; i++) {
+        const gid = mineIds[i];
+        const g = games.find((x) => String(x.game_id) === String(gid));
+        if (g && !(g.comment_count > 0) && comments.some((c) => String(c.game_id) === String(gid))) continue;
+        try {
+          const r = await rpc('list_game_comments', { p_game_id: gid, p_limit: 20 });
+          if (r && r.data && r.data.ok && Array.isArray(r.data.comments)) {
+            comments = comments.filter((c) => String(c.game_id) !== String(gid)).concat(r.data.comments);
+          }
+        } catch (_) {}
+      }
+    }
+
+    const needNames = reactions.concat(comments).filter((r) => r && r.user_id && !r.display_name).map((r) => r.user_id);
+    games.filter((g) => g && !g.is_mine && g.i_played && !g.recorder_name && g.created_by).forEach((g) => needNames.push(g.created_by));
+    const uniq = Array.from(new Set(needNames.map(String)));
+    if (uniq.length) {
+      const profs = await trySelect('profiles', (q) => q.select('id, display_name').in('id', uniq.slice(0, 50)));
+      if (profs) {
+        const names = {};
+        profs.forEach((p) => { if (p && p.id) names[String(p.id)] = p.display_name; });
+        reactions.forEach((r) => { if (r && !r.display_name && names[String(r.user_id)]) r.display_name = names[String(r.user_id)]; });
+        comments.forEach((c) => { if (c && !c.display_name && names[String(c.user_id)]) c.display_name = names[String(c.user_id)]; });
+        games.forEach((g) => { if (g && !g.recorder_name && names[String(g.created_by)]) g.recorder_name = names[String(g.created_by)]; });
+      }
+    }
+
+    games.forEach((g) => {
+      if (!g || g.is_mine || !g.i_played) return;
+      if (g.recorder_name) return;
+      g.recorder_name = 'A friend';
+    });
+
+    items = aggregate({ games: games, reactions: reactions, comments: comments }, { selfId: selfId });
+    loading = false;
+    paintDot();
+    if (sheet && !sheet.hidden) renderBody();
+    return items;
+  }
+
+  function open() {
+    ensureSheet();
+    sheet.hidden = false;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    try { doc.documentElement.style.setProperty('overflow', 'hidden'); } catch (_) {}
+    renderBody();
+    load().catch(() => { loading = false; items = items || []; renderBody(); });
+    const t = doc.getElementById('tt-act-title');
+    if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (_) {} }
+  }
+  function close() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    try { doc.documentElement.style.removeProperty('overflow'); } catch (_) {}
+  }
+
+  function openGame(it) {
+    if (!it) return;
+    markSeen();
+    close();
+    const id = it.openId || it.gameId;
+    try { if (global.showView) global.showView('history'); } catch (_) {}
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      const entries = E && E.entries ? E.entries() : [];
+      const hit = (entries || []).find((g) => g && (String(g.sharedGameId || '') === String(id) || String(g.id) === String(id)));
+      const target = hit ? hit.id : id;
+      if (global.TallyItV26History && TallyItV26History.open) TallyItV26History.open(target);
+    } catch (_) {}
+  }
+
+  function onSheetClick(e) {
+    if (e.target === sheet) { close(); return; }
+    const t = e.target.closest && e.target.closest('[data-tt-act]');
+    if (!t) return;
+    const k = t.getAttribute('data-tt-act');
+    if (k === 'close') { close(); return; }
+    if (k === 'open') {
+      const i = Number(t.getAttribute('data-i'));
+      openGame(items[i]);
+    }
+  }
+
+  function init() {
+    ensureButton();
+    ensureSheet();
+    paintDot();
+    let tries = 0;
+    const boot = () => {
+      load().catch(() => {}).then(() => {
+        if (!user() && tries++ < 25) setTimeout(boot, 400);
+      });
+    };
+    boot();
+    global.addEventListener('online', () => { load().catch(() => {}); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+
+  global.TallyItActivityInbox = {
+    open, close, load, markSeen, aggregate, hasUnread, pure: PURE,
+    _items: () => items.slice(),
+    _setItems: (list) => { items = Array.isArray(list) ? list : []; paintDot(); if (sheet && !sheet.hidden) renderBody(); }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

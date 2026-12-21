@@ -72,6 +72,7 @@
   let players = [], history = [], pendingSync = false, syncInFlight = false;
   let currentGame = null, currentView = 'new';
   let selectedGame = 'flip7', selectedVersion = null;
+  let rematchRoster = null; // v57: exact player order for a rematch start
   // v23 Hearts / Oh Hell ledgers
   const HTL = () => global.TallyItHearts || null;
   const OHL = () => global.TallyItOhHell || null;
@@ -649,13 +650,13 @@
   function selectGame(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup';
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null;
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null;
+    selectedGame = id; selectedVersion = null; rematchRoster = null;
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -795,6 +796,7 @@
     scoringPlayer = null; padMode = 'simple'; f7 = null;
     currentGame.v20Recorded = true;
     if (SESS()) SESS().createSession(currentGame);
+    rematchRoster = null;
     persistActive();
     if (V20() && V20().onGameStarted) { try { V20().onGameStarted(currentGame); } catch (_) {} }
     showView('active');
@@ -3769,6 +3771,14 @@
     return set;
   }
   function setupParticipants() {
+    if (rematchRoster && rematchRoster.length) {
+      return rematchRoster.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      });
+    }
     const out = [], seen = new Set();
     const push = (pt) => { const k = lc(pt.name); if (!k || seen.has(k)) return; seen.add(k); out.push(pt); };
     if (selfPlayer && selfIncluded) push({ name: selfPlayer.name, userId: selfPlayer.userId, isSelf: true });
@@ -3844,6 +3854,39 @@
   }
   function clearSetupGroup() { setupGroup = null; renderSetupPlayers(); }
   function startGameWithGroup(groupId) { if (applyGroupPreset(groupId)) v21OpenSetup(); }
+  // v57: preload Setup from a finished game so Rematch keeps type, version, and linked seats in order.
+  function applyRematchSetup(spec) {
+    if (!spec || !spec.type) return false;
+    const g = gameById(spec.type);
+    if (!g || g.id !== spec.type) return false;
+    const uid = currentUser ? String(currentUser.id) : null;
+    const roster = (Array.isArray(spec.players) ? spec.players : []).map((p) => {
+      const name = String((p && (p.name || p.display_name)) || '').trim();
+      const userId = (p && (p.userId || p.user_id)) || null;
+      const isSelf = !!(p && p.isSelf) || !!(uid && userId && String(userId) === uid);
+      return name ? { name, userId, isSelf } : null;
+    }).filter(Boolean);
+    if (!roster.length) return false;
+    rematchRoster = roster;
+    selectedGame = g.id;
+    selectedVersion = spec.version && g.versions.includes(spec.version) ? spec.version : (spec.version || g.versions[0]);
+    setupGroup = null;
+    const selfSeat = roster.find((p) => p.isSelf);
+    selfIncluded = !!selfSeat;
+    setupFriends = roster.filter((p) => p.userId && !p.isSelf).map((p) => ({ name: p.name, userId: p.userId }));
+    const guests = roster.filter((p) => !p.userId).map((p) => p.name);
+    guests.forEach((n) => { if (!players.some((x) => lc(x) === lc(n))) players.push(n); });
+    const keep = new Set(guests.map(lc));
+    players.forEach((p) => { if (keep.has(lc(p))) deselected.delete(p); else deselected.add(p); });
+    v21Step = 'setup';
+    const wantVersion = selectedVersion;
+    v21OpenSetup();
+    if (wantVersion && g.versions.includes(wantVersion)) selectedVersion = wantVersion;
+    const sel = byId('version-select');
+    if (sel && selectedVersion) sel.value = selectedVersion;
+    renderSetupPlayers();
+    return true;
+  }
 
   // ----- Friends & Groups view -----
   function socMsg(id, text, tone) { const el = byId(id); if (el) { el.textContent = text || ''; el.dataset.tone = tone || ''; } }
@@ -4414,11 +4457,11 @@
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
-    startGameWithGroup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
+    startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 

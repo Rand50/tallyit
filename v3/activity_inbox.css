@@ -1,0 +1,163 @@
+/* TallyIt v57 - Activity Inbox. Neutral chrome: 44px taps, 12/16 radius, type 12/14/16/18,
+   1.75px stroke icons, solid surfaces, no blur, no emoji. */
+
+#btn-activity {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--v20-border-hi, rgba(255,255,255,.16));
+  background: #14161b;
+  color: var(--v20-muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#btn-activity svg { width: 20px; height: 20px; display: block; }
+#btn-activity:hover, #btn-activity:active, #btn-activity[aria-expanded="true"] {
+  color: var(--v20-brass, #d4a853);
+  border-color: var(--v20-brass-border, rgba(212,168,83,.45));
+  background: var(--v20-brass-soft, rgba(212,168,83,.12));
+}
+#btn-activity .tt-act-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  box-shadow: 0 0 0 2px #14161b;
+}
+#btn-activity .tt-act-dot[hidden] { display: none !important; }
+
+#tt-act-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 460;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: rgba(8, 9, 11, 0.72);
+  color: #f4f1ea;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+}
+#tt-act-sheet[hidden] { display: none !important; }
+
+.tt-act-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: #0c0d10;
+  min-width: 0;
+}
+.tt-act-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--tt-sat-c, 0px) + 12px) 12px 10px;
+  background: #0c0d10;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.tt-act-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tt-act-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: #14161b;
+  color: #f4f1ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.tt-act-close svg { width: 20px; height: 20px; }
+.tt-act-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px calc(20px + var(--tt-sab, 0px));
+}
+.tt-act-empty, .tt-act-status {
+  margin: 24px 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c4c0b6;
+}
+.tt-act-list { list-style: none; margin: 0; padding: 0; }
+.tt-act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tt-act-item:hover, .tt-act-item:active { background: #14161b; }
+.tt-act-ic {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #14161b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4f1ea;
+}
+.tt-act-ic svg { width: 20px; height: 20px; }
+.tt-act-copy { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+.tt-act-line { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.tt-act-meta { margin: 4px 0 0; font-size: 12px; font-weight: 400; line-height: 1.35; color: #c4c0b6; }
+.tt-act-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+@media (min-width: 700px) {
+  #tt-act-sheet { align-items: center; padding: 24px; }
+  .tt-act-panel {
+    width: min(560px, 100%);
+    height: min(720px, calc(100vh - 48px));
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+  }
+  .tt-act-bar { padding-top: 12px; }
+}

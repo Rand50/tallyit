@@ -1072,6 +1072,40 @@ if 'id="v53-catan-logged-css"' not in html:
 assert html.count('id="v53-catan-logged"') == 1 and html.count('id="v53-catan-logged-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v53 catan logged ok', len(html))
+# ---- v56 player stats + head-to-head. Client-side from logged History games. No SQL. ----
+_ps_css = (V/'player_stats.css').read_text()
+_ps_js = (V/'player_stats.js').read_text(); assert 'global.TallyItPlayerStats' in _ps_js
+for _n, _t in [('css', _ps_css), ('js', _ps_js)]:
+    assert not _emoji.search(_t), 'emoji in player stats ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _ps_css, flags=re.S)): raise SystemExit('player_stats.css: no blur')
+if re.search(r'theme-', re.sub(r'/\*.*?\*/', '', _ps_css, flags=re.S)): raise SystemExit('player_stats.css must stay neutral')
+html = (D/'game_tracker.html').read_text()
+if 'id="player-stats-css"' not in html:
+    _ps_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ps_css)
+    _ps_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ps_css_out)
+    html = html.replace('</head>', '<style id="player-stats-css">\n' + _ps_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="player-stats">\n' + _ps_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="player-stats"') == 1 and html.count('id="player-stats-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('player stats ok', len(html))
+# ---- v57 one-tap Rematch + lightweight Activity Inbox. No SQL. ----
+_rm_js = (V/'rematch.js').read_text(); assert 'global.TallyItRematch' in _rm_js
+_ai_css = (V/'activity_inbox.css').read_text()
+_ai_js = (V/'activity_inbox.js').read_text(); assert 'global.TallyItActivityInbox' in _ai_js
+for _n, _t in [('rematch', _rm_js), ('activity css', _ai_css), ('activity js', _ai_js)]:
+    assert not _emoji.search(_t), 'emoji in v57 ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _ai_css, flags=re.S)): raise SystemExit('activity_inbox.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="activity-inbox-css"' not in html:
+    _ai_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ai_css)
+    _ai_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ai_css_out)
+    html = html.replace('</head>', '<style id="activity-inbox-css">\n' + _ai_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="rematch">\n' + _rm_js + '\n</script>\n<script id="activity-inbox">\n' + _ai_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="rematch"') == 1 and html.count('id="activity-inbox"') == 1 and html.count('id="activity-inbox-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v57 rematch activity ok', len(html))
 # ---- v58 Share Recap card on History detail and Feed detail ----
 _v58_css = (V/'share_recap.css').read_text()
 _v58_js = (V/'share_recap.js').read_text(); assert 'global.TallyItShareRecap' in _v58_js
@@ -1088,4 +1122,5 @@ if 'id="v58-share-recap-css"' not in html:
 assert html.count('id="v58-share-recap"') == 1 and html.count('id="v58-share-recap-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v58 share recap ok', len(html))
+
 
