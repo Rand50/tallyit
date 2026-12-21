@@ -1353,7 +1353,17 @@
     scoringPlayer = idx;
     renderFlip7();
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
-    requestAnimationFrame(() => { const d = byId('f7-drawer'); if (d && d.scrollIntoView) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    requestAnimationFrame(f7RevealDrawer);
+  }
+  function f7RevealDrawer() {
+    const d = byId('f7-drawer');
+    const view = byId('view-active');
+    if (!d || !view || typeof d.getBoundingClientRect !== 'function' || typeof view.getBoundingClientRect !== 'function') return;
+    const dr = d.getBoundingClientRect();
+    const vr = view.getBoundingClientRect();
+    if (dr.bottom <= vr.bottom) return;
+    const margin = 12;
+    view.scrollTop = (view.scrollTop || 0) + (dr.bottom - vr.bottom) + margin;
   }
   function f7Calc() {
     if (!f7) return { total: 0, numberSum: 0, multiplied: 0, modSum: 0, flip7Bonus: 0 };
@@ -2299,7 +2309,18 @@
     if (!isSw()) return null;
     const r = SWL().swSelectCategory(currentGame, cat); swEditKey = null; swCommit(); swScrollCard(); return r;
   }
-  function swScrollCard() { const c = byId('sw-cat-tabs'); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' }); }
+  function swScrollCard() {
+    const c = byId('sw-cat-tabs');
+    const view = byId('view-active');
+    if (!c || !view || typeof c.getBoundingClientRect !== 'function' || typeof view.getBoundingClientRect !== 'function') return;
+    const cr = c.getBoundingClientRect();
+    const vr = view.getBoundingClientRect();
+    if (cr.bottom >= vr.top && cr.top <= vr.bottom) return;
+    const margin = 8;
+    const delta = cr.bottom <= vr.top ? -((vr.top - cr.top) + margin) : (cr.top >= vr.bottom ? (cr.bottom - vr.bottom) + margin : 0);
+    if (!delta) return;
+    view.scrollTop = Math.max(0, (view.scrollTop || 0) + delta);
+  }
   function swStepCategory(dir) {
     if (!isSw()) return null;
     const g = currentGame;

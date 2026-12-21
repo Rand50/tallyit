@@ -100,11 +100,11 @@ t('Dock label is Pause on every game', () => {
   assert.ok(!/<span class="v262-lbl">Leave<\/span>/.test(dock));
 });
 
-t('service worker cache matches BUILD (v62 beginner polish)', () => {
+t('service worker cache matches BUILD (v63 scroll fix)', () => {
   const sw = read('sw.js');
   const build = read('v3/build.py');
-  assert.ok(/const CACHE_NAME = 'v62-beginner-polish-2026-12-21'/.test(sw));
-  assert.ok(/^BUILD = 'v62-beginner-polish-2026-12-21'/m.test(build));
+  assert.ok(/const CACHE_NAME = 'v63-scroll-fix-2026-12-21'/.test(sw));
+  assert.ok(/^BUILD = 'v63-scroll-fix-2026-12-21'/m.test(build));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
