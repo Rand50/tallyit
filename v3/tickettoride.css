@@ -44,7 +44,7 @@ body.theme-tickettoride #ae-shell,
 body.theme-tickettoride #dice-open-btn { display: none !important; }
 
 body.theme-tickettoride #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }
@@ -55,7 +55,7 @@ body.theme-tickettoride #ttr-shell {
   width: 100%;
   min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + 8px);
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
   box-sizing: border-box;
   overflow: hidden;
   background: #1a100c;
@@ -462,7 +462,7 @@ body.theme-tickettoride .ttr-seal.is-on {
 }
 
 body.theme-tickettoride .ttr-msg { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #f0c9a0; }
-body.theme-tickettoride .ttr-log { margin: 4px 8px 0; }
+body.theme-tickettoride .ttr-log { margin: 4px 8px 20px; }
 body.theme-tickettoride .ttr-log-toggle {
   width: 100%;
   min-height: 44px;

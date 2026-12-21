@@ -2,7 +2,8 @@
    Column A (560px), Ready bar A, Play grid A (6 cols; v43.1 uses 5 square columns so box-art titles stay uncropped). Loaded last in <head>. Per-game rules start with body.theme-<game>
    (score screens) or #setup-screen.setup-theme-<game> (Setup). Tokens: 44px minimum target, 12px control radius, 1.75px icon stroke. */
 
-:root { --tt-col: 560px; --tt-nav-h: 64px; }
+:root { --tt-col: 560px; --tt-col-wide: min(1120px, calc(100vw - 48px)); --tt-nav-h: 64px; }
+@media (min-width: 700px) { :root { --tt-col: var(--tt-col-wide); } }
 
 /* ===== UI-026: controls use the screen's typeface, not the browser's Arial ===== */
 :where(button, input, select, textarea) { font-family: inherit; }
@@ -41,7 +42,7 @@ body button svg[fill="none"], body button svg[fill="none"] *, body [role="button
 /* ===== UI-002: iPhone sheets start their first control at the ~112px blur line ===== */
 .v27-cb-head { padding-top: calc(var(--tt-sat-c, 0px) + 12px) !important; }
 .v27-cb-tablet .v27-cb-head, .v27-cb-desk .v27-cb-head { padding-top: 14px !important; }
-#dice-modal { padding-top: calc(var(--tt-sat-c, 0px) + 4px) !important; }
+#dice-modal { padding-top: calc(var(--tt-sat-c, 0px) + 12px) !important; }
 #dice-modal .dice-sheet { max-height: 100% !important; }
 
 /* ===== UI-001 / QA-002 (A): any open sheet hides the dock and the bottom nav, at every size ===== */
@@ -178,7 +179,22 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 #version-select.tt-single, label[for="version-select"].tt-single { display: none !important; }
 .v21-setup-eyebrow { display: none !important; }
 #v23-setup-hero { display: none !important; }
-#v21-setup-header .v21-setup-head { align-items: center; gap: 12px; }
+#v21-setup-header .v21-setup-head { align-items: flex-start; gap: 12px; }
+#v21-setup-header .v21-setup-game-name { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: normal; word-break: normal; font-size: clamp(15px, 4.2vw, 19px) !important; }
+@media (max-width: 430px) {
+  #v21-setup-header .v21-setup-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "art title" "art change";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  #v21-setup-header .tt-head-art { grid-area: art; align-self: start; }
+  #v21-setup-header .v21-setup-game-wrap { grid-area: title; }
+  #v21-setup-header .v21-change-game-btn { grid-area: change; justify-self: start; }
+}
+#v21-sticky-cta .v21-cta-meta { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: break-word; }
 #v21-setup-header .tt-head-art { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; display: block; }
 #v21-setup-header .tt-head-art[hidden] { display: none; }
 #v21-setup-header .v21-setup-game-wrap { flex: 1 1 auto; min-width: 0; }
@@ -198,9 +214,14 @@ body.theme-euchre #eu-shell { max-width: 1120px !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
-/* Carcassonne top stays as it was on e5a30a4 (Rand's standing rule): same banner width (the old 480 cap minus 2 x 18 padding = 444) and the same y.
-   The banner used to sit under the 44px Undo row + 10px gap (#cc-top, removed now that the dock owns Undo), so it keeps that 54px offset. */
+/* Carcassonne top stays as it was on e5a30a4 on iPhone: same banner width (the old 480 cap minus 2 x 18 padding = 444) and the same y.
+   The banner used to sit under the 44px Undo row + 10px gap (#cc-top, removed now that the dock owns Undo), so it keeps that 54px offset.
+   Tablet and desktop let the banner follow the wider score column. */
 body.theme-carcassonne .cc-banner { max-width: 444px; margin-left: auto; margin-right: auto; box-sizing: border-box; margin-top: 54px; }
+@media (min-width: 700px) {
+  body.theme-carcassonne .cc-banner { max-width: none; }
+  body.theme-carcassonne #cc-list, body.theme-carcassonne .cc-tally { max-width: none; }
+}
 
 /* ===== UI-013 / QA-011: Custom score screen drops the app header ===== */
 html.tt-custom-score .app-header { display: none !important; }
@@ -259,4 +280,36 @@ html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v
    Dice roll (420-560ms), score flashes, sheet slides and the QR scan line drop to an instant change; nothing loops. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* ===== v49: iPad / desktop fill the screen; iPhone keeps the single-column layout ===== */
+@media (min-width: 700px) {
+  .app-header { max-width: none !important; width: 100% !important; margin: 0 !important; padding-left: 28px !important; padding-right: 28px !important; }
+  .view { max-width: none !important; }
+  #view-new { max-width: none !important; }
+  #view-social, #view-history { max-width: min(1120px, calc(100% - 48px)) !important; }
+  #ae-board, #catan-board, #generic-board { max-width: var(--tt-col) !important; }
+  body.theme-hearts #ht-shell, body.theme-ohhell #oh-shell, body.theme-qwirkle #qw-shell,
+  body.theme-nertz #view-active, body.theme-rummikub #view-active, body.theme-seven-wonders #sw-shell,
+  body.theme-tickettoride #view-active, body.theme-terraformingmars #view-active,
+  body.theme-backgammon #view-active, body.theme-spoons #view-active, body.theme-spoons .sp-wrap,
+  body.theme-spoons .sp-topbar-in { max-width: var(--tt-col) !important; }
+  body.theme-flip7 #view-active { max-width: min(720px, var(--tt-col)) !important; }
+  body.theme-catan #catan-board { padding-bottom: 48px !important; }
+  body.theme-hearts #ht-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride #ttr-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride .ttr-log { margin-bottom: 16px; }
+  body.theme-qwirkle .qw-tile-strip, body.theme-qwirkle .qw-chip-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
+  body.theme-qwirkle .qw-player-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 160px)); justify-content: center; }
+  body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+  body.theme-catan #leaderboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body.theme-carcassonne #cc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .v30-fd, .v30-fs-col { max-width: min(1120px, 100%) !important; }
+  .v30-fd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-history .v27-hl-card, .v30-fd-cards { }
 }

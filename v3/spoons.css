@@ -38,7 +38,7 @@ body.theme-spoons #oh-shell,
 body.theme-spoons #qw-shell { display: none !important; }
 
 body.theme-spoons #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }
@@ -73,11 +73,11 @@ body.theme-spoons .sp-ico { width: 20px; height: 20px; flex: 0 0 auto; fill: non
 /* Safe-area spacer. No fill, so the walnut table runs through the status bar. */
 body.theme-spoons .sp-topbar {
   position: relative;
-  width: min(100vw, 560px); margin-left: calc(50% - min(100vw, 560px) / 2);
+  width: 100%; margin-left: 0;
   padding: calc(12px + var(--tt-sat-c)) 14px 0; box-sizing: border-box;
   background: none; border: 0; box-shadow: none;
 }
-body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; min-height: 0; }
+body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: none; margin: 0 auto; min-height: 0; }
 body.theme-spoons .sp-top-actions { display: flex; align-items: center; gap: 8px; }
 body.theme-spoons .sp-top-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
@@ -89,7 +89,7 @@ body.theme-spoons .sp-top-btn:active { transform: translateY(1px); }
 body.theme-spoons .sp-top-btn:disabled { opacity: 0.55; cursor: default; }
 body.theme-spoons .sp-top-btn-end { color: #f0c9a0; }
 
-body.theme-spoons .sp-wrap { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 14px 0; }
+body.theme-spoons .sp-wrap { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0 auto; padding: 0 14px 0; }
 
 body.theme-spoons .sp-head { display: flex; flex-direction: column; align-items: center; padding: 0 0 12px; }
 body.theme-spoons .sp-title {

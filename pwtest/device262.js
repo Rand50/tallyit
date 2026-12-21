@@ -47,6 +47,8 @@ let server;
           const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
           if (r.top >= sat - 0.5 || r.bottom <= 0) continue;
           if (cs.position === 'fixed' && e.children.length === 0 && !(e.textContent || '').trim() && e.tagName !== 'IMG') continue;
+          // Decorative edge-to-edge backdrops (Spoons walnut photo) are meant to run through the status bar.
+          if (e.tagName === 'IMG' && e.getAttribute('aria-hidden') === 'true' && cs.pointerEvents === 'none') continue;
           const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const isCtl = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG)$/.test(e.tagName);
           if (!own && !isCtl) continue;
@@ -182,7 +184,7 @@ let server;
         const dockH = getComputedStyle(document.documentElement).getPropertyValue('--v262-dock-h').trim();
         return { W, H, l: b.left, w: b.width, h: b.height, bottom: b.bottom, expBottom: H - (64 + sab + 6), expW: Math.min(W - 24, 400), /* v28 Nav B: 64px shared nav; UI-007 B: 4-slot tray */ labels: btns.map((e) => (e.querySelector('.v262-lbl') || e).textContent.trim()), bw: cs.borderTopWidth, rad: cs.borderTopLeftRadius,
           brad: bc.map((c) => c.borderTopLeftRadius), fs: bc.map((c) => c.fontSize + '/' + c.fontWeight), ff: bc.map((c) => c.fontFamily.slice(0, 14)), bw3: bs.map((r) => Math.round(r.width * 10) / 10), bh: bs.map((r) => r.height),
-          cr, stroke: [...new Set(stroke)], dockH, pad: parseFloat(getComputedStyle(document.body).paddingBottom), expPad: 78 + 64 + sab - 8, filt: [inn, ...btns].every((e) => { const c = getComputedStyle(e); return (c.backdropFilter || 'none') === 'none' && c.filter === 'none'; }), surfSolid: solid(cs.backgroundColor) };
+          cr, stroke: [...new Set(stroke)], dockH, pad: parseFloat(getComputedStyle(document.body).paddingBottom), expPad: 78 + 64 + sab - 8 + (document.documentElement.classList.contains('tt-gt-on') ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-gt-pad')) || 60) : 0), filt: [inn, ...btns].every((e) => { const c = getComputedStyle(e); return (c.backdropFilter || 'none') === 'none' && c.filter === 'none'; }), surfSolid: solid(cs.backgroundColor) };
       }, vp.bottom);
       check(T(`${g}: dock tray ${Math.round(tray.w)}x${Math.round(tray.h)} = min(viewport - 24, 400) x 56, centered, bottom edge ${Math.round(tray.bottom)} = 6px above the shared 64px nav`), Math.abs(tray.w - tray.expW) < 0.6 && Math.abs(tray.h - 56) < 0.6 && Math.abs(tray.l - (tray.W - tray.w) / 2) < 0.6 && Math.abs(tray.bottom - tray.expBottom) < 0.6, tray);
       check(T(`${g}: tray uses the one radius set and frame (16px tray, 12px segments, 2px frame)`), tray.rad === '16px' && tray.bw === '2px' && tray.brad.every((r) => r === '12px'), tray);
@@ -206,7 +208,7 @@ let server;
         }
         return { n, bad };
       });
-      const bz0 = await blurScan(); await P.evaluate(() => window.scrollTo(0, 999999)); await L.sleep(200); const bz1 = await blurScan(); await P.evaluate(() => window.scrollTo(0, 0)); await L.sleep(120);
+      const bz0 = await blurScan(); await P.evaluate(() => { window.scrollTo(0, 999999); const v = document.getElementById('view-active'); if (v) v.scrollTop = v.scrollHeight; }); await L.sleep(200); const bz1 = await blurScan(); await P.evaluate(() => { window.scrollTo(0, 0); const v = document.getElementById('view-active'); if (v) v.scrollTop = 0; }); await L.sleep(120);
       check(T(`${g}: no sticky/fixed element has a backdrop-filter or blur filter (${bz0.n} pinned elements checked, top and bottom of scroll)`), bz0.bad.length === 0 && bz1.bad.length === 0, { top: bz0.bad.slice(0, 6), bottom: bz1.bad.slice(0, 6) });
       sig[g] = info;
       await probeTop('score-' + g); await probeLayout('score-' + g);
@@ -225,7 +227,7 @@ let server;
       }
       // sticky: scroll and make sure the bar holds the top
       const r0 = info.barRect;
-      const stick = await P.evaluate(async () => { window.scrollTo(0, 999999); await new Promise((r) => setTimeout(r, 250)); const dock = document.getElementById('v262-ctl').getBoundingClientRect(), H = document.documentElement.clientHeight; const sy = scrollY;
+      const stick = await P.evaluate(async () => { window.scrollTo(0, 999999); const view = document.getElementById('view-active'); if (view) view.scrollTop = view.scrollHeight; await new Promise((r) => setTimeout(r, 250)); const dock = document.getElementById('v262-ctl').getBoundingClientRect(), H = document.documentElement.clientHeight; const sy = Math.max(scrollY, view ? view.scrollTop : 0);
         const inDock = (e) => e.closest('#v262-ctl, .bottom-nav, #v262-del-modal, #v21-end-game-modal');
         const visible = (e) => { const cs = getComputedStyle(e), r = e.getBoundingClientRect(); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.05 && cs.pointerEvents !== 'none' && r.width > 3 && r.height > 3; };
         const leafy = (e) => /^(BUTTON|A|INPUT|SELECT|TEXTAREA)$/.test(e.tagName) || e.hasAttribute('onclick') || [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -234,7 +236,7 @@ let server;
           if (inDock(e) || !visible(e) || !leafy(e)) continue; const r = e.getBoundingClientRect(); if (r.height > 400) continue;
           if (r.bottom > dock.top + 1 && r.top < H && r.top < nav.bottom) hid.push(e.tagName + '#' + e.id + '.' + (e.className + '').slice(0, 24) + '@' + Math.round(r.top) + '-' + Math.round(r.bottom));
         }
-        window.scrollTo(0, 0); return { top: dock.top, bottom: dock.bottom, sy, hid: hid.slice(0, 6), dockTop: dock.top }; });
+        window.scrollTo(0, 0); if (view) view.scrollTop = 0; return { top: dock.top, bottom: dock.bottom, sy, hid: hid.slice(0, 6), dockTop: dock.top }; });
       check(T(`${g}: dock does not move while scrolling (fixed; top ${Math.round(stick.top)} vs ${Math.round(r0[1])})`), Math.abs(stick.top - r0[1]) < 1.5, { stick, r0 });
       check(T(`${g}: scrolled to the very bottom nothing is hidden behind the dock or nav`), stick.hid.length === 0, stick);
       if (FULLFLOW(vp.n)) {

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v49-game-timer-2026-12-21">
+<meta name="score-tracker-build" content="v51-restore-backgrounds-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -1424,7 +1424,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .soc-refresh-btn.is-loading svg { animation: none; opacity: 0.45; }
+  .soc-refresh-btn.is-loading svg { animation: none; opacity: 0.45; transition: none; }
   .soc-refresh-btn.is-loading { color: #8b909c; border-style: dashed; }
 }
 
@@ -1867,7 +1867,7 @@ body.theme-catan::before {
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8,4,1,.55) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(0,0,0,.35)); 
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
-body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 6px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
+body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
 
 
 body.theme-catan #catan-board .cg-frame {
@@ -6203,7 +6203,7 @@ body.theme-hearts #ht-shell {
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: calc(12px + var(--tt-sat-c)) 10px 16px; 
+  padding: calc(12px + var(--tt-sat-c)) 10px 36px; 
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -8227,7 +8227,7 @@ body.theme-spoons #oh-shell,
 body.theme-spoons #qw-shell { display: none !important; }
 
 body.theme-spoons #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }
@@ -8262,11 +8262,11 @@ body.theme-spoons .sp-ico { width: 20px; height: 20px; flex: 0 0 auto; fill: non
 
 body.theme-spoons .sp-topbar {
   position: relative;
-  width: min(100vw, 560px); margin-left: calc(50% - min(100vw, 560px) / 2);
+  width: 100%; margin-left: 0;
   padding: calc(12px + var(--tt-sat-c)) 14px 0; box-sizing: border-box;
   background: none; border: 0; box-shadow: none;
 }
-body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: 560px; margin: 0 auto; min-height: 0; }
+body.theme-spoons .sp-topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; max-width: none; margin: 0 auto; min-height: 0; }
 body.theme-spoons .sp-top-actions { display: flex; align-items: center; gap: 8px; }
 body.theme-spoons .sp-top-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px;
@@ -8278,7 +8278,7 @@ body.theme-spoons .sp-top-btn:active { transform: translateY(1px); }
 body.theme-spoons .sp-top-btn:disabled { opacity: 0.55; cursor: default; }
 body.theme-spoons .sp-top-btn-end { color: #f0c9a0; }
 
-body.theme-spoons .sp-wrap { position: relative; z-index: 1; width: 100%; max-width: 560px; margin: 0 auto; padding: 0 14px 0; }
+body.theme-spoons .sp-wrap { position: relative; z-index: 1; width: 100%; max-width: none; margin: 0 auto; padding: 0 14px 0; }
 
 body.theme-spoons .sp-head { display: flex; flex-direction: column; align-items: center; padding: 0 0 12px; }
 body.theme-spoons .sp-title {
@@ -8605,7 +8605,7 @@ body.theme-backgammon #ttr-shell,
 body.theme-backgammon #dice-open-btn { display: none !important; }
 
 body.theme-backgammon #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0 8px;
 }
@@ -8665,7 +8665,7 @@ body.theme-backgammon .bg-board {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   aspect-ratio: 720 / 1180;
   height: auto;
@@ -9090,7 +9090,7 @@ body.theme-tickettoride #ae-shell,
 body.theme-tickettoride #dice-open-btn { display: none !important; }
 
 body.theme-tickettoride #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }
@@ -9101,7 +9101,7 @@ body.theme-tickettoride #ttr-shell {
   width: 100%;
   min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + 8px);
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
   box-sizing: border-box;
   overflow: hidden;
   background: #1a100c;
@@ -9508,7 +9508,7 @@ body.theme-tickettoride .ttr-seal.is-on {
 }
 
 body.theme-tickettoride .ttr-msg { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #f0c9a0; }
-body.theme-tickettoride .ttr-log { margin: 4px 8px 0; }
+body.theme-tickettoride .ttr-log { margin: 4px 8px 20px; }
 body.theme-tickettoride .ttr-log-toggle {
   width: 100%;
   min-height: 44px;
@@ -9654,7 +9654,7 @@ body.theme-terraformingmars #dice-open-btn { display: none !important; }
 body.theme-terraformingmars #tm-shell { display: flex; }
 
 body.theme-terraformingmars #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }
@@ -11726,7 +11726,7 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
 
 .v21-setup-head {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
   margin-bottom: 12px;
@@ -11751,13 +11751,16 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
 
 .v21-setup-game-name {
   margin: 0;
-  font-size: 19px;
+  font-size: clamp(15px, 4.2vw, 19px);
   font-weight: 700;
   color: var(--v21-text);
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
 
 .v21-change-game-btn {
@@ -11840,10 +11843,24 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   font-size: 13px;
   font-weight: 600;
   color: var(--v21-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+  overflow-wrap: break-word;
+  line-height: 1.25;
 }
+
+.v21-setup-alert {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(214, 90, 74, 0.7);
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.v21-setup-alert[hidden] { display: none !important; }
 
 .v21-start-btn {
   display: inline-flex;
@@ -15434,7 +15451,8 @@ body.theme-catan #catan-dice-slot .v27-cb-board-btn svg { color: #f0c66c; }
    Column A (560px), Ready bar A, Play grid A (6 cols; v43.1 uses 5 square columns so box-art titles stay uncropped). Loaded last in <head>. Per-game rules start with body.theme-<game>
    (score screens) or #setup-screen.setup-theme-<game> (Setup). Tokens: 44px minimum target, 12px control radius, 1.75px icon stroke. */
 
-:root { --tt-col: 560px; --tt-nav-h: 64px; }
+:root { --tt-col: 560px; --tt-col-wide: min(1120px, calc(100vw - 48px)); --tt-nav-h: 64px; }
+@media (min-width: 700px) { :root { --tt-col: var(--tt-col-wide); } }
 
 /* ===== UI-026: controls use the screen's typeface, not the browser's Arial ===== */
 :where(button, input, select, textarea) { font-family: inherit; }
@@ -15473,7 +15491,7 @@ body button svg[fill="none"], body button svg[fill="none"] *, body [role="button
 /* ===== UI-002: iPhone sheets start their first control at the ~112px blur line ===== */
 .v27-cb-head { padding-top: calc(var(--tt-sat-c, 0px) + 12px) !important; }
 .v27-cb-tablet .v27-cb-head, .v27-cb-desk .v27-cb-head { padding-top: 14px !important; }
-#dice-modal { padding-top: calc(var(--tt-sat-c, 0px) + 4px) !important; }
+#dice-modal { padding-top: calc(var(--tt-sat-c, 0px) + 12px) !important; }
 #dice-modal .dice-sheet { max-height: 100% !important; }
 
 /* ===== UI-001 / QA-002 (A): any open sheet hides the dock and the bottom nav, at every size ===== */
@@ -15610,7 +15628,22 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 #version-select.tt-single, label[for="version-select"].tt-single { display: none !important; }
 .v21-setup-eyebrow { display: none !important; }
 #v23-setup-hero { display: none !important; }
-#v21-setup-header .v21-setup-head { align-items: center; gap: 12px; }
+#v21-setup-header .v21-setup-head { align-items: flex-start; gap: 12px; }
+#v21-setup-header .v21-setup-game-name { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: normal; word-break: normal; font-size: clamp(15px, 4.2vw, 19px) !important; }
+@media (max-width: 430px) {
+  #v21-setup-header .v21-setup-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "art title" "art change";
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 8px;
+  }
+  #v21-setup-header .tt-head-art { grid-area: art; align-self: start; }
+  #v21-setup-header .v21-setup-game-wrap { grid-area: title; }
+  #v21-setup-header .v21-change-game-btn { grid-area: change; justify-self: start; }
+}
+#v21-sticky-cta .v21-cta-meta { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: break-word; }
 #v21-setup-header .tt-head-art { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; display: block; }
 #v21-setup-header .tt-head-art[hidden] { display: none; }
 #v21-setup-header .v21-setup-game-wrap { flex: 1 1 auto; min-width: 0; }
@@ -15630,9 +15663,14 @@ body.theme-euchre #eu-shell { max-width: 1120px !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
-/* Carcassonne top stays as it was on e5a30a4 (Rand's standing rule): same banner width (the old 480 cap minus 2 x 18 padding = 444) and the same y.
-   The banner used to sit under the 44px Undo row + 10px gap (#cc-top, removed now that the dock owns Undo), so it keeps that 54px offset. */
+/* Carcassonne top stays as it was on e5a30a4 on iPhone: same banner width (the old 480 cap minus 2 x 18 padding = 444) and the same y.
+   The banner used to sit under the 44px Undo row + 10px gap (#cc-top, removed now that the dock owns Undo), so it keeps that 54px offset.
+   Tablet and desktop let the banner follow the wider score column. */
 body.theme-carcassonne .cc-banner { max-width: 444px; margin-left: auto; margin-right: auto; box-sizing: border-box; margin-top: 54px; }
+@media (min-width: 700px) {
+  body.theme-carcassonne .cc-banner { max-width: none; }
+  body.theme-carcassonne #cc-list, body.theme-carcassonne .cc-tally { max-width: none; }
+}
 
 /* ===== UI-013 / QA-011: Custom score screen drops the app header ===== */
 html.tt-custom-score .app-header { display: none !important; }
@@ -15691,6 +15729,38 @@ html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v
    Dice roll (420-560ms), score flashes, sheet slides and the QR scan line drop to an instant change; nothing loops. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+
+/* ===== v49: iPad / desktop fill the screen; iPhone keeps the single-column layout ===== */
+@media (min-width: 700px) {
+  .app-header { max-width: none !important; width: 100% !important; margin: 0 !important; padding-left: 28px !important; padding-right: 28px !important; }
+  .view { max-width: none !important; }
+  #view-new { max-width: none !important; }
+  #view-social, #view-history { max-width: min(1120px, calc(100% - 48px)) !important; }
+  #ae-board, #catan-board, #generic-board { max-width: var(--tt-col) !important; }
+  body.theme-hearts #ht-shell, body.theme-ohhell #oh-shell, body.theme-qwirkle #qw-shell,
+  body.theme-nertz #view-active, body.theme-rummikub #view-active, body.theme-seven-wonders #sw-shell,
+  body.theme-tickettoride #view-active, body.theme-terraformingmars #view-active,
+  body.theme-backgammon #view-active, body.theme-spoons #view-active, body.theme-spoons .sp-wrap,
+  body.theme-spoons .sp-topbar-in { max-width: var(--tt-col) !important; }
+  body.theme-flip7 #view-active { max-width: min(720px, var(--tt-col)) !important; }
+  body.theme-catan #catan-board { padding-bottom: 48px !important; }
+  body.theme-hearts #ht-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride #ttr-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride .ttr-log { margin-bottom: 16px; }
+  body.theme-qwirkle .qw-tile-strip, body.theme-qwirkle .qw-chip-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
+  body.theme-qwirkle .qw-player-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 160px)); justify-content: center; }
+  body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows {
+    display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+  body.theme-catan #leaderboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  body.theme-carcassonne #cc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .v30-fd, .v30-fs-col { max-width: min(1120px, 100%) !important; }
+  .v30-fd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #view-history .v27-hl-card, .v30-fd-cards { }
 }
 
 </style>
@@ -15901,7 +15971,7 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-fopen .v30-chev { color: #94a3b8; margin-left: -4px; width: 16px; height: 16px; }
 .v30-fs { position: fixed; inset: 0; z-index: 440; background: #0c0d10; color: #f1f5f9; overflow-y: auto; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif; }
 .v30-fs[hidden] { display: none; }
-.v30-fs-col { max-width: 560px; margin: 0 auto; padding: 0 16px calc(40px + var(--tt-sab)); box-sizing: border-box; }
+.v30-fs-col { max-width: min(1120px, 100%); margin: 0 auto; padding: 0 16px calc(40px + var(--tt-sab)); box-sizing: border-box; }
 .v30-fs-head { position: sticky; top: 0; z-index: 2; background: #0c0d10; display: flex; align-items: center; gap: 12px; padding: max(112px, calc(var(--tt-sat) + 50px)) 0 12px; }
 @media (min-width: 900px) { .v30-fs-head { padding-top: 24px; } }
 .v30-fs-back { all: unset; box-sizing: border-box; width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); display: grid; place-items: center; cursor: pointer; color: #f1f5f9; }
@@ -15944,7 +16014,7 @@ body.theme-euchre { --ls-surf: #143322; --ls-ink: #f7f1e4; --ls-muted: #c9d4c8; 
 .soc-tabs.v30-seg3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .soc-tabs.v30-seg3 .soc-tab { padding-left: 0.4rem; padding-right: 0.4rem; min-width: 0; min-height: 44px; }
 .soc-tabs.v30-seg3 .soc-tab.active { background: var(--accent, #d4a853); } /* solid fill: the 3-segment control drops the old gradient */
-.v30-fd { min-width: 0; max-width: 560px; margin: 0 auto; }
+.v30-fd { min-width: 0; max-width: min(1120px, 100%); margin: 0 auto; }
 .v30-fd[hidden] { display: none !important; }
 .v30-fd-ic { width: 16px; height: 16px; flex: none; }
 .v30-fd-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
@@ -16763,6 +16833,8 @@ html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + 
 html.tt-sheet-open .tt-gt { visibility: hidden !important; pointer-events: none !important; }
 /* Reserve a band above the dock so the pill never sits on a scoring control. */
 html.tt-gt-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-gt-pad, 60px)) !important; }
+/* Feedback chip and the timer share the band above the dock; keep both reserved heights. */
+html.tt-fb-on.tt-gt-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-gt-pad, 60px) + var(--tt-fb-pad)) !important; }
 html.tt-gt-on #view-active.view.active {
   box-sizing: border-box !important;
   max-height: var(--tt-gt-view-max, none) !important;
@@ -16771,6 +16843,7 @@ html.tt-gt-on #view-active.view.active {
   -webkit-overflow-scrolling: touch;
   padding-bottom: 12px !important;
 }
+html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + var(--tt-fb-pad)) !important; }
 
 .tt-gt-log {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -16797,7 +16870,7 @@ html.tt-gt-on #view-active.view.active {
 </style>
 </head>
 <body>
-<!-- Build: v49-game-timer-2026-12-21 -->
+<!-- Build: v51-restore-backgrounds-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -16916,7 +16989,7 @@ html.tt-gt-on #view-active.view.active {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v49-game-timer-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v51-restore-backgrounds-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18545,11 +18618,11 @@ html.tt-gt-on #view-active.view.active {
         <div class="ttr-ticket-actions">
           <button type="button" class="ttr-ticket-btn is-ok" id="ttr-ticket-plus">
             <span class="ttr-ticket-mark" aria-hidden="true">+</span>
-            <span>+ Completed</span>
+            <span>Completed</span>
           </button>
           <button type="button" class="ttr-ticket-btn is-fail" id="ttr-ticket-minus">
             <span class="ttr-ticket-mark" aria-hidden="true">-</span>
-            <span>- Failed</span>
+            <span>Failed</span>
           </button>
         </div>
       </section>
@@ -34777,6 +34850,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     if (v === 'home') v = 'new';
     if (!byId('view-' + v)) v = 'new';
+    if (v !== currentView) v21ClearSetupAlerts(v === 'new' ? selectedGame : null);
     if (v === 'new' && !v21HoldStep) v21Step = 'choose';
     // v21: leaving a game for Home / Play never traps you in it: the game auto-pauses into In Progress
     if (v === 'new' && currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
@@ -34906,14 +34980,57 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (art) { const src = g.img || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
+  function v21ClearSetupAlerts(nextGame) {
+    const dlg = byId('tt-dlg');
+    if (dlg && !dlg.hidden) {
+      const cancel = dlg.querySelector('[data-act="cancel"]');
+      if (cancel) cancel.click();
+      else { dlg.hidden = true; document.documentElement.classList.remove('tt-dlg-open'); }
+    }
+    const ae = global.AeonsEndUI;
+    if (ae && typeof ae.resetSetup === 'function' && nextGame !== 'aeonsend') ae.resetSetup();
+    const alertEl = byId('v21-setup-alert');
+    if (alertEl) { alertEl.hidden = true; alertEl.textContent = ''; }
+  }
+  function v21SetupAlertText() {
+    const chosen = setupParticipants(), g = gameById(selectedGame);
+    const gMax = g.maxPlayers, gMin = g.id === '7wonders' ? g.minPlayers : 0;
+    if (gMin && chosen.length && chosen.length < gMin) return `${g.name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`;
+    if (gMax && chosen.length > gMax) return `${g.name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`;
+    return '';
+  }
+  function v21RenderSetupAlert() {
+    let el = byId('v21-setup-alert');
+    const host = byId('setup-players-section') || byId('setup-screen');
+    if (!el && host) {
+      el = document.createElement('p');
+      el.id = 'v21-setup-alert';
+      el.className = 'v21-setup-alert';
+      el.setAttribute('role', 'alert');
+      host.appendChild(el);
+    }
+    if (!el) return;
+    const msg = v21Step === 'setup' ? v21SetupAlertText() : '';
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
     const ver = v21ShortVersion(selectedVersion || g.versions[0]);
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    v21RenderSetupAlert();
+    v21FitSetupSpacer();
+  }
+  function v21FitSetupSpacer() {
+    const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
+    if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
+    const ctaH = Math.ceil(cta.getBoundingClientRect().height);
+    spacer.style.height = (ctaH > 76 ? ctaH + 16 : 76) + 'px';
   }
   function v21BackToGames() {
+    v21ClearSetupAlerts(null);
     v21Step = 'choose'; v25Fx(() => { renderNew(); window.scrollTo(0, 0); });
     const card = document.querySelector(`#game-grid .game-card[data-game="${selectedGame}"]`);
     if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
@@ -34938,6 +35055,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // v21: tapping a tile selects it AND jumps straight to Guided Setup
   function selectGame(id) {
     if (gameById(id).id !== id) return;
+    v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup';
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
@@ -54043,6 +54161,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const open = !m.hidden;
       if (open && !was) onLogOpen();
       was = open;
+      sync();
     }).observe(m, { attributes: true, attributeFilter: ['hidden', 'class'] });
   }
 
@@ -54077,6 +54196,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     patchHistoryDetail();
     const shell = byId('app-shell');
     if (shell) new MutationObserver(sync).observe(shell, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    let sheetWas = sheetOpen();
+    new MutationObserver(() => {
+      const open = sheetOpen();
+      if (open === sheetWas) return;
+      sheetWas = open;
+      sync();
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     doc.addEventListener('click', () => { global.setTimeout(sync, 0); }, true);
     global.addEventListener('resize', place);
     global.addEventListener('pageshow', sync);
