@@ -59,7 +59,7 @@
     }
     function reactors(db, x, gid, rx) {
       return db.reactions.filter((r) => r.game_id === gid && r.reaction === rx).sort((a, b) => (a.created_at < b.created_at ? 1 : -1)).slice(0, 3)
-        .map((r) => ({ user_id: r.user_id, display_name: x.name(r.user_id) || 'Player' }));
+        .map((r) => ({ user_id: r.user_id, display_name: x.name(r.user_id) || 'Player', created_at: r.created_at || null }));
     }
     function cItem(x, c, rec) {
       return { id: c.id, game_id: c.game_id, user_id: c.user_id, display_name: x.name(c.user_id) || 'Player', body: c.body, created_at: c.created_at, is_mine: c.user_id === x.u, can_delete: c.user_id === x.u || rec === x.u };

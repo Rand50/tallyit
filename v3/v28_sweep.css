@@ -32,7 +32,7 @@ body button svg[fill="none"], body button svg[fill="none"] *, body [role="button
 .tt-icon-btn svg { width: 20px; height: 20px; }
 
 /* ===== UI-003 / QA-003: header icon buttons 44, menu rows 44 ===== */
-#btn-fullscreen-toggle, #btn-header-menu, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
+#btn-fullscreen-toggle, #btn-header-menu, #btn-activity, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
 #v20-header-menu button, .v20-hmenu-item { min-height: 44px !important; }
 
 /* ===== UI-010: one 44px close / back on every sheet ===== */

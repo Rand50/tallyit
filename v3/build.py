@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v56-player-stats-2026-12-21'
+BUILD = 'v57-rematch-activity-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1089,4 +1089,21 @@ if 'id="player-stats-css"' not in html:
 assert html.count('id="player-stats"') == 1 and html.count('id="player-stats-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('player stats ok', len(html))
+# ---- v57 one-tap Rematch + lightweight Activity Inbox. No SQL. ----
+_rm_js = (V/'rematch.js').read_text(); assert 'global.TallyItRematch' in _rm_js
+_ai_css = (V/'activity_inbox.css').read_text()
+_ai_js = (V/'activity_inbox.js').read_text(); assert 'global.TallyItActivityInbox' in _ai_js
+for _n, _t in [('rematch', _rm_js), ('activity css', _ai_css), ('activity js', _ai_js)]:
+    assert not _emoji.search(_t), 'emoji in v57 ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _ai_css, flags=re.S)): raise SystemExit('activity_inbox.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="activity-inbox-css"' not in html:
+    _ai_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ai_css)
+    _ai_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ai_css_out)
+    html = html.replace('</head>', '<style id="activity-inbox-css">\n' + _ai_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="rematch">\n' + _rm_js + '\n</script>\n<script id="activity-inbox">\n' + _ai_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="rematch"') == 1 and html.count('id="activity-inbox"') == 1 and html.count('id="activity-inbox-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v57 rematch activity ok', len(html))
 

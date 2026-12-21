@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v56-player-stats-2026-12-21">
+<meta name="score-tracker-build" content="v57-rematch-activity-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -15482,7 +15482,7 @@ body button svg[fill="none"], body button svg[fill="none"] *, body [role="button
 .tt-icon-btn svg { width: 20px; height: 20px; }
 
 /* ===== UI-003 / QA-003: header icon buttons 44, menu rows 44 ===== */
-#btn-fullscreen-toggle, #btn-header-menu, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
+#btn-fullscreen-toggle, #btn-header-menu, #btn-activity, #btn-admin-back, #btn-admin-refresh { width: 44px !important; height: 44px !important; }
 #v20-header-menu button, .v20-hmenu-item { min-height: 44px !important; }
 
 /* ===== UI-010: one 44px close / back on every sheet ===== */
@@ -17435,9 +17435,175 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 }
 
 </style>
+<style id="activity-inbox-css">
+/* TallyIt v57 - Activity Inbox. Neutral chrome: 44px taps, 12/16 radius, type 12/14/16/18,
+   1.75px stroke icons, solid surfaces, no blur, no emoji. */
+
+#btn-activity {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid var(--v20-border-hi, rgba(255,255,255,.16));
+  background: #14161b;
+  color: var(--v20-muted, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+#btn-activity svg { width: 20px; height: 20px; display: block; }
+#btn-activity:hover, #btn-activity:active, #btn-activity[aria-expanded="true"] {
+  color: var(--v20-brass, #d4a853);
+  border-color: var(--v20-brass-border, rgba(212,168,83,.45));
+  background: var(--v20-brass-soft, rgba(212,168,83,.12));
+}
+#btn-activity .tt-act-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4f1ea;
+  box-shadow: 0 0 0 2px #14161b;
+}
+#btn-activity .tt-act-dot[hidden] { display: none !important; }
+
+#tt-act-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 460;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: rgba(8, 9, 11, 0.72);
+  color: #f4f1ea;
+  font-family: var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+}
+#tt-act-sheet[hidden] { display: none !important; }
+
+.tt-act-panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background: #0c0d10;
+  min-width: 0;
+}
+.tt-act-bar {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: calc(var(--tt-sat-c, 0px) + 12px) 12px 10px;
+  background: #0c0d10;
+  border-bottom: 1px solid rgba(255,255,255,.10);
+}
+.tt-act-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.tt-act-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  background: #14161b;
+  color: #f4f1ea;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.tt-act-close svg { width: 20px; height: 20px; }
+.tt-act-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 12px calc(20px + var(--tt-sab, 0px));
+}
+.tt-act-empty, .tt-act-status {
+  margin: 24px 4px;
+  font-size: 16px;
+  line-height: 1.4;
+  color: #c4c0b6;
+}
+.tt-act-list { list-style: none; margin: 0; padding: 0; }
+.tt-act-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tt-act-item:hover, .tt-act-item:active { background: #14161b; }
+.tt-act-ic {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: #14161b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #f4f1ea;
+}
+.tt-act-ic svg { width: 20px; height: 20px; }
+.tt-act-copy { flex: 1 1 auto; min-width: 0; padding-top: 2px; }
+.tt-act-line { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.tt-act-meta { margin: 4px 0 0; font-size: 12px; font-weight: 400; line-height: 1.35; color: #c4c0b6; }
+.tt-act-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  margin-left: 6px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.16);
+  font-size: 12px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+@media (min-width: 700px) {
+  #tt-act-sheet { align-items: center; padding: 24px; }
+  .tt-act-panel {
+    width: min(560px, 100%);
+    height: min(720px, calc(100vh - 48px));
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,.12);
+    overflow: hidden;
+  }
+  .tt-act-bar { padding-top: 12px; }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v56-player-stats-2026-12-21 -->
+<!-- Build: v57-rematch-activity-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -17561,7 +17727,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v56-player-stats-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v57-rematch-activity-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -35111,6 +35277,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   let players = [], history = [], pendingSync = false, syncInFlight = false;
   let currentGame = null, currentView = 'new';
   let selectedGame = 'flip7', selectedVersion = null;
+  let rematchRoster = null; // v57: exact player order for a rematch start
   // v23 Hearts / Oh Hell ledgers
   const HTL = () => global.TallyItHearts || null;
   const OHL = () => global.TallyItOhHell || null;
@@ -35688,13 +35855,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function selectGame(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup';
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null;
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null;
+    selectedGame = id; selectedVersion = null; rematchRoster = null;
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -35834,6 +36001,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     scoringPlayer = null; padMode = 'simple'; f7 = null;
     currentGame.v20Recorded = true;
     if (SESS()) SESS().createSession(currentGame);
+    rematchRoster = null;
     persistActive();
     if (V20() && V20().onGameStarted) { try { V20().onGameStarted(currentGame); } catch (_) {} }
     showView('active');
@@ -38808,6 +38976,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return set;
   }
   function setupParticipants() {
+    if (rematchRoster && rematchRoster.length) {
+      return rematchRoster.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      });
+    }
     const out = [], seen = new Set();
     const push = (pt) => { const k = lc(pt.name); if (!k || seen.has(k)) return; seen.add(k); out.push(pt); };
     if (selfPlayer && selfIncluded) push({ name: selfPlayer.name, userId: selfPlayer.userId, isSelf: true });
@@ -38883,6 +39059,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function clearSetupGroup() { setupGroup = null; renderSetupPlayers(); }
   function startGameWithGroup(groupId) { if (applyGroupPreset(groupId)) v21OpenSetup(); }
+  // v57: preload Setup from a finished game so Rematch keeps type, version, and linked seats in order.
+  function applyRematchSetup(spec) {
+    if (!spec || !spec.type) return false;
+    const g = gameById(spec.type);
+    if (!g || g.id !== spec.type) return false;
+    const uid = currentUser ? String(currentUser.id) : null;
+    const roster = (Array.isArray(spec.players) ? spec.players : []).map((p) => {
+      const name = String((p && (p.name || p.display_name)) || '').trim();
+      const userId = (p && (p.userId || p.user_id)) || null;
+      const isSelf = !!(p && p.isSelf) || !!(uid && userId && String(userId) === uid);
+      return name ? { name, userId, isSelf } : null;
+    }).filter(Boolean);
+    if (!roster.length) return false;
+    rematchRoster = roster;
+    selectedGame = g.id;
+    selectedVersion = spec.version && g.versions.includes(spec.version) ? spec.version : (spec.version || g.versions[0]);
+    setupGroup = null;
+    const selfSeat = roster.find((p) => p.isSelf);
+    selfIncluded = !!selfSeat;
+    setupFriends = roster.filter((p) => p.userId && !p.isSelf).map((p) => ({ name: p.name, userId: p.userId }));
+    const guests = roster.filter((p) => !p.userId).map((p) => p.name);
+    guests.forEach((n) => { if (!players.some((x) => lc(x) === lc(n))) players.push(n); });
+    const keep = new Set(guests.map(lc));
+    players.forEach((p) => { if (keep.has(lc(p))) deselected.delete(p); else deselected.add(p); });
+    v21Step = 'setup';
+    const wantVersion = selectedVersion;
+    v21OpenSetup();
+    if (wantVersion && g.versions.includes(wantVersion)) selectedVersion = wantVersion;
+    const sel = byId('version-select');
+    if (sel && selectedVersion) sel.value = selectedVersion;
+    renderSetupPlayers();
+    return true;
+  }
 
   // ----- Friends & Groups view -----
   function socMsg(id, text, tone) { const el = byId(id); if (el) { el.textContent = text || ''; el.dataset.tone = tone || ''; } }
@@ -39453,11 +39662,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
-    startGameWithGroup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
+    startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 
@@ -56772,6 +56981,753 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
   else boot();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="rematch">
+/* TallyIt v57 - one-tap Rematch from History detail. window.TallyItRematch
+   Builds a fresh start payload from a finished game: same type, version/mode,
+   and players in order with linked user_ids. Scores, timer, dice stats, and
+   any generated Catan board are never copied. Aeon's End stays on Setup
+   because each mage and the nemesis still have to be picked. */
+(function (global) {
+  'use strict';
+
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'other'];
+  const NAMES = {
+    catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
+    '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
+    aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+  };
+
+  function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+  function gameType(rec) {
+    const t = String((rec && (rec.type || rec.game_type || rec.game_key || rec.gameKey)) || '').trim();
+    if (t === 'custom') return 'other';
+    return t;
+  }
+  function isPlayable(rec) { return PLAYABLE.indexOf(gameType(rec)) >= 0; }
+  function gameName(type) { return NAMES[type] || 'Game'; }
+  function uidOf(p) { return (p && (p.userId || p.user_id)) || null; }
+  function nameOf(p) {
+    if (p == null) return '';
+    if (typeof p === 'string') return String(p).trim();
+    return String(p.name || p.display_name || p.displayName || '').trim();
+  }
+  function seatOf(p, selfId) {
+    const name = nameOf(p);
+    if (!name) return null;
+    const userId = typeof p === 'object' ? uidOf(p) : null;
+    const isSelf = !!(p && p.isSelf) || !!(selfId && userId && String(userId) === String(selfId));
+    const o = { name: name, userId: userId, user_id: userId };
+    if (isSelf) o.isSelf = true;
+    if (p && (p.handle || p.friendCode || p.friend_code)) o.handle = p.handle || p.friendCode || p.friend_code;
+    if (p && (p.avatar || p.avatar_url)) o.avatar = p.avatar || p.avatar_url;
+    if (p && (p.displayName || p.display_name)) o.displayName = p.displayName || p.display_name;
+    return o;
+  }
+  function seatsFromRecord(rec, selfId) {
+    const raw = (rec && (rec.players || rec.participants || rec.game_participants)) || [];
+    const out = [];
+    (Array.isArray(raw) ? raw : []).forEach((p) => {
+      if (p && typeof p === 'object') {
+        const team = p.partners || p.members;
+        if (Array.isArray(team) && team.length) {
+          team.forEach((m) => { const s = seatOf(m, selfId); if (s) out.push(s); });
+          return;
+        }
+      }
+      const s = seatOf(p, selfId);
+      if (s) out.push(s);
+    });
+    return out;
+  }
+  function versionOf(rec) {
+    if (!rec) return '';
+    const v = rec.version || (rec.payload && rec.payload.version) || rec.v22VariationName || '';
+    return String(v || '').trim();
+  }
+  function nertzModeOf(rec) {
+    if (!rec) return 'solo';
+    if (rec.nertzMode === 'teams' || rec.nertz_mode === 'teams') return 'teams';
+    const players = rec.players || [];
+    if (players.some((p) => p && (p.isTeam || (Array.isArray(p.partners) && p.partners.length) || (Array.isArray(p.members) && p.members.length)))) return 'teams';
+    return 'solo';
+  }
+  function nertzTeamsOf(rec, selfId) {
+    if (nertzModeOf(rec) !== 'teams') return null;
+    return (rec.players || []).map((t) => {
+      const members = (t && (t.partners || t.members)) || [];
+      return {
+        name: nameOf(t) || 'Team',
+        partners: members.map((m) => seatOf(m, selfId)).filter(Boolean)
+      };
+    }).filter((t) => t.partners.length);
+  }
+  function needsSetup(type) { return type === 'aeonsend'; }
+
+  function buildPayload(rec, opts) {
+    opts = opts || {};
+    const type = gameType(rec);
+    if (!isPlayable(rec)) return { ok: false, error: 'unsupported' };
+    const selfId = opts.selfId || null;
+    const players = seatsFromRecord(rec, selfId);
+    if (!players.length) return { ok: false, error: 'no_players' };
+    const version = versionOf(rec);
+    const payload = {
+      ok: true,
+      type: type,
+      gameName: gameName(type),
+      version: version,
+      players: players,
+      nertzMode: type === 'nertz' ? nertzModeOf(rec) : null,
+      nertzTeams: type === 'nertz' ? nertzTeamsOf(rec, selfId) : null,
+      needsSetup: needsSetup(type),
+      houseRules: rec.houseRules ? clone(rec.houseRules) : null,
+      v22VariationKey: rec.v22VariationKey || null,
+      v22VariationName: rec.v22VariationName || null,
+      lowWins: typeof rec.lowWins === 'boolean' ? rec.lowWins : null,
+      target: rec.target != null ? rec.target : (rec.payload && rec.payload.target) || null
+    };
+    return payload;
+  }
+
+  // Fresh session shape used by tests: never copies scores, rounds, timer, dice, or board.
+  function freshSession(payload, nowIso) {
+    const p = payload && payload.ok ? payload : payload;
+    if (!p || !p.type) return null;
+    const startTime = nowIso || new Date().toISOString();
+    return {
+      type: p.type,
+      version: p.version || null,
+      startTime: startTime,
+      endTime: null,
+      winner: null,
+      players: (p.players || []).map((pt) => {
+        const row = { name: pt.name, score: 0 };
+        if (pt.userId || pt.user_id) row.userId = pt.userId || pt.user_id;
+        if (pt.isSelf) row.isSelf = true;
+        return row;
+      }),
+      rounds: [],
+      duration_seconds: 0,
+      meta: {},
+      diceStats: null,
+      catanBoard: null
+    };
+  }
+
+  const PURE = {
+    PLAYABLE, NAMES, gameType, isPlayable, gameName, seatsFromRecord, versionOf,
+    nertzModeOf, nertzTeamsOf, needsSetup, buildPayload, freshSession
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const STYLE_ID = 'tt-rematch-css';
+  const CSS = [
+    '.tt-rematch-wrap{margin:14px 0 4px}',
+    '#v26-hist-sheet .tt-rematch-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;padding:0 16px;',
+    'border-radius:12px;border:1px solid var(--v26-accent,#f4f1ea);background:var(--v26-accent,#f4f1ea);color:var(--v26-accent-ink,#0c0d10);font-family:inherit;font-size:16px;font-weight:700;line-height:1;cursor:pointer}',
+    '.tt-rematch-btn:active{transform:translateY(1px)}',
+    '.tt-rematch-btn svg{width:20px;height:20px;flex:none}',
+    '#v26-hist-sheet[data-mode="edit"] .tt-rematch-wrap,#v26-hist-sheet[data-mode="review"] .tt-rematch-wrap{display:none}'
+  ].join('');
+
+  function ensureCss() {
+    if (doc.getElementById(STYLE_ID)) return;
+    const s = doc.createElement('style');
+    s.id = STYLE_ID;
+    s.textContent = CSS;
+    doc.head.appendChild(s);
+  }
+
+  function selfId() {
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      const u = E && E.user && E.user();
+      return u && (u.id || u.user_id) || null;
+    } catch (_) { return null; }
+  }
+
+  function currentRecord() {
+    try {
+      const H = global.TallyItV26History;
+      const st = H && H._state && H._state();
+      if (st && st.data && st.data.ok && st.data.record) return st.data.record;
+    } catch (_) {}
+    return null;
+  }
+
+  function btnHtml() {
+    return '<div class="tt-rematch-wrap"><button type="button" class="tt-rematch-btn" data-tt-rematch="1" aria-label="Rematch">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/></svg><span>Rematch</span></button></div>';
+  }
+
+  function decorate(root) {
+    const host = root || doc.getElementById('v26-hist-sheet');
+    if (!host || host.hidden) return;
+    if (host.getAttribute('data-mode') && host.getAttribute('data-mode') !== 'view') return;
+    if (host.querySelector('[data-tt-rematch]')) return;
+    const rec = currentRecord();
+    if (!rec || !isPlayable(rec)) return;
+    const payload = buildPayload(rec, { selfId: selfId() });
+    if (!payload.ok) return;
+    const head = host.querySelector('.v26-hist-head');
+    if (!head || !head.parentNode) return;
+    head.insertAdjacentHTML('afterend', btnHtml());
+  }
+
+  function closeHistory() {
+    try { if (global.TallyItV26History && TallyItV26History.close) TallyItV26History.close(); } catch (_) {}
+  }
+
+  function restoreNertzTeams(payload) {
+    if (!payload || payload.type !== 'nertz' || payload.nertzMode !== 'teams') return;
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      const N = global.NertzLogic;
+      if (!g || !N || typeof N.nzSetMode !== 'function') return;
+      N.nzSetMode(g, 'teams', { groupMembers: g.nzRoster || payload.players });
+      if (payload.nertzTeams && payload.nertzTeams.length && Array.isArray(g.players)) {
+        payload.nertzTeams.forEach((team, i) => {
+          if (!g.players[i] || !team.partners) return;
+          g.players[i].partners = team.partners.map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+          if (team.name) g.players[i].name = team.name;
+        });
+      }
+      if (ScoreTracker.persistActive) ScoreTracker.persistActive();
+      if (typeof global.renderNertz === 'function') global.renderNertz();
+    } catch (_) {}
+  }
+
+  function freshCatanBoard(payload) {
+    if (!payload || payload.type !== 'catan') return;
+    try {
+      const Board = global.TallyItCatanBoard;
+      const Logged = global.TallyItCatanLogged;
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      if (!Board || typeof Board.generateBoard !== 'function' || !g) return;
+      const size = /5-6|56/.test(String(payload.version || g.version || '')) ? '56' : '34';
+      const board = Board.generateBoard({ size: size, mode: 'balanced' });
+      if (Logged && typeof Logged.attachToGame === 'function') Logged.attachToGame(g, board);
+      else {
+        g.meta = Object.assign({}, g.meta || {}, { catanBoard: board });
+      }
+      if (g.meta) { delete g.meta.diceStats; }
+      if (ScoreTracker.persistActive) ScoreTracker.persistActive();
+    } catch (_) {}
+  }
+
+  function clearCarriedStats() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      const g = st && st.currentGame;
+      if (!g) return;
+      (g.players || []).forEach((p) => { if (p) p.score = 0; });
+      g.rounds = [];
+      g.winner = null;
+      g.endTime = null;
+      g.duration_seconds = 0;
+      if (g.meta) {
+        delete g.meta.diceStats;
+        delete g.meta.duration_seconds;
+      }
+      if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
+        try { TallyItGameTimer.clearSession(g.sessionId || g.id); } catch (_) {}
+      }
+      if (typeof global.resetDiceRolls === 'function') {
+        try { global.resetDiceRolls(); } catch (_) {}
+      }
+    } catch (_) {}
+  }
+
+  function start(rec) {
+    const payload = buildPayload(rec || currentRecord(), { selfId: selfId() });
+    if (!payload.ok) return payload;
+    closeHistory();
+    const apply = (global.ScoreTracker && ScoreTracker.applyRematchSetup) || global.applyRematchSetup;
+    if (typeof apply !== 'function') return { ok: false, error: 'unavailable' };
+    const applied = apply({ type: payload.type, version: payload.version, players: payload.players });
+    if (!applied) return { ok: false, error: 'setup_failed' };
+    if (payload.needsSetup) return { ok: true, started: false, payload: payload };
+    let game = null;
+    try { game = typeof global.startGame === 'function' ? global.startGame() : null; } catch (_) { game = null; }
+    if (!game) return { ok: true, started: false, payload: payload };
+    clearCarriedStats();
+    restoreNertzTeams(payload);
+    freshCatanBoard(payload);
+    try { if (global.ScoreTracker && ScoreTracker.persistActive) ScoreTracker.persistActive(); } catch (_) {}
+    return { ok: true, started: true, payload: payload, game: game };
+  }
+
+  function onClick(e) {
+    const btn = e.target && e.target.closest && e.target.closest('[data-tt-rematch]');
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+    start(currentRecord());
+  }
+
+  function init() {
+    ensureCss();
+    doc.addEventListener('click', onClick, true);
+    const kick = () => { try { decorate(); } catch (_) {} };
+    if (global.MutationObserver) {
+      const obs = new MutationObserver(kick);
+      obs.observe(doc.body, { childList: true, subtree: true });
+    }
+    kick();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+
+  global.TallyItRematch = {
+    buildPayload, freshSession, start, decorate, isPlayable, PLAYABLE, pure: PURE
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="activity-inbox">
+/* TallyIt v57 - lightweight Activity Inbox. window.TallyItActivityInbox
+   Reads existing signed-in endpoints/tables: list_feed_games, list_feed_interactions,
+   list_game_comments, games / game_participants, game_reactions, game_comments, profiles.
+   No SQL migration. Unauthenticated or offline: empty list, no console errors. */
+(function (global) {
+  'use strict';
+
+  const SEEN_KEY = 'tally_activity_seen_at';
+  const GAME_NAMES = {
+    catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
+    '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
+    aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom', custom: 'Custom'
+  };
+  const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
+
+  function gameName(type) { return GAME_NAMES[String(type || '')] || 'game'; }
+  function reactionLabel(k) { return RX_LABEL[k] || ''; }
+  function ts(iso) { const n = Date.parse(iso || ''); return Number.isFinite(n) ? n : 0; }
+
+  function activityWhen(iso, now) {
+    const d = new Date(iso); if (!iso || isNaN(d.getTime())) return '';
+    const n = new Date(now == null ? Date.now() : now), diff = n.getTime() - d.getTime();
+    const dayStart = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+    const days = Math.round((dayStart(n) - dayStart(d)) / 864e5);
+    if (days <= 0) {
+      if (diff < 60e3) return 'just now';
+      if (diff < 3600e3) return Math.floor(diff / 60e3) + 'm ago';
+      return Math.floor(diff / 3600e3) + 'h ago';
+    }
+    if (days === 1) return 'Yesterday';
+    if (days < 7) return ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d.getDay()];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return months[d.getMonth()] + ' ' + d.getDate();
+  }
+
+  function itemKey(it) {
+    if (!it) return '';
+    if (it.kind === 'reaction') return 'rx:' + it.gameId + ':' + it.actorId + ':' + it.reaction;
+    if (it.kind === 'comment') return 'c:' + (it.commentId || (it.gameId + ':' + it.actorId + ':' + it.at));
+    if (it.kind === 'logged') return 'g:' + it.gameId;
+    return String(it.id || '');
+  }
+
+  function dedupe(items) {
+    const seen = new Set(), out = [];
+    (items || []).forEach((it) => {
+      const k = itemKey(it);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      out.push(it);
+    });
+    return out;
+  }
+
+  function sortRecent(items) {
+    return (items || []).slice().sort((a, b) => ts(b.at) - ts(a.at) || String(itemKey(a)).localeCompare(String(itemKey(b))));
+  }
+
+  function lineFor(it) {
+    if (!it) return '';
+    const who = it.actorName || 'A friend';
+    const game = gameName(it.gameType);
+    if (it.kind === 'reaction') return who + ' reacted ' + (reactionLabel(it.reaction) || 'to') + ' on your ' + game + ' game';
+    if (it.kind === 'comment') {
+      const body = String(it.body || '').trim();
+      return who + ' commented on your ' + game + ' game' + (body ? ': \'' + body + '\'' : '');
+    }
+    if (it.kind === 'logged') return who + ' logged ' + game + ' with you';
+    return '';
+  }
+
+  function hasUnread(items, seenAt) {
+    const cut = ts(seenAt);
+    return (items || []).some((it) => ts(it.at) > cut);
+  }
+
+  function aggregate(input, opts) {
+    opts = opts || {};
+    const selfId = opts.selfId ? String(opts.selfId) : '';
+    const now = opts.now;
+    const games = Array.isArray(input && input.games) ? input.games : [];
+    const reactions = Array.isArray(input && input.reactions) ? input.reactions : [];
+    const comments = Array.isArray(input && input.comments) ? input.comments : [];
+    const byId = {};
+    games.forEach((g) => { if (g && (g.game_id || g.id)) byId[String(g.game_id || g.id)] = g; });
+
+    const items = [];
+    reactions.forEach((r) => {
+      if (!r) return;
+      const gid = String(r.game_id || r.gameId || '');
+      const actor = String(r.user_id || r.userId || '');
+      if (!gid || !actor || (selfId && actor === selfId)) return;
+      const g = byId[gid] || {};
+      const mine = g.is_mine === true || g.created_by === selfId || g.createdBy === selfId;
+      if (!mine && opts.requireMine !== false) return;
+      items.push({
+        kind: 'reaction',
+        gameId: gid,
+        gameType: g.game_type || g.type || r.game_type,
+        actorId: actor,
+        actorName: r.display_name || r.actorName || 'A friend',
+        reaction: r.reaction,
+        at: r.created_at || r.at || g.posted_at || g.ended_at || '',
+        openId: gid
+      });
+    });
+    comments.forEach((c) => {
+      if (!c) return;
+      const gid = String(c.game_id || c.gameId || '');
+      const actor = String(c.user_id || c.userId || '');
+      if (!gid || (selfId && actor === selfId) || c.is_mine) return;
+      const g = byId[gid] || {};
+      const mine = g.is_mine === true || g.created_by === selfId || g.createdBy === selfId;
+      if (!mine && opts.requireMine !== false) return;
+      items.push({
+        kind: 'comment',
+        gameId: gid,
+        commentId: c.id || c.commentId || '',
+        gameType: g.game_type || g.type || c.game_type,
+        actorId: actor,
+        actorName: c.display_name || c.actorName || 'A friend',
+        body: c.body || '',
+        at: c.created_at || c.at || '',
+        openId: gid
+      });
+    });
+    games.forEach((g) => {
+      if (!g) return;
+      const gid = String(g.game_id || g.id || '');
+      if (!gid) return;
+      const mine = g.is_mine === true;
+      const played = g.i_played === true || g.iPlayed === true;
+      if (mine || !played) return;
+      items.push({
+        kind: 'logged',
+        gameId: gid,
+        gameType: g.game_type || g.type,
+        actorId: g.recorder_id || g.created_by || '',
+        actorName: g.recorder_name || g.createdByName || 'A friend',
+        at: g.posted_at || g.ended_at || g.at || '',
+        openId: gid
+      });
+    });
+    const list = sortRecent(dedupe(items)).map((it) => {
+      it.line = lineFor(it);
+      it.when = activityWhen(it.at, now);
+      return it;
+    });
+    return list;
+  }
+
+  const PURE = { SEEN_KEY, gameName, reactionLabel, activityWhen, itemKey, dedupe, sortRecent, lineFor, hasUnread, aggregate };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const S = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
+  const IC = {
+    bell: '<path d="M6 9a6 6 0 1 1 12 0c0 7 3 7 3 7H3s3 0 3-7"/><path d="M10 19a2 2 0 0 0 4 0"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    like: '<path d="M7 11v9H4v-9h3zm0 0l3.2-6.2A2 2 0 0 1 12 4h.2A1.8 1.8 0 0 1 14 5.8V9h4.2a2 2 0 0 1 2 2.3l-.8 6A2 2 0 0 1 17.4 19H7"/>',
+    gg: '<path d="M10.2 8.2A4 4 0 1 0 10.2 16H12v-3.2H9.6"/><path d="M18.4 8.2A4 4 0 1 0 18.4 16H20.2v-3.2h-2.4"/>',
+    trophy: '<path d="M8 4h8v4a4 4 0 0 1-8 0V4z"/><path d="M8 6H5.5A2.5 2.5 0 0 0 8 9.5"/><path d="M16 6h2.5A2.5 2.5 0 0 1 16 9.5"/><path d="M12 12v3"/><path d="M9 19h6"/><path d="M10 15h4v4h-4z"/>',
+    fire: '<path d="M12 21c3.6 0 6-2.4 6-5.6 0-3.4-2.6-5.2-3.4-8.4-.2 2.2-1.4 3.4-2.6 4.2C11.2 8.4 10 6.2 10 4c-3.2 2.6-5 5.6-5 9.2C5 17.8 8 21 12 21z"/>',
+    laugh: '<circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01"/><path d="M8 14.2c1.2 1.6 2.6 2.3 4 2.3s2.8-.7 4-2.3"/>',
+    comment: '<path d="M5 6h14v9H9l-4 3V6z"/>',
+    logged: '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M8 9h8M8 13h5"/>'
+  };
+
+  let items = [];
+  let loading = false;
+  let sheet = null;
+  let btn = null;
+
+  function user() {
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      return (E && E.user && E.user()) || null;
+    } catch (_) { return null; }
+  }
+  function client() { return global.sb || null; }
+  function online() { return global.navigator ? global.navigator.onLine !== false : true; }
+  function seenAt() { try { return global.localStorage.getItem(SEEN_KEY) || ''; } catch (_) { return ''; } }
+  function markSeen() { try { global.localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch (_) {} paintDot(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  function paintDot() {
+    if (!btn) return;
+    const dot = btn.querySelector('.tt-act-dot');
+    if (!dot) return;
+    const on = hasUnread(items, seenAt());
+    dot.hidden = !on;
+    btn.setAttribute('aria-label', on ? 'Activity, unread' : 'Activity');
+  }
+
+  function ensureButton() {
+    const actions = doc.querySelector('.app-header-actions');
+    if (!actions) return null;
+    btn = doc.getElementById('btn-activity');
+    if (btn) return btn;
+    btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-activity';
+    btn.setAttribute('aria-label', 'Activity');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<svg ' + S + '>' + IC.bell + '</svg><span class="tt-act-dot" hidden></span>';
+    const menu = actions.querySelector('.v20-hmenu-wrap');
+    if (menu) actions.insertBefore(btn, menu);
+    else actions.appendChild(btn);
+    btn.addEventListener('click', (e) => { e.preventDefault(); open(); });
+    return btn;
+  }
+
+  function ensureSheet() {
+    sheet = doc.getElementById('tt-act-sheet');
+    if (sheet) return sheet;
+    sheet = doc.createElement('div');
+    sheet.id = 'tt-act-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-labelledby', 'tt-act-title');
+    sheet.innerHTML = '<div class="tt-act-panel"><div class="tt-act-bar">' +
+      '<h2 id="tt-act-title" class="tt-act-title">Activity</h2>' +
+      '<button type="button" class="tt-act-close" data-tt-act="close" aria-label="Close activity"><svg ' + S + '>' + IC.close + '</svg></button>' +
+      '</div><div class="tt-act-body" id="tt-act-body"></div></div>';
+    doc.body.appendChild(sheet);
+    sheet.addEventListener('click', onSheetClick);
+    sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    return sheet;
+  }
+
+  function iconFor(it) {
+    if (it.kind === 'reaction') return IC[it.reaction] || IC.trophy;
+    if (it.kind === 'comment') return IC.comment;
+    return IC.logged;
+  }
+
+  function renderBody() {
+    const body = doc.getElementById('tt-act-body');
+    if (!body) return;
+    if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
+    if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">No recent activity yet</p>'; return; }
+    body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
+      return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
+        '<span class="tt-act-ic"><svg ' + S + '>' + iconFor(it) + '</svg></span>' +
+        '<span class="tt-act-copy"><p class="tt-act-line">' + esc(it.line) + '</p>' +
+        '<p class="tt-act-meta">' + esc(it.when || '') + '</p></span></button></li>';
+    }).join('') + '</ul>';
+  }
+
+  async function rpc(fn, args) {
+    const c = client();
+    if (!c || typeof c.rpc !== 'function') return { data: null, error: { message: 'offline' } };
+    try { return await c.rpc(fn, args || {}); } catch (e) { return { data: null, error: { message: (e && e.message) || 'offline' } }; }
+  }
+
+  async function trySelect(table, build) {
+    const c = client();
+    if (!c || typeof c.from !== 'function') return null;
+    try {
+      const q = build(c.from(table));
+      const res = await q;
+      if (!res || res.error) return null;
+      return Array.isArray(res.data) ? res.data : null;
+    } catch (_) { return null; }
+  }
+
+  async function load() {
+    const u = user();
+    if (!u || !online()) { items = []; paintDot(); return items; }
+    loading = true;
+    if (sheet && !sheet.hidden) renderBody();
+    const selfId = String(u.id || '');
+    let games = [];
+    try {
+      const feed = await rpc('list_feed_games', { p_limit: 50 });
+      if (feed && feed.data && feed.data.ok && Array.isArray(feed.data.games)) games = feed.data.games;
+    } catch (_) { games = []; }
+
+    if (!games.length) {
+      const rows = await trySelect('games', (q) => q.select('id, created_by, game_type, ended_at, posted_at, is_posted, game_participants(user_id, display_name, deleted_at)').order('ended_at', { ascending: false }).limit(50));
+      if (rows) {
+        games = rows.map((g) => {
+          const parts = g.game_participants || [];
+          const played = parts.some((p) => p && String(p.user_id) === selfId && !p.deleted_at);
+          return {
+            game_id: g.id, game_type: g.game_type, ended_at: g.ended_at, posted_at: g.posted_at,
+            is_mine: String(g.created_by) === selfId, i_played: played || String(g.created_by) === selfId,
+            recorder_name: null, created_by: g.created_by
+          };
+        });
+      }
+    }
+
+    const mineIds = games.filter((g) => g && g.is_mine).map((g) => g.game_id).filter(Boolean).slice(0, 50);
+    let reactions = [];
+    let comments = [];
+
+    if (mineIds.length) {
+      const tableRx = await trySelect('game_reactions', (q) => q.select('game_id, user_id, reaction, created_at').in('game_id', mineIds).order('created_at', { ascending: false }).limit(80));
+      if (tableRx && tableRx.length) reactions = tableRx;
+      const tableC = await trySelect('game_comments', (q) => q.select('id, game_id, user_id, body, created_at').in('game_id', mineIds).order('created_at', { ascending: false }).limit(80));
+      if (tableC && tableC.length) comments = tableC;
+    }
+
+    if (!reactions.length && mineIds.length) {
+      try {
+        const ix = await rpc('list_feed_interactions', { p_game_ids: mineIds });
+        const map = ix && ix.data && ix.data.ok && ix.data.items ? ix.data.items : {};
+        Object.keys(map).forEach((gid) => {
+          const it = map[gid] || {};
+          const reactors = it.reactors || {};
+          Object.keys(reactors).forEach((rk) => {
+            (reactors[rk] || []).forEach((r) => {
+              const g = games.find((x) => String(x.game_id) === String(gid));
+              reactions.push({ game_id: gid, user_id: r.user_id, display_name: r.display_name, reaction: rk, created_at: r.created_at || (g && (g.posted_at || g.ended_at)) || '' });
+            });
+          });
+          (it.comment_preview || []).forEach((c) => comments.push(c));
+        });
+      } catch (_) {}
+    }
+
+    if (mineIds.length) {
+      for (let i = 0; i < mineIds.length; i++) {
+        const gid = mineIds[i];
+        const g = games.find((x) => String(x.game_id) === String(gid));
+        if (g && !(g.comment_count > 0) && comments.some((c) => String(c.game_id) === String(gid))) continue;
+        try {
+          const r = await rpc('list_game_comments', { p_game_id: gid, p_limit: 20 });
+          if (r && r.data && r.data.ok && Array.isArray(r.data.comments)) {
+            comments = comments.filter((c) => String(c.game_id) !== String(gid)).concat(r.data.comments);
+          }
+        } catch (_) {}
+      }
+    }
+
+    const needNames = reactions.concat(comments).filter((r) => r && r.user_id && !r.display_name).map((r) => r.user_id);
+    games.filter((g) => g && !g.is_mine && g.i_played && !g.recorder_name && g.created_by).forEach((g) => needNames.push(g.created_by));
+    const uniq = Array.from(new Set(needNames.map(String)));
+    if (uniq.length) {
+      const profs = await trySelect('profiles', (q) => q.select('id, display_name').in('id', uniq.slice(0, 50)));
+      if (profs) {
+        const names = {};
+        profs.forEach((p) => { if (p && p.id) names[String(p.id)] = p.display_name; });
+        reactions.forEach((r) => { if (r && !r.display_name && names[String(r.user_id)]) r.display_name = names[String(r.user_id)]; });
+        comments.forEach((c) => { if (c && !c.display_name && names[String(c.user_id)]) c.display_name = names[String(c.user_id)]; });
+        games.forEach((g) => { if (g && !g.recorder_name && names[String(g.created_by)]) g.recorder_name = names[String(g.created_by)]; });
+      }
+    }
+
+    games.forEach((g) => {
+      if (!g || g.is_mine || !g.i_played) return;
+      if (g.recorder_name) return;
+      g.recorder_name = 'A friend';
+    });
+
+    items = aggregate({ games: games, reactions: reactions, comments: comments }, { selfId: selfId });
+    loading = false;
+    paintDot();
+    if (sheet && !sheet.hidden) renderBody();
+    return items;
+  }
+
+  function open() {
+    ensureSheet();
+    sheet.hidden = false;
+    if (btn) btn.setAttribute('aria-expanded', 'true');
+    try { doc.documentElement.style.setProperty('overflow', 'hidden'); } catch (_) {}
+    renderBody();
+    load().catch(() => { loading = false; items = items || []; renderBody(); });
+    const t = doc.getElementById('tt-act-title');
+    if (t) { t.setAttribute('tabindex', '-1'); try { t.focus({ preventScroll: true }); } catch (_) {} }
+  }
+  function close() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    try { doc.documentElement.style.removeProperty('overflow'); } catch (_) {}
+  }
+
+  function openGame(it) {
+    if (!it) return;
+    markSeen();
+    close();
+    const id = it.openId || it.gameId;
+    try { if (global.showView) global.showView('history'); } catch (_) {}
+    try {
+      const E = global.TallyItV26HistoryEngine;
+      const entries = E && E.entries ? E.entries() : [];
+      const hit = (entries || []).find((g) => g && (String(g.sharedGameId || '') === String(id) || String(g.id) === String(id)));
+      const target = hit ? hit.id : id;
+      if (global.TallyItV26History && TallyItV26History.open) TallyItV26History.open(target);
+    } catch (_) {}
+  }
+
+  function onSheetClick(e) {
+    if (e.target === sheet) { close(); return; }
+    const t = e.target.closest && e.target.closest('[data-tt-act]');
+    if (!t) return;
+    const k = t.getAttribute('data-tt-act');
+    if (k === 'close') { close(); return; }
+    if (k === 'open') {
+      const i = Number(t.getAttribute('data-i'));
+      openGame(items[i]);
+    }
+  }
+
+  function init() {
+    ensureButton();
+    ensureSheet();
+    paintDot();
+    let tries = 0;
+    const boot = () => {
+      load().catch(() => {}).then(() => {
+        if (!user() && tries++ < 25) setTimeout(boot, 400);
+      });
+    };
+    boot();
+    global.addEventListener('online', () => { load().catch(() => {}); });
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+
+  global.TallyItActivityInbox = {
+    open, close, load, markSeen, aggregate, hasUnread, pure: PURE,
+    _items: () => items.slice(),
+    _setItems: (list) => { items = Array.isArray(list) ? list : []; paintDot(); if (sheet && !sheet.hidden) renderBody(); }
+  };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
