@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v50-polish-sweep-2026-12-21">
+<meta name="score-tracker-build" content="v51-restore-backgrounds-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -1859,23 +1859,12 @@ body.theme-catan {
   --cg-parch-bg:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 50% 45%, #efdcb2 0%, #e4cc99 50%, #cfae74 92%, #c29e62 100%);
-  --cg-linen:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.18), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.20), transparent 40%),
-    radial-gradient(ellipse at 48% 92%, rgba(214, 176, 84, 0.28), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.055) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.04) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
-  background: #c9a86a;
-  background-image: var(--cg-linen);
-  background-size: auto;
-  background-position: center top;
-  background-repeat: no-repeat;
+  background: #24160b url('./assets/catan/wood-bg.svg') center top / cover no-repeat fixed;
   color: var(--cg-ink);
 }
 body.theme-catan::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(90, 58, 24, .22) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(90, 58, 24, .18)); 
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8,4,1,.55) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(0,0,0,.35)); 
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
 body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
@@ -1883,7 +1872,7 @@ body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px
 
 body.theme-catan #catan-board .cg-frame {
   position: relative; margin: 0 0 7px; padding: 4px; border-radius: 11px;
-  background: linear-gradient(180deg, rgba(92,60,30,.92), rgba(46,28,13,.94)), var(--cg-linen);
+  background: linear-gradient(180deg, rgba(92,60,30,.92), rgba(46,28,13,.94)), url('./assets/catan/wood-bg.svg') center / 600px auto;
   border: 1px solid #1a0f06;
   box-shadow: inset 0 1px 0 rgba(255,214,150,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.55);
 }
@@ -1948,7 +1937,7 @@ body.theme-catan #catan-board .cg-orn { background: radial-gradient(circle at 3p
 body.theme-catan #catan-board .cg-orn-r { transform: scaleX(-1); }
 body.theme-catan #catan-board .cg-wood-btn { width: 40px; height: 32px; border-radius: 7px; border: 1px solid #140b04; cursor: pointer;
   font: 700 1.6rem/1 var(--cg-body); color: #f2e2bc; padding: 0 0 3px;
-  background: linear-gradient(180deg, #5a3b1e, #2c1b0c), var(--cg-linen);
+  background: linear-gradient(180deg, #5a3b1e, #2c1b0c), url('./assets/catan/wood-bg.svg') center / 300px auto;
   box-shadow: inset 0 1px 0 rgba(255,215,150,.3), 0 2px 3px rgba(0,0,0,.45); }
 body.theme-catan #catan-board .cg-wood-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
 body.theme-catan #catan-board .cg-wood-btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -1976,7 +1965,7 @@ body.theme-catan #catan-board .cg-footer { padding: 5px; }
 body.theme-catan #catan-board .cg-reset, body.theme-catan #catan-board .cg-wood-bar {
   width: 100%; height: 38px; border-radius: 7px; border: 1px solid #120a03; cursor: pointer;
   font: 700 .92rem var(--cg-caps); letter-spacing: 1.8px; text-transform: uppercase; color: #ead7ae;
-  background: linear-gradient(180deg, rgba(70,45,22,.9), rgba(30,18,8,.95)), var(--cg-linen);
+  background: linear-gradient(180deg, rgba(70,45,22,.9), rgba(30,18,8,.95)), url('./assets/catan/wood-bg.svg') center / 500px auto;
   box-shadow: inset 0 1px 0 rgba(255,215,150,.22), inset 0 0 0 1px rgba(0,0,0,.4), 0 2px 3px rgba(0,0,0,.4); }
 body.theme-catan #catan-board .cg-reset:active, body.theme-catan #catan-board .cg-wood-bar:active { transform: translateY(1px); }
 body.theme-catan #catan-board .cg-reset-ic { font-size: 1.2rem; margin-right: 10px; vertical-align: -1px; letter-spacing: 0; }
@@ -1995,7 +1984,7 @@ body.theme-catan #catan-board .cg-toast { position: fixed; left: 50%; bottom: ca
 body.theme-catan #catan-board .cg-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 
-body.theme-catan .bottom-nav { background: linear-gradient(180deg, rgba(52,33,16,.97), rgba(24,14,6,.98)), var(--cg-linen);
+body.theme-catan .bottom-nav { background: linear-gradient(180deg, rgba(52,33,16,.97), rgba(24,14,6,.98)), url('./assets/catan/wood-bg.svg') center / 600px auto;
   border-top: 1px solid #6e4b1e; box-shadow: 0 -4px 14px rgba(0,0,0,.5); gap: 4px; padding-left: 6px; padding-right: 6px; }
 body.theme-catan .bottom-nav button { font: 700 .66rem var(--cg-caps); letter-spacing: 1.2px; text-transform: uppercase; color: #8d7a5e; border: 1px solid transparent; border-radius: 8px; padding: .3rem .2rem; flex: 1; }
 body.theme-catan .bottom-nav button.active { color: #f0cf7a; border-color: #b8893a; background: linear-gradient(180deg, rgba(201,154,62,.22), rgba(201,154,62,.06)); box-shadow: inset 0 1px 0 rgba(255,225,160,.2); }
@@ -2162,15 +2151,9 @@ body.theme-carcassonne {
   --cc-walnut: #23160a; --cc-walnut2: #4f371c; --cc-stitch: rgba(86,58,26,0.46); --cc-cream: #faf3e0;
   --cc-serif: 'EB Garamond', 'Cinzel', Georgia, 'Times New Roman', serif; --cc-caps: 'Cinzel', 'EB Garamond', Georgia, serif;
   --cc-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-color: #d8c39a;
-  background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(255, 248, 230, 0.55), transparent 46%),
-    radial-gradient(ellipse at 86% 18%, rgba(122, 148, 92, 0.28), transparent 42%),
-    radial-gradient(ellipse at 12% 88%, rgba(168, 122, 62, 0.22), transparent 48%),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.045) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.035) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #efe0bc 0%, #dcc79a 46%, #c9ae78 100%);
-  background-size: auto, auto, auto, auto, auto, auto; background-position: center top; background-repeat: no-repeat; 
+  background-color: #8fb86a;
+  background-image: url('./assets/carcassonne/meadow-bg.svg');
+  background-size: cover; background-position: center top; background-repeat: no-repeat; 
   color: var(--cc-walnut); font-family: var(--cc-serif);
   padding-bottom: calc(96px + var(--tt-sab));
 }
@@ -8222,11 +8205,8 @@ body.theme-spoons {
   --sp-chamfer: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
   --sp-btn: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
   background-color: var(--sp-walnut);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(224, 160, 96, 0.16), transparent 42%),
-    radial-gradient(ellipse at 80% 88%, rgba(110, 52, 24, 0.28), transparent 46%),
-    linear-gradient(180deg, #2a1810 0%, #140c09 55%, #0e0907 100%);
-  background-size: auto;
+  background-image: url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
   color: var(--sp-ivory);
@@ -8252,7 +8232,16 @@ body.theme-spoons #view-active {
   padding: 0;
 }
 
-body.theme-spoons .sp-backdrop { display: none; }
+body.theme-spoons .sp-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: -1;
+}
 
 body.theme-spoons #sp-shell {
   display: block;
@@ -8312,8 +8301,7 @@ body.theme-spoons .sp-tray {
   background-color: #24160f;
   background-image:
     linear-gradient(180deg, rgba(255, 214, 160, 0.08), rgba(0, 0, 0, 0.35)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #2a1810 0%, #140c09 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
@@ -8341,8 +8329,7 @@ body.theme-spoons .sp-tray-inner {
   background-color: #120c09;
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 38%, rgba(0, 0, 0, 0.62)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #1a100c 0%, #0e0907 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow:
@@ -8443,8 +8430,7 @@ body.theme-spoons .sp-ledger {
   background-color: #24160f;
   background-image:
     linear-gradient(180deg, rgba(255, 214, 160, 0.07), rgba(0, 0, 0, 0.32)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #2a1810 0%, #140c09 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
@@ -8594,7 +8580,8 @@ body.theme-backgammon {
   --bg-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
   background-color: var(--bg-wood);
   background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(196, 161, 90, 0.12), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 9px),
     linear-gradient(180deg, #3a2216 0%, #24140e 48%, #1a0e0a 100%);
   color: var(--bg-ink);
   font-family: var(--bg-sans);
@@ -8695,6 +8682,8 @@ body.theme-backgammon .bg-board-art {
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: fill;
+  object-position: center;
   pointer-events: none;
   z-index: 0;
 }
@@ -9128,13 +9117,10 @@ body.theme-tickettoride .ttr-table-art {
   left: 0;
   width: 100%;
   height: auto;
+  object-fit: cover;
+  object-position: top center;
   pointer-events: none;
   z-index: 0;
-  background-color: #2a140e;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(212, 176, 106, 0.14), transparent 42%),
-    linear-gradient(90deg, transparent 0, rgba(196, 161, 90, 0.18) 12%, transparent 12.4%, transparent 87.6%, rgba(196, 161, 90, 0.18) 88%, transparent 100%),
-    linear-gradient(180deg, #3a2216 0%, #24140e 48%, #160c08 100%);
 }
 body.theme-tickettoride #ttr-shell > :not(.ttr-table-art) { position: relative; z-index: 1; }
 body.theme-tickettoride .ttr-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
@@ -9194,16 +9180,9 @@ body.theme-tickettoride .ttr-board {
   border: 0;
 }
 body.theme-tickettoride .ttr-map-window {
-  height: clamp(112px, 28vw, 188px);
+  height: clamp(124px, 31vw, 200px);
   pointer-events: none;
-  margin: 0;
-  border: 1.5px solid var(--ttr-brass);
-  border-radius: 10px;
-  overflow: hidden;
-  background: #102033;
-  box-shadow: inset 0 0 0 1px rgba(212, 176, 106, 0.28);
 }
-body.theme-tickettoride .ttr-map-window svg { display: block; width: 100%; height: 100%; }
 body.theme-tickettoride .ttr-final {
   margin: 0 0 6px;
   padding: 4px 8px;
@@ -9650,13 +9629,7 @@ body.theme-terraformingmars {
   --tm-chamfer: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
   --tm-plate: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
   --tm-crown: polygon(10px 26px, 18% 26px, 22% 10px, 28% 0, 72% 0, 78% 10px, 82% 26px, calc(100% - 10px) 26px, 100% 38px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 38px);
-  background-color: #10161d;
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(196, 90, 40, 0.22), transparent 36%),
-    linear-gradient(60deg, rgba(197, 206, 214, 0.055) 25%, transparent 25.5%, transparent 75%, rgba(197, 206, 214, 0.055) 75.5%),
-    linear-gradient(-60deg, rgba(197, 206, 214, 0.055) 25%, transparent 25.5%, transparent 75%, rgba(197, 206, 214, 0.055) 75.5%),
-    linear-gradient(180deg, #1a2430 0%, #10161d 48%, #1a100c 100%);
-  background-size: auto, 42px 72px, 42px 72px, auto;
+  background-color: #120b08;
   color: var(--tm-ink);
   font-family: var(--tm-sans);
   overflow-x: hidden;
@@ -9699,8 +9672,17 @@ body.theme-terraformingmars #tm-shell {
 body.theme-terraformingmars #tm-shell *,
 body.theme-terraformingmars #tm-shell *::before,
 body.theme-terraformingmars #tm-shell *::after { box-sizing: border-box; }
-body.theme-terraformingmars .tm-backdrop { display: none; }
-body.theme-terraformingmars #tm-shell > * { position: relative; z-index: 1; }
+body.theme-terraformingmars .tm-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-terraformingmars #tm-shell > :not(.tm-backdrop) { position: relative; z-index: 1; }
 
 body.theme-terraformingmars .tm-head { text-align: center; margin: 0 0 6px; }
 body.theme-terraformingmars .tm-title {
@@ -13460,14 +13442,10 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 
 
 #setup-screen.setup-theme-catan {
-  --st-bg: #c9a86a;
+  --st-bg: #24160b;
   --st-bg-image:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.16), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.18), transparent 40%),
-    radial-gradient(ellipse at 48% 92%, rgba(214, 176, 84, 0.26), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.05) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.04) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
+    linear-gradient(180deg, rgba(36, 22, 11, 0.55), rgba(26, 15, 6, 0.72)),
+    url('./assets/catan/wood-bg.svg');
   --st-card: radial-gradient(ellipse at 50% 40%, #f1e0b8 0%, #e4cc99 58%, #d2b278 100%);
   --st-card-border: #6e4b17;
   --st-surface: rgba(248, 236, 206, 0.78);
@@ -13551,10 +13529,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-carcassonne {
   --st-bg: #8fb86a;
   --st-bg-image:
-    radial-gradient(ellipse at 18% 8%, rgba(255, 248, 230, 0.45), transparent 46%),
-    radial-gradient(ellipse at 86% 18%, rgba(122, 148, 92, 0.28), transparent 42%),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.045) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #efe0bc 0%, #dcc79a 46%, #c9ae78 100%);
+    linear-gradient(180deg, rgba(143, 184, 106, 0.45), rgba(105, 145, 72, 0.55)),
+    url('./assets/carcassonne/meadow-bg.svg');
   --st-card: linear-gradient(180deg, #f2e3bf 0%, #e7d2a3 100%);
   --st-card-border: rgba(86, 58, 26, 0.5);
   --st-surface: rgba(250, 243, 224, 0.72);
@@ -13755,9 +13731,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 
 #setup-screen.setup-theme-spoons {
   --st-bg: #140c09;
-  --st-bg-image:
-    radial-gradient(ellipse at 50% 0%, rgba(224, 160, 96, 0.16), transparent 42%),
-    linear-gradient(180deg, #2a1810 0%, #140c09 58%, #0e0907 100%);
+  --st-bg-image: url("assets/spoons/spoons_backdrop.webp");
   --st-card: #1a100c;
   --st-card-border: rgba(196, 120, 58, 0.55);
   --st-surface: #24160f;
@@ -13788,7 +13762,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-backgammon {
   --st-bg: #2a1810;
   --st-bg-image:
-    radial-gradient(ellipse at 50% 0%, rgba(196, 161, 90, 0.12), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
     linear-gradient(180deg, #3a2216 0%, #24140e 100%);
   --st-card: #3a2418;
   --st-card-border: rgba(196, 161, 90, 0.55);
@@ -15147,7 +15121,7 @@ html.v262-ctl-on { --v262-dock-h: 78px; --v262-dock-stack: calc(82px + var(--tt-
 body.theme-flip7 #v262-ctl { --v262-surf: #f1ece0; --v262-fg: #223266; --v262-frame: #223266; --v262-acc: #ffc815; --v262-acc-ink: #223266; --v262-acc-frame: #223266; --v262-danger: #a3175f; }
 body.theme-hearts #v262-ctl { --v262-surf: #fcf9f3; --v262-fg: #1f1c18; --v262-frame: rgba(154,27,34,0.45); --v262-acc: #9a1b22; --v262-acc-ink: #ffffff; --v262-danger: #9a1b22; }
 body.theme-ohhell #v262-ctl { --v262-surf: #fcf9f3; --v262-fg: #1f1c18; --v262-frame: rgba(17,85,57,0.44); --v262-acc: #115539; --v262-acc-ink: #ffffff; --v262-danger: #9a1b22; }
-body.theme-catan #v262-ctl { --v262-surf: #1c0f07; --v262-mat: linear-gradient(rgba(28,15,7,0.92), rgba(28,15,7,0.92)), linear-gradient(180deg, #5a3820 0%, #2b1a0d 100%); --v262-fg: #f0cf7a; --v262-frame: #b8893a; --v262-acc: #c99a3e; --v262-acc-ink: #2b1a0d; --v262-danger: #ff9a86; }
+body.theme-catan #v262-ctl { --v262-surf: #1c0f07; --v262-mat: linear-gradient(rgba(28,15,7,0.92), rgba(28,15,7,0.92)), url('./assets/catan/wood-bg.svg'); --v262-fg: #f0cf7a; --v262-frame: #b8893a; --v262-acc: #c99a3e; --v262-acc-ink: #2b1a0d; --v262-danger: #ff9a86; }
 body.theme-nertz #v262-ctl { --v262-surf: #081529; --v262-fg: #e6c677; --v262-frame: rgba(214,179,101,0.62); --v262-acc: #e6c677; --v262-acc-ink: #071222; --v262-danger: #ff9a8c; }
 body.theme-carcassonne #v262-ctl { --v262-surf: #eedcb4; --v262-fg: #23160a; --v262-frame: rgba(102,70,30,0.68); --v262-acc: #357a2f; --v262-acc-ink: #ffffff; --v262-danger: #8e2a1c; }
 body.theme-seven-wonders #v262-ctl { --v262-surf: #f8f0df; --v262-fg: #382515; --v262-frame: rgba(110,76,42,0.52); --v262-acc: #9e4822; --v262-acc-ink: #fbf3e1; --v262-danger: #8e2a1c; }
@@ -15403,12 +15377,7 @@ body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v
 .v27-cb-scrim { position: absolute; inset: 0; background: #120a04; }
 .v27-cb-panel {
   position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden;
-  background: #c9a86a;
-  background-image:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.16), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.18), transparent 40%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.05) 0 1px, transparent 1px 8px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
+  background: #24160b url('./assets/catan/wood-bg.svg') center top / cover no-repeat;
 }
 .v27-cb-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--tt-sat, 0px) + 8px) 14px 8px 16px; }
 .v27-cb-head-tx { min-width: 0; }
@@ -16901,7 +16870,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v50-polish-sweep-2026-12-21 -->
+<!-- Build: v51-restore-backgrounds-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -17020,7 +16989,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v50-polish-sweep-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v51-restore-backgrounds-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18373,6 +18342,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 
     <!-- v25 Spoons Kitchen Table Linen: only visible with body.theme-spoons (tap a player to knock them out, Undo, Round History, Finish & Save) -->
 <div id="sp-shell" class="sp-shell" aria-label="Spoons">
+  <img class="sp-backdrop" src="assets/spoons/spoons_backdrop.webp" alt="" width="720" height="1280" decoding="async" draggable="false" aria-hidden="true">
   <svg class="sp-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="sp-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
@@ -18545,27 +18515,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
   </div>
 
   <div class="bg-board">
-    <svg class="bg-board-art" viewBox="0 0 720 1180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <rect width="720" height="1180" fill="#2a140e"/>
-      <rect x="18" y="18" width="684" height="1144" rx="10" fill="#3a1c16" stroke="#c4a15a" stroke-width="8"/>
-      <rect x="348" y="40" width="24" height="1100" fill="#4a2418"/>
-      <g fill="#f3e6c8">
-        <polygon points="70,70 130,70 100,430"/><polygon points="190,70 250,70 220,430"/><polygon points="310,70 370,70 340,430"/>
-        <polygon points="430,70 490,70 460,430"/><polygon points="550,70 610,70 580,430"/>
-      </g>
-      <g fill="#6b1e1b">
-        <polygon points="130,70 190,70 160,430"/><polygon points="250,70 310,70 280,430"/><polygon points="370,70 430,70 400,430"/>
-        <polygon points="490,70 550,70 520,430"/><polygon points="610,70 670,70 640,430"/>
-      </g>
-      <g fill="#6b1e1b">
-        <polygon points="70,1110 130,1110 100,750"/><polygon points="190,1110 250,1110 220,750"/><polygon points="310,1110 370,1110 340,750"/>
-        <polygon points="430,1110 490,1110 460,750"/><polygon points="550,1110 610,1110 580,750"/>
-      </g>
-      <g fill="#f3e6c8">
-        <polygon points="130,1110 190,1110 160,750"/><polygon points="250,1110 310,1110 280,750"/><polygon points="370,1110 430,1110 400,750"/>
-        <polygon points="490,1110 550,1110 520,750"/><polygon points="610,1110 670,1110 640,750"/>
-      </g>
-    </svg>
+    <img class="bg-board-art" src="assets/backgammon/board.jpg" alt="" width="720" height="1280" decoding="async">
 
     <div class="bg-plaques" id="bg-plaques"></div>
 
@@ -18623,7 +18573,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 
     <!-- Ticket to Ride Golden Age Railway Ledger: only visible with body.theme-tickettoride -->
 <div id="ttr-shell" class="ttr-shell" aria-label="Ticket to Ride">
-  <div class="ttr-table-art" aria-hidden="true"></div>
+  <img class="ttr-table-art" src="assets/tickettoride/tabletop.jpg" alt="" width="720" height="1280" decoding="async" draggable="false">
   <svg class="ttr-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="ttr-ico-back" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></symbol>
@@ -18645,17 +18595,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
   </div>
 
   <div class="ttr-board" id="ttr-board">
-    <div class="ttr-map-window" aria-hidden="true">
-      <svg viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice">
-        <rect width="640" height="220" fill="#102033"/>
-        <path d="M70 150 L120 92 L190 78 L250 96 L310 70 L380 88 L450 62 L530 90 L575 128 L540 168 L470 176 L390 160 L320 178 L240 166 L160 180 Z" fill="#1b3348" stroke="#c4a15a" stroke-width="2"/>
-        <path d="M120 92 L190 120 L250 96 L310 128 L380 88 L450 118 L530 90" fill="none" stroke="#d4b06a" stroke-width="2.2"/>
-        <path d="M190 78 L210 150 L250 96 L280 168 L310 70 L340 160 L380 88 L420 170 L450 62" fill="none" stroke="#e7d3a4" stroke-width="1.4" opacity=".85"/>
-        <circle cx="120" cy="92" r="4" fill="#f3e6c8"/><circle cx="190" cy="78" r="4" fill="#f3e6c8"/><circle cx="310" cy="70" r="4" fill="#f3e6c8"/>
-        <circle cx="450" cy="62" r="4" fill="#f3e6c8"/><circle cx="530" cy="90" r="4" fill="#f3e6c8"/><circle cx="250" cy="96" r="4" fill="#f3e6c8"/>
-        <circle cx="380" cy="88" r="4" fill="#f3e6c8"/><circle cx="160" cy="180" r="4" fill="#f3e6c8"/><circle cx="390" cy="160" r="4" fill="#f3e6c8"/>
-      </svg>
-    </div>
+    <div class="ttr-map-window" aria-hidden="true"></div>
     <p class="ttr-final" id="ttr-final" hidden>Final Round</p>
     <div class="ttr-cards" id="ttr-cards"></div>
 
@@ -18728,6 +18668,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 
     <!-- Terraforming Mars Tharsis Tabletop Ledger: only visible with body.theme-terraformingmars -->
 <div id="tm-shell" class="tm-shell" aria-label="Terraforming Mars final scoring">
+  <img class="tm-backdrop" src="assets/terraformingmars/tm_backdrop.webp" alt="" width="900" height="1600" decoding="async" draggable="false" aria-hidden="true">
   <header class="tm-head">
     <h1 class="tm-title">Terraforming Mars <span class="tm-title-dot">·</span> <span class="tm-map-label" id="tm-map-label">Tharsis</span></h1>
   </header>

@@ -195,7 +195,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 | Colour: surfaces, ink, rules, accent and danger, through the component variables (`--v262-surf`, `--v262-fg`, `--v262-frame`, `--v262-acc`, `--v262-acc-ink`, `--v262-acc-frame`, `--v262-danger`; `--tt-nav-bg`, `--tt-nav-fg`, `--tt-nav-line`, `--tt-nav-dot`; `--tt-dlg-acc`, `--tt-dlg-acc-ink`; `--st-sticky-bg`) | Layout: the dock and nav position, the Ready bar offset, the Setup structure. Column width follows `--tt-col`. |
 | Type: the game's own typeface for its screens and for `--tt-nav-font` | Component structure: dock slots, nav tabs, sheet actions, the Log sheet's actions (Log and post | Log game, Keep playing) |
 | Art: official or approved box art, backgrounds running edge to edge | Tap sizes: the 44px floor, the 56px dock and 44px slots, the 48px nav tabs |
-| Texture: a material behind a surface if text stays at 4.5:1. Catan uses a CSS linen wash via `--v262-mat`. Photographic backdrops behind controls are not used. | Order and labels: Undo / Leave / Log / Delete; Play / Tracker / Friends / History; "Log and post" / "Log game" / "Keep playing" |
+| Texture: a material behind a surface if text stays at 4.5:1. Today only Catan uses one: wood under a 92% wash, via `--v262-mat`. | Order and labels: Undo / Leave / Log / Delete; Play / Tracker / Friends / History; "Log and post" / "Log game" / "Keep playing" |
 | Its own radii and spacing *inside* its score card | Actions: no added, removed or renamed dock or Log-sheet actions |
 | | Safe-area behaviour: `--tt-sat`, `--tt-sab`, `--tt-sat-c`, the 112px line, edge-to-edge backgrounds, no status-bar band |
 | | Blur, emoji, decorative chips, sideways scroll (section 3) |

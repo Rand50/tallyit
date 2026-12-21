@@ -16,11 +16,8 @@ body.theme-spoons {
   --sp-chamfer: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
   --sp-btn: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
   background-color: var(--sp-walnut);
-  background-image:
-    radial-gradient(ellipse at 50% 0%, rgba(224, 160, 96, 0.16), transparent 42%),
-    radial-gradient(ellipse at 80% 88%, rgba(110, 52, 24, 0.28), transparent 46%),
-    linear-gradient(180deg, #2a1810 0%, #140c09 55%, #0e0907 100%);
-  background-size: auto;
+  background-image: url("./assets/spoons/spoons_backdrop.webp");
+  background-size: cover;
   background-position: center top;
   background-repeat: no-repeat;
   color: var(--sp-ivory);
@@ -46,7 +43,16 @@ body.theme-spoons #view-active {
   padding: 0;
 }
 
-body.theme-spoons .sp-backdrop { display: none; }
+body.theme-spoons .sp-backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  pointer-events: none;
+  z-index: -1;
+}
 
 body.theme-spoons #sp-shell {
   display: block;
@@ -106,8 +112,7 @@ body.theme-spoons .sp-tray {
   background-color: #24160f;
   background-image:
     linear-gradient(180deg, rgba(255, 214, 160, 0.08), rgba(0, 0, 0, 0.35)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #2a1810 0%, #140c09 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow: 0 12px 24px rgba(0, 0, 0, 0.5);
@@ -135,8 +140,7 @@ body.theme-spoons .sp-tray-inner {
   background-color: #120c09;
   background-image:
     linear-gradient(180deg, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.18) 38%, rgba(0, 0, 0, 0.62)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.035) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #1a100c 0%, #0e0907 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow:
@@ -237,8 +241,7 @@ body.theme-spoons .sp-ledger {
   background-color: #24160f;
   background-image:
     linear-gradient(180deg, rgba(255, 214, 160, 0.07), rgba(0, 0, 0, 0.32)),
-    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
-    linear-gradient(180deg, #2a1810 0%, #140c09 100%);
+    url("./assets/spoons/spoons_backdrop.webp");
   background-size: cover;
   background-position: center;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);

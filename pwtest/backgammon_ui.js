@@ -91,18 +91,20 @@ const check = (n, c, x) => { res.push((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' 
       const dock = document.getElementById('v262-ctl').getBoundingClientRect();
       const chips = document.getElementById('bg-chips').getBoundingClientRect();
       const ledger = document.querySelector('#bg-shell .bg-ledger').getBoundingClientRect();
-      const artOk = !!(art && art.tagName && art.tagName.toLowerCase() === 'svg');
+      let artOk = false;
+      if (art && art.complete && art.naturalWidth > 0) artOk = true;
+      else if (art) { try { await art.decode(); artOk = art.naturalWidth > 0; } catch (e) { artOk = false; } }
       return {
         boardBottom: board.bottom, dockTop: dock.top, gap: dock.top - board.bottom,
         chipsBottom: chips.bottom, ledgerBottom: ledger.bottom,
-        artOk, artSrc: art && art.tagName,
+        artOk, artSrc: art && art.getAttribute('src'),
         plaques: document.querySelectorAll('#bg-plaques .bg-plaque').length,
         cube: !!document.querySelector('#bg-cube .bg-cube-face'),
         owner: !!document.getElementById('bg-owner'),
         hint: (document.getElementById('bg-cube-hint') || {}).textContent
       };
     });
-    check(T('Mahogany SVG board sits above the dock'), clear.artOk && clear.artSrc === 'svg' && clear.boardBottom <= clear.dockTop - 4 && clear.ledgerBottom <= clear.dockTop - 4, clear);
+    check(T('Mahogany board art loads and the frame sits above the dock'), clear.artOk && clear.artSrc === 'assets/backgammon/board.jpg' && clear.boardBottom <= clear.dockTop - 4 && clear.ledgerBottom <= clear.dockTop - 4, clear);
     check(T('Scoring shows leather cards, doubling cube, owner medallion, and tap-to-double'), clear.plaques === 2 && clear.cube && clear.owner && /tap to double/i.test(clear.hint || ''), clear);
     await shot('scoring');
 

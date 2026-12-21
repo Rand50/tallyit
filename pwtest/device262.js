@@ -47,6 +47,8 @@ let server;
           const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
           if (r.top >= sat - 0.5 || r.bottom <= 0) continue;
           if (cs.position === 'fixed' && e.children.length === 0 && !(e.textContent || '').trim() && e.tagName !== 'IMG') continue;
+          // Decorative edge-to-edge backdrops (Spoons walnut photo) are meant to run through the status bar.
+          if (e.tagName === 'IMG' && e.getAttribute('aria-hidden') === 'true' && cs.pointerEvents === 'none') continue;
           const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const isCtl = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG)$/.test(e.tagName);
           if (!own && !isCtl) continue;

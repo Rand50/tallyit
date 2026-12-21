@@ -47,7 +47,7 @@ async function addPlayer(P, name) {
       const cs = card && getComputedStyle(card);
       return { bg: cs && cs.backgroundColor, color: cs && cs.color };
     });
-    check(T('Setup uses setup-theme-spoons with walnut/espresso surfaces'), /setup-theme-spoons/.test(setup.cls) && setup.attach !== 'fixed' && /rgb\(244, 239, 230\)/.test(setupCard.color || '') && (vp.w < 700 ? /gradient/i.test(setup.bg) && !/spoons_backdrop\.webp/.test(setup.bg) : true), { setup, setupCard });
+    check(T('Setup uses setup-theme-spoons with walnut/espresso surfaces'), /setup-theme-spoons/.test(setup.cls) && setup.attach !== 'fixed' && /rgb\(244, 239, 230\)/.test(setupCard.color || '') && (vp.w < 700 ? /spoons_backdrop\.webp/.test(setup.bg) : true), { setup, setupCard });
     check(T('Setup has no sideways scroll'), await overflow());
 
     for (const nm of ['Rand', 'Audrey', 'Alex', 'Sam']) await addPlayer(P, nm);
@@ -64,7 +64,7 @@ async function addPlayer(P, name) {
     check(T('Spoons score screen opens on round 1 with 3 spoons in center'), started.view === 'view-active' && /theme-spoons/.test(started.body) && started.type === 'spoons' && started.title === 'SPOONS · ROUND 1' && started.center === '3 Spoons in Center', started);
 
     const assets = await P.evaluate(async () => {
-      const urls = ['assets/spoons/spoons_silver_spoon.webp', 'assets/spoons/spoons_cards_5s.webp'];
+      const urls = ['assets/spoons/spoons_backdrop.webp', 'assets/spoons/spoons_silver_spoon.webp', 'assets/spoons/spoons_cards_5s.webp'];
       const loaded = [];
       for (const src of urls) {
         const img = new Image();
@@ -79,8 +79,8 @@ async function addPlayer(P, name) {
       const bodyAttach = getComputedStyle(document.body).backgroundAttachment;
       return { loaded, live, bodyBg, bodySize, bodyPos, bodyAttach };
     });
-    check(T('spoons piece webp assets load with naturalWidth > 0'), assets.loaded.every((a) => a.w > 0) && assets.live.filter((a) => /spoons_/.test(a.src || '')).every((a) => a.w > 0), assets);
-    check(T('body uses walnut CSS surface, not a photo, not fixed'), /gradient/i.test(assets.bodyBg) && !/spoons_backdrop\.webp/.test(assets.bodyBg) && assets.bodyAttach !== 'fixed', assets);
+    check(T('all 3 spoons webp assets load with naturalWidth > 0'), assets.loaded.every((a) => a.w > 0) && assets.live.filter((a) => /spoons_/.test(a.src || '')).every((a) => a.w > 0), assets);
+    check(T('body uses walnut backdrop cover, center top, not fixed'), /spoons_backdrop\.webp/.test(assets.bodyBg) && /cover/.test(assets.bodySize) && assets.bodyAttach !== 'fixed', assets);
     check(T('score screen has no sideways scroll'), await overflow());
 
     const chrome = await P.evaluate(() => {

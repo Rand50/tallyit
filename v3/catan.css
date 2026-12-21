@@ -8,23 +8,12 @@ body.theme-catan {
   --cg-parch-bg:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(ellipse at 50% 45%, #efdcb2 0%, #e4cc99 50%, #cfae74 92%, #c29e62 100%);
-  --cg-linen:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.18), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.20), transparent 40%),
-    radial-gradient(ellipse at 48% 92%, rgba(214, 176, 84, 0.28), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.055) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.04) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
-  background: #c9a86a;
-  background-image: var(--cg-linen);
-  background-size: auto;
-  background-position: center top;
-  background-repeat: no-repeat;
+  background: #24160b url('./assets/catan/wood-bg.svg') center top / cover no-repeat fixed;
   color: var(--cg-ink);
 }
 body.theme-catan::before {
   content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-  background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(90, 58, 24, .22) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(90, 58, 24, .18)); /* v26.2: top .25 fade removed (sat in the iOS top blur band) */
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8,4,1,.55) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(0,0,0,.35)); /* v26.2: top .25 fade removed (sat in the iOS top blur band) */
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
 body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
@@ -32,7 +21,7 @@ body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px
 /* ---- shared frame + parchment ---- */
 body.theme-catan #catan-board .cg-frame {
   position: relative; margin: 0 0 7px; padding: 4px; border-radius: 11px;
-  background: linear-gradient(180deg, rgba(92,60,30,.92), rgba(46,28,13,.94)), var(--cg-linen);
+  background: linear-gradient(180deg, rgba(92,60,30,.92), rgba(46,28,13,.94)), url('./assets/catan/wood-bg.svg') center / 600px auto;
   border: 1px solid #1a0f06;
   box-shadow: inset 0 1px 0 rgba(255,214,150,.22), inset 0 -1px 0 rgba(0,0,0,.5), 0 6px 14px rgba(0,0,0,.55);
 }
@@ -97,7 +86,7 @@ body.theme-catan #catan-board .cg-orn { background: radial-gradient(circle at 3p
 body.theme-catan #catan-board .cg-orn-r { transform: scaleX(-1); }
 body.theme-catan #catan-board .cg-wood-btn { width: 40px; height: 32px; border-radius: 7px; border: 1px solid #140b04; cursor: pointer;
   font: 700 1.6rem/1 var(--cg-body); color: #f2e2bc; padding: 0 0 3px;
-  background: linear-gradient(180deg, #5a3b1e, #2c1b0c), var(--cg-linen);
+  background: linear-gradient(180deg, #5a3b1e, #2c1b0c), url('./assets/catan/wood-bg.svg') center / 300px auto;
   box-shadow: inset 0 1px 0 rgba(255,215,150,.3), 0 2px 3px rgba(0,0,0,.45); }
 body.theme-catan #catan-board .cg-wood-btn:active { transform: translateY(1px); box-shadow: inset 0 2px 4px rgba(0,0,0,.6); }
 body.theme-catan #catan-board .cg-wood-btn:disabled { opacity: .45; cursor: not-allowed; }
@@ -125,7 +114,7 @@ body.theme-catan #catan-board .cg-footer { padding: 5px; }
 body.theme-catan #catan-board .cg-reset, body.theme-catan #catan-board .cg-wood-bar {
   width: 100%; height: 38px; border-radius: 7px; border: 1px solid #120a03; cursor: pointer;
   font: 700 .92rem var(--cg-caps); letter-spacing: 1.8px; text-transform: uppercase; color: #ead7ae;
-  background: linear-gradient(180deg, rgba(70,45,22,.9), rgba(30,18,8,.95)), var(--cg-linen);
+  background: linear-gradient(180deg, rgba(70,45,22,.9), rgba(30,18,8,.95)), url('./assets/catan/wood-bg.svg') center / 500px auto;
   box-shadow: inset 0 1px 0 rgba(255,215,150,.22), inset 0 0 0 1px rgba(0,0,0,.4), 0 2px 3px rgba(0,0,0,.4); }
 body.theme-catan #catan-board .cg-reset:active, body.theme-catan #catan-board .cg-wood-bar:active { transform: translateY(1px); }
 body.theme-catan #catan-board .cg-reset-ic { font-size: 1.2rem; margin-right: 10px; vertical-align: -1px; letter-spacing: 0; }
@@ -144,7 +133,7 @@ body.theme-catan #catan-board .cg-toast { position: fixed; left: 50%; bottom: ca
 body.theme-catan #catan-board .cg-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ---- bottom nav: wood + gold only while the Catan board is open ---- */
-body.theme-catan .bottom-nav { background: linear-gradient(180deg, rgba(52,33,16,.97), rgba(24,14,6,.98)), var(--cg-linen);
+body.theme-catan .bottom-nav { background: linear-gradient(180deg, rgba(52,33,16,.97), rgba(24,14,6,.98)), url('./assets/catan/wood-bg.svg') center / 600px auto;
   border-top: 1px solid #6e4b1e; box-shadow: 0 -4px 14px rgba(0,0,0,.5); gap: 4px; padding-left: 6px; padding-right: 6px; }
 body.theme-catan .bottom-nav button { font: 700 .66rem var(--cg-caps); letter-spacing: 1.2px; text-transform: uppercase; color: #8d7a5e; border: 1px solid transparent; border-radius: 8px; padding: .3rem .2rem; flex: 1; }
 body.theme-catan .bottom-nav button.active { color: #f0cf7a; border-color: #b8893a; background: linear-gradient(180deg, rgba(201,154,62,.22), rgba(201,154,62,.06)); box-shadow: inset 0 1px 0 rgba(255,225,160,.2); }

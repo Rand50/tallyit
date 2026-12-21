@@ -95,10 +95,10 @@ async function addPlayer(P, name) {
       train: !!document.querySelector('#ttr-cards .ttr-train svg'),
       track: !!document.querySelector('#ttr-routes .ttr-track svg'),
       seal: document.querySelector('#ttr-longest .ttr-seal-art') && document.querySelector('#ttr-longest .ttr-seal-art').getAttribute('src'),
-      table: document.querySelector('.ttr-table-art') && document.querySelector('.ttr-table-art').tagName,
+      table: document.querySelector('.ttr-table-art') && document.querySelector('.ttr-table-art').getAttribute('src'),
       cream: getComputedStyle(document.body).backgroundColor
     }));
-    check(T('Main board has no ticket chip wall and uses the CSS tabletop surface'), boardShape.chipsOnBoard === 0 && boardShape.train && boardShape.track && boardShape.seal === 'assets/tickettoride/seal_walnut.jpg' && boardShape.table === 'DIV', boardShape);
+    check(T('Main board has no ticket chip wall and uses the tabletop assets'), boardShape.chipsOnBoard === 0 && boardShape.train && boardShape.track && boardShape.seal === 'assets/tickettoride/seal_walnut.jpg' && boardShape.table === 'assets/tickettoride/tabletop.jpg', boardShape);
     const ticketCopy = await P.evaluate(() => ({
       plus: [...document.querySelectorAll('#ttr-ticket-plus span')].map((s) => s.textContent.trim()),
       minus: [...document.querySelectorAll('#ttr-ticket-minus span')].map((s) => s.textContent.trim()),

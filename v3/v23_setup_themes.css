@@ -366,14 +366,10 @@
 
 /* 1. CATAN — Wood Frame & Warm Aged Parchment */
 #setup-screen.setup-theme-catan {
-  --st-bg: #c9a86a;
+  --st-bg: #24160b;
   --st-bg-image:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.16), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.18), transparent 40%),
-    radial-gradient(ellipse at 48% 92%, rgba(214, 176, 84, 0.26), transparent 50%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.05) 0 1px, transparent 1px 8px),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.04) 0 1px, transparent 1px 10px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
+    linear-gradient(180deg, rgba(36, 22, 11, 0.55), rgba(26, 15, 6, 0.72)),
+    url('./assets/catan/wood-bg.svg');
   --st-card: radial-gradient(ellipse at 50% 40%, #f1e0b8 0%, #e4cc99 58%, #d2b278 100%);
   --st-card-border: #6e4b17;
   --st-surface: rgba(248, 236, 206, 0.78);
@@ -457,10 +453,8 @@
 #setup-screen.setup-theme-carcassonne {
   --st-bg: #8fb86a;
   --st-bg-image:
-    radial-gradient(ellipse at 18% 8%, rgba(255, 248, 230, 0.45), transparent 46%),
-    radial-gradient(ellipse at 86% 18%, rgba(122, 148, 92, 0.28), transparent 42%),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.045) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #efe0bc 0%, #dcc79a 46%, #c9ae78 100%);
+    linear-gradient(180deg, rgba(143, 184, 106, 0.45), rgba(105, 145, 72, 0.55)),
+    url('./assets/carcassonne/meadow-bg.svg');
   --st-card: linear-gradient(180deg, #f2e3bf 0%, #e7d2a3 100%);
   --st-card-border: rgba(86, 58, 26, 0.5);
   --st-surface: rgba(250, 243, 224, 0.72);
@@ -661,9 +655,7 @@
 /* 11. SPOONS — Smoked Walnut & Hammered Copper (v44) */
 #setup-screen.setup-theme-spoons {
   --st-bg: #140c09;
-  --st-bg-image:
-    radial-gradient(ellipse at 50% 0%, rgba(224, 160, 96, 0.16), transparent 42%),
-    linear-gradient(180deg, #2a1810 0%, #140c09 58%, #0e0907 100%);
+  --st-bg-image: url("assets/spoons/spoons_backdrop.webp");
   --st-card: #1a100c;
   --st-card-border: rgba(196, 120, 58, 0.55);
   --st-surface: #24160f;
@@ -694,7 +686,7 @@
 #setup-screen.setup-theme-backgammon {
   --st-bg: #2a1810;
   --st-bg-image:
-    radial-gradient(ellipse at 50% 0%, rgba(196, 161, 90, 0.12), transparent 40%),
+    repeating-linear-gradient(90deg, rgba(255, 214, 160, 0.04) 0 2px, transparent 2px 8px),
     linear-gradient(180deg, #3a2216 0%, #24140e 100%);
   --st-card: #3a2418;
   --st-card-border: rgba(196, 161, 90, 0.55);

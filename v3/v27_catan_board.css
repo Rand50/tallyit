@@ -14,12 +14,7 @@
 .v27-cb-scrim { position: absolute; inset: 0; background: #120a04; }
 .v27-cb-panel {
   position: relative; box-sizing: border-box; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden;
-  background: #c9a86a;
-  background-image:
-    radial-gradient(ellipse at 16% 10%, rgba(168, 72, 36, 0.16), transparent 42%),
-    radial-gradient(ellipse at 86% 16%, rgba(62, 98, 54, 0.18), transparent 40%),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.05) 0 1px, transparent 1px 8px),
-    linear-gradient(180deg, #ead7a8 0%, #dcc48a 46%, #c9a86a 100%);
+  background: #24160b url('./assets/catan/wood-bg.svg') center top / cover no-repeat;
 }
 .v27-cb-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: calc(var(--tt-sat, 0px) + 8px) 14px 8px 16px; }
 .v27-cb-head-tx { min-width: 0; }

@@ -4,15 +4,9 @@ body.theme-carcassonne {
   --cc-walnut: #23160a; --cc-walnut2: #4f371c; --cc-stitch: rgba(86,58,26,0.46); --cc-cream: #faf3e0;
   --cc-serif: 'EB Garamond', 'Cinzel', Georgia, 'Times New Roman', serif; --cc-caps: 'Cinzel', 'EB Garamond', Georgia, serif;
   --cc-grain-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  background-color: #d8c39a;
-  background-image:
-    radial-gradient(ellipse at 18% 8%, rgba(255, 248, 230, 0.55), transparent 46%),
-    radial-gradient(ellipse at 86% 18%, rgba(122, 148, 92, 0.28), transparent 42%),
-    radial-gradient(ellipse at 12% 88%, rgba(168, 122, 62, 0.22), transparent 48%),
-    repeating-linear-gradient(90deg, rgba(90, 64, 32, 0.045) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(0deg, rgba(90, 64, 32, 0.035) 0 1px, transparent 1px 22px),
-    linear-gradient(180deg, #efe0bc 0%, #dcc79a 46%, #c9ae78 100%);
-  background-size: auto, auto, auto, auto, auto, auto; background-position: center top; background-repeat: no-repeat; /* v24.2: no background-attachment: fixed */
+  background-color: #8fb86a;
+  background-image: url('./assets/carcassonne/meadow-bg.svg');
+  background-size: cover; background-position: center top; background-repeat: no-repeat; /* v24.2: no background-attachment: fixed */
   color: var(--cc-walnut); font-family: var(--cc-serif);
   padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
 }

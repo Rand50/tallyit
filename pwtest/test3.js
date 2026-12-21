@@ -259,13 +259,14 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   await page.click('#btn-v21-start-scoring');
   await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
   t = await theme(page);
-  check('catan: theme ON, parchment, serif fonts, linen CSS surface (no photo wood)', t.catan && t.parchmentVisible >= 3 && t.medievalFonts > 0 && t.catanBoardVisible && !/wood-bg\.svg/.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)), t);
+  check('catan: theme ON, parchment, serif fonts, wood bg image', t.catan && t.parchmentVisible >= 3 && t.medievalFonts > 0 && t.catanBoardVisible && /wood-bg\.svg/.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)), t);
   check('catan: generic board + neutral header hidden', !(await page.isVisible('#generic-board')) && !(await page.isVisible('.app-header')));
   check('catan: header text', (await page.textContent('#catan-title')) === 'Catan' /* v28 UI-016 */ && (await page.textContent('#catan-sub')) === 'FIRST TO 13 VICTORY POINTS');
   check('catan: VICTORY POINTS ribbon', /victory points/i.test(await page.textContent('.cg-ribbon')));
   const imgs = await page.$$eval('#catan-board img', (a) => a.map((i) => ({ src: i.getAttribute('src'), ok: i.complete && i.naturalWidth > 0 })));
   check('catan: all images loaded (3 shields + 5 icons)', imgs.length === 8 && imgs.every((i) => i.ok), imgs);
-  check('catan: body background is a CSS linen surface', /gradient/i.test(await page.evaluate(() => getComputedStyle(document.body).backgroundImage)));
+  const bgOk = await page.evaluate(() => new Promise((r) => { const i = new Image(); i.onload = () => r(i.naturalWidth > 0); i.onerror = () => r(false); i.src = './assets/catan/wood-bg.svg'; }));
+  check('catan: wood-bg.svg loads', bgOk);
   const rows = await page.$$eval('#leaderboard .cg-row', (e) => e.map((r) => ({ shield: r.querySelector('.cg-shield').getAttribute('src'), stars: r.querySelectorAll('.cg-stars svg').length, vp: r.querySelector('.cg-vp').textContent, vpLabel: /VP/.test(r.textContent) })));
   check('catan: distinct shields, 0 stars at 0 VP, no VP label', rows.length === 3 && new Set(rows.map((r) => r.shield)).size === 3 && rows.every((r) => r.stars === 0 && r.vp === '0' && !r.vpLabel), rows);
   const acts = await page.$$eval('#score-form .cg-act', (e) => e.map((a) => a.querySelector('.cg-act-title').textContent + '|' + a.querySelector('.cg-act-vp').textContent.trim() + '|' + !!a.querySelector('.cg-act-chev svg')));
@@ -353,9 +354,12 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   const ccLook = await page.evaluate(() => { const b = getComputedStyle(document.body); return { img: b.backgroundImage, size: b.backgroundSize, pos: b.backgroundPosition, att: b.backgroundAttachment,
     gen: getComputedStyle(document.getElementById('generic-board')).display, hdr: getComputedStyle(document.querySelector('.app-header')).display,
     catanBoard: getComputedStyle(document.getElementById('catan-board')).display, f7Board: getComputedStyle(document.getElementById('flip7-board')).display, meta: document.querySelector('meta[name=theme-color]').content }; });
-  check('carc: parchment CSS body bg (center top, v24.2 scroll not fixed = no iOS repaint blur), generic+Catan+Flip7 boards + navy header hidden',
-    /gradient/i.test(ccLook.img) && !/meadow-bg\.svg/.test(ccLook.img) && /^scroll/.test(ccLook.att) && ccLook.gen === 'none' && ccLook.hdr === 'none' && ccLook.catanBoard === 'none' && ccLook.f7Board === 'none', ccLook);
-  check('carc: no photographic meadow backdrop behind the tally', !/meadow-bg\.svg/.test(ccLook.img), ccLook);
+  check('carc: meadow-bg.svg body bg (cover / center top, v24.2 scroll not fixed = no iOS repaint blur), generic+Catan+Flip7 boards + navy header hidden',
+    /assets\/carcassonne\/meadow-bg\.svg/.test(ccLook.img) && ccLook.size === 'cover' && ccLook.pos === '50% 0%' && ccLook.att === 'scroll' && ccLook.gen === 'none' && ccLook.hdr === 'none' && ccLook.catanBoard === 'none' && ccLook.f7Board === 'none', ccLook);
+  const ccBg = await page.evaluate(async () => { const r = await fetch('./assets/carcassonne/meadow-bg.svg', { cache: 'no-store' }); const txt = await r.text();
+    const ok = await new Promise((res) => { const i = new Image(); i.onload = () => res(i.naturalWidth > 0); i.onerror = () => res(false); i.src = './assets/carcassonne/meadow-bg.svg'; });
+    return { status: r.status, bytes: txt.length, dataUri: /<image[^>]+href="data:image\/jpeg;base64,/.test(txt), ok }; });
+  check('carc: meadow-bg.svg 200 + data-URI jpeg + loads as image', ccBg.status === 200 && ccBg.dataUri && ccBg.ok && ccBg.bytes > 50000 && ccBg.bytes < 200000, ccBg);
   const ccHead = await page.evaluate(() => { const t = document.getElementById('cc-title'), s = document.getElementById('cc-sub'), cs = getComputedStyle(t), b = getComputedStyle(document.querySelector('.cc-banner'));
     return { title: t.innerText.trim(), sub: s.innerText.trim(), font: cs.fontFamily, color: cs.color, olives: document.querySelectorAll('.cc-banner .cc-olive').length, bannerBg: b.backgroundImage, stitch: getComputedStyle(document.querySelector('.cc-banner'), '::before').borderTopStyle }; });
   check('carc: CARCASSONNE / FINAL SCORE TALLY parchment banner, walnut Cinzel, 2 olive branches, dashed stitching',
