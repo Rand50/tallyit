@@ -439,6 +439,7 @@
     LINKS = (d.record && d.record._v26links) || {};
     root.setAttribute('data-game', model.gameKey);
     root.setAttribute('data-mode', S.mode);
+    if (d.record && (d.record.id || d.record.sharedGameId)) root.setAttribute('data-game-id', String(d.record.sharedGameId || d.record.id));
     const lockNote = S.mode === 'view' && S.msg ? `<div class="v26-hist-locknote" role="alert">${IC.lock}<span>${esc(S.msg)}</span></div>` : '';
     if (S.mode === 'view') {
       root.innerHTML = frame(model.gameName, d.canEdit ? `<button type="button" class="v26-hist-btn v26-hist-btn-edit" data-act="edit">${IC.edit}<span>Edit</span></button>` : '', lockNote + viewBody(model, d));
@@ -473,7 +474,7 @@
       ${img ? `<img class="v26-hist-art" src="${esc(img)}" alt="" width="56" height="56" decoding="async">` : `<span class="v26-hist-art v26-hist-art-ph" aria-hidden="true">${esc((model.gameName || '?').slice(0, 1))}</span>`}
       <div class="v26-hist-head-txt">
         <div class="v26-hist-game">${esc(model.gameName)}</div>
-        <div class="v26-hist-sub">${bits.map(esc).join(' <span aria-hidden="true">&middot;</span> ')}</div>
+        <div class="v26-hist-sub">${bits.map(esc).join(' <span aria-hidden="true">&middot;</span> ')}${(() => { const T = global.TallyItGameTimer; try { const n = T && T.lookupDuration ? T.lookupDuration(rec) : 0; return n > 0 && T.chipHtml ? ' ' + T.chipHtml({ duration_seconds: n }) : ''; } catch (_) { return ''; } })()}</div>
         ${rec.createdByName ? `<div class="v26-hist-sub">Recorded by ${esc(rec.createdByName)}</div>` : ''}
         ${ed ? `<div class="v26-hist-edited" data-edited-at="${esc(ed.at)}">${IC.pencilSm}<span>Edited ${esc(fmtDate(ed.at))}${ed.by ? ' by ' + esc(ed.by) : ''}</span></div>` : ''}
       </div>

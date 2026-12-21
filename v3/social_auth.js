@@ -1155,9 +1155,18 @@
         payload: {
           rounds: Array.isArray(game.rounds) ? game.rounds : [],
           players: Array.isArray(game.players) ? game.players : [],
-          meta: game.meta || null,
+          meta: (function () {
+            const meta = Object.assign({}, game.meta && typeof game.meta === 'object' ? game.meta : {});
+            const n = Math.floor(Number(game.duration_seconds || meta.duration_seconds) || 0);
+            if (n > 0) meta.duration_seconds = n;
+            return Object.keys(meta).length ? meta : (game.meta || null);
+          })(),
           version: game.version || null,
-          target: game.target || null
+          target: game.target || null,
+          duration_seconds: (function () {
+            const n = Math.floor(Number(game.duration_seconds || (game.meta && game.meta.duration_seconds)) || 0);
+            return n > 0 ? n : undefined;
+          })()
         }
       };
 

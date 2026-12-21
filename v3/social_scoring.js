@@ -655,6 +655,7 @@
       winnerNames,
       players,
       meta: raw.meta || summary.meta || null,
+      duration_seconds: raw.duration_seconds || (raw.meta && raw.meta.duration_seconds) || summary.duration_seconds || null,
       rounds: Array.isArray(summary.rounds) ? summary.rounds : [],
       roundsCount: summary.rounds_count ?? (Array.isArray(summary.rounds) ? summary.rounds.length : 0),
       myScore: myEntry ? myEntry.score : null,

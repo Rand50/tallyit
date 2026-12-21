@@ -188,12 +188,13 @@
     const sharedId = g.sharedGameId || (g.source === 'shared' ? g.id : '');
     const winners = rows.filter((p) => p.isWinner).map((p) => p.name);
     const v30 = (() => { const V = global.TallyItV30; try { return V && V.cardMarks ? V.cardMarks(g, sharedId) : null; } catch (_) { return null; } })(); // v30: posted / photo / note marks
-    const aria = [name, dayLabel(t, now), winners.length ? 'won by ' + winners.join(' and ') : ''].filter(Boolean).join(', ') + '.' + (v30 && v30.aria ? ' ' + v30.aria : '') + ' Open details';
+    const durChip = (() => { const T = global.TallyItGameTimer; try { return T && T.chipHtml ? T.chipHtml({ duration_seconds: T.lookupDuration ? T.lookupDuration(g) : 0 }) : ''; } catch (_) { return ''; } })();
+    const aria = [name, dayLabel(t, now), winners.length ? 'won by ' + winners.join(' and ') : ''].filter(Boolean).join(', ') + '.' + (v30 && v30.aria ? ' ' + v30.aria : '') + (durChip ? ' Duration ' + ((global.TallyItGameTimer && TallyItGameTimer.formatDuration(TallyItGameTimer.lookupDuration(g))) || '') + '.' : '') + ' Open details';
     const img = meta.art || meta.img;
     return `<article class="v27-hl-card" data-game="${esc(gk)}" data-game-id="${esc(g.id)}"${sharedId ? ` data-shared-id="${esc(sharedId)}"` : ''} role="button" tabindex="0" aria-label="${esc(aria)}">
       <div class="v27-hl-hd">${img ? `<img class="v27-hl-art" src="${esc(img)}" alt="" width="44" height="44" decoding="async" loading="lazy">` : `<span class="v27-hl-art v27-hl-art-ph" aria-hidden="true">${esc(String(name).slice(0, 1))}</span>`}
         <div class="v27-hl-nm"><div class="v27-hl-gn">${esc(name)}</div>${ver ? `<div class="v27-hl-vr" title="${esc(ver)}">${esc(ver)}</div>` : ''}</div>
-        <div class="v27-hl-dt">${esc(dayLabel(t, now))}${v30 ? v30.html : ''}</div></div>
+        <div class="v27-hl-dt">${esc(dayLabel(t, now))}${durChip}${v30 ? v30.html : ''}</div></div>
       ${shown.length ? `<ol class="v27-hl-sts">${li}</ol>` : ''}${extra > 0 ? `<div class="v27-hl-more">+${extra} more</div>` : ''}
       ${ft.length ? `<div class="v27-hl-ft">${ft.map(esc).join(' <span aria-hidden="true">&middot;</span> ')}</div>` : ''}
     </article>`;
