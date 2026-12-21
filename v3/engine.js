@@ -768,6 +768,9 @@
       || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
     ));
     if (S) S.finishSession(id, { record: false });
+    if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
+      try { TallyItGameTimer.clearSession(id); } catch (_) {}
+    }
     try { localStorage.removeItem(KEY_ACTIVE); } catch (_) {}
     if (focused || (currentGame && currentIds.indexOf(id) >= 0)) {
       if (isNertz()) { nzCloseSheet(); nzPopIdx = -1; }
@@ -961,7 +964,11 @@
     }
     const DL = global.DiceLogic, diceStats = DL ? DL.buildDiceSummary(currentGame, { gamesCatalog: GAMES }) : null;
     if (diceStats) finished.meta = { ...(finished.meta || {}), diceStats };
+    if (global.TallyItGameTimer && typeof TallyItGameTimer.attachToRecord === 'function') {
+      try { TallyItGameTimer.attachToRecord(finished); } catch (_) {}
+    }
     delete finished.diceRolls;
+    delete finished.gameTimer;
     if (currentGame.v20Recorded) finished.v20Recorded = true;
     delete finished.sessionId;
     delete finished.customUndo;
@@ -4151,7 +4158,8 @@
     return {
       id: g.id, game_type: g.type, variant: g.version || null, group_id: g.group_id || null, group_name: g.group_name || null,
       created_by: g.created_by || null, played_at: g.endTime || null, meta: g.meta || null,
-      summary: { local_game_id: g.client_game_id || null, target: g.target ?? null, rounds: g.rounds || [], start_time: g.startTime || null },
+      summary: { local_game_id: g.client_game_id || null, target: g.target ?? null, rounds: g.rounds || [], start_time: g.startTime || null, duration_seconds: g.duration_seconds || (g.meta && g.meta.duration_seconds) || null },
+      duration_seconds: g.duration_seconds || (g.meta && g.meta.duration_seconds) || null,
       ...(g.winner && !(g.meta && g.meta.mode === 'teams') ? { winner: g.winner } : {}),
       ...((g.meta && g.meta.mode === 'teams') && g.winner ? { winner_names: [g.winner] } : {}),
       participants: (g.players || []).map((p) => ({ user_id: p.user_id || p.userId || null, display_name: p.name, score: p.score, is_winner: !!(p.is_winner ?? p.isWinner), meta: swMeta(p),

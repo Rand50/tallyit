@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v40-feed-interactions-2026-12-21'
+BUILD = 'v49-game-timer-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1004,5 +1004,21 @@ if 'id="v40-feed-ix-css"' not in html:
 assert html.count('id="v40-feed-ix"') == 1 and html.count('id="v40-feed-ix-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v40 feed interactions ok', len(html))
+# ---- optional game timer: one shared pill above the dock on every active game ----
+_gt_css = (V/'game_timer.css').read_text()
+_gt_js = (V/'game_timer.js').read_text(); assert 'global.TallyItGameTimer' in _gt_js
+for _n, _t in [('css', _gt_css), ('js', _gt_js)]:
+    assert not _emoji.search(_t), 'emoji in game timer ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _gt_css, flags=re.S)): raise SystemExit('game_timer.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="game-timer-css"' not in html:
+    _gt_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _gt_css)
+    _gt_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _gt_css_out)
+    html = html.replace('</head>', '<style id="game-timer-css">\n' + _gt_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="game-timer">\n' + _gt_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="game-timer"') == 1 and html.count('id="game-timer-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('game timer ok', len(html))
 
 

@@ -91,6 +91,8 @@
       endTime: x.ended_at || null, startTime: x.ended_at || null, winner: x.winner_name || null,
       players: (x.players || []).map((p) => ({ name: p.display_name || 'Player', score: Number(p.score) || 0, isWinner: !!p.is_winner })),
       createdBy: x.recorder_id || null, sharedByName: x.recorder_name || null,
+      duration_seconds: x.duration_seconds || (x.meta && x.meta.duration_seconds) || null,
+      meta: x.meta || null,
       _v30: { is_posted: !!x.is_posted, has_note: !!x.has_note, has_photo: !!x.has_photo, i_played: !!x.i_played }
     };
   }

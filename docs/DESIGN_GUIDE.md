@@ -136,6 +136,13 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - **Admin inbox:** a Feedback tile on Admin Stats opens a full-height panel. It has a game filter (with counts and average rating), All / New / Read / Done tabs with counts, 20 notes per page with Show more, and a detail view with stars, message, From / Game / Sent / Build / Device, New / Mark read / Mark done, and a private note.
 - **Adding a game:** add one line to `GAMES` in `v3/v38_feedback.js` (`key: [name, surf, ink, muted, line, field, acc, accInk, headFont]`, copied from the game's `--ls-*` tokens). The Setup and score detection, padding and sheet need no other change. A game without a line still works with the neutral app palette. Dark tabletops (Aeon's End Gravehold, Backgammon mahogany, Ticket to Ride midnight) use a brass or lantern border so the chip stays visible against the table.
 
+### 1.12 Optional game timer
+
+- **Where:** every active game gets the same compact Timer pill, left-aligned to the dock tray and 8px above it (`#tt-gt`, `v3/game_timer.js`). Idle is a quiet `Timer` control with a monochrome stopwatch SVG. The score screen reserves a band above the dock so the pill never sits on a scoring control. Per-game headers stay unchanged.
+- **Controls:** tap idle to start (`0:00`, then `12:34` or `1:05:22`, `tabular-nums`). Tap while running to pause; tap while paused to resume. Reset (44px) appears only while paused. Leave or parking the game pauses it. Delete clears it. Opening Log freezes a running timer; Keep playing leaves the frozen time paused.
+- **Log / History / Feed:** if the timer was used, the Log sheet shows `Game duration: 42m` with Clear. `duration_seconds` is stored on the local history record and in `games.payload` / `payload.meta`. History list, History detail, and Feed cards show a quiet duration label only when that value is present.
+- Hidden while a sheet is open. 44px taps, solid dock colours, no blur, no emoji.
+
 ---
 
 ## 2. Safe area and the 112px line

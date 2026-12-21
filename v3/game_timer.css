@@ -1,0 +1,63 @@
+/* TallyIt optional game timer. Shared chrome: one pill above the dock on every active game.
+   Solid surfaces, 44px taps, tabular-nums, 1.75px SVG, no blur, no emoji. */
+
+.tt-gt {
+  --v262-surf: #14161b; --v262-fg: #f2f3f5; --v262-frame: rgba(255,255,255,0.22); --v262-acc: #d4a853; --v262-acc-ink: #14161b;
+  position: fixed; z-index: 46; display: flex; align-items: center; gap: 6px;
+  left: 12px; bottom: 160px; margin: 0; padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  pointer-events: none;
+}
+.tt-gt[hidden] { display: none !important; }
+.tt-gt-pill, .tt-gt-reset {
+  pointer-events: auto; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  height: 44px; min-height: 44px; min-width: 44px; margin: 0; padding: 0 12px;
+  border-radius: 12px; border: 1px solid var(--v262-frame); background: var(--v262-surf); color: var(--v262-fg);
+  font-size: 14px; font-weight: 600; line-height: 1; cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; white-space: nowrap;
+}
+.tt-gt-reset { width: 44px; padding: 0; }
+.tt-gt-reset[hidden] { display: none !important; }
+.tt-gt-ic { width: 18px; height: 18px; flex: 0 0 auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.tt-gt-lbl { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+.tt-gt.is-idle .tt-gt-pill { color: var(--v262-fg); }
+.tt-gt.is-running .tt-gt-pill { border-color: var(--v262-acc); }
+.tt-gt.is-paused .tt-gt-pill { opacity: 0.88; }
+.tt-gt-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--v262-acc); flex: 0 0 auto;
+}
+.tt-gt-dot[hidden] { display: none !important; }
+.tt-gt-pill:focus-visible, .tt-gt-reset:focus-visible, .tt-gt-log-clear:focus-visible { outline: 2px solid var(--v262-acc); outline-offset: 2px; }
+html.tt-sheet-open .tt-gt { visibility: hidden !important; pointer-events: none !important; }
+/* Reserve a band above the dock so the pill never sits on a scoring control. */
+html.tt-gt-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-gt-pad, 60px)) !important; }
+html.tt-gt-on #view-active.view.active {
+  box-sizing: border-box !important;
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px !important;
+}
+
+.tt-gt-log {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin: 0 0 12px; min-height: 44px;
+  color: inherit; font-size: 14px; font-weight: 600;
+}
+.tt-gt-log[hidden] { display: none !important; }
+.tt-gt-log-txt { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-variant-numeric: tabular-nums; }
+.tt-gt-log-clear {
+  flex: 0 0 auto; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: 12px;
+  border: 1px solid currentColor; background: transparent; color: inherit;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+}
+
+.tt-gt-chip {
+  display: inline-flex; align-items: center; gap: 4px; margin-left: 6px;
+  color: inherit; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap;
+  vertical-align: middle;
+}
+.tt-gt-chip-ic { width: 14px; height: 14px; }
+.v27-hl-dt .tt-gt-chip { margin-left: 6px; }
+.v26-hist-sub .tt-gt-chip { margin-left: 8px; }
