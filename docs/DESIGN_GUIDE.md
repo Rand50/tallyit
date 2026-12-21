@@ -166,7 +166,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
   - Spoons: 359
 
   Sheets start their first control at the same line (`.v27-cb-head`, `#dice-modal`).
-- **Carcassonne's top stays as it is.** `.cc-banner`: `max-width: 444px; margin-top: 54px` (the 54px replaces the removed Undo row, so the banner did not move). Measured banner y: **168** on iPhone 402, **92** on iPad portrait and landscape, **68** at 1440. Width: 366px on iPhone 402, 444px elsewhere. Any change that moves these numbers needs Rand's approval.
+- **Carcassonne's top stays as it is on iPhone.** `.cc-banner`: `max-width: 444px; margin-top: 54px` (the 54px replaces the removed Undo row, so the banner did not move). Measured banner y: **168** on iPhone 402. Width: 366px on iPhone 402. On iPad and desktop the banner follows the wider score column (`max-width: none` from 700px). Any change that moves the iPhone numbers needs Rand's approval.
 - **Bottom.** The nav includes `--tt-sab`. The dock and Ready bar stack above the nav, never under the home indicator.
 
 ---

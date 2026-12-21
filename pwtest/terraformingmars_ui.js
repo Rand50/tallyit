@@ -153,13 +153,13 @@ async function addPlayer(P, name) {
     check(T('Milestone badges share one height and +5 stays on one line'), chrome.ms.length === 5 && chrome.ms.every((h) => h === chrome.ms[0]) && !chrome.wrap, chrome);
     check(T('Awards card has no helper sentence'), !chrome.note, chrome);
     if (vp.n === 'desk') check(T('Desktop 1440 VP tiles sit fully above the floating dock'), !chrome.dockOverlap, chrome);
-    await P.evaluate(() => window.scrollTo(0, 0));
+    await P.evaluate(() => { window.scrollTo(0, 0); const v = document.getElementById('view-active'); if (v) v.scrollTop = 0; });
     await L.sleep(200);
     await shot('score');
     await P.evaluate(() => { const el = document.getElementById('tm-tiles'); if (el) el.scrollIntoView({ block: 'center' }); });
     await L.sleep(200);
     await shot('score_tiles');
-    await P.evaluate(() => window.scrollTo(0, 0));
+    await P.evaluate(() => { window.scrollTo(0, 0); const v = document.getElementById('view-active'); if (v) v.scrollTop = 0; });
     await L.sleep(120);
     check(T('Score screen has no sideways scroll'), await overflow());
 
@@ -175,7 +175,7 @@ async function addPlayer(P, name) {
       .filter((x) => x.w < 44 || x.h < 44));
     check(T('Every visible control is at least 44px'), small.length === 0, small);
 
-    await P.evaluate(() => window.scrollTo(0, 1e7));
+    await P.evaluate(() => { window.scrollTo(0, 1e7); const v = document.getElementById('view-active'); if (v) v.scrollTop = v.scrollHeight; });
     await L.sleep(200);
     const scan = await P.evaluate(L.overlapScan, { atBottom: true });
     check(T('No overlapping controls at scroll end'), scan.pairs.length === 0 && scan.covered.length === 0, { pairs: scan.pairs.slice(0, 6), covered: scan.covered.slice(0, 6) });
