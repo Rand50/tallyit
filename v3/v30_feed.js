@@ -305,6 +305,7 @@
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
+    const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
     $$('img.v30-fd-th[data-path]', list).forEach(armThumb);
   }
   const skel = (n) => Array.from({ length: n }, () => '<article class="v27-hl-card v30-fd-sk" data-game="other" aria-hidden="true"><div class="r1"><i class="art"></i><div class="nm"><i class="a"></i><i class="b"></i></div><i class="d"></i></div><i class="l" style="width:70%"></i><i class="l" style="width:62%"></i><i class="l" style="width:48%"></i></article>').join('');

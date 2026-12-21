@@ -1174,8 +1174,8 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     const s0 = hist[0] && hist[0].meta && hist[0].meta.diceStats;
     check('v15 finish: history[0].meta.diceStats saved (totalRolls, digital/manual, counts, 2d6 config)', !!s0 && s0.totalRolls === nRolls && s0.manualCount === 11 && s0.digitalCount === 1 && s0.counts[8] >= 3 && s0.config.label === '2d6', s0);
     check('v15 finish: diceStats persisted to gst_cache; raw diceRolls not duplicated into history', !!(cache[0].meta && cache[0].meta.diceStats && cache[0].meta.diceStats.totalRolls === nRolls) && !('diceRolls' in hist[0]));
-    const cardDice = await D.evaluate(() => !!document.querySelector('#history-list .v27-hl-card .history-dice')); await hlOpen(D); const hl = await D.evaluate(() => { const el = document.querySelector('#v26-hist-sheet .v26-hist-dice'); return el ? el.textContent.trim() : null; }); await hlClose(D);
-    check('v27 finish: History list card has no dice line; the detail sheet footer shows the muted "N dice rolls" line', !cardDice && hl === `${nRolls} dice rolls` && await D.evaluate(() => document.getElementById('view-history').classList.contains('active')), { cardDice, hl });
+    const cardDice = await D.evaluate(() => !!document.querySelector('#history-list .v27-hl-card .history-dice')); await hlOpen(D); const hl = await D.evaluate(() => { const el = document.querySelector('#v26-hist-sheet .v53-cl-stats'); return el ? { rolls: ((el.querySelector('.v26-hist-hint') || el.querySelector('.v53-cl-sum') || {}).textContent || ''), bars: el.querySelectorAll('.v53-cl-bar').length } : null; }); await hlClose(D);
+    check('v27 finish: History list card has no dice line; the detail sheet shows the Catan roll-stats histogram', !cardDice && hl && hl.bars === 11 && new RegExp(String(nRolls) + ' rolls?').test(hl.rolls) && await D.evaluate(() => document.getElementById('view-history').classList.contains('active')), { cardDice, hl });
     const shared = await D.evaluate(() => { const sc = window.SocialScoring; if (!sc || !sc.normalizeSharedGameRecord) return 'n/a'; const h = window.ScoreTracker.getState().history[0];
       const r = sc.normalizeSharedGameRecord({ id: 'x', gameType: 'catan', players: h.players, meta: h.meta, endTime: h.endTime }); return !!(r && r.meta && r.meta.diceStats && r.meta.diceStats.totalRolls === h.meta.diceStats.totalRolls); });
     check('v15 finish: meta.diceStats round-trips through normalizeSharedGameRecord', shared === true || shared === 'n/a', shared);
@@ -1184,10 +1184,10 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     await D.evaluate(() => { window.selectCatanPlayer(0); window.catanStep(1); }); // distinct result so history de-dup (5s bucket) keeps both cards
     await D.click('#v262-log'); await D.click('#btn-v21-end-save'); await D.waitForTimeout(500);
     const h2 = await D.evaluate(() => window.ScoreTracker.getState().history[0]);
-    await hlOpen(D, '#history-list .v27-hl-card >> nth=0'); const dl0 = await D.evaluate(() => !!document.querySelector('#v26-hist-sheet .v26-hist-dice')); await hlClose(D);
-    await hlOpen(D, '#history-list .v27-hl-card >> nth=1'); const dl1 = await D.evaluate(() => !!document.querySelector('#v26-hist-sheet .v26-hist-dice')); await hlClose(D);
+    await hlOpen(D, '#history-list .v27-hl-card >> nth=0'); const dl0 = await D.evaluate(() => !!document.querySelector('#v26-hist-sheet .v53-cl-stats')); await hlClose(D);
+    await hlOpen(D, '#history-list .v27-hl-card >> nth=1'); const dl1 = await D.evaluate(() => !!document.querySelector('#v26-hist-sheet .v53-cl-stats')); await hlClose(D);
     const lines = [dl0, dl1];
-    check('v15 finish with 0 rolls: no meta.diceStats, no dice line in that game\'s detail (the earlier game with rolls still has one)', h2.type === 'catan' && !(h2.meta && h2.meta.diceStats) && lines[0] === false && lines[1] === true, { meta: h2.meta, lines });
+    check('v15 finish with 0 rolls: no meta.diceStats, no roll-stats histogram in that game\'s detail (the earlier game with rolls still has one)', h2.type === 'catan' && !(h2.meta && h2.meta.diceStats) && lines[0] === false && lines[1] === true, { meta: h2.meta, lines });
 
     // ---- Generic header mount for any future dice game
     await D.evaluate(() => window.DiceLogic.registerDiceConfig('other', { count: 2, sides: 6 }));
@@ -2083,7 +2083,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
             admin: vis(document.getElementById('btn-open-admin')), fs: vis(document.getElementById('btn-menu-fullscreen')), signout: vis(document.getElementById('btn-signout')), left: r.left, right: r.right,
             items: [...menu.querySelectorAll('[role="menuitem"]')].filter(vis).map((b) => b.textContent.trim()), emoji: /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(menu.innerText) }; });
         check('v20.1 header menu opens top-right inside viewport with status line (Synced + admin email)', m.open && m.exp === 'true' && m.sync === 'Synced' && m.email === 'randw50@gmail.com' && m.left >= 0 && m.right <= 390, m);
-        check('v20.1 header menu items: Admin Stats, Full Screen, Sign out, then the Privacy Policy and Terms of Service links (zero emojis)', m.admin && m.fs && m.signout && m.items.join('|') === 'Admin Stats|Full Screen|Sign out|Privacy Policy|Terms of Service' && !m.emoji, m.items);
+        check('v20.1 header menu items: Edit Name, Admin Stats, Full Screen, Sign out, then the Privacy Policy and Terms of Service links (zero emojis)', m.admin && m.fs && m.signout && m.items.join('|') === 'Edit Name|Admin Stats|Full Screen|Sign out|Privacy Policy|Terms of Service' && !m.emoji, m.items);
         await pg.screenshot({ path: path.join(__dirname, 'v20_1-header-menu.png') });
         await pg.mouse.click(120, 500); await pg.waitForTimeout(150);
         check('v20.1 header menu closes on outside tap', await pg.evaluate(() => document.getElementById('v20-header-menu').hidden && document.getElementById('btn-header-menu').getAttribute('aria-expanded') === 'false'));
@@ -2110,7 +2110,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
       check('v20.1 standalone PWA: Full Screen button hidden, only the Menu button remains on the right', !h.keys.includes('fs') && h.keys.includes('menu') && h.actionCount === 1 && h.overlaps.length === 0 && h.leafOverlaps.length === 0, { keys: h.keys, n: h.actionCount });
       await pg.click('#btn-header-menu'); await pg.waitForTimeout(150);
       const items = await pg.evaluate(() => [...document.querySelectorAll('#v20-header-menu [role="menuitem"]')].filter((b) => !b.hidden && getComputedStyle(b).display !== 'none').map((b) => b.textContent.trim()).join('|'));
-      check('v20.1 standalone PWA: menu shows Admin Stats + Sign out + Privacy Policy and Terms of Service links, no Full Screen item', items === 'Admin Stats|Sign out|Privacy Policy|Terms of Service', items);
+      check('v20.1 standalone PWA: menu shows Edit Name + Admin Stats + Sign out + Privacy Policy and Terms of Service links, no Full Screen item', items === 'Edit Name|Admin Stats|Sign out|Privacy Policy|Terms of Service', items);
       check('v20.1 standalone: zero console errors / page errors', errs.length === 0, errs);
       await c.close();
     }
