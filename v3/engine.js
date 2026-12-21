@@ -44,7 +44,7 @@
       versions: ['Tharsis', 'Hellas', 'Elysium'], target: () => null, detailedLabel: 'Final Scoring' },
     { id: 'euchre', name: 'Euchre', img: 'assets/euchre/euchre_tile.webp', art: 'assets/euchre/euchre_tile.webp', icon: 'EU', minPlayers: 4, maxPlayers: 4, defaultPlayers: 4,
       versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
-    { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3, fit: 'contain',
+    { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3,
       versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
