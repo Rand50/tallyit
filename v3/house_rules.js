@@ -97,7 +97,8 @@
       terraformingmars: 'terraformingmars',
       'terraforming mars': 'terraformingmars',
       'terraforming-mars': 'terraformingmars',
-      terraforming_mars: 'terraformingmars'
+      terraforming_mars: 'terraformingmars',
+      euchre: 'euchre'
     };
     return aliases[k] || k;
   }
@@ -503,7 +504,7 @@
       },
       {
         key: 'stickTheDealer', label: 'Stick the Dealer', type: 'boolean',
-        defaultValue: false,
+        defaultValue: true,
         hint: 'Dealer must call trump if everyone passes twice.',
         diff: (v) => v ? 'Stick the Dealer enabled (dealer must call trump).' : 'Dealer may pass.'
       },

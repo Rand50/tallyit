@@ -48,6 +48,7 @@
     backgammon:  'Backgammon',
     tickettoride:'Ticket to Ride',
     terraformingmars:'Terraforming Mars',
+    euchre:      'Euchre',
     other:       'Custom'
   };
 

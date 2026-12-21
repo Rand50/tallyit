@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v44-spoons-walnut-2026-12-20'
+BUILD = 'v45-euchre-2026-12-20'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -46,10 +46,10 @@ sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -89,8 +89,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -432,6 +432,39 @@ for _p in sorted((V/'assets/terraformingmars').glob('*.webp')):
 assert (V/'assets/terraformingmars/tm_backdrop.webp').is_file() and (V/'assets/terraformingmars/tm_backdrop.webp').stat().st_size > 20000, 'missing terraforming mars backdrop'
 assert (V/'assets/terraformingmars/tm_tr_globe.webp').is_file() and (V/'assets/terraformingmars/tm_greenery_hex.webp').is_file()
 assert 'assets/terraformingmars/tm_backdrop.webp' in tm_markup and 'assets/terraformingmars/tm_tr_globe.webp' in tm_markup
+# ---- Euchre (Lakeside Card Room & Brass Trump Cube): euchre.css + markup + logic + UI ----
+eu_css = re.sub(r'/\*.*?\*/', '', (V/'euchre.css').read_text(), flags=re.S)
+def _eu_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (min-width: 700px)',):
+                    raise SystemExit('euchre.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-euchre'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-euchre'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_eu_scope(eu_css)
+assert not _emoji.search(eu_css), 'emoji in euchre.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', eu_css): raise SystemExit('euchre.css: no blur, no fixed background-attachment')
+eu_markup = re.sub(r'<!--.*?-->\s*', '', (V/'euchre_markup.html').read_text(), flags=re.S).strip()
+assert eu_markup.startswith('<div id="eu-shell"') and eu_markup.count('id="eu-shell"') == 1
+eu_logic = (V/'euchre_logic.js').read_text(); assert 'global.EuchreLogic' in eu_logic
+eu_js = (V/'euchre.js').read_text(); assert 'global.EuchreUI' in eu_js
+for _n, _t in [('markup', eu_markup), ('js', eu_js), ('logic', eu_logic)]:
+    assert not _emoji.search(_t), 'emoji in euchre ' + _n
+(D/'assets/euchre').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/euchre').glob('*.webp')):
+    (D/'assets/euchre'/_p.name).write_bytes(_p.read_bytes())
+assert (V/'assets/euchre/euchre_tile.webp').is_file() and (V/'assets/euchre/euchre_tile.webp').stat().st_size > 20000, 'missing euchre tile art'
+assert 'eu-shell' in eu_markup and 'eu-recent' in eu_markup
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -444,6 +477,7 @@ html = html.replace('__SP_CSS__', sp_css).replace('__SP_MARKUP__', sp_markup).re
 html = html.replace('__BG_CSS__', bg_css).replace('__BG_MARKUP__', bg_markup).replace('__BG_LOGIC__', bg_logic).replace('__BG_JS__', bg_js)
 html = html.replace('__TTR_CSS__', ttr_css).replace('__TTR_MARKUP__', ttr_markup).replace('__TTR_LOGIC__', ttr_logic).replace('__TTR_JS__', ttr_js)
 html = html.replace('__TM_CSS__', tm_css).replace('__TM_MARKUP__', tm_markup).replace('__TM_LOGIC__', tm_logic).replace('__TM_JS__', tm_js)
+html = html.replace('__EU_CSS__', eu_css).replace('__EU_MARKUP__', eu_markup).replace('__EU_LOGIC__', eu_logic).replace('__EU_JS__', eu_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

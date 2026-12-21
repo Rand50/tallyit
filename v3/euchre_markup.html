@@ -1,0 +1,41 @@
+<!-- TallyIt Euchre Classic Card Club baize (#eu-shell). Driven by euchre.js over window.EuchreLogic. -->
+<div id="eu-shell" class="eu-shell" aria-label="Euchre">
+  <header class="eu-head">
+    <h1 class="eu-title">EUCHRE</h1>
+    <p class="eu-sub" id="eu-hand-label">HAND 1 · RACE TO 10</p>
+  </header>
+
+  <div class="eu-scores" id="eu-scores">
+    <article class="eu-card eu-card-0" id="eu-team-0">
+      <h2 class="eu-team-name" id="eu-team-0-name">Rand &amp; Audrey</h2>
+      <p class="eu-team-score" id="eu-score-0">0</p>
+      <div class="eu-pips" id="eu-pips-0" aria-hidden="true"></div>
+      <div class="eu-card-acts">
+        <button type="button" class="eu-act" id="eu-t0-p1" data-team="0" data-points="1"><span>+1</span><small>Hand</small></button>
+        <button type="button" class="eu-act" id="eu-t0-p2" data-team="0" data-points="2"><span>+2</span><small>March / Euchre</small></button>
+        <button type="button" class="eu-act" id="eu-t0-p4" data-team="0" data-points="4"><span>+4</span><small>Lone</small></button>
+      </div>
+    </article>
+    <article class="eu-card eu-card-1" id="eu-team-1">
+      <h2 class="eu-team-name" id="eu-team-1-name">Alex &amp; Sam</h2>
+      <p class="eu-team-score" id="eu-score-1">0</p>
+      <div class="eu-pips" id="eu-pips-1" aria-hidden="true"></div>
+      <div class="eu-card-acts">
+        <button type="button" class="eu-act" id="eu-t1-p1" data-team="1" data-points="1"><span>+1</span><small>Hand</small></button>
+        <button type="button" class="eu-act" id="eu-t1-p2" data-team="1" data-points="2"><span>+2</span><small>March / Euchre</small></button>
+        <button type="button" class="eu-act" id="eu-t1-p4" data-team="1" data-points="4"><span>+4</span><small>Lone</small></button>
+      </div>
+    </article>
+  </div>
+
+  <p class="eu-recent" id="eu-recent" hidden></p>
+
+  <section class="eu-win" id="eu-win" hidden>
+    <p class="eu-win-text" id="eu-win-text"></p>
+    <div class="eu-win-acts">
+      <button type="button" class="eu-win-btn" id="eu-btn-log">Log</button>
+      <button type="button" class="eu-win-btn eu-win-btn-ghost" id="eu-btn-new">New Game</button>
+    </div>
+  </section>
+  <p class="eu-msg" id="eu-msg" hidden></p>
+</div>

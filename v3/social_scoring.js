@@ -39,6 +39,7 @@
     backgammon:  { id: 'backgammon',  name: 'Backgammon',   low: false },
     tickettoride:{ id: 'tickettoride',name: 'Ticket to Ride', low: false },
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
+    euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
