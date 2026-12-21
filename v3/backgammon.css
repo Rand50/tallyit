@@ -44,7 +44,7 @@ body.theme-backgammon #ttr-shell,
 body.theme-backgammon #dice-open-btn { display: none !important; }
 
 body.theme-backgammon #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0 8px;
 }
@@ -104,7 +104,7 @@ body.theme-backgammon .bg-board {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   aspect-ratio: 720 / 1180;
   height: auto;

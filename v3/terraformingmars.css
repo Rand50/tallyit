@@ -41,7 +41,7 @@ body.theme-terraformingmars #dice-open-btn { display: none !important; }
 body.theme-terraformingmars #tm-shell { display: flex; }
 
 body.theme-terraformingmars #view-active {
-  max-width: 560px;
+  max-width: none;
   margin: 0 auto;
   padding: 0;
 }

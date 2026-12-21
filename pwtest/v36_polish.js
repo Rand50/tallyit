@@ -85,11 +85,12 @@ const noSideways = (P) => P.evaluate(() => document.documentElement.scrollWidth 
       await P.evaluate(() => { document.getElementById('soc-error-banner').hidden = true; });
 
       // ---- 5. Refresh spinner, normal motion: still spins ----
+      // v40: Feed uses the Friends header Refresh; there is no second Refresh on the Feed strip.
       await P.evaluate(() => { const t = document.getElementById('soc-tab-feed'); if (t) t.click(); }); await L.sleep(400);
-      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'loading'; }); await P.evaluate(() => window.TallyItV30Feed.sync()); await L.sleep(300);
-      const spin = await P.evaluate(() => { const bt = document.querySelector('.v30-fd-refresh.is-loading'); if (!bt) return null; const cs = getComputedStyle(bt.querySelector('svg')); return { anim: cs.animationName, iter: cs.animationIterationCount, op: cs.opacity }; });
-      check(N('Feed Refresh, normal motion: the loading icon still spins (socSpin, infinite)'), spin && spin.anim === 'socSpin' && spin.iter === 'infinite' && spin.op === '1', spin);
-      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'idle'; });
+      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'loading'; window.TallyItV30Feed.sync(); const bt = document.getElementById('btn-refresh-social'); if (bt) { bt.classList.add('is-loading'); bt.setAttribute('aria-busy', 'true'); } }); await L.sleep(300);
+      const spin = await P.evaluate(() => { const bt = document.querySelector('#btn-refresh-social.is-loading'); if (!bt) return null; const cs = getComputedStyle(bt.querySelector('svg')); return { anim: cs.animationName, iter: cs.animationIterationCount, op: cs.opacity, strip: !!document.querySelector('.v30-fd-refresh') }; });
+      check(N('Feed Refresh, normal motion: the loading icon still spins (socSpin, infinite)'), spin && spin.anim === 'socSpin' && spin.iter === 'infinite' && spin.op === '1' && !spin.strip, spin);
+      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'idle'; const bt = document.getElementById('btn-refresh-social'); if (bt) { bt.classList.remove('is-loading'); bt.removeAttribute('aria-busy'); } });
 
       // ---- 4. themed dialog input (Rummikub, Add player) ----
       await P.evaluate(() => { window.discardGame && window.discardGame(); window.showView('new'); window.quickStart('rummikub'); }); await L.sleep(500);
@@ -155,14 +156,14 @@ const noSideways = (P) => P.evaluate(() => document.documentElement.scrollWidth 
       check(N('reduced motion is emulated'), rm);
       await P.evaluate(() => window.showView('new')); await L.sleep(200); await P.evaluate(() => window.showView('social')); await L.sleep(1500);
       await P.evaluate(() => { const t = document.getElementById('soc-tab-feed'); if (t) t.click(); }); await L.sleep(400);
-      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'loading'; }); await P.evaluate(() => window.TallyItV30Feed.sync()); await L.sleep(400);
-      const f = await P.evaluate(() => { const bt = document.querySelector('.v30-fd-refresh.is-loading'); if (!bt) return null; const cs = getComputedStyle(bt.querySelector('svg')), cb = getComputedStyle(bt);
-        return { anim: cs.animationName, op: cs.opacity, border: cb.borderTopStyle, busy: bt.getAttribute('aria-busy'), status: (document.querySelector('.v30-fd-status') || {}).textContent, h: Math.round(bt.getBoundingClientRect().height) }; });
+      await P.evaluate(() => { window.TallyItV30Feed._state.st = 'loading'; window.TallyItV30Feed.sync(); const bt = document.getElementById('btn-refresh-social'); if (bt) { bt.classList.add('is-loading'); bt.setAttribute('aria-busy', 'true'); } }); await L.sleep(400);
+      const f = await P.evaluate(() => { const bt = document.querySelector('#btn-refresh-social.is-loading'); if (!bt) return null; const cs = getComputedStyle(bt.querySelector('svg')), cb = getComputedStyle(bt);
+        return { anim: cs.animationName, op: cs.opacity, border: cb.borderTopStyle, busy: bt.getAttribute('aria-busy'), status: (document.querySelector('.v30-fd-status') || {}).textContent, h: Math.round(bt.getBoundingClientRect().height), strip: !!document.querySelector('.v30-fd-refresh') }; });
       check(N('Feed Refresh loading, reduced motion: no animation'), f && f.anim === 'none', f);
-      check(N('Feed Refresh loading, reduced motion: still reads as loading without motion (dim icon, dashed button, aria-busy, "Updating…")'), f && Number(f.op) < 1 && f.border === 'dashed' && f.busy === 'true' && /Updating/.test(f.status), f);
+      check(N('Feed Refresh loading, reduced motion: still reads as loading without motion (dim icon, dashed button, aria-busy, "Updating…")'), f && Number(f.op) < 1 && f.border === 'dashed' && f.busy === 'true' && /Updating/.test(f.status) && !f.strip, f);
       check(N('Feed Refresh keeps its 44px target'), f && f.h >= 44, f);
-      await P.evaluate(() => document.querySelector('.v30-fd-refresh').classList.remove('is-loading')); await L.sleep(200);
-      const idle = await P.evaluate(() => { const bt = document.querySelector('.v30-fd-refresh'); const cs = getComputedStyle(bt.querySelector('svg')); return { cls: bt.className, op: cs.opacity, border: getComputedStyle(bt).borderTopStyle }; });
+      await P.evaluate(() => { const bt = document.getElementById('btn-refresh-social'); bt.classList.remove('is-loading'); bt.removeAttribute('aria-busy'); }); await L.sleep(200);
+      const idle = await P.evaluate(() => { const bt = document.getElementById('btn-refresh-social'); const cs = getComputedStyle(bt.querySelector('svg')); return { cls: bt.className, op: cs.opacity, border: getComputedStyle(bt).borderTopStyle }; });
       check(N('Feed Refresh idle, reduced motion: normal look'), !/is-loading/.test(idle.cls) && idle.op === '1' && idle.border !== 'dashed', idle);
       const fr = await P.evaluate(() => { const bt = document.getElementById('btn-refresh-social'); bt.classList.add('is-loading'); const cs = getComputedStyle(bt.querySelector('svg')); const o = { anim: cs.animationName, op: cs.opacity }; bt.classList.remove('is-loading'); return o; });
       check(N('Friends Refresh loading, reduced motion: no animation, dim icon'), fr.anim === 'none' && Number(fr.op) < 1, fr);

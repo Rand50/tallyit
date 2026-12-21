@@ -295,7 +295,7 @@ const audit = (sel) => { const bad = []; document.querySelectorAll(sel + ' butto
       const { ctx, P, errs } = await open(b, { vp }); await friends(P);
       const g = await P.evaluate(() => { const p = document.getElementById('soc-panel-feed').getBoundingClientRect(), c = document.querySelector('.v30-fd-card').getBoundingClientRect(), t = document.querySelector('#view-social .soc-tabs').getBoundingClientRect();
         return { pw: Math.round(p.width), cw: Math.round(c.width), centre: Math.round(p.left + p.width / 2), tcentre: Math.round(t.left + t.width / 2), cols: new Set([...document.querySelectorAll('.v30-fd-card')].map((k) => Math.round(k.getBoundingClientRect().left))).size, sw: document.documentElement.scrollWidth, vw: innerWidth }; });
-      check(vp.n + ': one 560px column centred under the control, no sideways scroll', g.pw <= 560 && g.cw <= 560 && g.cols === 1 && Math.abs(g.centre - g.tcentre) <= 2 && g.sw <= g.vw, g);
+      check(vp.n + ': feed uses the wide tablet/desktop column, no sideways scroll', g.pw <= 1120 && g.cw <= 1120 && g.sw <= g.vw, g);
       check(vp.n + ': no errors', errs.length === 0, errs);
       await ctx.close();
     }

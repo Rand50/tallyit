@@ -526,6 +526,7 @@
       const open = !m.hidden;
       if (open && !was) onLogOpen();
       was = open;
+      sync();
     }).observe(m, { attributes: true, attributeFilter: ['hidden', 'class'] });
   }
 
@@ -560,6 +561,13 @@
     patchHistoryDetail();
     const shell = byId('app-shell');
     if (shell) new MutationObserver(sync).observe(shell, { subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    let sheetWas = sheetOpen();
+    new MutationObserver(() => {
+      const open = sheetOpen();
+      if (open === sheetWas) return;
+      sheetWas = open;
+      sync();
+    }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     doc.addEventListener('click', () => { global.setTimeout(sync, 0); }, true);
     global.addEventListener('resize', place);
     global.addEventListener('pageshow', sync);

@@ -112,7 +112,7 @@
 /* v36: reduced motion = no spin. Loading still shows without motion: the icon dims and the button reads as busy
    (the status line says "Updating..." and aria-busy is set). */
 @media (prefers-reduced-motion: reduce) {
-  .soc-refresh-btn.is-loading svg { animation: none; opacity: 0.45; }
+  .soc-refresh-btn.is-loading svg { animation: none; opacity: 0.45; transition: none; }
   .soc-refresh-btn.is-loading { color: #8b909c; border-style: dashed; }
 }
 

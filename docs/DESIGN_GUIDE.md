@@ -44,11 +44,11 @@ Every game uses these components as they are. A theme may reskin them (section 4
 | Dot | 7px circle at `top: 3px; left: calc(50% + 7px)` in `--tt-nav-dot`. It shows real pending state only. |
 | Skin | Only `--tt-nav-bg`, `--tt-nav-fg`, `--tt-nav-line`, `--tt-nav-dot` and `--tt-nav-font` change, under `body.theme-<game> .bottom-nav` |
 
-### 1.3 Score column: 560px (Column A)
+### 1.3 Score column: 560px on phone, wide on iPad and desktop (Column A)
 
-- `:root { --tt-col: 560px; }`. Every score shell (`#catan-board`, `#flip7-board`, `#carc-board`, `#generic-board`, `#sw-shell`, `#oh-shell`, `#ht-shell`, `#nz-shell`, `#rk-shell`, `#qw-shell`, `#sp-shell`) and Setup (`#setup-screen`) is `max-width: var(--tt-col); width: 100%`, centred.
-- Measured: 560px on iPad portrait, iPad landscape and 1440 desktop for all 11 games. On iPhone 402 the column is the screen minus the theme's own side padding (366–402px).
-- Flip 7, Carcassonne, Nertz, Rummikub and 7 Wonders keep their own side padding outside the 560px (`box-sizing: content-box`). A new game must not add a `max-width` cap of its own.
+- Phone: `:root { --tt-col: 560px; }`. Every score shell and Setup (`#setup-screen`) is `max-width: var(--tt-col); width: 100%`, centred. On iPhone 402 the column is the screen minus the theme's own side padding (366–402px).
+- iPad and desktop (`min-width: 700px`): `--tt-col` becomes `min(1120px, calc(100vw - 48px))`, matching Euchre's wide layout. Headers run full width. Flip 7 stays near its family-game width (`min(720px, var(--tt-col))`).
+- Flip 7, Carcassonne, Nertz, Rummikub and 7 Wonders keep their own side padding outside the column (`box-sizing: content-box`). A new game must not add a `max-width` cap of its own.
 
 ### 1.4 Tap targets: 44px minimum
 
@@ -83,7 +83,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - The Friends tab's segmented control has three segments: **Feed**, **Friends**, **Groups** (the old Friends | Groups control plus one segment). The active segment is a solid `--accent` fill, no gradient. The bottom nav does not change (§1.2).
 - The profile card (name, Edit, friend code, My QR, Scan QR) lives in the Friends segment, after Incoming Requests. Edit opens the Edit Name sheet (trimmed, 1–40 characters, 16px input, Save Name and Cancel). The same sheet opens from Edit Name in the account menu, under the display name. A signed-in save writes `profiles.display_name`. A signed-out or local-demo save stays on this device. The You chip, the profile card, and the account menu update without a reload.
 - The tab opens on **Friends** when friend requests are waiting, otherwise on **Feed**.
-- The Feed is one 560px column, centred on iPad and desktop. Each card is the History card (`.v27-hl-card`, the game's own palette) plus: a poster line ("**Audrey** posted 2h ago"; "**Dee** posted Sunday, 8:15 PM · with Zach" when the poster is not a friend; a quiet **"You posted"** in 14px regular, in place of the name, on the viewer's own cards — no new chip or slab), a 2-line excerpt of the note (notes run up to 500 characters; the full note is in the detail) with a 64px thumbnail on the right, and "You played in this game" in History's footer style when true (omitted on your own posts, which already say "You posted"). No posted / note / photo marks in the Feed: the content is shown. Tapping the card (outside the reaction and comment controls) opens the read-only detail, or your own History entry if you played or posted it.
+- The Feed is one column on phone and a wider two-card grid on iPad and desktop (`max-width: min(1120px, 100%)`). Each card is the History card (`.v27-hl-card`, the game's own palette) plus: a poster line ("**Audrey** posted 2h ago"; "**Dee** posted Sunday, 8:15 PM · with Zach" when the poster is not a friend; a quiet **"You posted"** in 14px regular, in place of the name, on the viewer's own cards — no new chip or slab), a 2-line excerpt of the note (notes run up to 500 characters; the full note is in the detail) with a 64px thumbnail on the right, and "You played in this game" in History's footer style when true (omitted on your own posts, which already say "You posted"). No posted / note / photo marks in the Feed: the content is shown. Tapping the card (outside the reaction and comment controls) opens the read-only detail, or your own History entry if you played or posted it.
 - **v40 reactions and comments** (`v3/v40_feed_interactions.js`): on each posted Feed card and in the post detail, five 44px monochrome SVG reactions (Like, GG, Trophy, Fire, Laugh) with a count, a Comment control, and a who-reacted line. Tapping Comment on a card opens the thread inline; the detail always shows the thread and a 16px composer (500 characters). Hidden when `list_feed_interactions` is missing.
 - **Own posted games appear in the Feed**, attributed **"You posted"** (they also stay in History). A game still shows if a friend recorded it or played in it; the viewer having played is not enough on its own (a game you sat in with no friend involved, and that you did not record, stays in History only). Unposting from History removes the card from the Feed at once; re-posting brings it back on the next refresh. No new-post dot.
 - Controls: the Friends header Refresh (it already reloads the active tab, including Feed) with an "Updated h:mm" line on the Feed, auto-refresh when the data is 60s old, and **Show more games** (10 per page). No second Refresh on the Feed strip. No pull-to-refresh, no infinite scroll.
@@ -94,10 +94,10 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 <img src="design-guide/iphone-402-setup-ready-bar.svg" width="300" alt="Setup on iPhone 402: Ready bar at card width above the nav">
 
-- `#v21-sticky-cta`. Width `var(--tt-cta-w, min(calc(100% - 24px), var(--tt-col)))`, max 560px. The script sets `--tt-cta-w` to the card's width.
+- `#v21-sticky-cta`. Width `var(--tt-cta-w, min(calc(100% - 24px), var(--tt-col)))`, max `var(--tt-col)`. The script sets `--tt-cta-w` to the card's width.
 - Radius 12px. Centred. The bottom sits 8px above the nav: `calc(var(--tt-nav-h) + var(--tt-sab) + 8px)`.
 - The surface is fully opaque, `--st-sticky-bg` per `#setup-screen.setup-theme-<key>`. No alpha.
-- Measured: 365px on iPhone 402 (card width) and 560px on iPad and desktop, 65px tall, radius 12px.
+- Measured: 365px on iPhone 402 (card width). On iPad and desktop the Ready bar follows the wider setup card. Height grows when the summary wraps; radius stays 12px.
 
 ### 1.8 Play grid: 4 square columns on desktop
 
@@ -166,7 +166,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
   - Spoons: 359
 
   Sheets start their first control at the same line (`.v27-cb-head`, `#dice-modal`).
-- **Carcassonne's top stays as it is.** `.cc-banner`: `max-width: 444px; margin-top: 54px` (the 54px replaces the removed Undo row, so the banner did not move). Measured banner y: **168** on iPhone 402, **92** on iPad portrait and landscape, **68** at 1440. Width: 366px on iPhone 402, 444px elsewhere. Any change that moves these numbers needs Rand's approval.
+- **Carcassonne's top stays as it is on iPhone.** `.cc-banner`: `max-width: 444px; margin-top: 54px` (the 54px replaces the removed Undo row, so the banner did not move). Measured banner y: **168** on iPhone 402. Width: 366px on iPhone 402. On iPad and desktop the banner follows the wider score column (`max-width: none` from 700px). Any change that moves the iPhone numbers needs Rand's approval.
 - **Bottom.** The nav includes `--tt-sab`. The dock and Ready bar stack above the nav, never under the home indicator.
 
 ---
@@ -179,7 +179,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 | No blur behind text or controls | No live `backdrop-filter` exists in the built `game_tracker.html` (every occurrence is `none`). `build.py` fails on any `backdrop-filter` in `v28_sweep.css`. Bars are opaque (`#v21-sticky-cta` `opacity: 1`, opaque `--st-sticky-bg`). No `background-attachment: fixed`. |
 | No decorative chips, pills, eyebrows, glows or stripes | A badge must report something true (for example, "Edited"). The Setup eyebrow, the sign-in eyebrow and the Friends tab badge were removed in v28 for this reason. |
 | No sideways page scroll | `document.documentElement.scrollWidth === innerWidth` at every size (measured on all 11 score screens). Inner strips may scroll on purpose: the History game strip scrolls with an edge fade on phones and wraps from 700px up. |
-| No full-width slabs that don't blend | Bars and panels are either the shared component above or sit inside the 560px column in the game's own surface. No edge-to-edge flat colour band that ignores the theme's art. |
+| No full-width slabs that don't blend | Bars and panels are either the shared component above or sit inside the score column in the game's own surface. Headers on iPad and desktop may run full width when they use the game's own surface. No edge-to-edge flat colour band that ignores the theme. |
 
 ---
 
@@ -192,7 +192,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 | A theme MAY change | A theme MAY NOT change |
 | --- | --- |
-| Colour: surfaces, ink, rules, accent and danger, through the component variables (`--v262-surf`, `--v262-fg`, `--v262-frame`, `--v262-acc`, `--v262-acc-ink`, `--v262-acc-frame`, `--v262-danger`; `--tt-nav-bg`, `--tt-nav-fg`, `--tt-nav-line`, `--tt-nav-dot`; `--tt-dlg-acc`, `--tt-dlg-acc-ink`; `--st-sticky-bg`) | Layout: the 560px column, the dock and nav position, the Ready bar width and offset, the Setup structure |
+| Colour: surfaces, ink, rules, accent and danger, through the component variables (`--v262-surf`, `--v262-fg`, `--v262-frame`, `--v262-acc`, `--v262-acc-ink`, `--v262-acc-frame`, `--v262-danger`; `--tt-nav-bg`, `--tt-nav-fg`, `--tt-nav-line`, `--tt-nav-dot`; `--tt-dlg-acc`, `--tt-dlg-acc-ink`; `--st-sticky-bg`) | Layout: the dock and nav position, the Ready bar offset, the Setup structure. Column width follows `--tt-col`. |
 | Type: the game's own typeface for its screens and for `--tt-nav-font` | Component structure: dock slots, nav tabs, sheet actions, the Log sheet's actions (Log and post | Log game, Keep playing) |
 | Art: official or approved box art, backgrounds running edge to edge | Tap sizes: the 44px floor, the 56px dock and 44px slots, the 48px nav tabs |
 | Texture: a material behind a surface if text stays at 4.5:1. Today only Catan uses one: wood under a 92% wash, via `--v262-mat`. | Order and labels: Undo / Leave / Log / Delete; Play / Tracker / Friends / History; "Log and post" / "Log game" / "Keep playing" |
@@ -269,7 +269,7 @@ Use with the tallyit-add-game skill and `docs/TEAM.md` → *Adding a game*.
 
 - [ ] Choose the game key once. Use it as `game.type`, as `body.theme-<key>` and as `setup-theme-<key>`, and register it with `TallyDockUndo` (§1.1).
 - [ ] `v3/<key>.css`: every selector starts with `body.theme-<key>`. Add a `check_scope` line in `build.py` (§4).
-- [ ] Score shell id added to the 560px column list. No own `max-width` (§1.3).
+- [ ] Score shell id added to the shared column list. No own `max-width` (§1.3).
 - [ ] The game's own Leave, Finish and Undo buttons are not shown. The dock provides all four actions (§1.1). Log goes through `TallyLogSheet`, with no extra actions (§1.6).
 - [ ] Skin values only: `body.theme-<key> #v262-ctl`, `.bottom-nav`, `.tt-dlg-card` and `#setup-screen.setup-theme-<key> { --st-sticky-bg }` (opaque) (§4).
 - [ ] The background runs edge to edge. No status-bar band. On iPhone 402, the first control is at or below 112px, inclusive (§2).

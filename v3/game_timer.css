@@ -31,6 +31,8 @@
 html.tt-sheet-open .tt-gt { visibility: hidden !important; pointer-events: none !important; }
 /* Reserve a band above the dock so the pill never sits on a scoring control. */
 html.tt-gt-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-gt-pad, 60px)) !important; }
+/* Feedback chip and the timer share the band above the dock; keep both reserved heights. */
+html.tt-fb-on.tt-gt-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-gt-pad, 60px) + var(--tt-fb-pad)) !important; }
 html.tt-gt-on #view-active.view.active {
   box-sizing: border-box !important;
   max-height: var(--tt-gt-view-max, none) !important;
@@ -39,6 +41,7 @@ html.tt-gt-on #view-active.view.active {
   -webkit-overflow-scrolling: touch;
   padding-bottom: 12px !important;
 }
+html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + var(--tt-fb-pad)) !important; }
 
 .tt-gt-log {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;

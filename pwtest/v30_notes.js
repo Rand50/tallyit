@@ -316,7 +316,7 @@ const audit44 = (sel) => { const bad = []; document.querySelectorAll(sel + ' but
       await P.click('#nav-social'); await L.sleep(1200);
       await P.click('.v30-fopen[aria-label^="Open Audrey"]'); await L.sleep(1200);
       const col = await P.evaluate(() => Math.round(document.querySelector('#v30-fs .v30-fs-col').getBoundingClientRect().width));
-      check('desktop: F1 sheet content sits in the 560 column', col === 560, col);
+      check('desktop: F1 sheet content uses the wide column', col >= 560 && col <= 1120, col);
       check('desktop: zero console / page errors', errs.length === 0, errs);
       await ctx.close();
     }
