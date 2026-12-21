@@ -189,6 +189,8 @@ body.theme-catan .app-header { display: none; }
 #eu-shell { display: none; }
 /* Wingspan Three Habitats Board: only shown with body.theme-wingspan */
 #ws-shell { display: none; }
+/* Harmonies painted landscape bands: only shown with body.theme-harmonies */
+#hm-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -349,6 +351,11 @@ __EU_CSS__
 <!-- ===================== WINGSPAN (Three Habitats Board; strictly scoped to body.theme-wingspan) ===================== -->
 <style id="wingspan-theme">
 __WS_CSS__
+</style>
+
+<!-- ===================== HARMONIES (Painted landscape bands; strictly scoped to body.theme-harmonies) ===================== -->
+<style id="harmonies-theme">
+__HM_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -525,6 +532,15 @@ __V21_SETUP_HEADER__
         <div class="v61-game-options-body">
           <label class="small" for="version-select">Version / Scoring rules</label>
           <select id="version-select"></select>
+          <div id="hm-setup" hidden>
+            <div class="hm-setup-spirit">
+              <div class="hm-setup-copy">
+                <span class="hm-setup-name">Nature's Spirit</span>
+                <span class="hm-setup-sub">Adds a scoring row. Off unless you turn it on.</span>
+              </div>
+              <button type="button" id="hm-spirit-toggle" class="hm-spirit-toggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
 __V20_VAR_BAR__
 __V22_HOUSE_RULES__
         </div>
@@ -655,6 +671,9 @@ __EU_MARKUP__
 
     <!-- Wingspan Three Habitats Board: only visible with body.theme-wingspan -->
 __WS_MARKUP__
+
+    <!-- Harmonies painted landscape bands: only visible with body.theme-harmonies -->
+__HM_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -960,6 +979,13 @@ __WS_LOGIC__
 </script>
 <script id="wingspan-ui">
 __WS_JS__
+</script>
+<!-- Harmonies scoring (window.HarmoniesLogic) + UI (window.HarmoniesUI) -->
+<script id="harmonies-logic">
+__HM_LOGIC__
+</script>
+<script id="harmonies-ui">
+__HM_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

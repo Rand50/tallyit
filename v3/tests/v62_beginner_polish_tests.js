@@ -78,7 +78,7 @@ t('one player on a multiplayer game gets a hint and a confirm; solo games do not
     assert.strictEqual(hint, V62.HINT, id);
     assert.ok(/multiplayer game/.test(hint), id);
   });
-  ['wingspan', 'aeonsend', 'terraformingmars', 'other'].forEach((id) => {
+  ['wingspan', 'aeonsend', 'terraformingmars', 'harmonies', 'other'].forEach((id) => {
     const min = id === 'other' ? undefined : 1;
     assert.strictEqual(V62.hintText({ id, minPlayers: min }, 1), '', id);
   });
@@ -100,7 +100,7 @@ t('catalog marks multiplayer games at minPlayers >= 2 and leaves solo games at 1
   });
   assert.strictEqual(minOf('euchre'), 4);
   assert.strictEqual(minOf('7wonders'), 3);
-  ['wingspan', 'aeonsend', 'terraformingmars'].forEach((id) => assert.strictEqual(minOf(id), 1, id));
+  ['wingspan', 'aeonsend', 'terraformingmars', 'harmonies'].forEach((id) => assert.strictEqual(minOf(id), 1, id));
 });
 
 t('setup shows the hint and confirms before starting a 1-player multiplayer game', () => {

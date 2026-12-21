@@ -966,6 +966,71 @@
   border-color: #2C5560;
 }
 
+/* 17. HARMONIES — painted landscape */
+#setup-screen.setup-theme-harmonies {
+  --st-bg: #FBF6EA;
+  --st-bg-image: linear-gradient(180deg, #D5E6F2 0%, #F6E7C0 28%, #FBF6EA 52%, #FBF6EA 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(28, 92, 104, 0.2);
+  --st-surface: #F7F1E4;
+  --st-surface-border: rgba(28, 92, 104, 0.16);
+  --st-text: #1A3340;
+  --st-muted: #4E646A;
+  --st-accent: #1C5C68;
+  --st-accent-soft: rgba(28, 92, 104, 0.12);
+  --st-accent-border: rgba(28, 92, 104, 0.4);
+  --st-cta-bg: #1C5C68;
+  --st-cta-text: #F7FBFC;
+  --st-cta-shadow: 0 4px 0 #143F48;
+  --st-sticky-bg: #FBF6EA;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #1A3340;
+  --st-input-placeholder: #6A7E84;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #1A3340;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen #hm-setup { display: none; }
+#setup-screen.setup-theme-harmonies #hm-setup { display: block; margin: 14px 0 2px; }
+#setup-screen.setup-theme-harmonies #hm-setup[hidden] { display: none; }
+#setup-screen.setup-theme-harmonies .hm-setup-spirit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 4px 2px;
+}
+#setup-screen.setup-theme-harmonies .hm-setup-copy { display: flex; flex-direction: column; min-width: 0; }
+#setup-screen.setup-theme-harmonies .hm-setup-name {
+  font-family: var(--st-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--st-text);
+}
+#setup-screen.setup-theme-harmonies .hm-setup-sub {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--st-muted);
+}
+#setup-screen.setup-theme-harmonies .hm-spirit-toggle {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(28, 92, 104, 0.35);
+  background: #FFFDF8;
+  color: #1A3340;
+  font-size: 16px;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-harmonies .hm-spirit-toggle.is-on {
+  background: #1C5C68;
+  color: #F7FBFC;
+  border-color: #143F48;
+}
+
 #setup-screen[class*="setup-theme-"] .v61-game-options {
   background: var(--st-surface);
   border-color: var(--st-surface-border);

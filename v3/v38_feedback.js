@@ -39,6 +39,7 @@
     terraformingmars: ['Terraforming Mars', '#24160f', '#f7f1e6', '#d8c4a8', '#e0b15a', '#140c09', '#c45a28', '#fff6ea', SYS],
     euchre: ['Euchre', '#143322', '#f7f1e4', '#c9d4c8', 'rgba(247,241,228,.22)', '#0e2418', '#f7f1e4', '#143322', SERIF],
     wingspan: ['Wingspan', '#FFFDF8', '#1E3338', '#4E646A', 'rgba(59,109,120,.22)', '#FAF8F3', '#3B6D78', '#F7FBFC', SERIF],
+    harmonies: ['Harmonies', '#FFFDF8', '#1A3340', '#4E646A', 'rgba(28,92,104,.22)', '#FBF6EA', '#1C5C68', '#F7FBFC', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];

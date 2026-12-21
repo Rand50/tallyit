@@ -244,7 +244,13 @@
     hr.dirty = true;
     if (rerender) renderKnobs();
     renderDiffs();
-    if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
+    if (hr.gameKey === 'harmonies' && key === 'boardSide') {
+      const want = hr.rules.boardSide === 'islands' ? 'Side B (Islands)' : 'Side A (River)';
+      try {
+        const STT = ST();
+        if (STT && typeof STT.setSetupVersion === 'function') STT.setSetupVersion(want);
+      } catch (_) {}
+    } else if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
       const want = hr.rules.oceaniaNectar ? 'Oceania Nectar' : 'Base Game';
       try {
         const STT = ST();

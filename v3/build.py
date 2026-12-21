@@ -65,10 +65,10 @@ sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -108,8 +108,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -525,6 +525,43 @@ assert (V/'assets/wingspan/wingspan-bluebird.png').is_file() and (V/'assets/wing
 assert (V/'assets/wingspan/wingspan-habitat-forest.jpg').is_file() and (V/'assets/wingspan/wingspan-habitat-grassland.jpg').is_file() and (V/'assets/wingspan/wingspan-habitat-wetland.jpg').is_file(), 'missing wingspan habitat art'
 assert 'assets/wingspan/wingspan-bluebird.png' in ws_markup
 assert b'data:image/webp;base64,' in (V/'assets/games/wingspan.svg').read_bytes()
+# ---- Harmonies (painted landscape bands): harmonies.css + markup + logic + UI ----
+hm_css = re.sub(r'/\*.*?\*/', '', (V/'harmonies.css').read_text(), flags=re.S)
+def _hm_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (min-width: 700px)', '@media (min-width: 1100px)', '@media (prefers-reduced-motion: reduce)'):
+                    raise SystemExit('harmonies.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-harmonies'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-harmonies'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_hm_scope(hm_css)
+assert not _emoji.search(hm_css), 'emoji in harmonies.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', hm_css): raise SystemExit('harmonies.css: no blur, no fixed background-attachment')
+hm_markup = re.sub(r'<!--.*?-->\s*', '', (V/'harmonies_markup.html').read_text(), flags=re.S).strip()
+assert hm_markup.startswith('<div id="hm-shell"') and hm_markup.count('id="hm-shell"') == 1
+hm_logic = (V/'harmonies_logic.js').read_text(); assert 'global.HarmoniesLogic' in hm_logic
+hm_js = (V/'harmonies.js').read_text(); assert 'global.HarmoniesUI' in hm_js
+for _n, _t in [('markup', hm_markup), ('js', hm_js), ('logic', hm_logic)]:
+    assert not _emoji.search(_t), 'emoji in harmonies ' + _n
+(D/'assets/harmonies').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/harmonies').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/harmonies'/_p.name).write_bytes(_p.read_bytes())
+assert (V/'assets/harmonies/harmonies-box-flat.webp').is_file() and (V/'assets/harmonies/harmonies-box-flat.webp').stat().st_size > 20000, 'missing harmonies box art'
+assert (V/'assets/harmonies/harmonies-band-forest-peaks.webp').is_file()
+assert (V/'assets/harmonies/harmonies-band-fields-village.webp').is_file()
+assert (V/'assets/harmonies/harmonies-band-river-wildlife.webp').is_file()
+assert 'harmonies-band-forest-peaks.webp' in hm_css
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -539,6 +576,7 @@ html = html.replace('__TTR_CSS__', ttr_css).replace('__TTR_MARKUP__', ttr_markup
 html = html.replace('__TM_CSS__', tm_css).replace('__TM_MARKUP__', tm_markup).replace('__TM_LOGIC__', tm_logic).replace('__TM_JS__', tm_js)
 html = html.replace('__EU_CSS__', eu_css).replace('__EU_MARKUP__', eu_markup).replace('__EU_LOGIC__', eu_logic).replace('__EU_JS__', eu_js)
 html = html.replace('__WS_CSS__', ws_css).replace('__WS_MARKUP__', ws_markup).replace('__WS_LOGIC__', ws_logic).replace('__WS_JS__', ws_js)
+html = html.replace('__HM_CSS__', hm_css).replace('__HM_MARKUP__', hm_markup).replace('__HM_LOGIC__', hm_logic).replace('__HM_JS__', hm_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \
