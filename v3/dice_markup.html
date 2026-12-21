@@ -42,10 +42,16 @@
       </button>
     </div>
 
+    <!-- Catan Cities & Knights Event Die toggle (Catan only) -->
+    <button type="button" id="dice-event-toggle" class="dice-event-toggle hidden" hidden aria-pressed="false" onclick="window.toggleEventDie && toggleEventDie()">
+      <span class="dice-event-toggle-mark" aria-hidden="true"></span>
+      <span>Event Die (C&amp;K)</span>
+    </button>
+
     <!-- 3D Dice Stage + Readout + Roll CTA -->
     <div class="dice-stage-card">
       <div id="dice-stage" class="dice-stage" role="button" tabindex="0" aria-label="Tap to roll dice" onclick="window.rollVirtualDice && rollVirtualDice()">
-        <!-- Die 1 -->
+        <!-- Die 1 / White -->
         <div class="die-wrap" id="die-wrap-1">
           <div class="die-scene">
             <div class="die-cube" id="die-1" data-face="1">
@@ -58,9 +64,10 @@
             </div>
           </div>
           <div class="die-shadow" aria-hidden="true"></div>
+          <span class="die-caption hidden" id="die-cap-1" hidden>White</span>
         </div>
 
-        <!-- Die 2 -->
+        <!-- Die 2 / Red -->
         <div class="die-wrap" id="die-wrap-2">
           <div class="die-scene">
             <div class="die-cube" id="die-2" data-face="6">
@@ -73,6 +80,23 @@
             </div>
           </div>
           <div class="die-shadow" aria-hidden="true"></div>
+          <span class="die-caption hidden" id="die-cap-2" hidden>Red</span>
+        </div>
+
+        <!-- Die 3 / Cities & Knights Event Die -->
+        <div class="die-wrap hidden" id="die-wrap-3" hidden>
+          <div class="die-scene">
+            <div class="die-cube die-event" id="die-3" data-face="1" data-event="barbarian">
+              <div class="die-face f1 die-event-face is-barbarian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 15.4h16.8l-2 3.2H5.6z"/><path d="M12 4.6v10.6"/><path d="M12 5.4c3.6 1.1 6 3.2 6.6 6.2H12z"/><path d="M5.2 18.8c1.6 1.2 3.8 1.8 6.8 1.8s5.2-.6 6.8-1.8"/></svg></div>
+              <div class="die-face f2 die-event-face is-barbarian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 15.4h16.8l-2 3.2H5.6z"/><path d="M12 4.6v10.6"/><path d="M12 5.4c3.6 1.1 6 3.2 6.6 6.2H12z"/><path d="M5.2 18.8c1.6 1.2 3.8 1.8 6.8 1.8s5.2-.6 6.8-1.8"/></svg></div>
+              <div class="die-face f3 die-event-face is-barbarian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 15.4h16.8l-2 3.2H5.6z"/><path d="M12 4.6v10.6"/><path d="M12 5.4c3.6 1.1 6 3.2 6.6 6.2H12z"/><path d="M5.2 18.8c1.6 1.2 3.8 1.8 6.8 1.8s5.2-.6 6.8-1.8"/></svg></div>
+              <div class="die-face f4 die-event-face is-trade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 19.4V10.6a6.6 6.6 0 0 1 13.2 0v8.8"/><path d="M3.8 19.4h16.4"/><path d="M9.4 19.4v-5a2.6 2.6 0 0 1 5.2 0v5"/></svg></div>
+              <div class="die-face f5 die-event-face is-politics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 19.4V10.6a6.6 6.6 0 0 1 13.2 0v8.8"/><path d="M3.8 19.4h16.4"/><path d="M8.2 12.6c0-2.1 1.7-3.6 3.8-3.6s3.8 1.5 3.8 3.6v1.3H8.2z"/><path d="M7.4 13.9h9.2"/></svg></div>
+              <div class="die-face f6 die-event-face is-science"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.4 19.4V10.6a6.6 6.6 0 0 1 13.2 0v8.8"/><path d="M3.8 19.4h16.4"/><path d="M8.6 11.2h6.8v6.2H8.6z"/><path d="M10 13.2h4M10 15.2h4"/></svg></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+          <span class="die-caption">Event</span>
         </div>
       </div>
 
@@ -80,6 +104,8 @@
         <span id="dice-result-total" class="dice-result-total">—</span>
         <span id="dice-result-split" class="dice-result-split">Tap dice to roll</span>
         <span id="dice-robber-tag" class="dice-robber-tag hidden" hidden>Robber</span>
+        <span id="dice-red-callout" class="dice-red-callout hidden" hidden></span>
+        <span id="dice-event-tag" class="dice-event-tag hidden" hidden></span>
       </div>
 
       <button type="button" id="dice-roll-btn" class="dice-roll-btn" onclick="window.rollVirtualDice && rollVirtualDice()">
@@ -112,6 +138,12 @@
         <button type="button" class="dice-phys-btn" data-sum="11" onclick="window.logPhysicalRoll && logPhysicalRoll(11)"><span>11</span><span class="dice-dots" aria-hidden="true"><i></i><i></i></span></button>
         <button type="button" class="dice-phys-btn" data-sum="12" onclick="window.logPhysicalRoll && logPhysicalRoll(12)"><span>12</span><span class="dice-dots" aria-hidden="true"><i></i></span></button>
       </div>
+      <div id="dice-event-chips" class="dice-event-chips hidden" hidden role="group" aria-label="Optional Event Die face for the next physical roll">
+        <button type="button" class="dice-event-chip" data-event="barbarian" onclick="window.pickEventFace && pickEventFace('barbarian')">Barbarian</button>
+        <button type="button" class="dice-event-chip" data-event="trade" onclick="window.pickEventFace && pickEventFace('trade')">Trade</button>
+        <button type="button" class="dice-event-chip" data-event="politics" onclick="window.pickEventFace && pickEventFace('politics')">Politics</button>
+        <button type="button" class="dice-event-chip" data-event="science" onclick="window.pickEventFace && pickEventFace('science')">Science</button>
+      </div>
     </div>
 
     <!-- Roll Distribution Bar Chart (2..12) -->
@@ -138,6 +170,20 @@
           <span class="dice-legend-item"><span class="dice-legend-tick"></span>Expected</span>
           <span class="dice-legend-item"><span class="dice-legend-hot"></span>Hottest</span>
         </div>
+      </div>
+    </div>
+
+    <!-- Event Die breakdown (shown when C&K event faces exist) -->
+    <div id="dice-event-stats" class="dice-event-stats hidden" hidden>
+      <div class="dice-sec-head">
+        <span class="dice-sec-label">Event Die</span>
+        <span id="dice-event-stats-hint" class="dice-sec-hint">Barbarian / Trade / Politics / Science</span>
+      </div>
+      <div class="dice-event-stats-row">
+        <span class="dice-event-stat" data-event="barbarian"><b id="dice-event-count-barbarian">0</b> Barbarian</span>
+        <span class="dice-event-stat" data-event="trade"><b id="dice-event-count-trade">0</b> Trade</span>
+        <span class="dice-event-stat" data-event="politics"><b id="dice-event-count-politics">0</b> Politics</span>
+        <span class="dice-event-stat" data-event="science"><b id="dice-event-count-science">0</b> Science</span>
       </div>
     </div>
 

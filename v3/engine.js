@@ -2445,8 +2445,14 @@
 
   const DLx = () => global.DiceLogic || null;
   let diceAnimTimer = null;
+  let dicePendingEvent = null;
   function diceConfigFor(game) { const d = DLx(); return d && game ? d.getDiceConfig(game, GAMES) : null; }
   function diceEnabled() { return currentView === 'active' && !!currentGame && !!diceConfigFor(currentGame); }
+  function diceEventOn() { const d = DLx(); return !!(d && currentGame && isCatan() && d.isEventDieEnabled(currentGame)); }
+  function diceEventLabel(id) {
+    const d = DLx();
+    return (d && d.EVENT_DIE_LABELS && d.EVENT_DIE_LABELS[id]) || (id ? String(id) : '');
+  }
   function syncDiceTrigger() {
     const btn = byId('dice-open-btn'); if (!btn) return;
     const on = diceEnabled();
@@ -2469,6 +2475,7 @@
     document.body.classList.add('dice-open');
     diceReadoutFromLatest();
     renderDiceUI();
+    syncEventDieChrome();
   }
   function closeDiceModal() {
     const m = byId('dice-modal'); if (!m) return;
@@ -2478,19 +2485,80 @@
   function diceShowReadout(entry, physical) {
     const cfg = diceConfigFor(currentGame) || {};
     const tot = byId('dice-result-total'), split = byId('dice-result-split'), robber = byId('dice-robber-tag');
+    const eventTag = byId('dice-event-tag'), redCall = byId('dice-red-callout');
     if (!entry) {
       if (tot) tot.textContent = '—';
       if (split) split.textContent = 'Tap dice to roll';
       setHidden(robber, true);
+      setHidden(eventTag, true);
+      setHidden(redCall, true);
       return;
     }
     if (tot) tot.textContent = String(entry.sum);
-    if (split) split.textContent = physical || entry.source === 'manual' ? 'Physical roll' : (entry.dice || []).join(' + ');
+    const eventOn = diceEventOn();
+    const white = entry.whiteDie != null ? entry.whiteDie : (entry.dice && entry.dice[0]);
+    const red = entry.redDie != null ? entry.redDie : (entry.dice && entry.dice[1]);
+    if (split) {
+      if (physical || entry.source === 'manual') split.textContent = eventOn && entry.eventDie ? `Physical · ${diceEventLabel(entry.eventDie)}` : 'Physical roll';
+      else if (eventOn && white != null && red != null) split.textContent = `White ${white} + Red ${red}`;
+      else split.textContent = (entry.dice || []).join(' + ');
+    }
     setHidden(robber, !(isCatan() && cfg.robberSum != null && entry.sum === cfg.robberSum));
+    const showEvent = !!(eventOn && entry.eventDie);
+    if (eventTag) {
+      eventTag.textContent = showEvent ? diceEventLabel(entry.eventDie) : '';
+      eventTag.setAttribute('data-event', showEvent ? entry.eventDie : '');
+    }
+    setHidden(eventTag, !showEvent);
+    const cityGate = showEvent && entry.eventDie !== 'barbarian' && red != null;
+    if (redCall) redCall.textContent = cityGate ? `Red ${red}` : '';
+    setHidden(redCall, !cityGate);
   }
   function diceSetFaces(entry) {
-    if (!entry || !Array.isArray(entry.dice)) return;
-    entry.dice.slice(0, 2).forEach((v, i) => { const d = byId('die-' + (i + 1)); if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v)); });
+    if (!entry) return;
+    if (Array.isArray(entry.dice)) {
+      entry.dice.slice(0, 2).forEach((v, i) => { const d = byId('die-' + (i + 1)); if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v)); });
+    }
+    const ev = byId('die-3');
+    if (ev && entry.eventFace >= 1 && entry.eventFace <= 6) {
+      ev.setAttribute('data-face', String(entry.eventFace));
+      ev.setAttribute('data-event', entry.eventDie || '');
+    }
+  }
+  function syncEventDieChrome() {
+    const catan = isCatan();
+    const on = diceEventOn();
+    const toggle = byId('dice-event-toggle');
+    if (toggle) {
+      setHidden(toggle, !catan);
+      toggle.classList.toggle('is-on', on);
+      toggle.setAttribute('aria-pressed', String(on));
+    }
+    setHidden(byId('die-wrap-3'), !on);
+    setHidden(byId('die-cap-1'), !on);
+    setHidden(byId('die-cap-2'), !on);
+    setHidden(byId('dice-event-chips'), !on);
+    const stage = byId('dice-stage');
+    if (stage) stage.classList.toggle('is-event-die', on);
+    const chips = byId('dice-event-chips');
+    if (chips) chips.querySelectorAll('.dice-event-chip').forEach((btn) => btn.classList.toggle('is-on', on && btn.getAttribute('data-event') === dicePendingEvent));
+    if (!on) dicePendingEvent = null;
+  }
+  function toggleEventDie() {
+    const d = DLx(); if (!d || !currentGame || !isCatan()) return false;
+    d.setEventDieEnabled(currentGame, !d.isEventDieEnabled(currentGame));
+    persistActive();
+    syncEventDieChrome();
+    diceReadoutFromLatest();
+    renderDiceUI();
+    return d.isEventDieEnabled(currentGame);
+  }
+  function pickEventFace(id) {
+    const d = DLx(); if (!d || !diceEventOn()) return null;
+    const next = d.normalizeEventDie(id);
+    dicePendingEvent = dicePendingEvent === next ? null : next;
+    syncEventDieChrome();
+    return dicePendingEvent;
   }
   function renderDiceUI() {
     const d = DLx(); if (!d || !currentGame) { syncDiceTrigger(); return; }
@@ -2518,12 +2586,24 @@
     if (rec) {
       const robberSum = dist.config ? dist.config.robberSum : null;
       rec.innerHTML = dist.recent.length
-        ? dist.recent.map((r, i) => `<span class="dice-pill${i === 0 ? ' is-latest' : ''}${robberSum != null && r.sum === robberSum ? ' is-seven' : ''}" title="${r.source === 'manual' ? 'Physical roll' : esc((r.dice || []).join(' + '))}">${r.sum}</span>`).join('')
+        ? dist.recent.map((r, i) => {
+            const ev = r.eventDie ? ` · ${diceEventLabel(r.eventDie)}` : '';
+            const title = (r.source === 'manual' ? 'Physical roll' : esc((r.dice || []).join(' + '))) + ev;
+            return `<span class="dice-pill${i === 0 ? ' is-latest' : ''}${robberSum != null && r.sum === robberSum ? ' is-seven' : ''}" title="${title}">${r.sum}</span>`;
+          }).join('')
         : '<span class="dice-recent-empty">No rolls logged yet</span>';
     }
+    const evStats = byId('dice-event-stats');
+    const ev = dist.eventDie || { total: 0, counts: {} };
+    setHidden(evStats, !(ev.total > 0));
+    ['barbarian', 'trade', 'politics', 'science'].forEach((id) => {
+      const el = byId('dice-event-count-' + id);
+      if (el) el.textContent = String((ev.counts && ev.counts[id]) || 0);
+    });
     const has = dist.totalRolls > 0;
     const u = byId('dice-undo-btn'); if (u) u.disabled = !has;
     const z = byId('dice-reset-btn'); if (z) z.disabled = !has;
+    syncEventDieChrome();
     syncDiceTrigger();
     return dist;
   }
@@ -2531,7 +2611,7 @@
     const d = DLx(); if (!d || !diceEnabled()) return null;
     const entry = d.rollDice(currentGame, { gamesCatalog: GAMES });
     if (!entry) return null;
-    const els = ['die-1', 'die-2', 'die-wrap-1', 'die-wrap-2'].map(byId).filter(Boolean);
+    const els = ['die-1', 'die-2', 'die-3', 'die-wrap-1', 'die-wrap-2', 'die-wrap-3'].map(byId).filter((el) => el && !el.hidden);
     els.forEach((el) => el.classList.remove('is-rolling'));
     void (els[0] && els[0].offsetWidth); // force reflow so back-to-back rolls restart the tumble
     diceSetFaces(entry);
@@ -2545,7 +2625,9 @@
   }
   function logPhysicalRoll(n) {
     const d = DLx(); if (!d || !diceEnabled()) return null;
-    const entry = d.logManualRoll(currentGame, Number(n), { gamesCatalog: GAMES });
+    const opts = { gamesCatalog: GAMES };
+    if (diceEventOn() && dicePendingEvent) opts.eventDie = dicePendingEvent;
+    const entry = d.logManualRoll(currentGame, Number(n), opts);
     if (!entry) return null;
     persistActive();
     diceShowReadout(entry, true);
@@ -2555,7 +2637,7 @@
   function diceReadoutFromLatest() {
     const rolls = currentGame && Array.isArray(currentGame.diceRolls) ? currentGame.diceRolls : [];
     const last = rolls[rolls.length - 1] || null;
-    if (last && last.source !== 'manual') diceSetFaces(last);
+    if (last && (last.source !== 'manual' || last.eventFace)) diceSetFaces(last);
     diceShowReadout(last, last && last.source === 'manual');
   }
   function undoDiceRoll() {
@@ -4190,7 +4272,7 @@
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
-    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI,
+    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, saveDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial,
