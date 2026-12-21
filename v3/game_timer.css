@@ -42,6 +42,17 @@ html.tt-gt-on #view-active.view.active {
   padding-bottom: 12px !important;
 }
 html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + var(--tt-fb-pad)) !important; }
+/* iPhone scoring scroll: Wingspan, Ticket to Ride, Terraforming Mars, and Euchre
+   still use a full-viewport min-height plus the old whole-page dock padding.
+   Once #view-active is the scrollport, that leftover height is empty space
+   under the last control. min-height: 100% does not resolve here: the scrollport
+   sets max-height and never an explicit height, so a percentage minimum is
+   indefinite and the shell stays content-sized (the table art stops short).
+   Match the scrollport instead, and keep 12px. Tall pages ignore the minimum. */
+html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #eu-shell) {
+  min-height: var(--tt-gt-view-max, 0px) !important;
+  padding-bottom: 12px !important;
+}
 
 .tt-gt-log {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v62-beginner-polish-2026-12-21">
+<meta name="score-tracker-build" content="v63-scroll-fix-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -17395,6 +17395,17 @@ html.tt-gt-on #view-active.view.active {
   padding-bottom: 12px !important;
 }
 html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + var(--tt-fb-pad)) !important; }
+/* iPhone scoring scroll: Wingspan, Ticket to Ride, Terraforming Mars, and Euchre
+   still use a full-viewport min-height plus the old whole-page dock padding.
+   Once #view-active is the scrollport, that leftover height is empty space
+   under the last control. min-height: 100% does not resolve here: the scrollport
+   sets max-height and never an explicit height, so a percentage minimum is
+   indefinite and the shell stays content-sized (the table art stops short).
+   Match the scrollport instead, and keep 12px. Tall pages ignore the minimum. */
+html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #eu-shell) {
+  min-height: var(--tt-gt-view-max, 0px) !important;
+  padding-bottom: 12px !important;
+}
 
 .tt-gt-log {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -18232,7 +18243,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
 </style>
 </head>
 <body>
-<!-- Build: v62-beginner-polish-2026-12-21 -->
+<!-- Build: v63-scroll-fix-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -18356,7 +18367,7 @@ html.tt-fb-on.tt-gt-on #view-active.view.active { padding-bottom: calc(12px + va
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v62-beginner-polish-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v63-scroll-fix-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -37761,7 +37772,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     scoringPlayer = idx;
     renderFlip7();
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
-    requestAnimationFrame(() => { const d = byId('f7-drawer'); if (d && d.scrollIntoView) d.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    requestAnimationFrame(f7RevealDrawer);
+  }
+  function f7RevealDrawer() {
+    const d = byId('f7-drawer');
+    const view = byId('view-active');
+    if (!d || !view || typeof d.getBoundingClientRect !== 'function' || typeof view.getBoundingClientRect !== 'function') return;
+    const dr = d.getBoundingClientRect();
+    const vr = view.getBoundingClientRect();
+    if (dr.bottom <= vr.bottom) return;
+    const margin = 12;
+    view.scrollTop = (view.scrollTop || 0) + (dr.bottom - vr.bottom) + margin;
   }
   function f7Calc() {
     if (!f7) return { total: 0, numberSum: 0, multiplied: 0, modSum: 0, flip7Bonus: 0 };
@@ -38707,7 +38728,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!isSw()) return null;
     const r = SWL().swSelectCategory(currentGame, cat); swEditKey = null; swCommit(); swScrollCard(); return r;
   }
-  function swScrollCard() { const c = byId('sw-cat-tabs'); if (c && c.getBoundingClientRect().top < 0) c.scrollIntoView({ block: 'start' }); }
+  function swScrollCard() {
+    const c = byId('sw-cat-tabs');
+    const view = byId('view-active');
+    if (!c || !view || typeof c.getBoundingClientRect !== 'function' || typeof view.getBoundingClientRect !== 'function') return;
+    const cr = c.getBoundingClientRect();
+    const vr = view.getBoundingClientRect();
+    if (cr.bottom >= vr.top && cr.top <= vr.bottom) return;
+    const margin = 8;
+    const delta = cr.bottom <= vr.top ? -((vr.top - cr.top) + margin) : (cr.top >= vr.bottom ? (cr.bottom - vr.bottom) + margin : 0);
+    if (!delta) return;
+    view.scrollTop = Math.max(0, (view.scrollTop || 0) + delta);
+  }
   function swStepCategory(dir) {
     if (!isSw()) return null;
     const g = currentGame;
