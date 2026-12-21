@@ -180,10 +180,11 @@ let server;
 
     // ---------- 6. Friends B + Create Group Escape ----------
     await P.evaluate(() => { try { window.ScoreTracker.discardActive && window.ScoreTracker.discardActive(); } catch (_) {} window.showView('social'); }); await L.sleep(900);
-    const fr = await P.evaluate(() => ({ save: document.getElementById('btn-save-display-name').checkVisibility(), refresh: document.getElementById('btn-refresh-social').checkVisibility(), copy: (() => { const r = document.getElementById('btn-copy-code').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(), copyLabel: document.getElementById('btn-copy-code').getAttribute('aria-label') }));
-    await P.fill('#soc-display-name', 'Rand W'); await L.sleep(80);
+    const fr = await P.evaluate(() => ({ edit: document.getElementById('btn-edit-display-name').checkVisibility(), save: document.getElementById('btn-save-display-name').checkVisibility(), refresh: document.getElementById('btn-refresh-social').checkVisibility(), copy: (() => { const r = document.getElementById('btn-copy-code').getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })(), copyLabel: document.getElementById('btn-copy-code').getAttribute('aria-label') }));
+    await P.click('#btn-edit-display-name'); await L.sleep(80);
     const fr2 = await P.evaluate(() => document.getElementById('btn-save-display-name').checkVisibility());
-    check(T('UI-004 B: Save only after an edit, Copy is a 44px icon button, Refresh is visible'), !fr.save && fr2 && fr.refresh && fr.copy[0] >= 44 && fr.copy[1] >= 44 && fr.copy[0] <= 48 && /Copy friend code/.test(fr.copyLabel), { fr, fr2 });
+    await P.keyboard.press('Escape'); await L.sleep(80);
+    check(T('UI-004 B: Edit opens Save Name, Copy is a 44px icon button, Refresh is visible'), fr.edit && !fr.save && fr2 && fr.refresh && fr.copy[0] >= 44 && fr.copy[1] >= 44 && fr.copy[0] <= 48 && /Copy friend code/.test(fr.copyLabel), { fr, fr2 });
     const fa = await P.evaluate(audit44, '#view-social');
     check(T('44px audit: Friends'), fa.length === 0, fa.slice(0, 8));
     await P.evaluate(() => { window.SocialUI.switchSocialTab('groups'); window.openCreateGroup ? window.openCreateGroup() : window.SocialUI.openCreateGroupModal(); }); await L.sleep(300);

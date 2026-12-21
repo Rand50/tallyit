@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v49-game-timer-2026-12-21">
+<meta name="score-tracker-build" content="v50-edit-display-name-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -15588,8 +15588,6 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 
 /* ===== UI-004 / QA-004 (B): Friends. Refresh restored 2026-12-21: header control, 44px target. ===== */
 #btn-refresh-social { display: inline-flex !important; }
-.soc-profile-name-row #btn-save-display-name { display: none !important; }
-.soc-profile-name-row.tt-dirty #btn-save-display-name { display: inline-flex !important; align-items: center; justify-content: center; }
 #btn-copy-code { width: 44px !important; height: 44px !important; padding: 0 !important; font-size: 0 !important; line-height: 0 !important; color: inherit; display: inline-flex !important; align-items: center; justify-content: center; flex: 0 0 auto; }
 #btn-copy-code::before { content: ""; width: 20px; height: 20px; background: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -16795,9 +16793,160 @@ html.tt-gt-on #view-active.view.active {
 .v26-hist-sub .tt-gt-chip { margin-left: 8px; }
 
 </style>
+<style id="display-name-css">
+/* Edit Name sheet and the two entry points. Neutral shell only: no theme-*, no blur, no emoji. */
+#dn-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px calc(var(--tt-sab, 0px) + 12px);
+  box-sizing: border-box;
+}
+#dn-sheet[hidden] { display: none !important; }
+#dn-sheet .dn-scrim {
+  position: absolute;
+  inset: 0;
+  background: #080a0e;
+  opacity: 0.72;
+}
+#dn-sheet .dn-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  margin: 0;
+  background: #14161b;
+  color: #f2f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  padding: 18px;
+}
+#dn-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+#dn-sheet .dn-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #f2f3f5;
+}
+#soc-display-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  background: #0c0d10;
+  color: #f2f3f5;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+#soc-display-name:focus { outline: none; border-color: #d4a853; }
+#soc-display-name:focus-visible { outline: 2px solid #f2f3f5; outline-offset: 2px; }
+#dn-hint {
+  min-height: 16px;
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: right;
+  color: #c8ccd4;
+}
+#dn-error {
+  min-height: 0;
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #ffb4b4;
+}
+#dn-error:empty { display: none; }
+#dn-sheet .dn-actions { display: flex; gap: 10px; margin-top: 14px; }
+#dn-sheet .dn-btn {
+  flex: 1;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+#dn-cancel {
+  background: transparent;
+  color: #f2f3f5;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+}
+#btn-save-display-name {
+  background: #d4a853;
+  color: #14161b;
+  border: 1.5px solid #d4a853;
+}
+#dn-sheet .dn-btn:focus-visible { outline: 2px solid #f2f3f5; outline-offset: 2px; }
+@media (min-width: 700px) { #dn-sheet { align-items: center; } }
+
+.soc-display-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text, #f2f3f5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.soc-edit-name-btn {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.16));
+  background: var(--surface2, #1a1d24);
+  color: var(--text, #f2f3f5);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.soc-edit-name-btn svg { width: 16px; height: 16px; flex: none; }
+.soc-edit-name-btn:focus-visible { outline: 2px solid #f2f3f5; outline-offset: 2px; }
+
+.v20-hmenu-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--v20-text, #f2f3f5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v20-hmenu-name:empty { display: none; }
+#btn-menu-edit-name { min-height: 44px; }
+
+</style>
 </head>
 <body>
-<!-- Build: v49-game-timer-2026-12-21 -->
+<!-- Build: v50-edit-display-name-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -16891,10 +17040,15 @@ html.tt-gt-on #view-active.view.active {
           <div class="v20-hmenu-status">
             <span id="v20-hmenu-dot" class="v20-hmenu-dot" data-state="ok" aria-hidden="true"></span>
             <span class="v20-hmenu-status-text">
+              <span id="v20-hmenu-name" class="v20-hmenu-name"></span>
               <span id="v20-hmenu-sync" class="v20-hmenu-sync">Signed in</span>
               <span id="v20-hmenu-email" class="v20-hmenu-email"></span>
             </span>
           </div>
+          <button type="button" id="btn-menu-edit-name" class="v20-hmenu-item" role="menuitem">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            <span>Edit Name</span>
+          </button>
 <button type="button" id="btn-open-admin" role="menuitem" class="v20-admin-trigger hidden" hidden onclick="window.closeHeaderMenu && closeHeaderMenu(); window.openAdminScreen && openAdminScreen()">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
     <line x1="18" y1="20" x2="18" y2="10"/>
@@ -16916,7 +17070,7 @@ html.tt-gt-on #view-active.view.active {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v49-game-timer-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v50-edit-display-name-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18972,8 +19126,11 @@ html.tt-gt-on #view-active.view.active {
     <div class="soc-profile-top">
       <div class="soc-avatar" id="soc-my-avatar" aria-hidden="true">?</div>
       <div class="soc-profile-name-row">
-        <input type="text" id="soc-display-name" placeholder="Your display name" autocomplete="name" maxlength="32" aria-label="Display name">
-        <button type="button" class="btn sm primary" id="btn-save-display-name" onclick="window.saveDisplayName && saveDisplayName()">Save</button>
+        <span id="soc-display-name-label" class="soc-display-name">Player</span>
+        <button type="button" id="btn-edit-display-name" class="soc-edit-name-btn" aria-label="Edit name">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Edit</span>
+        </button>
       </div>
     </div>
 
@@ -19126,6 +19283,22 @@ html.tt-gt-on #view-active.view.active {
   </div>
 
   <!-- v17 Friend QR modals: My QR Code + Scan Friend QR -->
+<div id="dn-sheet" class="dn-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dn-title">
+  <div class="dn-scrim" data-dn="cancel"></div>
+  <form class="dn-card" id="dn-form" novalidate>
+    <h3 id="dn-title">Edit Name</h3>
+    <label class="dn-label" for="soc-display-name">Display name</label>
+    <input type="text" id="soc-display-name" name="display-name" placeholder="Your name" autocomplete="name" maxlength="40" enterkeyhint="done" aria-label="Display name" aria-describedby="dn-hint dn-error">
+    <p id="dn-hint" class="dn-hint" aria-live="polite"></p>
+    <p id="dn-error" class="dn-error" role="alert"></p>
+    <div class="dn-actions">
+      <button type="button" id="dn-cancel" class="dn-btn">Cancel</button>
+      <button type="submit" id="btn-save-display-name" class="dn-btn dn-primary">Save Name</button>
+    </div>
+  </form>
+</div>
+
+
 <div id="soc-qr-modal" class="soc-qr-backdrop hidden" hidden role="dialog" aria-modal="true" aria-labelledby="soc-qr-title" onclick="if(event.target===this && window.closeMyQrModal) closeMyQrModal()">
   <div class="soc-qr-sheet">
     <div class="soc-qr-handle" aria-hidden="true"></div>
@@ -21478,18 +21651,44 @@ html.tt-gt-on #view-active.view.active {
     }
   }
 
+  function cleanDisplayName(newName) {
+    return String(newName || '').trim().slice(0, 40);
+  }
+
+  function saveLocalDisplayName(user, cleaned) {
+    const profile = buildFallbackProfile(user, cleaned);
+    return { ok: true, profile, isFallback: true, local: true };
+  }
+
+  function saveSignedOutDisplayName(cleaned) {
+    const saved = readLocal('anon', 'profile', null);
+    const profile = {
+      id: 'anon',
+      display_name: cleaned,
+      email: null,
+      friend_code: (saved && saved.friend_code) || deterministicLocalCode(cleaned, 'anon'),
+      is_fallback: true,
+      local: true
+    };
+    writeLocal('anon', 'profile', profile);
+    cachedProfile = profile;
+    return { ok: true, profile, isFallback: true, local: true };
+  }
+
+  function getLocalDisplayName() {
+    const saved = readLocal('anon', 'profile', null);
+    return saved && saved.display_name ? String(saved.display_name) : '';
+  }
+
   async function updateDisplayName(newName) {
-    const cleaned = String(newName || '').trim().slice(0, 40);
+    const cleaned = cleanDisplayName(newName);
     if (!cleaned) return { ok: false, error: 'Display name cannot be empty.' };
 
     const user = await getAuthUser();
-    if (!user) return { ok: false, error: 'Not signed in.' };
+    if (!user) return saveSignedOutDisplayName(cleaned);
 
     const client = getClient();
-    if (!client || migrationReady === false) {
-      const profile = buildFallbackProfile(user, cleaned);
-      return { ok: true, profile, isFallback: true };
-    }
+    if (!client || migrationReady === false) return saveLocalDisplayName(user, cleaned);
 
     try {
       const { data, error } = await client
@@ -21500,18 +21699,31 @@ html.tt-gt-on #view-active.view.active {
         .single();
 
       if (error) {
-        if (isMissingMigrationError(error)) migrationReady = false;
-        const profile = buildFallbackProfile(user, cleaned);
-        return { ok: true, profile, isFallback: true, warning: error.message };
+        if (isMissingMigrationError(error)) {
+          migrationReady = false;
+          return saveLocalDisplayName(user, cleaned);
+        }
+        return {
+          ok: false,
+          error: 'Could not save your name on the server.',
+          warning: error.message || 'The server rejected the name.'
+        };
+      }
+
+      if (!data || !data.display_name) {
+        return { ok: false, error: 'Could not save your name on the server.', warning: 'The server did not return the saved name.' };
       }
 
       migrationReady = true;
       cachedProfile = data;
       writeLocal(user.id, 'profile', data);
-      return { ok: true, profile: data, isFallback: false };
+      return { ok: true, profile: data, isFallback: false, local: false };
     } catch (err) {
-      const profile = buildFallbackProfile(user, cleaned);
-      return { ok: true, profile, isFallback: true, warning: err && err.message };
+      return {
+        ok: false,
+        error: 'Could not save your name on the server.',
+        warning: (err && err.message) || 'The save did not reach the server.'
+      };
     }
   }
 
@@ -22674,6 +22886,8 @@ html.tt-gt-on #view-active.view.active {
   global.SocialAPI = {
     ensureProfile,
     updateDisplayName,
+    cleanDisplayName,
+    getLocalDisplayName,
     lookupUser,
     lookupProfileById,
     listFriends,
@@ -37892,6 +38106,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         social.profile = r.profile;
         const dp = r.defaultPlayer;
         if (dp) selfPlayer = { name: dp.name, userId: dp.user_id || user.id, friendCode: dp.friend_code || '', isSelf: true };
+        paintDisplayName(r.profile.display_name);
       }
       if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
       if (typeof api.subscribeToFriendships === 'function') {
@@ -38158,11 +38373,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const api = SAPI(), ui = SUI();
     setHidden(byId('soc-demo-banner'), !(api && api.isMigrationReady() === false));
     const prof = social.profile || {};
-    const name = prof.display_name || (selfPlayer && selfPlayer.name) || '';
-    const inp = byId('soc-display-name');
-    if (inp && document.activeElement !== inp) inp.value = name;
+    const name = prof.display_name || (selfPlayer && selfPlayer.name) || (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '') || '';
+    paintDisplayName(name);
     if (byId('soc-friend-code')) byId('soc-friend-code').textContent = prof.friend_code || '—';
-    if (byId('soc-my-avatar')) byId('soc-my-avatar').textContent = (name.trim().charAt(0) || '?').toUpperCase();
     const fr = social.friends, incoming = fr.incoming || [], outgoing = fr.outgoing || [], accepted = fr.accepted || [];
     const badge = byId('soc-pending-badge'); if (badge) { badge.textContent = String(incoming.length); setHidden(badge, !incoming.length); }
     const setTxt = (id, v) => { const el = byId(id); if (el) el.textContent = String(v); };
@@ -38188,15 +38401,52 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         : '<div class="card"><p class="small" style="margin:0">Create a group (like "Friday Catan Crew") to load your regulars in one tap and track a group leaderboard.</p></div>';
     }
   }
+  function paintDisplayName(name) {
+    const n = String(name || '').trim();
+    const label = byId('soc-display-name-label');
+    if (label) label.textContent = n || 'Player';
+    const inp = byId('soc-display-name');
+    if (inp && document.activeElement !== inp) inp.value = n;
+    if (byId('soc-my-avatar')) byId('soc-my-avatar').textContent = ((n || '?').charAt(0) || '?').toUpperCase();
+    const menuName = byId('v20-hmenu-name');
+    if (menuName) menuName.textContent = n;
+    const qr = byId('soc-qr-handle'), qrModal = byId('soc-qr-modal');
+    if (qr && qrModal && !qrModal.hidden) qr.textContent = n || 'Player';
+  }
+  function applyDisplayName(profile) {
+    const name = typeof profile === 'string' ? String(profile).trim() : String((profile && profile.display_name) || '').trim();
+    if (!name) return false;
+    if (profile && typeof profile === 'object') social.profile = Object.assign({}, social.profile || {}, profile);
+    else if (social.profile) social.profile.display_name = name;
+    else social.profile = { display_name: name };
+    if (selfPlayer) selfPlayer.name = name;
+    else selfPlayer = { name, userId: (currentUser && currentUser.id) || (profile && profile.id) || null, friendCode: (profile && profile.friend_code) || '', isSelf: true };
+    paintDisplayName(name);
+    renderSetupPlayers();
+    if (currentView === 'social') renderSocial();
+    try { document.dispatchEvent(new CustomEvent('tally:display-name', { detail: { name, profile: social.profile } })); } catch (_) {}
+    return true;
+  }
   async function saveDisplayName() {
-    const api = SAPI(), inp = byId('soc-display-name'); if (!api || !inp) return;
+    const api = SAPI(), inp = byId('soc-display-name'); if (!api || !inp) return { ok: false, error: 'Could not save your name.' };
     const r = await api.updateDisplayName(inp.value);
-    if (!r || !r.ok) { socMsg('soc-profile-msg', (r && r.error) || 'Could not save your name.', 'error'); return; }
-    social.profile = r.profile || social.profile;
-    if (selfPlayer && r.profile) selfPlayer.name = r.profile.display_name;
+    const errEl = byId('dn-error');
+    if (!r || !r.ok) {
+      const msg = (r && r.error) || 'Could not save your name.';
+      const detail = r && r.warning && r.warning !== msg ? msg + ' ' + r.warning : msg;
+      socMsg('soc-profile-msg', detail, 'error');
+      if (errEl) errEl.textContent = detail;
+      return r || { ok: false, error: msg };
+    }
+    applyDisplayName(r.profile || { display_name: String(inp.value || '').trim() });
     inp.blur();
-    socMsg('soc-profile-msg', 'Saved — you’ll show up as ' + (r.profile ? r.profile.display_name : inp.value) + '.', 'success');
-    renderSocial();
+    const saved = (r.profile && r.profile.display_name) || String(inp.value || '').trim();
+    const note = r.local || r.isFallback
+      ? 'Saved on this device. You will show up as ' + saved + '.'
+      : 'Saved. You will show up as ' + saved + '.';
+    socMsg('soc-profile-msg', note, 'success');
+    if (errEl) errEl.textContent = '';
+    return r;
   }
   function formatFriendActionMsg(r, fallbackIdent) {
     const who = (r && r.target && (r.target.display_name || r.target.displayName)) || fallbackIdent || 'player';
@@ -38659,11 +38909,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
-    startGameWithGroup, saveDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
+    startGameWithGroup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
 
@@ -49785,12 +50035,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     row.classList.toggle('tt-dirty', i.value.trim() !== String(nameBase).trim() && i.value.trim() !== '');
   }
   function bindFriends() {
-    var i = byId('soc-display-name'); if (!i || i.__v28) return; i.__v28 = true;
-    i.addEventListener('focus', function () { if (!nameRow().classList.contains('tt-dirty')) nameBase = i.value; });
-    i.addEventListener('input', syncName);
-    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var s = byId('btn-save-display-name'); if (s && nameRow().classList.contains('tt-dirty')) s.click(); } });
-    var s = byId('btn-save-display-name');
-    if (s) s.addEventListener('click', function () { setTimeout(function () { nameBase = i.value; nameRow().classList.remove('tt-dirty'); }, 0); });
+    var i = byId('soc-display-name');
+    if (i && !i.__v28 && !i.closest('#dn-sheet')) {
+      i.__v28 = true;
+      i.addEventListener('focus', function () { var row = nameRow(); if (row && !row.classList.contains('tt-dirty')) nameBase = i.value; });
+      i.addEventListener('input', syncName);
+    }
     var c = byId('btn-copy-code'); if (c) { c.setAttribute('aria-label', 'Copy friend code'); c.title = 'Copy friend code'; }
   }
   // Create Group: "+" with an empty name says why nothing happened (QA-010)
@@ -54096,6 +54346,159 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   global.TallyItGameTimer = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
 })(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="display-name">
+/* Edit Name: account menu + Friends profile card. Saves through SocialAPI.updateDisplayName. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var MAX = 40;
+  var HINT_FROM = 32;
+  var PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
+
+  function byId(id) { return doc.getElementById(id); }
+  function clean(raw) { return String(raw == null ? '' : raw).trim().slice(0, MAX); }
+  function hintText(raw) {
+    var n = String(raw == null ? '' : raw).length;
+    if (n < HINT_FROM) return '';
+    var left = Math.max(0, MAX - n);
+    return left === 1 ? '1 left' : left + ' left';
+  }
+  function validate(raw) { return clean(raw) ? null : 'Enter a name.'; }
+
+  function currentName() {
+    var api = global.SocialAPI;
+    var st = global.ScoreTracker && global.ScoreTracker.getState ? global.ScoreTracker.getState() : null;
+    var cached = api && api.getCachedProfile ? api.getCachedProfile() : null;
+    var social = st && st.social && st.social.profile;
+    return clean(
+      (social && social.display_name) ||
+      (cached && cached.display_name) ||
+      (st && st.selfPlayer && st.selfPlayer.name) ||
+      (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '')
+    );
+  }
+
+  function sheetOpen() {
+    var s = byId('dn-sheet');
+    return !!(s && !s.hidden);
+  }
+  function setOpen(on) {
+    var s = byId('dn-sheet');
+    if (!s) return;
+    s.hidden = !on;
+    s.classList.toggle('hidden', !on);
+  }
+  function paintHint() {
+    var inp = byId('soc-display-name'), hint = byId('dn-hint');
+    if (hint) hint.textContent = inp ? hintText(inp.value) : '';
+  }
+  function setError(msg) {
+    var err = byId('dn-error'), inp = byId('soc-display-name');
+    if (err) err.textContent = msg || '';
+    if (inp) inp.setAttribute('aria-invalid', msg ? 'true' : 'false');
+  }
+  function openSheet() {
+    var inp = byId('soc-display-name');
+    if (inp) inp.value = currentName();
+    setError('');
+    paintHint();
+    setOpen(true);
+    if (inp) {
+      try { inp.focus(); inp.select(); } catch (_) {}
+    }
+  }
+  function closeSheet() { setOpen(false); setError(''); }
+
+  async function save() {
+    var inp = byId('soc-display-name');
+    var msg = validate(inp ? inp.value : '');
+    if (msg) { setError(msg); if (inp) try { inp.focus(); } catch (_) {} return { ok: false, error: msg }; }
+    setError('');
+    var r;
+    if (typeof global.saveDisplayName === 'function') r = await global.saveDisplayName();
+    else if (global.SocialAPI && global.SocialAPI.updateDisplayName) {
+      r = await global.SocialAPI.updateDisplayName(inp.value);
+      if (r && r.ok && global.ScoreTracker && global.ScoreTracker.applyDisplayName) global.ScoreTracker.applyDisplayName(r.profile);
+    }
+    if (!r || !r.ok) {
+      setError((r && r.error) || 'Could not save your name.');
+      return r || { ok: false };
+    }
+    closeSheet();
+    return r;
+  }
+
+  function bind() {
+    var menu = byId('btn-menu-edit-name');
+    if (menu && !menu.__dn) {
+      menu.__dn = true;
+      menu.addEventListener('click', function () {
+        if (typeof global.closeHeaderMenu === 'function') global.closeHeaderMenu();
+        openSheet();
+      });
+    }
+    var edit = byId('btn-edit-display-name');
+    if (edit && !edit.__dn) {
+      edit.__dn = true;
+      edit.addEventListener('click', function () { openSheet(); });
+    }
+    var form = byId('dn-form');
+    if (form && !form.__dn) {
+      form.__dn = true;
+      form.addEventListener('submit', function (e) { e.preventDefault(); save(); });
+    }
+    var cancel = byId('dn-cancel');
+    if (cancel && !cancel.__dn) {
+      cancel.__dn = true;
+      cancel.addEventListener('click', function () { closeSheet(); });
+    }
+    var scrim = doc.querySelector('#dn-sheet .dn-scrim');
+    if (scrim && !scrim.__dn) {
+      scrim.__dn = true;
+      scrim.addEventListener('click', function () { closeSheet(); });
+    }
+    var inp = byId('soc-display-name');
+    if (inp && !inp.__dnHint) {
+      inp.__dnHint = true;
+      inp.addEventListener('input', function () { paintHint(); if (clean(inp.value)) setError(''); });
+    }
+    if (!doc.__dnKeys) {
+      doc.__dnKeys = true;
+      doc.addEventListener('keydown', function (e) {
+        if (!sheetOpen()) return;
+        if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeSheet(); }
+      }, true);
+    }
+    var menuBtn = byId('btn-header-menu');
+    if (menuBtn && !menuBtn.__dnName) {
+      menuBtn.__dnName = true;
+      menuBtn.addEventListener('click', function () {
+        var name = currentName();
+        var el = byId('v20-hmenu-name');
+        if (el && name) el.textContent = name;
+        var label = byId('soc-display-name-label');
+        if (label && name && !sheetOpen()) label.textContent = name;
+      });
+    }
+  }
+
+  function init() { bind(); }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true });
+  else init();
+
+  global.TallyItDisplayName = {
+    MAX: MAX,
+    clean: clean,
+    hintText: hintText,
+    validate: validate,
+    open: openSheet,
+    close: closeSheet,
+    save: save,
+    currentName: currentName
+  };
+})(window);
 
 </script>
 </body>

@@ -3558,6 +3558,7 @@
         social.profile = r.profile;
         const dp = r.defaultPlayer;
         if (dp) selfPlayer = { name: dp.name, userId: dp.user_id || user.id, friendCode: dp.friend_code || '', isSelf: true };
+        paintDisplayName(r.profile.display_name);
       }
       if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
       if (typeof api.subscribeToFriendships === 'function') {
@@ -3824,11 +3825,9 @@
     const api = SAPI(), ui = SUI();
     setHidden(byId('soc-demo-banner'), !(api && api.isMigrationReady() === false));
     const prof = social.profile || {};
-    const name = prof.display_name || (selfPlayer && selfPlayer.name) || '';
-    const inp = byId('soc-display-name');
-    if (inp && document.activeElement !== inp) inp.value = name;
+    const name = prof.display_name || (selfPlayer && selfPlayer.name) || (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '') || '';
+    paintDisplayName(name);
     if (byId('soc-friend-code')) byId('soc-friend-code').textContent = prof.friend_code || '—';
-    if (byId('soc-my-avatar')) byId('soc-my-avatar').textContent = (name.trim().charAt(0) || '?').toUpperCase();
     const fr = social.friends, incoming = fr.incoming || [], outgoing = fr.outgoing || [], accepted = fr.accepted || [];
     const badge = byId('soc-pending-badge'); if (badge) { badge.textContent = String(incoming.length); setHidden(badge, !incoming.length); }
     const setTxt = (id, v) => { const el = byId(id); if (el) el.textContent = String(v); };
@@ -3854,15 +3853,52 @@
         : '<div class="card"><p class="small" style="margin:0">Create a group (like "Friday Catan Crew") to load your regulars in one tap and track a group leaderboard.</p></div>';
     }
   }
+  function paintDisplayName(name) {
+    const n = String(name || '').trim();
+    const label = byId('soc-display-name-label');
+    if (label) label.textContent = n || 'Player';
+    const inp = byId('soc-display-name');
+    if (inp && document.activeElement !== inp) inp.value = n;
+    if (byId('soc-my-avatar')) byId('soc-my-avatar').textContent = ((n || '?').charAt(0) || '?').toUpperCase();
+    const menuName = byId('v20-hmenu-name');
+    if (menuName) menuName.textContent = n;
+    const qr = byId('soc-qr-handle'), qrModal = byId('soc-qr-modal');
+    if (qr && qrModal && !qrModal.hidden) qr.textContent = n || 'Player';
+  }
+  function applyDisplayName(profile) {
+    const name = typeof profile === 'string' ? String(profile).trim() : String((profile && profile.display_name) || '').trim();
+    if (!name) return false;
+    if (profile && typeof profile === 'object') social.profile = Object.assign({}, social.profile || {}, profile);
+    else if (social.profile) social.profile.display_name = name;
+    else social.profile = { display_name: name };
+    if (selfPlayer) selfPlayer.name = name;
+    else selfPlayer = { name, userId: (currentUser && currentUser.id) || (profile && profile.id) || null, friendCode: (profile && profile.friend_code) || '', isSelf: true };
+    paintDisplayName(name);
+    renderSetupPlayers();
+    if (currentView === 'social') renderSocial();
+    try { document.dispatchEvent(new CustomEvent('tally:display-name', { detail: { name, profile: social.profile } })); } catch (_) {}
+    return true;
+  }
   async function saveDisplayName() {
-    const api = SAPI(), inp = byId('soc-display-name'); if (!api || !inp) return;
+    const api = SAPI(), inp = byId('soc-display-name'); if (!api || !inp) return { ok: false, error: 'Could not save your name.' };
     const r = await api.updateDisplayName(inp.value);
-    if (!r || !r.ok) { socMsg('soc-profile-msg', (r && r.error) || 'Could not save your name.', 'error'); return; }
-    social.profile = r.profile || social.profile;
-    if (selfPlayer && r.profile) selfPlayer.name = r.profile.display_name;
+    const errEl = byId('dn-error');
+    if (!r || !r.ok) {
+      const msg = (r && r.error) || 'Could not save your name.';
+      const detail = r && r.warning && r.warning !== msg ? msg + ' ' + r.warning : msg;
+      socMsg('soc-profile-msg', detail, 'error');
+      if (errEl) errEl.textContent = detail;
+      return r || { ok: false, error: msg };
+    }
+    applyDisplayName(r.profile || { display_name: String(inp.value || '').trim() });
     inp.blur();
-    socMsg('soc-profile-msg', 'Saved — you’ll show up as ' + (r.profile ? r.profile.display_name : inp.value) + '.', 'success');
-    renderSocial();
+    const saved = (r.profile && r.profile.display_name) || String(inp.value || '').trim();
+    const note = r.local || r.isFallback
+      ? 'Saved on this device. You will show up as ' + saved + '.'
+      : 'Saved. You will show up as ' + saved + '.';
+    socMsg('soc-profile-msg', note, 'success');
+    if (errEl) errEl.textContent = '';
+    return r;
   }
   function formatFriendActionMsg(r, fallbackIdent) {
     const who = (r && r.target && (r.target.display_name || r.target.displayName)) || fallbackIdent || 'player';
@@ -4325,11 +4361,11 @@
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
-    startGameWithGroup, saveDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
+    startGameWithGroup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
-    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
+    ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
   });
 

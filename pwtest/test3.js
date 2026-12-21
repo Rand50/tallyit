@@ -569,7 +569,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     const v = document.getElementById('view-social'), card = v.querySelector('.soc-profile-card'), b = document.getElementById('soc-demo-banner');
     const vis = (el) => { const r = el.getBoundingClientRect(); return getComputedStyle(el).display !== 'none' && r.width > 0 && r.height > 0; };
     const fcard = document.querySelector('#soc-panel-friends .card:not(.soc-incoming-card)'); return { cardImg: getComputedStyle(card).backgroundImage, friendsCardBg: getComputedStyle(fcard).backgroundColor, active: v.classList.contains('active'), navActive: document.getElementById('nav-social').classList.contains('active'), banner: vis(b), bannerText: b.textContent.replace(/\s+/g, ' ').trim(),
-      name: document.getElementById('soc-display-name').value, code: document.getElementById('soc-friend-code').textContent.trim(), cardBg: getComputedStyle(card).backgroundColor,
+      name: (document.getElementById('soc-display-name-label') || {}).textContent, code: document.getElementById('soc-friend-code').textContent.trim(), cardBg: getComputedStyle(card).backgroundColor,
       bodyBg: getComputedStyle(document.body).backgroundColor, cls: document.body.className, tabColor: getComputedStyle(document.querySelector('.soc-tab.active')).color,
       fonts: [...v.querySelectorAll('*')].filter((e) => /Cinzel|Crimson|Marcellus|Garamond|Barlow/.test(getComputedStyle(e).fontFamily)).length,
       navLabels: [...document.querySelectorAll('.bottom-nav button')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.textContent.trim()) }; });
@@ -586,9 +586,9 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
   await A.click('#btn-copy-code'); await A.waitForTimeout(150);
   check('social: Copy code button confirms', /Copied/.test(await A.textContent('#btn-copy-code')));
   // display name edit
-  await A.fill('#soc-display-name', 'Rand W'); await A.click('#btn-save-display-name'); await settle(A);
+  await A.click('#btn-edit-display-name'); await A.fill('#soc-display-name', 'Rand W'); await A.click('#btn-save-display-name'); await settle(A);
   check('social: display name saved → profile + (You) chip renamed', (await sst(A)).selfPlayer.name === 'Rand W' && /Rand W/.test(await A.textContent('#soc-profile-msg')));
-  await A.fill('#soc-display-name', 'Rand'); await A.click('#btn-save-display-name'); await settle(A);
+  await A.click('#btn-edit-display-name'); await A.fill('#soc-display-name', 'Rand'); await A.click('#btn-save-display-name'); await settle(A);
   // add friends (local demo contacts)
   await A.fill('#soc-add-friend-input', 'scripps@example.com'); await A.click('#btn-send-friend-req'); await settle(A);
   await A.fill('#soc-add-friend-input', 'audrey.k@example.com'); await A.press('#soc-add-friend-input', 'Enter'); await settle(A);

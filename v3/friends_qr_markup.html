@@ -38,8 +38,11 @@
     <div class="soc-profile-top">
       <div class="soc-avatar" id="soc-my-avatar" aria-hidden="true">?</div>
       <div class="soc-profile-name-row">
-        <input type="text" id="soc-display-name" placeholder="Your display name" autocomplete="name" maxlength="32" aria-label="Display name">
-        <button type="button" class="btn sm primary" id="btn-save-display-name" onclick="window.saveDisplayName && saveDisplayName()">Save</button>
+        <span id="soc-display-name-label" class="soc-display-name">Player</span>
+        <button type="button" id="btn-edit-display-name" class="soc-edit-name-btn" aria-label="Edit name">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>Edit</span>
+        </button>
       </div>
     </div>
 
@@ -151,7 +154,23 @@
   </div>
 </section>
 
-<!-- PART 2: MY FRIEND QR CODE MODAL (place inside #app-shell) -->
+<!-- PART 2: EDIT NAME + MY FRIEND QR CODE MODAL (place inside #app-shell) -->
+<div id="dn-sheet" class="dn-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="dn-title">
+  <div class="dn-scrim" data-dn="cancel"></div>
+  <form class="dn-card" id="dn-form" novalidate>
+    <h3 id="dn-title">Edit Name</h3>
+    <label class="dn-label" for="soc-display-name">Display name</label>
+    <input type="text" id="soc-display-name" name="display-name" placeholder="Your name" autocomplete="name" maxlength="40" enterkeyhint="done" aria-label="Display name" aria-describedby="dn-hint dn-error">
+    <p id="dn-hint" class="dn-hint" aria-live="polite"></p>
+    <p id="dn-error" class="dn-error" role="alert"></p>
+    <div class="dn-actions">
+      <button type="button" id="dn-cancel" class="dn-btn">Cancel</button>
+      <button type="submit" id="btn-save-display-name" class="dn-btn dn-primary">Save Name</button>
+    </div>
+  </form>
+</div>
+
+
 <div id="soc-qr-modal" class="soc-qr-backdrop hidden" hidden role="dialog" aria-modal="true" aria-labelledby="soc-qr-title" onclick="if(event.target===this && window.closeMyQrModal) closeMyQrModal()">
   <div class="soc-qr-sheet">
     <div class="soc-qr-handle" aria-hidden="true"></div>

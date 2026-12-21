@@ -217,12 +217,12 @@
     row.classList.toggle('tt-dirty', i.value.trim() !== String(nameBase).trim() && i.value.trim() !== '');
   }
   function bindFriends() {
-    var i = byId('soc-display-name'); if (!i || i.__v28) return; i.__v28 = true;
-    i.addEventListener('focus', function () { if (!nameRow().classList.contains('tt-dirty')) nameBase = i.value; });
-    i.addEventListener('input', syncName);
-    i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); var s = byId('btn-save-display-name'); if (s && nameRow().classList.contains('tt-dirty')) s.click(); } });
-    var s = byId('btn-save-display-name');
-    if (s) s.addEventListener('click', function () { setTimeout(function () { nameBase = i.value; nameRow().classList.remove('tt-dirty'); }, 0); });
+    var i = byId('soc-display-name');
+    if (i && !i.__v28 && !i.closest('#dn-sheet')) {
+      i.__v28 = true;
+      i.addEventListener('focus', function () { var row = nameRow(); if (row && !row.classList.contains('tt-dirty')) nameBase = i.value; });
+      i.addEventListener('input', syncName);
+    }
     var c = byId('btn-copy-code'); if (c) { c.setAttribute('aria-label', 'Copy friend code'); c.title = 'Copy friend code'; }
   }
   // Create Group: "+" with an empty name says why nothing happened (QA-010)
