@@ -295,7 +295,10 @@ html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v
   body.theme-backgammon #view-active, body.theme-spoons #view-active, body.theme-spoons .sp-wrap,
   body.theme-spoons .sp-topbar-in { max-width: var(--tt-col) !important; }
   body.theme-flip7 #view-active { max-width: min(720px, var(--tt-col)) !important; }
-  body.theme-catan #catan-board, body.theme-hearts #ht-shell { padding-bottom: 28px; }
+  body.theme-catan #catan-board { padding-bottom: 48px !important; }
+  body.theme-hearts #ht-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride #ttr-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride .ttr-log { margin-bottom: 16px; }
   body.theme-qwirkle .qw-tile-strip, body.theme-qwirkle .qw-chip-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
   body.theme-qwirkle .qw-player-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 160px)); justify-content: center; }
   body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows {

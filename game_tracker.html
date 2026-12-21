@@ -1878,7 +1878,7 @@ body.theme-catan::before {
   background: radial-gradient(ellipse at 50% 45%, transparent 58%, rgba(90, 58, 24, .22) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(90, 58, 24, .18)); 
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
-body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 6px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
+body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
 
 
 body.theme-catan #catan-board .cg-frame {
@@ -6220,7 +6220,7 @@ body.theme-hearts #ht-shell {
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: calc(12px + var(--tt-sat-c)) 10px 16px; 
+  padding: calc(12px + var(--tt-sat-c)) 10px 36px; 
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -9112,7 +9112,7 @@ body.theme-tickettoride #ttr-shell {
   width: 100%;
   min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + 8px);
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
   box-sizing: border-box;
   overflow: hidden;
   background: #1a100c;
@@ -9529,7 +9529,7 @@ body.theme-tickettoride .ttr-seal.is-on {
 }
 
 body.theme-tickettoride .ttr-msg { margin: 6px 0 0; text-align: center; font-size: 13px; font-weight: 600; color: #f0c9a0; }
-body.theme-tickettoride .ttr-log { margin: 4px 8px 0; }
+body.theme-tickettoride .ttr-log { margin: 4px 8px 20px; }
 body.theme-tickettoride .ttr-log-toggle {
   width: 100%;
   min-height: 44px;
@@ -15775,7 +15775,10 @@ html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v
   body.theme-backgammon #view-active, body.theme-spoons #view-active, body.theme-spoons .sp-wrap,
   body.theme-spoons .sp-topbar-in { max-width: var(--tt-col) !important; }
   body.theme-flip7 #view-active { max-width: min(720px, var(--tt-col)) !important; }
-  body.theme-catan #catan-board, body.theme-hearts #ht-shell { padding-bottom: 28px; }
+  body.theme-catan #catan-board { padding-bottom: 48px !important; }
+  body.theme-hearts #ht-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride #ttr-shell { padding-bottom: 48px !important; }
+  body.theme-tickettoride .ttr-log { margin-bottom: 16px; }
   body.theme-qwirkle .qw-tile-strip, body.theme-qwirkle .qw-chip-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
   body.theme-qwirkle .qw-player-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 160px)); justify-content: center; }
   body.theme-hearts .ht-player-rows, body.theme-ohhell .oh-player-rows {
