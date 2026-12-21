@@ -286,6 +286,7 @@
       const has = note && th ? 'Has a note and photo. ' : note ? 'Has a note. ' : th ? 'Has a photo. ' : '';
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
+    const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
   }
   const skel = (n) => Array.from({ length: n }, () => '<article class="v27-hl-card v30-fd-sk" data-game="other" aria-hidden="true"><div class="r1"><i class="art"></i><div class="nm"><i class="a"></i><i class="b"></i></div><i class="d"></i></div><i class="l" style="width:70%"></i><i class="l" style="width:62%"></i><i class="l" style="width:48%"></i></article>').join('');
   function render() {
@@ -319,6 +320,7 @@
     panel.setAttribute('aria-busy', loading ? 'true' : 'false');
     panel.innerHTML = h;
     const list = $('.v30-fd-cards', panel); if (list && F.games.length) decorateCards(list, F.games, off);
+    const X = global.TallyItV40FeedInteractions; if (X && typeof X.loadFor === 'function' && F.games.length && m === 'live') { try { X.loadFor(F.games.map((g) => g.game_id)); } catch (_) {} }
     if (keep) { const t = $('[data-game-id="' + keep + '"]', panel) || $('[data-fd="' + keep + '"]', panel); if (t) { try { t.focus({ preventScroll: true }); } catch (_) {} } }
   }
 
@@ -357,6 +359,7 @@
       else if (k === 'start') { if (global.showView) global.showView('new'); }
       return;
     }
+    if (e.target.closest && e.target.closest('[data-v40]')) return;
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {

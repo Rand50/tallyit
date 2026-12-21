@@ -561,6 +561,7 @@
       const nf = failedFor(sid, d.localId, 'noteFail'); // the recorder has seen this game: drop the note-failure line
       if (nf && !nf.noteSeen) { nf.noteSeen = true; pend.put(nf.localId, nf); syncStatus(); }
     }
+    try { const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateDetail === 'function') X.decorateDetail(root, d); } catch (_) {}
   }
   function redecorateDetail() { const D = DET(), st = D && D._state && D._state(); if (lastDet && st && st.mode === 'view' && st.data && lastDet.root.isConnected && !lastDet.root.hidden) decorateDetail(lastDet.root, st.data); }
   async function togglePosted(root, want) {
