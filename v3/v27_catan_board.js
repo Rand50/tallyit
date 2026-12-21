@@ -147,13 +147,17 @@
       state.board = b;
     } catch (e) { state.board = null; }
     save(); paint();
+    try { if (global.TallyItCatanLogged && TallyItCatanLogged.onGenerated) TallyItCatanLogged.onGenerated(state.board, opener); } catch (e) { /* logged-game snapshot is optional */ }
   }
   function open(from) {
     if (from === 'tracker' ? !(trackerGame() ? supported(trackerGame().version || '') : true) : !supported(context().version)) return;
     opener = from === 'tracker' ? 'tracker' : 'setup';
     const sh = byId('v27-cb-sheet'); if (!sh) return;
     lastFocus = doc.activeElement;
-    if (!state.board || state.board.size !== sizeFor()) generate(); else paint();
+    if (!state.board || state.board.size !== sizeFor()) generate(); else {
+      paint();
+      try { if (global.TallyItCatanLogged && TallyItCatanLogged.onGenerated) TallyItCatanLogged.onGenerated(state.board, opener); } catch (e) { /* logged-game snapshot is optional */ }
+    }
     layoutClass(); sh.hidden = false; doc.body.style.overflow = 'hidden';
     const x = byId('v27-cb-close'); if (x) x.focus({ preventScroll: true });
   }
@@ -169,6 +173,7 @@
     const wrap = byId('v27-cb-entry-wrap'), scr = byId('setup-screen'); if (!wrap || !scr) return;
     const ver = (byId('version-select') || {}).value || '';
     const on = scr.dataset.game === 'catan' && supported(ver); wrap.hidden = !on;
+    if (!on) { try { if (global.TallyItCatanLogged && TallyItCatanLogged.resetSession) TallyItCatanLogged.resetSession(); } catch (e) {} }
     const sub = byId('v27-cb-entry-sub'); if (on && sub) sub.textContent = 'Shuffle the island for this table (' + sizeLabel(sizeFor({ version: ver, players: context().players })) + ' board)';
     if (!on && opener === 'setup') close();
   }

@@ -756,6 +756,11 @@
       if (v22o.notes) currentGame.houseRulesNotes = String(v22o.notes);
     }
     if (g.id === 'catan') currentGame.targetVp = currentGame.target;
+    if (g.id === 'catan' && global.TallyItCatanLogged && typeof TallyItCatanLogged.attachOnStart === 'function') {
+      try { TallyItCatanLogged.attachOnStart(currentGame); } catch (_) {}
+    } else if (global.TallyItCatanLogged && typeof TallyItCatanLogged.resetSession === 'function') {
+      try { TallyItCatanLogged.resetSession(); } catch (_) {}
+    }
     if (g.id === 'carcassonne') { ccNormalize(currentGame); if (CARC()) CARC().carcBeginNewGame(currentGame); }
     if (g.id === 'nertz') nzStartGame(chosen);
     if (g.id === 'rummikub') rkStartGame();
@@ -1009,6 +1014,9 @@
     }
     const DL = global.DiceLogic, diceStats = DL ? DL.buildDiceSummary(currentGame, { gamesCatalog: GAMES }) : null;
     if (diceStats) finished.meta = { ...(finished.meta || {}), diceStats };
+    if (global.TallyItCatanLogged && typeof TallyItCatanLogged.applyToFinished === 'function') {
+      try { TallyItCatanLogged.applyToFinished(finished, currentGame); } catch (_) {}
+    }
     if (global.TallyItGameTimer && typeof TallyItGameTimer.attachToRecord === 'function') {
       try { TallyItGameTimer.attachToRecord(finished); } catch (_) {}
     }
@@ -4411,7 +4419,7 @@
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step }), persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
-      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }) }
+      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {

@@ -444,6 +444,7 @@
     if (S.mode === 'view') {
       root.innerHTML = frame(model.gameName, d.canEdit ? `<button type="button" class="v26-hist-btn v26-hist-btn-edit" data-act="edit">${IC.edit}<span>Edit</span></button>` : '', lockNote + viewBody(model, d));
       const v30 = global.TallyItV30; if (v30 && typeof v30.decorateDetail === 'function') { try { v30.decorateDetail(root, d); } catch (_) {} } // v30: Note + Friends sections
+      const cl = global.TallyItCatanLogged; if (cl && typeof cl.decorateDetail === 'function') { try { cl.decorateDetail(root, d); } catch (_) {} }
     }
     else if (S.mode === 'edit') root.innerHTML = frame('Edit ' + model.gameName, '', editBody(model, d), editFoot());
     else root.innerHTML = frame('Review changes', '', reviewBody(model, d), reviewFoot());
@@ -596,6 +597,7 @@
     return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
       + (ae ? aeTeam(ae) : standings(model)) + main
+      + ((() => { try { return (global.TallyItCatanLogged && TallyItCatanLogged.detailHtml) ? TallyItCatanLogged.detailHtml(d.record) : ''; } catch (_) { return ''; } })())
       + (!d.canEdit ? `<p class="v26-hist-ro">${IC.lock}<span>${d.creatorGone ? 'Read-only. The player who recorded this game deleted their account.' : 'Read-only' + (d.record && (d.record.createdByName) ? '. Only ' + esc(d.record.createdByName) + ' can edit this game.' : '. Only the player who recorded this game can edit it.')}</span></p>` : '')
       + footerArea(d);
   }
@@ -607,6 +609,9 @@
   }
   function diceLine(d) {
     const st = diceStatsOf(d); if (!st) return '';
+    // v53: Catan roll stats render as a histogram in the scorecard; keep the muted line for other dice games.
+    const rec = d && d.record;
+    if (rec && String(rec.type || rec.game_key || '') === 'catan' && global.TallyItCatanLogged) return '';
     const n = Number(st.totalRolls);
     return `<p class="v26-hist-dice">${n} dice ${n === 1 ? 'roll' : 'rolls'}</p>`;
   }
