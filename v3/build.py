@@ -184,7 +184,7 @@ v20 = {n: v20_block(n) for n in ['REQUEST_GAME_TRIGGER', 'VARIATION_BAR', 'ADMIN
 # Inbox filters must match TallyItBackend.REQUEST_STATUSES (SQL CHECK: new | reviewing | planned | built | declined)
 filters_new = ''.join('\n      <button type="button" class="v20-filter-pill%s" data-filter="%s" role="tab" aria-selected="%s" onclick="window.setAdminRequestFilter && setAdminRequestFilter(\'%s\')">%s</button>' % (' is-active' if k == 'all' else '', k, 'true' if k == 'all' else 'false', k, lbl)
                       for k, lbl in [('all', 'All'), ('new', 'New'), ('reviewing', 'Reviewing'), ('planned', 'Planned'), ('built', 'Built'), ('declined', 'Declined')])
-v20['ADMIN_SCREEN'] = v20['ADMIN_SCREEN'].replace('>Completed plays<', '>Games started<')
+v20['ADMIN_SCREEN'] = v20['ADMIN_SCREEN'].replace('>Completed plays<', '>Games logged<')
 v20['ADMIN_TRIGGER'] = v20['ADMIN_TRIGGER'].replace('id="btn-open-admin"', 'id="btn-open-admin" role="menuitem"', 1).replace('onclick="window.openAdminScreen && openAdminScreen()"', 'onclick="window.closeHeaderMenu && closeHeaderMenu(); window.openAdminScreen && openAdminScreen()"', 1)
 assert 'closeHeaderMenu' in v20['ADMIN_TRIGGER']
 v20['ADMIN_SCREEN'] = re.sub(r'(<div id="admin-req-filters"[^>]*>).*?(\s*</div>)', lambda m: m.group(1) + filters_new + m.group(2), v20['ADMIN_SCREEN'], count=1, flags=re.S)

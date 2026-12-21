@@ -137,17 +137,30 @@
     }
   }
 
+  function localPlayList(name, args) {
+    const be = global.TallyItBackend;
+    if (!be || typeof be.localAdminList !== 'function') return null;
+    if (!/^admin_list_(plays|game_breakdown|variation_breakdown|daily_plays)$/.test(name)) return null;
+    try { return be.localAdminList(name, args || {}); } catch (_) { return null; }
+  }
+
   async function callList(name, args) {
     const r = await callRpc(name, args);
-    if (!r || r.ok !== true) return r && r.ok === false ? r : { ok: false, error: 'Unexpected reply.' };
-    return {
-      ok: true,
-      rows: Array.isArray(r.rows) ? r.rows : [],
-      total: Number(r.total) || 0,
-      limit: Number(r.limit) || (args && args.p_limit) || DEFAULT_LIMIT,
-      offset: Number(r.offset) || 0,
-      has_more: r.has_more === true
-    };
+    if (r && r.ok === true) {
+      return {
+        ok: true,
+        rows: Array.isArray(r.rows) ? r.rows : [],
+        total: Number(r.total) || 0,
+        limit: Number(r.limit) || (args && args.p_limit) || DEFAULT_LIMIT,
+        offset: Number(r.offset) || 0,
+        has_more: r.has_more === true
+      };
+    }
+    if (r && r.unavailable) {
+      const local = localPlayList(name, args);
+      if (local && local.ok) return local;
+    }
+    return r && r.ok === false ? r : { ok: false, error: 'Unexpected reply.' };
   }
 
   // ---------------------------------------------------------------- list helpers
