@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v57-rematch-activity-2026-12-21'
+BUILD = 'v58-share-recap-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1106,4 +1106,21 @@ if 'id="activity-inbox-css"' not in html:
 assert html.count('id="rematch"') == 1 and html.count('id="activity-inbox"') == 1 and html.count('id="activity-inbox-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v57 rematch activity ok', len(html))
+# ---- v58 Share Recap card on History detail and Feed detail ----
+_v58_css = (V/'share_recap.css').read_text()
+_v58_js = (V/'share_recap.js').read_text(); assert 'global.TallyItShareRecap' in _v58_js
+for _n, _t in [('css', _v58_css), ('js', _v58_js)]:
+    assert not _emoji.search(_t), 'emoji in share recap ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v58_css, flags=re.S)): raise SystemExit('share_recap.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v58-share-recap-css"' not in html:
+    _v58_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v58_css)
+    _v58_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v58_css_out)
+    html = html.replace('</head>', '<style id="v58-share-recap-css">\n' + _v58_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v58-share-recap">\n' + _v58_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v58-share-recap"') == 1 and html.count('id="v58-share-recap-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v58 share recap ok', len(html))
+
 
