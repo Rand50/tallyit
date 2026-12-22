@@ -1,23 +1,23 @@
-/* Euchre — Classic Card Club forest baize. Every rule starts with body.theme-euchre. */
+/* Euchre — Option A, Classic Midwest Card Parlor. Every rule starts with body.theme-euchre. */
 body.theme-euchre {
-  --eu-baize: #143322;
-  --eu-baize-deep: #0f281b;
-  --eu-header: #0e2418;
-  --eu-ivory: #f7f1e4;
-  --eu-ivory-2: #efe6d4;
-  --eu-crimson: #a8242c;
-  --eu-navy: #1a3a66;
-  --eu-ink: #f4efe4;
-  --eu-muted: #c9d4c8;
-  --eu-serif: Georgia, "Times New Roman", serif;
+  --eu-felt: #0e4a34;
+  --eu-felt-deep: #0b3a28;
+  --eu-ivory: #f4eedc;
+  --eu-ink: #1c140e;
+  --eu-crimson: #8e1d28;
+  --eu-crimson-deep: #6e1420;
+  --eu-navy: #1a3d72;
+  --eu-navy-deep: #102848;
+  --eu-brass: #c6a15a;
+  --eu-brass-deep: #8a6a32;
+  --eu-serif: Georgia, "Times New Roman", Palatino, serif;
   --eu-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  background-color: var(--eu-baize-deep);
-  background-image:
-    radial-gradient(ellipse at 50% 18%, rgba(255, 248, 230, 0.10) 0%, rgba(20, 51, 34, 0) 52%),
-    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.28) 0%, rgba(15, 40, 27, 0) 46%),
-    repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.015) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #143322 0%, #0f281b 100%);
-  color: var(--eu-ink);
+  background-color: var(--eu-felt);
+  background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center -16vh;
+  background-size: auto 140%;
+  color: #f6f0e4;
   font-family: var(--eu-sans);
   overflow-x: hidden;
 }
@@ -27,18 +27,30 @@ body.theme-euchre .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding-left: 16px;
-  padding-right: 16px;
-  background: #0e2418;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 6px;
+  background-color: #3a2414;
+  background-image:
+    linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),
+    url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: auto 900%;
   color: #f7f1e4;
-  border-bottom: 1px solid rgba(247, 241, 228, 0.16);
+  border-bottom: 0;
 }
 body.theme-euchre .app-header .app-brand h1,
-body.theme-euchre .app-header .app-brand-mark { color: #f7f1e4; }
+body.theme-euchre .app-header .app-brand-mark {
+  color: #f7f1e4;
+  text-shadow: 0 1px 2px rgba(12, 8, 4, 0.45);
+}
+body.theme-euchre .app-header .app-brand-mark {
+  background: rgba(20, 12, 8, 0.38);
+  border-color: rgba(247, 241, 228, 0.55);
+}
 body.theme-euchre .app-header .v20-fs-btn,
 body.theme-euchre .app-header .v20-hmenu-btn {
-  background: #143322;
-  border-color: rgba(247, 241, 228, 0.22);
+  background: rgba(20, 12, 8, 0.42);
+  border-color: rgba(247, 241, 228, 0.55);
   color: #ffffff;
 }
 body.theme-euchre .app-header .v20-fs-btn svg,
@@ -60,143 +72,246 @@ body.theme-euchre #ae-board,
 body.theme-euchre #ae-shell,
 body.theme-euchre #ttr-shell,
 body.theme-euchre #tm-shell,
+body.theme-euchre #ws-shell,
 body.theme-euchre #dice-open-btn { display: none !important; }
 body.theme-euchre #eu-shell { display: flex; }
 
 body.theme-euchre #view-active {
   max-width: none;
   width: 100%;
-  margin: 0 auto;
+  margin: 0;
   padding: 0;
+  background: transparent;
+}
+/* Height matches the timer band when it is on, so the shell fills that band and does not add a scrollable void. */
+body.theme-euchre #view-active.view.active {
+  display: flex;
+  flex-direction: column;
+  height: var(--tt-gt-view-max, auto);
+  box-sizing: border-box;
 }
 body.theme-euchre #eu-shell {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 4px;
+  flex: 1 1 auto;
   width: 100%;
-  max-width: 1120px !important;
-  min-height: calc(100dvh - 56px);
-  margin: 0 auto;
-  padding: 12px 14px calc(var(--v262-dock-h, 78px) + var(--tt-nav-h, 64px) + var(--tt-fb-pad, 0px) + 12px);
+  max-width: none !important;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0;
   box-sizing: border-box;
 }
 body.theme-euchre #eu-shell *,
 body.theme-euchre #eu-shell *::before,
 body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
 
-body.theme-euchre .eu-head { text-align: center; padding: 4px 0 2px; }
+body.theme-euchre .eu-parlor {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 170px;
+  margin: 0;
+  padding: 106px 12px 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background-color: transparent;
+  background-image: none;
+}
+body.theme-euchre .eu-parlor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #0d4a34;
+  background-image: url("assets/euchre/euchre-bowers-header.jpg");
+  background-repeat: no-repeat;
+  background-size: 132% auto;
+  background-position: center -18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+}
+body.theme-euchre .eu-crest {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 12px 12px 8px;
+  text-align: center;
+  background-color: var(--eu-ivory);
+  background-image: url("assets/euchre/euchre-linen-card-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 90px 90px 12px 12px / 28px 28px 12px 12px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
 body.theme-euchre .eu-title {
   margin: 0;
   font-family: var(--eu-serif);
-  font-size: clamp(28px, 7vw, 42px);
+  font-size: clamp(26px, 7vw, 34px);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   line-height: 1;
-  color: #f7f1e4;
+  color: var(--eu-ink);
 }
 body.theme-euchre .eu-sub {
   margin: 6px 0 0;
-  font-size: 12px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(90, 58, 32, 0.28);
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  color: #d5e0d4;
+  letter-spacing: 0.06em;
+  line-height: 1.3;
+  color: #5c5144;
 }
 
+body.theme-euchre .eu-win,
+body.theme-euchre .eu-scores,
+body.theme-euchre .eu-recent,
+body.theme-euchre .eu-msg {
+  position: relative;
+  z-index: 2;
+}
 body.theme-euchre .eu-scores {
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 6px;
+  min-height: auto;
+  padding: 6px 12px 0;
+  align-content: stretch;
 }
 body.theme-euchre .eu-card {
-  background: #f7f1e4;
+  --eu-trim: var(--eu-crimson);
+  background-color: var(--eu-ivory);
+  background-image: url("assets/euchre/euchre-linen-card-texture.jpg");
+  background-size: cover;
+  background-position: center;
   border-radius: 16px;
-  padding: 14px 12px 12px;
+  border: 1.5px solid var(--eu-trim);
+  padding: 3px 8px 3px;
   text-align: center;
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
-  border: 1px solid rgba(247, 241, 228, 0.35);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 0 0 3px var(--eu-ivory),
+    inset 0 0 0 4.5px var(--eu-trim),
+    0 8px 16px rgba(0, 0, 0, 0.18);
 }
-body.theme-euchre .eu-card::before {
-  content: "";
-  position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(26, 58, 102, 0.22);
-  border-radius: 11px;
-  pointer-events: none;
+body.theme-euchre .eu-card-1 { --eu-trim: var(--eu-navy); }
+body.theme-euchre .eu-card.is-lead {
+  box-shadow:
+    0 0 0 2px var(--eu-brass),
+    inset 0 0 0 3px var(--eu-ivory),
+    inset 0 0 0 4.5px var(--eu-trim),
+    0 8px 16px rgba(0, 0, 0, 0.18);
 }
-body.theme-euchre .eu-card-0::before { border-color: rgba(168, 36, 44, 0.38); }
-body.theme-euchre .eu-card-1::before { border-color: rgba(26, 58, 102, 0.38); }
-body.theme-euchre .eu-card.is-lead { box-shadow: 0 0 0 2px rgba(247, 241, 228, 0.55), 0 10px 22px rgba(0, 0, 0, 0.22); }
-body.theme-euchre .eu-card.is-win { box-shadow: 0 0 0 3px #f7f1e4, 0 10px 22px rgba(0, 0, 0, 0.24); }
+body.theme-euchre .eu-card.is-win {
+  box-shadow:
+    0 0 0 3px var(--eu-brass),
+    inset 0 0 0 3px var(--eu-ivory),
+    inset 0 0 0 4.5px var(--eu-trim),
+    0 8px 16px rgba(0, 0, 0, 0.2);
+}
 body.theme-euchre .eu-team-name {
   margin: 0;
   font-family: var(--eu-serif);
-  font-size: clamp(18px, 4.6vw, 26px);
+  font-size: clamp(17px, 4.4vw, 22px);
   font-weight: 700;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
 body.theme-euchre .eu-card-0 .eu-team-name,
-body.theme-euchre .eu-card-0 .eu-team-score { color: #a8242c; }
+body.theme-euchre .eu-card-0 .eu-team-score { color: var(--eu-crimson); }
 body.theme-euchre .eu-card-1 .eu-team-name,
-body.theme-euchre .eu-card-1 .eu-team-score { color: #1a3a66; }
+body.theme-euchre .eu-card-1 .eu-team-score { color: var(--eu-navy); }
 body.theme-euchre .eu-team-score {
-  margin: 6px 0 8px;
+  margin: 0 0 4px;
   font-family: var(--eu-serif);
-  font-size: clamp(52px, 14vw, 84px);
+  font-size: 28px;
   font-weight: 700;
-  line-height: 0.9;
+  line-height: 0.88;
+  font-variant-numeric: lining-nums;
 }
 body.theme-euchre .eu-pips {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  min-height: 14px;
-  margin-bottom: 12px;
+  margin: 0 0 4px;
+  min-height: 0;
 }
 body.theme-euchre .eu-pip {
-  width: 12px;
-  height: 12px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
   border-radius: 50%;
-  border: 1.5px solid currentColor;
-  background: transparent;
+  border: 1.5px solid var(--eu-brass-deep);
+  background:
+    radial-gradient(circle at 35% 30%, #f3e4b8 0%, #d4b56a 42%, #9a7438 78%, #6e5224 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 230, 0.65), 0 1px 1px rgba(40, 24, 8, 0.28);
 }
-body.theme-euchre .eu-card-0 .eu-pip { color: #a8242c; }
-body.theme-euchre .eu-card-1 .eu-pip { color: #1a3a66; }
-body.theme-euchre .eu-pip.is-on { background: currentColor; }
+body.theme-euchre .eu-card-0 .eu-pip.is-on {
+  border-color: #e4c98a;
+  background: radial-gradient(circle at 35% 30%, #e86a72 0%, #b42330 46%, #7c1420 100%);
+}
+body.theme-euchre .eu-card-1 .eu-pip.is-on {
+  border-color: #e4c98a;
+  background: radial-gradient(circle at 35% 30%, #6e93c8 0%, #234e86 48%, #122c54 100%);
+}
 body.theme-euchre .eu-card-acts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 6px;
 }
 body.theme-euchre .eu-act {
-  min-height: 58px;
-  border: 0;
-  border-radius: 12px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1.5px solid #e8d7a4;
   color: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  padding: 8px 4px;
-  box-shadow: 0 3px 0 rgba(10, 16, 12, 0.22);
+  gap: 1px;
+  padding: 6px 3px;
+  background: linear-gradient(180deg, #a52832 0%, var(--eu-crimson-deep) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 196, 0.55),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.22),
+    0 2px 0 #6a501e;
 }
-body.theme-euchre .eu-card-0 .eu-act { background: #a8242c; }
-body.theme-euchre .eu-card-1 .eu-act { background: #1a3a66; }
-body.theme-euchre .eu-act span { font-size: 20px; font-weight: 800; line-height: 1; }
-body.theme-euchre .eu-act small { font-size: 10px; font-weight: 700; line-height: 1.15; }
+body.theme-euchre .eu-card-1 .eu-act {
+  background: linear-gradient(180deg, #2a5694 0%, var(--eu-navy-deep) 100%);
+}
+body.theme-euchre .eu-act span {
+  font-family: var(--eu-serif);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+body.theme-euchre .eu-act small {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+}
+body.theme-euchre .eu-act:active:not(:disabled) { transform: translateY(1px); }
 body.theme-euchre .eu-act:disabled { opacity: 0.45; }
 
 body.theme-euchre .eu-recent {
-  margin: 0;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(14, 36, 24, 0.72);
+  flex: 0 0 auto;
+  margin: 0 12px 2px;
+  padding: 4px 10px;
+  border-radius: 10px;
+  background: rgba(8, 32, 22, 0.78);
   color: #f4efe4;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   text-align: center;
   line-height: 1.35;
@@ -205,17 +320,23 @@ body.theme-euchre .eu-recent[hidden],
 body.theme-euchre .eu-win[hidden],
 body.theme-euchre .eu-msg[hidden] { display: none; }
 body.theme-euchre .eu-win {
-  padding: 14px 12px;
-  border-radius: 14px;
-  background: #f7f1e4;
+  flex: 0 0 auto;
+  margin: 0 12px;
+  padding: 6px 10px 6px;
+  border-radius: 12px;
+  border: 1.5px solid #c6a15a;
+  background-color: var(--eu-ivory);
+  background-image: url("assets/euchre/euchre-linen-card-texture.jpg");
+  background-size: cover;
   text-align: center;
+  box-shadow: inset 0 0 0 3px var(--eu-ivory), inset 0 0 0 4.5px #c6a15a;
 }
 body.theme-euchre .eu-win-text {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
   font-family: var(--eu-serif);
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 700;
-  color: #143322;
+  color: var(--eu-felt-deep);
 }
 body.theme-euchre .eu-win-acts {
   display: grid;
@@ -226,48 +347,100 @@ body.theme-euchre .eu-win-btn {
   min-height: 44px;
   border: 0;
   border-radius: 10px;
-  background: #143322;
-  color: #f7f1e4;
+  background: var(--eu-felt-deep);
+  color: var(--eu-ivory);
   font-weight: 800;
 }
 body.theme-euchre .eu-win-btn-ghost {
   background: transparent;
-  color: #143322;
-  border: 1.5px solid #143322;
+  color: var(--eu-felt-deep);
+  border: 1.5px solid var(--eu-felt-deep);
 }
 body.theme-euchre .eu-msg {
-  margin: 0;
+  flex: 0 0 auto;
+  margin: 0 12px;
   text-align: center;
   font-weight: 700;
   color: #f3c7c4;
 }
 
 body.theme-euchre #v262-ctl {
-  --v262-surf: #0e2418;
-  --v262-fg: #f7f1e4;
-  --v262-frame: rgba(247, 241, 228, 0.28);
-  --v262-acc: #f7f1e4;
-  --v262-acc-ink: #0e2418;
-  --v262-danger: #f0b4b0;
+  --v262-surf: #f4efe4;
+  --v262-fg: #2a2118;
+  --v262-frame: rgba(90, 58, 32, 0.38);
+  --v262-acc: #8e1d28;
+  --v262-acc-ink: #f8f1e4;
+  --v262-danger: #8e1d28;
 }
 body.theme-euchre .bottom-nav {
-  --tt-nav-bg: #0e2418;
-  --tt-nav-fg: #f7f1e4;
-  --tt-nav-line: rgba(247, 241, 228, 0.22);
-  --tt-nav-dot: #f7f1e4;
+  --tt-nav-bg: #f4efe4;
+  --tt-nav-fg: #3a2c22;
+  --tt-nav-line: rgba(90, 58, 32, 0.28);
+  --tt-nav-dot: #8e1d28;
   --tt-nav-font: Georgia, "Times New Roman", serif;
 }
-body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #143322; --tt-dlg-acc-ink: #f7f1e4; }
+body.theme-euchre .tt-dlg-card { --tt-dlg-acc: #8e1d28; --tt-dlg-acc-ink: #f7f1e4; }
 body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; outline-offset: 2px; }
 
 @media (min-width: 700px) {
-  body.theme-euchre #eu-shell { padding-left: 28px; padding-right: 28px; gap: 16px; }
-  body.theme-euchre .eu-scores {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 18px;
+  body.theme-euchre .app-header {
+    padding: calc(8px + var(--tt-sat-c, 0px)) 12px 8px;
+    background-image:
+      linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.18)),
+      url("assets/euchre/euchre-parlor-baize-bg.jpg");
+    background-size: cover;
+    background-position: center top;
   }
-  body.theme-euchre .eu-card { padding: 22px 18px 18px; }
-  body.theme-euchre .eu-act { min-height: 72px; }
+  body.theme-euchre .eu-card { min-height: 0; padding: 28px 22px 22px; }
+  body.theme-euchre .eu-team-score { font-size: 76px; margin: 6px 0 12px; }
+  body.theme-euchre .eu-pips { margin-bottom: 16px; }
+  body.theme-euchre #eu-shell { gap: 14px; }
+  body.theme-euchre .eu-parlor {
+    min-height: 292px;
+    margin: 0;
+    padding: 188px 28px 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background-color: transparent;
+    background-image: none;
+  }
+  body.theme-euchre .eu-parlor::before {
+    background-size: 100% auto;
+    background-position: center -10vw;
+  }
+  body.theme-euchre .eu-crest {
+    width: min(680px, 72%);
+    margin-bottom: 0;
+    padding: 16px 22px 12px;
+  }
+  body.theme-euchre .eu-scores {
+    flex: 0 0 auto;
+    min-height: auto;
+    padding-top: 16px;
+  }
+  body.theme-euchre .eu-title { font-size: 40px; letter-spacing: 0.16em; }
+  body.theme-euchre .eu-sub { font-size: 12px; letter-spacing: 0.08em; }
+  body.theme-euchre #eu-shell { gap: 14px; padding-bottom: 8px; }
+  body.theme-euchre .eu-scores {
+    width: min(1280px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 0;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 22px;
+  }
+  body.theme-euchre .eu-card {
+    padding: 28px 22px 22px;
+    border-radius: 18px;
+    justify-content: center;
+    gap: 2px;
+  }
+  body.theme-euchre .eu-team-name { font-size: 28px; }
+  body.theme-euchre .eu-team-score { font-size: 76px; margin: 6px 0 12px; }
+  body.theme-euchre .eu-pip { width: 22px; height: 22px; flex-basis: 22px; }
+  body.theme-euchre .eu-pips { gap: 10px; margin-bottom: 16px; }
+  body.theme-euchre .eu-act { min-height: 68px; border-radius: 12px; }
   body.theme-euchre .eu-act span { font-size: 24px; }
   body.theme-euchre .eu-act small { font-size: 12px; }
+  body.theme-euchre .eu-recent { margin-bottom: 4px; font-size: 14px; }
 }

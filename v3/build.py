@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v65-harmonies-2026-12-21'
+BUILD = 'v66-euchre-option-a-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -482,10 +482,15 @@ eu_js = (V/'euchre.js').read_text(); assert 'global.EuchreUI' in eu_js
 for _n, _t in [('markup', eu_markup), ('js', eu_js), ('logic', eu_logic)]:
     assert not _emoji.search(_t), 'emoji in euchre ' + _n
 (D/'assets/euchre').mkdir(parents=True, exist_ok=True)
-for _p in sorted((V/'assets/euchre').glob('*.webp')):
-    (D/'assets/euchre'/_p.name).write_bytes(_p.read_bytes())
+for _p in sorted((V/'assets/euchre').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.jpg', '.jpeg'):
+        (D/'assets/euchre'/_p.name).write_bytes(_p.read_bytes())
 assert (V/'assets/euchre/euchre_tile.webp').is_file() and (V/'assets/euchre/euchre_tile.webp').stat().st_size > 20000, 'missing euchre tile art'
-assert 'eu-shell' in eu_markup and 'eu-recent' in eu_markup
+for _name in ('euchre-parlor-baize-bg.jpg', 'euchre-bowers-header.jpg', 'euchre-linen-card-texture.jpg'):
+    _f = V/'assets/euchre'/_name
+    assert _f.is_file() and _f.stat().st_size > 20000, 'missing euchre parlor art ' + _name
+    assert _name in eu_css, 'euchre.css missing ' + _name
+assert 'eu-shell' in eu_markup and 'eu-recent' in eu_markup and 'eu-crest' in eu_markup
 # ---- Wingspan (Three Habitats Board): wingspan.css + markup + logic + UI ----
 ws_css = re.sub(r'/\*.*?\*/', '', (V/'wingspan.css').read_text(), flags=re.S)
 def _ws_scope(css):

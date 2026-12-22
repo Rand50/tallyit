@@ -91,6 +91,18 @@ async function scoreUntil(P, a, b) {
     check(T('Setup shows partnerships and Race to 10/11/15 only'),
       /setup-theme-euchre/.test(setup.cls) && /Rand/.test(setup.pairs) && setup.pills.join(',') === '10,11,15' && !setup.stick && setup.dealer === 0, setup);
     check(T('Setup has no sideways scroll'), await overflow());
+    if (vp.n === 'phone402') {
+      const clear = await P.evaluate(() => {
+        const opts = document.getElementById('v61-game-options').getBoundingClientRect();
+        const cta = document.getElementById('v21-sticky-cta').getBoundingClientRect();
+        const meta = getComputedStyle(document.getElementById('v21-cta-meta')).color;
+        return { optsBottom: opts.bottom, ctaTop: cta.top, meta };
+      });
+      check(T('Phone setup Game options clears the Start Scoring bar'), clear.optsBottom <= clear.ctaTop - 2, clear);
+      check(T('Setup status text is light cream'), /247,\s*241,\s*228/.test(clear.meta), clear);
+    }
+    const SETUP_SHOT = { phone402: 'euchre_setup_phone402.png', ipadP: 'euchre_setup_ipadP.png', desk: 'euchre_setup_desk1440.png' };
+    await P.screenshot({ path: `${OUT}/${SETUP_SHOT[vp.n]}`, fullPage: false });
 
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
@@ -149,11 +161,48 @@ async function scoreUntil(P, a, b) {
     });
     check(T('Mid-game shows Rand & Audrey vs Alex & Sam'), mid.scores[0] >= 7 && mid.scores[1] >= 5 && /Rand/.test(mid.names[0]) && /Alex/.test(mid.names[1]), mid);
     check(T('Recent hands strip is visible'), /H\d/.test(mid.recent), mid);
+    if (vp.n === 'phone402') {
+      const recentFit = await P.evaluate(() => {
+        const recent = document.getElementById('eu-recent').getBoundingClientRect();
+        const view = document.getElementById('view-active').getBoundingClientRect();
+        return { recentBottom: recent.bottom, viewBottom: view.bottom };
+      });
+      check(T('Phone recent hands strip stays above the fold'), recentFit.recentBottom <= recentFit.viewBottom + 1, recentFit);
+    }
+    if (vp.n === 'phone402') {
+      const rail = await P.evaluate(() => {
+        const header = document.querySelector('.app-header').getBoundingClientRect();
+        const btn = document.querySelector('.v20-hmenu-btn').getBoundingClientRect();
+        const parlor = document.querySelector('.eu-parlor').getBoundingClientRect();
+        const crest = document.querySelector('.eu-crest').getBoundingClientRect();
+        const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
+        return { headerH: header.height, headerTop: header.top, btnTop: btn.top, sat, jacks: crest.top - parlor.top };
+      });
+      check(T('Phone tracker rail is a thin band at the top'), rail.headerTop <= 1 && rail.headerH <= 68 + rail.sat && rail.btnTop >= rail.sat, rail);
+      check(T('Phone Bowers stand above the EUCHRE ribbon'), rail.jacks >= 100, rail);
+    }
     if (vp.n === 'phone402') check(T('Phone stacks the two scorecards'), mid.stacked, mid);
     else check(T('Tablet and desktop place scorecards side by side'), mid.side && mid.shellW > 560, mid);
     check(T('Scorecards do not overlap the dock'), !mid.overlap && !mid.dockNav, mid);
     await P.screenshot({ path: `${OUT}/${SHOT[vp.n]}`, fullPage: false });
     check(T('Score screen has no sideways scroll'), await overflow());
+    if (vp.n === 'phone402') {
+      await scoreUntil(P, 10, 5);
+      await L.sleep(200);
+      const win = await P.evaluate(() => {
+        const el = document.getElementById('eu-win');
+        const view = document.getElementById('view-active').getBoundingClientRect();
+        const r = el.getBoundingClientRect();
+        const text = document.getElementById('eu-win-text').getBoundingClientRect();
+        const crest = document.querySelector('.eu-crest').getBoundingClientRect();
+        const team2 = document.getElementById('eu-team-1').getBoundingClientRect();
+        const btn = document.getElementById('eu-t1-p4').getBoundingClientRect();
+        return { hidden: el.hidden, text: el.textContent, top: r.top, bottom: r.bottom, viewBottom: view.bottom, textTop: text.top, crestBottom: crest.bottom, team2Bottom: team2.bottom, btnBottom: btn.bottom };
+      });
+      check(T('Winner banner is on screen at 10-5'), !win.hidden && /win the race to 10/.test(win.text) && win.top >= 0 && win.bottom <= win.viewBottom + 1 && win.textTop >= win.crestBottom + 2, win);
+      check(T('Team 2 buttons stay above the fold at 10-5'), win.team2Bottom <= win.viewBottom + 1 && win.btnBottom <= win.viewBottom + 1, win);
+      await P.screenshot({ path: `${OUT}/euchre_win_phone402.png`, fullPage: false });
+    }
     const pageErrs = errs.filter((e) => !/favicon|Download the React DevTools/i.test(e));
     check(T('Zero console or page errors'), pageErrs.length === 0, pageErrs);
     check(T('Zero network errors'), net.length === 0, net);

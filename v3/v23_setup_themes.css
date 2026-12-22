@@ -859,30 +859,43 @@
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-black { background: #2a2a2c; }
 #setup-screen.setup-theme-terraformingmars .tm-setup-cube.is-on { border-color: #f7f1e6; }
 
-/* 15. EUCHRE — Classic Card Club baize */
+/* 15. EUCHRE — Classic Midwest Card Parlor (emerald baize + linen card) */
 #setup-screen.setup-theme-euchre {
-  --st-bg: #0f281b;
-  --st-bg-image: radial-gradient(ellipse at 50% 12%, rgba(255, 248, 230, 0.10) 0%, rgba(15, 40, 27, 0) 50%), linear-gradient(180deg, #143322 0%, #0f281b 100%);
-  --st-card: #f7f1e4;
-  --st-card-border: rgba(247, 241, 228, 0.28);
-  --st-surface: #143322;
-  --st-surface-border: rgba(247, 241, 228, 0.2);
-  --st-text: #f7f1e4;
-  --st-muted: #c9d4c8;
-  --st-accent: #a8242c;
-  --st-accent-soft: rgba(168, 36, 44, 0.16);
-  --st-accent-border: rgba(247, 241, 228, 0.35);
-  --st-cta-bg: #f7f1e4;
-  --st-cta-text: #143322;
-  --st-cta-shadow: 0 4px 0 #0a1c12;
-  --st-sticky-bg: #0e2418;
-  --st-input-bg: #143322;
-  --st-input-text: #f7f1e4;
-  --st-input-placeholder: #9aab9c;
-  --st-chip-bg: #143322;
-  --st-chip-text: #f7f1e4;
+  --st-bg: #0e4a34;
+  --st-bg-image: none;
+  --st-card: #f4eedc;
+  --st-card-border: #8e1d28;
+  --st-surface: #efe4d0;
+  --st-surface-border: rgba(142, 29, 40, 0.35);
+  --st-text: #1c2430;
+  --st-muted: #5e5348;
+  --st-accent: #8e1d28;
+  --st-accent-soft: rgba(142, 29, 40, 0.12);
+  --st-accent-border: #c6a15a;
+  --st-cta-bg: #8e1d28;
+  --st-cta-text: #f7f1e4;
+  --st-cta-shadow: 0 4px 0 #5c1218;
+  --st-sticky-bg: #12382a;
+  --st-input-bg: #fffaf1;
+  --st-input-text: #1c2430;
+  --st-input-placeholder: #8a7b68;
+  --st-chip-bg: #fffaf1;
+  --st-chip-text: #1c2430;
   --st-font-display: Georgia, "Times New Roman", serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-euchre .card,
+#setup-screen.setup-theme-euchre .v23-setup-card {
+  background-color: #f4eedc;
+  background-image: url("assets/euchre/euchre-linen-card-texture.jpg");
+  background-size: cover;
+  background-position: center;
+  color: #1c2430;
+  border: 1.5px solid #8e1d28;
+  box-shadow:
+    inset 0 0 0 3px #f4eedc,
+    inset 0 0 0 4.5px #8e1d28,
+    0 12px 24px rgba(0, 0, 0, 0.22);
 }
 #setup-screen.setup-theme-euchre #eu-setup { margin: 12px 0 4px; }
 #setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
@@ -891,7 +904,7 @@
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
-  color: #f7f1e4;
+  color: #1a2744;
 }
 #setup-screen.setup-theme-euchre .eu-setup-label {
   margin: 10px 0 6px;
@@ -899,23 +912,39 @@
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #d5e0d4;
+  color: #6b5a48;
 }
 #setup-screen.setup-theme-euchre .eu-setup-pills { display: flex; flex-wrap: wrap; gap: 8px; }
 #setup-screen.setup-theme-euchre .eu-setup-pill {
   min-height: 44px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1.5px solid rgba(247, 241, 228, 0.28);
-  background: #143322;
-  color: #f7f1e4;
+  border: 1.5px solid #b9a06a;
+  background: #fffaf1;
+  color: #1a2744;
   font-weight: 700;
 }
 #setup-screen.setup-theme-euchre .eu-setup-pill.is-on {
-  background: #f7f1e4;
-  color: #143322;
-  border-color: #f7f1e4;
+  background: #8e1d28;
+  color: #f7f1e4;
+  border-color: #e4c98a;
 }
+#setup-screen.setup-theme-euchre .v21-cta-label,
+#setup-screen.setup-theme-euchre .v21-cta-meta {
+  color: #f7f1e4;
+}
+#setup-screen.setup-theme-euchre {
+  padding: 2px 8px 168px;
+}
+#setup-screen.setup-theme-euchre .card {
+  padding: 8px 12px 8px;
+  margin-bottom: 0;
+}
+#setup-screen.setup-theme-euchre #setup-players-section h3 { margin-top: 0.35rem; }
+#setup-screen.setup-theme-euchre #eu-setup { margin: 6px 0 2px; }
+#setup-screen.setup-theme-euchre .eu-setup-label { margin: 6px 0 4px; }
+#setup-screen.setup-theme-euchre .v61-game-options { margin: 4px 0 2px; }
+#setup-screen.setup-theme-euchre .soc-setup-block { margin-bottom: 6px; }
 
 /* 16. WINGSPAN — Three Habitats Board */
 #setup-screen.setup-theme-wingspan {

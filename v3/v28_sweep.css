@@ -116,7 +116,54 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
 #setup-screen.setup-theme-tickettoride { --st-sticky-bg: rgb(231, 211, 164); }
 #setup-screen.setup-theme-terraformingmars { --st-sticky-bg: rgb(26, 16, 12); }
-#setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(14, 36, 24); }
+#setup-screen.setup-theme-euchre { --st-sticky-bg: rgb(18, 56, 42); }
+/* Euchre setup keeps the parlor baize around the linen card. Scoped to the setup step so it does not cover the in-game bowers header. */
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) {
+  background-color: #0e4a34 !important;
+  background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center -16vh !important;
+  background-size: auto 140% !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) #view-new {
+  max-width: none !important;
+  width: 100%;
+  background: transparent !important;
+  padding-top: 2px;
+  padding-bottom: 12px;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  background-color: #3a2414;
+  background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
+  color: #f7f1e4;
+  border-bottom: 0;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) #v21-setup-spacer {
+  height: 128px;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .app-brand-mark { color: #f7f1e4; }
+#view-new[data-v21-step="setup"] #setup-screen.setup-theme-euchre {
+  max-width: min(720px, calc(100% - 28px)) !important;
+}
+@media (min-width: 700px) {
+  #setup-screen.setup-theme-euchre {
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+  body:has(#view-new.view.active #setup-screen.setup-theme-euchre) #view-new {
+    min-height: calc(100dvh - 210px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
 #setup-screen.setup-theme-wingspan { --st-sticky-bg: rgb(250, 248, 243); }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
@@ -209,7 +256,7 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 /* ===== UI-012 (A): one 560px score column on every game ===== */
 #sw-shell, #generic-board, #flip7-board, #carc-board, #catan-board, #oh-shell, #ht-shell, #nz-shell, #rk-shell, #qw-shell, #sp-shell, #bg-shell, #ttr-shell, #tm-shell, #eu-shell, #ws-shell { max-width: var(--tt-col) !important; width: 100% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box !important; }
 body.theme-euchre #view-active { max-width: none !important; }
-body.theme-euchre #eu-shell { max-width: 1120px !important; }
+body.theme-euchre #eu-shell { max-width: none !important; }
 /* gate 2: five themes capped #view-active (Flip 7 520, Carcassonne 480, Nertz / Rummikub / 7 Wonders 470), so their column came out 444-493.
    The column itself is 560 wide; each theme keeps its own side padding outside it (content-box). Theme art, type and colours are untouched. */
 body:is(.theme-flip7, .theme-carcassonne, .theme-nertz, .theme-rummikub, .theme-seven-wonders) #view-active { box-sizing: content-box !important; max-width: var(--tt-col) !important; margin-left: auto !important; margin-right: auto !important; }
