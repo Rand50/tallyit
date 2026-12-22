@@ -1101,6 +1101,35 @@
   border-color: #143F48;
 }
 
+/* 18. CASCADIA — Pacific Northwest Field Journal */
+#setup-screen.setup-theme-cascadia {
+  --st-bg: #f8f3e6;
+  --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  background-color: #f8f3e6;
+  background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
+  --st-card: #fffaf0;
+  --st-card-border: rgba(23, 92, 110, 0.2);
+  --st-surface: #f5eee0;
+  --st-surface-border: rgba(23, 92, 110, 0.16);
+  --st-text: #22333b;
+  --st-muted: #4d5d64;
+  --st-accent: #175c6e;
+  --st-accent-soft: rgba(23, 92, 110, 0.12);
+  --st-accent-border: rgba(23, 92, 110, 0.4);
+  --st-cta-bg: #175c6e;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #114854;
+  --st-sticky-bg: #f8f3e6;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #22333b;
+  --st-input-placeholder: #6a7e84;
+  --st-chip-bg: #fffaf0;
+  --st-chip-text: #22333b;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 #setup-screen[class*="setup-theme-"] .v61-game-options {
   background: var(--st-surface);
   border-color: var(--st-surface-border);
