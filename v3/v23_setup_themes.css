@@ -427,11 +427,11 @@
 #setup-screen.setup-theme-7wonders::before {
   content: "";
   display: block;
-  height: 108px;
+  height: 188px;
   margin: -12px -12px 10px;
   background:
-    linear-gradient(to bottom, rgba(244, 234, 214, 0) 62%, #f4ead6 100%),
-    url('./assets/7wonders/7wonders-banner-panorama.jpg') center 42% / cover no-repeat;
+    linear-gradient(to bottom, rgba(244, 234, 214, 0) 78%, #f4ead6 100%),
+    url('./assets/7wonders/7wonders-banner-panorama.jpg') center 38% / cover no-repeat;
 }
 
 @media (min-width: 820px) {
@@ -450,7 +450,7 @@
   }
 
   #setup-screen.setup-theme-7wonders::before {
-    height: 188px;
+    height: 240px;
     margin: 0 0 16px;
     border-radius: 0;
   }
