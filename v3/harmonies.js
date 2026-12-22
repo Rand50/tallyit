@@ -127,7 +127,7 @@
       inp.value = String(val);
       inp.setAttribute('aria-label', cat.label + ' score');
       inp.addEventListener('keydown', function (ev) {
-        if (ev.key === 'Enter') { commitEdit(cat.key, inp.value); }
+        if (ev.key === 'Enter') { ev.preventDefault(); commitEdit(cat.key, inp.value); }
         if (ev.key === 'Escape') { editing = null; render(); }
       });
       inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
@@ -148,6 +148,7 @@
   }
 
   function commitEdit(key, raw) {
+    if (editing !== key) return;
     var A = api(); var s = state();
     if (!A || !s) return;
     var n = Math.trunc(Number(raw));
@@ -170,9 +171,13 @@
         var sub = key === 'water' ? A.waterSubtitle(s) : '';
         section.appendChild(rowEl(s, A, cat, sub));
       });
-      if (band.key === 'river' && s.naturesSpirit) section.appendChild(rowEl(s, A, A.SPIRIT_CAT, 'Expansion'));
       host.appendChild(section);
     });
+    var spirit = $('hm-spirit');
+    if (!spirit) return;
+    spirit.textContent = '';
+    spirit.hidden = !s.naturesSpirit;
+    if (s.naturesSpirit) spirit.appendChild(rowEl(s, A, A.SPIRIT_CAT, 'Expansion'));
   }
 
   function scoreTie(s, A) {
@@ -272,6 +277,8 @@
     if (typeof s.selected === 'number') selected = s.selected;
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
+    var shell = $('hm-shell');
+    if (shell) shell.classList.toggle('is-spirit', !!s.naturesSpirit);
     renderBoard(s, A);
     renderBands(s, A);
     renderFoot(s, A);

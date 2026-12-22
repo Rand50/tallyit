@@ -264,7 +264,11 @@ t('tracker markup, icons, and iPhone scroll lock stay scoped to Harmonies', () =
   const markup = read('v3/harmonies_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /body\.theme-harmonies \.hm-val[\s\S]*dashed/);
-  assert.match(css, /background-position:\s*center,\s*center 60%/);
+  assert.match(css, /background-position:\s*center,\s*center 72%/);
+  assert.ok(!/margin-top:\s*-/.test(css), 'bands must not overlap with a negative margin');
+  assert.match(ui, /if \(editing !== key\) return;/);
+  assert.match(markup, /id="hm-spirit"/);
+  assert.match(ui, /\$\('hm-spirit'\)/);
   assert.match(css, /body\.theme-harmonies\.theme-harmonies\.v262-ctl-body[\s\S]*padding-bottom:\s*0 !important/);
   assert.ok(css.indexOf('body.theme-harmonies') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
@@ -279,7 +283,7 @@ t('tracker markup, icons, and iPhone scroll lock stay scoped to Harmonies', () =
   assert.match(shell, /id="hm-setup"/);
   assert.match(shell, /id="hm-spirit-toggle"/);
   assert.match(read('sw.js'), /harmonies-box-flat\.webp/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v63-harmonies-2026-12-21'/);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v65-harmonies-2026-12-21'/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
