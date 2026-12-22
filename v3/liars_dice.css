@@ -131,7 +131,7 @@ body.theme-liars-dice .liars-dice-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(38vw + var(--tt-sat, 0px));
+  min-height: calc(36vw + var(--tt-sat, 0px) + 24px);
   padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
   overflow: hidden;
   background: #1a120c;
@@ -153,10 +153,10 @@ body.theme-liars-dice .liars-dice-panorama {
 body.theme-liars-dice .liars-dice-brand {
   position: relative;
   z-index: 1;
-  margin: calc(18px + var(--tt-sat, 0px) * 0.08) 0 0;
+  margin: 58px 0 0;
   text-align: center;
   font-family: var(--ld-serif);
-  font-size: 34px;
+  font-size: 36px;
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -177,23 +177,30 @@ body.theme-liars-dice .liars-dice-bar {
   gap: 10px;
   width: calc(100% - 24px);
   margin: 10px 12px 6px;
-  min-height: 48px;
-  padding: 8px 14px;
-  border-radius: 14px;
+  min-height: 52px;
+  padding: 7px 16px;
+  border-radius: 999px;
   background: var(--ld-navy);
-  border: 1.5px solid var(--ld-brass);
+  border: 2px solid var(--ld-brass);
+  box-shadow: 0 0 0 1px #8a6a2e, inset 0 0 0 1px rgba(232, 201, 132, 0.35);
   color: #f7f1e4;
 }
 body.theme-liars-dice .liars-dice-compass {
-  display: block;
-  width: 22px;
-  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
   flex: 0 0 auto;
-  color: var(--ld-brass);
+  border-radius: 50%;
+  color: #172A40;
+  background: radial-gradient(circle at 34% 28%, #f0d59a 0%, #C99945 52%, #8d6a2c 100%);
+  border: 1.5px solid #f3ddb0;
+  box-shadow: 0 0 0 1.5px #172A40, inset 0 0 0 1px rgba(23, 42, 64, 0.28);
 }
 body.theme-liars-dice .liars-dice-compass svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -219,15 +226,15 @@ body.theme-liars-dice .liars-dice-standing {
 body.theme-liars-dice .liars-dice-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 0 12px 8px;
+  padding: 0 12px 6px;
 }
 body.theme-liars-dice .liars-dice-card {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   grid-template-areas: "who mid acts";
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   min-width: 0;
   padding: 8px 8px 8px 10px;
@@ -251,15 +258,21 @@ body.theme-liars-dice .liars-dice-who {
   min-width: 0;
 }
 body.theme-liars-dice .liars-dice-anchor {
-  display: block;
-  width: 28px;
-  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
   flex: 0 0 auto;
-  color: var(--ld-navy);
+  border-radius: 50%;
+  color: #C99945;
+  background: #172A40;
+  border: 2px solid #C99945;
+  box-shadow: 0 0 0 1.5px #8a6a2e, inset 0 0 0 1.5px #e0c07a;
 }
 body.theme-liars-dice .liars-dice-anchor svg {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.75;
@@ -273,7 +286,7 @@ body.theme-liars-dice .liars-dice-name {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--ld-serif);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1.15;
   color: var(--ld-navy);
@@ -298,20 +311,22 @@ body.theme-liars-dice .liars-dice-mid {
 }
 body.theme-liars-dice .liars-dice-dice {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: 3px;
   min-width: 0;
 }
 body.theme-liars-dice .liars-dice-die-slot {
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 24px;
+  flex: 0 0 auto;
   opacity: 0.22;
 }
 body.theme-liars-dice .liars-dice-die-slot.is-on { opacity: 1; }
 body.theme-liars-dice .liars-dice-die {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 24px;
   display: block;
 }
 body.theme-liars-dice .liars-dice-count {
@@ -340,12 +355,21 @@ body.theme-liars-dice .liars-dice-win-btn {
   cursor: pointer;
 }
 body.theme-liars-dice .liars-dice-minus {
-  padding: 0 12px;
+  position: relative;
+  padding: 0 10px;
   border: 1px solid var(--ld-crimson-deep);
   background: var(--ld-crimson);
   color: #fff8f4;
   font-size: 15px;
   box-shadow: 0 2px 0 var(--ld-crimson-deep);
+}
+body.theme-liars-dice .liars-dice-minus::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px dashed rgba(255, 236, 220, 0.72);
+  border-radius: 8px;
+  pointer-events: none;
 }
 body.theme-liars-dice .liars-dice-minus:disabled {
   opacity: 0.42;
@@ -353,11 +377,11 @@ body.theme-liars-dice .liars-dice-minus:disabled {
   box-shadow: none;
 }
 body.theme-liars-dice .liars-dice-plus {
-  padding: 0 10px;
+  padding: 0 8px;
   border: 1.5px solid rgba(23, 42, 64, 0.22);
   background: #fffaf0;
   color: var(--ld-navy);
-  font-size: 15px;
+  font-size: 14px;
 }
 body.theme-liars-dice .liars-dice-plus:disabled {
   opacity: 0.42;
@@ -436,22 +460,32 @@ body.theme-liars-dice #ld-shell button:focus-visible {
 
 @media (min-width: 700px) {
   body.theme-liars-dice .liars-dice-hero { padding-left: 28px; padding-right: 28px; }
-  body.theme-liars-dice .liars-dice-brand { font-size: 44px; }
+  body.theme-liars-dice .liars-dice-brand { font-size: 44px; margin-top: 58px; }
   body.theme-liars-dice .liars-dice-bar { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
   body.theme-liars-dice .liars-dice-standing { margin-left: 28px; margin-right: 28px; }
   body.theme-liars-dice .liars-dice-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     gap: 14px;
     padding: 0 28px 12px;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
   }
   body.theme-liars-dice .liars-dice-card {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "who acts"
       "mid acts";
+    padding: 16px 16px 16px 18px;
+    gap: 10px 14px;
   }
   body.theme-liars-dice .liars-dice-win { margin-left: 28px; margin-right: 28px; }
-  body.theme-liars-dice .liars-dice-name { font-size: 22px; }
+  body.theme-liars-dice .liars-dice-name { font-size: 26px; }
+  body.theme-liars-dice .liars-dice-anchor { width: 44px; height: 44px; }
+  body.theme-liars-dice .liars-dice-anchor svg { width: 22px; height: 22px; }
+  body.theme-liars-dice .liars-dice-die-slot,
+  body.theme-liars-dice .liars-dice-die { width: 34px; height: 36px; }
+  body.theme-liars-dice .liars-dice-count { font-size: 28px; }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
   body.theme-liars-dice .liars-dice-hero {
@@ -486,10 +520,19 @@ body.theme-liars-dice #ld-shell button:focus-visible {
   }
   body.theme-liars-dice .liars-dice-bar { width: min(1120px, calc(100% - 64px)); }
   body.theme-liars-dice .liars-dice-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
     padding: 0 32px 16px;
     width: 100%;
+    max-width: 1120px;
   }
+  body.theme-liars-dice .liars-dice-grid.is-many {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  body.theme-liars-dice .liars-dice-card { padding: 18px 18px 18px 20px; }
+  body.theme-liars-dice .liars-dice-name { font-size: 28px; }
+  body.theme-liars-dice .liars-dice-die-slot,
+  body.theme-liars-dice .liars-dice-die { width: 36px; height: 38px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.theme-liars-dice .liars-dice-minus,

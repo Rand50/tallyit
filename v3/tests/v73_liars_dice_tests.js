@@ -188,6 +188,7 @@ t('tracker markup, safe-area, and cache stay scoped to Liar\'s Dice', () => {
   assert.ok(!/--tt-sat-c/.test(css), 'Liar\'s Dice header must not use --tt-sat-c');
   assert.match(css, /liars-dice-header/);
   assert.match(css, /pointer-events:\s*none/);
+  assert.match(css, /flex-wrap:\s*nowrap/);
   assert.match(ui, /LiarsDiceEngineSync/);
   assert.match(markup, /id="ld-shell"/);
   assert.match(markup, /DICE ON TABLE/);

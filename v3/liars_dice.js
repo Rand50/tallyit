@@ -26,7 +26,18 @@
     m.hidden = false; m.textContent = text;
   }
 
-  var DIE = '<svg class="liars-dice-die" viewBox="0 0 32 32" aria-hidden="true"><rect x="2.2" y="2.2" width="27.6" height="27.6" rx="6.2" fill="#f4ead6" stroke="#7a623c" stroke-width="1.6"/><circle cx="10" cy="10" r="2.15" fill="#2a2118"/><circle cx="22" cy="10" r="2.15" fill="#2a2118"/><circle cx="16" cy="16" r="2.15" fill="#2a2118"/><circle cx="10" cy="22" r="2.15" fill="#2a2118"/><circle cx="22" cy="22" r="2.15" fill="#2a2118"/></svg>';
+  var DIE = '<svg class="liars-dice-die" viewBox="0 0 36 38" aria-hidden="true">'
+    + '<ellipse cx="18" cy="35.2" rx="11.2" ry="2.2" fill="rgba(42,33,24,0.26)"/>'
+    + '<rect x="5.2" y="4.4" width="25.6" height="25.6" rx="5.4" fill="#cbb892"/>'
+    + '<rect x="4.2" y="3.2" width="25.6" height="25.6" rx="5.4" fill="#f4ead4"/>'
+    + '<rect x="5.4" y="4.2" width="23.2" height="10.2" rx="4.2" fill="#fff8ea"/>'
+    + '<rect x="4.2" y="3.2" width="25.6" height="25.6" rx="5.4" fill="none" stroke="#8a7048" stroke-width="1.2"/>'
+    + '<circle cx="11.2" cy="10.4" r="1.7" fill="#2f2418"/>'
+    + '<circle cx="22.8" cy="10.4" r="1.7" fill="#2f2418"/>'
+    + '<circle cx="17" cy="16" r="1.7" fill="#2a2118"/>'
+    + '<circle cx="11.2" cy="21.6" r="1.7" fill="#2f2418"/>'
+    + '<circle cx="22.8" cy="21.6" r="1.7" fill="#2f2418"/>'
+    + '</svg>';
   var ANCHOR = '<span class="liars-dice-anchor" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5.2" r="2.1"/><path d="M12 7.4v11.2"/><path d="M7.2 11.2h9.6"/><path d="M5.4 16.6c1.6 2.4 4 3.6 6.6 3.6s5-1.2 6.6-3.6"/></svg></span>';
 
   function renderDice(count, start) {
@@ -109,6 +120,7 @@
       card.appendChild(acts);
       box.appendChild(card);
     });
+    box.classList.toggle('is-many', s.players.length >= 5);
   }
 
   function bindOnce() {

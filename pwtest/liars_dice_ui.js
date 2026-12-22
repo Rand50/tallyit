@@ -118,6 +118,20 @@ async function openGame(P) {
     check('PWA tracker opens Liar\'s Dice tavern table', started.view === 'view-active' && /theme-liars-dice/.test(started.body) && started.type === 'liarsdice' && started.start === 5 && started.cards === 4, started);
     check('PWA header art bleeds to y=0', started.heroTop <= 0.5 && started.panoTop <= 0.5, started);
     check('PWA wordmark and menu sit below the 62px inset', started.sat >= 61 && started.brandTop >= started.sat - 1 && started.btnTop >= started.sat - 1, started);
+    const clear = await P.evaluate(() => {
+      const brand = document.querySelector('.liars-dice-brand').getBoundingClientRect();
+      const btn = document.querySelector('.v20-fs-btn, .v20-hmenu-btn').getBoundingClientRect();
+      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="0"] .liars-dice-die-slot')];
+      const tops = dice.map((d) => Math.round(d.getBoundingClientRect().top));
+      return {
+        brandTop: brand.top,
+        btnBottom: btn.bottom,
+        wrap: getComputedStyle(document.querySelector('.liars-dice-dice')).flexWrap,
+        sameRow: tops.length > 0 && tops.every((t) => Math.abs(t - tops[0]) <= 1)
+      };
+    });
+    check('PWA TallyIt sits below the utility buttons', clear.brandTop >= clear.btnBottom + 6, clear);
+    check('PWA dice stay on one horizontal row', clear.wrap === 'nowrap' && clear.sameRow, clear);
     check('Live bar shows 20 dice and round 1', /20 DICE ON TABLE/.test(started.bar || '') && /ROUND 1/.test(started.bar || ''), started);
     check('PWA tracker has no sideways scroll', await overflow());
     await P.screenshot({ path: `${OUT}/iphone-pwa.png`, fullPage: false });
@@ -184,13 +198,22 @@ async function openGame(P) {
       return { top: hero.top, sat, overflow: document.documentElement.scrollWidth === innerWidth };
     });
     check('Safari header starts at y=0 with no extra inset', safari.top <= 0.5 && safari.sat < 1 && safari.overflow, safari);
+    const safariClear = await P.evaluate(() => {
+      const brand = document.querySelector('.liars-dice-brand').getBoundingClientRect();
+      const btn = document.querySelector('.v20-fs-btn, .v20-hmenu-btn').getBoundingClientRect();
+      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="0"] .liars-dice-die-slot')];
+      const tops = dice.map((d) => Math.round(d.getBoundingClientRect().top));
+      return { brandTop: brand.top, btnBottom: btn.bottom, wrap: getComputedStyle(document.querySelector('.liars-dice-dice')).flexWrap, sameRow: tops.every((t) => Math.abs(t - tops[0]) <= 1) };
+    });
+    check('Safari TallyIt sits below the utility buttons', safariClear.brandTop >= safariClear.btnBottom + 6, safariClear);
+    check('Safari dice stay on one horizontal row', safariClear.wrap === 'nowrap' && safariClear.sameRow, safariClear);
     await P.screenshot({ path: `${OUT}/iphone-safari.png`, fullPage: false });
     await ctx.close();
   }
 
   // iPad + desktop
   for (const vp of [
-    { n: 'ipadP', w: 820, h: 1180, s: 2, m: true, top: 24, bottom: 20, shot: 'ipad.png', cols: 2 },
+    { n: 'ipadP', w: 820, h: 1180, s: 2, m: true, top: 24, bottom: 20, shot: 'ipad.png', cols: 1 },
     { n: 'desk', w: 1440, h: 900, s: 1, m: false, top: 0, bottom: 0, shot: 'desktop.png', cols: 2 }
   ]) {
     const { ctx, P } = await L.open(b, vp, PORT);
@@ -211,7 +234,7 @@ async function openGame(P) {
       };
     });
     check(vp.n + ' caps header near 188-196px', layout.heroH >= 180 && layout.heroH <= 230, layout);
-    check(vp.n + ' uses a multi-column player grid', layout.cols >= vp.cols && layout.gridW > 560, layout);
+    check(vp.n + ' uses the expected player grid', layout.cols === vp.cols && layout.gridW > 560, layout);
     check(vp.n + ' has no sideways scroll', layout.overflow, layout);
     await P.screenshot({ path: `${OUT}/${vp.shot}`, fullPage: false });
     await ctx.close();
