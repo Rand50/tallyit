@@ -65,8 +65,8 @@ body.theme-seven-wonders #sw-shell {
 body.theme-seven-wonders .sw-banner {
   position: relative;
   z-index: 2;
-  height: 188px;
-  margin: 0 0 -18px;
+  height: 185px;
+  margin: 0 0 -4px;
   overflow: hidden;
   pointer-events: none;
 }
@@ -77,8 +77,8 @@ body.theme-seven-wonders .sw-banner img {
   height: 100%;
   object-fit: cover;
   object-position: center 38%;
-  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V178L1164 188L1128 176L1090 190L1052 174L1014 186L976 172L938 189L900 175L862 188L824 173L786 190L748 174L710 187L672 171L634 189L596 176L558 188L520 172L482 190L444 175L406 187L368 173L330 189L292 176L254 188L216 172L178 190L140 175L102 187L64 173L28 188L0 178Z'/></svg>");
-  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V178L1164 188L1128 176L1090 190L1052 174L1014 186L976 172L938 189L900 175L862 188L824 173L786 190L748 174L710 187L672 171L634 189L596 176L558 188L520 172L482 190L444 175L406 187L368 173L330 189L292 176L254 188L216 172L178 190L140 175L102 187L64 173L28 188L0 178Z'/></svg>");
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V184C1187 186 1164 204 1154 184C1144 198 1134 190 1126 185C1099 182 1085 208 1064 186C1054 204 1044 184 1030 187C1012 190 990 196 979 188C969 208 963 188 957 184C937 184 911 202 887 185C873 196 864 180 848 186C829 188 814 194 804 187C788 202 762 206 746 188C735 180 726 186 715 184C686 194 675 200 649 185C641 206 628 183 622 186C605 186 587 197 574 187C550 200 538 189 519 188C509 183 497 205 483 184C468 197 450 181 441 185C415 189 398 193 381 186C374 205 364 207 356 187C337 181 324 185 303 188C282 193 266 199 256 184C247 207 232 187 223 185C200 185 181 203 159 186C146 199 142 184 130 187C116 187 91 196 80 188C65 203 50 186 39 184C14 184 19 198 0 185Z'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V184C1187 186 1164 204 1154 184C1144 198 1134 190 1126 185C1099 182 1085 208 1064 186C1054 204 1044 184 1030 187C1012 190 990 196 979 188C969 208 963 188 957 184C937 184 911 202 887 185C873 196 864 180 848 186C829 188 814 194 804 187C788 202 762 206 746 188C735 180 726 186 715 184C686 194 675 200 649 185C641 206 628 183 622 186C605 186 587 197 574 187C550 200 538 189 519 188C509 183 497 205 483 184C468 197 450 181 441 185C415 189 398 193 381 186C374 205 364 207 356 187C337 181 324 185 303 188C282 193 266 199 256 184C247 207 232 187 223 185C200 185 181 203 159 186C146 199 142 184 130 187C116 187 91 196 80 188C65 203 50 186 39 184C14 184 19 198 0 185Z'/></svg>");
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
   -webkit-mask-repeat: no-repeat;
@@ -947,8 +947,8 @@ body.theme-seven-wonders .sw-nav-btn:disabled {
 }
 
 body.theme-seven-wonders .sw-nav-btn.is-next {
-  background: rgba(212, 161, 79, 0.24);
-  border-color: rgba(154, 106, 38, 0.58);
+  background: var(--sw-paper-hi);
+  border-color: var(--sw-rule-strong);
   color: var(--sw-ink);
 }
 
@@ -1014,7 +1014,7 @@ body.theme-seven-wonders .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: calc(8px + var(--tt-sat-c, 0px)) 14px 12px;
+  padding: calc(6px + var(--tt-sat, 0px)) 14px 10px;
   background: linear-gradient(180deg, rgba(42, 24, 12, 0.48) 0%, rgba(42, 24, 12, 0.16) 62%, rgba(42, 24, 12, 0) 100%);
   border: 0;
   box-shadow: none;
@@ -1098,7 +1098,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (max-width: 819px) {
   body.theme-seven-wonders .sw-folio {
-    padding: 12px 8px 2px;
+    padding: 8px 8px 2px;
   }
 
   body.theme-seven-wonders .sw-head {
@@ -1175,7 +1175,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
   body.theme-seven-wonders .sw-banner {
     height: 220px;
-    margin-bottom: -20px;
+    margin-bottom: -4px;
     flex: 0 0 auto;
   }
 
@@ -1188,7 +1188,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-title {
-    font-size: 28px;
+    font-size: 26px;
     letter-spacing: 0.16em;
   }
 
@@ -1203,7 +1203,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   body.theme-seven-wonders .sw-body {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: stretch;
+    align-items: start;
     gap: 10px 22px;
     flex: 1 1 auto;
     width: 100%;
@@ -1218,11 +1218,11 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-leaderboard {
-    flex: 1 1 auto;
+    flex: 0 0 auto;
   }
 
   body.theme-seven-wonders .sw-lb-row {
-    padding: 5px 12px;
+    padding: 3px 12px;
   }
 
   body.theme-seven-wonders .sw-lb-rank {
@@ -1275,7 +1275,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-nav-btn {
-    min-height: 48px;
+    min-height: 42px;
     font-size: 15px;
   }
 
@@ -1287,19 +1287,19 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 820px) and (max-width: 1099px) {
   body.theme-seven-wonders .sw-body {
-    align-items: stretch;
+    align-items: start;
   }
 
   body.theme-seven-wonders .sw-col-score .sw-cat-card {
-    flex: 1 1 auto;
-  }
-
-  body.theme-seven-wonders .sw-footer {
-    margin-top: auto;
+    flex: 0 0 auto;
   }
 
   body.theme-seven-wonders .sw-banner {
     height: 240px;
+  }
+
+  body.theme-seven-wonders .sw-banner img {
+    object-position: center 48%;
   }
 
   body.theme-seven-wonders .sw-title {
@@ -1342,12 +1342,43 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 1100px) {
   body.theme-seven-wonders .sw-banner {
-    height: 220px;
+    height: 245px;
+  }
+
+  body.theme-seven-wonders .sw-banner img {
+    object-position: center 32%;
   }
 
   body.theme-seven-wonders .sw-folio {
-    margin: 0 28px 6px;
-    padding: 12px 22px 6px;
+    padding-top: 8px;
+  }
+
+  body.theme-seven-wonders .sw-folio {
+    margin: 0 28px 4px;
+    padding: 6px 22px 4px;
+  }
+
+  body.theme-seven-wonders .sw-footer {
+    margin-top: 2px;
+  }
+
+  body.theme-seven-wonders .sw-nav-btn {
+    min-height: 36px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  body.theme-seven-wonders .sw-row {
+    padding: 2px 12px;
+  }
+
+  body.theme-seven-wonders .sw-step-btn,
+  body.theme-seven-wonders .sw-num-input {
+    height: 36px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab {
+    padding: 3px 4px 3px;
   }
 
   body.theme-seven-wonders .sw-body {

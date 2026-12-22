@@ -447,6 +447,7 @@
     padding-right: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
+    min-height: calc(100dvh - 132px) !important;
   }
 
   #setup-screen.setup-theme-7wonders::before {
