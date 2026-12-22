@@ -169,6 +169,16 @@ async function scoreUntil(P, a, b) {
       });
       check(T('Phone recent hands strip stays above the fold'), recentFit.recentBottom <= recentFit.viewBottom + 1, recentFit);
     }
+    if (vp.n === 'phone402') {
+      const rail = await P.evaluate(() => {
+        const header = document.querySelector('.app-header').getBoundingClientRect();
+        const parlor = document.querySelector('.eu-parlor').getBoundingClientRect();
+        const crest = document.querySelector('.eu-crest').getBoundingClientRect();
+        return { headerH: header.height, headerTop: header.top, jacks: crest.top - parlor.top };
+      });
+      check(T('Phone tracker rail is a thin band at the top'), rail.headerTop <= 1 && rail.headerH <= 68, rail);
+      check(T('Phone Bowers stand above the EUCHRE ribbon'), rail.jacks >= 110, rail);
+    }
     if (vp.n === 'phone402') check(T('Phone stacks the two scorecards'), mid.stacked, mid);
     else check(T('Tablet and desktop place scorecards side by side'), mid.side && mid.shellW > 560, mid);
     check(T('Scorecards do not overlap the dock'), !mid.overlap && !mid.dockNav, mid);
@@ -183,9 +193,12 @@ async function scoreUntil(P, a, b) {
         const r = el.getBoundingClientRect();
         const text = document.getElementById('eu-win-text').getBoundingClientRect();
         const crest = document.querySelector('.eu-crest').getBoundingClientRect();
-        return { hidden: el.hidden, text: el.textContent, top: r.top, bottom: r.bottom, viewBottom: view.bottom, textTop: text.top, crestBottom: crest.bottom };
+        const team2 = document.getElementById('eu-team-1').getBoundingClientRect();
+        const btn = document.getElementById('eu-t1-p4').getBoundingClientRect();
+        return { hidden: el.hidden, text: el.textContent, top: r.top, bottom: r.bottom, viewBottom: view.bottom, textTop: text.top, crestBottom: crest.bottom, team2Bottom: team2.bottom, btnBottom: btn.bottom };
       });
       check(T('Winner banner is on screen at 10-5'), !win.hidden && /win the race to 10/.test(win.text) && win.top >= 0 && win.bottom <= win.viewBottom + 1 && win.textTop >= win.crestBottom + 2, win);
+      check(T('Team 2 buttons stay above the fold at 10-5'), win.team2Bottom <= win.viewBottom + 1 && win.btnBottom <= win.viewBottom + 1, win);
       await P.screenshot({ path: `${OUT}/euchre_win_phone402.png`, fullPage: false });
     }
     const pageErrs = errs.filter((e) => !/favicon|Download the React DevTools/i.test(e));

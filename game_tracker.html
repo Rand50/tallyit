@@ -10171,7 +10171,7 @@ body.theme-euchre .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: calc(8px + var(--tt-sat-c, 0px)) 12px 8px;
+  padding: 8px 12px 6px;
   background-color: #3a2414;
   background-image:
     linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),
@@ -10254,28 +10254,28 @@ body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
 body.theme-euchre .eu-parlor {
   position: relative;
   flex: 0 0 auto;
-  min-height: 142px;
+  min-height: 188px;
   margin: 0;
-  padding: 86px 12px 0;
+  padding: 124px 12px 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
+  background-color: transparent;
+  background-image: none;
+}
+body.theme-euchre .eu-parlor::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
   background-color: #0d4a34;
   background-image: url("assets/euchre/euchre-bowers-header.jpg");
   background-repeat: no-repeat;
   background-size: 132% auto;
-  background-position: center -26px;
-}
-body.theme-euchre .eu-parlor::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -16px;
-  height: 36px;
-  pointer-events: none;
-  z-index: 0;
-  background: linear-gradient(180deg, rgba(14, 74, 52, 0) 0%, rgba(14, 74, 52, 0.45) 58%, rgba(14, 74, 52, 0) 100%);
+  background-position: center -18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
 }
 body.theme-euchre .eu-crest {
   position: relative;
@@ -10528,6 +10528,7 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
 
 @media (min-width: 700px) {
   body.theme-euchre .app-header {
+    padding: calc(8px + var(--tt-sat-c, 0px)) 12px 8px;
     background-image:
       linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.18)),
       url("assets/euchre/euchre-parlor-baize-bg.jpg");
@@ -10545,9 +10546,10 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    background-color: #0d4a34;
-    background-image: url("assets/euchre/euchre-bowers-header.jpg");
-    background-repeat: no-repeat;
+    background-color: transparent;
+    background-image: none;
+  }
+  body.theme-euchre .eu-parlor::before {
     background-size: 100% auto;
     background-position: center -10vw;
   }
