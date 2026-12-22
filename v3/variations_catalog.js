@@ -62,6 +62,7 @@
     'euchre': 'euchre',
     'wingspan': 'wingspan',
     'harmonies': 'harmonies',
+    'cascadia': 'cascadia',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -860,6 +861,22 @@
         aliases: ["Nature's Spirit", 'Natures Spirit', 'Spirit'],
         differences: ["Nature's Spirit points are entered directly and added to the total."],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: true }, notes: "Highest total wins. Nature's Spirit is included." }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9h. CASCADIA
+    // -----------------------------------------------------------------------
+    cascadia: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard',
+        name: 'Standard',
+        tagline: 'Wildlife, habitat corridors, majority bonuses, and Nature Tokens.',
+        isDefault: true,
+        aliases: ['Standard', 'Base Game', 'Base'],
+        differences: ['1-6 players, including solo.', 'Bear, elk, salmon, hawk, and fox.', 'Highest total wins. Nature Tokens break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { majorityBonuses: true }, notes: 'Highest total wins.' }
       }
     ],
 

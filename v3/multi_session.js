@@ -51,6 +51,7 @@
     euchre:      'Euchre',
     wingspan:    'Wingspan',
     harmonies:   'Harmonies',
+    cascadia:    'Cascadia',
     other:       'Custom'
   };
 

@@ -1,0 +1,449 @@
+/* Cascadia — Pacific Northwest Field Journal. Every rule starts with body.theme-cascadia.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-cascadia. */
+body.theme-cascadia {
+  --ca-cream: #f8f3e6;
+  --ca-page: #f5eee0;
+  --ca-ivory: #fffaf0;
+  --ca-ink: #22333b;
+  --ca-muted: #4d5d64;
+  --ca-teal: #175c6e;
+  --ca-teal-deep: #114854;
+  --ca-gold: #c5922a;
+  --ca-gold-ink: #fffaf0;
+  --ca-log: #2f6b45;
+  --ca-log-deep: #245536;
+  --ca-line: rgba(34, 51, 59, 0.16);
+  --ca-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ca-cream);
+  background-image: none;
+  color: var(--ca-ink);
+  font-family: var(--ca-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-cascadia.theme-cascadia.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-cascadia .app-header,
+body.theme-cascadia #generic-board,
+body.theme-cascadia #catan-board,
+body.theme-cascadia #flip7-board,
+body.theme-cascadia #carc-board,
+body.theme-cascadia #nz-shell,
+body.theme-cascadia #rk-shell,
+body.theme-cascadia #sw-shell,
+body.theme-cascadia #ht-shell,
+body.theme-cascadia #oh-shell,
+body.theme-cascadia #qw-shell,
+body.theme-cascadia #sp-shell,
+body.theme-cascadia #bg-shell,
+body.theme-cascadia #ae-board,
+body.theme-cascadia #ae-shell,
+body.theme-cascadia #ttr-shell,
+body.theme-cascadia #tm-shell,
+body.theme-cascadia #eu-shell,
+body.theme-cascadia #ws-shell,
+body.theme-cascadia #hm-shell,
+body.theme-cascadia #dice-open-btn { display: none !important; }
+body.theme-cascadia #ca-shell { display: flex; }
+
+body.theme-cascadia #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-cascadia.theme-cascadia #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-cascadia #ca-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--ca-cream);
+}
+body.theme-cascadia #ca-shell > * { flex: 0 0 auto; }
+body.theme-cascadia #ca-shell *,
+body.theme-cascadia #ca-shell *::before,
+body.theme-cascadia #ca-shell *::after { box-sizing: border-box; }
+
+body.theme-cascadia .ca-flora {
+  position: absolute;
+  top: 132px;
+  bottom: 0;
+  width: 72px;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.88;
+}
+body.theme-cascadia .ca-flora-left {
+  left: 0;
+  background-image: url("assets/cascadia/cascadia-botanical-left.png");
+  background-position: left top;
+}
+body.theme-cascadia .ca-flora-right {
+  right: 0;
+  background-image: url("assets/cascadia/cascadia-botanical-right.png");
+  background-position: right top;
+}
+
+body.theme-cascadia .ca-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 148px;
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 10px;
+  overflow: hidden;
+}
+body.theme-cascadia .ca-panorama {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(248, 243, 230, 0) 58%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
+    url("assets/cascadia/cascadia-panorama.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, center 28%;
+  pointer-events: none;
+}
+body.theme-cascadia .ca-brand {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--ca-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #163844;
+}
+
+body.theme-cascadia .ca-standings,
+body.theme-cascadia .ca-tabs,
+body.theme-cascadia .ca-ledger,
+body.theme-cascadia .ca-msg { position: relative; z-index: 1; }
+
+body.theme-cascadia .ca-standings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 4px 16px 8px;
+  margin: 0;
+}
+body.theme-cascadia .ca-seat {
+  min-width: 0;
+  min-height: 60px;
+  border: 1px solid rgba(90, 80, 60, 0.16);
+  border-radius: 16px;
+  background: var(--ca-ivory);
+  color: var(--ca-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-seat-name {
+  font-family: var(--ca-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-cascadia .ca-seat-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+}
+body.theme-cascadia .ca-seat-score {
+  font-family: var(--ca-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-cascadia .ca-seat.is-pick {
+  background: var(--ca-teal);
+  border-color: var(--ca-teal-deep);
+  color: #ffffff;
+}
+body.theme-cascadia .ca-seat-mark {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+body.theme-cascadia .ca-seat-mark svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-cascadia .ca-tabs {
+  display: flex;
+  width: calc(100% - 32px);
+  margin: 0 16px 10px;
+  border: 1px solid var(--ca-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ca-ivory);
+}
+body.theme-cascadia .ca-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-right: 1px solid var(--ca-line);
+  background: transparent;
+  color: var(--ca-ink);
+  font-family: var(--ca-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-tab:last-child { border-right: 0; }
+body.theme-cascadia .ca-tab.is-pick {
+  background: rgba(23, 92, 110, 0.1);
+  color: var(--ca-teal-deep);
+}
+
+body.theme-cascadia .ca-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 8px;
+  width: 100%;
+}
+body.theme-cascadia .ca-section {
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid var(--ca-line);
+  border-radius: 16px;
+  padding: 4px 6px 4px;
+}
+body.theme-cascadia .ca-section-h {
+  margin: 2px 6px 6px;
+  font-family: var(--ca-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ca-muted);
+}
+body.theme-cascadia .ca-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+}
+body.theme-cascadia .ca-row.has-bonus {
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(44px, auto) 44px 44px;
+}
+body.theme-cascadia .ca-row + .ca-row { border-top: 1px solid rgba(34, 51, 59, 0.1); }
+body.theme-cascadia .ca-ico {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+body.theme-cascadia .ca-lab {
+  min-width: 0;
+  font-family: var(--ca-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ca-ink);
+}
+body.theme-cascadia .ca-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(40, 50, 45, 0.28);
+  background: rgba(255, 253, 248, 0.96);
+  color: var(--ca-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-val {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--ca-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-edit { min-width: 64px; }
+body.theme-cascadia .ca-edit input,
+body.theme-cascadia #ca-shell input {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ca-teal);
+  background: #fffdf8;
+  color: var(--ca-ink);
+  font-family: var(--ca-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-bonus {
+  min-width: 40px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ca-gold);
+  color: var(--ca-gold-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+}
+body.theme-cascadia .ca-bonus[hidden] { display: none; }
+body.theme-cascadia .ca-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px 4px;
+  border-top: 1px solid var(--ca-line);
+}
+body.theme-cascadia .ca-total-lab {
+  font-family: var(--ca-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+body.theme-cascadia .ca-total-num {
+  font-family: var(--ca-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #163844;
+}
+body.theme-cascadia .ca-msg {
+  margin: 8px 16px 0;
+  font-size: 14px;
+  color: #8a2e2a;
+}
+body.theme-cascadia .ca-msg[hidden] { display: none; }
+
+body.theme-cascadia #v262-ctl {
+  --v262-surf: #fffaf0;
+  --v262-fg: #22333b;
+  --v262-frame: #d5cbb6;
+  --v262-acc: #2f6b45;
+  --v262-acc-ink: #f7fbfc;
+  --v262-acc-frame: #245536;
+  --v262-danger: #8a3a32;
+}
+body.theme-cascadia .bottom-nav {
+  --tt-nav-bg: #f8f3e6;
+  --tt-nav-fg: #175c6e;
+  --tt-nav-line: rgba(23, 92, 110, 0.18);
+  --tt-nav-dot: #175c6e;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-cascadia .tt-dlg-card { --tt-dlg-acc: #2f6b45; --tt-dlg-acc-ink: #f7fbfc; }
+body.theme-cascadia {
+  --ls-surf: #fffaf0;
+  --ls-ink: #22333b;
+  --ls-muted: #4d5d64;
+  --ls-line: rgba(23, 92, 110, 0.22);
+  --ls-field: #f8f3e6;
+  --ls-acc: #2f6b45;
+  --ls-acc-ink: #f7fbfc;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-cascadia #ca-shell button:focus-visible,
+body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  body.theme-cascadia .ca-hero { min-height: 200px; padding-left: 28px; padding-right: 28px; }
+  body.theme-cascadia .ca-brand { font-size: 44px; }
+  body.theme-cascadia .ca-standings { gap: 12px; padding: 8px 28px 10px; }
+  body.theme-cascadia .ca-seat { min-height: 88px; }
+  body.theme-cascadia .ca-seat-name { font-size: 20px; }
+  body.theme-cascadia .ca-seat-score { font-size: 36px; }
+  body.theme-cascadia .ca-tabs { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-cascadia .ca-ledger { padding: 0 28px 12px; }
+  body.theme-cascadia .ca-lab { font-size: 20px; }
+  body.theme-cascadia .ca-val { font-size: 28px; }
+  body.theme-cascadia .ca-flora { width: 110px; top: 220px; }
+}
+@media (min-width: 1024px) {
+  body.theme-cascadia .ca-hero { min-height: 188px; }
+  body.theme-cascadia .ca-brand { font-size: 46px; }
+  body.theme-cascadia .ca-standings,
+  body.theme-cascadia .ca-tabs,
+  body.theme-cascadia .ca-ledger {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-cascadia .ca-tabs { width: min(1120px, calc(100% - 64px)); }
+  body.theme-cascadia .ca-ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 0 32px 16px;
+    width: 100%;
+  }
+  body.theme-cascadia .ca-flora { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-cascadia .ca-seat,
+  body.theme-cascadia .ca-step,
+  body.theme-cascadia .ca-val,
+  body.theme-cascadia .ca-tab { transition: none; }
+}

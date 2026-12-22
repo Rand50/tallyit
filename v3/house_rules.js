@@ -100,7 +100,8 @@
       terraforming_mars: 'terraformingmars',
       euchre: 'euchre',
       wingspan: 'wingspan',
-      harmonies: 'harmonies'
+      harmonies: 'harmonies',
+      cascadia: 'cascadia'
     };
     return aliases[k] || k;
   }
@@ -433,6 +434,15 @@
         defaultValue: false,
         hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
         diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
+      }
+    ],
+
+    cascadia: [
+      {
+        key: 'majorityBonuses', label: 'Habitat Majority Bonuses', type: 'boolean',
+        defaultValue: true,
+        hint: 'Official Cascadia awards majority bonuses automatically from the largest corridors.',
+        diff: (v) => v ? 'Habitat majority bonuses are scored.' : 'Habitat majority bonuses are scored.'
       }
     ],
 

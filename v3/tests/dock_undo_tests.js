@@ -111,6 +111,7 @@ require(path.join(ROOT, 'terraformingmars_logic.js'));
 require(path.join(ROOT, 'euchre_logic.js'));
 require(path.join(ROOT, 'wingspan_logic.js'));
 require(path.join(ROOT, 'harmonies_logic.js'));
+require(path.join(ROOT, 'cascadia_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -153,6 +154,13 @@ global.HarmoniesSetup = {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 4) return { ok: false, error: 'Harmonies needs 1 to 4 players.' };
     return { ok: true, naturesSpirit: false, boardSide: 'river', sides: list };
+  }
+};
+global.CascadiaSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Cascadia needs 1 to 6 players.' };
+    return { ok: true, sides: list };
   }
 };
 loadScript('v21_controller.js');
@@ -512,9 +520,18 @@ t('harmonies: one Trees step undoes to the opening board', () => {
   });
 });
 
+t('cascadia: one Bear step undoes to the opening board', () => {
+  roundTrip('cascadia', () => {
+    const game = g();
+    const r = global.CascadiaLogic.adjustScore(game.ca, 0, 'bear', 1);
+    assert.ok(r && r.ok, r && r.error);
+    global.CascadiaEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

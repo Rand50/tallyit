@@ -37,6 +37,7 @@
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
+    cascadia:    { name: 'Cascadia',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -47,7 +48,8 @@
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
     euchre: 'euchre',
     wingspan: 'wingspan',
-    harmonies: 'harmonies' };
+    harmonies: 'harmonies',
+    cascadia: 'cascadia' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -441,7 +443,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -503,6 +505,10 @@
       if (gk === 'harmonies' && extra.cubesMatter) {
         const cubes = extra.animalCubes || [];
         if (a.score === extra.bestScore) return (cubes[b.index] || 0) - (cubes[a.index] || 0);
+      }
+      if (gk === 'cascadia') {
+        const tokens = extra.natureTokens || [];
+        if (a.score === extra.bestScore) return (tokens[b.index] || 0) - (tokens[a.index] || 0);
       }
       return 0;
     });
@@ -657,6 +663,28 @@
         const maxCubes = top.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
         extra.bestScore = best;
         extra.cubesMatter = top.length > 1 && maxCubes > 0;
+      }
+    } else if (gk === 'cascadia') {
+      extra.natureTokens = players.map((p) => num(p.natureTokens));
+      if (players.some((p) => p.bear != null || p.mountains != null || p.natureTokens != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'bear', label: 'Bear', values: players.map((p) => num(p.bear)) },
+          { key: 'elk', label: 'Elk', values: players.map((p) => num(p.elk)) },
+          { key: 'salmon', label: 'Salmon', values: players.map((p) => num(p.salmon)) },
+          { key: 'hawk', label: 'Hawk', values: players.map((p) => num(p.hawk)) },
+          { key: 'fox', label: 'Fox', values: players.map((p) => num(p.fox)) },
+          { key: 'mountains', label: 'Mountains', values: players.map((p) => num(p.mountains)) },
+          { key: 'forests', label: 'Forests', values: players.map((p) => num(p.forests)) },
+          { key: 'prairies', label: 'Prairies', values: players.map((p) => num(p.prairies)) },
+          { key: 'wetlands', label: 'Wetlands', values: players.map((p) => num(p.wetlands)) },
+          { key: 'rivers', label: 'Rivers', values: players.map((p) => num(p.rivers)) },
+          { key: 'natureTokens', label: 'Nature Tokens', values: extra.natureTokens },
+          { key: 'majorityBonus', label: 'Majority bonus', values: players.map((p) => num(p.majorityBonus)), readOnly: true }
+        ];
+        const best = scores.reduce((m, n) => Math.max(m, n), 0);
+        extra.bestScore = best;
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -871,6 +899,21 @@
       });
       if (scoreEdits.length && rec.players.some((p) => p.trees != null)) errors.push('Harmonies totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'cascadia') {
+      const CA_KEYS = ['bear', 'elk', 'salmon', 'hawk', 'fox', 'mountains', 'forests', 'prairies', 'wetlands', 'rivers', 'natureTokens'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'majorityBonus') { errors.push('Cascadia majority bonuses are computed from habitat corridors'); return; }
+        if (!CA_KEYS.includes(c.key)) { errors.push('Unknown Cascadia category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Cascadia scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.bear != null)) errors.push('Cascadia totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -975,6 +1018,29 @@
       const maxCubes = topIdx.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
       extra.bestScore = best;
       extra.cubesMatter = topIdx.length > 1 && maxCubes > 0;
+    } else if (gk === 'cascadia') {
+      const CA = (typeof globalThis !== 'undefined' && globalThis.CascadiaLogic) || (typeof require === 'function' ? require('./cascadia_logic.js') : null);
+      const HAB = ['mountains', 'forests', 'prairies', 'wetlands', 'rivers'];
+      const WILD = ['bear', 'elk', 'salmon', 'hawk', 'fox'];
+      rec.players.forEach((p) => {
+        WILD.concat(HAB).concat(['natureTokens']).forEach((k) => { p[k] = num(p[k]); });
+      });
+      if (CA && typeof CA.habitatBonuses === 'function') {
+        const table = CA.habitatBonuses({ players: rec.players });
+        rec.players.forEach((p, i) => {
+          const majority = HAB.reduce((s, h) => s + ((table[h] && table[h][i]) || 0), 0);
+          p.majorityBonus = majority;
+          p.habitatBonuses = HAB.reduce((o, h) => { o[h] = (table[h] && table[h][i]) || 0; return o; }, {});
+          p.score = WILD.reduce((s, k) => s + num(p[k]), 0) + HAB.reduce((s, k) => s + num(p[k]), 0) + majority + num(p.natureTokens);
+        });
+      } else {
+        rec.players.forEach((p) => {
+          p.score = WILD.reduce((s, k) => s + num(p[k]), 0) + HAB.reduce((s, k) => s + num(p[k]), 0) + num(p.majorityBonus) + num(p.natureTokens);
+        });
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.natureTokens = rec.players.map((p) => num(p.natureTokens));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {

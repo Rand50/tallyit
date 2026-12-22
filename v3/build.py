@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v66-euchre-option-a-2026-12-21'
+BUILD = 'v68-cascadia-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -65,10 +65,10 @@ sw_logic = (V/'seven_wonders_logic.js').read_text()
 assert 'global.SevenWondersLogic' in sw_logic
 assert (D/'assets/games/7wonders.svg').read_bytes() == (V/'assets/games/7wonders.svg').read_bytes() and b'data:image/jpeg;base64,' in (D/'assets/games/7wonders.svg').read_bytes()
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -108,8 +108,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -567,6 +567,46 @@ assert (V/'assets/harmonies/harmonies-band-forest-peaks.webp').is_file()
 assert (V/'assets/harmonies/harmonies-band-fields-village.webp').is_file()
 assert (V/'assets/harmonies/harmonies-band-river-wildlife.webp').is_file()
 assert 'harmonies-band-forest-peaks.webp' in hm_css
+# ---- Cascadia (Pacific Northwest Field Journal): cascadia.css + markup + logic + UI ----
+ca_css = re.sub(r'/\*.*?\*/', '', (V/'cascadia.css').read_text(), flags=re.S)
+def _ca_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (min-width: 700px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
+                    raise SystemExit('cascadia.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-cascadia'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-cascadia'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_ca_scope(ca_css)
+assert not _emoji.search(ca_css), 'emoji in cascadia.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', ca_css): raise SystemExit('cascadia.css: no blur, no fixed background-attachment')
+if '--tt-sat-c' in ca_css: raise SystemExit('cascadia.css: use --tt-sat, never --tt-sat-c')
+ca_markup = re.sub(r'<!--.*?-->\s*', '', (V/'cascadia_markup.html').read_text(), flags=re.S).strip()
+assert ca_markup.startswith('<div id="ca-shell"') and ca_markup.count('id="ca-shell"') == 1
+ca_logic = (V/'cascadia_logic.js').read_text(); assert 'global.CascadiaLogic' in ca_logic
+ca_js = (V/'cascadia.js').read_text(); assert 'global.CascadiaUI' in ca_js
+for _n, _t in [('markup', ca_markup), ('js', ca_js), ('logic', ca_logic), ('art', (V/'assets/games/cascadia.svg').read_text())]:
+    assert not _emoji.search(_t), 'emoji in cascadia ' + _n
+(D/'assets/cascadia').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/cascadia').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/cascadia'/_p.name).write_bytes(_p.read_bytes())
+(D/'assets/games').mkdir(parents=True, exist_ok=True)
+(D/'assets/games/cascadia.svg').write_bytes((V/'assets/games/cascadia.svg').read_bytes())
+assert (V/'assets/cascadia/cascadia-box-art.jpg').is_file() and (V/'assets/cascadia/cascadia-box-art.jpg').stat().st_size > 20000, 'missing cascadia box art'
+assert (V/'assets/cascadia/cascadia-panorama.jpg').is_file()
+assert (V/'assets/cascadia/cascadia-icon-bear.png').is_file()
+assert 'cascadia-panorama.jpg' in ca_css
+assert b'data:image/jpeg;base64,' in (V/'assets/games/cascadia.svg').read_bytes()
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -582,6 +622,7 @@ html = html.replace('__TM_CSS__', tm_css).replace('__TM_MARKUP__', tm_markup).re
 html = html.replace('__EU_CSS__', eu_css).replace('__EU_MARKUP__', eu_markup).replace('__EU_LOGIC__', eu_logic).replace('__EU_JS__', eu_js)
 html = html.replace('__WS_CSS__', ws_css).replace('__WS_MARKUP__', ws_markup).replace('__WS_LOGIC__', ws_logic).replace('__WS_JS__', ws_js)
 html = html.replace('__HM_CSS__', hm_css).replace('__HM_MARKUP__', hm_markup).replace('__HM_LOGIC__', hm_logic).replace('__HM_JS__', hm_js)
+html = html.replace('__CA_CSS__', ca_css).replace('__CA_MARKUP__', ca_markup).replace('__CA_LOGIC__', ca_logic).replace('__CA_JS__', ca_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

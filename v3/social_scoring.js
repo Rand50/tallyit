@@ -42,6 +42,7 @@
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
+    cascadia:    { id: 'cascadia',    name: 'Cascadia',     low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
