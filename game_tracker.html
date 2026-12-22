@@ -12564,7 +12564,10 @@ body.theme-azul .az-safe {
   right: 0;
   top: 0;
   height: var(--tt-sat, 0px);
-  background: #1a4a88;
+  background-image: url("assets/azul/azul-panorama.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center top;
   pointer-events: none;
 }
 body.theme-azul .az-panorama {
@@ -18598,6 +18601,11 @@ body:has(#view-new.view.active #setup-screen.setup-theme-azul) {
 }
 body:has(#view-new.view.active #setup-screen.setup-theme-azul) #view-new {
   background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .app-brand-mark {
+  color: #3B2618 !important;
 }
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
