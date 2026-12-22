@@ -41,6 +41,7 @@
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
+    harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

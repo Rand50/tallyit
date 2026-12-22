@@ -50,6 +50,7 @@
     terraformingmars:'Terraforming Mars',
     euchre:      'Euchre',
     wingspan:    'Wingspan',
+    harmonies:   'Harmonies',
     other:       'Custom'
   };
 

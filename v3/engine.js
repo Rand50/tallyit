@@ -46,6 +46,8 @@
       versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
     { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3,
       versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
+    { id: 'harmonies', name: 'Harmonies', img: 'assets/harmonies/harmonies-box-flat.webp', art: 'assets/harmonies/harmonies-box-flat.webp', icon: 'H', minPlayers: 1, maxPlayers: 4, defaultPlayers: 3,
+      versions: ['Side A (River)', 'Side B (Islands)'], target: () => null, detailedLabel: 'Landscape' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -98,6 +100,8 @@
   const isEu = () => !!(currentGame && currentGame.type === 'euchre' && EUL());
   const WSL = () => global.WingspanLogic || null;
   const isWs = () => !!(currentGame && currentGame.type === 'wingspan' && WSL());
+  const HML = () => global.HarmoniesLogic || null;
+  const isHm = () => !!(currentGame && currentGame.type === 'harmonies' && HML());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -337,7 +341,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -383,6 +387,8 @@
     document.body.classList.toggle('theme-euchre', euon);
     const wson = currentView === 'active' && isWs();
     document.body.classList.toggle('theme-wingspan', wson);
+    const hmon = currentView === 'active' && isHm();
+    document.body.classList.toggle('theme-harmonies', hmon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -393,7 +399,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -569,7 +575,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -621,6 +627,9 @@
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
+    const verLabel = document.querySelector('label[for="version-select"]');
+    if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
+    try { if (global.HarmoniesSetup && global.HarmoniesSetup.render) global.HarmoniesSetup.render(); } catch (_) {}
     v21RenderSetupAlert();
     v21RenderSoloHint();
     v21FitSetupSpacer();
@@ -636,6 +645,21 @@
     el.textContent = msg;
     el.hidden = !msg;
   }
+  function v21HarmoniesSpiritOn() {
+    if (selectedGame !== 'harmonies') return false;
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'harmonies' && st.hr.rules && st.hr.rules.naturesSpirit) return true;
+    } catch (_) {}
+    return /nature/i.test(selectedVersion || '');
+  }
+  function v21HarmoniesSideLabel() {
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'harmonies' && st.hr.rules && st.hr.rules.boardSide === 'islands') return 'Side B (Islands)';
+    } catch (_) {}
+    return /island/i.test(selectedVersion || '') ? 'Side B (Islands)' : 'Side A (River)';
+  }
   function v21WingspanNectarOn() {
     if (selectedGame !== 'wingspan') return false;
     try {
@@ -647,6 +671,10 @@
   function v21SetupModeLabel() {
     const g = gameById(selectedGame);
     if (selectedGame === 'wingspan') return v21WingspanNectarOn() ? 'Oceania Nectar' : 'Base Game';
+    if (selectedGame === 'harmonies') {
+      const side = v21HarmoniesSideLabel();
+      return v21HarmoniesSpiritOn() ? side + " · Nature's Spirit" : side;
+    }
     return v21ShortVersion(selectedVersion || g.versions[0]);
   }
   function v61UpdateGameOptionsSummary(ver) {
@@ -681,6 +709,9 @@
       selectedVersion = sel.value;
       if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
         try { V22().setRule('oceaniaNectar', /oceania/i.test(selectedVersion)); } catch (_) {}
+      }
+      if (selectedGame === 'harmonies' && V22() && typeof V22().setRule === 'function') {
+        try { V22().setRule('boardSide', /island/i.test(selectedVersion) ? 'islands' : 'river'); } catch (_) {}
       }
       v21UpdateSetupMeta();
       if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion);
@@ -761,6 +792,10 @@
       const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wingspan needs 1 to 7 players.'); return null; }
     }
+    if (selectedGame === 'harmonies') {
+      const pick = global.HarmoniesSetup && global.HarmoniesSetup.pending ? global.HarmoniesSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Harmonies needs 1 to 4 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -825,6 +860,7 @@
     if (g.id === 'terraformingmars') tmStartGame();
     if (g.id === 'euchre') euStartGame();
     if (g.id === 'wingspan') wsStartGame();
+    if (g.id === 'harmonies') hmStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1008,6 +1044,15 @@
       if (!rows.length) return '';
       return rows.filter((r) => r.score === rows[0].score && r.mc === rows[0].mc).map((r) => r.name).join(', ');
     }
+    if (game.type === 'harmonies') {
+      const rows = (game.players || []).map((p, i) => ({ i: i, name: p.name, score: Number(p.score) || 0, cubes: Number(p.animalCubes) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      const maxCubes = Math.max(...top.map((r) => r.cubes));
+      const winners = (top.length > 1 && maxCubes > 0) ? top.filter((r) => r.cubes === maxCubes) : top;
+      return winners.map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -1059,6 +1104,7 @@
       if (isTm()) tmPrepareFinish(finished);
       if (isEu()) euPrepareFinish(finished);
       if (isWs()) wsPrepareFinish(finished);
+      if (isHm()) hmPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1105,7 +1151,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else renderGeneric();
     dockNotify();
   }
 
@@ -3455,6 +3501,78 @@
     return finished;
   }
 
+  global.HarmoniesEngineSync = hmApply;
+  function hmApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.hm = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        trees: p.trees,
+        mountains: p.mountains,
+        fields: p.fields,
+        buildings: p.buildings,
+        water: p.water,
+        animals: p.animals,
+        naturesSpirit: p.naturesSpirit,
+        animalCubes: p.animalCubes
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.boardSide = next.boardSide;
+    currentGame.naturesSpirit = !!next.naturesSpirit;
+    currentGame.version = next.version || currentGame.version;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), boardSide: next.boardSide, naturesSpirit: !!next.naturesSpirit };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function hmStartGame() {
+    const L = HML(); if (!L || !currentGame) return;
+    const pick = global.HarmoniesSetup && global.HarmoniesSetup.pending ? global.HarmoniesSetup.pending(currentGame.players) : { ok: true, naturesSpirit: false, boardSide: 'river', sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.naturesSpirit === 'boolean') hr.naturesSpirit = pick.naturesSpirit || !!hr.naturesSpirit;
+    if (pick && pick.boardSide) hr.boardSide = pick.boardSide;
+    if (/island/i.test(currentGame.version || '')) hr.boardSide = 'islands';
+    if (/nature/i.test(currentGame.version || '')) hr.naturesSpirit = true;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      houseRules: hr,
+      boardSide: hr.boardSide,
+      naturesSpirit: !!hr.naturesSpirit
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Harmonies.'); return; }
+    hmApply(started.state);
+  }
+  function renderHarmonies() {
+    if (!currentGame) return;
+    if (!currentGame.hm && HML()) hmStartGame();
+    if (global.HarmoniesUI) global.HarmoniesUI.render();
+  }
+  function hmPrepareFinish(finished) {
+    const L = HML(); if (!L || !currentGame || !currentGame.hm) return finished;
+    const rec = L.finish(currentGame.hm);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.hm;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -4554,6 +4672,13 @@
       const r = WSL().undo(currentGame.ws);
       if (!r || !r.ok) return false;
       wsApply(r.state);
+      return true;
+    });
+    reg('harmonies', () => !!(HML() && currentGame && currentGame.hm && HML().canUndo(currentGame.hm)), () => {
+      if (!HML() || !currentGame || !currentGame.hm) return false;
+      const r = HML().undo(currentGame.hm);
+      if (!r || !r.ok) return false;
+      hmApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

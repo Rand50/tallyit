@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v63-scroll-fix-2026-12-21">
+<meta name="score-tracker-build" content="v65-harmonies-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -189,6 +189,8 @@ body.theme-catan .app-header { display: none; }
 #eu-shell { display: none; }
 /* Wingspan Three Habitats Board: only shown with body.theme-wingspan */
 #ws-shell { display: none; }
+/* Harmonies painted landscape bands: only shown with body.theme-harmonies */
+#hm-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -277,7 +279,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -381,11 +383,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -393,7 +395,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -404,13 +406,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -670,7 +672,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -684,7 +686,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -701,7 +703,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -709,16 +711,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -10824,6 +10826,535 @@ body.theme-wingspan #ws-shell input:focus-visible { outline: 2px solid var(--ws-
 
 </style>
 
+<!-- ===================== HARMONIES (Painted landscape bands; strictly scoped to body.theme-harmonies) ===================== -->
+<style id="harmonies-theme">
+
+body.theme-harmonies {
+  --hm-cream: #FBF6EA;
+  --hm-ivory: #FFFDF8;
+  --hm-ink: #1A3340;
+  --hm-muted: #4E646A;
+  --hm-line: rgba(32, 84, 96, 0.22);
+  --hm-teal: #1C5C68;
+  --hm-teal-deep: #143F48;
+  --hm-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --hm-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--hm-cream);
+  background-image: linear-gradient(180deg, #C9DFF0 0%, #F3E4B8 16%, #FBF6EA 34%, #F7F1E4 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  color: var(--hm-ink);
+  font-family: var(--hm-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-harmonies.theme-harmonies.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-harmonies .app-header,
+body.theme-harmonies #generic-board,
+body.theme-harmonies #catan-board,
+body.theme-harmonies #flip7-board,
+body.theme-harmonies #carc-board,
+body.theme-harmonies #nz-shell,
+body.theme-harmonies #rk-shell,
+body.theme-harmonies #sw-shell,
+body.theme-harmonies #ht-shell,
+body.theme-harmonies #oh-shell,
+body.theme-harmonies #qw-shell,
+body.theme-harmonies #sp-shell,
+body.theme-harmonies #bg-shell,
+body.theme-harmonies #ae-board,
+body.theme-harmonies #ae-shell,
+body.theme-harmonies #ttr-shell,
+body.theme-harmonies #tm-shell,
+body.theme-harmonies #eu-shell,
+body.theme-harmonies #ws-shell,
+body.theme-harmonies #dice-open-btn { display: none !important; }
+body.theme-harmonies #hm-shell { display: flex; }
+
+body.theme-harmonies #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-harmonies.theme-harmonies #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-harmonies #hm-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: calc(2px + var(--tt-sat, 0px)) 0 4px;
+  box-sizing: border-box;
+  overflow: visible;
+  background: transparent;
+}
+body.theme-harmonies #hm-shell > * { flex: 0 0 auto; }
+body.theme-harmonies .hm-clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 92px;
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-harmonies .hm-clouds svg { display: block; width: 100%; height: 100%; }
+body.theme-harmonies .hm-head,
+body.theme-harmonies .hm-board,
+body.theme-harmonies .hm-type-hint,
+body.theme-harmonies .hm-bands,
+body.theme-harmonies .hm-spirit,
+body.theme-harmonies .hm-foot,
+body.theme-harmonies .hm-msg { position: relative; z-index: 1; }
+body.theme-harmonies #hm-shell *,
+body.theme-harmonies #hm-shell *::before,
+body.theme-harmonies #hm-shell *::after { box-sizing: border-box; }
+
+body.theme-harmonies .hm-head {
+  text-align: center;
+  padding: 0 14px 4px;
+  margin: 0;
+}
+body.theme-harmonies .hm-brand {
+  margin: 0;
+  font-family: var(--hm-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #163844;
+}
+body.theme-harmonies .hm-kicker {
+  margin: 3px 0 0;
+  font-family: var(--hm-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #3E5A62;
+}
+
+body.theme-harmonies .hm-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  max-width: none;
+  overflow: hidden;
+  padding: 2px 14px 4px;
+  margin: 0;
+}
+body.theme-harmonies .hm-board::-webkit-scrollbar { display: none; }
+body.theme-harmonies .hm-seat {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 58px;
+  border: 1px solid rgba(90, 80, 60, 0.16);
+  border-radius: 18px;
+  background: var(--hm-ivory);
+  color: var(--hm-ink);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 16px rgba(70, 60, 40, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-harmonies .hm-seat-name {
+  font-family: var(--hm-serif);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  min-height: 1.2em;
+  flex: 0 0 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-harmonies .hm-seat-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+}
+body.theme-harmonies .hm-seat-score {
+  font-family: var(--hm-serif);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-harmonies .hm-seat.is-pick {
+  background: var(--hm-teal);
+  border-color: var(--hm-teal-deep);
+  color: #F7FBFC;
+  box-shadow: 0 10px 18px rgba(20, 63, 72, 0.22);
+}
+body.theme-harmonies .hm-seat-mark {
+  display: none;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+body.theme-harmonies .hm-seat.is-pick .hm-seat-mark { display: block; }
+body.theme-harmonies .hm-seat-mark svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-harmonies .hm-type-hint {
+  margin: 0 14px 4px;
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(26, 51, 64, 0.72);
+  text-align: center;
+}
+
+body.theme-harmonies .hm-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  min-width: 0;
+}
+body.theme-harmonies .hm-band {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 0;
+  padding: 8px 12px 10px;
+  border: 0;
+  box-shadow: none;
+  background-repeat: no-repeat, no-repeat;
+  background-size: cover, cover;
+  background-position: center, center 72%;
+  min-width: 0;
+  min-height: 112px;
+}
+body.theme-harmonies .hm-band + .hm-band {
+  margin-top: 0;
+  padding-top: 24px;
+}
+body.theme-harmonies .hm-band::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 20px;
+  background: #FBF6EA;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  box-shadow: 0 1px 0 rgba(255, 248, 236, 0.95);
+  z-index: 2;
+  pointer-events: none;
+}
+body.theme-harmonies .hm-band:first-child::before { display: none; }
+body.theme-harmonies .hm-band.is-forest {
+  background-image:
+    linear-gradient(90deg, rgba(255, 250, 240, 0.28) 0%, rgba(255, 250, 240, 0.08) 42%, rgba(255, 250, 240, 0.02) 100%),
+    url("assets/harmonies/harmonies-band-forest-peaks.webp");
+  color: #1E3A28;
+}
+body.theme-harmonies .hm-band.is-fields {
+  background-image:
+    linear-gradient(90deg, rgba(255, 248, 230, 0.26) 0%, rgba(255, 248, 230, 0.08) 42%, rgba(255, 248, 230, 0.02) 100%),
+    url("assets/harmonies/harmonies-band-fields-village.webp");
+  color: #4A3814;
+}
+body.theme-harmonies .hm-band.is-river {
+  background-image:
+    linear-gradient(90deg, rgba(244, 252, 252, 0.24) 0%, rgba(244, 252, 252, 0.06) 42%, rgba(255, 250, 242, 0.04) 100%),
+    url("assets/harmonies/harmonies-band-river-wildlife.webp");
+  color: #163C44;
+}
+body.theme-harmonies .hm-row { position: relative; z-index: 3; }
+body.theme-harmonies .hm-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 40px minmax(52px, auto) 40px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 1px 2px;
+}
+body.theme-harmonies .hm-row + .hm-row { border-top: 1px solid rgba(40, 50, 40, 0.12); }
+body.theme-harmonies .hm-row.is-spirit {
+  margin-top: 6px;
+  border-top: 0;
+  border-radius: 18px;
+  background: rgba(255, 250, 240, 0.9);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7);
+}
+body.theme-harmonies .hm-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFDF8;
+  border: 1px solid rgba(80, 70, 50, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2A4A3A;
+  box-shadow: 0 2px 6px rgba(40, 40, 30, 0.06);
+}
+body.theme-harmonies .hm-band.is-fields .hm-badge { color: #8A5A12; }
+body.theme-harmonies .hm-band.is-river .hm-badge { color: #1C5C68; }
+body.theme-harmonies .hm-badge svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.theme-harmonies .hm-lab {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  width: max-content;
+  max-width: 100%;
+  justify-self: start;
+  padding: 2px 12px 2px 6px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(255, 252, 245, 0.92) 0%, rgba(255, 252, 245, 0.7) 72%, rgba(255, 252, 245, 0) 100%);
+  font-family: var(--hm-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+body.theme-harmonies .hm-spirit {
+  margin: 8px 14px 0;
+  padding: 2px 4px;
+  background: #FBF6EA;
+}
+body.theme-harmonies .hm-spirit[hidden] { display: none; }
+body.theme-harmonies .hm-spirit .hm-row {
+  background: #FFFDF8;
+  border-radius: 16px;
+  padding: 4px 8px;
+}
+body.theme-harmonies .hm-lab-sub {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--hm-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(26, 51, 64, 0.62);
+}
+body.theme-harmonies .hm-step {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(40, 50, 45, 0.28);
+  background: rgba(255, 253, 248, 0.92);
+  color: var(--hm-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-harmonies .hm-val {
+  min-width: 52px;
+  min-height: 40px;
+  padding: 0 4px 2px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(28, 92, 104, 0.55);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(28, 92, 104, 0.12);
+  color: inherit;
+  font-family: var(--hm-serif);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-harmonies .hm-edit { min-width: 64px; }
+body.theme-harmonies .hm-edit input,
+body.theme-harmonies #hm-shell input {
+  width: 76px;
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--hm-teal);
+  background: #FFFDF8;
+  color: var(--hm-ink);
+  font-family: var(--hm-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+  scroll-margin-bottom: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 16px);
+}
+body.theme-harmonies .hm-foot {
+  margin-top: 4px;
+  padding: 4px 14px 2px;
+  border-top: 1px solid rgba(40, 50, 40, 0.16);
+}
+body.theme-harmonies .hm-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+}
+body.theme-harmonies .hm-total-lab {
+  font-family: var(--hm-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+body.theme-harmonies .hm-total-num {
+  font-family: var(--hm-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #163844;
+}
+body.theme-harmonies .hm-lead {
+  margin: 0 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--hm-teal-deep);
+}
+body.theme-harmonies .hm-cubes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 8px 4px 2px;
+}
+body.theme-harmonies .hm-cubes[hidden] { display: none; }
+body.theme-harmonies .hm-cubes-lab {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--hm-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-harmonies .hm-cubes-lab small {
+  display: block;
+  font-family: var(--hm-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hm-muted);
+}
+body.theme-harmonies .hm-msg {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #8A2E2A;
+}
+body.theme-harmonies .hm-msg[hidden] { display: none; }
+
+body.theme-harmonies #v262-ctl {
+  --v262-surf: #FFFDF8;
+  --v262-fg: #1A3340;
+  --v262-frame: #D5CBB6;
+  --v262-acc: #1C5C68;
+  --v262-acc-ink: #F7FBFC;
+  --v262-acc-frame: #143F48;
+  --v262-danger: #8A3A32;
+}
+body.theme-harmonies .bottom-nav {
+  --tt-nav-bg: #FBF6EA;
+  --tt-nav-fg: #1C5C68;
+  --tt-nav-line: rgba(28, 92, 104, 0.18);
+  --tt-nav-dot: #1C5C68;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-harmonies .tt-dlg-card { --tt-dlg-acc: #1C5C68; --tt-dlg-acc-ink: #F7FBFC; }
+body.theme-harmonies #hm-shell button:focus-visible,
+body.theme-harmonies #hm-shell input:focus-visible { outline: 2px solid var(--hm-teal); outline-offset: 2px; }
+
+body.theme-harmonies #hm-shell.is-spirit .hm-head { padding-bottom: 0; }
+body.theme-harmonies #hm-shell.is-spirit .hm-brand { font-size: 28px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-seat { min-height: 50px; padding-top: 4px; padding-bottom: 4px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-seat-score { font-size: 24px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-seat-line { min-height: 28px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-band { min-height: 96px; padding-top: 4px; padding-bottom: 4px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-band + .hm-band { padding-top: 18px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-row { min-height: 40px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-spirit { margin-top: 4px; }
+body.theme-harmonies #hm-shell.is-spirit .hm-foot { margin-top: 2px; padding-top: 2px; }
+
+@media (min-width: 700px) {
+  body.theme-harmonies .hm-head { padding: 16px 28px 10px; }
+  body.theme-harmonies .hm-brand { font-size: 56px; }
+  body.theme-harmonies .hm-kicker { font-size: 14px; letter-spacing: 0.18em; margin-top: 6px; }
+  body.theme-harmonies .hm-board { gap: 14px; padding: 4px 28px 10px; }
+  body.theme-harmonies .hm-seat { min-height: 96px; border-radius: 22px; }
+  body.theme-harmonies .hm-seat-name { font-size: 24px; }
+  body.theme-harmonies .hm-seat-score { font-size: 44px; }
+  body.theme-harmonies .hm-type-hint { margin: 0 28px 8px; font-size: 14px; }
+  body.theme-harmonies .hm-bands { display: flex; flex-direction: column; }
+  body.theme-harmonies .hm-band { min-height: 148px; padding: 12px 28px 14px; border-radius: 0; }
+  body.theme-harmonies .hm-band + .hm-band { margin-top: 0; padding-top: 28px; }
+  body.theme-harmonies .hm-spirit { margin-left: 28px; margin-right: 28px; }
+  body.theme-harmonies .hm-row { min-height: 56px; }
+  body.theme-harmonies .hm-badge { width: 44px; height: 44px; }
+  body.theme-harmonies .hm-lab { font-size: 22px; }
+  body.theme-harmonies .hm-val { font-size: 32px; min-height: 44px; }
+  body.theme-harmonies .hm-foot { margin-top: 8px; padding: 8px 28px 4px; }
+  body.theme-harmonies .hm-total-num { font-size: 48px; }
+}
+@media (min-width: 1100px) {
+  body.theme-harmonies .hm-head { padding: 6px 48px 2px; }
+  body.theme-harmonies .hm-brand { font-size: 46px; }
+  body.theme-harmonies .hm-kicker { margin-top: 2px; }
+  body.theme-harmonies .hm-board { padding: 2px 48px 6px; max-width: none; }
+  body.theme-harmonies .hm-seat { min-height: 72px; }
+  body.theme-harmonies .hm-seat-score { font-size: 36px; }
+  body.theme-harmonies .hm-type-hint { margin: 0 48px 4px; }
+  body.theme-harmonies .hm-band { min-height: 104px; padding: 6px 48px 8px; }
+  body.theme-harmonies .hm-band + .hm-band { padding-top: 18px; }
+  body.theme-harmonies .hm-row { min-height: 44px; }
+  body.theme-harmonies .hm-spirit { margin-left: 48px; margin-right: 48px; }
+  body.theme-harmonies .hm-lab { font-size: 22px; }
+  body.theme-harmonies .hm-val { font-size: 30px; }
+  body.theme-harmonies .hm-foot { margin-top: 4px; padding: 4px 48px 2px; }
+  body.theme-harmonies .hm-total-num { font-size: 40px; }
+  body.theme-harmonies #hm-shell.is-spirit .hm-band { min-height: 96px; }
+  body.theme-harmonies #hm-shell.is-spirit .hm-seat { min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-harmonies .hm-seat,
+  body.theme-harmonies .hm-step,
+  body.theme-harmonies .hm-val { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -14528,6 +15059,71 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   border-color: #2C5560;
 }
 
+
+#setup-screen.setup-theme-harmonies {
+  --st-bg: #FBF6EA;
+  --st-bg-image: linear-gradient(180deg, #D5E6F2 0%, #F6E7C0 28%, #FBF6EA 52%, #FBF6EA 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(28, 92, 104, 0.2);
+  --st-surface: #F7F1E4;
+  --st-surface-border: rgba(28, 92, 104, 0.16);
+  --st-text: #1A3340;
+  --st-muted: #4E646A;
+  --st-accent: #1C5C68;
+  --st-accent-soft: rgba(28, 92, 104, 0.12);
+  --st-accent-border: rgba(28, 92, 104, 0.4);
+  --st-cta-bg: #1C5C68;
+  --st-cta-text: #F7FBFC;
+  --st-cta-shadow: 0 4px 0 #143F48;
+  --st-sticky-bg: #FBF6EA;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #1A3340;
+  --st-input-placeholder: #6A7E84;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #1A3340;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen #hm-setup { display: none; }
+#setup-screen.setup-theme-harmonies #hm-setup { display: block; margin: 14px 0 2px; }
+#setup-screen.setup-theme-harmonies #hm-setup[hidden] { display: none; }
+#setup-screen.setup-theme-harmonies .hm-setup-spirit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 4px 2px;
+}
+#setup-screen.setup-theme-harmonies .hm-setup-copy { display: flex; flex-direction: column; min-width: 0; }
+#setup-screen.setup-theme-harmonies .hm-setup-name {
+  font-family: var(--st-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--st-text);
+}
+#setup-screen.setup-theme-harmonies .hm-setup-sub {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--st-muted);
+}
+#setup-screen.setup-theme-harmonies .hm-spirit-toggle {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(28, 92, 104, 0.35);
+  background: #FFFDF8;
+  color: #1A3340;
+  font-size: 16px;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-harmonies .hm-spirit-toggle.is-on {
+  background: #1C5C68;
+  color: #F7FBFC;
+  border-color: #143F48;
+}
+
 #setup-screen[class*="setup-theme-"] .v61-game-options {
   background: var(--st-surface);
   border-color: var(--st-surface-border);
@@ -15422,6 +16018,15 @@ body.theme-wingspan .v26-hist-bar, body.theme-wingspan .v26-hist-foot { color: #
 body.theme-wingspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
 body.theme-wingspan .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
 
+body.theme-harmonies .v26-hist-sheet {
+  --v26-bg: #FBF6EA; --v26-bg2: #F4EBD4; --v26-surface: #FFFDF8; --v26-surface2: #F4EBD4; --v26-text: #1A3340; --v26-muted: #4E646A;
+  --v26-border: rgba(28, 92, 104, 0.22); --v26-accent: #1C5C68; --v26-accent-ink: #F7FBFC; --v26-win: #1C5C68; --v26-win-soft: rgba(28, 92, 104, 0.14);
+  --v26-neg: #8A3A32; --v26-bar: #143F48; --v26-input: #FFFDF8;
+}
+body.theme-harmonies .v26-hist-bar, body.theme-harmonies .v26-hist-foot { color: #F7FBFC; }
+body.theme-harmonies .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
+body.theme-harmonies .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -15462,6 +16067,7 @@ body.theme-tickettoride { --v25-bg: #1a100c; }
 body.theme-terraformingmars { --v25-bg: #120b08; }
 body.theme-euchre { --v25-bg: #0f281b; }
 body.theme-wingspan { --v25-bg: #FAF8F3; }
+body.theme-harmonies { --v25-bg: #FBF6EA; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -15903,6 +16509,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="terraformingmars"] { --v27-cs: #24160f; --v27-cs2: #2a1a12; --v27-ct: #f7f1e6; --v27-cm: #d8c4a8; --v27-cb: rgba(244, 239, 230, 0.22); --v27-cw: #e0b15a; --v27-cwi: #1a100c; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
+.v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -15920,6 +16527,7 @@ body.theme-tickettoride .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f3e6c
 body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7f1e6; --v27-link: #e0b15a; }
 body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v27-link: #f3d48a; }
 body.theme-wingspan .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
+body.theme-harmonies .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -18243,7 +18851,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v63-scroll-fix-2026-12-21 -->
+<!-- Build: v65-harmonies-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -18367,7 +18975,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v63-scroll-fix-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v65-harmonies-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -18566,6 +19174,15 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <div class="v61-game-options-body">
           <label class="small" for="version-select">Version / Scoring rules</label>
           <select id="version-select"></select>
+          <div id="hm-setup" hidden>
+            <div class="hm-setup-spirit">
+              <div class="hm-setup-copy">
+                <span class="hm-setup-name">Nature's Spirit</span>
+                <span class="hm-setup-sub">Adds a scoring row. Off unless you turn it on.</span>
+              </div>
+              <button type="button" id="hm-spirit-toggle" class="hm-spirit-toggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
 <div id="v20-variation-bar" class="v20-var-bar" hidden>
   <span id="var-pop-pill" class="v20-var-pop-pill">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -20218,6 +20835,30 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <p class="ws-msg" id="ws-msg" hidden></p>
 </div>
 
+    <!-- Harmonies painted landscape bands: only visible with body.theme-harmonies -->
+<div id="hm-shell" class="hm-shell" aria-label="Harmonies score tracker">
+  <div class="hm-clouds" aria-hidden="true">
+    <svg viewBox="0 0 400 72" preserveAspectRatio="none">
+      <ellipse cx="62" cy="26" rx="48" ry="15" fill="rgba(255,255,255,0.78)"/>
+      <ellipse cx="104" cy="32" rx="36" ry="13" fill="rgba(255,255,255,0.66)"/>
+      <ellipse cx="292" cy="20" rx="54" ry="14" fill="rgba(255,255,255,0.74)"/>
+      <ellipse cx="338" cy="28" rx="34" ry="12" fill="rgba(255,255,255,0.6)"/>
+      <ellipse cx="188" cy="14" rx="28" ry="9" fill="rgba(255,255,255,0.5)"/>
+    </svg>
+  </div>
+  <header class="hm-head">
+    <h1 class="hm-brand">TallyIt</h1>
+    <p class="hm-kicker">· Harmonies Score Tracker ·</p>
+  </header>
+
+  <div class="hm-board" id="hm-board" role="tablist" aria-label="Players"></div>
+  <p class="hm-type-hint" id="hm-type-hint">Tap a dashed number to type a score</p>
+  <div class="hm-bands" id="hm-bands"></div>
+  <div class="hm-spirit" id="hm-spirit" hidden></div>
+  <div class="hm-foot" id="hm-foot"></div>
+  <p class="hm-msg" id="hm-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -21574,6 +22215,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     terraformingmars:{ id: 'terraformingmars', name: 'Terraforming Mars', low: false },
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
+    harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -33371,6 +34013,712 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Harmonies scoring (window.HarmoniesLogic) + UI (window.HarmoniesUI) -->
+<script id="harmonies-logic">
+/* ==========================================================================
+   TallyIt — Harmonies end-of-game scoring (window.HarmoniesLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. A score tie breaks on Animal cubes
+   when any tied player has entered cubes; otherwise the win is shared.
+   Nature's Spirit is an optional row. Board side only changes the Water label.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'harmonies';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 4;
+  const MAX_SCORE = 999;
+  const BASE_CATS = [
+    { key: 'trees', label: 'Trees', band: 'forest' },
+    { key: 'mountains', label: 'Mountains', band: 'forest' },
+    { key: 'fields', label: 'Fields', band: 'fields' },
+    { key: 'buildings', label: 'Buildings', band: 'fields' },
+    { key: 'water', label: 'Water', band: 'river' },
+    { key: 'animals', label: 'Animals', band: 'river' }
+  ];
+  const SPIRIT_CAT = { key: 'naturesSpirit', label: "Nature's Spirit", band: 'river' };
+  const BANDS = [
+    { key: 'forest', label: 'Forest & Peaks', cats: ['trees', 'mountains'] },
+    { key: 'fields', label: 'Fields & Village', cats: ['fields', 'buildings'] },
+    { key: 'river', label: 'River & Wildlife', cats: ['water', 'animals'] }
+  ];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function truthy(v, fallback) {
+    if (v === undefined || v === null || v === '') return fallback;
+    return !(v === false || v === 0 || v === '0' || v === 'false');
+  }
+  function sideOf(v) {
+    const s = String(v || '').toLowerCase();
+    if (s === 'islands' || s === 'b' || s === 'side b' || /island/.test(s)) return 'islands';
+    return 'river';
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function spiritOn(state) { return !!(state && state.naturesSpirit); }
+  function catsOf(state) {
+    return spiritOn(state) ? BASE_CATS.concat([SPIRIT_CAT]) : BASE_CATS.slice();
+  }
+  function catKeys(state) { return catsOf(state).map((c) => c.key); }
+  function waterSubtitle(state) { return state && state.boardSide === 'islands' ? 'Islands' : 'River'; }
+  function versionLabel(state) {
+    const side = state && state.boardSide === 'islands' ? 'Side B (Islands)' : 'Side A (River)';
+    return spiritOn(state) ? side + " · Nature's Spirit" : side;
+  }
+
+  function emptyScores() {
+    return { trees: 0, mountains: 0, fields: 0, buildings: 0, water: 0, animals: 0, naturesSpirit: 0, animalCubes: 0 };
+  }
+
+  function playerTotal(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    let t = 0;
+    BASE_CATS.forEach((c) => { t += Math.max(0, int(p[c.key]) || 0); });
+    if (spiritOn(state)) t += Math.max(0, int(p.naturesSpirit) || 0);
+    return t;
+  }
+  function cubesOf(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    return p ? Math.max(0, int(p.animalCubes) || 0) : 0;
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Harmonies needs 1 to 4 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const hr = opts.houseRules && typeof opts.houseRules === 'object' ? opts.houseRules : {};
+    const naturesSpirit = truthy(opts.naturesSpirit != null ? opts.naturesSpirit : hr.naturesSpirit, false);
+    const boardSide = sideOf(opts.boardSide != null ? opts.boardSide : hr.boardSide);
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || null,
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      boardSide: boardSide,
+      naturesSpirit: naturesSpirit,
+      houseRules: { boardSide: boardSide, naturesSpirit: naturesSpirit },
+      selected: 0,
+      players: src.map((p, i) => {
+        const row = Object.assign({ name: names[i], score: 0 }, emptyScores());
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    state.version = versionLabel(state);
+    return ok(refreshScores(state));
+  }
+
+  function setScore(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (key === 'naturesSpirit' && !state.naturesSpirit) return fail(state, "Nature's Spirit scoring is off");
+    if (catKeys(state).indexOf(key) < 0) return fail(state, 'Unknown Harmonies category');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Score must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    next.rounds = (next.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: idx,
+      mode: 'category',
+      detail: { key: key, value: n, who: next.players[idx].name }
+    }]);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const cur = Math.max(0, int(state.players[idx][key]) || 0);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setScore(state, idx, key, Math.max(0, cur + d));
+  }
+
+  function setAnimalCubes(state, playerIndex, value) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Animal cubes must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Animal cubes are too high');
+    const next = pushUndo(state);
+    next.players[idx].animalCubes = n;
+    next.rounds = (next.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: idx,
+      mode: 'tiebreak',
+      detail: { key: 'animalCubes', value: n, who: next.players[idx].name }
+    }]);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustAnimalCubes(state, playerIndex, delta) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const cur = cubesOf(state, idx);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Animal cube change must be a number');
+    return setAnimalCubes(state, idx, Math.max(0, cur + d));
+  }
+
+  function setNaturesSpirit(state, on) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const nextOn = !!on;
+    if (!!state.naturesSpirit === nextOn) return ok(clone(state));
+    const next = pushUndo(state);
+    next.naturesSpirit = nextOn;
+    next.houseRules = Object.assign({}, next.houseRules || {}, { naturesSpirit: nextOn });
+    next.version = versionLabel(next);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function setBoardSide(state, side) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const nextSide = sideOf(side);
+    if (state.boardSide === nextSide) return ok(clone(state));
+    const next = pushUndo(state);
+    next.boardSide = nextSide;
+    next.houseRules = Object.assign({}, next.houseRules || {}, { boardSide: nextSide });
+    next.version = versionLabel(next);
+    return ok(next);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Harmonies game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => ({
+      index: i,
+      name: p.name,
+      score: playerTotal(state, i),
+      animalCubes: cubesOf(state, i),
+      userId: p.userId || null
+    }));
+    const best = rows.reduce((m, r) => Math.max(m, r.score), 0);
+    const top = rows.filter((r) => r.score === best);
+    const maxCubes = top.reduce((m, r) => Math.max(m, r.animalCubes), 0);
+    const cubesMatter = top.length > 1 && maxCubes > 0;
+    rows.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (cubesMatter && a.score === best) return b.animalCubes - a.animalCubes || a.index - b.index;
+      return a.index - b.index;
+    });
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const sameCubes = !cubesMatter || r.score !== best || r.animalCubes === prev.animalCubes;
+        if (!(sameScore && sameCubes)) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Harmonies game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const cats = catsOf(state);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || versionLabel(state),
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: playerTotal(state, i),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          trees: Math.max(0, int(p.trees) || 0),
+          mountains: Math.max(0, int(p.mountains) || 0),
+          fields: Math.max(0, int(p.fields) || 0),
+          buildings: Math.max(0, int(p.buildings) || 0),
+          water: Math.max(0, int(p.water) || 0),
+          animals: Math.max(0, int(p.animals) || 0),
+          animalCubes: cubesOf(state, i)
+        };
+        if (spiritOn(state)) out.naturesSpirit = Math.max(0, int(p.naturesSpirit) || 0);
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      houseRules: { boardSide: state.boardSide === 'islands' ? 'islands' : 'river', naturesSpirit: !!state.naturesSpirit },
+      meta: {
+        game_key: GAME_KEY,
+        harmonies: {
+          boardSide: state.boardSide === 'islands' ? 'islands' : 'river',
+          naturesSpirit: !!state.naturesSpirit,
+          waterSubtitle: waterSubtitle(state),
+          categories: cats.map((c) => c.key)
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, MAX_SCORE, BASE_CATS, SPIRIT_CAT, BANDS,
+    createGame, catsOf, catKeys, waterSubtitle, versionLabel, playerTotal, cubesOf,
+    setScore, adjustScore, setAnimalCubes, adjustAnimalCubes, setNaturesSpirit, setBoardSide,
+    selectPlayer, canUndo, undo, standings, finish
+  };
+  global.HarmoniesLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="harmonies-ui">
+/* Harmonies UI (window.HarmoniesUI). Reads window.HarmoniesLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+
+  function api() { return global.HarmoniesLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'harmonies' ? (g.hm || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.HarmoniesEngineSync) global.HarmoniesEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('hm-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var ICO = {
+    trees: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 L16.6 9.2 H14.4 L18.2 14.6 H13.4 V20.2 H10.6 V14.6 H5.8 L9.6 9.2 H7.4 Z"/></svg>',
+    mountains: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 L9 7 L12.4 12.2 L16 6.2 L21 19"/><path d="M3 19 H21"/><path d="M9 7 L10.7 10.4"/><path d="M16 6.2 L17.5 9.4"/></svg>',
+    fields: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.2" cy="7.2" r="2.2"/><path d="M7.2 4.2 V2.8"/><path d="M7.2 11.6 V9.6"/><path d="M4.2 7.2 H2.8"/><path d="M11.6 7.2 H10.2"/><path d="M5 5 L4 4"/><path d="M9.4 5 L10.4 4"/><path d="M5 9.4 L4 10.4"/><path d="M14.2 20.4 V12.2"/><path d="M14.2 14.2 c1.8-.6 3-2.2 3-4.2"/><path d="M14.2 16.4 c-1.8-.5 -3-2 -3-3.8"/><path d="M18.4 20.4 V13.4"/><path d="M18.4 15.2 c1.4-.4 2.4-1.6 2.4-3"/></svg>',
+    buildings: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 L12 4.6 L20 11.2"/><path d="M6.2 10.6 V19.4 H17.8 V10.6"/><path d="M10.2 19.4 V14.2 H13.8 V19.4"/><path d="M8.2 12.6 H10"/><path d="M14 12.6 H15.8"/></svg>',
+    water: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4 c2.8 3.6 5.4 6.6 5.4 10.2 a5.4 5.4 0 0 1-10.8 0 c0-3.6 2.6-6.6 5.4-10.2 z"/></svg>',
+    animals: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7.2" cy="8.2" r="1.7"/><circle cx="12" cy="6.2" r="1.7"/><circle cx="16.8" cy="8.2" r="1.7"/><ellipse cx="12" cy="15.2" rx="4.4" ry="3.3"/></svg>',
+    naturesSpirit: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 L15.6 9.2 L12 20.8 L8.4 9.2 Z"/><path d="M8.4 9.2 H15.6"/><path d="M19.2 4.2 L19.8 5.6 L21.2 6.2 L19.8 6.8 L19.2 8.2 L18.6 6.8 L17.2 6.2 L18.6 5.6 Z"/></svg>'
+  };
+  var FEATHER = '<span class="hm-seat-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-6 1-11 6-13 12l-3 4 4-1c6-2 11-7 12-15z"/><path d="M8 16l6-6"/></svg></span>';
+
+  function player() {
+    var s = state();
+    if (!s || !s.players) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
+  }
+
+  function renderBoard(s, A) {
+    var box = $('hm-board'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hm-seat' + (selected === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.dataset.seat = String(i);
+      var name = doc.createElement('span'); name.className = 'hm-seat-name'; name.textContent = p.name;
+      var line = doc.createElement('span'); line.className = 'hm-seat-line';
+      var score = doc.createElement('span'); score.className = 'hm-seat-score'; score.textContent = String(A.playerTotal(s, i));
+      line.innerHTML = FEATHER;
+      line.insertBefore(score, line.firstChild);
+      btn.appendChild(name);
+      btn.appendChild(line);
+      btn.addEventListener('click', function () { pickSeat(i); });
+      btn.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pickSeat(i); }
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function rowEl(s, A, cat, sub) {
+    var p = player();
+    var val = p ? (Number(p[cat.key]) || 0) : 0;
+    var row = doc.createElement('div');
+    row.className = 'hm-row' + (cat.key === 'naturesSpirit' ? ' is-spirit' : '');
+    row.dataset.cat = cat.key;
+    var badge = doc.createElement('span');
+    badge.className = 'hm-badge';
+    badge.innerHTML = ICO[cat.key] || '';
+    var lab = doc.createElement('span');
+    lab.className = 'hm-lab';
+    var labName = doc.createElement('span');
+    labName.className = 'hm-lab-name';
+    labName.textContent = cat.label;
+    lab.appendChild(labName);
+    if (sub) {
+      var labSub = doc.createElement('span');
+      labSub.className = 'hm-lab-sub';
+      labSub.textContent = sub;
+      lab.appendChild(labSub);
+    }
+    var minus = doc.createElement('button');
+    minus.type = 'button';
+    minus.className = 'hm-step';
+    minus.setAttribute('aria-label', 'Decrease ' + cat.label);
+    minus.textContent = '\u2212';
+    minus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, -1)); });
+    var plus = doc.createElement('button');
+    plus.type = 'button';
+    plus.className = 'hm-step';
+    plus.setAttribute('aria-label', 'Increase ' + cat.label);
+    plus.textContent = '+';
+    plus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, 1)); });
+    row.appendChild(badge);
+    row.appendChild(lab);
+    row.appendChild(minus);
+    if (editing === cat.key) {
+      var wrap = doc.createElement('label');
+      wrap.className = 'hm-edit';
+      var inp = doc.createElement('input');
+      inp.type = 'number';
+      inp.inputMode = 'numeric';
+      inp.min = '0';
+      inp.step = '1';
+      inp.value = String(val);
+      inp.setAttribute('aria-label', cat.label + ' score');
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); commitEdit(cat.key, inp.value); }
+        if (ev.key === 'Escape') { editing = null; render(); }
+      });
+      inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
+      wrap.appendChild(inp);
+      row.appendChild(wrap);
+      setTimeout(function () { try { inp.focus({ preventScroll: true }); inp.select(); } catch (_) {} }, 0);
+    } else {
+      var num = doc.createElement('button');
+      num.type = 'button';
+      num.className = 'hm-val';
+      num.setAttribute('aria-label', cat.label + ' ' + val + ', tap to type a score');
+      num.textContent = String(val);
+      num.addEventListener('click', function () { editing = cat.key; render(); });
+      row.appendChild(num);
+    }
+    row.appendChild(plus);
+    return row;
+  }
+
+  function commitEdit(key, raw) {
+    if (editing !== key) return;
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    if (key === 'animalCubes') apply(A.setAnimalCubes(s, selected, n));
+    else apply(A.setScore(s, selected, key, n));
+  }
+
+  function renderBands(s, A) {
+    var host = $('hm-bands'); if (!host) return;
+    host.textContent = '';
+    A.BANDS.forEach(function (band) {
+      var section = doc.createElement('section');
+      section.className = 'hm-band is-' + band.key;
+      section.setAttribute('aria-label', band.label);
+      band.cats.forEach(function (key) {
+        var cat = A.BASE_CATS.filter(function (c) { return c.key === key; })[0];
+        if (!cat) return;
+        var sub = key === 'water' ? A.waterSubtitle(s) : '';
+        section.appendChild(rowEl(s, A, cat, sub));
+      });
+      host.appendChild(section);
+    });
+    var spirit = $('hm-spirit');
+    if (!spirit) return;
+    spirit.textContent = '';
+    spirit.hidden = !s.naturesSpirit;
+    if (s.naturesSpirit) spirit.appendChild(rowEl(s, A, A.SPIRIT_CAT, 'Expansion'));
+  }
+
+  function scoreTie(s, A) {
+    var totals = s.players.map(function (_, i) { return A.playerTotal(s, i); });
+    var best = totals.reduce(function (m, n) { return Math.max(m, n); }, 0);
+    var tied = totals.filter(function (n) { return n === best; }).length > 1;
+    var anyCubes = s.players.some(function (p) { return (Number(p.animalCubes) || 0) > 0; });
+    return (tied && best > 0) || anyCubes;
+  }
+
+  function renderFoot(s, A) {
+    var foot = $('hm-foot'); if (!foot) return;
+    foot.textContent = '';
+    var p = player();
+    var total = A.playerTotal(s, selected);
+    var ranked = A.standings(s);
+    var mine = ranked.filter(function (r) { return r.index === selected; })[0];
+    var leaders = ranked.filter(function (r) { return r.isWinner; });
+    var lead = doc.createElement('p');
+    lead.className = 'hm-lead';
+    if (leaders.length && leaders[0].score > 0) {
+      if (leaders.length === 1 && mine && mine.isWinner) lead.textContent = p.name + ' is ahead';
+      else if (leaders.length > 1) lead.textContent = 'Tied · ' + leaders.map(function (r) { return r.name; }).join(', ');
+      else lead.textContent = leaders.map(function (r) { return r.name; }).join(', ') + ' ahead';
+    } else {
+      lead.textContent = 'Highest total wins';
+    }
+    var bar = doc.createElement('div');
+    bar.className = 'hm-total';
+    var lab = doc.createElement('span');
+    lab.className = 'hm-total-lab';
+    lab.textContent = 'Total';
+    var num = doc.createElement('span');
+    num.className = 'hm-total-num';
+    num.id = 'hm-total';
+    num.textContent = String(total);
+    bar.appendChild(lab);
+    bar.appendChild(num);
+    foot.appendChild(lead);
+    foot.appendChild(bar);
+    if (scoreTie(s, A)) {
+      var cubes = doc.createElement('div');
+      cubes.className = 'hm-cubes';
+      var cLab = doc.createElement('span');
+      cLab.className = 'hm-cubes-lab';
+      cLab.innerHTML = 'Animal cubes<small>Most cubes wins a tie</small>';
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'hm-step';
+      minus.setAttribute('aria-label', 'Decrease Animal cubes');
+      minus.textContent = '\u2212';
+      minus.addEventListener('click', function () { apply(A.adjustAnimalCubes(s, selected, -1)); });
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'hm-step';
+      plus.setAttribute('aria-label', 'Increase Animal cubes');
+      plus.textContent = '+';
+      plus.addEventListener('click', function () { apply(A.adjustAnimalCubes(s, selected, 1)); });
+      var cur = p ? (Number(p.animalCubes) || 0) : 0;
+      cubes.appendChild(cLab);
+      cubes.appendChild(minus);
+      if (editing === 'animalCubes') {
+        var wrap = doc.createElement('label');
+        wrap.className = 'hm-edit';
+        var inp = doc.createElement('input');
+        inp.type = 'number';
+        inp.inputMode = 'numeric';
+        inp.min = '0';
+        inp.step = '1';
+        inp.value = String(cur);
+        inp.setAttribute('aria-label', 'Animal cubes');
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') commitEdit('animalCubes', inp.value);
+          if (ev.key === 'Escape') { editing = null; render(); }
+        });
+        inp.addEventListener('blur', function () { commitEdit('animalCubes', inp.value); });
+        wrap.appendChild(inp);
+        cubes.appendChild(wrap);
+        setTimeout(function () { try { inp.focus({ preventScroll: true }); inp.select(); } catch (_) {} }, 0);
+      } else {
+        var val = doc.createElement('button');
+        val.type = 'button';
+        val.className = 'hm-val';
+        val.setAttribute('aria-label', 'Animal cubes ' + cur + ', tap to type');
+        val.textContent = String(cur);
+        val.addEventListener('click', function () { editing = 'animalCubes'; render(); });
+        cubes.appendChild(val);
+      }
+      cubes.appendChild(plus);
+      foot.appendChild(cubes);
+    }
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    var shell = $('hm-shell');
+    if (shell) shell.classList.toggle('is-spirit', !!s.naturesSpirit);
+    renderBoard(s, A);
+    renderBands(s, A);
+    renderFoot(s, A);
+  }
+
+  function rules() {
+    try {
+      var v22 = global.TallyItV22 && global.TallyItV22._state && global.TallyItV22._state();
+      if (v22 && v22.hr && v22.hr.gameKey === 'harmonies' && v22.hr.rules) return v22.hr.rules;
+    } catch (_) {}
+    return null;
+  }
+
+  function spiritFromSetup() {
+    var hr = rules();
+    if (hr && typeof hr.naturesSpirit === 'boolean') return hr.naturesSpirit;
+    try {
+      var setup = eng() && eng().getSetup && eng().getSetup();
+      if (setup && /nature/i.test(setup.version || '')) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function sideFromSetup() {
+    var hr = rules();
+    if (hr && hr.boardSide) return String(hr.boardSide).toLowerCase() === 'islands' ? 'islands' : 'river';
+    try {
+      var setup = eng() && eng().getSetup && eng().getSetup();
+      if (setup && /island/i.test(setup.version || '')) return 'islands';
+    } catch (_) {}
+    return 'river';
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 4) return { ok: false, error: 'Harmonies needs 1 to 4 players.' };
+    return { ok: true, naturesSpirit: spiritFromSetup(), boardSide: sideFromSetup(), sides: list };
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var box = doc.getElementById('hm-setup');
+    if (!scr || !box) return;
+    var on = scr.classList.contains('setup-theme-harmonies');
+    box.hidden = !on;
+    var btn = doc.getElementById('hm-spirit-toggle');
+    if (!btn) return;
+    var spirit = on && spiritFromSetup();
+    btn.classList.toggle('is-on', !!spirit);
+    btn.setAttribute('aria-pressed', spirit ? 'true' : 'false');
+    btn.textContent = spirit ? 'On' : 'Off';
+  }
+
+  function bind() {
+    var btn = $('hm-spirit-toggle');
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var v22 = global.TallyItV22;
+        if (!v22 || typeof v22.setRule !== 'function') return;
+        var next = !spiritFromSetup();
+        try { v22.setRule('naturesSpirit', next, true); } catch (_) {}
+        renderSetup();
+      });
+    }
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { bind(); watchSetup(); }, { once: true });
+    else { bind(); watchSetup(); }
+  }
+
+  global.HarmoniesUI = { render: render };
+  global.HarmoniesSetup = { pending: pending, render: renderSetup, spirit: spiritFromSetup, side: sideFromSetup };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -35482,6 +36830,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     terraformingmars:'Terraforming Mars',
     euchre:      'Euchre',
     wingspan:    'Wingspan',
+    harmonies:   'Harmonies',
     other:       'Custom'
   };
 
@@ -36465,6 +37814,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Race to 10', 'Race to 11', 'Race to 15'], target: (v) => { const m = /(\d+)/.exec(v || ''); return m ? Number(m[1]) : 10; }, detailedLabel: 'Hand' },
     { id: 'wingspan', name: 'Wingspan', img: 'assets/games/wingspan.svg', art: 'assets/games/wingspan.svg', icon: 'WS', minPlayers: 1, maxPlayers: 7, defaultPlayers: 3,
       versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
+    { id: 'harmonies', name: 'Harmonies', img: 'assets/harmonies/harmonies-box-flat.webp', art: 'assets/harmonies/harmonies-box-flat.webp', icon: 'H', minPlayers: 1, maxPlayers: 4, defaultPlayers: 3,
+      versions: ['Side A (River)', 'Side B (Islands)'], target: () => null, detailedLabel: 'Landscape' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -36517,6 +37868,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isEu = () => !!(currentGame && currentGame.type === 'euchre' && EUL());
   const WSL = () => global.WingspanLogic || null;
   const isWs = () => !!(currentGame && currentGame.type === 'wingspan' && WSL());
+  const HML = () => global.HarmoniesLogic || null;
+  const isHm = () => !!(currentGame && currentGame.type === 'harmonies' && HML());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -36756,7 +38109,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -36802,6 +38155,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-euchre', euon);
     const wson = currentView === 'active' && isWs();
     document.body.classList.toggle('theme-wingspan', wson);
+    const hmon = currentView === 'active' && isHm();
+    document.body.classList.toggle('theme-harmonies', hmon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -36812,7 +38167,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -36988,7 +38343,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -37040,6 +38395,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
     const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
+    const verLabel = document.querySelector('label[for="version-select"]');
+    if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
+    try { if (global.HarmoniesSetup && global.HarmoniesSetup.render) global.HarmoniesSetup.render(); } catch (_) {}
     v21RenderSetupAlert();
     v21RenderSoloHint();
     v21FitSetupSpacer();
@@ -37055,6 +38413,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.textContent = msg;
     el.hidden = !msg;
   }
+  function v21HarmoniesSpiritOn() {
+    if (selectedGame !== 'harmonies') return false;
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'harmonies' && st.hr.rules && st.hr.rules.naturesSpirit) return true;
+    } catch (_) {}
+    return /nature/i.test(selectedVersion || '');
+  }
+  function v21HarmoniesSideLabel() {
+    try {
+      const st = V22() && V22()._state && V22()._state();
+      if (st && st.hr && st.hr.gameKey === 'harmonies' && st.hr.rules && st.hr.rules.boardSide === 'islands') return 'Side B (Islands)';
+    } catch (_) {}
+    return /island/i.test(selectedVersion || '') ? 'Side B (Islands)' : 'Side A (River)';
+  }
   function v21WingspanNectarOn() {
     if (selectedGame !== 'wingspan') return false;
     try {
@@ -37066,6 +38439,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function v21SetupModeLabel() {
     const g = gameById(selectedGame);
     if (selectedGame === 'wingspan') return v21WingspanNectarOn() ? 'Oceania Nectar' : 'Base Game';
+    if (selectedGame === 'harmonies') {
+      const side = v21HarmoniesSideLabel();
+      return v21HarmoniesSpiritOn() ? side + " · Nature's Spirit" : side;
+    }
     return v21ShortVersion(selectedVersion || g.versions[0]);
   }
   function v61UpdateGameOptionsSummary(ver) {
@@ -37100,6 +38477,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       selectedVersion = sel.value;
       if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
         try { V22().setRule('oceaniaNectar', /oceania/i.test(selectedVersion)); } catch (_) {}
+      }
+      if (selectedGame === 'harmonies' && V22() && typeof V22().setRule === 'function') {
+        try { V22().setRule('boardSide', /island/i.test(selectedVersion) ? 'islands' : 'river'); } catch (_) {}
       }
       v21UpdateSetupMeta();
       if (V20() && V20().onSetupRendered) V20().onSetupRendered(selectedGame, selectedVersion);
@@ -37180,6 +38560,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.WingspanSetup && global.WingspanSetup.pending ? global.WingspanSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wingspan needs 1 to 7 players.'); return null; }
     }
+    if (selectedGame === 'harmonies') {
+      const pick = global.HarmoniesSetup && global.HarmoniesSetup.pending ? global.HarmoniesSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Harmonies needs 1 to 4 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -37244,6 +38628,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'terraformingmars') tmStartGame();
     if (g.id === 'euchre') euStartGame();
     if (g.id === 'wingspan') wsStartGame();
+    if (g.id === 'harmonies') hmStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -37427,6 +38812,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!rows.length) return '';
       return rows.filter((r) => r.score === rows[0].score && r.mc === rows[0].mc).map((r) => r.name).join(', ');
     }
+    if (game.type === 'harmonies') {
+      const rows = (game.players || []).map((p, i) => ({ i: i, name: p.name, score: Number(p.score) || 0, cubes: Number(p.animalCubes) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      const maxCubes = Math.max(...top.map((r) => r.cubes));
+      const winners = (top.length > 1 && maxCubes > 0) ? top.filter((r) => r.cubes === maxCubes) : top;
+      return winners.map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -37478,6 +38872,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isTm()) tmPrepareFinish(finished);
       if (isEu()) euPrepareFinish(finished);
       if (isWs()) wsPrepareFinish(finished);
+      if (isHm()) hmPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -37524,7 +38919,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else renderGeneric();
     dockNotify();
   }
 
@@ -39874,6 +41269,78 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.HarmoniesEngineSync = hmApply;
+  function hmApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.hm = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        trees: p.trees,
+        mountains: p.mountains,
+        fields: p.fields,
+        buildings: p.buildings,
+        water: p.water,
+        animals: p.animals,
+        naturesSpirit: p.naturesSpirit,
+        animalCubes: p.animalCubes
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.boardSide = next.boardSide;
+    currentGame.naturesSpirit = !!next.naturesSpirit;
+    currentGame.version = next.version || currentGame.version;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), boardSide: next.boardSide, naturesSpirit: !!next.naturesSpirit };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function hmStartGame() {
+    const L = HML(); if (!L || !currentGame) return;
+    const pick = global.HarmoniesSetup && global.HarmoniesSetup.pending ? global.HarmoniesSetup.pending(currentGame.players) : { ok: true, naturesSpirit: false, boardSide: 'river', sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.naturesSpirit === 'boolean') hr.naturesSpirit = pick.naturesSpirit || !!hr.naturesSpirit;
+    if (pick && pick.boardSide) hr.boardSide = pick.boardSide;
+    if (/island/i.test(currentGame.version || '')) hr.boardSide = 'islands';
+    if (/nature/i.test(currentGame.version || '')) hr.naturesSpirit = true;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      houseRules: hr,
+      boardSide: hr.boardSide,
+      naturesSpirit: !!hr.naturesSpirit
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Harmonies.'); return; }
+    hmApply(started.state);
+  }
+  function renderHarmonies() {
+    if (!currentGame) return;
+    if (!currentGame.hm && HML()) hmStartGame();
+    if (global.HarmoniesUI) global.HarmoniesUI.render();
+  }
+  function hmPrepareFinish(finished) {
+    const L = HML(); if (!L || !currentGame || !currentGame.hm) return finished;
+    const rec = L.finish(currentGame.hm);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.hm;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -40975,6 +42442,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       wsApply(r.state);
       return true;
     });
+    reg('harmonies', () => !!(HML() && currentGame && currentGame.hm && HML().canUndo(currentGame.hm)), () => {
+      if (!HML() || !currentGame || !currentGame.hm) return false;
+      const r = HML().undo(currentGame.hm);
+      if (!r || !r.ok) return false;
+      hmApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -41826,6 +43300,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'mexicantrain': 'mexican_train',
     'euchre': 'euchre',
     'wingspan': 'wingspan',
+    'harmonies': 'harmonies',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -42588,6 +44063,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Oceania Nectar', 'Oceania', 'Nectar'],
         differences: ['Nectar points are entered directly, including habitat majority.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: true }, notes: 'Highest total wins. Nectar is included.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9g. HARMONIES
+    // -----------------------------------------------------------------------
+    harmonies: [
+      {
+        key: 'side_a',
+        versionLabel: 'Side A (River)',
+        name: 'Side A (River)',
+        tagline: 'Water scores the river. Nature\'s Spirit is off.',
+        isDefault: true,
+        aliases: ['Side A (River)', 'Side A', 'River', 'Base', 'Standard'],
+        differences: ['1-4 players, including solo.', 'Trees, mountains, fields, buildings, water, and animals.', 'Highest total wins. Animal cubes break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'side_b',
+        versionLabel: 'Side B (Islands)',
+        name: 'Side B (Islands)',
+        tagline: 'Water scores the islands.',
+        isDefault: false,
+        aliases: ['Side B (Islands)', 'Side B', 'Islands'],
+        differences: ['The Water row is labeled Islands.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'islands', naturesSpirit: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'natures_spirit',
+        versionLabel: "Nature's Spirit",
+        name: "Nature's Spirit",
+        tagline: "Adds the Nature's Spirit expansion row.",
+        isDefault: false,
+        aliases: ["Nature's Spirit", 'Natures Spirit', 'Spirit'],
+        differences: ["Nature's Spirit points are entered directly and added to the total."],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: true }, notes: "Highest total wins. Nature's Spirit is included." }
       }
     ],
 
@@ -43652,7 +45163,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       'terraforming-mars': 'terraformingmars',
       terraforming_mars: 'terraformingmars',
       euchre: 'euchre',
-      wingspan: 'wingspan'
+      wingspan: 'wingspan',
+      harmonies: 'harmonies'
     };
     return aliases[k] || k;
   }
@@ -43985,6 +45497,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: false,
         hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
         diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
+      }
+    ],
+
+    harmonies: [
+      {
+        key: 'boardSide', label: 'Board Side', type: 'choice',
+        defaultValue: 'river',
+        options: [
+          { value: 'river', label: 'Side A (River)' },
+          { value: 'islands', label: 'Side B (Islands)' }
+        ],
+        hint: 'Side A scores Water as the river. Side B scores Water as the islands.',
+        diff: (v) => v === 'islands' ? 'Board side B, islands.' : 'Board side A, river.'
+      },
+      {
+        key: 'naturesSpirit', label: "Nature's Spirit", type: 'boolean',
+        defaultValue: false,
+        hint: "Adds a Nature's Spirit scoring row.",
+        diff: (v) => v ? "Nature's Spirit scoring is on." : "Nature's Spirit scoring is off."
       }
     ],
 
@@ -45485,7 +47016,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     hr.dirty = true;
     if (rerender) renderKnobs();
     renderDiffs();
-    if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
+    if (hr.gameKey === 'harmonies' && key === 'boardSide') {
+      const want = hr.rules.boardSide === 'islands' ? 'Side B (Islands)' : 'Side A (River)';
+      try {
+        const STT = ST();
+        if (STT && typeof STT.setSetupVersion === 'function') STT.setSetupVersion(want);
+      } catch (_) {}
+    } else if (hr.gameKey === 'wingspan' && key === 'oceaniaNectar') {
       const want = hr.rules.oceaniaNectar ? 'Oceania Nectar' : 'Base Game';
       try {
         const STT = ST();
@@ -46822,7 +48359,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -47510,6 +49047,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
+    harmonies:   { name: 'Harmonies',   low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -47519,7 +49057,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
     euchre: 'euchre',
-    wingspan: 'wingspan' };
+    wingspan: 'wingspan',
+    harmonies: 'harmonies' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -47913,7 +49452,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -47971,6 +49510,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'terraformingmars') {
         const mc = extra.mc || [];
         return (mc[b.index] || 0) - (mc[a.index] || 0);
+      }
+      if (gk === 'harmonies' && extra.cubesMatter) {
+        const cubes = extra.animalCubes || [];
+        if (a.score === extra.bestScore) return (cubes[b.index] || 0) - (cubes[a.index] || 0);
       }
       return 0;
     });
@@ -48103,6 +49646,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           { key: 'bonusCards', label: 'Bonus Cards', values: players.map((p) => num(p.bonusCards)) }
         ];
         if (nectarOn) categories.push({ key: 'nectar', label: 'Nectar', values: players.map((p) => num(p.nectar)) });
+      }
+    } else if (gk === 'harmonies') {
+      const spiritOn = !!(rec.houseRules && rec.houseRules.naturesSpirit) || !!(rec.meta && rec.meta.harmonies && rec.meta.harmonies.naturesSpirit) || players.some((p) => p.naturesSpirit != null);
+      extra.animalCubes = players.map((p) => num(p.animalCubes));
+      if (players.some((p) => p.trees != null || p.water != null || p.animals != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'trees', label: 'Trees', values: players.map((p) => num(p.trees)) },
+          { key: 'mountains', label: 'Mountains', values: players.map((p) => num(p.mountains)) },
+          { key: 'fields', label: 'Fields', values: players.map((p) => num(p.fields)) },
+          { key: 'buildings', label: 'Buildings', values: players.map((p) => num(p.buildings)) },
+          { key: 'water', label: 'Water', values: players.map((p) => num(p.water)) },
+          { key: 'animals', label: 'Animals', values: players.map((p) => num(p.animals)) }
+        ];
+        if (spiritOn) categories.push({ key: 'naturesSpirit', label: "Nature's Spirit", values: players.map((p) => num(p.naturesSpirit)) });
+        categories.push({ key: 'animalCubes', label: 'Animal cubes', values: extra.animalCubes, tiebreakOnly: true });
+        const best = scores.reduce((m, n) => Math.max(m, n), 0);
+        const top = scores.map((n, i) => (n === best ? i : -1)).filter((i) => i >= 0);
+        const maxCubes = top.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
+        extra.bestScore = best;
+        extra.cubesMatter = top.length > 1 && maxCubes > 0;
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -48303,6 +49868,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       if (scoreEdits.length && rec.players.some((p) => p.birds != null)) errors.push('Wingspan totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'harmonies') {
+      const HM_KEYS = ['trees', 'mountains', 'fields', 'buildings', 'water', 'animals', 'naturesSpirit', 'animalCubes'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!HM_KEYS.includes(c.key)) { errors.push('Unknown Harmonies category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Harmonies scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.trees != null)) errors.push('Harmonies totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -48394,6 +49973,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
       });
       scores = rec.players.map((p) => num(p.score));
+    } else if (gk === 'harmonies') {
+      const spiritOn = !!(rec.houseRules && rec.houseRules.naturesSpirit) || !!(rec.meta && rec.meta.harmonies && rec.meta.harmonies.naturesSpirit) || rec.players.some((p) => p.naturesSpirit != null && num(p.naturesSpirit));
+      rec.players.forEach((p) => {
+        p.score = num(p.trees) + num(p.mountains) + num(p.fields) + num(p.buildings) + num(p.water) + num(p.animals) + (spiritOn ? num(p.naturesSpirit) : 0);
+        p.animalCubes = num(p.animalCubes);
+      });
+      scores = rec.players.map((p) => num(p.score));
+      extra.animalCubes = rec.players.map((p) => num(p.animalCubes));
+      const best = scores.reduce((m, n) => Math.max(m, n), 0);
+      const topIdx = scores.map((n, i) => n === best ? i : -1).filter((i) => i >= 0);
+      const maxCubes = topIdx.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
+      extra.bestScore = best;
+      extra.cubesMatter = topIdx.length > 1 && maxCubes > 0;
     } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {
@@ -49101,7 +50693,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -54894,6 +56486,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     terraformingmars: ['Terraforming Mars', '#24160f', '#f7f1e6', '#d8c4a8', '#e0b15a', '#140c09', '#c45a28', '#fff6ea', SYS],
     euchre: ['Euchre', '#143322', '#f7f1e4', '#c9d4c8', 'rgba(247,241,228,.22)', '#0e2418', '#f7f1e4', '#143322', SERIF],
     wingspan: ['Wingspan', '#FFFDF8', '#1E3338', '#4E646A', 'rgba(59,109,120,.22)', '#FAF8F3', '#3B6D78', '#F7FBFC', SERIF],
+    harmonies: ['Harmonies', '#FFFDF8', '#1A3340', '#4E646A', 'rgba(28,92,104,.22)', '#FBF6EA', '#1C5C68', '#F7FBFC', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -57608,7 +59201,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -58428,12 +60021,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -58743,7 +60336,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -59202,7 +60795,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

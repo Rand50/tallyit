@@ -99,7 +99,8 @@
       'terraforming-mars': 'terraformingmars',
       terraforming_mars: 'terraformingmars',
       euchre: 'euchre',
-      wingspan: 'wingspan'
+      wingspan: 'wingspan',
+      harmonies: 'harmonies'
     };
     return aliases[k] || k;
   }
@@ -432,6 +433,25 @@
         defaultValue: false,
         hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
         diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
+      }
+    ],
+
+    harmonies: [
+      {
+        key: 'boardSide', label: 'Board Side', type: 'choice',
+        defaultValue: 'river',
+        options: [
+          { value: 'river', label: 'Side A (River)' },
+          { value: 'islands', label: 'Side B (Islands)' }
+        ],
+        hint: 'Side A scores Water as the river. Side B scores Water as the islands.',
+        diff: (v) => v === 'islands' ? 'Board side B, islands.' : 'Board side A, river.'
+      },
+      {
+        key: 'naturesSpirit', label: "Nature's Spirit", type: 'boolean',
+        defaultValue: false,
+        hint: "Adds a Nature's Spirit scoring row.",
+        diff: (v) => v ? "Nature's Spirit scoring is on." : "Nature's Spirit scoring is off."
       }
     ],
 

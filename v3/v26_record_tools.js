@@ -36,6 +36,7 @@
     terraformingmars:{ name: 'Terraforming Mars', low: false, unit: null },
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
+    harmonies:   { name: 'Harmonies',   low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -45,7 +46,8 @@
     tickettoride: 'tickettoride', 'ticket to ride': 'tickettoride', 'ticket-to-ride': 'tickettoride', ticket_to_ride: 'tickettoride',
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
     euchre: 'euchre',
-    wingspan: 'wingspan' };
+    wingspan: 'wingspan',
+    harmonies: 'harmonies' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -439,7 +441,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -497,6 +499,10 @@
       if (gk === 'terraformingmars') {
         const mc = extra.mc || [];
         return (mc[b.index] || 0) - (mc[a.index] || 0);
+      }
+      if (gk === 'harmonies' && extra.cubesMatter) {
+        const cubes = extra.animalCubes || [];
+        if (a.score === extra.bestScore) return (cubes[b.index] || 0) - (cubes[a.index] || 0);
       }
       return 0;
     });
@@ -629,6 +635,28 @@
           { key: 'bonusCards', label: 'Bonus Cards', values: players.map((p) => num(p.bonusCards)) }
         ];
         if (nectarOn) categories.push({ key: 'nectar', label: 'Nectar', values: players.map((p) => num(p.nectar)) });
+      }
+    } else if (gk === 'harmonies') {
+      const spiritOn = !!(rec.houseRules && rec.houseRules.naturesSpirit) || !!(rec.meta && rec.meta.harmonies && rec.meta.harmonies.naturesSpirit) || players.some((p) => p.naturesSpirit != null);
+      extra.animalCubes = players.map((p) => num(p.animalCubes));
+      if (players.some((p) => p.trees != null || p.water != null || p.animals != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'trees', label: 'Trees', values: players.map((p) => num(p.trees)) },
+          { key: 'mountains', label: 'Mountains', values: players.map((p) => num(p.mountains)) },
+          { key: 'fields', label: 'Fields', values: players.map((p) => num(p.fields)) },
+          { key: 'buildings', label: 'Buildings', values: players.map((p) => num(p.buildings)) },
+          { key: 'water', label: 'Water', values: players.map((p) => num(p.water)) },
+          { key: 'animals', label: 'Animals', values: players.map((p) => num(p.animals)) }
+        ];
+        if (spiritOn) categories.push({ key: 'naturesSpirit', label: "Nature's Spirit", values: players.map((p) => num(p.naturesSpirit)) });
+        categories.push({ key: 'animalCubes', label: 'Animal cubes', values: extra.animalCubes, tiebreakOnly: true });
+        const best = scores.reduce((m, n) => Math.max(m, n), 0);
+        const top = scores.map((n, i) => (n === best ? i : -1)).filter((i) => i >= 0);
+        const maxCubes = top.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
+        extra.bestScore = best;
+        extra.cubesMatter = top.length > 1 && maxCubes > 0;
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -829,6 +857,20 @@
       });
       if (scoreEdits.length && rec.players.some((p) => p.birds != null)) errors.push('Wingspan totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'harmonies') {
+      const HM_KEYS = ['trees', 'mountains', 'fields', 'buildings', 'water', 'animals', 'naturesSpirit', 'animalCubes'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!HM_KEYS.includes(c.key)) { errors.push('Unknown Harmonies category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Harmonies scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.trees != null)) errors.push('Harmonies totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -920,6 +962,19 @@
         p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
       });
       scores = rec.players.map((p) => num(p.score));
+    } else if (gk === 'harmonies') {
+      const spiritOn = !!(rec.houseRules && rec.houseRules.naturesSpirit) || !!(rec.meta && rec.meta.harmonies && rec.meta.harmonies.naturesSpirit) || rec.players.some((p) => p.naturesSpirit != null && num(p.naturesSpirit));
+      rec.players.forEach((p) => {
+        p.score = num(p.trees) + num(p.mountains) + num(p.fields) + num(p.buildings) + num(p.water) + num(p.animals) + (spiritOn ? num(p.naturesSpirit) : 0);
+        p.animalCubes = num(p.animalCubes);
+      });
+      scores = rec.players.map((p) => num(p.score));
+      extra.animalCubes = rec.players.map((p) => num(p.animalCubes));
+      const best = scores.reduce((m, n) => Math.max(m, n), 0);
+      const topIdx = scores.map((n, i) => n === best ? i : -1).filter((i) => i >= 0);
+      const maxCubes = topIdx.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
+      extra.bestScore = best;
+      extra.cubesMatter = topIdx.length > 1 && maxCubes > 0;
     } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {

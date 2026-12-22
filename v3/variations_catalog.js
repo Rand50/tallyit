@@ -61,6 +61,7 @@
     'mexicantrain': 'mexican_train',
     'euchre': 'euchre',
     'wingspan': 'wingspan',
+    'harmonies': 'harmonies',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -823,6 +824,42 @@
         aliases: ['Oceania Nectar', 'Oceania', 'Nectar'],
         differences: ['Nectar points are entered directly, including habitat majority.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 7, lowWins: false, houseRules: { oceaniaNectar: true }, notes: 'Highest total wins. Nectar is included.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9g. HARMONIES
+    // -----------------------------------------------------------------------
+    harmonies: [
+      {
+        key: 'side_a',
+        versionLabel: 'Side A (River)',
+        name: 'Side A (River)',
+        tagline: 'Water scores the river. Nature\'s Spirit is off.',
+        isDefault: true,
+        aliases: ['Side A (River)', 'Side A', 'River', 'Base', 'Standard'],
+        differences: ['1-4 players, including solo.', 'Trees, mountains, fields, buildings, water, and animals.', 'Highest total wins. Animal cubes break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'side_b',
+        versionLabel: 'Side B (Islands)',
+        name: 'Side B (Islands)',
+        tagline: 'Water scores the islands.',
+        isDefault: false,
+        aliases: ['Side B (Islands)', 'Side B', 'Islands'],
+        differences: ['The Water row is labeled Islands.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'islands', naturesSpirit: false }, notes: 'Highest total wins.' }
+      },
+      {
+        key: 'natures_spirit',
+        versionLabel: "Nature's Spirit",
+        name: "Nature's Spirit",
+        tagline: "Adds the Nature's Spirit expansion row.",
+        isDefault: false,
+        aliases: ["Nature's Spirit", 'Natures Spirit', 'Spirit'],
+        differences: ["Nature's Spirit points are entered directly and added to the total."],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: true }, notes: "Highest total wins. Nature's Spirit is included." }
       }
     ],
 
