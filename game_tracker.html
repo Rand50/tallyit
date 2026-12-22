@@ -12553,38 +12553,35 @@ body.theme-azul .az-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(128px + var(--tt-sat, 0px));
+  
+  min-height: calc(47.1875vw + var(--tt-sat, 0px));
   padding: calc(4px + var(--tt-sat, 0px)) 16px 4px;
   overflow: hidden;
   background: #1d4f91;
+  container-type: inline-size;
 }
 body.theme-azul .az-safe {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: var(--tt-sat, 0px);
-  background: #133D6E;
-  pointer-events: none;
+  display: none;
 }
 body.theme-azul .az-panorama {
   position: absolute;
   left: 0;
   right: 0;
-  top: var(--tt-sat, 0px);
+  top: 0;
   bottom: 0;
   background-image:
-    linear-gradient(180deg, rgba(250, 242, 225, 0.08) 0%, rgba(250, 242, 225, 0) 38%, rgba(250, 242, 225, 0.42) 82%, #faf2e1 100%),
+    linear-gradient(180deg, rgba(251, 244, 230, 0.04) 0%, rgba(251, 244, 230, 0) 42%, rgba(251, 244, 230, 0.38) 84%, #fbf4e6 100%),
     url("assets/azul/azul-panorama.jpg");
   background-repeat: no-repeat, no-repeat;
   background-size: 100% 100%, cover;
-  background-position: center, center 28%;
+  background-position: center, center bottom;
   pointer-events: none;
 }
 body.theme-azul .az-brand {
   position: relative;
   z-index: 1;
-  margin: 6px 0 0;
+  
+  margin: calc(13vw - var(--tt-sat, 0px) * 0.4) 0 0;
   text-align: center;
   font-family: var(--az-serif);
   font-size: 30px;
@@ -12965,7 +12962,7 @@ body.theme-azul #az-shell button:focus-visible,
 body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }
 
 @media (min-width: 700px) {
-  body.theme-azul .az-hero { min-height: calc(220px + var(--tt-sat, 0px)); padding-left: 28px; padding-right: 28px; }
+  body.theme-azul .az-hero { padding-left: 28px; padding-right: 28px; }
   body.theme-azul .az-brand { font-size: 44px; }
   body.theme-azul .az-standings { gap: 12px; padding: 10px 28px 10px; }
   body.theme-azul .az-seat { min-height: 80px; }
@@ -12977,7 +12974,7 @@ body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terr
   body.theme-azul .az-val { font-size: 28px; }
 }
 @media (min-width: 700px) and (max-width: 1023px) {
-  body.theme-azul .az-hero { min-height: calc(200px + var(--tt-sat, 0px)); }
+  body.theme-azul .az-hero { padding-left: 28px; padding-right: 28px; }
   body.theme-azul .az-brand { font-size: 40px; }
   body.theme-azul .az-standings { padding: 8px 28px 8px; }
   body.theme-azul .az-seat { min-height: 72px; }
@@ -12985,7 +12982,7 @@ body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terr
   body.theme-azul #az-shell { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (min-width: 1024px) {
-  body.theme-azul .az-hero { min-height: calc(228px + var(--tt-sat, 0px)); }
+  body.theme-azul .az-hero { padding-left: 28px; padding-right: 28px; }
   body.theme-azul .az-brand { font-size: 46px; }
   body.theme-azul .az-standings,
   body.theme-azul .az-tabs,
