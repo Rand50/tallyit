@@ -29,6 +29,8 @@ const ASSETS = [
   './assets/games/nertz.svg',
   './assets/games/rummikub.svg',
   './assets/games/7wonders.svg',
+  './assets/7wonders/7wonders-banner-panorama.jpg',
+  './assets/7wonders/7wonders-papyrus-texture.jpg',
   './assets/games/qwirkle.svg',
   './assets/games/spoons.svg',
   './assets/spoons/spoons_backdrop.webp',

@@ -100,7 +100,7 @@ t('Dock label is Pause on every game', () => {
   assert.ok(!/<span class="v262-lbl">Leave<\/span>/.test(dock));
 });
 
-t('service worker cache matches BUILD (v64 euchre option a)', () => {
+t('service worker cache matches BUILD (v67 7 wonders option A)', () => {
   const sw = read('sw.js');
   const build = read('v3/build.py');
   assert.ok(/const CACHE_NAME = 'v68-cascadia-2026-12-21'/.test(sw));

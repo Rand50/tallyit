@@ -5202,9 +5202,9 @@ body.theme-seven-wonders {
 
   background-color: #eadbc0;
   background-image:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 249, 236, 0.65) 0%, transparent 52%),
-    radial-gradient(ellipse at 86% 84%, rgba(176, 134, 82, 0.22) 0%, transparent 56%),
-    linear-gradient(180deg, #f3e9d3 0%, #ead8b8 100%);
+    linear-gradient(rgba(234, 219, 192, 0.55), rgba(234, 219, 192, 0.72)),
+    url('./assets/7wonders/7wonders-papyrus-texture.jpg');
+  background-size: auto, 720px auto;
   color: var(--sw-ink);
   font-family: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, "Times New Roman", serif;
   touch-action: manipulation;
@@ -5219,26 +5219,61 @@ body.theme-seven-wonders #view-active > :not(#sw-shell):not(#dice-sheet-backdrop
 body.theme-seven-wonders #sw-shell {
   display: block;
   position: relative;
-  max-width: 460px;
+  max-width: none;
+  width: 100%;
   margin: 0 auto;
-  padding: 4px 10px 20px;
+  padding: 0 0 2px;
   color: var(--sw-ink);
+}
+
+body.theme-seven-wonders .sw-banner {
+  position: relative;
+  z-index: 2;
+  height: 185px;
+  margin: 0 0 -4px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+body.theme-seven-wonders .sw-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V184C1187 186 1164 204 1154 184C1144 198 1134 190 1126 185C1099 182 1085 208 1064 186C1054 204 1044 184 1030 187C1012 190 990 196 979 188C969 208 963 188 957 184C937 184 911 202 887 185C873 196 864 180 848 186C829 188 814 194 804 187C788 202 762 206 746 188C735 180 726 186 715 184C686 194 675 200 649 185C641 206 628 183 622 186C605 186 587 197 574 187C550 200 538 189 519 188C509 183 497 205 483 184C468 197 450 181 441 185C415 189 398 193 381 186C374 205 364 207 356 187C337 181 324 185 303 188C282 193 266 199 256 184C247 207 232 187 223 185C200 185 181 203 159 186C146 199 142 184 130 187C116 187 91 196 80 188C65 203 50 186 39 184C14 184 19 198 0 185Z'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 220' preserveAspectRatio='none'><path fill='white' d='M0 0H1200V184C1187 186 1164 204 1154 184C1144 198 1134 190 1126 185C1099 182 1085 208 1064 186C1054 204 1044 184 1030 187C1012 190 990 196 979 188C969 208 963 188 957 184C937 184 911 202 887 185C873 196 864 180 848 186C829 188 814 194 804 187C788 202 762 206 746 188C735 180 726 186 715 184C686 194 675 200 649 185C641 206 628 183 622 186C605 186 587 197 574 187C550 200 538 189 519 188C509 183 497 205 483 184C468 197 450 181 441 185C415 189 398 193 381 186C374 205 364 207 356 187C337 181 324 185 303 188C282 193 266 199 256 184C247 207 232 187 223 185C200 185 181 203 159 186C146 199 142 184 130 187C116 187 91 196 80 188C65 203 50 186 39 184C14 184 19 198 0 185Z'/></svg>");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
 }
 
 
 body.theme-seven-wonders .sw-folio {
   position: relative;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 250, 238, 0.72), transparent 58%),
-    linear-gradient(180deg, var(--sw-paper-hi) 0%, var(--sw-paper) 54%, #ecdec1 100%);
-  border: 1.5px solid rgba(122, 82, 42, 0.45);
-  border-radius: 14px;
+  z-index: 1;
+  background-color: #f4ead6;
+  background-image:
+    linear-gradient(180deg, rgba(244, 234, 214, 0.2) 0%, rgba(243, 232, 209, 0.55) 100%),
+    url('./assets/7wonders/7wonders-papyrus-texture.jpg');
+  background-size: auto, 640px auto;
+  border: 2px solid #b8893a;
+  border-top: 0;
+  border-radius: 0 0 14px 14px;
   box-shadow:
-    inset 0 0 0 3px rgba(248, 240, 223, 0.65),
-    inset 0 0 28px rgba(154, 114, 65, 0.16),
-    0 8px 24px rgba(56, 37, 21, 0.14);
-  padding: 12px 10px 12px;
+    inset 0 0 0 3px #f7efdc,
+    inset 0 0 0 5px rgba(176, 132, 52, 0.9),
+    inset 0 0 28px rgba(154, 114, 65, 0.12),
+    0 8px 24px rgba(56, 37, 21, 0.12);
+  padding: 16px 8px 10px;
   overflow: hidden;
+}
+
+body.theme-seven-wonders .sw-body,
+body.theme-seven-wonders .sw-col-standings,
+body.theme-seven-wonders .sw-col-score {
+  display: contents;
 }
 
 
@@ -5246,22 +5281,22 @@ body.theme-seven-wonders .sw-corner {
   position: absolute;
   width: 34px;
   height: 34px;
-  color: rgba(126, 76, 37, 0.56);
+  color: #b8893a;
   pointer-events: none;
   z-index: 1;
 }
 
-body.theme-seven-wonders .sw-corner.tl { top: 6px; left: 6px; }
-body.theme-seven-wonders .sw-corner.tr { top: 6px; right: 6px; transform: scaleX(-1); }
-body.theme-seven-wonders .sw-corner.bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-body.theme-seven-wonders .sw-corner.br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
+body.theme-seven-wonders .sw-corner.tl { top: 14px; left: 6px; }
+body.theme-seven-wonders .sw-corner.tr { top: 14px; right: 6px; transform: scaleX(-1); }
+body.theme-seven-wonders .sw-corner.bl { bottom: 4px; left: 6px; transform: scaleY(-1); }
+body.theme-seven-wonders .sw-corner.br { bottom: 4px; right: 6px; transform: scale(-1, -1); }
 
 
 body.theme-seven-wonders .sw-head {
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 4px 18px 6px;
+  padding: 2px 28px 2px;
 }
 
 body.theme-seven-wonders .sw-head-top {
@@ -5281,8 +5316,8 @@ body.theme-seven-wonders .sw-head-actions {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 8px 0 0;
-  min-height: 44px;
+  margin: 4px 0 0;
+  min-height: 32px;
 }
 
 body.theme-seven-wonders .sw-back-btn {
@@ -5337,15 +5372,14 @@ body.theme-seven-wonders .sw-exp-badge[hidden] {
 }
 
 body.theme-seven-wonders .sw-title {
-  margin: 0 0 2px;
-  font-size: 24px;
+  margin: 0 0 1px;
+  font-size: 22px;
   -webkit-font-smoothing: antialiased;
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: 0.08em;
-  color: var(--sw-ink);
+  line-height: 1.02;
+  letter-spacing: 0.14em;
+  color: #24160e;
   text-transform: uppercase;
-  font-variant-caps: small-caps;
 }
 
 body.theme-seven-wonders .sw-flourish {
@@ -5353,7 +5387,7 @@ body.theme-seven-wonders .sw-flourish {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  margin: 4px auto 2px;
+  margin: 2px auto 1px;
   color: rgba(126, 76, 37, 0.62);
 }
 
@@ -5367,9 +5401,9 @@ body.theme-seven-wonders .sw-flourish-line {
 body.theme-seven-wonders .sw-subtitle {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--sw-ink-muted);
 }
@@ -5450,7 +5484,7 @@ body.theme-seven-wonders .sw-lb-row {
   grid-template-columns: 28px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
-  padding: 5px 10px;
+  padding: 3px 10px;
   border-bottom: 1px solid var(--sw-rule);
   background: transparent;
   transition: background 0.16s ease;
@@ -5461,21 +5495,20 @@ body.theme-seven-wonders .sw-lb-row:last-child {
 }
 
 body.theme-seven-wonders .sw-lb-row.is-leader {
-  background: var(--sw-gold-band);
-  border-bottom-color: rgba(154, 106, 38, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 244, 214, 0.75);
+  background: transparent;
+  box-shadow: none;
 }
 
 body.theme-seven-wonders .sw-lb-rank {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--sw-ink-soft);
+  color: #2a1810;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 body.theme-seven-wonders .sw-lb-row.is-leader .sw-lb-rank {
-  color: var(--sw-ink);
+  color: #2a1810;
 }
 
 body.theme-seven-wonders .sw-lb-name-wrap {
@@ -5513,7 +5546,7 @@ body.theme-seven-wonders .sw-lb-score-wrap {
 }
 
 body.theme-seven-wonders .sw-lb-score {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 700;
   line-height: 1;
   color: var(--sw-ink);
@@ -5560,7 +5593,7 @@ body.theme-seven-wonders .sw-section-rule {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 10px 0 8px;
+  margin: 6px 0 4px;
 }
 
 body.theme-seven-wonders .sw-section-rule::before,
@@ -5606,9 +5639,9 @@ body.theme-seven-wonders .sw-cat-tab {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 3px;
-  min-width: 44px;
-  padding: 4px 3px 4px;
+  gap: 2px;
+  min-width: 0;
+  padding: 3px 2px 3px;
   border-radius: 10px;
   border: 1.5px solid var(--sw-rule);
   background: rgba(248, 240, 223, 0.72);
@@ -5643,16 +5676,17 @@ body.theme-seven-wonders .sw-cat-tab[data-cat="commercial"] {
   flex: 1.25 1 0;
 }
 body.theme-seven-wonders .sw-cat-tab-ico {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 body.theme-seven-wonders .sw-cat-tab-ico svg {
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
 }
 
 body.theme-seven-wonders .sw-cat-tab.is-active {
@@ -5712,15 +5746,15 @@ body.theme-seven-wonders .sw-cat-card[data-cat="armada"]     { --sw-active-accen
 body.theme-seven-wonders .sw-cat-head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 6px 8px;
   border-bottom: 1px solid var(--sw-rule-strong);
   background: linear-gradient(180deg, rgba(236, 222, 192, 0.55) 0%, rgba(249, 242, 226, 0.25) 100%);
 }
 
 body.theme-seven-wonders .sw-cat-icon {
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -5731,8 +5765,8 @@ body.theme-seven-wonders .sw-cat-icon {
 }
 
 body.theme-seven-wonders .sw-cat-icon svg {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
 }
 
 body.theme-seven-wonders .sw-cat-meta {
@@ -5742,15 +5776,15 @@ body.theme-seven-wonders .sw-cat-meta {
 
 body.theme-seven-wonders .sw-cat-title {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.15;
   color: var(--sw-ink);
 }
 
 body.theme-seven-wonders .sw-cat-hint {
-  margin: 2px 0 0;
-  font-size: 12.5px;
+  margin: 1px 0 0;
+  font-size: 11px;
   font-style: italic;
   color: var(--sw-ink-soft);
 }
@@ -5778,8 +5812,8 @@ body.theme-seven-wonders .sw-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 6px 10px;
+  gap: 8px;
+  padding: 4px 8px;
   border-bottom: 1px solid var(--sw-rule);
 }
 
@@ -5829,8 +5863,8 @@ body.theme-seven-wonders .sw-stepper {
 }
 
 body.theme-seven-wonders .sw-step-btn {
-  width: clamp(35px, 10vw, 40px);
-  height: 38px;
+  width: clamp(34px, 10vw, 40px);
+  height: 34px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5852,8 +5886,8 @@ body.theme-seven-wonders .sw-step-btn:active {
 }
 
 body.theme-seven-wonders .sw-num-input {
-  width: clamp(48px, 14vw, 56px);
-  height: 38px;
+  width: clamp(44px, 13vw, 54px);
+  height: 34px;
   border: none;
   border-left: 1px solid var(--sw-rule);
   border-right: 1px solid var(--sw-rule);
@@ -6039,15 +6073,15 @@ body.theme-seven-wonders .sw-sci-val {
 body.theme-seven-wonders .sw-footer {
   position: relative;
   z-index: 2;
-  margin-top: 12px;
+  margin-top: 6px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 6px;
 }
 
 body.theme-seven-wonders .sw-nav-row {
   display: grid;
-  grid-template-columns: 1fr auto 1.25fr;
+  grid-template-columns: 1fr 1.35fr;
   gap: 8px;
 }
 
@@ -6056,8 +6090,8 @@ body.theme-seven-wonders .sw-nav-btn {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
-  padding: 8px 12px;
+  min-height: 36px;
+  padding: 6px 10px;
   border-radius: 9px;
   border: 1.5px solid var(--sw-rule-strong);
   background: var(--sw-paper-hi);
@@ -6077,8 +6111,8 @@ body.theme-seven-wonders .sw-nav-btn:disabled {
 }
 
 body.theme-seven-wonders .sw-nav-btn.is-next {
-  background: rgba(212, 161, 79, 0.24);
-  border-color: rgba(154, 106, 38, 0.58);
+  background: var(--sw-paper-hi);
+  border-color: var(--sw-rule-strong);
   color: var(--sw-ink);
 }
 
@@ -6135,13 +6169,45 @@ body.theme-seven-wonders .sw-finish-btn svg {
 
 
 body.theme-seven-wonders .app-header {
-  display: none;
+  display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 14px 10px;
+  background: linear-gradient(180deg, rgba(42, 24, 12, 0.48) 0%, rgba(42, 24, 12, 0.16) 62%, rgba(42, 24, 12, 0) 100%);
+  border: 0;
+  box-shadow: none;
+  color: #fff8ec;
 }
 
-body.theme-seven-wonders #view-active {
-  max-width: 470px;
-  margin: 0 auto;
-  padding: calc(6px + var(--tt-sat)) 0 calc(76px + var(--tt-sab));
+body.theme-seven-wonders .app-header .app-brand h1,
+body.theme-seven-wonders .app-header .app-brand-mark {
+  color: #fff8ec;
+  text-shadow: 0 1px 2px rgba(32, 16, 6, 0.55);
+}
+
+body.theme-seven-wonders .app-header .v20-fs-btn,
+body.theme-seven-wonders .app-header .v20-hmenu-btn {
+  background: rgba(42, 24, 12, 0.38);
+  border-color: rgba(255, 248, 236, 0.42);
+  color: #fff8ec;
+}
+
+body.theme-seven-wonders .app-header .v20-fs-btn svg,
+body.theme-seven-wonders .app-header .v20-hmenu-btn svg {
+  color: #fff8ec;
+  stroke: #fff8ec;
+}
+
+body.theme-seven-wonders #view-active#view-active {
+  box-sizing: border-box !important;
+  margin: 0 auto !important;
+  padding: 0 0 2px !important;
 }
 
 body.theme-seven-wonders #sw-shell button,
@@ -6188,6 +6254,310 @@ body.theme-seven-wonders .bottom-nav button svg {
 body.theme-seven-wonders .bottom-nav #nav-active,
 body.theme-seven-wonders .bottom-nav #nav-social {
   display: flex !important;
+}
+
+body.theme-seven-wonders #view-active #sw-shell {
+  padding-bottom: 2px !important;
+}
+
+@media (max-width: 819px) {
+  body.theme-seven-wonders .sw-folio {
+    padding: 8px 8px 2px;
+  }
+
+  body.theme-seven-wonders .sw-head {
+    padding: 0 26px 0;
+  }
+
+  body.theme-seven-wonders .sw-title {
+    font-size: 20px;
+  }
+
+  body.theme-seven-wonders .sw-head-actions {
+    margin-top: 2px;
+    min-height: 28px;
+  }
+
+  body.theme-seven-wonders .sw-exp-toggle {
+    min-height: 28px;
+    padding: 2px 10px;
+  }
+
+  body.theme-seven-wonders .sw-leaderboard {
+    margin: 2px 0 3px;
+  }
+
+  body.theme-seven-wonders .sw-lb-row {
+    padding: 2px 10px;
+  }
+
+  body.theme-seven-wonders .sw-section-rule {
+    margin: 3px 0 2px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tabs {
+    padding-bottom: 3px;
+    margin-bottom: 2px;
+  }
+
+  body.theme-seven-wonders .sw-cat-head {
+    padding: 4px 8px;
+  }
+
+  body.theme-seven-wonders .sw-row {
+    padding: 2px 8px;
+  }
+
+  body.theme-seven-wonders .sw-step-btn,
+  body.theme-seven-wonders .sw-num-input {
+    height: 30px;
+  }
+
+  body.theme-seven-wonders .sw-footer {
+    margin-top: 4px;
+  }
+
+  body.theme-seven-wonders .sw-nav-btn {
+    min-height: 34px;
+    padding: 4px 8px;
+  }
+}
+
+@media (min-width: 820px) {
+  body.theme-seven-wonders #view-active#view-active {
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  body.theme-seven-wonders #view-active #sw-shell {
+    max-width: none !important;
+    width: 100% !important;
+    min-height: var(--tt-gt-view-max, calc(100dvh - 168px));
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.theme-seven-wonders .sw-banner {
+    height: 220px;
+    margin-bottom: -4px;
+    flex: 0 0 auto;
+  }
+
+  body.theme-seven-wonders .sw-folio {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    margin: 0 18px 8px;
+    padding: 12px 18px 6px;
+  }
+
+  body.theme-seven-wonders .sw-title {
+    font-size: 26px;
+    letter-spacing: 0.16em;
+  }
+
+  body.theme-seven-wonders .sw-subtitle {
+    font-size: 13px;
+  }
+
+  body.theme-seven-wonders .sw-head {
+    padding: 0 36px 2px;
+  }
+
+  body.theme-seven-wonders .sw-leaderboard {
+    flex: 0 0 auto;
+  }
+
+  body.theme-seven-wonders .sw-lb-row {
+    padding: 3px 12px;
+  }
+
+  body.theme-seven-wonders .sw-lb-rank {
+    font-size: 18px;
+  }
+
+  body.theme-seven-wonders .sw-lb-name {
+    font-size: 18px;
+  }
+
+  body.theme-seven-wonders .sw-lb-score {
+    font-size: 22px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab {
+    min-width: 44px;
+    padding: 5px 4px 4px;
+    font-size: 11px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab-ico,
+  body.theme-seven-wonders .sw-cat-tab-ico svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  body.theme-seven-wonders .sw-cat-card {
+    flex: 0 0 auto;
+  }
+
+  body.theme-seven-wonders .sw-cat-head {
+    padding: 8px 12px;
+  }
+
+  body.theme-seven-wonders .sw-cat-title {
+    font-size: 18px;
+  }
+
+  body.theme-seven-wonders .sw-row {
+    padding: 4px 12px;
+  }
+
+  body.theme-seven-wonders .sw-row-name {
+    font-size: 18px;
+  }
+
+  body.theme-seven-wonders .sw-step-btn,
+  body.theme-seven-wonders .sw-num-input {
+    height: 44px;
+  }
+
+  body.theme-seven-wonders .sw-nav-btn {
+    min-height: 42px;
+    font-size: 15px;
+  }
+
+  body.theme-seven-wonders .sw-footer {
+    margin-top: 6px;
+    padding-top: 0;
+  }
+}
+
+@media (min-width: 820px) and (max-width: 1023px) {
+  body.theme-seven-wonders .sw-banner {
+    height: 240px;
+  }
+
+  body.theme-seven-wonders .sw-banner img {
+    object-position: center 48%;
+  }
+
+  body.theme-seven-wonders .sw-folio {
+    padding: 16px 22px 12px;
+  }
+
+  body.theme-seven-wonders .sw-title {
+    font-size: 34px;
+  }
+
+  body.theme-seven-wonders .sw-lb-row {
+    padding: 14px 16px;
+  }
+
+  body.theme-seven-wonders .sw-lb-name {
+    font-size: 20px;
+  }
+
+  body.theme-seven-wonders .sw-lb-score {
+    font-size: 24px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab {
+    min-width: 0;
+    padding: 8px 4px 7px;
+    font-size: 12px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab > span:last-child {
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  body.theme-seven-wonders .sw-row {
+    padding: 12px 14px;
+  }
+
+  body.theme-seven-wonders .sw-step-btn,
+  body.theme-seven-wonders .sw-num-input {
+    height: 44px;
+  }
+
+  body.theme-seven-wonders .sw-nav-btn {
+    min-height: 46px;
+  }
+
+  body.theme-seven-wonders .sw-footer {
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body.theme-seven-wonders .sw-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 22px;
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  body.theme-seven-wonders .sw-col-standings,
+  body.theme-seven-wonders .sw-col-score {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  body.theme-seven-wonders .sw-leaderboard,
+  body.theme-seven-wonders .sw-cat-card {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 1100px) {
+  body.theme-seven-wonders .sw-banner {
+    height: 245px;
+  }
+
+  body.theme-seven-wonders .sw-banner img {
+    object-position: center 32%;
+  }
+
+  body.theme-seven-wonders .sw-folio {
+    padding-top: 8px;
+  }
+
+  body.theme-seven-wonders .sw-folio {
+    margin: 0 28px 4px;
+    padding: 6px 22px 4px;
+  }
+
+  body.theme-seven-wonders .sw-footer {
+    margin-top: 2px;
+  }
+
+  body.theme-seven-wonders .sw-nav-btn {
+    min-height: 36px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  body.theme-seven-wonders .sw-row {
+    padding: 2px 12px;
+  }
+
+  body.theme-seven-wonders .sw-step-btn,
+  body.theme-seven-wonders .sw-num-input {
+    height: 36px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab {
+    padding: 3px 4px 3px;
+  }
+
+  body.theme-seven-wonders .sw-body {
+    gap: 14px 36px;
+  }
 }
 
 </style>
@@ -15120,8 +15490,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-7wonders {
   --st-bg: #eadbc0;
   --st-bg-image:
-    radial-gradient(ellipse at 18% 12%, rgba(255, 249, 236, 0.65) 0%, transparent 52%),
-    linear-gradient(180deg, #f3e9d3 0%, #ead8b8 100%);
+    linear-gradient(rgba(243, 232, 209, 0.72), rgba(234, 219, 192, 0.86)),
+    url('./assets/7wonders/7wonders-papyrus-texture.jpg');
   --st-card: linear-gradient(180deg, #f8f0df 0%, #f2e6cd 60%, #eadbbf 100%);
   --st-card-border: rgba(122, 82, 42, 0.48);
   --st-surface: rgba(232, 216, 183, 0.56);
@@ -15142,6 +15512,47 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-text: #382515;
   --st-font-display: Georgia, "Palatino Linotype", Palatino, serif;
   --st-font-body: Georgia, "Iowan Old Style", Palatino, serif;
+  background-size: auto, 720px auto;
+}
+
+#setup-screen.setup-theme-7wonders::before {
+  content: "";
+  display: block;
+  height: 188px;
+  margin: -12px -12px 10px;
+  background:
+    linear-gradient(to bottom, rgba(244, 234, 214, 0) 78%, #f4ead6 100%),
+    url('./assets/7wonders/7wonders-banner-panorama.jpg') center 38% / cover no-repeat;
+}
+
+@media (min-width: 820px) {
+  #setup-screen.setup-theme-7wonders#setup-screen.setup-theme-7wonders {
+    max-width: none !important;
+    width: 100% !important;
+    background-color: #eadbc0 !important;
+    background-image:
+      linear-gradient(rgba(243, 232, 209, 0.78), rgba(234, 219, 192, 0.9)),
+      url('./assets/7wonders/7wonders-papyrus-texture.jpg') !important;
+    background-size: auto, 840px auto !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: calc(100dvh - 132px) !important;
+  }
+
+  #setup-screen.setup-theme-7wonders::before {
+    height: 240px;
+    margin: 0 0 16px;
+    border-radius: 0;
+  }
+
+  #setup-screen.setup-theme-7wonders .card,
+  #setup-screen.setup-theme-7wonders .v23-setup-card {
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 
@@ -20377,7 +20788,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
     <defs>
       <symbol id="sw-ico-corner" viewBox="0 0 36 36">
-        <path d="M2 34V2h32M6 34V6h28M6 12h8v-6M12 6v8H6M2 22h10v-6H8v3h2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+        <path d="M1.5 34.5V1.5H34.5M6.5 34.5V6.5H34.5M6.5 13.5H14.5V6.5M11 13.5V10H6.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square"/>
       </symbol>
 
       <symbol id="sw-ico-laurel" viewBox="0 0 24 24">
@@ -20460,6 +20871,10 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     </defs>
   </svg>
 
+  <div class="sw-banner" role="img" aria-label="Ancient wonders at golden hour">
+    <img src="assets/7wonders/7wonders-banner-panorama.jpg" alt="" draggable="false" decoding="async">
+  </div>
+
   <div class="sw-folio">
     <svg class="sw-corner tl" aria-hidden="true"><use href="#sw-ico-corner"/></svg>
     <svg class="sw-corner tr" aria-hidden="true"><use href="#sw-ico-corner"/></svg>
@@ -20475,12 +20890,6 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
       </div>
 
       <h1 class="sw-title">7 Wonders</h1>
-      <div class="sw-flourish" aria-hidden="true">
-        <span class="sw-flourish-line"></span>
-        <svg width="14" height="10" viewBox="0 0 14 10" fill="currentColor"><path d="M7 0l2.2 5L7 10 4.8 5 7 0zM1 5l2-1.5L3 6.5 1 5zm12 0l-2-1.5v3L13 5z"/></svg>
-        <span class="sw-flourish-line"></span>
-      </div>
-      <p class="sw-subtitle">Illuminated Papyrus Ledger</p>
       <div class="sw-head-actions">
         <button type="button" id="sw-exp-toggle" class="sw-exp-toggle" aria-expanded="false" aria-controls="sw-exp-bar" onclick="window.swToggleExpansionsDrawer && swToggleExpansionsDrawer()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg>
@@ -20490,6 +20899,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
       </div>
     </header>
 
+    <div class="sw-body">
+    <div class="sw-col-standings">
     <div id="sw-exp-bar" class="sw-exp-bar" hidden role="region" aria-label="7 Wonders expansions">
       <label class="sw-exp-chip" data-exp="leaders">
         <input type="checkbox" id="sw-exp-leaders" onchange="window.swToggleExpansion && swToggleExpansion('leaders', this.checked)">
@@ -20509,7 +20920,9 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     </div>
 
     <section id="sw-leaderboard" class="sw-leaderboard" data-count="4" aria-label="Live standings"></section>
+    </div>
 
+    <div class="sw-col-score">
     <div class="sw-section-rule">
       <span class="sw-section-label">Score Breakdown</span>
     </div>
@@ -20592,6 +21005,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M8 20c4.5-2.5 7-6.8 6.5-12.5-.2-1.8-.8-3.4-1.8-4.5M14.5 14l-3.5-.8M14.5 10.2l-3.4.3M13.5 6.8l-2.8 1.2"/></svg>
       </button>
     </footer>
+    </div>
+    </div>
   </div>
 </div>
 
@@ -41413,11 +41828,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.dataset.count = String(Math.max(3, Math.min(7, g.players.length)));
     const started = ranked.some((r) => r.score !== 0 || r.coins > 0);
     el.innerHTML = ranked.map((r) => {
-      const lead = started && r.rank === 1, tied = started && ranked.filter((o) => o.score === r.score).length > 1;
-      return `<div class="sw-lb-row${lead ? ' is-leader' : ''}" data-idx="${r.playerIdx}" data-name="${esc(r.name)}" data-rank="${r.rank}">
+      const tied = started && ranked.filter((o) => o.score === r.score).length > 1;
+      return `<div class="sw-lb-row" data-idx="${r.playerIdx}" data-name="${esc(r.name)}" data-rank="${r.rank}">
         <span class="sw-lb-rank">${r.rank}</span>
         <span class="sw-lb-name-wrap"><span class="sw-lb-name">${esc(r.name)}</span>${tied ? `<span class="sw-lb-tie" title="Tied on VP: most coins wins">${r.coins} ${r.coins === 1 ? 'coin' : 'coins'}</span>` : ''}</span>
-        <span class="sw-lb-score-wrap"><span class="sw-lb-score">${swMinus(r.score)}</span>${lead ? swLaurel() : ''}</span>
+        <span class="sw-lb-score-wrap"><span class="sw-lb-score">${swMinus(r.score)}</span></span>
       </div>`;
     }).join('');
   }

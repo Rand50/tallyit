@@ -2277,11 +2277,11 @@
     el.dataset.count = String(Math.max(3, Math.min(7, g.players.length)));
     const started = ranked.some((r) => r.score !== 0 || r.coins > 0);
     el.innerHTML = ranked.map((r) => {
-      const lead = started && r.rank === 1, tied = started && ranked.filter((o) => o.score === r.score).length > 1;
-      return `<div class="sw-lb-row${lead ? ' is-leader' : ''}" data-idx="${r.playerIdx}" data-name="${esc(r.name)}" data-rank="${r.rank}">
+      const tied = started && ranked.filter((o) => o.score === r.score).length > 1;
+      return `<div class="sw-lb-row" data-idx="${r.playerIdx}" data-name="${esc(r.name)}" data-rank="${r.rank}">
         <span class="sw-lb-rank">${r.rank}</span>
         <span class="sw-lb-name-wrap"><span class="sw-lb-name">${esc(r.name)}</span>${tied ? `<span class="sw-lb-tie" title="Tied on VP: most coins wins">${r.coins} ${r.coins === 1 ? 'coin' : 'coins'}</span>` : ''}</span>
-        <span class="sw-lb-score-wrap"><span class="sw-lb-score">${swMinus(r.score)}</span>${lead ? swLaurel() : ''}</span>
+        <span class="sw-lb-score-wrap"><span class="sw-lb-score">${swMinus(r.score)}</span></span>
       </div>`;
     }).join('');
   }
