@@ -102,7 +102,11 @@
       wingspan: 'wingspan',
       harmonies: 'harmonies',
       cascadia: 'cascadia',
-      azul: 'azul'
+      azul: 'azul',
+      liarsdice: 'liarsdice',
+      'liars-dice': 'liarsdice',
+      "liar's dice": 'liarsdice',
+      'liars dice': 'liarsdice'
     };
     return aliases[k] || k;
   }
@@ -453,6 +457,21 @@
         defaultValue: true,
         hint: 'Official Azul never lets a running score drop below 0 after a round.',
         diff: (v) => v ? 'Scores stay at 0 or higher after each round.' : 'Scores stay at 0 or higher after each round.'
+      }
+    ],
+
+    liarsdice: [
+      {
+        key: 'startingDice', label: 'Starting Dice', type: 'choice',
+        defaultValue: '5',
+        options: [
+          { value: '3', label: '3 dice' },
+          { value: '4', label: '4 dice' },
+          { value: '5', label: '5 dice' },
+          { value: '6', label: '6 dice' }
+        ],
+        hint: "Standard Liar's Dice starts each player with 5 dice.",
+        diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
       }
     ],
 

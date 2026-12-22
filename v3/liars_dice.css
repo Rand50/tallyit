@@ -1,0 +1,498 @@
+/* Liar's Dice — Sunlit Pirate Tavern & Brass Compass. Every rule starts with body.theme-liars-dice.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-liarsdice. */
+body.theme-liars-dice {
+  --ld-navy: #172A40;
+  --ld-navy-deep: #101c2c;
+  --ld-brass: #C99945;
+  --ld-brass-deep: #a67c32;
+  --ld-parchment: #F7EFE1;
+  --ld-page: #efe4d0;
+  --ld-ink: #2a2118;
+  --ld-muted: #5c4c3a;
+  --ld-crimson: #B83227;
+  --ld-crimson-deep: #8f241c;
+  --ld-ivory: #f7f1e4;
+  --ld-line: rgba(23, 42, 64, 0.16);
+  --ld-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ld-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ld-page);
+  background-image: none;
+  color: var(--ld-ink);
+  font-family: var(--ld-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-liars-dice.theme-liars-dice.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-liars-dice #generic-board,
+body.theme-liars-dice #catan-board,
+body.theme-liars-dice #flip7-board,
+body.theme-liars-dice #carc-board,
+body.theme-liars-dice #nz-shell,
+body.theme-liars-dice #rk-shell,
+body.theme-liars-dice #sw-shell,
+body.theme-liars-dice #ht-shell,
+body.theme-liars-dice #oh-shell,
+body.theme-liars-dice #qw-shell,
+body.theme-liars-dice #sp-shell,
+body.theme-liars-dice #bg-shell,
+body.theme-liars-dice #ae-board,
+body.theme-liars-dice #ae-shell,
+body.theme-liars-dice #ttr-shell,
+body.theme-liars-dice #tm-shell,
+body.theme-liars-dice #eu-shell,
+body.theme-liars-dice #ws-shell,
+body.theme-liars-dice #hm-shell,
+body.theme-liars-dice #ca-shell,
+body.theme-liars-dice #az-shell,
+body.theme-liars-dice #dice-open-btn { display: none !important; }
+body.theme-liars-dice #ld-shell { display: flex; }
+body.theme-liars-dice .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-liars-dice .app-header .app-brand { display: none; }
+body.theme-liars-dice .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-liars-dice .app-header .v20-fs-btn,
+body.theme-liars-dice .app-header .v20-hmenu-btn,
+body.theme-liars-dice .app-header .v20-inbox-btn,
+body.theme-liars-dice .app-header button {
+  background: #f7efe1;
+  border: 1px solid rgba(23, 42, 64, 0.22);
+  color: #172A40;
+}
+body.theme-liars-dice .app-header .v20-fs-btn svg,
+body.theme-liars-dice .app-header .v20-hmenu-btn svg,
+body.theme-liars-dice .app-header button svg {
+  color: #172A40;
+  stroke: #172A40;
+}
+body.theme-liars-dice #btn-activity {
+  background: #f7efe1;
+  border-color: rgba(23, 42, 64, 0.22);
+  color: #172A40;
+}
+body.theme-liars-dice #btn-activity svg {
+  color: #172A40;
+  stroke: #172A40;
+}
+
+body.theme-liars-dice #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-liars-dice.theme-liars-dice #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-liars-dice #ld-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--ld-page);
+}
+body.theme-liars-dice #ld-shell > * { flex: 0 0 auto; }
+body.theme-liars-dice #ld-shell *,
+body.theme-liars-dice #ld-shell *::before,
+body.theme-liars-dice #ld-shell *::after { box-sizing: border-box; }
+
+body.theme-liars-dice .liars-dice-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(38vw + var(--tt-sat, 0px));
+  padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
+  overflow: hidden;
+  background: #1a120c;
+}
+body.theme-liars-dice .liars-dice-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(16, 12, 8, 0.18) 0%, rgba(16, 12, 8, 0.04) 46%, rgba(239, 228, 208, 0.28) 86%, #efe4d0 100%),
+    url("assets/liars-dice/liars-dice-header.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, center 42%;
+  pointer-events: none;
+}
+body.theme-liars-dice .liars-dice-brand {
+  position: relative;
+  z-index: 1;
+  margin: calc(18px + var(--tt-sat, 0px) * 0.08) 0 0;
+  text-align: center;
+  font-family: var(--ld-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #f7f1e4;
+  text-shadow: 0 1px 2px rgba(12, 8, 4, 0.72), 0 8px 18px rgba(12, 8, 4, 0.38);
+}
+
+body.theme-liars-dice .liars-dice-bar,
+body.theme-liars-dice .liars-dice-standing,
+body.theme-liars-dice .liars-dice-grid,
+body.theme-liars-dice .liars-dice-win,
+body.theme-liars-dice .liars-dice-msg { position: relative; z-index: 1; }
+
+body.theme-liars-dice .liars-dice-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: calc(100% - 24px);
+  margin: 10px 12px 6px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--ld-navy);
+  border: 1.5px solid var(--ld-brass);
+  color: #f7f1e4;
+}
+body.theme-liars-dice .liars-dice-compass {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+  color: var(--ld-brass);
+}
+body.theme-liars-dice .liars-dice-compass svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.theme-liars-dice .liars-dice-bar-text {
+  margin: 0;
+  font-family: var(--ld-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+body.theme-liars-dice .liars-dice-standing {
+  margin: 0 16px 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ld-muted);
+}
+
+body.theme-liars-dice .liars-dice-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  width: 100%;
+  padding: 0 12px 8px;
+}
+body.theme-liars-dice .liars-dice-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  grid-template-areas: "who mid acts";
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 8px 8px 8px 10px;
+  border-radius: 16px;
+  background: var(--ld-parchment);
+  border: 1px solid rgba(201, 153, 69, 0.42);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset;
+}
+body.theme-liars-dice .liars-dice-card.is-lead {
+  border-color: var(--ld-brass);
+}
+body.theme-liars-dice .liars-dice-card.is-out {
+  background: #e7dcc8;
+  opacity: 0.78;
+}
+body.theme-liars-dice .liars-dice-who {
+  grid-area: who;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+body.theme-liars-dice .liars-dice-anchor {
+  display: block;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  color: var(--ld-navy);
+}
+body.theme-liars-dice .liars-dice-anchor svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+body.theme-liars-dice .liars-dice-name {
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--ld-serif);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ld-navy);
+}
+body.theme-liars-dice .liars-dice-out {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(23, 42, 64, 0.1);
+  color: var(--ld-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+body.theme-liars-dice .liars-dice-mid {
+  grid-area: mid;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+body.theme-liars-dice .liars-dice-dice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+body.theme-liars-dice .liars-dice-die-slot {
+  display: block;
+  width: 20px;
+  height: 20px;
+  opacity: 0.22;
+}
+body.theme-liars-dice .liars-dice-die-slot.is-on { opacity: 1; }
+body.theme-liars-dice .liars-dice-die {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+body.theme-liars-dice .liars-dice-count {
+  font-family: var(--ld-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ld-navy);
+}
+body.theme-liars-dice .liars-dice-acts {
+  grid-area: acts;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+body.theme-liars-dice .liars-dice-minus,
+body.theme-liars-dice .liars-dice-plus,
+body.theme-liars-dice .liars-dice-win-btn {
+  touch-action: manipulation;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  font-family: var(--ld-sans);
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-liars-dice .liars-dice-minus {
+  padding: 0 12px;
+  border: 1px solid var(--ld-crimson-deep);
+  background: var(--ld-crimson);
+  color: #fff8f4;
+  font-size: 15px;
+  box-shadow: 0 2px 0 var(--ld-crimson-deep);
+}
+body.theme-liars-dice .liars-dice-minus:disabled {
+  opacity: 0.42;
+  cursor: default;
+  box-shadow: none;
+}
+body.theme-liars-dice .liars-dice-plus {
+  padding: 0 10px;
+  border: 1.5px solid rgba(23, 42, 64, 0.22);
+  background: #fffaf0;
+  color: var(--ld-navy);
+  font-size: 15px;
+}
+body.theme-liars-dice .liars-dice-plus:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+
+body.theme-liars-dice .liars-dice-win {
+  margin: 8px 12px 10px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: var(--ld-navy);
+  border: 1.5px solid var(--ld-brass);
+  color: #f7f1e4;
+  text-align: center;
+}
+body.theme-liars-dice .liars-dice-win[hidden] { display: none; }
+body.theme-liars-dice .liars-dice-win-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ld-brass);
+}
+body.theme-liars-dice .liars-dice-win-text {
+  margin: 0 0 10px;
+  font-family: var(--ld-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+body.theme-liars-dice .liars-dice-win-btn {
+  width: 100%;
+  border: 1px solid var(--ld-brass-deep);
+  background: var(--ld-brass);
+  color: #172A40;
+  font-size: 16px;
+}
+body.theme-liars-dice .liars-dice-msg {
+  margin: 4px 16px 0;
+  font-size: 13px;
+  color: var(--ld-crimson-deep);
+}
+body.theme-liars-dice .liars-dice-msg[hidden] { display: none; }
+
+body.theme-liars-dice #v262-ctl {
+  --v262-surf: #f7efe1;
+  --v262-fg: #172A40;
+  --v262-frame: #d8c39a;
+  --v262-acc: #B83227;
+  --v262-acc-ink: #fff8f4;
+  --v262-acc-frame: #8f241c;
+  --v262-danger: #8f241c;
+}
+body.theme-liars-dice .bottom-nav {
+  --tt-nav-bg: #efe4d0;
+  --tt-nav-fg: #172A40;
+  --tt-nav-line: rgba(23, 42, 64, 0.16);
+  --tt-nav-dot: #B83227;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-liars-dice .tt-dlg-card { --tt-dlg-acc: #B83227; --tt-dlg-acc-ink: #fff8f4; }
+body.theme-liars-dice {
+  --ls-surf: #f7efe1;
+  --ls-ink: #172A40;
+  --ls-muted: #5c4c3a;
+  --ls-line: rgba(23, 42, 64, 0.22);
+  --ls-field: #efe4d0;
+  --ls-acc: #B83227;
+  --ls-acc-ink: #fff8f4;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-liars-dice #ld-shell button:focus-visible {
+  outline: 2px solid var(--ld-brass);
+  outline-offset: 2px;
+}
+
+@media (min-width: 700px) {
+  body.theme-liars-dice .liars-dice-hero { padding-left: 28px; padding-right: 28px; }
+  body.theme-liars-dice .liars-dice-brand { font-size: 44px; }
+  body.theme-liars-dice .liars-dice-bar { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-liars-dice .liars-dice-standing { margin-left: 28px; margin-right: 28px; }
+  body.theme-liars-dice .liars-dice-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 28px 12px;
+  }
+  body.theme-liars-dice .liars-dice-card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "who acts"
+      "mid acts";
+  }
+  body.theme-liars-dice .liars-dice-win { margin-left: 28px; margin-right: 28px; }
+  body.theme-liars-dice .liars-dice-name { font-size: 22px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  body.theme-liars-dice .liars-dice-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+  body.theme-liars-dice .liars-dice-panorama { background-position: center, center 38%; }
+  body.theme-liars-dice #ld-shell { padding-bottom: calc(28px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
+}
+@media (min-width: 768px) {
+  body.theme-liars-dice .liars-dice-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  body.theme-liars-dice .liars-dice-hero {
+    padding-left: 28px;
+    padding-right: 28px;
+    min-height: calc(196px + var(--tt-sat, 0px));
+    height: calc(196px + var(--tt-sat, 0px));
+  }
+  body.theme-liars-dice .liars-dice-panorama { background-position: center, center 36%; }
+  body.theme-liars-dice .liars-dice-brand { font-size: 46px; }
+  body.theme-liars-dice .liars-dice-bar,
+  body.theme-liars-dice .liars-dice-standing,
+  body.theme-liars-dice .liars-dice-grid,
+  body.theme-liars-dice .liars-dice-win {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-liars-dice .liars-dice-bar { width: min(1120px, calc(100% - 64px)); }
+  body.theme-liars-dice .liars-dice-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding: 0 32px 16px;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-liars-dice .liars-dice-minus,
+  body.theme-liars-dice .liars-dice-plus,
+  body.theme-liars-dice .liars-dice-win-btn { transition: none; }
+}

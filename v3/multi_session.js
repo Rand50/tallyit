@@ -53,6 +53,7 @@
     harmonies:   'Harmonies',
     cascadia:    'Cascadia',
     azul:        'Azul',
+    liarsdice:   "Liar's Dice",
     other:       'Custom'
   };
 

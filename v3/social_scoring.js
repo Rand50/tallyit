@@ -44,6 +44,7 @@
     harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
     cascadia:    { id: 'cascadia',    name: 'Cascadia',     low: false },
     azul:        { id: 'azul',        name: 'Azul',         low: false },
+    liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

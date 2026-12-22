@@ -39,6 +39,7 @@
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
     cascadia:    { name: 'Cascadia',    low: false, unit: null },
     azul:        { name: 'Azul',        low: false, unit: 'Round' },
+    liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -51,7 +52,8 @@
     wingspan: 'wingspan',
     harmonies: 'harmonies',
     cascadia: 'cascadia',
-    azul: 'azul' };
+    azul: 'azul',
+    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -75,6 +77,7 @@
   const OhHell = () => lib('TallyItOhHell', './ohhell_scoring.js');
   const SW = () => lib('SevenWondersLogic', './seven_wonders_logic.js');
   const AZ = () => lib('AzulLogic', './azul_logic.js');
+  const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -453,7 +456,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'liarsdice') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -700,6 +703,14 @@
         const best = scores.reduce((m, n) => Math.max(m, n), 0);
         extra.bestScore = best;
       }
+    } else if (gk === 'liarsdice') {
+      mode = 'categories';
+      scores = players.map((p) => num(p.dice != null ? p.dice : p.score));
+      categories = [
+        { key: 'dice', label: 'Dice left', values: scores }
+      ];
+      extra.startingDice = (rec.meta && rec.meta.liarsdice && rec.meta.liarsdice.startingDice) || null;
+      extra.roundsPlayed = (rec.meta && rec.meta.liarsdice && rec.meta.liarsdice.roundsPlayed) || null;
     } else if (gk === 'azul') {
       extra.completedRows = players.map((p) => num(p.completedRows));
       if (players.some((p) => Array.isArray(p.rounds) || p.completedRows != null || p.tilePoints != null)) {
@@ -965,6 +976,25 @@
       });
       if (scoreEdits.length && rec.players.some((p) => p.bear != null)) errors.push('Cascadia totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'liarsdice') {
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key !== 'dice') { errors.push("Unknown Liar's Dice category " + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push("Liar's Dice counts cannot be negative"); return; }
+        p.dice = v;
+        p.score = v;
+        p.remainingDice = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      scoreEdits.forEach((e) => {
+        rec.players[e.index].score = num(e.score);
+        rec.players[e.index].dice = num(e.score);
+        rec.players[e.index].remainingDice = num(e.score);
+        changes.push('score:' + e.index);
+      });
     } else if (gk === 'azul') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -1118,6 +1148,15 @@
       scores = rec.players.map((p) => num(p.score));
       extra.natureTokens = rec.players.map((p) => num(p.natureTokens));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'liarsdice') {
+      rec.players.forEach((p) => {
+        const dice = Math.max(0, num(p.dice != null ? p.dice : p.score));
+        p.dice = dice;
+        p.remainingDice = dice;
+        p.score = dice;
+        p.out = dice <= 0;
+      });
+      scores = rec.players.map((p) => num(p.score));
     } else if (gk === 'azul') {
       const L = AZ();
       rec.players.forEach((p) => {

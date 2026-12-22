@@ -64,6 +64,11 @@
     'harmonies': 'harmonies',
     'cascadia': 'cascadia',
     'azul': 'azul',
+    'liarsdice': 'liarsdice',
+    'liars-dice': 'liarsdice',
+    'liars_dice': 'liarsdice',
+    "liar's dice": 'liarsdice',
+    'liars dice': 'liarsdice',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -894,6 +899,52 @@
         aliases: ['Standard', 'Base Game', 'Base'],
         differences: ['2-4 players.', 'Each round scores tile points minus the Floor Line.', 'Highest total wins. Completed rows break a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 4, lowWins: false, houseRules: { floorClamp: true }, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9j. LIAR'S DICE
+    // -----------------------------------------------------------------------
+    liarsdice: [
+      {
+        key: 'standard',
+        versionLabel: '5 Dice',
+        name: 'Standard',
+        tagline: 'Track remaining dice at the table. Last player standing wins.',
+        isDefault: true,
+        aliases: ['Standard', '5 Dice', 'Five Dice'],
+        differences: ['2-8 players.', 'Each player starts with 5 dice.', 'Last player with dice wins.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '5' }, notes: 'Last player standing wins.' }
+      },
+      {
+        key: 'three',
+        versionLabel: '3 Dice',
+        name: '3 Dice',
+        tagline: 'Short game: each player starts with 3 dice.',
+        isDefault: false,
+        aliases: ['3 Dice', 'Three Dice'],
+        differences: ['Each player starts with 3 dice.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '3' }, notes: 'Last player standing wins.' }
+      },
+      {
+        key: 'four',
+        versionLabel: '4 Dice',
+        name: '4 Dice',
+        tagline: 'Each player starts with 4 dice.',
+        isDefault: false,
+        aliases: ['4 Dice', 'Four Dice'],
+        differences: ['Each player starts with 4 dice.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '4' }, notes: 'Last player standing wins.' }
+      },
+      {
+        key: 'six',
+        versionLabel: '6 Dice',
+        name: '6 Dice',
+        tagline: 'Long game: each player starts with 6 dice.',
+        isDefault: false,
+        aliases: ['6 Dice', 'Six Dice'],
+        differences: ['Each player starts with 6 dice.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '6' }, notes: 'Last player standing wins.' }
       }
     ],
 

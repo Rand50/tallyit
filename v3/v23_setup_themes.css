@@ -1130,6 +1130,34 @@
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
 
+#setup-screen.setup-theme-liarsdice {
+  --st-bg: #efe4d0;
+  --st-bg-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f7efe1;
+  background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
+  --st-card: #f7efe1;
+  --st-card-border: rgba(23, 42, 64, 0.2);
+  --st-surface: #efe4d0;
+  --st-surface-border: rgba(23, 42, 64, 0.16);
+  --st-text: #172A40;
+  --st-muted: #5c4c3a;
+  --st-accent: #B83227;
+  --st-accent-soft: rgba(184, 50, 39, 0.12);
+  --st-accent-border: rgba(184, 50, 39, 0.4);
+  --st-cta-bg: #B83227;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #8f241c;
+  --st-sticky-bg: #f7efe1;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #172A40;
+  --st-input-placeholder: #6a5844;
+  --st-chip-bg: #fffaf0;
+  --st-chip-text: #172A40;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
