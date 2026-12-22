@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v68-cascadia-2026-12-21">
+<meta name="score-tracker-build" content="v70-pwa-headers-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -5229,7 +5229,7 @@ body.theme-seven-wonders #sw-shell {
 body.theme-seven-wonders .sw-banner {
   position: relative;
   z-index: 2;
-  height: 185px;
+  height: calc(185px + var(--tt-sat, 0px));
   margin: 0 0 -4px;
   overflow: hidden;
   pointer-events: none;
@@ -6338,7 +6338,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-banner {
-    height: 220px;
+    height: calc(220px + var(--tt-sat, 0px));
     margin-bottom: -4px;
     flex: 0 0 auto;
   }
@@ -6434,7 +6434,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 820px) and (max-width: 1023px) {
   body.theme-seven-wonders .sw-banner {
-    height: 240px;
+    height: calc(240px + var(--tt-sat, 0px));
   }
 
   body.theme-seven-wonders .sw-banner img {
@@ -6516,7 +6516,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 1100px) {
   body.theme-seven-wonders .sw-banner {
-    height: 245px;
+    height: calc(245px + var(--tt-sat, 0px));
   }
 
   body.theme-seven-wonders .sw-banner img {
@@ -12030,7 +12030,7 @@ body.theme-cascadia #ca-shell *::after { box-sizing: border-box; }
 
 body.theme-cascadia .ca-flora {
   position: absolute;
-  top: 118px;
+  top: calc(118px + var(--tt-sat, 0px));
   bottom: 0;
   width: 78px;
   pointer-events: none;
@@ -12065,7 +12065,7 @@ body.theme-cascadia .ca-panorama {
   position: absolute;
   left: 0;
   right: 0;
-  top: var(--tt-sat, 0px);
+  top: 0;
   bottom: 0;
   background-image:
     linear-gradient(180deg, rgba(231, 241, 246, 0.18) 0%, rgba(248, 243, 230, 0) 42%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
@@ -20073,7 +20073,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v68-cascadia-2026-12-21 -->
+<!-- Build: v70-pwa-headers-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -20197,7 +20197,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v68-cascadia-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v70-pwa-headers-2026-12-21</div>
         </div>
       </div>
     </div>
