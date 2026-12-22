@@ -113,6 +113,7 @@ require(path.join(ROOT, 'wingspan_logic.js'));
 require(path.join(ROOT, 'harmonies_logic.js'));
 require(path.join(ROOT, 'cascadia_logic.js'));
 require(path.join(ROOT, 'azul_logic.js'));
+require(path.join(ROOT, 'yahtzee_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -168,6 +169,13 @@ global.AzulSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 2 || list.length > 4) return { ok: false, error: 'Azul needs 2 to 4 players.' };
+    return { ok: true, sides: list };
+  }
+};
+global.YahtzeeSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 8) return { ok: false, error: 'Yahtzee needs 1 to 8 players.' };
     return { ok: true, sides: list };
   }
 };
@@ -546,9 +554,18 @@ t('azul: one Tile Points step undoes to the opening board', () => {
   });
 });
 
+t('yahtzee: one Aces score undoes to the opening card', () => {
+  roundTrip('yahtzee', () => {
+    const game = g();
+    const r = global.YahtzeeLogic.setScore(game.yz, 0, 'aces', 3);
+    assert.ok(r && r.ok, r && r.error);
+    global.YahtzeeEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

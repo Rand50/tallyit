@@ -171,3 +171,12 @@ body.theme-azul .v26-hist-sheet {
 body.theme-azul .v26-hist-bar, body.theme-azul .v26-hist-foot { color: #FFF8EA; }
 body.theme-azul .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
 body.theme-azul .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }
+
+body.theme-yahtzee .v26-hist-sheet {
+  --v26-bg: #fff6e8; --v26-bg2: #fff1d6; --v26-surface: #fffdf8; --v26-surface2: #fff4cc; --v26-text: #2a1a12; --v26-muted: #6a4330;
+  --v26-border: rgba(42, 26, 18, 0.18); --v26-accent: #e31c23; --v26-accent-ink: #ffffff; --v26-win: #e31c23; --v26-win-soft: rgba(227, 28, 35, 0.14);
+  --v26-neg: #8A3A32; --v26-bar: #c4141c; --v26-input: #fffdf8;
+}
+body.theme-yahtzee .v26-hist-bar, body.theme-yahtzee .v26-hist-foot { color: #FFF8EA; }
+body.theme-yahtzee .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-yahtzee .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }

@@ -1,0 +1,74 @@
+<div id="yz-shell" class="yz-shell" aria-label="Yahtzee score tracker">
+  <header class="yz-hero">
+    <div class="yz-panorama" aria-hidden="true"></div>
+    <h1 class="yz-brand">TallyIt</h1>
+  </header>
+  <div class="yz-standings" id="yz-standings" role="tablist" aria-label="Standings"></div>
+  <div class="yz-switch">
+    <button type="button" class="yz-switch-nav" id="yz-prev" aria-label="Previous player">&#8249;</button>
+    <div class="yz-tabs" id="yz-tabs" role="tablist" aria-label="Players"></div>
+    <button type="button" class="yz-switch-nav" id="yz-next" aria-label="Next player">&#8250;</button>
+  </div>
+  <div class="yz-grand">
+    <span>Grand Total</span>
+    <strong id="yz-grand">0</strong>
+  </div>
+  <div class="yz-ledger">
+    <section class="yz-card yz-upper" aria-labelledby="yz-upper-h">
+      <h2 class="yz-section-h yz-upper-h" id="yz-upper-h">UPPER SECTION</h2>
+      <div class="yz-bonus-meter" id="yz-bonus-meter">
+        <div class="yz-bonus-lab">
+          <span class="yz-trophy" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 5"/><path d="M16 6h3a3 3 0 0 1-3 5"/><path d="M12 13v3"/><path d="M8 20h8"/><path d="M9 16h6v4H9z"/></svg>
+          </span>
+          <span id="yz-bonus-text">Bonus +35 (0/63)</span>
+        </div>
+        <div class="yz-meter" role="progressbar" id="yz-meter" aria-valuemin="0" aria-valuemax="63" aria-valuenow="0" aria-label="Upper section progress toward 63">
+          <span class="yz-meter-fill" id="yz-meter-fill"></span>
+        </div>
+      </div>
+      <div class="yz-rows" id="yz-upper-rows"></div>
+      <div class="yz-subtotal">
+        <span>Upper Subtotal</span>
+        <strong id="yz-upper-sub">0</strong>
+      </div>
+    </section>
+    <section class="yz-card yz-lower" aria-labelledby="yz-lower-h">
+      <h2 class="yz-section-h yz-lower-h" id="yz-lower-h">LOWER SECTION</h2>
+      <div class="yz-rows" id="yz-lower-rows"></div>
+      <div class="yz-yzbonus" id="yz-yzbonus">
+        <span class="yz-star" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 16.8 7.2 18.4l.9-5.4L4.2 9.2l5.4-.8z"/></svg>
+        </span>
+        <span class="yz-yzbonus-lab">Yahtzee Bonus</span>
+        <button type="button" class="yz-step" id="yz-bonus-minus" aria-label="Remove a Yahtzee Bonus">&#8722;</button>
+        <strong id="yz-bonus-val">0</strong>
+        <button type="button" class="yz-step" id="yz-bonus-plus" aria-label="Add a Yahtzee Bonus of 100">+</button>
+      </div>
+      <div class="yz-subtotal">
+        <span>Lower Total</span>
+        <strong id="yz-lower-sub">0</strong>
+      </div>
+    </section>
+  </div>
+  <div class="yz-finish" id="yz-finish" hidden>
+    <p class="yz-finish-kicker">Card complete</p>
+    <p class="yz-finish-winner" id="yz-finish-winner"></p>
+    <button type="button" class="yz-finish-btn" id="yz-finish-btn">Finish and Save to History</button>
+  </div>
+  <p class="yz-msg" id="yz-msg" hidden></p>
+  <div class="yz-sheet" id="yz-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="yz-sheet-title">
+    <div class="yz-sheet-scrim" id="yz-sheet-scrim"></div>
+    <div class="yz-sheet-card">
+      <div class="yz-sheet-head">
+        <h2 id="yz-sheet-title">Score</h2>
+        <button type="button" class="yz-sheet-close" id="yz-sheet-close" aria-label="Close score sheet">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <p class="yz-sheet-hint" id="yz-sheet-hint"></p>
+      <div class="yz-sheet-chips" id="yz-sheet-chips"></div>
+      <button type="button" class="yz-sheet-clear" id="yz-sheet-clear">Clear this box</button>
+    </div>
+  </div>
+</div>

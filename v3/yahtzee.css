@@ -1,0 +1,647 @@
+/* Yahtzee — Bright Pop Family Tabletop. Every rule starts with body.theme-yahtzee.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-yahtzee. */
+body.theme-yahtzee {
+  --yz-cream: #fff6e8;
+  --yz-page: #fff1d6;
+  --yz-card: #fffdf8;
+  --yz-ink: #2a1a12;
+  --yz-muted: #6a4330;
+  --yz-scarlet: #e31c23;
+  --yz-scarlet-deep: #c4141c;
+  --yz-gold: #f5c518;
+  --yz-gold-soft: #ffe9a0;
+  --yz-blue: #1f6fe0;
+  --yz-line: rgba(42, 26, 18, 0.14);
+  --yz-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--yz-cream);
+  background-image: none;
+  color: var(--yz-ink);
+  font-family: var(--yz-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-yahtzee.theme-yahtzee.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-yahtzee #generic-board,
+body.theme-yahtzee #catan-board,
+body.theme-yahtzee #flip7-board,
+body.theme-yahtzee #carc-board,
+body.theme-yahtzee #nz-shell,
+body.theme-yahtzee #rk-shell,
+body.theme-yahtzee #sw-shell,
+body.theme-yahtzee #ht-shell,
+body.theme-yahtzee #oh-shell,
+body.theme-yahtzee #qw-shell,
+body.theme-yahtzee #sp-shell,
+body.theme-yahtzee #bg-shell,
+body.theme-yahtzee #ae-board,
+body.theme-yahtzee #ae-shell,
+body.theme-yahtzee #ttr-shell,
+body.theme-yahtzee #tm-shell,
+body.theme-yahtzee #eu-shell,
+body.theme-yahtzee #ws-shell,
+body.theme-yahtzee #hm-shell,
+body.theme-yahtzee #ca-shell,
+body.theme-yahtzee #az-shell,
+body.theme-yahtzee #dice-open-btn { display: none !important; }
+body.theme-yahtzee #yz-shell { display: flex; }
+body.theme-yahtzee .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-yahtzee .app-header .app-brand { display: none; }
+body.theme-yahtzee .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-yahtzee .app-header .v20-fs-btn,
+body.theme-yahtzee .app-header .v20-hmenu-btn,
+body.theme-yahtzee .app-header .v20-inbox-btn,
+body.theme-yahtzee .app-header button {
+  background: #fff8ea;
+  border: 1px solid rgba(42, 26, 18, 0.18);
+  color: #2a1a12;
+}
+body.theme-yahtzee .app-header .v20-fs-btn svg,
+body.theme-yahtzee .app-header .v20-hmenu-btn svg,
+body.theme-yahtzee .app-header button svg {
+  color: #2a1a12;
+  stroke: #2a1a12;
+}
+body.theme-yahtzee #btn-activity {
+  background: #fff8ea;
+  border-color: rgba(42, 26, 18, 0.18);
+  color: #2a1a12;
+}
+body.theme-yahtzee #btn-activity svg {
+  color: #2a1a12;
+  stroke: #2a1a12;
+}
+
+body.theme-yahtzee #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-yahtzee.theme-yahtzee #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-yahtzee #yz-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--yz-cream);
+}
+body.theme-yahtzee #yz-shell > * { flex: 0 0 auto; }
+body.theme-yahtzee #yz-shell *,
+body.theme-yahtzee #yz-shell *::before,
+body.theme-yahtzee #yz-shell *::after { box-sizing: border-box; }
+
+body.theme-yahtzee .yz-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(156px + var(--tt-sat, 0px));
+  padding: calc(52px + var(--tt-sat, 0px)) 16px 10px;
+  overflow: hidden;
+  background: #e31c23;
+}
+body.theme-yahtzee .yz-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(227, 28, 35, 0.08) 0%, rgba(227, 28, 35, 0) 48%, rgba(255, 246, 232, 0.28) 86%, #fff6e8 100%),
+    url("assets/yahtzee/yahtzee-header.webp"),
+    url("assets/yahtzee/yahtzee-header.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 42%, center 42%;
+  pointer-events: none;
+}
+body.theme-yahtzee .yz-brand {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--yz-sans);
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #ffffff;
+  -webkit-text-stroke: 1.5px #6a1014;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #4a0c10, 0 2px 0 #4a0c10, 0 3px 10px rgba(42, 8, 10, 0.72);
+}
+
+body.theme-yahtzee .yz-standings,
+body.theme-yahtzee .yz-switch,
+body.theme-yahtzee .yz-ledger,
+body.theme-yahtzee .yz-grand,
+body.theme-yahtzee .yz-finish,
+body.theme-yahtzee .yz-msg { position: relative; z-index: 1; }
+
+body.theme-yahtzee .yz-standings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 6px 16px 4px;
+  margin: 0;
+}
+body.theme-yahtzee .yz-seat {
+  min-width: 0;
+  min-height: 56px;
+  border: 1px solid rgba(245, 197, 24, 0.55);
+  border-radius: 16px;
+  background: #fff4cc;
+  color: var(--yz-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-yahtzee .yz-seat-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-yahtzee .yz-crown {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: #f5c518;
+  flex: 0 0 auto;
+}
+body.theme-yahtzee .yz-crown svg {
+  width: 16px;
+  height: 16px;
+  fill: #f5c518;
+  stroke: #b8860b;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+body.theme-yahtzee .yz-seat.is-pick .yz-crown { color: #ffe08a; }
+body.theme-yahtzee .yz-seat.is-pick .yz-crown svg { fill: #ffe08a; stroke: #fff4cc; }
+body.theme-yahtzee .yz-seat-score {
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-yahtzee .yz-seat.is-pick {
+  background: var(--yz-scarlet);
+  border-color: var(--yz-scarlet-deep);
+  color: #ffffff;
+}
+
+body.theme-yahtzee .yz-switch {
+  display: none;
+}
+body.theme-yahtzee .yz-switch-nav {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff4cc;
+  color: var(--yz-ink);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-tabs {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+}
+body.theme-yahtzee .yz-tab {
+  flex: 1 0 auto;
+  min-height: 44px;
+  min-width: 72px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff4cc;
+  color: var(--yz-ink);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 0 12px;
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-tab.is-pick {
+  background: var(--yz-scarlet);
+  color: #ffffff;
+}
+
+body.theme-yahtzee .yz-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 16px 8px;
+}
+body.theme-yahtzee .yz-card {
+  background: var(--yz-card);
+  border: 1px solid var(--yz-line);
+  border-radius: 18px;
+  padding: 10px 10px 8px;
+}
+body.theme-yahtzee .yz-section-h {
+  margin: 0 0 8px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+body.theme-yahtzee .yz-upper-h { color: var(--yz-scarlet); }
+body.theme-yahtzee .yz-lower-h { color: var(--yz-blue); }
+
+body.theme-yahtzee .yz-bonus-lab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #9a6a00;
+  font-size: 14px;
+  font-weight: 700;
+}
+body.theme-yahtzee .yz-trophy,
+body.theme-yahtzee .yz-star {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  color: #d4a017;
+}
+body.theme-yahtzee .yz-trophy svg,
+body.theme-yahtzee .yz-star svg { width: 18px; height: 18px; }
+body.theme-yahtzee .yz-meter {
+  height: 10px;
+  margin: 6px 0 10px;
+  border-radius: 999px;
+  background: #f3e2b0;
+  overflow: hidden;
+}
+body.theme-yahtzee .yz-meter-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--yz-gold);
+}
+
+body.theme-yahtzee .yz-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin: 0 0 2px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--yz-ink);
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-lower .yz-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+body.theme-yahtzee .yz-die { width: 28px; height: 28px; display: block; filter: drop-shadow(0 1px 1px rgba(42, 26, 18, 0.22)); }
+body.theme-yahtzee .yz-lab {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--yz-scarlet);
+}
+body.theme-yahtzee .yz-lower .yz-lab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--yz-blue);
+  color: #ffffff;
+  font-size: 14px;
+}
+body.theme-yahtzee .yz-row.is-yahtzee .yz-lab {
+  background: linear-gradient(90deg, #e31c23 0%, #f08a1a 58%, #f5c518 100%);
+  color: #ffffff;
+}
+body.theme-yahtzee .yz-val {
+  min-width: 36px;
+  font-size: 20px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+body.theme-yahtzee .yz-subtotal,
+body.theme-yahtzee .yz-grand {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 4px 0;
+  font-weight: 800;
+}
+body.theme-yahtzee .yz-grand {
+  width: calc(100% - 32px);
+  margin: 0 16px 8px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: #fff4cc;
+  font-size: 18px;
+}
+body.theme-yahtzee .yz-grand strong { font-size: 28px; font-variant-numeric: tabular-nums; }
+
+body.theme-yahtzee .yz-yzbonus {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 44px auto 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-top: 6px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  background: #fff4cc;
+}
+body.theme-yahtzee .yz-yzbonus-lab { font-size: 14px; font-weight: 700; color: #9a6a00; }
+body.theme-yahtzee .yz-step {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--yz-ink);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-step:disabled { opacity: 0.4; }
+
+body.theme-yahtzee .yz-finish {
+  margin: 0 16px 8px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--yz-scarlet);
+  color: #ffffff;
+}
+body.theme-yahtzee .yz-finish[hidden] { display: none; }
+body.theme-yahtzee .yz-finish-kicker { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; }
+body.theme-yahtzee .yz-finish-winner { margin: 4px 0 10px; font-size: 18px; font-weight: 800; }
+body.theme-yahtzee .yz-finish-btn {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--yz-scarlet);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+body.theme-yahtzee .yz-msg {
+  margin: 4px 16px 0;
+  font-size: 13px;
+  color: #8a2e2a;
+}
+body.theme-yahtzee .yz-msg[hidden] { display: none; }
+
+body.theme-yahtzee .yz-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+body.theme-yahtzee .yz-sheet[hidden] { display: none; }
+body.theme-yahtzee .yz-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 16, 8, 0.45);
+}
+body.theme-yahtzee .yz-sheet-card {
+  position: relative;
+  width: min(100%, 520px);
+  max-height: min(78vh, 640px);
+  overflow: auto;
+  margin: 0;
+  padding: 14px 14px calc(16px + var(--tt-sab, 0px));
+  border-radius: 18px 18px 0 0;
+  background: #fffdf8;
+  color: var(--yz-ink);
+}
+body.theme-yahtzee .yz-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+body.theme-yahtzee .yz-sheet-head h2 { margin: 0; font-size: 18px; }
+body.theme-yahtzee .yz-sheet-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff4cc;
+  color: var(--yz-ink);
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-sheet-close svg { width: 20px; height: 20px; }
+body.theme-yahtzee .yz-sheet-hint { margin: 8px 0 10px; font-size: 14px; color: var(--yz-muted); }
+body.theme-yahtzee .yz-sheet-chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+body.theme-yahtzee .yz-chip {
+  min-height: 44px;
+  border: 1px solid var(--yz-line);
+  border-radius: 12px;
+  background: #fff4cc;
+  color: var(--yz-ink);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+body.theme-yahtzee .yz-chip.is-hit { background: var(--yz-scarlet); color: #ffffff; border-color: var(--yz-scarlet-deep); }
+body.theme-yahtzee .yz-chip.is-scratch { background: #ffffff; }
+body.theme-yahtzee .yz-sheet-clear {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  border: 1px solid var(--yz-line);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--yz-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+body.theme-yahtzee #v262-ctl {
+  --v262-surf: #fffdf8;
+  --v262-fg: #2a1a12;
+  --v262-frame: #f0d7a0;
+  --v262-acc: #e31c23;
+  --v262-acc-ink: #ffffff;
+  --v262-acc-frame: #c4141c;
+  --v262-danger: #8a3a32;
+}
+body.theme-yahtzee .bottom-nav {
+  --tt-nav-bg: #fff6e8;
+  --tt-nav-fg: #2a1a12;
+  --tt-nav-line: rgba(42, 26, 18, 0.14);
+  --tt-nav-dot: #e31c23;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-yahtzee .tt-dlg-card { --tt-dlg-acc: #e31c23; --tt-dlg-acc-ink: #ffffff; }
+body.theme-yahtzee {
+  --ls-surf: #fffdf8;
+  --ls-ink: #2a1a12;
+  --ls-muted: #6a4330;
+  --ls-line: rgba(42, 26, 18, 0.18);
+  --ls-field: #fff6e8;
+  --ls-acc: #e31c23;
+  --ls-acc-ink: #ffffff;
+  --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-yahtzee #yz-shell button:focus-visible,
+body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-scarlet); outline-offset: 2px; }
+
+@media (max-width: 699px) {
+  body.theme-yahtzee .yz-grand { display: none; }
+  body.theme-yahtzee .yz-hero { min-height: calc(148px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-seat { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+  body.theme-yahtzee .yz-ledger { gap: 8px; }
+  body.theme-yahtzee .yz-card { padding: 8px 8px 6px; }
+  body.theme-yahtzee .yz-section-h { margin-bottom: 4px; }
+  body.theme-yahtzee .yz-meter { margin: 4px 0 6px; }
+  body.theme-yahtzee .yz-upper .yz-row {
+    min-height: 35px !important;
+    margin: 0;
+    padding: 0 6px;
+  }
+  body.theme-yahtzee .yz-upper .yz-die { width: 24px; height: 24px; }
+  body.theme-yahtzee .yz-upper .yz-lab { font-size: 15px; }
+  body.theme-yahtzee .yz-upper .yz-val { font-size: 18px; }
+  body.theme-yahtzee .yz-subtotal { min-height: 32px; padding-top: 2px; }
+}
+@media (min-width: 700px) {
+  body.theme-yahtzee .yz-hero { padding-left: 28px; padding-right: 28px; }
+  body.theme-yahtzee .yz-grand { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-yahtzee .yz-brand { font-size: 42px; margin-top: 8px; }
+  body.theme-yahtzee .yz-standings { gap: 12px; padding: 10px 28px 8px; }
+  body.theme-yahtzee .yz-seat { min-height: 76px; }
+  body.theme-yahtzee .yz-seat-score { font-size: 30px; }
+  body.theme-yahtzee .yz-switch { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-yahtzee .yz-ledger { padding: 0 28px 12px; }
+  body.theme-yahtzee .yz-grand,
+  body.theme-yahtzee .yz-finish { margin-left: 28px; margin-right: 28px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  body.theme-yahtzee .yz-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+  body.theme-yahtzee .yz-ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
+}
+@media (min-width: 768px) {
+  body.theme-yahtzee .yz-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+  body.theme-yahtzee .yz-hero { padding-top: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-yahtzee .yz-brand { margin-top: 10px; }
+}
+@media (min-width: 1024px) {
+  body.theme-yahtzee .yz-hero {
+    min-height: 188px;
+    height: 188px;
+  }
+  body.theme-yahtzee .yz-hero { padding-top: 58px; }
+  body.theme-yahtzee .yz-brand { margin-top: 8px; font-size: 42px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
+  body.theme-yahtzee .yz-seat { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-seat-score { font-size: 22px; }
+  body.theme-yahtzee .yz-standings,
+  body.theme-yahtzee .yz-switch,
+  body.theme-yahtzee .yz-ledger,
+  body.theme-yahtzee .yz-grand,
+  body.theme-yahtzee .yz-finish {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-yahtzee .yz-switch { display: none; }
+  body.theme-yahtzee .yz-grand { width: min(1120px, calc(100% - 64px)); }
+  body.theme-yahtzee .yz-ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    padding: 0 32px 4px;
+    width: 100%;
+  }
+  body.theme-yahtzee .yz-grand { margin-bottom: 4px; min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-card { padding: 6px 10px 4px; }
+  body.theme-yahtzee .yz-section-h { margin-bottom: 2px; }
+  body.theme-yahtzee .yz-row { margin-bottom: 0; }
+  body.theme-yahtzee .yz-subtotal { min-height: 28px; padding-top: 0; }
+  body.theme-yahtzee .yz-lower .yz-subtotal { display: none; }
+  body.theme-yahtzee .yz-yzbonus { min-height: 44px; margin-top: 2px; }
+  body.theme-yahtzee .yz-subtotal { min-height: 36px; }
+  body.theme-yahtzee #yz-shell { padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-yahtzee .yz-seat,
+  body.theme-yahtzee .yz-tab,
+  body.theme-yahtzee .yz-row,
+  body.theme-yahtzee .yz-chip { transition: none; }
+}

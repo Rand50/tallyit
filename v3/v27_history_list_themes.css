@@ -21,6 +21,7 @@
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 
 /* Footer sits on --v26-bar (dark in every theme). --v27-dice / --v27-del / --v27-link
    are chosen per theme to stay at least 4.5:1 on that bar, without one shared grey.
@@ -45,3 +46,4 @@ body.theme-wingspan .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; -
 body.theme-harmonies .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 body.theme-cascadia .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 body.theme-azul .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #f2c66d; }
+body.theme-yahtzee .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #ffe08a; }
