@@ -246,6 +246,8 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   assert.match(css, /var\(--tt-sat, 0px\)/);
   assert.ok(!/--tt-sat-c/.test(css), 'Cascadia header must not use --tt-sat-c');
   assert.match(css, /cascadia-panorama\.jpg/);
+  assert.match(css, /\.ca-panorama \{[\s\S]*?top:\s*0;/);
+  assert.ok(!/\.ca-panorama \{[\s\S]*?top:\s*var\(--tt-sat/.test(css), 'Cascadia panorama must bleed to y=0, not start below the safe area');
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /CascadiaEngineSync/);
   assert.match(ui, /preventScroll:\s*true/);
@@ -255,8 +257,8 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="ca-shell"|__CA_MARKUP__/);
   assert.match(read('sw.js'), /cascadia\.svg|cascadia-box-art/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v68-cascadia-2026-12-21'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v68-cascadia-2026-12-21'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v70-pwa-headers-2026-12-21'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v70-pwa-headers-2026-12-21'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
