@@ -72,10 +72,12 @@ async function fillCard(P, playerIndex) {
         ok: !!(im && im.complete && im.naturalWidth > 0),
         src: im && im.getAttribute('src'),
         fit: im && getComputedStyle(im).objectFit,
+        pos: im && getComputedStyle(im).objectPosition,
         overlay: c && c.querySelector('.overlay') && c.querySelector('.overlay').textContent.trim()
       };
     });
     check('Play tile loads official Yahtzee box art', tile.ok && /yahtzee\.(webp|jpg)/.test(tile.src || '') && tile.overlay === 'Yahtzee', tile);
+    check('Play tile keeps the Yahtzee logo in frame', /top|0%/.test(tile.pos || '') || tile.pos === '50% 0%', tile);
     await P.evaluate(() => { const c = document.querySelector('#game-grid .game-card[data-game="yahtzee"]'); if (c) c.scrollIntoView({ block: 'center' }); });
     await L.sleep(200);
     await P.screenshot({ path: path.join(OUT, 'play-tile.png'), fullPage: false });
@@ -132,6 +134,29 @@ async function fillCard(P, playerIndex) {
     check(vp.n + ' opens Yahtzee tracker', started.view === 'view-active' && /theme-yahtzee/.test(started.body) && started.type === 'yahtzee' && started.players === 2, started);
     check(vp.n + ' header art starts at y=0', started.heroTop <= 1, started);
     check(vp.n + ' no sideways overflow', await P.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+    const chrome = await P.evaluate(() => {
+      const brand = document.querySelector('.yz-brand').getBoundingClientRect();
+      const hero = document.querySelector('.yz-hero').getBoundingClientRect();
+      const sw = document.querySelector('.yz-switch');
+      const six = document.querySelector('.yz-row[data-key="sixes"]');
+      const lower = document.querySelector('.yz-lower');
+      const crown = document.querySelector('.yz-seat.is-lead .yz-crown');
+      const die = document.querySelector('.yz-die');
+      return {
+        brandCenter: Math.abs((brand.left + brand.right) / 2 - innerWidth / 2) < 18,
+        brandTop: brand.top,
+        heroBottom: hero.bottom,
+        switchHidden: !sw || getComputedStyle(sw).display === 'none',
+        sixTop: six ? six.getBoundingClientRect().top : 9999,
+        sixBottom: six ? six.getBoundingClientRect().bottom : 9999,
+        lowerTop: lower ? lower.getBoundingClientRect().top : 9999,
+        crown: !!crown,
+        dieW: die ? die.getBoundingClientRect().width : 0
+      };
+    });
+    check(vp.n + ' TallyIt is centered in the sunburst', chrome.brandCenter && chrome.brandTop >= 44, chrome);
+    check(vp.n + ' player switcher row is gone', chrome.switchHidden, chrome);
+    check(vp.n + ' upper dice icons are present', chrome.dieW >= 22, chrome);
 
     await scoreCat(P, 'fours', 12);
     await scoreCat(P, 'fullHouse', 25);
@@ -140,6 +165,24 @@ async function fillCard(P, playerIndex) {
       return { fours: g.yz.players[0].scores.fours, fh: g.yz.players[0].scores.fullHouse, total: g.yz.players[0].score };
     });
     check(vp.n + ' one-tap scores Fours and Full House', scored.fours === 12 && scored.fh === 25 && scored.total === 37, scored);
+    const after = await P.evaluate(() => ({
+      crown: !!document.querySelector('.yz-seat.is-lead .yz-crown'),
+      yahtzeeBg: getComputedStyle(document.querySelector('.yz-row.is-yahtzee .yz-lab')).backgroundImage
+    }));
+    check(vp.n + ' leader crown shows when one player is ahead', after.crown, after);
+    check(vp.n + ' YAHTZEE pill uses a crimson-to-gold gradient', /gradient/.test(after.yahtzeeBg || ''), after);
+    if (vp.n === 'pwa' || vp.n === 'safari') {
+      const fold = await P.evaluate(() => {
+        const six = document.querySelector('.yz-row[data-key="sixes"]').getBoundingClientRect();
+        const sub = document.getElementById('yz-upper-sub').getBoundingClientRect();
+        const lower = document.querySelector('.yz-lower').getBoundingClientRect();
+        const dock = document.getElementById('v262-ctl').getBoundingClientRect();
+        const timer = document.getElementById('tt-gt');
+        const limit = Math.min(dock.top, timer ? timer.getBoundingClientRect().top : dock.top);
+        return { sixBottom: six.bottom, subBottom: sub.bottom, lowerTop: lower.top, limit };
+      });
+      check(vp.n + ' 6s, Upper Subtotal, and Lower Section start sit above the fold', fold.sixBottom <= fold.limit - 2 && fold.subBottom <= fold.limit - 2 && fold.lowerTop < fold.limit, fold);
+    }
 
     if (vp.n === 'pwa') {
       check('PWA --tt-sat is 62px', Math.round(started.sat) === 62, started);

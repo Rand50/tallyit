@@ -13160,8 +13160,8 @@ body.theme-yahtzee .yz-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(148px + var(--tt-sat, 0px));
-  padding: calc(8px + var(--tt-sat, 0px)) 16px 8px;
+  min-height: calc(156px + var(--tt-sat, 0px));
+  padding: calc(52px + var(--tt-sat, 0px)) 16px 10px;
   overflow: hidden;
   background: #e31c23;
 }
@@ -13183,15 +13183,17 @@ body.theme-yahtzee .yz-panorama {
 body.theme-yahtzee .yz-brand {
   position: relative;
   z-index: 1;
-  margin: 12px 0 0;
-  text-align: left;
+  margin: 0;
+  text-align: center;
   font-family: var(--yz-sans);
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
   color: #ffffff;
-  text-shadow: 0 1px 0 rgba(42, 16, 8, 0.55), 0 2px 10px rgba(42, 16, 8, 0.45);
+  -webkit-text-stroke: 1.5px #6a1014;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #4a0c10, 0 2px 0 #4a0c10, 0 3px 10px rgba(42, 8, 10, 0.72);
 }
 
 body.theme-yahtzee .yz-standings,
@@ -13226,6 +13228,10 @@ body.theme-yahtzee .yz-seat {
   touch-action: manipulation;
 }
 body.theme-yahtzee .yz-seat-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   font-size: 14px;
   font-weight: 700;
   max-width: 100%;
@@ -13233,6 +13239,23 @@ body.theme-yahtzee .yz-seat-name {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+body.theme-yahtzee .yz-crown {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: #f5c518;
+  flex: 0 0 auto;
+}
+body.theme-yahtzee .yz-crown svg {
+  width: 16px;
+  height: 16px;
+  fill: #f5c518;
+  stroke: #b8860b;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+body.theme-yahtzee .yz-seat.is-pick .yz-crown { color: #ffe08a; }
+body.theme-yahtzee .yz-seat.is-pick .yz-crown svg { fill: #ffe08a; stroke: #fff4cc; }
 body.theme-yahtzee .yz-seat-score {
   font-size: 24px;
   font-weight: 800;
@@ -13246,11 +13269,7 @@ body.theme-yahtzee .yz-seat.is-pick {
 }
 
 body.theme-yahtzee .yz-switch {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: calc(100% - 32px);
-  margin: 0 16px 8px;
+  display: none;
 }
 body.theme-yahtzee .yz-switch-nav {
   width: 44px;
@@ -13360,7 +13379,7 @@ body.theme-yahtzee .yz-row {
 body.theme-yahtzee .yz-lower .yz-row {
   grid-template-columns: minmax(0, 1fr) auto;
 }
-body.theme-yahtzee .yz-die { width: 24px; height: 24px; color: #8a2a22; }
+body.theme-yahtzee .yz-die { width: 28px; height: 28px; display: block; filter: drop-shadow(0 1px 1px rgba(42, 26, 18, 0.22)); }
 body.theme-yahtzee .yz-lab {
   font-size: 16px;
   font-weight: 700;
@@ -13377,7 +13396,8 @@ body.theme-yahtzee .yz-lower .yz-lab {
   font-size: 14px;
 }
 body.theme-yahtzee .yz-row.is-yahtzee .yz-lab {
-  background: var(--yz-scarlet);
+  background: linear-gradient(90deg, #e31c23 0%, #f08a1a 58%, #f5c518 100%);
+  color: #ffffff;
 }
 body.theme-yahtzee .yz-val {
   min-width: 36px;
@@ -13564,11 +13584,27 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
 
 @media (max-width: 699px) {
   body.theme-yahtzee .yz-grand { display: none; }
+  body.theme-yahtzee .yz-hero { min-height: calc(148px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-seat { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+  body.theme-yahtzee .yz-ledger { gap: 8px; }
+  body.theme-yahtzee .yz-card { padding: 8px 8px 6px; }
+  body.theme-yahtzee .yz-section-h { margin-bottom: 4px; }
+  body.theme-yahtzee .yz-meter { margin: 4px 0 6px; }
+  body.theme-yahtzee .yz-upper .yz-row {
+    min-height: 35px !important;
+    margin: 0;
+    padding: 0 6px;
+  }
+  body.theme-yahtzee .yz-upper .yz-die { width: 24px; height: 24px; }
+  body.theme-yahtzee .yz-upper .yz-lab { font-size: 15px; }
+  body.theme-yahtzee .yz-upper .yz-val { font-size: 18px; }
+  body.theme-yahtzee .yz-subtotal { min-height: 32px; padding-top: 2px; }
 }
 @media (min-width: 700px) {
   body.theme-yahtzee .yz-hero { padding-left: 28px; padding-right: 28px; }
   body.theme-yahtzee .yz-grand { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
-  body.theme-yahtzee .yz-brand { font-size: 42px; }
+  body.theme-yahtzee .yz-brand { font-size: 42px; margin-top: 8px; }
   body.theme-yahtzee .yz-standings { gap: 12px; padding: 10px 28px 8px; }
   body.theme-yahtzee .yz-seat { min-height: 76px; }
   body.theme-yahtzee .yz-seat-score { font-size: 30px; }
@@ -13593,14 +13629,16 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     min-height: calc(188px + var(--tt-sat, 0px));
     height: calc(188px + var(--tt-sat, 0px));
   }
-  body.theme-yahtzee .yz-brand { margin-top: 28px; }
+  body.theme-yahtzee .yz-hero { padding-top: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-yahtzee .yz-brand { margin-top: 10px; }
 }
 @media (min-width: 1024px) {
   body.theme-yahtzee .yz-hero {
     min-height: 188px;
     height: 188px;
   }
-  body.theme-yahtzee .yz-brand { margin-top: 28px; font-size: 42px; }
+  body.theme-yahtzee .yz-hero { padding-top: 58px; }
+  body.theme-yahtzee .yz-brand { margin-top: 8px; font-size: 42px; }
   body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
   body.theme-yahtzee .yz-seat { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
   body.theme-yahtzee .yz-seat-score { font-size: 22px; }
@@ -18884,6 +18922,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 }
 .v27-hl-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .v27-hl-art { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 11px; object-fit: cover; background: var(--v27-cs2); display: block; }
+.v27-hl-card[data-game="yahtzee"] .v27-hl-art { object-fit: cover; object-position: center top; }
 .v27-hl-art-ph { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: var(--v27-cm); }
 .v27-hl-nm { flex: 1 1 auto; min-width: 0; }
 .v27-hl-gn { font: 800 1.08rem/1.2 var(--v27-ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -19364,6 +19403,8 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 }
 #v21-sticky-cta .v21-cta-meta { white-space: normal !important; overflow: visible !important; text-overflow: unset !important; overflow-wrap: break-word; }
 #v21-setup-header .tt-head-art { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; display: block; }
+#setup-screen.setup-theme-yahtzee .tt-head-art,
+#setup-screen.setup-theme-yahtzee #v21-setup-header .tt-head-art { object-fit: cover; object-position: center top; }
 #v21-setup-header .tt-head-art[hidden] { display: none; }
 #v21-setup-header .v21-setup-game-wrap { flex: 1 1 auto; min-width: 0; }
 .soc-setup-link { min-height: 44px !important; padding: 0 4px !important; display: inline-flex !important; align-items: center; }
@@ -19405,7 +19446,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
     max-width: 100%;
   }
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
-  #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; background: transparent; }
+  #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; object-position: center top; background: transparent; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
@@ -39267,30 +39308,44 @@ window.SocialUI = (function () {
 
   function dieSvg(face) {
     var pips = {
-      1: [[12, 12]],
-      2: [[7, 7], [17, 17]],
-      3: [[7, 7], [12, 12], [17, 17]],
-      4: [[7, 7], [17, 7], [7, 17], [17, 17]],
-      5: [[7, 7], [17, 7], [12, 12], [7, 17], [17, 17]],
-      6: [[7, 7], [17, 7], [7, 12], [17, 12], [7, 17], [17, 17]]
+      1: [[16, 15.2]],
+      2: [[10.4, 9.6], [21.6, 20.8]],
+      3: [[10.4, 9.6], [16, 15.2], [21.6, 20.8]],
+      4: [[10.4, 9.6], [21.6, 9.6], [10.4, 20.8], [21.6, 20.8]],
+      5: [[10.4, 9.6], [21.6, 9.6], [16, 15.2], [10.4, 20.8], [21.6, 20.8]],
+      6: [[10.4, 9.4], [21.6, 9.4], [10.4, 15.2], [21.6, 15.2], [10.4, 21], [21.6, 21]]
     };
     var dots = (pips[face] || []).map(function (pt) {
-      return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="1.7" fill="currentColor"/>';
+      return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="1.85" fill="#e31c23"/>';
     }).join('');
-    return '<svg class="yz-die" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2" fill="#fff" stroke="currentColor" stroke-width="1.75"/>' + dots + '</svg>';
+    return '<svg class="yz-die" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<ellipse cx="16.4" cy="28.4" rx="9.6" ry="2.1" fill="rgba(42,26,18,0.2)"/>' +
+      '<path d="M8.2 9.2 L23.4 6.6 L27 10.4 L27 23.6 L23.2 26.8 L8.6 26.8 L5.4 23.2 L5.4 12 Z" fill="#cfc6b8"/>' +
+      '<rect x="5" y="4.6" width="21.2" height="21.2" rx="4.4" fill="#fffdf8" stroke="#efe6d8" stroke-width="0.8"/>' +
+      '<path d="M8.2 7.2 H22.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M7.4 8.4 V22.8" stroke="#f3eee6" stroke-width="1.2" stroke-linecap="round"/>' +
+      dots + '</svg>';
   }
+
+  var CROWN = '<span class="yz-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16.5 6.2 8.8 12 13l5.8-4.2L20 16.5z"/><path d="M5 18.5h14"/></svg></span>';
 
   function renderStandings(s, A) {
     var box = $('yz-standings'); if (!box) return;
     box.textContent = '';
+    var ranked = A.standings(s);
+    var lead = ranked.length ? ranked[0].score : 0;
+    var leaders = {};
+    ranked.forEach(function (r) { if (lead > 0 && r.score === lead) leaders[r.index] = true; });
     s.players.forEach(function (p, i) {
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'yz-seat' + (selected === i ? ' is-pick' : '');
+      btn.className = 'yz-seat' + (selected === i ? ' is-pick' : '') + (leaders[i] ? ' is-lead' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
       btn.dataset.seat = String(i);
-      var name = doc.createElement('span'); name.className = 'yz-seat-name'; name.textContent = p.name;
+      var name = doc.createElement('span'); name.className = 'yz-seat-name';
+      if (leaders[i]) name.insertAdjacentHTML('beforeend', CROWN);
+      name.appendChild(doc.createTextNode(p.name));
       var score = doc.createElement('span'); score.className = 'yz-seat-score'; score.textContent = String(A.playerTotal(s, i));
       btn.appendChild(name);
       btn.appendChild(score);
@@ -39326,7 +39381,7 @@ window.SocialUI = (function () {
       var val = p && p.scores ? p.scores[cat.key] : null;
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'yz-row' + (val !== null && val !== undefined ? ' is-scored' : '') + (cat.key === 'yahtzee' ? ' is-yahtzee' : '') + (cat.kind === 'fixed' ? ' is-fixed' : '');
+      btn.className = 'yz-row' + (val !== null && val !== undefined ? ' is-scored' : '') + (cat.key === 'yahtzee' ? ' is-yahtzee' : '') + (cat.kind === 'fixed' ? ' is-fixed' : '') + (cat.kind === 'upper' ? ' tt-44-exempt' : '');
       btn.dataset.key = cat.key;
       btn.setAttribute('aria-label', cat.label + (val === null || val === undefined ? ', not scored' : ', ' + val));
       if (cat.kind === 'upper') {
@@ -42599,7 +42654,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Standard'], target: () => null, detailedLabel: 'Wildlife' },
     { id: 'azul', name: 'Azul', img: 'assets/games/azul.svg', art: 'assets/games/azul.svg', icon: 'AZ', minPlayers: 2, maxPlayers: 4, defaultPlayers: 3,
       versions: ['Standard'], target: () => null, detailedLabel: 'Tiles' },
-    { id: 'yahtzee', name: 'Yahtzee', img: 'assets/games/yahtzee.webp', art: 'assets/games/yahtzee.webp', icon: 'YZ', minPlayers: 1, maxPlayers: 8, defaultPlayers: 2,
+    { id: 'yahtzee', name: 'Yahtzee', img: 'assets/games/yahtzee.webp', art: 'assets/games/yahtzee.webp', icon: 'YZ', minPlayers: 1, maxPlayers: 8, defaultPlayers: 2, artPos: 'center top',
       versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }

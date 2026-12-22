@@ -46,30 +46,44 @@
 
   function dieSvg(face) {
     var pips = {
-      1: [[12, 12]],
-      2: [[7, 7], [17, 17]],
-      3: [[7, 7], [12, 12], [17, 17]],
-      4: [[7, 7], [17, 7], [7, 17], [17, 17]],
-      5: [[7, 7], [17, 7], [12, 12], [7, 17], [17, 17]],
-      6: [[7, 7], [17, 7], [7, 12], [17, 12], [7, 17], [17, 17]]
+      1: [[16, 15.2]],
+      2: [[10.4, 9.6], [21.6, 20.8]],
+      3: [[10.4, 9.6], [16, 15.2], [21.6, 20.8]],
+      4: [[10.4, 9.6], [21.6, 9.6], [10.4, 20.8], [21.6, 20.8]],
+      5: [[10.4, 9.6], [21.6, 9.6], [16, 15.2], [10.4, 20.8], [21.6, 20.8]],
+      6: [[10.4, 9.4], [21.6, 9.4], [10.4, 15.2], [21.6, 15.2], [10.4, 21], [21.6, 21]]
     };
     var dots = (pips[face] || []).map(function (pt) {
-      return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="1.7" fill="currentColor"/>';
+      return '<circle cx="' + pt[0] + '" cy="' + pt[1] + '" r="1.85" fill="#e31c23"/>';
     }).join('');
-    return '<svg class="yz-die" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2" fill="#fff" stroke="currentColor" stroke-width="1.75"/>' + dots + '</svg>';
+    return '<svg class="yz-die" viewBox="0 0 32 32" aria-hidden="true">' +
+      '<ellipse cx="16.4" cy="28.4" rx="9.6" ry="2.1" fill="rgba(42,26,18,0.2)"/>' +
+      '<path d="M8.2 9.2 L23.4 6.6 L27 10.4 L27 23.6 L23.2 26.8 L8.6 26.8 L5.4 23.2 L5.4 12 Z" fill="#cfc6b8"/>' +
+      '<rect x="5" y="4.6" width="21.2" height="21.2" rx="4.4" fill="#fffdf8" stroke="#efe6d8" stroke-width="0.8"/>' +
+      '<path d="M8.2 7.2 H22.6" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<path d="M7.4 8.4 V22.8" stroke="#f3eee6" stroke-width="1.2" stroke-linecap="round"/>' +
+      dots + '</svg>';
   }
+
+  var CROWN = '<span class="yz-crown" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 16.5 6.2 8.8 12 13l5.8-4.2L20 16.5z"/><path d="M5 18.5h14"/></svg></span>';
 
   function renderStandings(s, A) {
     var box = $('yz-standings'); if (!box) return;
     box.textContent = '';
+    var ranked = A.standings(s);
+    var lead = ranked.length ? ranked[0].score : 0;
+    var leaders = {};
+    ranked.forEach(function (r) { if (lead > 0 && r.score === lead) leaders[r.index] = true; });
     s.players.forEach(function (p, i) {
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'yz-seat' + (selected === i ? ' is-pick' : '');
+      btn.className = 'yz-seat' + (selected === i ? ' is-pick' : '') + (leaders[i] ? ' is-lead' : '');
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
       btn.dataset.seat = String(i);
-      var name = doc.createElement('span'); name.className = 'yz-seat-name'; name.textContent = p.name;
+      var name = doc.createElement('span'); name.className = 'yz-seat-name';
+      if (leaders[i]) name.insertAdjacentHTML('beforeend', CROWN);
+      name.appendChild(doc.createTextNode(p.name));
       var score = doc.createElement('span'); score.className = 'yz-seat-score'; score.textContent = String(A.playerTotal(s, i));
       btn.appendChild(name);
       btn.appendChild(score);
@@ -105,7 +119,7 @@
       var val = p && p.scores ? p.scores[cat.key] : null;
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'yz-row' + (val !== null && val !== undefined ? ' is-scored' : '') + (cat.key === 'yahtzee' ? ' is-yahtzee' : '') + (cat.kind === 'fixed' ? ' is-fixed' : '');
+      btn.className = 'yz-row' + (val !== null && val !== undefined ? ' is-scored' : '') + (cat.key === 'yahtzee' ? ' is-yahtzee' : '') + (cat.kind === 'fixed' ? ' is-fixed' : '') + (cat.kind === 'upper' ? ' tt-44-exempt' : '');
       btn.dataset.key = cat.key;
       btn.setAttribute('aria-label', cat.label + (val === null || val === undefined ? ', not scored' : ', ' + val));
       if (cat.kind === 'upper') {

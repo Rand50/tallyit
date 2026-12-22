@@ -52,7 +52,7 @@
       versions: ['Standard'], target: () => null, detailedLabel: 'Wildlife' },
     { id: 'azul', name: 'Azul', img: 'assets/games/azul.svg', art: 'assets/games/azul.svg', icon: 'AZ', minPlayers: 2, maxPlayers: 4, defaultPlayers: 3,
       versions: ['Standard'], target: () => null, detailedLabel: 'Tiles' },
-    { id: 'yahtzee', name: 'Yahtzee', img: 'assets/games/yahtzee.webp', art: 'assets/games/yahtzee.webp', icon: 'YZ', minPlayers: 1, maxPlayers: 8, defaultPlayers: 2,
+    { id: 'yahtzee', name: 'Yahtzee', img: 'assets/games/yahtzee.webp', art: 'assets/games/yahtzee.webp', icon: 'YZ', minPlayers: 1, maxPlayers: 8, defaultPlayers: 2, artPos: 'center top',
       versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }

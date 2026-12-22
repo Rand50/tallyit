@@ -85,6 +85,7 @@
 }
 .v27-hl-hd { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .v27-hl-art { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 11px; object-fit: cover; background: var(--v27-cs2); display: block; }
+.v27-hl-card[data-game="yahtzee"] .v27-hl-art { object-fit: cover; object-position: center top; }
 .v27-hl-art-ph { display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.2rem; color: var(--v27-cm); }
 .v27-hl-nm { flex: 1 1 auto; min-width: 0; }
 .v27-hl-gn { font: 800 1.08rem/1.2 var(--v27-ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

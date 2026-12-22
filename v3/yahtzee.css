@@ -129,8 +129,8 @@ body.theme-yahtzee .yz-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(148px + var(--tt-sat, 0px));
-  padding: calc(8px + var(--tt-sat, 0px)) 16px 8px;
+  min-height: calc(156px + var(--tt-sat, 0px));
+  padding: calc(52px + var(--tt-sat, 0px)) 16px 10px;
   overflow: hidden;
   background: #e31c23;
 }
@@ -152,15 +152,17 @@ body.theme-yahtzee .yz-panorama {
 body.theme-yahtzee .yz-brand {
   position: relative;
   z-index: 1;
-  margin: 12px 0 0;
-  text-align: left;
+  margin: 0;
+  text-align: center;
   font-family: var(--yz-sans);
   font-size: 34px;
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
   color: #ffffff;
-  text-shadow: 0 1px 0 rgba(42, 16, 8, 0.55), 0 2px 10px rgba(42, 16, 8, 0.45);
+  -webkit-text-stroke: 1.5px #6a1014;
+  paint-order: stroke fill;
+  text-shadow: 0 1px 0 #4a0c10, 0 2px 0 #4a0c10, 0 3px 10px rgba(42, 8, 10, 0.72);
 }
 
 body.theme-yahtzee .yz-standings,
@@ -195,6 +197,10 @@ body.theme-yahtzee .yz-seat {
   touch-action: manipulation;
 }
 body.theme-yahtzee .yz-seat-name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   font-size: 14px;
   font-weight: 700;
   max-width: 100%;
@@ -202,6 +208,23 @@ body.theme-yahtzee .yz-seat-name {
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+body.theme-yahtzee .yz-crown {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  color: #f5c518;
+  flex: 0 0 auto;
+}
+body.theme-yahtzee .yz-crown svg {
+  width: 16px;
+  height: 16px;
+  fill: #f5c518;
+  stroke: #b8860b;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
+body.theme-yahtzee .yz-seat.is-pick .yz-crown { color: #ffe08a; }
+body.theme-yahtzee .yz-seat.is-pick .yz-crown svg { fill: #ffe08a; stroke: #fff4cc; }
 body.theme-yahtzee .yz-seat-score {
   font-size: 24px;
   font-weight: 800;
@@ -215,11 +238,7 @@ body.theme-yahtzee .yz-seat.is-pick {
 }
 
 body.theme-yahtzee .yz-switch {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: calc(100% - 32px);
-  margin: 0 16px 8px;
+  display: none;
 }
 body.theme-yahtzee .yz-switch-nav {
   width: 44px;
@@ -329,7 +348,7 @@ body.theme-yahtzee .yz-row {
 body.theme-yahtzee .yz-lower .yz-row {
   grid-template-columns: minmax(0, 1fr) auto;
 }
-body.theme-yahtzee .yz-die { width: 24px; height: 24px; color: #8a2a22; }
+body.theme-yahtzee .yz-die { width: 28px; height: 28px; display: block; filter: drop-shadow(0 1px 1px rgba(42, 26, 18, 0.22)); }
 body.theme-yahtzee .yz-lab {
   font-size: 16px;
   font-weight: 700;
@@ -346,7 +365,8 @@ body.theme-yahtzee .yz-lower .yz-lab {
   font-size: 14px;
 }
 body.theme-yahtzee .yz-row.is-yahtzee .yz-lab {
-  background: var(--yz-scarlet);
+  background: linear-gradient(90deg, #e31c23 0%, #f08a1a 58%, #f5c518 100%);
+  color: #ffffff;
 }
 body.theme-yahtzee .yz-val {
   min-width: 36px;
@@ -533,11 +553,27 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
 
 @media (max-width: 699px) {
   body.theme-yahtzee .yz-grand { display: none; }
+  body.theme-yahtzee .yz-hero { min-height: calc(148px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-seat { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
+  body.theme-yahtzee .yz-ledger { gap: 8px; }
+  body.theme-yahtzee .yz-card { padding: 8px 8px 6px; }
+  body.theme-yahtzee .yz-section-h { margin-bottom: 4px; }
+  body.theme-yahtzee .yz-meter { margin: 4px 0 6px; }
+  body.theme-yahtzee .yz-upper .yz-row {
+    min-height: 35px !important;
+    margin: 0;
+    padding: 0 6px;
+  }
+  body.theme-yahtzee .yz-upper .yz-die { width: 24px; height: 24px; }
+  body.theme-yahtzee .yz-upper .yz-lab { font-size: 15px; }
+  body.theme-yahtzee .yz-upper .yz-val { font-size: 18px; }
+  body.theme-yahtzee .yz-subtotal { min-height: 32px; padding-top: 2px; }
 }
 @media (min-width: 700px) {
   body.theme-yahtzee .yz-hero { padding-left: 28px; padding-right: 28px; }
   body.theme-yahtzee .yz-grand { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
-  body.theme-yahtzee .yz-brand { font-size: 42px; }
+  body.theme-yahtzee .yz-brand { font-size: 42px; margin-top: 8px; }
   body.theme-yahtzee .yz-standings { gap: 12px; padding: 10px 28px 8px; }
   body.theme-yahtzee .yz-seat { min-height: 76px; }
   body.theme-yahtzee .yz-seat-score { font-size: 30px; }
@@ -562,14 +598,16 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     min-height: calc(188px + var(--tt-sat, 0px));
     height: calc(188px + var(--tt-sat, 0px));
   }
-  body.theme-yahtzee .yz-brand { margin-top: 28px; }
+  body.theme-yahtzee .yz-hero { padding-top: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-yahtzee .yz-brand { margin-top: 10px; }
 }
 @media (min-width: 1024px) {
   body.theme-yahtzee .yz-hero {
     min-height: 188px;
     height: 188px;
   }
-  body.theme-yahtzee .yz-brand { margin-top: 28px; font-size: 42px; }
+  body.theme-yahtzee .yz-hero { padding-top: 58px; }
+  body.theme-yahtzee .yz-brand { margin-top: 8px; font-size: 42px; }
   body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
   body.theme-yahtzee .yz-seat { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
   body.theme-yahtzee .yz-seat-score { font-size: 22px; }
