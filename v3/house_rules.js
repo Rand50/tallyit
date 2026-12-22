@@ -103,6 +103,7 @@
       harmonies: 'harmonies',
       cascadia: 'cascadia',
       azul: 'azul',
+      yahtzee: 'yahtzee',
       liarsdice: 'liarsdice',
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
@@ -457,6 +458,15 @@
         defaultValue: true,
         hint: 'Official Azul never lets a running score drop below 0 after a round.',
         diff: (v) => v ? 'Scores stay at 0 or higher after each round.' : 'Scores stay at 0 or higher after each round.'
+      }
+    ],
+
+    yahtzee: [
+      {
+        key: 'upperBonus', label: 'Upper Bonus +35', type: 'boolean',
+        defaultValue: true,
+        hint: 'Official Yahtzee awards +35 when the Upper Section totals 63 or more.',
+        diff: (v) => v ? 'Upper Bonus +35 is scored at 63.' : 'Upper Bonus +35 is scored at 63.'
       }
     ],
 
