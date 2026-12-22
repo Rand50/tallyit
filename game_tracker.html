@@ -13162,7 +13162,7 @@ body.theme-liars-dice .liars-dice-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(36vw + var(--tt-sat, 0px) + 24px);
+  min-height: calc(32vw + var(--tt-sat, 0px) + 20px);
   padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
   overflow: hidden;
   background: #1a120c;
@@ -13248,7 +13248,7 @@ body.theme-liars-dice .liars-dice-bar-text {
   text-align: center;
 }
 body.theme-liars-dice .liars-dice-standing {
-  margin: 0 16px 8px;
+  margin: 0 16px 6px;
   font-size: 13px;
   font-weight: 600;
   color: var(--ld-muted);
@@ -13257,18 +13257,20 @@ body.theme-liars-dice .liars-dice-standing {
 body.theme-liars-dice .liars-dice-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 6px;
   width: 100%;
-  padding: 0 12px 6px;
+  padding: 0 12px 4px;
 }
 body.theme-liars-dice .liars-dice-card {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-areas: "who mid acts";
-  gap: 6px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "who acts"
+    "mid acts";
+  gap: 2px 8px;
   align-items: center;
   min-width: 0;
-  padding: 8px 8px 8px 10px;
+  padding: 6px 8px 6px 10px;
   border-radius: 16px;
   background: var(--ld-parchment);
   border: 1px solid rgba(201, 153, 69, 0.42);
@@ -13317,7 +13319,7 @@ body.theme-liars-dice .liars-dice-name {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--ld-serif);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.15;
   color: var(--ld-navy);
@@ -13349,15 +13351,15 @@ body.theme-liars-dice .liars-dice-dice {
 }
 body.theme-liars-dice .liars-dice-die-slot {
   display: block;
-  width: 22px;
-  height: 24px;
+  width: 26px;
+  height: 28px;
   flex: 0 0 auto;
   opacity: 0.22;
 }
 body.theme-liars-dice .liars-dice-die-slot.is-on { opacity: 1; }
 body.theme-liars-dice .liars-dice-die {
-  width: 22px;
-  height: 24px;
+  width: 26px;
+  height: 28px;
   display: block;
 }
 body.theme-liars-dice .liars-dice-count {

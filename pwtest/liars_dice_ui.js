@@ -121,17 +121,23 @@ async function openGame(P) {
     const clear = await P.evaluate(() => {
       const brand = document.querySelector('.liars-dice-brand').getBoundingClientRect();
       const btn = document.querySelector('.v20-fs-btn, .v20-hmenu-btn').getBoundingClientRect();
-      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="0"] .liars-dice-die-slot')];
+      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="1"] .liars-dice-die-slot')];
       const tops = dice.map((d) => Math.round(d.getBoundingClientRect().top));
+      const lastDie = dice[dice.length - 1] && dice[dice.length - 1].getBoundingClientRect();
+      const count = document.querySelector('.liars-dice-card[data-seat="1"] .liars-dice-count').getBoundingClientRect();
+      const name = document.querySelector('.liars-dice-card[data-seat="1"] .liars-dice-name').getBoundingClientRect();
       return {
         brandTop: brand.top,
         btnBottom: btn.bottom,
         wrap: getComputedStyle(document.querySelector('.liars-dice-dice')).flexWrap,
-        sameRow: tops.length > 0 && tops.every((t) => Math.abs(t - tops[0]) <= 1)
+        sameRow: tops.length > 0 && tops.every((t) => Math.abs(t - tops[0]) <= 1),
+        stacked: name.bottom <= (dice[0] ? dice[0].getBoundingClientRect().top + 1 : 0),
+        noOverlap: lastDie && lastDie.right <= count.left - 1
       };
     });
     check('PWA TallyIt sits below the utility buttons', clear.brandTop >= clear.btnBottom + 6, clear);
     check('PWA dice stay on one horizontal row', clear.wrap === 'nowrap' && clear.sameRow, clear);
+    check('PWA Audrey dice sit below the name and clear the count', clear.stacked && clear.noOverlap, clear);
     check('Live bar shows 20 dice and round 1', /20 DICE ON TABLE/.test(started.bar || '') && /ROUND 1/.test(started.bar || ''), started);
     check('PWA tracker has no sideways scroll', await overflow());
     await P.screenshot({ path: `${OUT}/iphone-pwa.png`, fullPage: false });
@@ -201,12 +207,23 @@ async function openGame(P) {
     const safariClear = await P.evaluate(() => {
       const brand = document.querySelector('.liars-dice-brand').getBoundingClientRect();
       const btn = document.querySelector('.v20-fs-btn, .v20-hmenu-btn').getBoundingClientRect();
-      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="0"] .liars-dice-die-slot')];
+      const dice = [...document.querySelectorAll('.liars-dice-card[data-seat="1"] .liars-dice-die-slot')];
       const tops = dice.map((d) => Math.round(d.getBoundingClientRect().top));
-      return { brandTop: brand.top, btnBottom: btn.bottom, wrap: getComputedStyle(document.querySelector('.liars-dice-dice')).flexWrap, sameRow: tops.every((t) => Math.abs(t - tops[0]) <= 1) };
+      const lastDie = dice[dice.length - 1] && dice[dice.length - 1].getBoundingClientRect();
+      const count = document.querySelector('.liars-dice-card[data-seat="1"] .liars-dice-count').getBoundingClientRect();
+      const name = document.querySelector('.liars-dice-card[data-seat="1"] .liars-dice-name').getBoundingClientRect();
+      return {
+        brandTop: brand.top,
+        btnBottom: btn.bottom,
+        wrap: getComputedStyle(document.querySelector('.liars-dice-dice')).flexWrap,
+        sameRow: tops.every((t) => Math.abs(t - tops[0]) <= 1),
+        stacked: name.bottom <= (dice[0] ? dice[0].getBoundingClientRect().top + 1 : 0),
+        noOverlap: lastDie && lastDie.right <= count.left - 1
+      };
     });
     check('Safari TallyIt sits below the utility buttons', safariClear.brandTop >= safariClear.btnBottom + 6, safariClear);
     check('Safari dice stay on one horizontal row', safariClear.wrap === 'nowrap' && safariClear.sameRow, safariClear);
+    check('Safari Audrey dice sit below the name and clear the count', safariClear.stacked && safariClear.noOverlap, safariClear);
     await P.screenshot({ path: `${OUT}/iphone-safari.png`, fullPage: false });
     await ctx.close();
   }
