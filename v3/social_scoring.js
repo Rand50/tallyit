@@ -43,6 +43,7 @@
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
     cascadia:    { id: 'cascadia',    name: 'Cascadia',     low: false },
+    azul:        { id: 'azul',        name: 'Azul',         low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

@@ -1,0 +1,73 @@
+<div id="az-shell" class="az-shell" aria-label="Azul score tracker">
+  <header class="az-hero">
+    <div class="az-safe" aria-hidden="true"></div>
+    <div class="az-panorama" aria-hidden="true"></div>
+    <h1 class="az-brand">TallyIt</h1>
+  </header>
+  <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
+  <div class="az-tabs" id="az-tabs" role="tablist" aria-label="Players"></div>
+  <div class="az-ledger">
+    <section class="az-section az-round" aria-labelledby="az-round-h">
+      <div class="az-round-bar">
+        <button type="button" class="az-round-nav" id="az-round-prev" aria-label="Previous round">&#8249;</button>
+        <img class="az-ico az-round-ico" src="assets/azul/azul-icon-round.png" alt="" width="44" height="44">
+        <h2 class="az-section-h" id="az-round-h">ROUND 1</h2>
+        <button type="button" class="az-round-nav" id="az-round-next" aria-label="Next round">&#8250;</button>
+        <button type="button" class="az-next-round" id="az-add-round">+ Next Round</button>
+      </div>
+      <div class="az-row" id="az-tiles-row">
+        <img class="az-ico" src="assets/azul/azul-icon-tile.png" alt="" width="44" height="44">
+        <span class="az-lab">Tile Points</span>
+        <button type="button" class="az-step" id="az-tiles-minus" aria-label="Decrease Tile Points">&#8722;</button>
+        <button type="button" class="az-val" id="az-tiles-val" aria-label="Tile Points, tap to type a score">0</button>
+        <button type="button" class="az-step" id="az-tiles-plus" aria-label="Increase Tile Points">+</button>
+      </div>
+      <div class="az-floor">
+        <div class="az-floor-head">
+          <img class="az-ico" src="assets/azul/azul-icon-floor.png" alt="" width="44" height="44">
+          <span class="az-lab">Floor Line</span>
+        </div>
+        <div class="az-pills" id="az-floor-pills" role="group" aria-label="Floor Line penalty"></div>
+      </div>
+      <div class="az-round-score">
+        <span class="az-round-lab">Round Score</span>
+        <span class="az-round-num" id="az-round-score">0</span>
+      </div>
+      <p class="az-clamp" id="az-clamp" hidden>Floor clamp keeps this round from dropping the total below 0.</p>
+    </section>
+    <div class="az-side">
+      <section class="az-section" aria-labelledby="az-bonus-h">
+        <h2 class="az-section-h" id="az-bonus-h">END-GAME BONUSES</h2>
+        <div class="az-bonus-row" data-bonus="completedRows">
+          <img class="az-ico" src="assets/azul/azul-icon-rows.png" alt="" width="44" height="44">
+          <span class="az-lab">Rows</span>
+          <span class="az-badge">+2</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Rows">&#8722;</button>
+          <span class="az-val" id="az-rows-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Rows">+</button>
+        </div>
+        <div class="az-bonus-row" data-bonus="completedColumns">
+          <img class="az-ico" src="assets/azul/azul-icon-columns.png" alt="" width="44" height="44">
+          <span class="az-lab">Columns</span>
+          <span class="az-badge">+7</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Columns">&#8722;</button>
+          <span class="az-val" id="az-cols-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Columns">+</button>
+        </div>
+        <div class="az-bonus-row" data-bonus="completedColors">
+          <img class="az-ico" src="assets/azul/azul-icon-colors.png" alt="" width="44" height="44">
+          <span class="az-lab">Colors</span>
+          <span class="az-badge">+10</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Colors">&#8722;</button>
+          <span class="az-val" id="az-colors-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Colors">+</button>
+        </div>
+      </section>
+      <div class="az-total" id="az-total-row">
+        <span class="az-total-lab">Total</span>
+        <span class="az-total-num" id="az-total">0</span>
+      </div>
+    </div>
+  </div>
+  <p class="az-msg" id="az-msg" hidden></p>
+</div>

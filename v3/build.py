@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v68-cascadia-2026-12-21'
+BUILD = 'v69-azul-2026-12-21'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -80,10 +80,10 @@ assert (V/'assets/7wonders/7wonders-papyrus-texture.jpg').stat().st_size > 20000
 assert 'assets/7wonders/7wonders-banner-panorama.jpg' in sw_markup
 assert 'assets/7wonders/7wonders-papyrus-texture.jpg' in sw_css
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia|azul)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -123,8 +123,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -622,6 +622,46 @@ assert (V/'assets/cascadia/cascadia-panorama.jpg').is_file()
 assert (V/'assets/cascadia/cascadia-icon-bear.png').is_file()
 assert 'cascadia-panorama.jpg' in ca_css
 assert b'data:image/jpeg;base64,' in (V/'assets/games/cascadia.svg').read_bytes()
+# ---- Azul (Sintra Terracotta & Cobalt Mosaic): azul.css + markup + logic + UI ----
+az_css = re.sub(r'/\*.*?\*/', '', (V/'azul.css').read_text(), flags=re.S)
+def _az_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (min-width: 700px)', '@media (min-width: 700px) and (max-width: 1023px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
+                    raise SystemExit('azul.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-azul'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-azul'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_az_scope(az_css)
+assert not _emoji.search(az_css), 'emoji in azul.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', az_css): raise SystemExit('azul.css: no blur, no fixed background-attachment')
+if '--tt-sat-c' in az_css: raise SystemExit('azul.css: use --tt-sat, never --tt-sat-c')
+az_markup = re.sub(r'<!--.*?-->\s*', '', (V/'azul_markup.html').read_text(), flags=re.S).strip()
+assert az_markup.startswith('<div id="az-shell"') and az_markup.count('id="az-shell"') == 1
+az_logic = (V/'azul_logic.js').read_text(); assert 'global.AzulLogic' in az_logic
+az_js = (V/'azul.js').read_text(); assert 'global.AzulUI' in az_js
+for _n, _t in [('markup', az_markup), ('js', az_js), ('logic', az_logic), ('art', (V/'assets/games/azul.svg').read_text())]:
+    assert not _emoji.search(_t), 'emoji in azul ' + _n
+(D/'assets/azul').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/azul').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/azul'/_p.name).write_bytes(_p.read_bytes())
+(D/'assets/games').mkdir(parents=True, exist_ok=True)
+(D/'assets/games/azul.svg').write_bytes((V/'assets/games/azul.svg').read_bytes())
+assert (V/'assets/azul/azul-box-art.jpg').is_file() and (V/'assets/azul/azul-box-art.jpg').stat().st_size > 20000, 'missing azul box art'
+assert (V/'assets/azul/azul-panorama.jpg').is_file()
+assert (V/'assets/azul/azul-icon-round.png').is_file()
+assert 'azul-panorama.jpg' in az_css
+assert b'data:image/jpeg;base64,' in (V/'assets/games/azul.svg').read_bytes()
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -638,6 +678,7 @@ html = html.replace('__EU_CSS__', eu_css).replace('__EU_MARKUP__', eu_markup).re
 html = html.replace('__WS_CSS__', ws_css).replace('__WS_MARKUP__', ws_markup).replace('__WS_LOGIC__', ws_logic).replace('__WS_JS__', ws_js)
 html = html.replace('__HM_CSS__', hm_css).replace('__HM_MARKUP__', hm_markup).replace('__HM_LOGIC__', hm_logic).replace('__HM_JS__', hm_js)
 html = html.replace('__CA_CSS__', ca_css).replace('__CA_MARKUP__', ca_markup).replace('__CA_LOGIC__', ca_logic).replace('__CA_JS__', ca_js)
+html = html.replace('__AZ_CSS__', az_css).replace('__AZ_MARKUP__', az_markup).replace('__AZ_LOGIC__', az_logic).replace('__AZ_JS__', az_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

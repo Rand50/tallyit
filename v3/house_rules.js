@@ -101,7 +101,8 @@
       euchre: 'euchre',
       wingspan: 'wingspan',
       harmonies: 'harmonies',
-      cascadia: 'cascadia'
+      cascadia: 'cascadia',
+      azul: 'azul'
     };
     return aliases[k] || k;
   }
@@ -443,6 +444,15 @@
         defaultValue: true,
         hint: 'Official Cascadia awards majority bonuses automatically from the largest corridors.',
         diff: (v) => v ? 'Habitat majority bonuses are scored.' : 'Habitat majority bonuses are scored.'
+      }
+    ],
+
+    azul: [
+      {
+        key: 'floorClamp', label: 'Floor Line Clamp', type: 'boolean',
+        defaultValue: true,
+        hint: 'Official Azul never lets a running score drop below 0 after a round.',
+        diff: (v) => v ? 'Scores stay at 0 or higher after each round.' : 'Scores stay at 0 or higher after each round.'
       }
     ],
 

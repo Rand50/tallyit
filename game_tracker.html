@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v68-cascadia-2026-12-21">
+<meta name="score-tracker-build" content="v69-azul-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -193,6 +193,8 @@ body.theme-catan .app-header { display: none; }
 #hm-shell { display: none; }
 /* Cascadia Pacific Northwest Field Journal: only shown with body.theme-cascadia */
 #ca-shell { display: none; }
+/* Azul Sintra Terracotta & Cobalt Mosaic: only shown with body.theme-azul */
+#az-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -281,7 +283,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -385,11 +387,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -397,7 +399,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -408,13 +410,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -674,7 +676,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -688,7 +690,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -705,7 +707,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -713,16 +715,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -12419,6 +12421,598 @@ body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-
 
 </style>
 
+<!-- ===================== AZUL (Sintra Terracotta & Cobalt Mosaic; strictly scoped to body.theme-azul) ===================== -->
+<style id="azul-theme">
+
+body.theme-azul {
+  --az-cream: #faf2e1;
+  --az-page: #f6ebcf;
+  --az-ivory: #fff8ea;
+  --az-ink: #4a2312;
+  --az-muted: #6a3b24;
+  --az-terra: #c84b18;
+  --az-terra-deep: #bf4414;
+  --az-gold: #f2c66d;
+  --az-gold-deep: #e8b858;
+  --az-cobalt: #1d4f91;
+  --az-line: rgba(74, 35, 18, 0.16);
+  --az-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --az-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--az-cream);
+  background-image: none;
+  color: var(--az-ink);
+  font-family: var(--az-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-azul.theme-azul.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-azul #generic-board,
+body.theme-azul #catan-board,
+body.theme-azul #flip7-board,
+body.theme-azul #carc-board,
+body.theme-azul #nz-shell,
+body.theme-azul #rk-shell,
+body.theme-azul #sw-shell,
+body.theme-azul #ht-shell,
+body.theme-azul #oh-shell,
+body.theme-azul #qw-shell,
+body.theme-azul #sp-shell,
+body.theme-azul #bg-shell,
+body.theme-azul #ae-board,
+body.theme-azul #ae-shell,
+body.theme-azul #ttr-shell,
+body.theme-azul #tm-shell,
+body.theme-azul #eu-shell,
+body.theme-azul #ws-shell,
+body.theme-azul #hm-shell,
+body.theme-azul #ca-shell,
+body.theme-azul #dice-open-btn { display: none !important; }
+body.theme-azul #az-shell { display: flex; }
+body.theme-azul .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-azul .app-header .app-brand { display: none; }
+body.theme-azul .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-azul .app-header .v20-fs-btn,
+body.theme-azul .app-header .v20-hmenu-btn,
+body.theme-azul .app-header .v20-inbox-btn,
+body.theme-azul .app-header button {
+  background: #fff8ea;
+  border: 1px solid rgba(74, 35, 18, 0.22);
+  color: #4a2312;
+}
+body.theme-azul .app-header .v20-fs-btn svg,
+body.theme-azul .app-header .v20-hmenu-btn svg,
+body.theme-azul .app-header button svg {
+  color: #4a2312;
+  stroke: #4a2312;
+}
+body.theme-azul #btn-activity {
+  background: #fff8ea;
+  border-color: rgba(74, 35, 18, 0.22);
+  color: #4a2312;
+}
+body.theme-azul #btn-activity svg {
+  color: #4a2312;
+  stroke: #4a2312;
+}
+
+body.theme-azul #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-azul.theme-azul #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-azul #az-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--az-cream);
+}
+body.theme-azul #az-shell > * { flex: 0 0 auto; }
+body.theme-azul #az-shell *,
+body.theme-azul #az-shell *::before,
+body.theme-azul #az-shell *::after { box-sizing: border-box; }
+
+body.theme-azul .az-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(128px + var(--tt-sat, 0px));
+  padding: calc(4px + var(--tt-sat, 0px)) 16px 4px;
+  overflow: hidden;
+  background: #1d4f91;
+}
+body.theme-azul .az-safe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--tt-sat, 0px);
+  background: #1a4a88;
+  pointer-events: none;
+}
+body.theme-azul .az-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--tt-sat, 0px);
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(250, 242, 225, 0.08) 0%, rgba(250, 242, 225, 0) 38%, rgba(250, 242, 225, 0.42) 82%, #faf2e1 100%),
+    url("assets/azul/azul-panorama.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, center 28%;
+  pointer-events: none;
+}
+body.theme-azul .az-brand {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--az-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #4a2312;
+}
+
+body.theme-azul .az-standings,
+body.theme-azul .az-tabs,
+body.theme-azul .az-ledger,
+body.theme-azul .az-msg { position: relative; z-index: 1; }
+
+body.theme-azul .az-standings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 4px 16px 4px;
+  margin: 0;
+}
+body.theme-azul .az-seat {
+  min-width: 0;
+  min-height: 48px;
+  border: 1px solid rgba(74, 35, 18, 0.16);
+  border-radius: 16px;
+  background: var(--az-ivory);
+  color: var(--az-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-azul .az-seat-name {
+  font-family: var(--az-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-azul .az-seat-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+}
+body.theme-azul .az-seat-score {
+  font-family: var(--az-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-azul .az-seat.is-pick {
+  background: var(--az-terra);
+  border-color: var(--az-terra-deep);
+  color: #ffffff;
+}
+body.theme-azul .az-seat-mark {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+body.theme-azul .az-seat-mark svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-azul .az-tabs {
+  display: flex;
+  width: calc(100% - 32px);
+  margin: 0 16px 8px;
+  border: 1px solid var(--az-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--az-ivory);
+}
+body.theme-azul .az-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-right: 1px solid var(--az-line);
+  background: transparent;
+  color: var(--az-ink);
+  font-family: var(--az-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-azul .az-tab:last-child { border-right: 0; }
+body.theme-azul .az-tab.is-pick {
+  background: rgba(200, 75, 24, 0.12);
+  color: var(--az-terra-deep);
+}
+
+body.theme-azul .az-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px 6px;
+  width: 100%;
+}
+body.theme-azul .az-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-azul .az-section {
+  background: rgba(255, 248, 234, 0.94);
+  border: 1px solid var(--az-line);
+  border-radius: 16px;
+  padding: 4px 6px 4px;
+}
+body.theme-azul .az-section-h {
+  margin: 0;
+  font-family: var(--az-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--az-ink);
+}
+body.theme-azul .az-round-bar {
+  display: grid;
+  grid-template-columns: 44px 44px minmax(0, 1fr) 44px auto;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+body.theme-azul .az-round-nav,
+body.theme-azul .az-next-round,
+body.theme-azul .az-step,
+body.theme-azul .az-pill,
+body.theme-azul .az-val {
+  touch-action: manipulation;
+}
+body.theme-azul .az-round-nav {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(74, 35, 18, 0.22);
+  background: #fffdf8;
+  color: var(--az-ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+body.theme-azul .az-round-nav:disabled { opacity: 0.38; }
+body.theme-azul .az-next-round {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(74, 35, 18, 0.18);
+  background: #fff8ea;
+  color: var(--az-terra-deep);
+  font-family: var(--az-serif);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+body.theme-azul .az-row,
+body.theme-azul .az-bonus-row {
+  display: grid;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 2px;
+}
+body.theme-azul .az-row {
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+}
+body.theme-azul .az-bonus-row {
+  grid-template-columns: 44px minmax(0, 1fr) 44px 44px minmax(36px, auto) 44px;
+}
+body.theme-azul .az-bonus-row + .az-bonus-row { border-top: 1px solid rgba(74, 35, 18, 0.1); }
+body.theme-azul .az-ico,
+body.theme-azul .az-round-ico {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  background: transparent;
+}
+body.theme-azul .az-lab {
+  min-width: 0;
+  font-family: var(--az-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--az-ink);
+}
+body.theme-azul .az-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(74, 35, 18, 0.28);
+  background: #fffdf8;
+  color: var(--az-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+body.theme-azul .az-val {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--az-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+}
+body.theme-azul #az-shell input.az-val,
+body.theme-azul #az-shell input {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--az-terra);
+  background: #fffdf8;
+  color: var(--az-ink);
+  font-family: var(--az-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+body.theme-azul .az-floor { padding: 4px 2px 2px; }
+body.theme-azul .az-floor-head {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+}
+body.theme-azul .az-pills {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px 0 6px;
+}
+body.theme-azul .az-pill {
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(74, 35, 18, 0.2);
+  background: #fffdf8;
+  color: var(--az-ink);
+  font-family: var(--az-serif);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-azul .az-pill.is-on {
+  background: var(--az-gold);
+  border-color: var(--az-gold-deep);
+  color: #4a2312;
+}
+body.theme-azul .az-badge {
+  min-width: 40px;
+  min-height: 28px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(29, 79, 145, 0.12);
+  color: var(--az-cobalt);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+body.theme-azul .az-round-score,
+body.theme-azul .az-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 10px 4px;
+}
+body.theme-azul .az-round-score { border-top: 1px solid var(--az-line); }
+body.theme-azul .az-round-lab,
+body.theme-azul .az-total-lab {
+  font-family: var(--az-serif);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-azul .az-round-num {
+  font-family: var(--az-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-azul .az-total {
+  background: rgba(255, 248, 234, 0.94);
+  border: 1px solid var(--az-line);
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+body.theme-azul .az-total-lab { font-size: 18px; }
+body.theme-azul .az-total-num {
+  font-family: var(--az-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #4a2312;
+}
+body.theme-azul .az-clamp,
+body.theme-azul .az-msg {
+  margin: 4px 8px 0;
+  font-size: 13px;
+  color: #8a2e2a;
+}
+body.theme-azul .az-clamp[hidden],
+body.theme-azul .az-msg[hidden] { display: none; }
+
+body.theme-azul #v262-ctl {
+  --v262-surf: #fff8ea;
+  --v262-fg: #4a2312;
+  --v262-frame: #e2d0b0;
+  --v262-acc: #c84b18;
+  --v262-acc-ink: #fff8ea;
+  --v262-acc-frame: #bf4414;
+  --v262-danger: #8a3a32;
+}
+body.theme-azul .bottom-nav {
+  --tt-nav-bg: #faf2e1;
+  --tt-nav-fg: #4a2312;
+  --tt-nav-line: rgba(74, 35, 18, 0.16);
+  --tt-nav-dot: #c84b18;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-azul .tt-dlg-card { --tt-dlg-acc: #c84b18; --tt-dlg-acc-ink: #fff8ea; }
+body.theme-azul {
+  --ls-surf: #fff8ea;
+  --ls-ink: #4a2312;
+  --ls-muted: #6a3b24;
+  --ls-line: rgba(74, 35, 18, 0.22);
+  --ls-field: #faf2e1;
+  --ls-acc: #c84b18;
+  --ls-acc-ink: #fff8ea;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-azul #az-shell button:focus-visible,
+body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  body.theme-azul .az-hero { min-height: calc(220px + var(--tt-sat, 0px)); padding-left: 28px; padding-right: 28px; }
+  body.theme-azul .az-brand { font-size: 44px; }
+  body.theme-azul .az-standings { gap: 12px; padding: 10px 28px 10px; }
+  body.theme-azul .az-seat { min-height: 80px; }
+  body.theme-azul .az-seat-name { font-size: 20px; }
+  body.theme-azul .az-seat-score { font-size: 36px; }
+  body.theme-azul .az-tabs { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-azul .az-ledger { padding: 0 28px 12px; }
+  body.theme-azul .az-lab { font-size: 20px; }
+  body.theme-azul .az-val { font-size: 28px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  body.theme-azul .az-hero { min-height: calc(200px + var(--tt-sat, 0px)); }
+  body.theme-azul .az-brand { font-size: 40px; }
+  body.theme-azul .az-standings { padding: 8px 28px 8px; }
+  body.theme-azul .az-seat { min-height: 72px; }
+  body.theme-azul .az-ledger { gap: 10px; padding-bottom: 28px; }
+  body.theme-azul #az-shell { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
+}
+@media (min-width: 1024px) {
+  body.theme-azul .az-hero { min-height: calc(228px + var(--tt-sat, 0px)); }
+  body.theme-azul .az-brand { font-size: 46px; }
+  body.theme-azul .az-standings,
+  body.theme-azul .az-tabs,
+  body.theme-azul .az-ledger {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-azul .az-tabs { width: min(1120px, calc(100% - 64px)); }
+  body.theme-azul .az-ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    padding: 0 32px 16px;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-azul .az-seat,
+  body.theme-azul .az-step,
+  body.theme-azul .az-val,
+  body.theme-azul .az-tab,
+  body.theme-azul .az-pill { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -16259,6 +16853,34 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 }
 
 
+#setup-screen.setup-theme-azul {
+  --st-bg: #faf2e1;
+  --st-bg-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #faf2e1;
+  background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
+  --st-card: #fff8ea;
+  --st-card-border: rgba(200, 75, 24, 0.22);
+  --st-surface: #f6ebcf;
+  --st-surface-border: rgba(74, 35, 18, 0.16);
+  --st-text: #4a2312;
+  --st-muted: #6a3b24;
+  --st-accent: #c84b18;
+  --st-accent-soft: rgba(200, 75, 24, 0.12);
+  --st-accent-border: rgba(200, 75, 24, 0.4);
+  --st-cta-bg: #c84b18;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #bf4414;
+  --st-sticky-bg: #faf2e1;
+  --st-input-bg: #fff8ea;
+  --st-input-text: #4a2312;
+  --st-input-placeholder: #8a5a40;
+  --st-chip-bg: #fff8ea;
+  --st-chip-text: #4a2312;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
@@ -17199,6 +17821,15 @@ body.theme-cascadia .v26-hist-bar, body.theme-cascadia .v26-hist-foot { color: #
 body.theme-cascadia .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
 body.theme-cascadia .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
 
+body.theme-azul .v26-hist-sheet {
+  --v26-bg: #faf2e1; --v26-bg2: #f6ebcf; --v26-surface: #fff8ea; --v26-surface2: #f6ebcf; --v26-text: #4a2312; --v26-muted: #6a3b24;
+  --v26-border: rgba(74, 35, 18, 0.22); --v26-accent: #c84b18; --v26-accent-ink: #ffffff; --v26-win: #c84b18; --v26-win-soft: rgba(200, 75, 24, 0.14);
+  --v26-neg: #8A3A32; --v26-bar: #8a3414; --v26-input: #fff8ea;
+}
+body.theme-azul .v26-hist-bar, body.theme-azul .v26-hist-foot { color: #FFF8EA; }
+body.theme-azul .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-azul .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -17241,6 +17872,7 @@ body.theme-euchre { --v25-bg: #0f281b; }
 body.theme-wingspan { --v25-bg: #FAF8F3; }
 body.theme-harmonies { --v25-bg: #FBF6EA; }
 body.theme-cascadia { --v25-bg: #f8f3e6; }
+body.theme-azul { --v25-bg: #faf2e1; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -17684,6 +18316,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -17703,6 +18336,7 @@ body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v
 body.theme-wingspan .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 body.theme-harmonies .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 body.theme-cascadia .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
+body.theme-azul .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #f2c66d; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -17956,6 +18590,15 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
   }
 }
 #setup-screen.setup-theme-wingspan { --st-sticky-bg: rgb(250, 248, 243); }
+#setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) {
+  background-color: #faf2e1 !important;
+  background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%) !important;
+  --st-sticky-bg: #faf2e1;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) #view-new {
+  background: transparent !important;
+}
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -20073,7 +20716,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v68-cascadia-2026-12-21 -->
+<!-- Build: v69-azul-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -20197,7 +20840,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v68-cascadia-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v69-azul-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -22115,6 +22758,81 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <p class="ca-msg" id="ca-msg" hidden></p>
 </div>
 
+    <!-- Azul Sintra Terracotta & Cobalt Mosaic: only visible with body.theme-azul -->
+<div id="az-shell" class="az-shell" aria-label="Azul score tracker">
+  <header class="az-hero">
+    <div class="az-safe" aria-hidden="true"></div>
+    <div class="az-panorama" aria-hidden="true"></div>
+    <h1 class="az-brand">TallyIt</h1>
+  </header>
+  <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
+  <div class="az-tabs" id="az-tabs" role="tablist" aria-label="Players"></div>
+  <div class="az-ledger">
+    <section class="az-section az-round" aria-labelledby="az-round-h">
+      <div class="az-round-bar">
+        <button type="button" class="az-round-nav" id="az-round-prev" aria-label="Previous round">&#8249;</button>
+        <img class="az-ico az-round-ico" src="assets/azul/azul-icon-round.png" alt="" width="44" height="44">
+        <h2 class="az-section-h" id="az-round-h">ROUND 1</h2>
+        <button type="button" class="az-round-nav" id="az-round-next" aria-label="Next round">&#8250;</button>
+        <button type="button" class="az-next-round" id="az-add-round">+ Next Round</button>
+      </div>
+      <div class="az-row" id="az-tiles-row">
+        <img class="az-ico" src="assets/azul/azul-icon-tile.png" alt="" width="44" height="44">
+        <span class="az-lab">Tile Points</span>
+        <button type="button" class="az-step" id="az-tiles-minus" aria-label="Decrease Tile Points">&#8722;</button>
+        <button type="button" class="az-val" id="az-tiles-val" aria-label="Tile Points, tap to type a score">0</button>
+        <button type="button" class="az-step" id="az-tiles-plus" aria-label="Increase Tile Points">+</button>
+      </div>
+      <div class="az-floor">
+        <div class="az-floor-head">
+          <img class="az-ico" src="assets/azul/azul-icon-floor.png" alt="" width="44" height="44">
+          <span class="az-lab">Floor Line</span>
+        </div>
+        <div class="az-pills" id="az-floor-pills" role="group" aria-label="Floor Line penalty"></div>
+      </div>
+      <div class="az-round-score">
+        <span class="az-round-lab">Round Score</span>
+        <span class="az-round-num" id="az-round-score">0</span>
+      </div>
+      <p class="az-clamp" id="az-clamp" hidden>Floor clamp keeps this round from dropping the total below 0.</p>
+    </section>
+    <div class="az-side">
+      <section class="az-section" aria-labelledby="az-bonus-h">
+        <h2 class="az-section-h" id="az-bonus-h">END-GAME BONUSES</h2>
+        <div class="az-bonus-row" data-bonus="completedRows">
+          <img class="az-ico" src="assets/azul/azul-icon-rows.png" alt="" width="44" height="44">
+          <span class="az-lab">Rows</span>
+          <span class="az-badge">+2</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Rows">&#8722;</button>
+          <span class="az-val" id="az-rows-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Rows">+</button>
+        </div>
+        <div class="az-bonus-row" data-bonus="completedColumns">
+          <img class="az-ico" src="assets/azul/azul-icon-columns.png" alt="" width="44" height="44">
+          <span class="az-lab">Columns</span>
+          <span class="az-badge">+7</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Columns">&#8722;</button>
+          <span class="az-val" id="az-cols-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Columns">+</button>
+        </div>
+        <div class="az-bonus-row" data-bonus="completedColors">
+          <img class="az-ico" src="assets/azul/azul-icon-colors.png" alt="" width="44" height="44">
+          <span class="az-lab">Colors</span>
+          <span class="az-badge">+10</span>
+          <button type="button" class="az-step" data-dir="-1" aria-label="Decrease Colors">&#8722;</button>
+          <span class="az-val" id="az-colors-val">0</span>
+          <button type="button" class="az-step" data-dir="1" aria-label="Increase Colors">+</button>
+        </div>
+      </section>
+      <div class="az-total" id="az-total-row">
+        <span class="az-total-lab">Total</span>
+        <span class="az-total-num" id="az-total">0</span>
+      </div>
+    </div>
+  </div>
+  <p class="az-msg" id="az-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -23473,6 +24191,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
     cascadia:    { id: 'cascadia',    name: 'Cascadia',     low: false },
+    azul:        { id: 'azul',        name: 'Azul',         low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -36570,6 +37289,760 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Azul scoring (window.AzulLogic) + UI (window.AzulUI) -->
+<script id="azul-logic">
+/* ==========================================================================
+   TallyIt — Azul scoring (window.AzulLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. Official 0-point floor clamp after
+   every round. Ties break on most completed horizontal rows; a remaining
+   tie is shared.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'azul';
+  const MIN_PLAYERS = 2;
+  const MAX_PLAYERS = 4;
+  const MAX_TILE_POINTS = 99;
+  const MAX_ROUNDS = 20;
+  const FLOOR_PENALTIES = [0, -1, -2, -4, -6, -8, -11, -14];
+  const BONUS_KEYS = {
+    completedRows: { label: 'Rows', points: 2 },
+    completedColumns: { label: 'Columns', points: 7 },
+    completedColors: { label: 'Colors', points: 10 }
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampInt(v, lo, hi) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return lo;
+    return Math.max(lo, Math.min(hi, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function emptyRound() { return { tilePoints: 0, floorCount: 0 }; }
+  function floorPenalty(count) {
+    const n = clampInt(count, 0, 7);
+    return FLOOR_PENALTIES[n];
+  }
+
+  function bonusTotal(player) {
+    if (!player) return 0;
+    return clampInt(player.completedRows, 0, 5) * 2
+      + clampInt(player.completedColumns, 0, 5) * 7
+      + clampInt(player.completedColors, 0, 5) * 10;
+  }
+
+  function roundsOf(player) {
+    return Array.isArray(player && player.rounds) ? player.rounds : [];
+  }
+
+  function roundBreakdown(state, playerIndex, roundIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    const r = p && roundsOf(p)[roundIndex];
+    const tilePoints = r ? Math.max(0, int(r.tilePoints) || 0) : 0;
+    const floorCount = r ? clampInt(r.floorCount, 0, 7) : 0;
+    const penalty = floorPenalty(floorCount);
+    const net = tilePoints + penalty;
+    let running = 0;
+    const upto = Math.max(0, roundIndex);
+    for (let i = 0; i <= upto; i++) {
+      const rr = p && roundsOf(p)[i];
+      const tp = rr ? Math.max(0, int(rr.tilePoints) || 0) : 0;
+      const fp = rr ? floorPenalty(rr.floorCount) : 0;
+      const next = running + tp + fp;
+      running = Math.max(0, next);
+    }
+    return {
+      tilePoints: tilePoints,
+      floorCount: floorCount,
+      floorPenalty: penalty,
+      net: net,
+      running: running,
+      clamped: running === 0 && (roundIndex === 0 ? net < 0 : true) && net < 0 ? true : (function () {
+        let prev = 0;
+        for (let i = 0; i < roundIndex; i++) {
+          const rr = p && roundsOf(p)[i];
+          const tp = rr ? Math.max(0, int(rr.tilePoints) || 0) : 0;
+          const fp = rr ? floorPenalty(rr.floorCount) : 0;
+          prev = Math.max(0, prev + tp + fp);
+        }
+        return prev + net < 0;
+      })()
+    };
+  }
+
+  function playerRunning(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    let running = 0;
+    roundsOf(p).forEach((r) => {
+      const tp = Math.max(0, int(r.tilePoints) || 0);
+      running = Math.max(0, running + tp + floorPenalty(r.floorCount));
+    });
+    return running;
+  }
+
+  function playerTotal(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    return playerRunning(state, playerIndex) + bonusTotal(p);
+  }
+
+  function playerSummary(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    const rounds = roundsOf(p).map((r, i) => roundBreakdown(state, playerIndex, i));
+    const tilePoints = rounds.reduce((s, r) => s + r.tilePoints, 0);
+    const floorPenaltySum = rounds.reduce((s, r) => s + r.floorPenalty, 0);
+    return {
+      tilePoints: tilePoints,
+      floorPenalty: floorPenaltySum,
+      roundTotal: playerRunning(state, playerIndex),
+      completedRows: clampInt(p && p.completedRows, 0, 5),
+      completedColumns: clampInt(p && p.completedColumns, 0, 5),
+      completedColors: clampInt(p && p.completedColors, 0, 5),
+      rowBonus: clampInt(p && p.completedRows, 0, 5) * 2,
+      columnBonus: clampInt(p && p.completedColumns, 0, 5) * 7,
+      colorBonus: clampInt(p && p.completedColors, 0, 5) * 10,
+      bonusTotal: bonusTotal(p),
+      total: playerTotal(state, playerIndex),
+      rounds: rounds
+    };
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+  function roundIndexOf(state, roundIndex) {
+    const idx = Number(roundIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.roundCount) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Azul needs 2 to 4 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Standard',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      houseRules: {},
+      selected: 0,
+      currentRound: 0,
+      roundCount: 1,
+      players: src.map((p, i) => {
+        const row = {
+          name: names[i],
+          score: 0,
+          rounds: [emptyRound()],
+          completedRows: 0,
+          completedColumns: 0,
+          completedColors: 0
+        };
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function ensureRounds(player, count) {
+    player.rounds = Array.isArray(player.rounds) ? player.rounds.slice() : [];
+    while (player.rounds.length < count) player.rounds.push(emptyRound());
+    player.rounds = player.rounds.slice(0, count).map((r) => ({
+      tilePoints: Math.max(0, int(r && r.tilePoints) || 0),
+      floorCount: clampInt(r && r.floorCount, 0, 7)
+    }));
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2'], {
+      id: raw.id, startTime: raw.startTime, version: raw.version
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    let roundCount = int(raw.roundCount);
+    if (!Number.isFinite(roundCount) || roundCount < 1) {
+      roundCount = names.reduce((m, p) => Math.max(m, Array.isArray(p && p.rounds) ? p.rounds.length : 1), 1);
+    }
+    roundCount = Math.max(1, Math.min(MAX_ROUNDS, roundCount));
+    state.roundCount = roundCount;
+    state.players.forEach((p, i) => {
+      const src = names[i] && typeof names[i] === 'object' ? names[i] : {};
+      ensureRounds(p, roundCount);
+      if (Array.isArray(src.rounds)) {
+        src.rounds.forEach((r, ri) => {
+          if (ri >= roundCount) return;
+          p.rounds[ri] = {
+            tilePoints: Math.max(0, Math.min(MAX_TILE_POINTS, int(r && r.tilePoints) || 0)),
+            floorCount: clampInt(r && r.floorCount, 0, 7)
+          };
+        });
+      }
+      p.completedRows = clampInt(src.completedRows, 0, 5);
+      p.completedColumns = clampInt(src.completedColumns, 0, 5);
+      p.completedColors = clampInt(src.completedColors, 0, 5);
+    });
+    if (Number.isInteger(raw.selected) && raw.selected >= 0 && raw.selected < state.players.length) {
+      state.selected = raw.selected;
+    }
+    if (Number.isInteger(raw.currentRound) && raw.currentRound >= 0 && raw.currentRound < roundCount) {
+      state.currentRound = raw.currentRound;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, by, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: by,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function setTilePoints(state, playerIndex, roundIndex, value) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const ri = roundIndexOf(state, roundIndex);
+    if (ri < 0) return fail(state, 'Unknown round');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Tile points must be a whole number 0 or higher');
+    if (n > MAX_TILE_POINTS) return fail(state, 'Tile points are too high');
+    const next = pushUndo(state);
+    next.players[idx].rounds[ri].tilePoints = n;
+    logAction(next, idx, 'tiles', { round: ri, value: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustTilePoints(state, playerIndex, roundIndex, delta) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const ri = roundIndexOf(state, roundIndex);
+    if (ri < 0) return fail(state, 'Unknown round');
+    const cur = Math.max(0, int(state.players[idx].rounds[ri].tilePoints) || 0);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setTilePoints(state, idx, ri, Math.max(0, cur + d));
+  }
+
+  function setFloorCount(state, playerIndex, roundIndex, value) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const ri = roundIndexOf(state, roundIndex);
+    if (ri < 0) return fail(state, 'Unknown round');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > 7) return fail(state, 'Floor line is 0 to 7 broken tiles');
+    const next = pushUndo(state);
+    next.players[idx].rounds[ri].floorCount = n;
+    logAction(next, idx, 'floor', { round: ri, value: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function toggleFloorCount(state, playerIndex, roundIndex, value) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const ri = roundIndexOf(state, roundIndex);
+    if (ri < 0) return fail(state, 'Unknown round');
+    const cur = clampInt(state.players[idx].rounds[ri].floorCount, 0, 7);
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 1 || n > 7) return fail(state, 'Floor line is 1 to 7 broken tiles');
+    return setFloorCount(state, idx, ri, cur === n ? 0 : n);
+  }
+
+  function addRound(state) {
+    if (!state) return fail(state, 'No Azul game');
+    if (state.roundCount >= MAX_ROUNDS) return fail(state, 'Too many rounds');
+    const next = pushUndo(state);
+    next.players.forEach((p) => { p.rounds.push(emptyRound()); });
+    next.roundCount += 1;
+    next.currentRound = next.roundCount - 1;
+    logAction(next, next.selected, 'round', { round: next.currentRound });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function setCurrentRound(state, roundIndex) {
+    if (!state) return fail(state, 'No Azul game');
+    const ri = roundIndexOf(state, roundIndex);
+    if (ri < 0) return fail(state, 'Unknown round');
+    const next = clone(state);
+    next.currentRound = ri;
+    return ok(next);
+  }
+
+  function setBonus(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!BONUS_KEYS[key]) return fail(state, 'Unknown Azul bonus');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > 5) return fail(state, 'Bonus counts are 0 to 5');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    logAction(next, idx, 'bonus', { key: key, value: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustBonus(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!BONUS_KEYS[key]) return fail(state, 'Unknown Azul bonus');
+    const cur = clampInt(state.players[idx][key], 0, 5);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Bonus change must be a number');
+    const nextVal = Math.max(0, Math.min(5, cur + d));
+    if (nextVal === cur) {
+      const next = clone(state);
+      return ok(next);
+    }
+    return setBonus(state, idx, key, nextVal);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Azul game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => {
+      const summary = playerSummary(state, i);
+      return {
+        index: i,
+        name: p.name,
+        score: summary.total,
+        completedRows: summary.completedRows,
+        completedColumns: summary.completedColumns,
+        completedColors: summary.completedColors,
+        roundTotal: summary.roundTotal,
+        bonusTotal: summary.bonusTotal,
+        userId: p.userId || null
+      };
+    });
+    const best = rows.reduce((m, r) => Math.max(m, r.score), 0);
+    const top = rows.filter((r) => r.score === best);
+    rows.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.score === best && top.length > 1) return b.completedRows - a.completedRows || a.index - b.index;
+      return a.index - b.index;
+    });
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const sameRows = r.score !== best || top.length < 2 || r.completedRows === prev.completedRows;
+        if (!(sameScore && sameRows)) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Azul game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Standard',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const summary = playerSummary(state, i);
+        const out = {
+          name: p.name,
+          score: summary.total,
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          rounds: clone(p.rounds || []),
+          tilePoints: summary.tilePoints,
+          floorPenalty: summary.floorPenalty,
+          roundTotal: summary.roundTotal,
+          completedRows: summary.completedRows,
+          completedColumns: summary.completedColumns,
+          completedColors: summary.completedColors,
+          rowBonus: summary.rowBonus,
+          columnBonus: summary.columnBonus,
+          colorBonus: summary.colorBonus,
+          bonusTotal: summary.bonusTotal
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      houseRules: {},
+      meta: {
+        game_key: GAME_KEY,
+        azul: {
+          roundCount: state.roundCount,
+          floorPenalties: FLOOR_PENALTIES.slice()
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2'], {
+      id: rec && rec.id, startTime: rec && rec.startTime, version: rec && rec.version
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      roundCount: rec && rec.meta && rec.meta.azul && rec.meta.azul.roundCount,
+      players: names
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, MAX_TILE_POINTS, MAX_ROUNDS, FLOOR_PENALTIES, BONUS_KEYS,
+    createGame, init: createGame, normalize, floorPenalty, bonusTotal, roundBreakdown,
+    playerRunning, playerTotal, playerSummary, setTilePoints, adjustTilePoints,
+    setFloorCount, toggleFloorCount, addRound, setCurrentRound, setBonus, adjustBonus,
+    selectPlayer, canUndo, undo, standings, finish, recordToState
+  };
+  global.AzulLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="azul-ui">
+/* Azul UI (window.AzulUI). Reads window.AzulLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+  var FLOOR_PILLS = [1, 2, 3, 4, 5, 6, 7];
+
+  function api() { return global.AzulLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'azul' ? (g.az || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.AzulEngineSync) global.AzulEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('az-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var DIAMOND = '<span class="az-seat-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2l8.8 8.8L12 20.8 3.2 12z"/><path d="M12 7.2L16.8 12 12 16.8 7.2 12z"/></svg></span>';
+
+  function player() {
+    var s = state();
+    if (!s || !s.players) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
+  }
+
+  function renderStandings(s, A) {
+    var box = $('az-standings'); if (!box) return;
+    box.textContent = '';
+    var ranked = A.standings(s);
+    var leaderScore = ranked.length ? ranked[0].score : 0;
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      var isPick = selected === i;
+      var isLead = A.playerTotal(s, i) === leaderScore && leaderScore > 0;
+      btn.className = 'az-seat' + (isPick ? ' is-pick' : '') + (isLead && !isPick ? ' is-lead' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', isPick ? 'true' : 'false');
+      btn.dataset.seat = String(i);
+      var name = doc.createElement('span'); name.className = 'az-seat-name'; name.textContent = p.name;
+      var line = doc.createElement('span'); line.className = 'az-seat-line';
+      var score = doc.createElement('span'); score.className = 'az-seat-score'; score.textContent = String(A.playerTotal(s, i));
+      line.appendChild(score);
+      if (isPick) line.insertAdjacentHTML('beforeend', DIAMOND);
+      btn.appendChild(name);
+      btn.appendChild(line);
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderTabs(s) {
+    var box = $('az-tabs'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'az-tab' + (selected === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.textContent = p.name;
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function signed(n) {
+    if (n > 0) return '+' + n;
+    return String(n);
+  }
+
+  function renderRound(s, A) {
+    var p = player();
+    var ri = s.currentRound || 0;
+    var round = p && p.rounds ? p.rounds[ri] : { tilePoints: 0, floorCount: 0 };
+    var br = A.roundBreakdown(s, selected, ri);
+    var h = $('az-round-h');
+    if (h) h.textContent = 'ROUND ' + (ri + 1);
+    var prev = $('az-round-prev');
+    var next = $('az-round-next');
+    if (prev) prev.disabled = ri <= 0;
+    if (next) next.disabled = ri >= s.roundCount - 1;
+    var tiles = round.tilePoints || 0;
+    if (editing === 'tiles') {
+      var valBtn = $('az-tiles-val');
+      if (valBtn && valBtn.tagName !== 'INPUT') {
+        var inp = doc.createElement('input');
+        inp.type = 'number';
+        inp.inputMode = 'numeric';
+        inp.min = '0';
+        inp.step = '1';
+        inp.id = 'az-tiles-val';
+        inp.className = 'az-val';
+        inp.value = String(tiles);
+        inp.setAttribute('aria-label', 'Tile Points score');
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') { ev.preventDefault(); commitTiles(inp.value); }
+          if (ev.key === 'Escape') { editing = null; render(); }
+        });
+        inp.addEventListener('blur', function () { commitTiles(inp.value); });
+        valBtn.replaceWith(inp);
+        setTimeout(function () { try { inp.focus({ preventScroll: true }); inp.select(); } catch (_) {} }, 0);
+      }
+    } else {
+      var cur = $('az-tiles-val');
+      if (cur && cur.tagName === 'INPUT') {
+        var btn = doc.createElement('button');
+        btn.type = 'button';
+        btn.className = 'az-val';
+        btn.id = 'az-tiles-val';
+        cur.replaceWith(btn);
+        cur = btn;
+      }
+      if (cur) {
+        cur.textContent = String(tiles);
+        cur.setAttribute('aria-label', 'Tile Points ' + tiles + ', tap to type a score');
+        if (!cur.dataset.bound) {
+          cur.dataset.bound = '1';
+          cur.addEventListener('click', function () { editing = 'tiles'; render(); });
+        }
+      }
+    }
+    var pills = $('az-floor-pills');
+    if (pills) {
+      pills.textContent = '';
+      FLOOR_PILLS.forEach(function (n) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'az-pill' + (round.floorCount === n ? ' is-on' : '');
+        b.textContent = String(A.FLOOR_PENALTIES[n]);
+        b.setAttribute('aria-pressed', round.floorCount === n ? 'true' : 'false');
+        b.setAttribute('aria-label', 'Floor Line ' + A.FLOOR_PENALTIES[n] + ' (' + n + ' broken tile' + (n === 1 ? '' : 's') + ')');
+        b.addEventListener('click', function () { apply(A.toggleFloorCount(s, selected, ri, n)); });
+        pills.appendChild(b);
+      });
+    }
+    var rs = $('az-round-score');
+    if (rs) rs.textContent = signed(br.net);
+    var clamp = $('az-clamp');
+    if (clamp) clamp.hidden = !br.clamped;
+  }
+
+  function commitTiles(raw) {
+    if (editing !== 'tiles') return;
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    apply(A.setTilePoints(s, selected, s.currentRound || 0, n));
+  }
+
+  function renderBonuses(s, A) {
+    var p = player();
+    if (!p) return;
+    var rows = $('az-rows-val'); if (rows) rows.textContent = String(p.completedRows || 0);
+    var cols = $('az-cols-val'); if (cols) cols.textContent = String(p.completedColumns || 0);
+    var colors = $('az-colors-val'); if (colors) colors.textContent = String(p.completedColors || 0);
+    var total = $('az-total');
+    if (total) total.textContent = String(A.playerTotal(s, selected));
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    var minus = $('az-tiles-minus');
+    var plus = $('az-tiles-plus');
+    var val = $('az-tiles-val');
+    var prev = $('az-round-prev');
+    var next = $('az-round-next');
+    var add = $('az-add-round');
+    if (minus) minus.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.adjustTilePoints(s, selected, s.currentRound || 0, -1));
+    });
+    if (plus) plus.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.adjustTilePoints(s, selected, s.currentRound || 0, 1));
+    });
+    if (val) {
+      val.dataset.bound = '1';
+      val.addEventListener('click', function () { editing = 'tiles'; render(); });
+    }
+    if (prev) prev.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.setCurrentRound(s, Math.max(0, (s.currentRound || 0) - 1)));
+    });
+    if (next) next.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.setCurrentRound(s, Math.min(s.roundCount - 1, (s.currentRound || 0) + 1)));
+    });
+    if (add) add.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.addRound(s));
+    });
+    doc.querySelectorAll('#az-shell .az-bonus-row').forEach(function (row) {
+      row.querySelectorAll('.az-step').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var A = api(); var s = state(); if (!A || !s) return;
+          apply(A.adjustBonus(s, selected, row.dataset.bonus, Number(btn.dataset.dir) || 0));
+        });
+      });
+    });
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    bindOnce();
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    renderStandings(s, A);
+    renderTabs(s);
+    renderRound(s, A);
+    renderBonuses(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 4) return { ok: false, error: 'Azul needs 2 to 4 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.AzulUI = { render: render };
+  global.AzulSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -38683,6 +40156,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wingspan:    'Wingspan',
     harmonies:   'Harmonies',
     cascadia:    'Cascadia',
+    azul:        'Azul',
     other:       'Custom'
   };
 
@@ -39670,6 +41144,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Side A (River)', 'Side B (Islands)'], target: () => null, detailedLabel: 'Landscape' },
     { id: 'cascadia', name: 'Cascadia', img: 'assets/games/cascadia.svg', art: 'assets/games/cascadia.svg', icon: 'CA', minPlayers: 1, maxPlayers: 6, defaultPlayers: 3,
       versions: ['Standard'], target: () => null, detailedLabel: 'Wildlife' },
+    { id: 'azul', name: 'Azul', img: 'assets/games/azul.svg', art: 'assets/games/azul.svg', icon: 'AZ', minPlayers: 2, maxPlayers: 4, defaultPlayers: 3,
+      versions: ['Standard'], target: () => null, detailedLabel: 'Tiles' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -39726,6 +41202,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isHm = () => !!(currentGame && currentGame.type === 'harmonies' && HML());
   const CAL = () => global.CascadiaLogic || null;
   const isCa = () => !!(currentGame && currentGame.type === 'cascadia' && CAL());
+  const AZL = () => global.AzulLogic || null;
+  const isAz = () => !!(currentGame && currentGame.type === 'azul' && AZL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -39965,7 +41443,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -40015,6 +41493,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-harmonies', hmon);
     const caon = currentView === 'active' && isCa();
     document.body.classList.toggle('theme-cascadia', caon);
+    const azon = currentView === 'active' && isAz();
+    document.body.classList.toggle('theme-azul', azon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -40025,7 +41505,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -40201,7 +41681,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -40426,6 +41906,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.CascadiaSetup && global.CascadiaSetup.pending ? global.CascadiaSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Cascadia needs 1 to 6 players.'); return null; }
     }
+    if (selectedGame === 'azul') {
+      const pick = global.AzulSetup && global.AzulSetup.pending ? global.AzulSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Azul needs 2 to 4 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -40492,6 +41976,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'wingspan') wsStartGame();
     if (g.id === 'harmonies') hmStartGame();
     if (g.id === 'cascadia') caStartGame();
+    if (g.id === 'azul') azStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -40693,6 +42178,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const winners = top.length > 1 ? top.filter((r) => r.tokens === maxTokens) : top;
       return winners.map((r) => r.name).join(', ');
     }
+    if (game.type === 'azul') {
+      const rows = (game.players || []).map((p, i) => ({ i: i, name: p.name, score: Number(p.score) || 0, rowsDone: Number(p.completedRows) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      const maxRows = Math.max(...top.map((r) => r.rowsDone));
+      const winners = top.length > 1 ? top.filter((r) => r.rowsDone === maxRows) : top;
+      return winners.map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -40746,6 +42240,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isWs()) wsPrepareFinish(finished);
       if (isHm()) hmPrepareFinish(finished);
       if (isCa()) caPrepareFinish(finished);
+      if (isAz()) azPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -40792,7 +42287,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else renderGeneric();
     dockNotify();
   }
 
@@ -43279,6 +44774,64 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.AzulEngineSync = azApply;
+  function azApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.az = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        rounds: (p.rounds || []).map((r) => ({ tilePoints: r.tilePoints, floorCount: r.floorCount })),
+        completedRows: p.completedRows,
+        completedColumns: p.completedColumns,
+        completedColors: p.completedColors
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function azStartGame() {
+    const L = AZL(); if (!L || !currentGame) return;
+    const pick = global.AzulSetup && global.AzulSetup.pending ? global.AzulSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Standard'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Azul.'); return; }
+    azApply(started.state);
+  }
+  function renderAzul() {
+    if (!currentGame) return;
+    if (!currentGame.az && AZL()) azStartGame();
+    if (global.AzulUI) global.AzulUI.render();
+  }
+  function azPrepareFinish(finished) {
+    const L = AZL(); if (!L || !currentGame || !currentGame.az) return finished;
+    const rec = L.finish(currentGame.az);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.az;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -44394,6 +45947,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       caApply(r.state);
       return true;
     });
+    reg('azul', () => !!(AZL() && currentGame && currentGame.az && AZL().canUndo(currentGame.az)), () => {
+      if (!AZL() || !currentGame || !currentGame.az) return false;
+      const r = AZL().undo(currentGame.az);
+      if (!r || !r.ok) return false;
+      azApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -45247,6 +46807,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'wingspan': 'wingspan',
     'harmonies': 'harmonies',
     'cascadia': 'cascadia',
+    'azul': 'azul',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -46061,6 +47622,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Standard', 'Base Game', 'Base'],
         differences: ['1-6 players, including solo.', 'Bear, elk, salmon, hawk, and fox.', 'Highest total wins. Nature Tokens break a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { majorityBonuses: true }, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9i. AZUL
+    // -----------------------------------------------------------------------
+    azul: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard',
+        name: 'Standard',
+        tagline: 'Tile points, Floor Line penalties, and end-game wall bonuses.',
+        isDefault: true,
+        aliases: ['Standard', 'Base Game', 'Base'],
+        differences: ['2-4 players.', 'Each round scores tile points minus the Floor Line.', 'Highest total wins. Completed rows break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 4, lowWins: false, houseRules: { floorClamp: true }, notes: 'Highest total wins.' }
       }
     ],
 
@@ -47127,7 +48704,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       euchre: 'euchre',
       wingspan: 'wingspan',
       harmonies: 'harmonies',
-      cascadia: 'cascadia'
+      cascadia: 'cascadia',
+      azul: 'azul'
     };
     return aliases[k] || k;
   }
@@ -47469,6 +49047,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: true,
         hint: 'Official Cascadia awards majority bonuses automatically from the largest corridors.',
         diff: (v) => v ? 'Habitat majority bonuses are scored.' : 'Habitat majority bonuses are scored.'
+      }
+    ],
+
+    azul: [
+      {
+        key: 'floorClamp', label: 'Floor Line Clamp', type: 'boolean',
+        defaultValue: true,
+        hint: 'Official Azul never lets a running score drop below 0 after a round.',
+        diff: (v) => v ? 'Scores stay at 0 or higher after each round.' : 'Scores stay at 0 or higher after each round.'
       }
     ],
 
@@ -50331,7 +51918,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -51021,6 +52608,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
     cascadia:    { name: 'Cascadia',    low: false, unit: null },
+    azul:        { name: 'Azul',        low: false, unit: 'Round' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -51032,7 +52620,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     euchre: 'euchre',
     wingspan: 'wingspan',
     harmonies: 'harmonies',
-    cascadia: 'cascadia' };
+    cascadia: 'cascadia',
+    azul: 'azul' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -51055,6 +52644,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const Hearts = () => lib('TallyItHearts', './hearts_scoring.js');
   const OhHell = () => lib('TallyItOhHell', './ohhell_scoring.js');
   const SW = () => lib('SevenWondersLogic', './seven_wonders_logic.js');
+  const AZ = () => lib('AzulLogic', './azul_logic.js');
+  function AZFloor(count) {
+    const L = AZ();
+    if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
+    const table = [0, -1, -2, -4, -6, -8, -11, -14];
+    const n = Math.max(0, Math.min(7, Math.trunc(Number(count) || 0)));
+    return table[n];
+  }
 
   function isLow(rec, gk) {
     if (typeof rec.lowWins === 'boolean') return rec.lowWins;
@@ -51426,7 +53023,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -51492,6 +53089,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'cascadia') {
         const tokens = extra.natureTokens || [];
         if (a.score === extra.bestScore) return (tokens[b.index] || 0) - (tokens[a.index] || 0);
+      }
+      if (gk === 'azul') {
+        const rowsDone = extra.completedRows || [];
+        if (a.score === extra.bestScore) return (rowsDone[b.index] || 0) - (rowsDone[a.index] || 0);
       }
       return 0;
     });
@@ -51668,6 +53269,43 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ];
         const best = scores.reduce((m, n) => Math.max(m, n), 0);
         extra.bestScore = best;
+      }
+    } else if (gk === 'azul') {
+      extra.completedRows = players.map((p) => num(p.completedRows));
+      if (players.some((p) => Array.isArray(p.rounds) || p.completedRows != null || p.tilePoints != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        const roundCount = players.reduce((m, p) => Math.max(m, Array.isArray(p.rounds) ? p.rounds.length : 0), 0);
+        categories = [];
+        for (let ri = 0; ri < roundCount; ri++) {
+          categories.push({
+            key: 'round-' + ri,
+            label: 'Round ' + (ri + 1),
+            values: players.map((p) => {
+              const r = Array.isArray(p.rounds) ? p.rounds[ri] : null;
+              const tiles = num(r && r.tilePoints);
+              const floor = r ? (AZFloor(r.floorCount)) : 0;
+              return tiles + floor;
+            })
+          });
+        }
+        categories.push({ key: 'completedRows', label: 'Rows', values: extra.completedRows });
+        categories.push({ key: 'completedColumns', label: 'Columns', values: players.map((p) => num(p.completedColumns)) });
+        categories.push({ key: 'completedColors', label: 'Colors', values: players.map((p) => num(p.completedColors)) });
+        categories.push({ key: 'bonusTotal', label: 'End-game bonuses', values: players.map((p) => num(p.bonusTotal)), readOnly: true });
+        rounds = [];
+        for (let ri = 0; ri < roundCount; ri++) {
+          rounds.push({
+            number: ri + 1,
+            label: 'Round ' + (ri + 1),
+            deltas: players.map((p) => {
+              const r = Array.isArray(p.rounds) ? p.rounds[ri] : null;
+              return num(r && r.tilePoints) + AZFloor(r && r.floorCount);
+            }),
+            running: null
+          });
+        }
+        extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -51897,6 +53535,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       if (scoreEdits.length && rec.players.some((p) => p.bear != null)) errors.push('Cascadia totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'azul') {
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'bonusTotal') { errors.push('Azul end-game bonuses are computed from rows, columns, and colors'); return; }
+        const v = num(c.value);
+        if (/^round-\d+$/.test(c.key)) {
+          const ri = Number(c.key.slice(6));
+          p.rounds = Array.isArray(p.rounds) ? p.rounds : [];
+          while (p.rounds.length <= ri) p.rounds.push({ tilePoints: 0, floorCount: 0 });
+          if (v < 0) { errors.push('Azul tile points cannot be negative'); return; }
+          p.rounds[ri].tilePoints = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        if (c.key === 'completedRows' || c.key === 'completedColumns' || c.key === 'completedColors') {
+          if (v < 0 || v > 5) { errors.push('Azul bonus counts are 0 to 5'); return; }
+          p[c.key] = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        errors.push('Unknown Azul category ' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -52023,6 +53687,46 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       scores = rec.players.map((p) => num(p.score));
       extra.natureTokens = rec.players.map((p) => num(p.natureTokens));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'azul') {
+      const L = AZ();
+      rec.players.forEach((p) => {
+        p.completedRows = Math.max(0, Math.min(5, num(p.completedRows)));
+        p.completedColumns = Math.max(0, Math.min(5, num(p.completedColumns)));
+        p.completedColors = Math.max(0, Math.min(5, num(p.completedColors)));
+        p.rounds = Array.isArray(p.rounds) ? p.rounds.map((r) => ({
+          tilePoints: Math.max(0, num(r && r.tilePoints)),
+          floorCount: Math.max(0, Math.min(7, num(r && r.floorCount)))
+        })) : [{ tilePoints: 0, floorCount: 0 }];
+      });
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.tilePoints = summary.tilePoints;
+            p.floorPenalty = summary.floorPenalty;
+            p.roundTotal = summary.roundTotal;
+            p.rowBonus = summary.rowBonus;
+            p.columnBonus = summary.columnBonus;
+            p.colorBonus = summary.colorBonus;
+            p.bonusTotal = summary.bonusTotal;
+            p.score = summary.total;
+          });
+        }
+      } else {
+        rec.players.forEach((p) => {
+          let running = 0;
+          (p.rounds || []).forEach((r) => {
+            running = Math.max(0, running + num(r.tilePoints) + AZFloor(r.floorCount));
+          });
+          p.roundTotal = running;
+          p.bonusTotal = p.completedRows * 2 + p.completedColumns * 7 + p.completedColors * 10;
+          p.score = running + p.bonusTotal;
+        });
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.completedRows = rec.players.map((p) => num(p.completedRows));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === '7wonders') {
       const L = SW();
@@ -52731,7 +54435,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -58526,6 +60230,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wingspan: ['Wingspan', '#FFFDF8', '#1E3338', '#4E646A', 'rgba(59,109,120,.22)', '#FAF8F3', '#3B6D78', '#F7FBFC', SERIF],
     harmonies: ['Harmonies', '#FFFDF8', '#1A3340', '#4E646A', 'rgba(28,92,104,.22)', '#FBF6EA', '#1C5C68', '#F7FBFC', SERIF],
     cascadia: ['Cascadia', '#FFFAF0', '#22333B', '#4D5D64', 'rgba(23,92,110,.22)', '#F8F3E6', '#2F6B45', '#F7FBFC', SERIF],
+    azul: ['Azul', '#FFF8EA', '#4A2312', '#6A3B24', 'rgba(74,35,18,.22)', '#FAF2E1', '#C84B18', '#FFF8EA', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -61240,7 +62945,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -62060,12 +63765,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -62375,7 +64080,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -62834,7 +64539,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

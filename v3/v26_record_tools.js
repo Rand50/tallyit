@@ -38,6 +38,7 @@
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
     cascadia:    { name: 'Cascadia',    low: false, unit: null },
+    azul:        { name: 'Azul',        low: false, unit: 'Round' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -49,7 +50,8 @@
     euchre: 'euchre',
     wingspan: 'wingspan',
     harmonies: 'harmonies',
-    cascadia: 'cascadia' };
+    cascadia: 'cascadia',
+    azul: 'azul' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -72,6 +74,14 @@
   const Hearts = () => lib('TallyItHearts', './hearts_scoring.js');
   const OhHell = () => lib('TallyItOhHell', './ohhell_scoring.js');
   const SW = () => lib('SevenWondersLogic', './seven_wonders_logic.js');
+  const AZ = () => lib('AzulLogic', './azul_logic.js');
+  function AZFloor(count) {
+    const L = AZ();
+    if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
+    const table = [0, -1, -2, -4, -6, -8, -11, -14];
+    const n = Math.max(0, Math.min(7, Math.trunc(Number(count) || 0)));
+    return table[n];
+  }
 
   function isLow(rec, gk) {
     if (typeof rec.lowWins === 'boolean') return rec.lowWins;
@@ -443,7 +453,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -509,6 +519,10 @@
       if (gk === 'cascadia') {
         const tokens = extra.natureTokens || [];
         if (a.score === extra.bestScore) return (tokens[b.index] || 0) - (tokens[a.index] || 0);
+      }
+      if (gk === 'azul') {
+        const rowsDone = extra.completedRows || [];
+        if (a.score === extra.bestScore) return (rowsDone[b.index] || 0) - (rowsDone[a.index] || 0);
       }
       return 0;
     });
@@ -685,6 +699,43 @@
         ];
         const best = scores.reduce((m, n) => Math.max(m, n), 0);
         extra.bestScore = best;
+      }
+    } else if (gk === 'azul') {
+      extra.completedRows = players.map((p) => num(p.completedRows));
+      if (players.some((p) => Array.isArray(p.rounds) || p.completedRows != null || p.tilePoints != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        const roundCount = players.reduce((m, p) => Math.max(m, Array.isArray(p.rounds) ? p.rounds.length : 0), 0);
+        categories = [];
+        for (let ri = 0; ri < roundCount; ri++) {
+          categories.push({
+            key: 'round-' + ri,
+            label: 'Round ' + (ri + 1),
+            values: players.map((p) => {
+              const r = Array.isArray(p.rounds) ? p.rounds[ri] : null;
+              const tiles = num(r && r.tilePoints);
+              const floor = r ? (AZFloor(r.floorCount)) : 0;
+              return tiles + floor;
+            })
+          });
+        }
+        categories.push({ key: 'completedRows', label: 'Rows', values: extra.completedRows });
+        categories.push({ key: 'completedColumns', label: 'Columns', values: players.map((p) => num(p.completedColumns)) });
+        categories.push({ key: 'completedColors', label: 'Colors', values: players.map((p) => num(p.completedColors)) });
+        categories.push({ key: 'bonusTotal', label: 'End-game bonuses', values: players.map((p) => num(p.bonusTotal)), readOnly: true });
+        rounds = [];
+        for (let ri = 0; ri < roundCount; ri++) {
+          rounds.push({
+            number: ri + 1,
+            label: 'Round ' + (ri + 1),
+            deltas: players.map((p) => {
+              const r = Array.isArray(p.rounds) ? p.rounds[ri] : null;
+              return num(r && r.tilePoints) + AZFloor(r && r.floorCount);
+            }),
+            running: null
+          });
+        }
+        extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -914,6 +965,32 @@
       });
       if (scoreEdits.length && rec.players.some((p) => p.bear != null)) errors.push('Cascadia totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'azul') {
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'bonusTotal') { errors.push('Azul end-game bonuses are computed from rows, columns, and colors'); return; }
+        const v = num(c.value);
+        if (/^round-\d+$/.test(c.key)) {
+          const ri = Number(c.key.slice(6));
+          p.rounds = Array.isArray(p.rounds) ? p.rounds : [];
+          while (p.rounds.length <= ri) p.rounds.push({ tilePoints: 0, floorCount: 0 });
+          if (v < 0) { errors.push('Azul tile points cannot be negative'); return; }
+          p.rounds[ri].tilePoints = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        if (c.key === 'completedRows' || c.key === 'completedColumns' || c.key === 'completedColors') {
+          if (v < 0 || v > 5) { errors.push('Azul bonus counts are 0 to 5'); return; }
+          p[c.key] = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        errors.push('Unknown Azul category ' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -1040,6 +1117,46 @@
       }
       scores = rec.players.map((p) => num(p.score));
       extra.natureTokens = rec.players.map((p) => num(p.natureTokens));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'azul') {
+      const L = AZ();
+      rec.players.forEach((p) => {
+        p.completedRows = Math.max(0, Math.min(5, num(p.completedRows)));
+        p.completedColumns = Math.max(0, Math.min(5, num(p.completedColumns)));
+        p.completedColors = Math.max(0, Math.min(5, num(p.completedColors)));
+        p.rounds = Array.isArray(p.rounds) ? p.rounds.map((r) => ({
+          tilePoints: Math.max(0, num(r && r.tilePoints)),
+          floorCount: Math.max(0, Math.min(7, num(r && r.floorCount)))
+        })) : [{ tilePoints: 0, floorCount: 0 }];
+      });
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.tilePoints = summary.tilePoints;
+            p.floorPenalty = summary.floorPenalty;
+            p.roundTotal = summary.roundTotal;
+            p.rowBonus = summary.rowBonus;
+            p.columnBonus = summary.columnBonus;
+            p.colorBonus = summary.colorBonus;
+            p.bonusTotal = summary.bonusTotal;
+            p.score = summary.total;
+          });
+        }
+      } else {
+        rec.players.forEach((p) => {
+          let running = 0;
+          (p.rounds || []).forEach((r) => {
+            running = Math.max(0, running + num(r.tilePoints) + AZFloor(r.floorCount));
+          });
+          p.roundTotal = running;
+          p.bonusTotal = p.completedRows * 2 + p.completedColumns * 7 + p.completedColors * 10;
+          p.score = running + p.bonusTotal;
+        });
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.completedRows = rec.players.map((p) => num(p.completedRows));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === '7wonders') {
       const L = SW();

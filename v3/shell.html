@@ -193,6 +193,8 @@ body.theme-catan .app-header { display: none; }
 #hm-shell { display: none; }
 /* Cascadia Pacific Northwest Field Journal: only shown with body.theme-cascadia */
 #ca-shell { display: none; }
+/* Azul Sintra Terracotta & Cobalt Mosaic: only shown with body.theme-azul */
+#az-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -363,6 +365,11 @@ __HM_CSS__
 <!-- ===================== CASCADIA (Pacific Northwest Field Journal; strictly scoped to body.theme-cascadia) ===================== -->
 <style id="cascadia-theme">
 __CA_CSS__
+</style>
+
+<!-- ===================== AZUL (Sintra Terracotta & Cobalt Mosaic; strictly scoped to body.theme-azul) ===================== -->
+<style id="azul-theme">
+__AZ_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -685,6 +692,9 @@ __HM_MARKUP__
     <!-- Cascadia Pacific Northwest Field Journal: only visible with body.theme-cascadia -->
 __CA_MARKUP__
 
+    <!-- Azul Sintra Terracotta & Cobalt Mosaic: only visible with body.theme-azul -->
+__AZ_MARKUP__
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -1003,6 +1013,13 @@ __CA_LOGIC__
 </script>
 <script id="cascadia-ui">
 __CA_JS__
+</script>
+<!-- Azul scoring (window.AzulLogic) + UI (window.AzulUI) -->
+<script id="azul-logic">
+__AZ_LOGIC__
+</script>
+<script id="azul-ui">
+__AZ_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
