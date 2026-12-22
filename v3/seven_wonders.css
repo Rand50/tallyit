@@ -1200,23 +1200,6 @@ body.theme-seven-wonders #view-active #sw-shell {
     padding: 0 36px 2px;
   }
 
-  body.theme-seven-wonders .sw-body {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: start;
-    gap: 10px 22px;
-    flex: 1 1 auto;
-    width: 100%;
-  }
-
-  body.theme-seven-wonders .sw-col-standings,
-  body.theme-seven-wonders .sw-col-score {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-    min-height: 0;
-  }
-
   body.theme-seven-wonders .sw-leaderboard {
     flex: 0 0 auto;
   }
@@ -1285,15 +1268,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 }
 
-@media (min-width: 820px) and (max-width: 1099px) {
-  body.theme-seven-wonders .sw-body {
-    align-items: start;
-  }
-
-  body.theme-seven-wonders .sw-col-score .sw-cat-card {
-    flex: 0 0 auto;
-  }
-
+@media (min-width: 820px) and (max-width: 1023px) {
   body.theme-seven-wonders .sw-banner {
     height: 240px;
   }
@@ -1302,12 +1277,16 @@ body.theme-seven-wonders #view-active #sw-shell {
     object-position: center 48%;
   }
 
+  body.theme-seven-wonders .sw-folio {
+    padding: 16px 22px 12px;
+  }
+
   body.theme-seven-wonders .sw-title {
     font-size: 34px;
   }
 
   body.theme-seven-wonders .sw-lb-row {
-    padding: 16px 16px;
+    padding: 14px 16px;
   }
 
   body.theme-seven-wonders .sw-lb-name {
@@ -1319,7 +1298,14 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-cat-tab {
+    min-width: 0;
     padding: 8px 4px 7px;
+    font-size: 12px;
+  }
+
+  body.theme-seven-wonders .sw-cat-tab > span:last-child {
+    overflow: visible;
+    text-overflow: clip;
   }
 
   body.theme-seven-wonders .sw-row {
@@ -1337,6 +1323,30 @@ body.theme-seven-wonders #view-active #sw-shell {
 
   body.theme-seven-wonders .sw-footer {
     margin-top: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body.theme-seven-wonders .sw-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 10px 22px;
+    flex: 1 1 auto;
+    width: 100%;
+  }
+
+  body.theme-seven-wonders .sw-col-standings,
+  body.theme-seven-wonders .sw-col-score {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  body.theme-seven-wonders .sw-leaderboard,
+  body.theme-seven-wonders .sw-cat-card {
+    flex: 0 0 auto;
   }
 }
 
