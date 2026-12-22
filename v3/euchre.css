@@ -15,8 +15,8 @@ body.theme-euchre {
   background-color: var(--eu-felt);
   background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
   background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% auto;
+  background-position: center -16vh;
+  background-size: auto 140%;
   color: #f6f0e4;
   font-family: var(--eu-sans);
   overflow-x: hidden;
@@ -28,25 +28,15 @@ body.theme-euchre .app-header {
   width: 100%;
   margin: 0;
   padding: calc(8px + var(--tt-sat-c, 0px)) 12px 8px;
-  background-color: #0e4a34;
-  background-image: none;
-  color: #f7f1e4;
-  border-bottom: 0;
-}
-body.theme-euchre .app-header::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 54px;
-  z-index: -1;
-  pointer-events: none;
   background-color: #3a2414;
-  background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  background-image:
+    linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),
+    url("assets/euchre/euchre-parlor-baize-bg.jpg");
   background-repeat: no-repeat;
   background-position: center top;
-  background-size: 100% auto;
+  background-size: auto 900%;
+  color: #f7f1e4;
+  border-bottom: 0;
 }
 body.theme-euchre .app-header .app-brand h1,
 body.theme-euchre .app-header .app-brand-mark {
@@ -141,7 +131,7 @@ body.theme-euchre .eu-parlor::after {
   height: 36px;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(180deg, rgba(14, 74, 52, 0) 0%, rgba(14, 74, 52, 0.72) 62%, #0e4a34 100%);
+  background: linear-gradient(180deg, rgba(14, 74, 52, 0) 0%, rgba(14, 74, 52, 0.45) 58%, rgba(14, 74, 52, 0) 100%);
 }
 body.theme-euchre .eu-crest {
   position: relative;
@@ -400,7 +390,6 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
     background-size: cover;
     background-position: center top;
   }
-  body.theme-euchre .app-header::before { display: none; }
   body.theme-euchre .eu-card { min-height: 0; padding: 28px 22px 22px; }
   body.theme-euchre .eu-team-score { font-size: 76px; margin: 6px 0 12px; }
   body.theme-euchre .eu-pips { margin-bottom: 16px; }
