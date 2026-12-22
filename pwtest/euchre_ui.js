@@ -172,12 +172,14 @@ async function scoreUntil(P, a, b) {
     if (vp.n === 'phone402') {
       const rail = await P.evaluate(() => {
         const header = document.querySelector('.app-header').getBoundingClientRect();
+        const btn = document.querySelector('.v20-hmenu-btn').getBoundingClientRect();
         const parlor = document.querySelector('.eu-parlor').getBoundingClientRect();
         const crest = document.querySelector('.eu-crest').getBoundingClientRect();
-        return { headerH: header.height, headerTop: header.top, jacks: crest.top - parlor.top };
+        const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
+        return { headerH: header.height, headerTop: header.top, btnTop: btn.top, sat, jacks: crest.top - parlor.top };
       });
-      check(T('Phone tracker rail is a thin band at the top'), rail.headerTop <= 1 && rail.headerH <= 68, rail);
-      check(T('Phone Bowers stand above the EUCHRE ribbon'), rail.jacks >= 110, rail);
+      check(T('Phone tracker rail is a thin band at the top'), rail.headerTop <= 1 && rail.headerH <= 68 + rail.sat && rail.btnTop >= rail.sat, rail);
+      check(T('Phone Bowers stand above the EUCHRE ribbon'), rail.jacks >= 100, rail);
     }
     if (vp.n === 'phone402') check(T('Phone stacks the two scorecards'), mid.stacked, mid);
     else check(T('Tablet and desktop place scorecards side by side'), mid.side && mid.shellW > 560, mid);

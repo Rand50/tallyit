@@ -10171,7 +10171,7 @@ body.theme-euchre .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: 8px 12px 6px;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 6px;
   background-color: #3a2414;
   background-image:
     linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),
@@ -10254,9 +10254,9 @@ body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
 body.theme-euchre .eu-parlor {
   position: relative;
   flex: 0 0 auto;
-  min-height: 188px;
+  min-height: 170px;
   margin: 0;
-  padding: 124px 12px 0;
+  padding: 106px 12px 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -10334,7 +10334,7 @@ body.theme-euchre .eu-card {
   background-position: center;
   border-radius: 16px;
   border: 1.5px solid var(--eu-trim);
-  padding: 5px 8px 5px;
+  padding: 3px 8px 3px;
   text-align: center;
   position: relative;
   display: flex;
@@ -10377,7 +10377,7 @@ body.theme-euchre .eu-card-1 .eu-team-score { color: var(--eu-navy); }
 body.theme-euchre .eu-team-score {
   margin: 0 0 4px;
   font-family: var(--eu-serif);
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 0.88;
   font-variant-numeric: lining-nums;
@@ -10466,7 +10466,7 @@ body.theme-euchre .eu-msg[hidden] { display: none; }
 body.theme-euchre .eu-win {
   flex: 0 0 auto;
   margin: 0 12px;
-  padding: 8px 10px 8px;
+  padding: 6px 10px 6px;
   border-radius: 12px;
   border: 1.5px solid #c6a15a;
   background-color: var(--eu-ivory);
