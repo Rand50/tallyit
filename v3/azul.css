@@ -557,8 +557,24 @@ body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terr
   body.theme-azul .az-ledger { gap: 10px; padding-bottom: 28px; }
   body.theme-azul #az-shell { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
+@media (min-width: 768px) {
+  body.theme-azul .az-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+  /* 62% crops the arch off this short banner; keep the sunlit arch in frame. */
+  body.theme-azul .az-panorama { background-position: center, center 35%; }
+  body.theme-azul .az-brand { margin-top: 46px; }
+}
 @media (min-width: 1024px) {
-  body.theme-azul .az-hero { padding-left: 28px; padding-right: 28px; }
+  body.theme-azul .az-hero {
+    padding-left: 28px;
+    padding-right: 28px;
+    min-height: calc(196px + var(--tt-sat, 0px));
+    height: calc(196px + var(--tt-sat, 0px));
+  }
+  body.theme-azul .az-panorama { background-position: center, center 35%; }
+  body.theme-azul .az-brand { margin-top: 52px; }
   body.theme-azul .az-brand { font-size: 46px; }
   body.theme-azul .az-standings,
   body.theme-azul .az-tabs,

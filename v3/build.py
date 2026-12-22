@@ -630,7 +630,7 @@ def _az_scope(css):
         sel, br = m.group(1).strip(), m.group(2)
         if br == '{':
             if depth == 0 and sel.startswith('@media'):
-                if sel not in ('@media (min-width: 700px)', '@media (min-width: 700px) and (max-width: 1023px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
+                if sel not in ('@media (min-width: 700px)', '@media (min-width: 768px)', '@media (min-width: 700px) and (max-width: 1023px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
                     raise SystemExit('azul.css: unexpected @media ' + sel)
             elif depth == 0 and not sel.startswith('@keyframes'):
                 for part in sel.split(','):
