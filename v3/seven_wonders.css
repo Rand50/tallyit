@@ -65,7 +65,7 @@ body.theme-seven-wonders #sw-shell {
 body.theme-seven-wonders .sw-banner {
   position: relative;
   z-index: 2;
-  height: 185px;
+  height: calc(185px + var(--tt-sat, 0px));
   margin: 0 0 -4px;
   overflow: hidden;
   pointer-events: none;
@@ -1174,7 +1174,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   }
 
   body.theme-seven-wonders .sw-banner {
-    height: 220px;
+    height: calc(220px + var(--tt-sat, 0px));
     margin-bottom: -4px;
     flex: 0 0 auto;
   }
@@ -1270,7 +1270,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 820px) and (max-width: 1023px) {
   body.theme-seven-wonders .sw-banner {
-    height: 240px;
+    height: calc(240px + var(--tt-sat, 0px));
   }
 
   body.theme-seven-wonders .sw-banner img {
@@ -1352,7 +1352,7 @@ body.theme-seven-wonders #view-active #sw-shell {
 
 @media (min-width: 1100px) {
   body.theme-seven-wonders .sw-banner {
-    height: 245px;
+    height: calc(245px + var(--tt-sat, 0px));
   }
 
   body.theme-seven-wonders .sw-banner img {

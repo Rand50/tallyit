@@ -127,7 +127,7 @@ body.theme-cascadia #ca-shell *::after { box-sizing: border-box; }
 
 body.theme-cascadia .ca-flora {
   position: absolute;
-  top: 118px;
+  top: calc(118px + var(--tt-sat, 0px));
   bottom: 0;
   width: 78px;
   pointer-events: none;
@@ -162,7 +162,7 @@ body.theme-cascadia .ca-panorama {
   position: absolute;
   left: 0;
   right: 0;
-  top: var(--tt-sat, 0px);
+  top: 0;
   bottom: 0;
   background-image:
     linear-gradient(180deg, rgba(231, 241, 246, 0.18) 0%, rgba(248, 243, 230, 0) 42%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
