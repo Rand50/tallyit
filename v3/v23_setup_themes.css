@@ -862,7 +862,7 @@
 /* 15. EUCHRE — Classic Midwest Card Parlor (emerald baize + linen card) */
 #setup-screen.setup-theme-euchre {
   --st-bg: #0e4a34;
-  --st-bg-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  --st-bg-image: none;
   --st-card: #f4eedc;
   --st-card-border: #8e1d28;
   --st-surface: #efe4d0;
@@ -929,6 +929,22 @@
   color: #f7f1e4;
   border-color: #e4c98a;
 }
+#setup-screen.setup-theme-euchre .v21-cta-label,
+#setup-screen.setup-theme-euchre .v21-cta-meta {
+  color: #f7f1e4;
+}
+#setup-screen.setup-theme-euchre {
+  padding: 2px 8px 168px;
+}
+#setup-screen.setup-theme-euchre .card {
+  padding: 8px 12px 8px;
+  margin-bottom: 0;
+}
+#setup-screen.setup-theme-euchre #setup-players-section h3 { margin-top: 0.35rem; }
+#setup-screen.setup-theme-euchre #eu-setup { margin: 6px 0 2px; }
+#setup-screen.setup-theme-euchre .eu-setup-label { margin: 6px 0 4px; }
+#setup-screen.setup-theme-euchre .v61-game-options { margin: 4px 0 2px; }
+#setup-screen.setup-theme-euchre .soc-setup-block { margin-bottom: 6px; }
 
 /* 16. WINGSPAN — Three Habitats Board */
 #setup-screen.setup-theme-wingspan {

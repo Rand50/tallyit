@@ -71,6 +71,10 @@
     });
     renderRecent(s, A);
     var over = s.winnerTeam != null;
+    if (over) {
+      var recentEl = $('eu-recent');
+      if (recentEl) { recentEl.hidden = true; recentEl.textContent = ''; }
+    }
     doc.querySelectorAll('#eu-shell .eu-act').forEach(function (btn) { btn.disabled = over; });
     var win = $('eu-win');
     var winText = $('eu-win-text');

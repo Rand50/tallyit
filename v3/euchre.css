@@ -28,15 +28,25 @@ body.theme-euchre .app-header {
   width: 100%;
   margin: 0;
   padding: calc(8px + var(--tt-sat-c, 0px)) 12px 8px;
-  background-color: #3a2414;
-  background-image:
-    linear-gradient(180deg, rgba(28, 14, 6, 0.18), rgba(28, 14, 6, 0.28)),
-    url("assets/euchre/euchre-parlor-baize-bg.jpg");
-  background-repeat: no-repeat;
-  background-position: center top;
-  background-size: 100% 820%;
+  background-color: #0e4a34;
+  background-image: none;
   color: #f7f1e4;
   border-bottom: 0;
+}
+body.theme-euchre .app-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 54px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #3a2414;
+  background-image: url("assets/euchre/euchre-parlor-baize-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
 }
 body.theme-euchre .app-header .app-brand h1,
 body.theme-euchre .app-header .app-brand-mark {
@@ -94,7 +104,7 @@ body.theme-euchre #eu-shell {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
   flex: 1 1 auto;
   width: 100%;
   max-width: none !important;
@@ -108,18 +118,30 @@ body.theme-euchre #eu-shell *::before,
 body.theme-euchre #eu-shell *::after { box-sizing: border-box; }
 
 body.theme-euchre .eu-parlor {
+  position: relative;
   flex: 0 0 auto;
-  min-height: 106px;
+  min-height: 142px;
   margin: 0;
-  padding: 56px 12px 0;
+  padding: 86px 12px 0;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   background-color: #0d4a34;
   background-image: url("assets/euchre/euchre-bowers-header.jpg");
   background-repeat: no-repeat;
-  background-size: 100% auto;
-  background-position: center -9vw;
+  background-size: 132% auto;
+  background-position: center -26px;
+}
+body.theme-euchre .eu-parlor::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -16px;
+  height: 36px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(14, 74, 52, 0) 0%, rgba(14, 74, 52, 0.72) 62%, #0e4a34 100%);
 }
 body.theme-euchre .eu-crest {
   position: relative;
@@ -154,13 +176,20 @@ body.theme-euchre .eu-sub {
   color: #5c5144;
 }
 
+body.theme-euchre .eu-win,
+body.theme-euchre .eu-scores,
+body.theme-euchre .eu-recent,
+body.theme-euchre .eu-msg {
+  position: relative;
+  z-index: 2;
+}
 body.theme-euchre .eu-scores {
   flex: 0 0 auto;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 6px;
   min-height: auto;
-  padding: 8px 12px 0;
+  padding: 6px 12px 0;
   align-content: stretch;
 }
 body.theme-euchre .eu-card {
@@ -171,7 +200,7 @@ body.theme-euchre .eu-card {
   background-position: center;
   border-radius: 16px;
   border: 1.5px solid var(--eu-trim);
-  padding: 7px 8px 7px;
+  padding: 5px 8px 5px;
   text-align: center;
   position: relative;
   display: flex;
@@ -214,7 +243,7 @@ body.theme-euchre .eu-card-1 .eu-team-score { color: var(--eu-navy); }
 body.theme-euchre .eu-team-score {
   margin: 0 0 4px;
   font-family: var(--eu-serif);
-  font-size: 36px;
+  font-size: 32px;
   font-weight: 700;
   line-height: 0.88;
   font-variant-numeric: lining-nums;
@@ -224,7 +253,7 @@ body.theme-euchre .eu-pips {
   justify-content: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   min-height: 0;
 }
 body.theme-euchre .eu-pip {
@@ -288,7 +317,7 @@ body.theme-euchre .eu-act:disabled { opacity: 0.45; }
 body.theme-euchre .eu-recent {
   flex: 0 0 auto;
   margin: 0 12px 2px;
-  padding: 6px 10px;
+  padding: 4px 10px;
   border-radius: 10px;
   background: rgba(8, 32, 22, 0.78);
   color: #f4efe4;
@@ -303,17 +332,19 @@ body.theme-euchre .eu-msg[hidden] { display: none; }
 body.theme-euchre .eu-win {
   flex: 0 0 auto;
   margin: 0 12px;
-  padding: 12px;
-  border-radius: 14px;
+  padding: 8px 10px 8px;
+  border-radius: 12px;
+  border: 1.5px solid #c6a15a;
   background-color: var(--eu-ivory);
   background-image: url("assets/euchre/euchre-linen-card-texture.jpg");
   background-size: cover;
   text-align: center;
+  box-shadow: inset 0 0 0 3px var(--eu-ivory), inset 0 0 0 4.5px #c6a15a;
 }
 body.theme-euchre .eu-win-text {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-family: var(--eu-serif);
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--eu-felt-deep);
 }
@@ -369,6 +400,7 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
     background-size: cover;
     background-position: center top;
   }
+  body.theme-euchre .app-header::before { display: none; }
   body.theme-euchre .eu-card { min-height: 0; padding: 28px 22px 22px; }
   body.theme-euchre .eu-team-score { font-size: 76px; margin: 6px 0 12px; }
   body.theme-euchre .eu-pips { margin-bottom: 16px; }
@@ -392,8 +424,8 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
     padding: 16px 22px 12px;
   }
   body.theme-euchre .eu-scores {
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 0 0 auto;
+    min-height: auto;
     padding-top: 16px;
   }
   body.theme-euchre .eu-title { font-size: 40px; letter-spacing: 0.16em; }
@@ -409,7 +441,8 @@ body.theme-euchre #eu-shell button:focus-visible { outline: 2px solid #f7f1e4; o
   body.theme-euchre .eu-card {
     padding: 28px 22px 22px;
     border-radius: 18px;
-    justify-content: space-evenly;
+    justify-content: center;
+    gap: 2px;
   }
   body.theme-euchre .eu-team-name { font-size: 28px; }
   body.theme-euchre .eu-team-score { font-size: 76px; margin: 6px 0 12px; }
