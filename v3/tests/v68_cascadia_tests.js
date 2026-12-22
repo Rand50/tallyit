@@ -257,8 +257,8 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="ca-shell"|__CA_MARKUP__/);
   assert.match(read('sw.js'), /cascadia\.svg|cascadia-box-art/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v70-pwa-headers-2026-12-21'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v70-pwa-headers-2026-12-21'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v71-azul-2026-12-21'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v71-azul-2026-12-21'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

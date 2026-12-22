@@ -52,6 +52,7 @@
     wingspan:    'Wingspan',
     harmonies:   'Harmonies',
     cascadia:    'Cascadia',
+    azul:        'Azul',
     other:       'Custom'
   };
 

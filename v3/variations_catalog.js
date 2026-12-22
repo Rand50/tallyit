@@ -63,6 +63,7 @@
     'wingspan': 'wingspan',
     'harmonies': 'harmonies',
     'cascadia': 'cascadia',
+    'azul': 'azul',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -877,6 +878,22 @@
         aliases: ['Standard', 'Base Game', 'Base'],
         differences: ['1-6 players, including solo.', 'Bear, elk, salmon, hawk, and fox.', 'Highest total wins. Nature Tokens break a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { majorityBonuses: true }, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9i. AZUL
+    // -----------------------------------------------------------------------
+    azul: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard',
+        name: 'Standard',
+        tagline: 'Tile points, Floor Line penalties, and end-game wall bonuses.',
+        isDefault: true,
+        aliases: ['Standard', 'Base Game', 'Base'],
+        differences: ['2-4 players.', 'Each round scores tile points minus the Floor Line.', 'Highest total wins. Completed rows break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 4, lowWins: false, houseRules: { floorClamp: true }, notes: 'Highest total wins.' }
       }
     ],
 

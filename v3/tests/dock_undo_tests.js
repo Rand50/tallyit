@@ -112,6 +112,7 @@ require(path.join(ROOT, 'euchre_logic.js'));
 require(path.join(ROOT, 'wingspan_logic.js'));
 require(path.join(ROOT, 'harmonies_logic.js'));
 require(path.join(ROOT, 'cascadia_logic.js'));
+require(path.join(ROOT, 'azul_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -160,6 +161,13 @@ global.CascadiaSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 6) return { ok: false, error: 'Cascadia needs 1 to 6 players.' };
+    return { ok: true, sides: list };
+  }
+};
+global.AzulSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 4) return { ok: false, error: 'Azul needs 2 to 4 players.' };
     return { ok: true, sides: list };
   }
 };
@@ -529,9 +537,18 @@ t('cascadia: one Bear step undoes to the opening board', () => {
   });
 });
 
+t('azul: one Tile Points step undoes to the opening board', () => {
+  roundTrip('azul', () => {
+    const game = g();
+    const r = global.AzulLogic.adjustTilePoints(game.az, 0, 0, 1);
+    assert.ok(r && r.ok, r && r.error);
+    global.AzulEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);
