@@ -54,6 +54,7 @@
     cascadia:    'Cascadia',
     azul:        'Azul',
     yahtzee:     'Yahtzee',
+    liarsdice:   "Liar's Dice",
     other:       'Custom'
   };
 

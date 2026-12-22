@@ -25,7 +25,7 @@
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');

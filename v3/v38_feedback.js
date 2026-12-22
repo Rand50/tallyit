@@ -43,6 +43,7 @@
     cascadia: ['Cascadia', '#FFFAF0', '#22333B', '#4D5D64', 'rgba(23,92,110,.22)', '#F8F3E6', '#2F6B45', '#F7FBFC', SERIF],
     azul: ['Azul', '#FFF8EA', '#4A2312', '#6A3B24', 'rgba(74,35,18,.22)', '#FAF2E1', '#C84B18', '#FFF8EA', SERIF],
     yahtzee: ['Yahtzee', '#FFFDF8', '#2A1A12', '#6A4330', 'rgba(42,26,18,.18)', '#FFF6E8', '#E31C23', '#FFFFFF', SYS],
+    liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];

@@ -103,7 +103,11 @@
       harmonies: 'harmonies',
       cascadia: 'cascadia',
       azul: 'azul',
-      yahtzee: 'yahtzee'
+      yahtzee: 'yahtzee',
+      liarsdice: 'liarsdice',
+      'liars-dice': 'liarsdice',
+      "liar's dice": 'liarsdice',
+      'liars dice': 'liarsdice'
     };
     return aliases[k] || k;
   }
@@ -463,6 +467,21 @@
         defaultValue: true,
         hint: 'Official Yahtzee awards +35 when the Upper Section totals 63 or more.',
         diff: (v) => v ? 'Upper Bonus +35 is scored at 63.' : 'Upper Bonus +35 is scored at 63.'
+      }
+    ],
+
+    liarsdice: [
+      {
+        key: 'startingDice', label: 'Starting Dice', type: 'choice',
+        defaultValue: '5',
+        options: [
+          { value: '3', label: '3 dice' },
+          { value: '4', label: '4 dice' },
+          { value: '5', label: '5 dice' },
+          { value: '6', label: '6 dice' }
+        ],
+        hint: "Standard Liar's Dice starts each player with 5 dice.",
+        diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
       }
     ],
 

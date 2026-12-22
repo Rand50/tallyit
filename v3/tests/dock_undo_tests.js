@@ -114,6 +114,7 @@ require(path.join(ROOT, 'harmonies_logic.js'));
 require(path.join(ROOT, 'cascadia_logic.js'));
 require(path.join(ROOT, 'azul_logic.js'));
 require(path.join(ROOT, 'yahtzee_logic.js'));
+require(path.join(ROOT, 'liars_dice_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -176,6 +177,13 @@ global.YahtzeeSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 8) return { ok: false, error: 'Yahtzee needs 1 to 8 players.' };
+    return { ok: true, sides: list };
+  }
+};
+global.LiarsDiceSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 8) return { ok: false, error: "Liar's Dice needs 2 to 8 players." };
     return { ok: true, sides: list };
   }
 };
@@ -563,9 +571,18 @@ t('yahtzee: one Aces score undoes to the opening card', () => {
   });
 });
 
+t("liarsdice: one -1 Die undoes to the opening table", () => {
+  roundTrip('liarsdice', () => {
+    const game = g();
+    const r = global.LiarsDiceLogic.loseDie(game.ld, 0);
+    assert.ok(r && r.ok, r && r.error);
+    global.LiarsDiceEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

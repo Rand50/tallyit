@@ -166,6 +166,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
 }
 #setup-screen.setup-theme-wingspan { --st-sticky-bg: rgb(250, 248, 243); }
 #setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
+#setup-screen.setup-theme-liarsdice { --st-sticky-bg: #f7efe1; }
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) {
+  background-color: #f7efe1 !important;
+  background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%) !important;
+  --st-sticky-bg: #f7efe1;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .app-brand-mark {
+  color: #172A40 !important;
+}
+#game-grid .game-card[data-game="liarsdice"] .game-art {
+  object-fit: cover;
+  object-position: center 18%;
+  background: #172A40;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-azul) {
   background-color: #faf2e1 !important;
   background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%) !important;
@@ -314,6 +333,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   }
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
   #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; object-position: center top; background: transparent; }
+  #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
