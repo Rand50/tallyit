@@ -11928,7 +11928,6 @@ body.theme-cascadia {
 body.theme-cascadia.theme-cascadia.v262-ctl-body.v262-ctl-body {
   padding-bottom: 0 !important;
 }
-body.theme-cascadia .app-header,
 body.theme-cascadia #generic-board,
 body.theme-cascadia #catan-board,
 body.theme-cascadia #flip7-board,
@@ -11950,6 +11949,53 @@ body.theme-cascadia #ws-shell,
 body.theme-cascadia #hm-shell,
 body.theme-cascadia #dice-open-btn { display: none !important; }
 body.theme-cascadia #ca-shell { display: flex; }
+body.theme-cascadia .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-cascadia .app-header .app-brand { display: none; }
+body.theme-cascadia .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-cascadia .app-header .v20-fs-btn,
+body.theme-cascadia .app-header .v20-hmenu-btn,
+body.theme-cascadia .app-header .v20-inbox-btn,
+body.theme-cascadia .app-header button {
+  background: rgba(255, 250, 240, 0.78);
+  border: 1px solid rgba(34, 51, 59, 0.22);
+  color: #22333b;
+}
+body.theme-cascadia .app-header .v20-fs-btn svg,
+body.theme-cascadia .app-header .v20-hmenu-btn svg,
+body.theme-cascadia .app-header button svg {
+  color: #22333b;
+  stroke: #22333b;
+}
+body.theme-cascadia #btn-activity {
+  background: rgba(255, 250, 240, 0.78);
+  border-color: rgba(34, 51, 59, 0.22);
+  color: #22333b;
+}
+body.theme-cascadia #btn-activity svg {
+  color: #22333b;
+  stroke: #22333b;
+}
 
 body.theme-cascadia #view-active {
   max-width: none;
@@ -11984,14 +12030,16 @@ body.theme-cascadia #ca-shell *::after { box-sizing: border-box; }
 
 body.theme-cascadia .ca-flora {
   position: absolute;
-  top: 132px;
+  top: 118px;
   bottom: 0;
-  width: 72px;
+  width: 78px;
   pointer-events: none;
   z-index: 0;
   background-repeat: no-repeat;
-  background-size: contain;
-  opacity: 0.88;
+  background-size: auto 100%;
+  opacity: 0.92;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 28px), transparent 100%);
 }
 body.theme-cascadia .ca-flora-left {
   left: 0;
@@ -12008,19 +12056,23 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: 148px;
-  padding: calc(8px + var(--tt-sat, 0px)) 16px 10px;
+  min-height: calc(156px + var(--tt-sat, 0px));
+  padding: calc(10px + var(--tt-sat, 0px)) 16px 10px;
   overflow: hidden;
+  background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
 }
 body.theme-cascadia .ca-panorama {
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  top: var(--tt-sat, 0px);
+  bottom: 0;
   background-image:
-    linear-gradient(180deg, rgba(248, 243, 230, 0) 58%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
+    linear-gradient(180deg, rgba(231, 241, 246, 0.18) 0%, rgba(248, 243, 230, 0) 42%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
     url("assets/cascadia/cascadia-panorama.jpg");
   background-repeat: no-repeat, no-repeat;
   background-size: 100% 100%, cover;
-  background-position: center, center 28%;
+  background-position: center, center 18%;
   pointer-events: none;
 }
 body.theme-cascadia .ca-brand {
@@ -12322,7 +12374,21 @@ body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-
   body.theme-cascadia .ca-ledger { padding: 0 28px 12px; }
   body.theme-cascadia .ca-lab { font-size: 20px; }
   body.theme-cascadia .ca-val { font-size: 28px; }
-  body.theme-cascadia .ca-flora { width: 110px; top: 220px; }
+  body.theme-cascadia .ca-flora { width: 110px; top: 168px; }
+}
+@media (min-width: 700px) and (max-width: 1023px) {
+  body.theme-cascadia .ca-hero { min-height: calc(168px + var(--tt-sat, 0px)); }
+  body.theme-cascadia .ca-brand { font-size: 40px; }
+  body.theme-cascadia .ca-standings { padding: 4px 28px 6px; }
+  body.theme-cascadia .ca-seat { min-height: 68px; padding-top: 6px; padding-bottom: 6px; }
+  body.theme-cascadia .ca-seat-score { font-size: 30px; }
+  body.theme-cascadia .ca-tabs { margin-bottom: 6px; }
+  body.theme-cascadia .ca-ledger { gap: 6px; padding-bottom: 18px; }
+  body.theme-cascadia .ca-section { padding-top: 2px; padding-bottom: 2px; }
+  body.theme-cascadia .ca-section-h { margin-bottom: 2px; }
+  body.theme-cascadia .ca-row { min-height: 44px; }
+  body.theme-cascadia .ca-total { min-height: 40px; padding-top: 4px; padding-bottom: 6px; }
+  body.theme-cascadia #ca-shell { padding-bottom: calc(28px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (min-width: 1024px) {
   body.theme-cascadia .ca-hero { min-height: 188px; }
@@ -12342,7 +12408,7 @@ body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-
     padding: 0 32px 16px;
     width: 100%;
   }
-  body.theme-cascadia .ca-flora { width: 140px; }
+  body.theme-cascadia .ca-flora { width: 148px; top: 156px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.theme-cascadia .ca-seat,
@@ -16196,6 +16262,9 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  background-color: #f8f3e6;
+  background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
   --st-card: #fffaf0;
   --st-card-border: rgba(23, 92, 110, 0.2);
   --st-surface: #f5eee0;

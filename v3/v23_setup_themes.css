@@ -1105,6 +1105,9 @@
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  background-color: #f8f3e6;
+  background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
   --st-card: #fffaf0;
   --st-card-border: rgba(23, 92, 110, 0.2);
   --st-surface: #f5eee0;
