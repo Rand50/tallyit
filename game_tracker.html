@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v66-euchre-option-a-2026-12-21">
+<meta name="score-tracker-build" content="v68-cascadia-2026-12-21">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -191,6 +191,8 @@ body.theme-catan .app-header { display: none; }
 #ws-shell { display: none; }
 /* Harmonies painted landscape bands: only shown with body.theme-harmonies */
 #hm-shell { display: none; }
+/* Cascadia Pacific Northwest Field Journal: only shown with body.theme-cascadia */
+#ca-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -279,7 +281,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -383,11 +385,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -395,7 +397,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -406,13 +408,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -672,7 +674,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -686,7 +688,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -703,7 +705,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -711,16 +713,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -11528,6 +11530,459 @@ body.theme-harmonies #hm-shell.is-spirit .hm-foot { margin-top: 2px; padding-top
 
 </style>
 
+<!-- ===================== CASCADIA (Pacific Northwest Field Journal; strictly scoped to body.theme-cascadia) ===================== -->
+<style id="cascadia-theme">
+
+body.theme-cascadia {
+  --ca-cream: #f8f3e6;
+  --ca-page: #f5eee0;
+  --ca-ivory: #fffaf0;
+  --ca-ink: #22333b;
+  --ca-muted: #4d5d64;
+  --ca-teal: #175c6e;
+  --ca-teal-deep: #114854;
+  --ca-gold: #c5922a;
+  --ca-gold-ink: #fffaf0;
+  --ca-log: #2f6b45;
+  --ca-log-deep: #245536;
+  --ca-line: rgba(34, 51, 59, 0.16);
+  --ca-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--ca-cream);
+  background-image: none;
+  color: var(--ca-ink);
+  font-family: var(--ca-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-cascadia.theme-cascadia.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-cascadia .app-header,
+body.theme-cascadia #generic-board,
+body.theme-cascadia #catan-board,
+body.theme-cascadia #flip7-board,
+body.theme-cascadia #carc-board,
+body.theme-cascadia #nz-shell,
+body.theme-cascadia #rk-shell,
+body.theme-cascadia #sw-shell,
+body.theme-cascadia #ht-shell,
+body.theme-cascadia #oh-shell,
+body.theme-cascadia #qw-shell,
+body.theme-cascadia #sp-shell,
+body.theme-cascadia #bg-shell,
+body.theme-cascadia #ae-board,
+body.theme-cascadia #ae-shell,
+body.theme-cascadia #ttr-shell,
+body.theme-cascadia #tm-shell,
+body.theme-cascadia #eu-shell,
+body.theme-cascadia #ws-shell,
+body.theme-cascadia #hm-shell,
+body.theme-cascadia #dice-open-btn { display: none !important; }
+body.theme-cascadia #ca-shell { display: flex; }
+
+body.theme-cascadia #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-cascadia.theme-cascadia #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-cascadia #ca-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--ca-cream);
+}
+body.theme-cascadia #ca-shell > * { flex: 0 0 auto; }
+body.theme-cascadia #ca-shell *,
+body.theme-cascadia #ca-shell *::before,
+body.theme-cascadia #ca-shell *::after { box-sizing: border-box; }
+
+body.theme-cascadia .ca-flora {
+  position: absolute;
+  top: 132px;
+  bottom: 0;
+  width: 72px;
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.88;
+}
+body.theme-cascadia .ca-flora-left {
+  left: 0;
+  background-image: url("assets/cascadia/cascadia-botanical-left.png");
+  background-position: left top;
+}
+body.theme-cascadia .ca-flora-right {
+  right: 0;
+  background-image: url("assets/cascadia/cascadia-botanical-right.png");
+  background-position: right top;
+}
+
+body.theme-cascadia .ca-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 148px;
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 10px;
+  overflow: hidden;
+}
+body.theme-cascadia .ca-panorama {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(180deg, rgba(248, 243, 230, 0) 58%, rgba(248, 243, 230, 0.55) 82%, #f8f3e6 100%),
+    url("assets/cascadia/cascadia-panorama.jpg");
+  background-repeat: no-repeat, no-repeat;
+  background-size: 100% 100%, cover;
+  background-position: center, center 28%;
+  pointer-events: none;
+}
+body.theme-cascadia .ca-brand {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--ca-serif);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #163844;
+}
+
+body.theme-cascadia .ca-standings,
+body.theme-cascadia .ca-tabs,
+body.theme-cascadia .ca-ledger,
+body.theme-cascadia .ca-msg { position: relative; z-index: 1; }
+
+body.theme-cascadia .ca-standings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 4px 16px 8px;
+  margin: 0;
+}
+body.theme-cascadia .ca-seat {
+  min-width: 0;
+  min-height: 60px;
+  border: 1px solid rgba(90, 80, 60, 0.16);
+  border-radius: 16px;
+  background: var(--ca-ivory);
+  color: var(--ca-ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-seat-name {
+  font-family: var(--ca-serif);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-cascadia .ca-seat-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+}
+body.theme-cascadia .ca-seat-score {
+  font-family: var(--ca-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-cascadia .ca-seat.is-pick {
+  background: var(--ca-teal);
+  border-color: var(--ca-teal-deep);
+  color: #ffffff;
+}
+body.theme-cascadia .ca-seat-mark {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+body.theme-cascadia .ca-seat-mark svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.theme-cascadia .ca-tabs {
+  display: flex;
+  width: calc(100% - 32px);
+  margin: 0 16px 10px;
+  border: 1px solid var(--ca-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ca-ivory);
+}
+body.theme-cascadia .ca-tab {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  border-right: 1px solid var(--ca-line);
+  background: transparent;
+  color: var(--ca-ink);
+  font-family: var(--ca-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-tab:last-child { border-right: 0; }
+body.theme-cascadia .ca-tab.is-pick {
+  background: rgba(23, 92, 110, 0.1);
+  color: var(--ca-teal-deep);
+}
+
+body.theme-cascadia .ca-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 16px 8px;
+  width: 100%;
+}
+body.theme-cascadia .ca-section {
+  background: rgba(255, 250, 240, 0.92);
+  border: 1px solid var(--ca-line);
+  border-radius: 16px;
+  padding: 4px 6px 4px;
+}
+body.theme-cascadia .ca-section-h {
+  margin: 2px 6px 6px;
+  font-family: var(--ca-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--ca-muted);
+}
+body.theme-cascadia .ca-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 2px;
+}
+body.theme-cascadia .ca-row.has-bonus {
+  grid-template-columns: 44px minmax(0, 1fr) 44px minmax(44px, auto) 44px 44px;
+}
+body.theme-cascadia .ca-row + .ca-row { border-top: 1px solid rgba(34, 51, 59, 0.1); }
+body.theme-cascadia .ca-ico {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+}
+body.theme-cascadia .ca-lab {
+  min-width: 0;
+  font-family: var(--ca-serif);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ca-ink);
+}
+body.theme-cascadia .ca-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(40, 50, 45, 0.28);
+  background: rgba(255, 253, 248, 0.96);
+  color: var(--ca-ink);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-val {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--ca-serif);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-edit { min-width: 64px; }
+body.theme-cascadia .ca-edit input,
+body.theme-cascadia #ca-shell input {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--ca-teal);
+  background: #fffdf8;
+  color: var(--ca-ink);
+  font-family: var(--ca-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+body.theme-cascadia .ca-bonus {
+  min-width: 40px;
+  min-height: 28px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--ca-gold);
+  color: var(--ca-gold-ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+}
+body.theme-cascadia .ca-bonus[hidden] { display: none; }
+body.theme-cascadia .ca-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 8px 10px 4px;
+  border-top: 1px solid var(--ca-line);
+}
+body.theme-cascadia .ca-total-lab {
+  font-family: var(--ca-serif);
+  font-size: 18px;
+  font-weight: 700;
+}
+body.theme-cascadia .ca-total-num {
+  font-family: var(--ca-serif);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: #163844;
+}
+body.theme-cascadia .ca-msg {
+  margin: 8px 16px 0;
+  font-size: 14px;
+  color: #8a2e2a;
+}
+body.theme-cascadia .ca-msg[hidden] { display: none; }
+
+body.theme-cascadia #v262-ctl {
+  --v262-surf: #fffaf0;
+  --v262-fg: #22333b;
+  --v262-frame: #d5cbb6;
+  --v262-acc: #2f6b45;
+  --v262-acc-ink: #f7fbfc;
+  --v262-acc-frame: #245536;
+  --v262-danger: #8a3a32;
+}
+body.theme-cascadia .bottom-nav {
+  --tt-nav-bg: #f8f3e6;
+  --tt-nav-fg: #175c6e;
+  --tt-nav-line: rgba(23, 92, 110, 0.18);
+  --tt-nav-dot: #175c6e;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-cascadia .tt-dlg-card { --tt-dlg-acc: #2f6b45; --tt-dlg-acc-ink: #f7fbfc; }
+body.theme-cascadia {
+  --ls-surf: #fffaf0;
+  --ls-ink: #22333b;
+  --ls-muted: #4d5d64;
+  --ls-line: rgba(23, 92, 110, 0.22);
+  --ls-field: #f8f3e6;
+  --ls-acc: #2f6b45;
+  --ls-acc-ink: #f7fbfc;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-cascadia #ca-shell button:focus-visible,
+body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  body.theme-cascadia .ca-hero { min-height: 200px; padding-left: 28px; padding-right: 28px; }
+  body.theme-cascadia .ca-brand { font-size: 44px; }
+  body.theme-cascadia .ca-standings { gap: 12px; padding: 8px 28px 10px; }
+  body.theme-cascadia .ca-seat { min-height: 88px; }
+  body.theme-cascadia .ca-seat-name { font-size: 20px; }
+  body.theme-cascadia .ca-seat-score { font-size: 36px; }
+  body.theme-cascadia .ca-tabs { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
+  body.theme-cascadia .ca-ledger { padding: 0 28px 12px; }
+  body.theme-cascadia .ca-lab { font-size: 20px; }
+  body.theme-cascadia .ca-val { font-size: 28px; }
+  body.theme-cascadia .ca-flora { width: 110px; top: 220px; }
+}
+@media (min-width: 1024px) {
+  body.theme-cascadia .ca-hero { min-height: 188px; }
+  body.theme-cascadia .ca-brand { font-size: 46px; }
+  body.theme-cascadia .ca-standings,
+  body.theme-cascadia .ca-tabs,
+  body.theme-cascadia .ca-ledger {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-cascadia .ca-tabs { width: min(1120px, calc(100% - 64px)); }
+  body.theme-cascadia .ca-ledger {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 16px;
+    padding: 0 32px 16px;
+    width: 100%;
+  }
+  body.theme-cascadia .ca-flora { width: 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-cascadia .ca-seat,
+  body.theme-cascadia .ca-step,
+  body.theme-cascadia .ca-val,
+  body.theme-cascadia .ca-tab { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -15326,6 +15781,32 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   border-color: #143F48;
 }
 
+
+#setup-screen.setup-theme-cascadia {
+  --st-bg: #f8f3e6;
+  --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
+  --st-card: #fffaf0;
+  --st-card-border: rgba(23, 92, 110, 0.2);
+  --st-surface: #f5eee0;
+  --st-surface-border: rgba(23, 92, 110, 0.16);
+  --st-text: #22333b;
+  --st-muted: #4d5d64;
+  --st-accent: #175c6e;
+  --st-accent-soft: rgba(23, 92, 110, 0.12);
+  --st-accent-border: rgba(23, 92, 110, 0.4);
+  --st-cta-bg: #175c6e;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #114854;
+  --st-sticky-bg: #f8f3e6;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #22333b;
+  --st-input-placeholder: #6a7e84;
+  --st-chip-bg: #fffaf0;
+  --st-chip-text: #22333b;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 #setup-screen[class*="setup-theme-"] .v61-game-options {
   background: var(--st-surface);
   border-color: var(--st-surface-border);
@@ -16229,6 +16710,15 @@ body.theme-harmonies .v26-hist-bar, body.theme-harmonies .v26-hist-foot { color:
 body.theme-harmonies .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
 body.theme-harmonies .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
 
+body.theme-cascadia .v26-hist-sheet {
+  --v26-bg: #f8f3e6; --v26-bg2: #f5eee0; --v26-surface: #fffaf0; --v26-surface2: #f5eee0; --v26-text: #22333b; --v26-muted: #4d5d64;
+  --v26-border: rgba(23, 92, 110, 0.22); --v26-accent: #175c6e; --v26-accent-ink: #ffffff; --v26-win: #175c6e; --v26-win-soft: rgba(23, 92, 110, 0.14);
+  --v26-neg: #8A3A32; --v26-bar: #114854; --v26-input: #fffaf0;
+}
+body.theme-cascadia .v26-hist-bar, body.theme-cascadia .v26-hist-foot { color: #F7FBFC; }
+body.theme-cascadia .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 251, 252, 0.12); border-color: rgba(247, 251, 252, 0.28); color: #F7FBFC; }
+body.theme-cascadia .v26-hist-foot .v26-hist-btn-ghost { color: #F7FBFC; border-color: rgba(247, 251, 252, 0.35); }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -16270,6 +16760,7 @@ body.theme-terraformingmars { --v25-bg: #120b08; }
 body.theme-euchre { --v25-bg: #0f281b; }
 body.theme-wingspan { --v25-bg: #FAF8F3; }
 body.theme-harmonies { --v25-bg: #FBF6EA; }
+body.theme-cascadia { --v25-bg: #f8f3e6; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -16712,6 +17203,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -16730,6 +17222,7 @@ body.theme-terraformingmars .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f
 body.theme-euchre .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #faf4e8; --v27-link: #f3d48a; }
 body.theme-wingspan .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 body.theme-harmonies .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
+body.theme-cascadia .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; --v27-link: #d5e8ea; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -19100,7 +19593,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v66-euchre-option-a-2026-12-21 -->
+<!-- Build: v68-cascadia-2026-12-21 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -19224,7 +19717,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v66-euchre-option-a-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v68-cascadia-2026-12-21</div>
         </div>
       </div>
     </div>
@@ -21110,6 +21603,34 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <p class="hm-msg" id="hm-msg" hidden></p>
 </div>
 
+    <!-- Cascadia Pacific Northwest Field Journal: only visible with body.theme-cascadia -->
+<div id="ca-shell" class="ca-shell" aria-label="Cascadia score tracker">
+  <div class="ca-flora ca-flora-left" aria-hidden="true"></div>
+  <div class="ca-flora ca-flora-right" aria-hidden="true"></div>
+  <header class="ca-hero">
+    <div class="ca-panorama" aria-hidden="true"></div>
+    <h1 class="ca-brand">TallyIt</h1>
+  </header>
+  <div class="ca-standings" id="ca-standings" role="tablist" aria-label="Standings"></div>
+  <div class="ca-tabs" id="ca-tabs" role="tablist" aria-label="Players"></div>
+  <div class="ca-ledger">
+    <section class="ca-section" aria-labelledby="ca-wildlife-h">
+      <h2 class="ca-section-h" id="ca-wildlife-h">Wildlife</h2>
+      <div class="ca-rows" id="ca-wildlife"></div>
+    </section>
+    <section class="ca-section" aria-labelledby="ca-habitat-h">
+      <h2 class="ca-section-h" id="ca-habitat-h">Habitat Corridors</h2>
+      <div class="ca-rows" id="ca-habitats"></div>
+      <div class="ca-rows" id="ca-tokens"></div>
+      <div class="ca-total" id="ca-total-row">
+        <span class="ca-total-lab">Total</span>
+        <span class="ca-total-num" id="ca-total">0</span>
+      </div>
+    </section>
+  </div>
+  <p class="ca-msg" id="ca-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -22467,6 +22988,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     euchre:      { id: 'euchre',      name: 'Euchre',       low: false },
     wingspan:    { id: 'wingspan',    name: 'Wingspan',     low: false },
     harmonies:   { id: 'harmonies',   name: 'Harmonies',    low: false },
+    cascadia:    { id: 'cascadia',    name: 'Cascadia',     low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -34974,6 +35496,596 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Cascadia scoring (window.CascadiaLogic) + UI (window.CascadiaUI) -->
+<script id="cascadia-logic">
+/* ==========================================================================
+   TallyIt — Cascadia end-of-game scoring (window.CascadiaLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. Ties break on most Nature Tokens;
+   a remaining tie is shared. Majority bonuses are computed live per habitat.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'cascadia';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 6;
+  const MAX_SCORE = 99;
+  const WILDLIFE = [
+    { key: 'bear', label: 'Bear' },
+    { key: 'elk', label: 'Elk' },
+    { key: 'salmon', label: 'Salmon' },
+    { key: 'hawk', label: 'Hawk' },
+    { key: 'fox', label: 'Fox' }
+  ];
+  const HABITATS = [
+    { key: 'mountains', label: 'Mountains' },
+    { key: 'forests', label: 'Forests' },
+    { key: 'prairies', label: 'Prairies' },
+    { key: 'wetlands', label: 'Wetlands' },
+    { key: 'rivers', label: 'Rivers' }
+  ];
+  const TOKEN = { key: 'natureTokens', label: 'Nature Tokens' };
+  const CATS = WILDLIFE.concat(HABITATS).concat([TOKEN]);
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function catKeys() { return CATS.map((c) => c.key); }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function emptyScores() {
+    const row = { natureTokens: 0 };
+    WILDLIFE.forEach((c) => { row[c.key] = 0; });
+    HABITATS.forEach((c) => { row[c.key] = 0; });
+    return row;
+  }
+
+  function wildlifeTotal(player) {
+    return WILDLIFE.reduce((s, c) => s + Math.max(0, int(player && player[c.key]) || 0), 0);
+  }
+  function habitatSize(player, key) {
+    return Math.max(0, int(player && player[key]) || 0);
+  }
+  function habitatTotal(player) {
+    return HABITATS.reduce((s, c) => s + habitatSize(player, c.key), 0);
+  }
+  function tokensOf(player) {
+    return Math.max(0, int(player && player.natureTokens) || 0);
+  }
+
+  function majorityForHabitat(sizes) {
+    const n = sizes.length;
+    const bonuses = sizes.map(() => 0);
+    const largest = sizes.reduce((m, v) => Math.max(m, v), 0);
+    if (largest <= 0) return bonuses;
+    if (n === 1) {
+      if (sizes[0] >= 7) bonuses[0] = 2;
+      return bonuses;
+    }
+    const firstIdx = [];
+    sizes.forEach((v, i) => { if (v === largest && v > 0) firstIdx.push(i); });
+    if (n === 2) {
+      if (firstIdx.length === 1) bonuses[firstIdx[0]] = 2;
+      else firstIdx.forEach((i) => { bonuses[i] = 1; });
+      return bonuses;
+    }
+    if (firstIdx.length === 1) {
+      bonuses[firstIdx[0]] = 3;
+      const rest = sizes.map((v, i) => (i === firstIdx[0] ? 0 : v));
+      const second = rest.reduce((m, v) => Math.max(m, v), 0);
+      if (second > 0) {
+        const secondIdx = [];
+        rest.forEach((v, i) => { if (v === second) secondIdx.push(i); });
+        if (secondIdx.length === 1) bonuses[secondIdx[0]] = 1;
+      }
+      return bonuses;
+    }
+    if (firstIdx.length === 2) {
+      firstIdx.forEach((i) => { bonuses[i] = 2; });
+      return bonuses;
+    }
+    firstIdx.forEach((i) => { bonuses[i] = 1; });
+    return bonuses;
+  }
+
+  function habitatBonuses(state) {
+    const out = {};
+    if (!state || !Array.isArray(state.players)) return out;
+    HABITATS.forEach((h) => {
+      out[h.key] = majorityForHabitat(state.players.map((p) => habitatSize(p, h.key)));
+    });
+    return out;
+  }
+
+  function bonusTotal(state, playerIndex) {
+    const table = habitatBonuses(state);
+    return HABITATS.reduce((s, h) => s + ((table[h.key] && table[h.key][playerIndex]) || 0), 0);
+  }
+
+  function playerBreakdown(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return { wildlife: 0, habitats: 0, majority: 0, natureTokens: 0, total: 0, bonuses: {} };
+    const table = habitatBonuses(state);
+    const bonuses = {};
+    HABITATS.forEach((h) => { bonuses[h.key] = (table[h.key] && table[h.key][playerIndex]) || 0; });
+    const wildlife = wildlifeTotal(p);
+    const habitats = habitatTotal(p);
+    const majority = HABITATS.reduce((s, h) => s + bonuses[h.key], 0);
+    const natureTokens = tokensOf(p);
+    return {
+      wildlife: wildlife,
+      habitats: habitats,
+      majority: majority,
+      natureTokens: natureTokens,
+      total: wildlife + habitats + majority + natureTokens,
+      bonuses: bonuses
+    };
+  }
+
+  function playerTotal(state, playerIndex) {
+    return playerBreakdown(state, playerIndex).total;
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Cascadia needs 1 to 6 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Standard',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      houseRules: {},
+      selected: 0,
+      players: src.map((p, i) => {
+        const row = Object.assign({ name: names[i], score: 0 }, emptyScores());
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length ? names : ['Player 1'], {
+      id: raw.id, startTime: raw.startTime, version: raw.version
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    state.players.forEach((p, i) => {
+      const src = names[i] && typeof names[i] === 'object' ? names[i] : {};
+      catKeys().forEach((k) => {
+        const n = int(src[k]);
+        p[k] = Number.isFinite(n) && n > 0 ? Math.min(MAX_SCORE, n) : 0;
+      });
+    });
+    if (Number.isInteger(raw.selected) && raw.selected >= 0 && raw.selected < state.players.length) {
+      state.selected = raw.selected;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function setScore(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Cascadia game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (catKeys().indexOf(key) < 0) return fail(state, 'Unknown Cascadia category');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Score must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    next.rounds = (next.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: idx,
+      mode: 'category',
+      detail: { key: key, value: n, who: next.players[idx].name }
+    }]);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Cascadia game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const cur = Math.max(0, int(state.players[idx][key]) || 0);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setScore(state, idx, key, Math.max(0, cur + d));
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Cascadia game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const table = habitatBonuses(state);
+    const rows = state.players.map((p, i) => {
+      const breakdown = playerBreakdown(state, i);
+      return {
+        index: i,
+        name: p.name,
+        score: breakdown.total,
+        wildlife: breakdown.wildlife,
+        habitats: breakdown.habitats,
+        majority: breakdown.majority,
+        natureTokens: breakdown.natureTokens,
+        bonuses: breakdown.bonuses,
+        habitatBonuses: HABITATS.reduce((o, h) => {
+          o[h.key] = (table[h.key] && table[h.key][i]) || 0;
+          return o;
+        }, {}),
+        userId: p.userId || null
+      };
+    });
+    const best = rows.reduce((m, r) => Math.max(m, r.score), 0);
+    const top = rows.filter((r) => r.score === best);
+    const maxTokens = top.reduce((m, r) => Math.max(m, r.natureTokens), 0);
+    rows.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.score === best && top.length > 1) return b.natureTokens - a.natureTokens || a.index - b.index;
+      return a.index - b.index;
+    });
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const sameTokens = r.score !== best || top.length < 2 || r.natureTokens === prev.natureTokens;
+        if (!(sameScore && sameTokens)) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Cascadia game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const table = habitatBonuses(state);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Standard',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const breakdown = playerBreakdown(state, i);
+        const out = {
+          name: p.name,
+          score: breakdown.total,
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          bear: Math.max(0, int(p.bear) || 0),
+          elk: Math.max(0, int(p.elk) || 0),
+          salmon: Math.max(0, int(p.salmon) || 0),
+          hawk: Math.max(0, int(p.hawk) || 0),
+          fox: Math.max(0, int(p.fox) || 0),
+          mountains: Math.max(0, int(p.mountains) || 0),
+          forests: Math.max(0, int(p.forests) || 0),
+          prairies: Math.max(0, int(p.prairies) || 0),
+          wetlands: Math.max(0, int(p.wetlands) || 0),
+          rivers: Math.max(0, int(p.rivers) || 0),
+          natureTokens: tokensOf(p),
+          majorityBonus: breakdown.majority,
+          habitatBonuses: breakdown.bonuses
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      houseRules: {},
+      meta: {
+        game_key: GAME_KEY,
+        cascadia: {
+          wildlife: WILDLIFE.map((c) => c.key),
+          habitats: HABITATS.map((c) => c.key),
+          majority: table
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, MAX_SCORE, WILDLIFE, HABITATS, TOKEN, CATS,
+    createGame, init: createGame, normalize, catKeys, wildlifeTotal, habitatTotal, tokensOf,
+    habitatBonuses, bonusTotal, playerBreakdown, playerTotal, majorityForHabitat,
+    setScore, adjustScore, selectPlayer, canUndo, undo, standings, finish
+  };
+  global.CascadiaLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="cascadia-ui">
+/* Cascadia UI (window.CascadiaUI). Reads window.CascadiaLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+
+  function api() { return global.CascadiaLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'cascadia' ? (g.ca || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.CascadiaEngineSync) global.CascadiaEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('ca-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var FEATHER = '<span class="ca-seat-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-6 1-11 6-13 12l-3 4 4-1c6-2 11-7 12-15z"/><path d="M8 16l6-6"/></svg></span>';
+
+  function player() {
+    var s = state();
+    if (!s || !s.players) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
+  }
+
+  function renderStandings(s, A) {
+    var box = $('ca-standings'); if (!box) return;
+    box.textContent = '';
+    var ranked = A.standings(s);
+    var leaderScore = ranked.length ? ranked[0].score : 0;
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      var isPick = selected === i;
+      var isLead = A.playerTotal(s, i) === leaderScore && leaderScore > 0;
+      btn.className = 'ca-seat' + (isPick ? ' is-pick' : '') + (isLead && !isPick ? ' is-lead' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', isPick ? 'true' : 'false');
+      btn.dataset.seat = String(i);
+      var name = doc.createElement('span'); name.className = 'ca-seat-name'; name.textContent = p.name;
+      var line = doc.createElement('span'); line.className = 'ca-seat-line';
+      var score = doc.createElement('span'); score.className = 'ca-seat-score'; score.textContent = String(A.playerTotal(s, i));
+      line.appendChild(score);
+      if (isPick) line.insertAdjacentHTML('beforeend', FEATHER);
+      btn.appendChild(name);
+      btn.appendChild(line);
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderTabs(s) {
+    var box = $('ca-tabs'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ca-tab' + (selected === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.textContent = p.name;
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function iconEl(key) {
+    var img = doc.createElement('img');
+    img.className = 'ca-ico';
+    img.src = 'assets/cascadia/cascadia-icon-' + key + '.png';
+    img.alt = '';
+    img.width = 44;
+    img.height = 44;
+    img.decoding = 'async';
+    return img;
+  }
+
+  function rowEl(s, A, cat, bonus) {
+    var p = player();
+    var val = p ? (Number(p[cat.key]) || 0) : 0;
+    var row = doc.createElement('div');
+    row.className = 'ca-row' + (bonus != null ? ' has-bonus' : '');
+    row.dataset.cat = cat.key;
+    row.appendChild(iconEl(cat.key === 'natureTokens' ? 'pinecone' : cat.key));
+    var lab = doc.createElement('span');
+    lab.className = 'ca-lab';
+    lab.textContent = cat.label;
+    var minus = doc.createElement('button');
+    minus.type = 'button';
+    minus.className = 'ca-step';
+    minus.setAttribute('aria-label', 'Decrease ' + cat.label);
+    minus.textContent = '\u2212';
+    minus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, -1)); });
+    var plus = doc.createElement('button');
+    plus.type = 'button';
+    plus.className = 'ca-step';
+    plus.setAttribute('aria-label', 'Increase ' + cat.label);
+    plus.textContent = '+';
+    plus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, 1)); });
+    row.appendChild(lab);
+    row.appendChild(minus);
+    if (editing === cat.key) {
+      var wrap = doc.createElement('label');
+      wrap.className = 'ca-edit';
+      var inp = doc.createElement('input');
+      inp.type = 'number';
+      inp.inputMode = 'numeric';
+      inp.min = '0';
+      inp.step = '1';
+      inp.value = String(val);
+      inp.setAttribute('aria-label', cat.label + ' score');
+      inp.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') { ev.preventDefault(); commitEdit(cat.key, inp.value); }
+        if (ev.key === 'Escape') { editing = null; render(); }
+      });
+      inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
+      wrap.appendChild(inp);
+      row.appendChild(wrap);
+      setTimeout(function () { try { inp.focus({ preventScroll: true }); inp.select(); } catch (_) {} }, 0);
+    } else {
+      var num = doc.createElement('button');
+      num.type = 'button';
+      num.className = 'ca-val';
+      num.setAttribute('aria-label', cat.label + ' ' + val + ', tap to type a score');
+      num.textContent = String(val);
+      num.addEventListener('click', function () { editing = cat.key; render(); });
+      row.appendChild(num);
+    }
+    row.appendChild(plus);
+    if (bonus != null) {
+      var pill = doc.createElement('span');
+      pill.className = 'ca-bonus' + (bonus > 0 ? ' is-on' : '');
+      pill.hidden = !(bonus > 0);
+      pill.textContent = bonus > 0 ? ('+' + bonus) : '';
+      pill.setAttribute('aria-label', bonus > 0 ? (cat.label + ' majority bonus +' + bonus) : '');
+      row.appendChild(pill);
+    }
+    return row;
+  }
+
+  function commitEdit(key, raw) {
+    if (editing !== key) return;
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    apply(A.setScore(s, selected, key, n));
+  }
+
+  function renderLedger(s, A) {
+    var wild = $('ca-wildlife');
+    var hab = $('ca-habitats');
+    var tok = $('ca-tokens');
+    if (!wild || !hab || !tok) return;
+    wild.textContent = '';
+    hab.textContent = '';
+    tok.textContent = '';
+    A.WILDLIFE.forEach(function (cat) { wild.appendChild(rowEl(s, A, cat, null)); });
+    var table = A.habitatBonuses(s);
+    A.HABITATS.forEach(function (cat) {
+      var bonus = (table[cat.key] && table[cat.key][selected]) || 0;
+      hab.appendChild(rowEl(s, A, cat, bonus));
+    });
+    tok.appendChild(rowEl(s, A, A.TOKEN, null));
+    var total = $('ca-total');
+    if (total) total.textContent = String(A.playerTotal(s, selected));
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    renderStandings(s, A);
+    renderTabs(s);
+    renderLedger(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Cascadia needs 1 to 6 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.CascadiaUI = { render: render };
+  global.CascadiaSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -37086,6 +38198,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     euchre:      'Euchre',
     wingspan:    'Wingspan',
     harmonies:   'Harmonies',
+    cascadia:    'Cascadia',
     other:       'Custom'
   };
 
@@ -38071,6 +39184,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Base Game', 'Oceania Nectar'], target: () => null, detailedLabel: 'Habitats' },
     { id: 'harmonies', name: 'Harmonies', img: 'assets/harmonies/harmonies-box-flat.webp', art: 'assets/harmonies/harmonies-box-flat.webp', icon: 'H', minPlayers: 1, maxPlayers: 4, defaultPlayers: 3,
       versions: ['Side A (River)', 'Side B (Islands)'], target: () => null, detailedLabel: 'Landscape' },
+    { id: 'cascadia', name: 'Cascadia', img: 'assets/games/cascadia.svg', art: 'assets/games/cascadia.svg', icon: 'CA', minPlayers: 1, maxPlayers: 6, defaultPlayers: 3,
+      versions: ['Standard'], target: () => null, detailedLabel: 'Wildlife' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -38125,6 +39240,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isWs = () => !!(currentGame && currentGame.type === 'wingspan' && WSL());
   const HML = () => global.HarmoniesLogic || null;
   const isHm = () => !!(currentGame && currentGame.type === 'harmonies' && HML());
+  const CAL = () => global.CascadiaLogic || null;
+  const isCa = () => !!(currentGame && currentGame.type === 'cascadia' && CAL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -38364,7 +39481,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -38412,6 +39529,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-wingspan', wson);
     const hmon = currentView === 'active' && isHm();
     document.body.classList.toggle('theme-harmonies', hmon);
+    const caon = currentView === 'active' && isCa();
+    document.body.classList.toggle('theme-cascadia', caon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -38422,7 +39541,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -38598,7 +39717,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -38819,6 +39938,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.HarmoniesSetup && global.HarmoniesSetup.pending ? global.HarmoniesSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Harmonies needs 1 to 4 players.'); return null; }
     }
+    if (selectedGame === 'cascadia') {
+      const pick = global.CascadiaSetup && global.CascadiaSetup.pending ? global.CascadiaSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Cascadia needs 1 to 6 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -38884,6 +40007,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'euchre') euStartGame();
     if (g.id === 'wingspan') wsStartGame();
     if (g.id === 'harmonies') hmStartGame();
+    if (g.id === 'cascadia') caStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -39076,6 +40200,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const winners = (top.length > 1 && maxCubes > 0) ? top.filter((r) => r.cubes === maxCubes) : top;
       return winners.map((r) => r.name).join(', ');
     }
+    if (game.type === 'cascadia') {
+      const rows = (game.players || []).map((p, i) => ({ i: i, name: p.name, score: Number(p.score) || 0, tokens: Number(p.natureTokens) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      const maxTokens = Math.max(...top.map((r) => r.tokens));
+      const winners = top.length > 1 ? top.filter((r) => r.tokens === maxTokens) : top;
+      return winners.map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -39128,6 +40261,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isEu()) euPrepareFinish(finished);
       if (isWs()) wsPrepareFinish(finished);
       if (isHm()) hmPrepareFinish(finished);
+      if (isCa()) caPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -39174,7 +40308,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else renderGeneric();
     dockNotify();
   }
 
@@ -41596,6 +42730,71 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.CascadiaEngineSync = caApply;
+  function caApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.ca = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        bear: p.bear,
+        elk: p.elk,
+        salmon: p.salmon,
+        hawk: p.hawk,
+        fox: p.fox,
+        mountains: p.mountains,
+        forests: p.forests,
+        prairies: p.prairies,
+        wetlands: p.wetlands,
+        rivers: p.rivers,
+        natureTokens: p.natureTokens
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function caStartGame() {
+    const L = CAL(); if (!L || !currentGame) return;
+    const pick = global.CascadiaSetup && global.CascadiaSetup.pending ? global.CascadiaSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Standard'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Cascadia.'); return; }
+    caApply(started.state);
+  }
+  function renderCascadia() {
+    if (!currentGame) return;
+    if (!currentGame.ca && CAL()) caStartGame();
+    if (global.CascadiaUI) global.CascadiaUI.render();
+  }
+  function caPrepareFinish(finished) {
+    const L = CAL(); if (!L || !currentGame || !currentGame.ca) return finished;
+    const rec = L.finish(currentGame.ca);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.ca;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -42704,6 +43903,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       hmApply(r.state);
       return true;
     });
+    reg('cascadia', () => !!(CAL() && currentGame && currentGame.ca && CAL().canUndo(currentGame.ca)), () => {
+      if (!CAL() || !currentGame || !currentGame.ca) return false;
+      const r = CAL().undo(currentGame.ca);
+      if (!r || !r.ok) return false;
+      caApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -43556,6 +44762,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'euchre': 'euchre',
     'wingspan': 'wingspan',
     'harmonies': 'harmonies',
+    'cascadia': 'cascadia',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
     'phase10': 'phase10',
@@ -44354,6 +45561,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ["Nature's Spirit", 'Natures Spirit', 'Spirit'],
         differences: ["Nature's Spirit points are entered directly and added to the total."],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 4, lowWins: false, houseRules: { boardSide: 'river', naturesSpirit: true }, notes: "Highest total wins. Nature's Spirit is included." }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9h. CASCADIA
+    // -----------------------------------------------------------------------
+    cascadia: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard',
+        name: 'Standard',
+        tagline: 'Wildlife, habitat corridors, majority bonuses, and Nature Tokens.',
+        isDefault: true,
+        aliases: ['Standard', 'Base Game', 'Base'],
+        differences: ['1-6 players, including solo.', 'Bear, elk, salmon, hawk, and fox.', 'Highest total wins. Nature Tokens break a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { majorityBonuses: true }, notes: 'Highest total wins.' }
       }
     ],
 
@@ -45419,7 +46642,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       terraforming_mars: 'terraformingmars',
       euchre: 'euchre',
       wingspan: 'wingspan',
-      harmonies: 'harmonies'
+      harmonies: 'harmonies',
+      cascadia: 'cascadia'
     };
     return aliases[k] || k;
   }
@@ -45752,6 +46976,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: false,
         hint: 'Adds a Nectar scoring row. Enter nectar points directly, including habitat majority.',
         diff: (v) => v ? 'Oceania Nectar scoring is on.' : 'Oceania Nectar scoring is off.'
+      }
+    ],
+
+    cascadia: [
+      {
+        key: 'majorityBonuses', label: 'Habitat Majority Bonuses', type: 'boolean',
+        defaultValue: true,
+        hint: 'Official Cascadia awards majority bonuses automatically from the largest corridors.',
+        diff: (v) => v ? 'Habitat majority bonuses are scored.' : 'Habitat majority bonuses are scored.'
       }
     ],
 
@@ -48614,7 +49847,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -49303,6 +50536,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     euchre:      { name: 'Euchre',      low: false, unit: 'Hand' },
     wingspan:    { name: 'Wingspan',    low: false, unit: null },
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
+    cascadia:    { name: 'Cascadia',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -49313,7 +50547,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     terraformingmars: 'terraformingmars', 'terraforming mars': 'terraformingmars', 'terraforming-mars': 'terraformingmars', terraforming_mars: 'terraformingmars',
     euchre: 'euchre',
     wingspan: 'wingspan',
-    harmonies: 'harmonies' };
+    harmonies: 'harmonies',
+    cascadia: 'cascadia' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -49707,7 +50942,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -49769,6 +51004,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'harmonies' && extra.cubesMatter) {
         const cubes = extra.animalCubes || [];
         if (a.score === extra.bestScore) return (cubes[b.index] || 0) - (cubes[a.index] || 0);
+      }
+      if (gk === 'cascadia') {
+        const tokens = extra.natureTokens || [];
+        if (a.score === extra.bestScore) return (tokens[b.index] || 0) - (tokens[a.index] || 0);
       }
       return 0;
     });
@@ -49923,6 +51162,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         const maxCubes = top.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
         extra.bestScore = best;
         extra.cubesMatter = top.length > 1 && maxCubes > 0;
+      }
+    } else if (gk === 'cascadia') {
+      extra.natureTokens = players.map((p) => num(p.natureTokens));
+      if (players.some((p) => p.bear != null || p.mountains != null || p.natureTokens != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'bear', label: 'Bear', values: players.map((p) => num(p.bear)) },
+          { key: 'elk', label: 'Elk', values: players.map((p) => num(p.elk)) },
+          { key: 'salmon', label: 'Salmon', values: players.map((p) => num(p.salmon)) },
+          { key: 'hawk', label: 'Hawk', values: players.map((p) => num(p.hawk)) },
+          { key: 'fox', label: 'Fox', values: players.map((p) => num(p.fox)) },
+          { key: 'mountains', label: 'Mountains', values: players.map((p) => num(p.mountains)) },
+          { key: 'forests', label: 'Forests', values: players.map((p) => num(p.forests)) },
+          { key: 'prairies', label: 'Prairies', values: players.map((p) => num(p.prairies)) },
+          { key: 'wetlands', label: 'Wetlands', values: players.map((p) => num(p.wetlands)) },
+          { key: 'rivers', label: 'Rivers', values: players.map((p) => num(p.rivers)) },
+          { key: 'natureTokens', label: 'Nature Tokens', values: extra.natureTokens },
+          { key: 'majorityBonus', label: 'Majority bonus', values: players.map((p) => num(p.majorityBonus)), readOnly: true }
+        ];
+        const best = scores.reduce((m, n) => Math.max(m, n), 0);
+        extra.bestScore = best;
       }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
@@ -50137,6 +51398,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       if (scoreEdits.length && rec.players.some((p) => p.trees != null)) errors.push('Harmonies totals come from categories; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'cascadia') {
+      const CA_KEYS = ['bear', 'elk', 'salmon', 'hawk', 'fox', 'mountains', 'forests', 'prairies', 'wetlands', 'rivers', 'natureTokens'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'majorityBonus') { errors.push('Cascadia majority bonuses are computed from habitat corridors'); return; }
+        if (!CA_KEYS.includes(c.key)) { errors.push('Unknown Cascadia category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Cascadia scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.bear != null)) errors.push('Cascadia totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -50241,6 +51517,29 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const maxCubes = topIdx.reduce((m, i) => Math.max(m, extra.animalCubes[i] || 0), 0);
       extra.bestScore = best;
       extra.cubesMatter = topIdx.length > 1 && maxCubes > 0;
+    } else if (gk === 'cascadia') {
+      const CA = (typeof globalThis !== 'undefined' && globalThis.CascadiaLogic) || (typeof require === 'function' ? require('./cascadia_logic.js') : null);
+      const HAB = ['mountains', 'forests', 'prairies', 'wetlands', 'rivers'];
+      const WILD = ['bear', 'elk', 'salmon', 'hawk', 'fox'];
+      rec.players.forEach((p) => {
+        WILD.concat(HAB).concat(['natureTokens']).forEach((k) => { p[k] = num(p[k]); });
+      });
+      if (CA && typeof CA.habitatBonuses === 'function') {
+        const table = CA.habitatBonuses({ players: rec.players });
+        rec.players.forEach((p, i) => {
+          const majority = HAB.reduce((s, h) => s + ((table[h] && table[h][i]) || 0), 0);
+          p.majorityBonus = majority;
+          p.habitatBonuses = HAB.reduce((o, h) => { o[h] = (table[h] && table[h][i]) || 0; return o; }, {});
+          p.score = WILD.reduce((s, k) => s + num(p[k]), 0) + HAB.reduce((s, k) => s + num(p[k]), 0) + majority + num(p.natureTokens);
+        });
+      } else {
+        rec.players.forEach((p) => {
+          p.score = WILD.reduce((s, k) => s + num(p[k]), 0) + HAB.reduce((s, k) => s + num(p[k]), 0) + num(p.majorityBonus) + num(p.natureTokens);
+        });
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.natureTokens = rec.players.map((p) => num(p.natureTokens));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === '7wonders') {
       const L = SW();
       if (L && rec.players.some((p) => p.scores)) {
@@ -50948,7 +52247,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -56742,6 +58041,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     euchre: ['Euchre', '#143322', '#f7f1e4', '#c9d4c8', 'rgba(247,241,228,.22)', '#0e2418', '#f7f1e4', '#143322', SERIF],
     wingspan: ['Wingspan', '#FFFDF8', '#1E3338', '#4E646A', 'rgba(59,109,120,.22)', '#FAF8F3', '#3B6D78', '#F7FBFC', SERIF],
     harmonies: ['Harmonies', '#FFFDF8', '#1A3340', '#4E646A', 'rgba(28,92,104,.22)', '#FBF6EA', '#1C5C68', '#F7FBFC', SERIF],
+    cascadia: ['Cascadia', '#FFFAF0', '#22333B', '#4D5D64', 'rgba(23,92,110,.22)', '#F8F3E6', '#2F6B45', '#F7FBFC', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -59456,7 +60756,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -60276,12 +61576,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -60591,7 +61891,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -61050,7 +62350,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }
