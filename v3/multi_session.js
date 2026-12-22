@@ -53,6 +53,7 @@
     harmonies:   'Harmonies',
     cascadia:    'Cascadia',
     azul:        'Azul',
+    yahtzee:     'Yahtzee',
     other:       'Custom'
   };
 

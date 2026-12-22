@@ -195,6 +195,8 @@ body.theme-catan .app-header { display: none; }
 #ca-shell { display: none; }
 /* Azul Sintra Terracotta & Cobalt Mosaic: only shown with body.theme-azul */
 #az-shell { display: none; }
+/* Yahtzee Bright Pop Family Tabletop: only shown with body.theme-yahtzee */
+#yz-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -370,6 +372,11 @@ __CA_CSS__
 <!-- ===================== AZUL (Sintra Terracotta & Cobalt Mosaic; strictly scoped to body.theme-azul) ===================== -->
 <style id="azul-theme">
 __AZ_CSS__
+</style>
+
+<!-- ===================== YAHTZEE (Bright Pop Family Tabletop; strictly scoped to body.theme-yahtzee) ===================== -->
+<style id="yahtzee-theme">
+__YZ_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -694,6 +701,9 @@ __CA_MARKUP__
 
     <!-- Azul Sintra Terracotta & Cobalt Mosaic: only visible with body.theme-azul -->
 __AZ_MARKUP__
+
+    <!-- Yahtzee Bright Pop Family Tabletop: only visible with body.theme-yahtzee -->
+__YZ_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1020,6 +1030,13 @@ __AZ_LOGIC__
 </script>
 <script id="azul-ui">
 __AZ_JS__
+</script>
+<!-- Yahtzee scoring (window.YahtzeeLogic) + UI (window.YahtzeeUI) -->
+<script id="yahtzee-logic">
+__YZ_LOGIC__
+</script>
+<script id="yahtzee-ui">
+__YZ_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

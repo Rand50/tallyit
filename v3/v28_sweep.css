@@ -179,6 +179,20 @@ body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .app-
 body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .app-brand-mark {
   color: #3B2618 !important;
 }
+#setup-screen.setup-theme-yahtzee { --st-sticky-bg: #fff6e8; }
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) {
+  background-color: #fff6e8 !important;
+  background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%) !important;
+  --st-sticky-bg: #fff6e8;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .app-brand-mark {
+  color: #2A1A12 !important;
+}
 #v21-sticky-cta { background-color: var(--st-sticky-bg, #0c0d10) !important; }
 
 /* ===== UI-009 / QA-022 (A): Log sheet, two buttons ===== */
@@ -297,6 +311,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
     max-width: 100%;
   }
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
+  #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; background: transparent; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }

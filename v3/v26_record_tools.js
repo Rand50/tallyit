@@ -39,6 +39,7 @@
     harmonies:   { name: 'Harmonies',   low: false, unit: null },
     cascadia:    { name: 'Cascadia',    low: false, unit: null },
     azul:        { name: 'Azul',        low: false, unit: 'Round' },
+    yahtzee:     { name: 'Yahtzee',     low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -51,7 +52,8 @@
     wingspan: 'wingspan',
     harmonies: 'harmonies',
     cascadia: 'cascadia',
-    azul: 'azul' };
+    azul: 'azul',
+    yahtzee: 'yahtzee' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -75,6 +77,7 @@
   const OhHell = () => lib('TallyItOhHell', './ohhell_scoring.js');
   const SW = () => lib('SevenWondersLogic', './seven_wonders_logic.js');
   const AZ = () => lib('AzulLogic', './azul_logic.js');
+  const YZ = () => lib('YahtzeeLogic', './yahtzee_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -453,7 +456,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -737,6 +740,27 @@
         }
         extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
+    } else if (gk === 'yahtzee') {
+      if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        const keys = [
+          ['aces', 'Aces'], ['twos', 'Twos'], ['threes', 'Threes'], ['fours', 'Fours'], ['fives', 'Fives'], ['sixes', 'Sixes'],
+          ['threeKind', '3 of a Kind'], ['fourKind', '4 of a Kind'], ['fullHouse', 'Full House'],
+          ['smallStraight', 'Small Straight'], ['largeStraight', 'Large Straight'], ['yahtzee', 'YAHTZEE'], ['chance', 'Chance']
+        ];
+        categories = keys.map(([key, label]) => ({
+          key: key,
+          label: label,
+          values: players.map((p) => {
+            if (p.scores && p.scores[key] != null) return num(p.scores[key]);
+            return p[key] == null ? 0 : num(p[key]);
+          })
+        }));
+        categories.push({ key: 'yahtzeeBonus', label: 'Yahtzee Bonus', values: players.map((p) => num(p.yahtzeeBonus) * 100) });
+        categories.push({ key: 'upperBonus', label: 'Upper Bonus', values: players.map((p) => num(p.upperBonus)), readOnly: true });
+        extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+      }
     } else if (gk === 'terraformingmars') {
       extra.mc = players.map((p) => num(p.mc));
       if (players.some((p) => p.tr != null || p.greeneries != null || p.cardVP != null)) {
@@ -991,6 +1015,31 @@
       });
       if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'yahtzee') {
+      const YZ_KEYS = ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'];
+      const L = YZ();
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'upperBonus') { errors.push('Yahtzee Upper Bonus is computed from the Upper Section'); return; }
+        p.scores = p.scores && typeof p.scores === 'object' ? p.scores : {};
+        if (c.key === 'yahtzeeBonus') {
+          const pts = num(c.value);
+          if (pts < 0 || pts % 100 !== 0) { errors.push('Yahtzee Bonus is 0, 100, 200, and so on'); return; }
+          p.yahtzeeBonus = pts / 100;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        if (!YZ_KEYS.includes(c.key)) { errors.push('Unknown Yahtzee category ' + c.key); return; }
+        const v = num(c.value);
+        if (L && typeof L.isLegalScore === 'function' && !L.isLegalScore(c.key, v)) { errors.push('That score is not legal for ' + c.key); return; }
+        p.scores[c.key] = v;
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.scores)) errors.push('Yahtzee totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === '7wonders') {
       (edits.categories || []).forEach((c) => {
         const p = rec.players[c.index];
@@ -1157,6 +1206,33 @@
       }
       scores = rec.players.map((p) => num(p.score));
       extra.completedRows = rec.players.map((p) => num(p.completedRows));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'yahtzee') {
+      const L = YZ();
+      rec.players.forEach((p) => {
+        p.scores = p.scores && typeof p.scores === 'object' ? p.scores : {};
+        ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'].forEach((k) => {
+          if (p.scores[k] == null && p[k] != null) p.scores[k] = p[k];
+        });
+        p.yahtzeeBonus = Math.max(0, num(p.yahtzeeBonus));
+      });
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.scores = started.state.players[i].scores;
+            p.yahtzeeBonus = summary.yahtzeeBonus;
+            p.upperSubtotal = summary.upperSubtotal;
+            p.upperBonus = summary.upperBonus;
+            p.upperTotal = summary.upperTotal;
+            p.lowerTotal = summary.lowerTotal;
+            p.yahtzeeBonusPoints = summary.yahtzeeBonusPoints;
+            p.score = summary.grandTotal;
+          });
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === '7wonders') {
       const L = SW();

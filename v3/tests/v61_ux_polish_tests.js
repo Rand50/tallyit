@@ -103,8 +103,8 @@ t('Dock label is Pause on every game', () => {
 t('service worker cache matches BUILD (v67 7 wonders option A)', () => {
   const sw = read('sw.js');
   const build = read('v3/build.py');
-  assert.ok(/const CACHE_NAME = 'v71-azul-2026-12-21'/.test(sw));
-  assert.ok(/^BUILD = 'v71-azul-2026-12-21'/m.test(build));
+  assert.ok(/const CACHE_NAME = 'v72-yahtzee-2026-12-21'/.test(sw));
+  assert.ok(/^BUILD = 'v72-yahtzee-2026-12-21'/m.test(build));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

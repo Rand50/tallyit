@@ -52,6 +52,8 @@
       versions: ['Standard'], target: () => null, detailedLabel: 'Wildlife' },
     { id: 'azul', name: 'Azul', img: 'assets/games/azul.svg', art: 'assets/games/azul.svg', icon: 'AZ', minPlayers: 2, maxPlayers: 4, defaultPlayers: 3,
       versions: ['Standard'], target: () => null, detailedLabel: 'Tiles' },
+    { id: 'yahtzee', name: 'Yahtzee', img: 'assets/games/yahtzee.webp', art: 'assets/games/yahtzee.webp', icon: 'YZ', minPlayers: 1, maxPlayers: 8, defaultPlayers: 2,
+      versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -110,6 +112,8 @@
   const isCa = () => !!(currentGame && currentGame.type === 'cascadia' && CAL());
   const AZL = () => global.AzulLogic || null;
   const isAz = () => !!(currentGame && currentGame.type === 'azul' && AZL());
+  const YZL = () => global.YahtzeeLogic || null;
+  const isYz = () => !!(currentGame && currentGame.type === 'yahtzee' && YZL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -349,7 +353,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -401,6 +405,8 @@
     document.body.classList.toggle('theme-cascadia', caon);
     const azon = currentView === 'active' && isAz();
     document.body.classList.toggle('theme-azul', azon);
+    const yzon = currentView === 'active' && isYz();
+    document.body.classList.toggle('theme-yahtzee', yzon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -411,7 +417,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -587,7 +593,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -816,6 +822,10 @@
       const pick = global.AzulSetup && global.AzulSetup.pending ? global.AzulSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Azul needs 2 to 4 players.'); return null; }
     }
+    if (selectedGame === 'yahtzee') {
+      const pick = global.YahtzeeSetup && global.YahtzeeSetup.pending ? global.YahtzeeSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Yahtzee needs 1 to 8 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -883,6 +893,7 @@
     if (g.id === 'harmonies') hmStartGame();
     if (g.id === 'cascadia') caStartGame();
     if (g.id === 'azul') azStartGame();
+    if (g.id === 'yahtzee') yzStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1093,6 +1104,12 @@
       const winners = top.length > 1 ? top.filter((r) => r.rowsDone === maxRows) : top;
       return winners.map((r) => r.name).join(', ');
     }
+    if (game.type === 'yahtzee') {
+      const rows = (game.players || []).map((p) => ({ name: p.name, score: Number(p.score) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      return rows.filter((r) => r.score === best).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -1147,6 +1164,7 @@
       if (isHm()) hmPrepareFinish(finished);
       if (isCa()) caPrepareFinish(finished);
       if (isAz()) azPrepareFinish(finished);
+      if (isYz()) yzPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1193,7 +1211,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else renderGeneric();
     dockNotify();
   }
 
@@ -3738,6 +3756,63 @@
     return finished;
   }
 
+
+  global.YahtzeeEngineSync = yzApply;
+  function yzApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.yz = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        scores: p.scores ? { ...p.scores } : {},
+        yahtzeeBonus: p.yahtzeeBonus || 0
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function yzStartGame() {
+    const L = YZL(); if (!L || !currentGame) return;
+    const pick = global.YahtzeeSetup && global.YahtzeeSetup.pending ? global.YahtzeeSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Classic Yahtzee'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Yahtzee.'); return; }
+    yzApply(started.state);
+  }
+  function renderYahtzee() {
+    if (!currentGame) return;
+    if (!currentGame.yz && YZL()) yzStartGame();
+    if (global.YahtzeeUI) global.YahtzeeUI.render();
+  }
+  function yzPrepareFinish(finished) {
+    const L = YZL(); if (!L || !currentGame || !currentGame.yz) return finished;
+    const rec = L.finish(currentGame.yz);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.yz;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -4858,6 +4933,13 @@
       const r = AZL().undo(currentGame.az);
       if (!r || !r.ok) return false;
       azApply(r.state);
+      return true;
+    });
+    reg('yahtzee', () => !!(YZL() && currentGame && currentGame.yz && YZL().canUndo(currentGame.yz)), () => {
+      if (!YZL() || !currentGame || !currentGame.yz) return false;
+      const r = YZL().undo(currentGame.yz);
+      if (!r || !r.ok) return false;
+      yzApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
