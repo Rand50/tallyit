@@ -111,7 +111,11 @@
       betweentwocastles: 'betweentwocastles',
       'between-two-castles': 'betweentwocastles',
       'between_two_castles': 'betweentwocastles',
-      'between two castles': 'betweentwocastles'
+      'between two castles': 'betweentwocastles',
+      betweentwocities: 'betweentwocities',
+      'between-two-cities': 'betweentwocities',
+      'between_two_cities': 'betweentwocities',
+      'between two cities': 'betweentwocities'
     };
     return aliases[k] || k;
   }
@@ -495,6 +499,20 @@
         defaultValue: true,
         hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
+    betweentwocities: [
+      {
+        key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Capitals. Civic scores come from those tiles.',
+        diff: (v) => v ? 'Civic scores from Capitals are counted.' : 'Civic scores from Capitals are left out.'
+      },
+      {
+        key: 'includeDistricts', label: 'District cards', type: 'boolean',
+        defaultValue: false,
+        hint: 'Adds a Districts row for Capitals District cards.',
+        diff: (v) => v ? 'District card scores are counted.' : 'District card scores are left out.'
       }
     ],
 

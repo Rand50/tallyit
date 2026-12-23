@@ -4,12 +4,12 @@ const assert = require('assert'); const fs = require('fs'); const path = require
 const F = require('../v38_feedback.js');
 let pass = 0, fail = 0; const pending = [];
 function t(name, fn) { pending.push([name, fn]); }
-const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'other'];
+const GAMES = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'other'];
 const TABLES = { aeonsend: '#0e0c0a', backgammon: '#1a0e0a', tickettoride: '#120b08', terraformingmars: '#120b08', nertz: '#0c1d36' };
 const lum = (hex) => { const n = parseInt(hex.slice(1), 16); const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(n >> 16 & 255) + 0.7152 * f(n >> 8 & 255) + 0.0722 * f(n & 255); };
 const cr = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B) + 0.05) / (Math.min(A, B) + 0.05); };
 
-t('registry: all 23 games have a name and a full palette (surf, ink, muted, line, field, acc, accInk, head font)', () => {
+t('registry: all 24 games have a name and a full palette (surf, ink, muted, line, field, acc, accInk, head font)', () => {
   for (const g of GAMES) { const p = F.palette(g); assert.strictEqual(p.length, 9, g); assert.ok(F.gameName(g) && F.gameName(g) !== g, g); }
   assert.strictEqual(F.gameName('app'), 'TallyIt'); assert.strictEqual(F.gameName('catan'), 'Catan');
   assert.strictEqual(F.gameName('aeonsend'), "Aeon's End"); assert.strictEqual(F.gameName('backgammon'), 'Backgammon'); assert.strictEqual(F.gameName('tickettoride'), 'Ticket to Ride');
@@ -22,6 +22,7 @@ t('registry: all 23 games have a name and a full palette (surf, ink, muted, line
   assert.strictEqual(F.gameName('yahtzee'), 'Yahtzee');
   assert.strictEqual(F.gameName('liarsdice'), "Liar's Dice");
   assert.strictEqual(F.gameName('betweentwocastles'), 'Between Two Castles');
+  assert.strictEqual(F.gameName('betweentwocities'), 'Between Two Cities');
 });
 t('registry: unknown keys fall back to the neutral app palette, never crash', () => {
   assert.deepStrictEqual(F.palette('notagame'), F.APP); assert.strictEqual(F.gameName('notagame'), 'notagame');

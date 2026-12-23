@@ -42,6 +42,7 @@
     yahtzee:     { name: 'Yahtzee',     low: false, unit: null },
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
+    betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -57,6 +58,7 @@
     azul: 'azul',
     yahtzee: 'yahtzee',
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
+    betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
     betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
@@ -84,6 +86,7 @@
   const YZ = () => lib('YahtzeeLogic', './yahtzee_logic.js');
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
+  const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -462,7 +465,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocastles') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -769,6 +772,34 @@
         { key: 'lowerCastle', label: 'Lower Castle', values: scores, readOnly: true },
         { key: 'higherCastle', label: 'Higher Castle', values: extra.higherCastle, readOnly: true }
       ];
+    } else if (gk === 'betweentwocities') {
+      mode = 'categories';
+      scores = players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score));
+      categories = [
+        { key: 'lowerCity', label: 'Lower city', values: players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score)), readOnly: true },
+        { key: 'higherCity', label: 'Higher city', values: players.map((p) => num(p.higherCity)), readOnly: true }
+      ];
+      const cities = Array.isArray(rec.cities) ? rec.cities : [];
+      const L = B2C();
+      const keys = L && typeof L.activeKeys === 'function' ? L.activeKeys({ houseRules: rec.houseRules || {} }) : ['shops', 'factories', 'taverns', 'offices', 'parks', 'houses', 'civic'];
+      const labels = { shops: 'Shops', factories: 'Factories', taverns: 'Taverns', offices: 'Offices', parks: 'Parks', houses: 'Houses', civic: 'Civic', districts: 'Districts' };
+      cities.forEach((city, ci) => {
+        const cityLabel = city.label || ('City ' + (ci + 1));
+        categories.push({
+          key: 'city-' + ci + '-total',
+          label: cityLabel + ' total',
+          values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.total) : '—'),
+          readOnly: true
+        });
+        keys.forEach((k) => {
+          categories.push({
+            key: 'city-' + ci + '-' + k,
+            label: cityLabel + ' ' + (labels[k] || k),
+            values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.scores && city.scores[k]) : '—')
+          });
+        });
+      });
+      extra.cities = cities;
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
@@ -1081,6 +1112,28 @@
         changes.push('cat:' + ci + ':' + row);
       });
       if (scoreEdits.length && rec.castles.length) errors.push('Between Two Castles totals come from castle rows; edit those instead');
+    } else if (gk === 'betweentwocities') {
+      rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'lowerCity' || c.key === 'higherCity' || / -total$/.test(c.key) || /-total$/.test(c.key)) {
+          errors.push('Between Two Cities totals come from city categories');
+          return;
+        }
+        const m = /^city-(\d+)-([a-z]+)$/.exec(c.key);
+        if (!m) { errors.push('Unknown Between Two Cities category ' + c.key); return; }
+        const city = rec.cities[Number(m[1])];
+        if (!city) { errors.push('Unknown city ' + m[1]); return; }
+        const v = num(c.value);
+        if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Scores must be whole numbers from 0 to 99'); return; }
+        city.scores = city.scores && typeof city.scores === 'object' ? city.scores : {};
+        city.scores[m[2]] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.cities.length) errors.push('Between Two Cities totals come from city categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === 'yahtzee') {
       const YZ_KEYS = ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'];
       const L = YZ();
@@ -1308,6 +1361,42 @@
       scores = rec.players.map((p) => num(p.score));
       extra.higherCastle = rec.players.map((p) => num(p.higherCastle));
       extra.castles = rec.castles || [];
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'betweentwocities') {
+      const L = B2C();
+      rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.cities = started.state.cities.map((c, i) => ({
+            id: c.id,
+            label: c.label,
+            owners: c.owners.slice(),
+            ownerNames: c.owners.map((oi) => started.state.players[oi] && started.state.players[oi].name).filter(Boolean),
+            scores: clone(c.scores),
+            total: L.cityTotal(started.state, i)
+          }));
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.lowerCity = summary.lowerCity;
+            p.higherCity = summary.higherCity;
+            p.leftCity = summary.leftCity;
+            p.rightCity = summary.rightCity;
+            p.cities = summary.cities;
+            p.score = summary.lowerCity;
+          });
+          const ranked = L.standings(started.state);
+          rec.winner = ranked.filter((r) => r.isWinner).map((r) => r.name).join(', ');
+          rec.winnerNames = ranked.filter((r) => r.isWinner).map((r) => r.name);
+          rec.players.forEach((p, i) => {
+            const row = ranked.find((r) => r.index === i);
+            p.place = row ? row.place : i + 1;
+            p.isWinner = !!(row && row.isWinner);
+          });
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.cities = rec.cities;
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();

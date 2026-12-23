@@ -201,6 +201,8 @@ body.theme-catan .app-header { display: none; }
 #ld-shell { display: none; }
 /* Between Two Castles Sunlit Bavarian Alps: only shown with body.theme-betweentwocastles */
 #btc-shell { display: none; }
+/* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
+#b2c-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -391,6 +393,11 @@ __LD_CSS__
 <!-- ===================== BETWEEN TWO CASTLES (Sunlit Bavarian Alps; strictly scoped to body.theme-betweentwocastles) ===================== -->
 <style id="betweentwocastles-theme">
 __BTC_CSS__
+</style>
+
+<!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
+<style id="betweentwocities-theme">
+__B2C_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -724,6 +731,8 @@ __LD_MARKUP__
 
     <!-- Between Two Castles Sunlit Bavarian Alps: only visible with body.theme-betweentwocastles -->
 __BTC_MARKUP__
+    <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
+__B2C_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1071,6 +1080,13 @@ __BTC_LOGIC__
 </script>
 <script id="betweentwocastles-ui">
 __BTC_JS__
+</script>
+<!-- Between Two Cities scoring (window.BetweenTwoCitiesLogic) + UI (window.BetweenTwoCitiesUI) -->
+<script id="betweentwocities-logic">
+__B2C_LOGIC__
+</script>
+<script id="betweentwocities-ui">
+__B2C_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

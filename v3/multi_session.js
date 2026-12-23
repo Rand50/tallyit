@@ -56,6 +56,7 @@
     yahtzee:     'Yahtzee',
     liarsdice:   "Liar's Dice",
     betweentwocastles: 'Between Two Castles',
+    betweentwocities: 'Between Two Cities',
     other:       'Custom'
   };
 
