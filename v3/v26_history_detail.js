@@ -598,6 +598,7 @@
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
       + (ae ? aeTeam(ae) : standings(model)) + main
       + ((() => { try { return (global.TallyItCatanLogged && TallyItCatanLogged.detailHtml) ? TallyItCatanLogged.detailHtml(d.record) : ''; } catch (_) { return ''; } })())
+      + diceStatsSection(d)
       + (!d.canEdit ? `<p class="v26-hist-ro">${IC.lock}<span>${d.creatorGone ? 'Read-only. The player who recorded this game deleted their account.' : 'Read-only' + (d.record && (d.record.createdByName) ? '. Only ' + esc(d.record.createdByName) + ' can edit this game.' : '. Only the player who recorded this game can edit it.')}</span></p>` : '')
       + footerArea(d);
   }
@@ -612,8 +613,25 @@
     // v53: Catan roll stats render as a histogram in the scorecard; keep the muted line for other dice games.
     const rec = d && d.record;
     if (rec && String(rec.type || rec.game_key || '') === 'catan' && global.TallyItCatanLogged) return '';
+    if (st.faceCounts) return '';
     const n = Number(st.totalRolls);
     return `<p class="v26-hist-dice">${n} dice ${n === 1 ? 'roll' : 'rolls'}</p>`;
+  }
+  function diceStatsSection(d) {
+    const st = diceStatsOf(d); if (!st || !st.faceCounts) return '';
+    const rec = d && d.record;
+    if (rec && String(rec.type || rec.game_key || '') === 'catan') return '';
+    const n = Number(st.totalRolls);
+    const label = (st.config && st.config.label) || '';
+    const faces = [1, 2, 3, 4, 5, 6].map((f) => {
+      const c = Number(st.faceCounts[f] != null ? st.faceCounts[f] : st.faceCounts[String(f)]) || 0;
+      return `<span class="v26-hist-dice-face"><b>${f}</b> ${c}</span>`;
+    }).join('');
+    return `<section class="v26-hist-sec v26-hist-dice-panel" aria-label="Roll stats">
+      <div class="v26-hist-sec-h"><h3>Roll stats</h3><span class="v26-hist-hint">${n} dice ${n === 1 ? 'roll' : 'rolls'}${label ? ' · ' + esc(label) : ''}</span></div>
+      <p class="v26-hist-dice">${n} dice ${n === 1 ? 'roll' : 'rolls'}${st.digitalCount != null ? ' · ' + Number(st.digitalCount) + ' digital' : ''}${st.manualCount != null ? ' · ' + Number(st.manualCount) + ' physical' : ''}</p>
+      <div class="v26-hist-dice-faces">${faces}</div>
+    </section>`;
   }
   function footerArea(d) {
     const dice = diceLine(d), owner = ownerActions(d);

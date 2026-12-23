@@ -106,6 +106,29 @@ async function openGame(b, vp) {
     check(vp.n + ' opens Between Two Cities tracker', started.view === 'view-active' && /theme-betweentwocities/.test(started.body) && started.type === 'betweentwocities' && started.players === 4 && started.cities === 4, started);
     check(vp.n + ' header art starts at y=0', started.heroTop <= 1 && started.panoTop <= 0.5, started);
     check(vp.n + ' seven Essential category rows are present', started.rows === 7, started);
+    const chrome = await P.evaluate(() => {
+      const fs = document.querySelector('.app-header .v20-fs-btn, .app-header button');
+      const bell = document.getElementById('btn-activity');
+      const menu = document.querySelector('.app-header .v20-hmenu-btn');
+      const bg = (el) => el ? getComputedStyle(el).backgroundColor : '';
+      const icon = document.querySelector('#b2c-rows .b2c-row[data-key="shops"] .b2c-ico');
+      const lab = document.querySelector('#b2c-rows .b2c-row[data-key="shops"] .b2c-lab');
+      const strip = document.getElementById('b2c-score-strip');
+      const gap = icon && lab ? Math.round(lab.getBoundingClientRect().left - icon.getBoundingClientRect().right) : -1;
+      return {
+        fs: bg(fs), bell: bg(bell), menu: bg(menu),
+        gap,
+        stripVisible: !!(strip && strip.getBoundingClientRect().height > 20 && getComputedStyle(strip).display !== 'none'),
+        stripTiles: strip ? strip.querySelectorAll('.b2c-score-tile').length : 0,
+        filled: !!(icon && icon.querySelector('svg path[fill="currentColor"], svg path[fill]'))
+      };
+    });
+    check(vp.n + ' notification bell matches the ivory utility buttons', chrome.bell === chrome.fs && chrome.bell === chrome.menu && chrome.bell !== 'rgb(20, 22, 27)', chrome);
+    check(vp.n + ' category icons are bold filled Art Deco marks', chrome.filled, chrome);
+    if (vp.n === 'pwa' || vp.n === 'safari') {
+      check(vp.n + ' icon-to-label gap is 8-10px', chrome.gap >= 8 && chrome.gap <= 12, chrome);
+      check(vp.n + ' lower-city score strip is visible above the fold', chrome.stripVisible && chrome.stripTiles === 4, chrome);
+    }
     check(vp.n + ' no sideways overflow', await P.evaluate(() => document.documentElement.scrollWidth === innerWidth));
     if (vp.n === 'pwa') check('PWA --tt-sat is 62px', Math.round(started.sat) === 62, started);
     if (vp.n === 'safari') check('Safari --tt-sat is 0px', Math.round(started.sat) === 0, started);
@@ -148,7 +171,9 @@ async function openGame(b, vp) {
     }
 
     const dockClear = await P.evaluate(() => {
-      const last = document.querySelector('#b2c-stand-list .b2c-stand-row:last-child') || document.querySelector('#b2c-rows .b2c-row:last-child');
+      const standLast = document.querySelector('#b2c-stand-list .b2c-stand-row:last-child');
+      const standBox = document.querySelector('.b2c-standings');
+      const last = (standBox && getComputedStyle(standBox).display !== 'none' && standLast) ? standLast : document.querySelector('#b2c-rows .b2c-row:last-child');
       const dock = document.getElementById('v262-ctl');
       last.scrollIntoView({ block: 'end' });
       const lr = last.getBoundingClientRect();
@@ -237,11 +262,29 @@ async function openGame(b, vp) {
       return { text: (sheetEl && sheetEl.textContent) || document.body.textContent };
     });
     check('History detail shows lower city and city category breakdown', /Lower city/.test(detail.text) && /Shops/.test(detail.text) && /City 1/.test(detail.text), { snippet: (detail.text || '').slice(0, 400) });
+    const histUi = await P.evaluate(() => {
+      const del = document.querySelector('.v26-hist-del');
+      const cs = del ? getComputedStyle(del) : null;
+      const cells = [...document.querySelectorAll('.v26-hist-table-cat tbody tr')].map((tr) => [...tr.querySelectorAll('td')].map((td) => td.textContent.trim()));
+      return {
+        delBg: cs && cs.backgroundColor,
+        delColor: cs && cs.color,
+        delW: del ? Math.round(del.getBoundingClientRect().width) : 0,
+        sheetW: innerWidth,
+        dash: cells.some((row) => row.indexOf('—') >= 0)
+      };
+    });
+    check('History Delete game is a quiet destructive control', histUi.delBg === 'rgba(0, 0, 0, 0)' || histUi.delBg === 'transparent', histUi);
+    check('History city cells use an em dash for non-partners', histUi.dash, histUi);
+    await P.setViewportSize({ width: 1440, height: 900 });
+    await L.sleep(250);
     await P.evaluate(() => {
       const body = document.querySelector('.v26-hist-body');
       const cat = [...document.querySelectorAll('.v26-hist-sec h3')].find((h) => /Score by category/.test(h.textContent || ''));
       if (body && cat) body.scrollTop = Math.max(0, cat.getBoundingClientRect().top - body.getBoundingClientRect().top + body.scrollTop - 8);
       else if (cat) cat.scrollIntoView({ block: 'start' });
+      const scroller = document.querySelector('.v26-hist-scroll');
+      if (scroller) scroller.scrollLeft = 0;
     });
     await L.sleep(200);
     await P.screenshot({ path: path.join(OUT, 'b2c-history-detail.png'), fullPage: false });

@@ -210,6 +210,11 @@ t('finish writes placements, lower/higher city, per-city breakdown, and History 
   assert.ok(d.categories.some((c) => c.key === 'lowerCity'));
   assert.ok(d.categories.some((c) => c.key === 'higherCity'));
   assert.ok(d.categories.some((c) => /City 1/.test(c.label) && /Shops/.test(c.label)));
+  const city1Shops = d.categories.find((c) => /City 1/.test(c.label) && /Shops/.test(c.label));
+  assert.strictEqual(city1Shops.values[0], 10);
+  assert.strictEqual(city1Shops.values[1], 10);
+  assert.strictEqual(city1Shops.values[2], '—');
+  assert.strictEqual(city1Shops.values[3], '—');
   const lb = Social.computeGroupLeaderboard([rec], [], { gameType: 'betweentwocities' });
   assert.ok(Array.isArray(lb));
   const perm = RT.canEditRecord(rec, null);
@@ -260,12 +265,15 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   assert.match(ui, /BetweenTwoCitiesEngineSync/);
   assert.match(markup, /id="b2c-shell"/);
   assert.match(markup, /Live Player Standings|Player Standings/);
+  assert.match(markup, /id="b2c-score-strip"/);
+  assert.match(css, /#btn-activity/);
+  assert.match(ui, /fill="currentColor"/);
   assert.ok(css.indexOf('body.theme-betweentwocities') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="b2c-shell"|__B2C_MARKUP__/);
   assert.match(read('sw.js'), /betweentwocities|b2c-header/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v74-between-two-cities-2026-12-23'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v74-between-two-cities-2026-12-23'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v75-between-two-cities-2026-12-23'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v75-between-two-cities-2026-12-23'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

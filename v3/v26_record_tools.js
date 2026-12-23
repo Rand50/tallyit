@@ -770,14 +770,14 @@
         categories.push({
           key: 'city-' + ci + '-total',
           label: cityLabel + ' total',
-          values: players.map(() => num(city.total)),
+          values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.total) : '—'),
           readOnly: true
         });
         keys.forEach((k) => {
           categories.push({
             key: 'city-' + ci + '-' + k,
             label: cityLabel + ' ' + (labels[k] || k),
-            values: players.map(() => num(city.scores && city.scores[k]))
+            values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.scores && city.scores[k]) : '—')
           });
         });
       });

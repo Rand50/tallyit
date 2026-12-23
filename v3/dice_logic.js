@@ -368,6 +368,9 @@
     let totalRolls = 0;
     let digitalCount = 0;
     let manualCount = 0;
+    const faceCounts = {};
+    for (let f = 1; f <= cfg.sides; f++) faceCounts[f] = 0;
+    let faceTotal = 0;
 
     for (const r of rolls) {
       if (!r || !Number.isInteger(r.sum)) continue;
@@ -376,6 +379,15 @@
       totalRolls++;
       if (r.source === 'manual') manualCount++;
       else digitalCount++;
+      if (Array.isArray(r.dice) && r.dice.length === cfg.count) {
+        r.dice.forEach((face) => {
+          const n = Number(face);
+          if (Number.isInteger(n) && n >= 1 && n <= cfg.sides) {
+            faceCounts[n] = (faceCounts[n] || 0) + 1;
+            faceTotal++;
+          }
+        });
+      }
     }
 
     let maxCount = 0;
@@ -421,7 +433,9 @@
       counts,
       rows,
       recent,
-      eventDie
+      eventDie,
+      faceCounts,
+      faceTotal
     };
   }
 
@@ -446,6 +460,10 @@
       counts: dist.counts
     };
     if (dist.eventDie && dist.eventDie.total > 0) summary.eventDie = dist.eventDie;
+    if (dist.faceTotal > 0) {
+      summary.faceCounts = dist.faceCounts;
+      summary.faceTotal = dist.faceTotal;
+    }
     return summary;
   }
 

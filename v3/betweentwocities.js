@@ -28,14 +28,14 @@
   }
 
   var ICONS = {
-    shops: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13h20v13H6z" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5 13l3-7h16l3 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M5 13c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4c0 2.2 1.8 4 4 4s4-1.8 4-4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M13 26v-7h6v7" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>',
-    factories: '<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="4.2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M16 5.5v3.2M16 23.3v3.2M5.5 16h3.2M23.3 16h3.2M8.4 8.4l2.3 2.3M21.3 21.3l2.3 2.3M23.6 8.4l-2.3 2.3M10.7 21.3l-2.3 2.3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><circle cx="16" cy="16" r="9.2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>',
-    taverns: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 7v13.2a4.2 4.2 0 1 0 2.2 3.7V12.4L24 10.2V18a4.2 4.2 0 1 0 2.2 3.7V7.2L12 10.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>',
-    offices: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 24.5l2.2-8.4L22.8 5.5l3.7 3.7-12.6 12.6z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M20.4 7.9l3.7 3.7" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M7 26.5h18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>',
-    parks: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/><path d="M16 6.5c4.8 0 8.2 3.4 8.2 7.4 0 3.2-2.2 5.6-5.2 6.3H13c-3-.7-5.2-3.1-5.2-6.3 0-4 3.4-7.4 8.2-7.4z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M11 27h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>',
-    houses: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.5 15.2L16 6.5l10.5 8.7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M8.2 14.2V26h15.6V14.2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M13.4 26v-7.2h5.2V26" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>',
-    civic: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 12.5h20L16 6.2 6 12.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M8.2 12.5v11M13.2 12.5v11M18.8 12.5v11M23.8 12.5v11" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M6 23.5h20M5 26.5h22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>',
-    districts: '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="6" y="6" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="17.5" y="6" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="6" y="17.5" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><rect x="17.5" y="17.5" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>'
+    shops: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.6 11.4 7.4 5.2h17.2l2.8 6.2v3.4c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3z" fill="currentColor"/><path d="M8.2 6.6h2.4v6.2H8.2zm4.6 0h2.4v6.2h-2.4zm4.6 0h2.4v6.2h-2.4zm4.6 0h2.4v6.2H22z" fill="#fbf6ea"/><path d="M6.4 17.6h19.2V27H6.4z" fill="currentColor"/><path d="M13.4 20.2h5.2V27h-5.2z" fill="#fbf6ea"/></svg>',
+    factories: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.1 4.6h2.4l.5 2.3 2.1.9 1.9-1.4 1.7 1.7-1.4 1.9.9 2.1 2.3.5v2.4l-2.3.5-.9 2.1 1.4 1.9-1.7 1.7-1.9-1.4-2.1.9-.5 2.3h-2.4l-.5-2.3-2.1-.9-1.9 1.4-1.7-1.7 1.4-1.9-.9-2.1-2.3-.5v-2.4l2.3-.5.9-2.1-1.4-1.9 1.7-1.7 1.9 1.4 2.1-.9z" fill="currentColor"/><circle cx="14.3" cy="14.6" r="3.1" fill="#fbf6ea"/><path d="M22.4 16.8h1.8l.4 1.6 1.5.6 1.3-1 1.2 1.2-1 1.3.6 1.5 1.6.4v1.8l-1.6.4-.6 1.5 1 1.3-1.2 1.2-1.3-1-1.5.6-.4 1.6h-1.8l-.4-1.6-1.5-.6-1.3 1-1.2-1.2 1-1.3-.6-1.5-1.6-.4v-1.8l1.6-.4.6-1.5-1-1.3 1.2-1.2 1.3 1 1.5-.6z" fill="currentColor"/><circle cx="23.3" cy="23.4" r="2.1" fill="#fbf6ea"/></svg>',
+    taverns: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.2 6.2h2.4v14.1a4.3 4.3 0 1 1-2.4-3.9V9.4l11.2-2.4v11.3a4.3 4.3 0 1 1-2.4-3.9V9.1L11.2 11z" fill="currentColor"/></svg>',
+    offices: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 25.2 10 16.4 22.6 4.6l4.8 4.8L15.6 21.2z" fill="currentColor"/><path d="M21.2 6.2 25.8 10.8 23.6 13 19 8.4z" fill="#fbf6ea"/><path d="M6.4 26.6h19.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    parks: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14.8 19.4h2.4V27h-2.4z" fill="currentColor"/><circle cx="16" cy="10.2" r="5.4" fill="currentColor"/><circle cx="10.6" cy="14.6" r="4.6" fill="currentColor"/><circle cx="21.4" cy="14.6" r="4.6" fill="currentColor"/><circle cx="16" cy="16.2" r="4.8" fill="currentColor"/><path d="M10.2 27h11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    houses: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.8 15.1 16 5.6l11.2 9.5H25V27H7V15.1z" fill="currentColor"/><path d="M20.6 8.2h2.6v4.2h-2.6z" fill="currentColor"/><path d="M13.3 18.4h5.4V27h-5.4z" fill="#fbf6ea"/><path d="M9.2 16.6h3.4v3.4H9.2zm10.2 0h3.4v3.4h-3.4z" fill="#fbf6ea"/></svg>',
+    civic: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 8.4c0-2.2 2.2-3.8 4.2-3.8h9.2c2 0 4.2 1.6 4.2 3.8v1.4H7.2z" fill="currentColor"/><circle cx="8.6" cy="9.2" r="2.6" fill="currentColor"/><circle cx="23.4" cy="9.2" r="2.6" fill="currentColor"/><circle cx="8.6" cy="9.2" r="1.1" fill="#fbf6ea"/><circle cx="23.4" cy="9.2" r="1.1" fill="#fbf6ea"/><path d="M6.4 10.8h19.2v2.2H6.4z" fill="currentColor"/><path d="M11.2 13.2h9.6v10.2h-9.6z" fill="currentColor"/><path d="M13.1 13.2h1.1v10.2h-1.1zm2.35 0h1.1v10.2h-1.1zm2.35 0h1.1v10.2h-1.1z" fill="#fbf6ea"/><path d="M9.4 23.6h13.2v1.8H9.4z" fill="currentColor"/><path d="M7.6 25.6h16.8V28H7.6z" fill="currentColor"/></svg>',
+    districts: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.4 5.4h9.2v9.2H5.4zm12 0h9.2v9.2h-9.2zM5.4 17.4h9.2v9.2H5.4zm12 0h9.2v9.2h-9.2z" fill="currentColor"/></svg>'
   };
 
   function pickCity(i) {
@@ -120,6 +120,23 @@
     });
   }
 
+  function renderStrip(s, A) {
+    var box = $('b2c-score-strip'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var sum = A.playerSummary(s, i);
+      var tile = doc.createElement('div');
+      tile.className = 'b2c-score-tile' + (sum.lowerCity > 0 && A.standings(s)[0] && A.standings(s)[0].lowerCity === sum.lowerCity && A.standings(s)[0].higherCity === sum.higherCity ? ' is-lead' : '');
+      var name = doc.createElement('span'); name.className = 'b2c-score-name'; name.textContent = p.name;
+      var score = doc.createElement('strong'); score.className = 'b2c-score-num'; score.textContent = String(sum.lowerCity);
+      var lab = doc.createElement('span'); lab.className = 'b2c-score-lab'; lab.textContent = 'Lower city';
+      tile.appendChild(name);
+      tile.appendChild(score);
+      tile.appendChild(lab);
+      box.appendChild(tile);
+    });
+  }
+
   function renderStandings(s, A) {
     var list = $('b2c-stand-list'); if (!list) return;
     list.textContent = '';
@@ -145,6 +162,7 @@
     if (typeof s.selectedCity === 'number') selectedCity = s.selectedCity;
     if (selectedCity < 0 || selectedCity >= s.cities.length) selectedCity = 0;
     showMsg('');
+    renderStrip(s, A);
     renderTabs(s);
     renderCity(s, A);
     renderStandings(s, A);
