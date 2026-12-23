@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v74-yahtzee-roll-tracker-2026-12-23">
+<meta name="score-tracker-build" content="v75-between-two-cities-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -199,6 +199,8 @@ body.theme-catan .app-header { display: none; }
 #yz-shell { display: none; }
 /* Liar's Dice Sunlit Pirate Tavern: only shown with body.theme-liars-dice */
 #ld-shell { display: none; }
+/* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
+#b2c-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -287,7 +289,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -391,11 +393,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -403,7 +405,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -414,13 +416,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -680,7 +682,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -694,7 +696,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -711,7 +713,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -719,16 +721,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -14406,6 +14408,470 @@ body.theme-liars-dice #ld-shell button:focus-visible {
 
 </style>
 
+<!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
+<style id="betweentwocities-theme">
+
+body.theme-betweentwocities {
+  --b2c-ivory: #f6efe0;
+  --b2c-page: #efe4cc;
+  --b2c-card: #fbf6ea;
+  --b2c-ink: #2c2418;
+  --b2c-muted: #6a5840;
+  --b2c-gold: #c4922a;
+  --b2c-gold-deep: #9a7018;
+  --b2c-forest: #2f5a38;
+  --b2c-line: rgba(44, 36, 24, 0.16);
+  --b2c-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --b2c-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--b2c-page);
+  background-image: none;
+  color: var(--b2c-ink);
+  font-family: var(--b2c-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-betweentwocities.theme-betweentwocities.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-betweentwocities #generic-board,
+body.theme-betweentwocities #catan-board,
+body.theme-betweentwocities #flip7-board,
+body.theme-betweentwocities #carc-board,
+body.theme-betweentwocities #nz-shell,
+body.theme-betweentwocities #rk-shell,
+body.theme-betweentwocities #sw-shell,
+body.theme-betweentwocities #ht-shell,
+body.theme-betweentwocities #oh-shell,
+body.theme-betweentwocities #qw-shell,
+body.theme-betweentwocities #sp-shell,
+body.theme-betweentwocities #bg-shell,
+body.theme-betweentwocities #ae-board,
+body.theme-betweentwocities #ae-shell,
+body.theme-betweentwocities #ttr-shell,
+body.theme-betweentwocities #tm-shell,
+body.theme-betweentwocities #eu-shell,
+body.theme-betweentwocities #ws-shell,
+body.theme-betweentwocities #hm-shell,
+body.theme-betweentwocities #ca-shell,
+body.theme-betweentwocities #az-shell,
+body.theme-betweentwocities #yz-shell,
+body.theme-betweentwocities #ld-shell,
+body.theme-betweentwocities #dice-open-btn { display: none !important; }
+body.theme-betweentwocities #b2c-shell { display: flex; }
+body.theme-betweentwocities .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-betweentwocities .app-header .app-brand { display: none; }
+body.theme-betweentwocities .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-betweentwocities .app-header .v20-fs-btn,
+body.theme-betweentwocities .app-header .v20-hmenu-btn,
+body.theme-betweentwocities .app-header .v20-inbox-btn,
+body.theme-betweentwocities .app-header button,
+body.theme-betweentwocities #btn-activity {
+  background: #fbf6ea;
+  border: 1px solid rgba(44, 36, 24, 0.2);
+  color: #2c2418;
+}
+body.theme-betweentwocities #btn-activity svg {
+  color: #2c2418;
+  stroke: #2c2418;
+}
+body.theme-betweentwocities #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-betweentwocities.theme-betweentwocities #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-betweentwocities #b2c-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--b2c-page);
+}
+body.theme-betweentwocities #b2c-shell > * { flex: 0 0 auto; }
+body.theme-betweentwocities #b2c-shell *,
+body.theme-betweentwocities #b2c-shell *::before,
+body.theme-betweentwocities #b2c-shell *::after { box-sizing: border-box; }
+
+body.theme-betweentwocities .b2c-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(10px + var(--tt-sat, 0px)) 16px 12px;
+  overflow: hidden;
+  background: #7eafd4;
+}
+body.theme-betweentwocities .b2c-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(36, 28, 16, 0.18) 0%, rgba(36, 28, 16, 0.02) 42%, rgba(239, 228, 204, 0.22) 86%, #efe4cc 100%),
+    url("assets/betweentwocities/b2c-header-a.webp"),
+    url("assets/betweentwocities/b2c-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 38%, center 38%;
+  pointer-events: none;
+}
+body.theme-betweentwocities .b2c-brand {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 0;
+  text-align: left;
+  font-family: var(--b2c-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(28, 20, 10, 0.78), 0 6px 16px rgba(28, 20, 10, 0.42);
+}
+
+body.theme-betweentwocities .b2c-score-strip,
+body.theme-betweentwocities .b2c-city-tabs,
+body.theme-betweentwocities .b2c-board,
+body.theme-betweentwocities .b2c-msg { position: relative; z-index: 1; }
+
+body.theme-betweentwocities .b2c-score-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  gap: 6px;
+  padding: 8px 12px 2px;
+}
+body.theme-betweentwocities .b2c-score-tile {
+  min-width: 0;
+  padding: 6px 4px 5px;
+  border: 1px solid rgba(196, 146, 42, 0.42);
+  border-radius: 12px;
+  background: #fbf6ea;
+  text-align: center;
+  box-shadow: inset 0 0 0 2px #fbf6ea, inset 0 0 0 3px rgba(196, 146, 42, 0.28);
+}
+body.theme-betweentwocities .b2c-score-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-score-num {
+  display: block;
+  font-family: var(--b2c-serif);
+  font-size: 22px;
+  line-height: 1.1;
+  color: var(--b2c-ink);
+}
+body.theme-betweentwocities .b2c-score-lab {
+  display: block;
+  font-size: 12px;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-score-tile.is-lead .b2c-score-num { color: var(--b2c-forest); }
+
+body.theme-betweentwocities .b2c-city-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body.theme-betweentwocities .b2c-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: var(--b2c-card);
+  color: var(--b2c-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-tab.is-pick {
+  background: var(--b2c-forest);
+  border-color: #24482c;
+  color: #f7f1e4;
+}
+
+body.theme-betweentwocities .b2c-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 12px 12px;
+}
+body.theme-betweentwocities .b2c-card {
+  background: var(--b2c-card);
+  border: 1px solid rgba(154, 112, 24, 0.55);
+  border-radius: 16px;
+  padding: 12px;
+  box-shadow: inset 0 0 0 3px #fbf6ea, inset 0 0 0 4px rgba(196, 146, 42, 0.42);
+}
+body.theme-betweentwocities .b2c-city-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+body.theme-betweentwocities .b2c-city-h,
+body.theme-betweentwocities .b2c-stand-h {
+  margin: 0;
+  font-family: var(--b2c-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--b2c-ink);
+}
+body.theme-betweentwocities .b2c-city-total {
+  font-family: var(--b2c-serif);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--b2c-gold-deep);
+}
+body.theme-betweentwocities .b2c-stand-note {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px 56px 44px 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-bottom: 6px;
+}
+body.theme-betweentwocities .b2c-ico {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fffaf0;
+  margin-right: 4px;
+}
+body.theme-betweentwocities .b2c-ico svg { width: 24px; height: 24px; }
+body.theme-betweentwocities .b2c-row-shops .b2c-ico { background: #c4922a; }
+body.theme-betweentwocities .b2c-row-factories .b2c-ico { background: #4d5d6b; }
+body.theme-betweentwocities .b2c-row-taverns .b2c-ico { background: #8a3030; }
+body.theme-betweentwocities .b2c-row-offices .b2c-ico { background: #2a4a73; }
+body.theme-betweentwocities .b2c-row-parks .b2c-ico { background: #2f5a38; }
+body.theme-betweentwocities .b2c-row-houses .b2c-ico { background: #7a4a28; }
+body.theme-betweentwocities .b2c-row-civic .b2c-ico { background: #5b3d86; }
+body.theme-betweentwocities .b2c-row-districts .b2c-ico { background: #2f6a6a; }
+body.theme-betweentwocities .b2c-lab {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--b2c-ink);
+}
+body.theme-betweentwocities .b2c-step {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: #fffaf0;
+  color: var(--b2c-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-step-five {
+  background: #f3e2b0;
+  border-color: rgba(196, 146, 42, 0.45);
+}
+body.theme-betweentwocities .b2c-val {
+  width: 56px;
+  min-height: 44px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: var(--b2c-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-stand-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-betweentwocities .b2c-stand-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--b2c-line);
+}
+body.theme-betweentwocities .b2c-stand-row:last-child { border-bottom: 0; }
+body.theme-betweentwocities .b2c-place {
+  font-weight: 700;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-stand-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-betweentwocities .b2c-stand-score {
+  font-family: var(--b2c-serif);
+  font-size: 22px;
+}
+body.theme-betweentwocities .b2c-stand-pair {
+  font-size: 14px;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-stand-row.is-lead .b2c-stand-score { color: var(--b2c-forest); }
+body.theme-betweentwocities .b2c-msg {
+  margin: 0 12px 8px;
+  color: #8a3030;
+  font-size: 14px;
+}
+
+body.theme-betweentwocities #v262-ctl {
+  --v262-surf: #fbf6ea;
+  --v262-fg: #2c2418;
+  --v262-frame: #e2c98a;
+  --v262-acc: #2f5a38;
+  --v262-acc-ink: #f7f1e4;
+  --v262-acc-frame: #24482c;
+  --v262-danger: #8a3030;
+}
+body.theme-betweentwocities .bottom-nav {
+  --tt-nav-bg: #f6efe0;
+  --tt-nav-fg: #2c2418;
+  --tt-nav-line: rgba(44, 36, 24, 0.14);
+  --tt-nav-dot: #2f5a38;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-betweentwocities .tt-dlg-card { --tt-dlg-acc: #2f5a38; --tt-dlg-acc-ink: #f7f1e4; }
+body.theme-betweentwocities {
+  --ls-surf: #fbf6ea;
+  --ls-ink: #2c2418;
+  --ls-muted: #6a5840;
+  --ls-line: rgba(44, 36, 24, 0.18);
+  --ls-field: #f6efe0;
+  --ls-acc: #2f5a38;
+  --ls-acc-ink: #f7f1e4;
+  --ls-head-font: Georgia, "Iowan Old Style", Palatino, serif;
+}
+body.theme-betweentwocities #b2c-shell button:focus-visible,
+body.theme-betweentwocities #b2c-shell input:focus-visible { outline: 2px solid var(--b2c-forest); outline-offset: 2px; }
+
+@media (max-width: 699px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: calc(72px + var(--tt-sat, 0px));
+    padding-bottom: 2px;
+  }
+  body.theme-betweentwocities .b2c-brand { margin-top: 0; font-size: 28px; }
+  body.theme-betweentwocities .b2c-score-strip { padding: 4px 12px 0; gap: 4px; }
+  body.theme-betweentwocities .b2c-score-tile { padding: 4px 3px 3px; }
+  body.theme-betweentwocities .b2c-score-num { font-size: 18px; }
+  body.theme-betweentwocities .b2c-city-tabs { padding-top: 4px; padding-bottom: 2px; }
+  body.theme-betweentwocities .b2c-tab { min-height: 40px; }
+  body.theme-betweentwocities .b2c-card { padding: 8px; }
+  body.theme-betweentwocities .b2c-city-head { margin-bottom: 4px; }
+  body.theme-betweentwocities .b2c-row {
+    grid-template-columns: 36px minmax(0, 1fr) 44px 52px 44px 44px;
+    column-gap: 8px;
+    row-gap: 4px;
+    min-height: 44px;
+    margin-bottom: 2px;
+  }
+  body.theme-betweentwocities .b2c-ico { margin-right: 0; }
+  body.theme-betweentwocities .b2c-val { width: 52px; }
+  body.theme-betweentwocities .b2c-standings { display: none; }
+}
+@media (min-width: 700px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-betweentwocities .b2c-brand { font-size: 42px; margin-top: 12px; }
+  body.theme-betweentwocities .b2c-score-strip {
+    padding: 10px 28px 4px;
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-betweentwocities .b2c-city-tabs { padding: 12px 28px 8px; }
+  body.theme-betweentwocities .b2c-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    padding: 4px 28px 16px;
+    width: 100%;
+  }
+}
+@media (min-width: 1024px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: 168px;
+    height: 168px;
+  }
+  body.theme-betweentwocities .b2c-score-strip { display: none; }
+  body.theme-betweentwocities .b2c-row { min-height: 44px; margin-bottom: 2px; }
+  body.theme-betweentwocities .b2c-card { padding: 8px 10px; }
+  body.theme-betweentwocities .b2c-city-tabs,
+  body.theme-betweentwocities .b2c-board {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-betweentwocities .b2c-board { padding-left: 32px; padding-right: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-betweentwocities .b2c-tab,
+  body.theme-betweentwocities .b2c-step { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -18370,6 +18836,35 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
 
+
+#setup-screen.setup-theme-betweentwocities {
+  --st-bg: #f6efe0;
+  --st-bg-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f6efe0;
+  background-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  --st-card: #fbf6ea;
+  --st-card-border: rgba(196, 146, 42, 0.32);
+  --st-surface: #efe4cc;
+  --st-surface-border: rgba(44, 36, 24, 0.16);
+  --st-text: #2c2418;
+  --st-muted: #6a5840;
+  --st-accent: #2f5a38;
+  --st-accent-soft: rgba(47, 90, 56, 0.12);
+  --st-accent-border: rgba(47, 90, 56, 0.4);
+  --st-cta-bg: #2f5a38;
+  --st-cta-text: #f7f1e4;
+  --st-cta-shadow: 0 4px 0 #24482c;
+  --st-sticky-bg: #f6efe0;
+  --st-input-bg: #fffdf8;
+  --st-input-text: #2c2418;
+  --st-input-placeholder: #7a684c;
+  --st-chip-bg: #fffdf8;
+  --st-chip-text: #2c2418;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -19300,6 +19795,17 @@ body.theme-liars-dice .v26-hist-sheet {
 body.theme-liars-dice .v26-hist-bar, body.theme-liars-dice .v26-hist-foot { color: #F7EFE1; }
 body.theme-liars-dice .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 239, 225, 0.12); border-color: rgba(247, 239, 225, 0.28); color: #F7EFE1; }
 body.theme-liars-dice .v26-hist-foot .v26-hist-btn-ghost { color: #F7EFE1; border-color: rgba(247, 239, 225, 0.35); }
+body.theme-betweentwocities .v26-hist-sheet {
+  --v26-bg: #efe4cc; --v26-bg2: #e6d8b8; --v26-surface: #fbf6ea; --v26-surface2: #f6efe0; --v26-text: #2c2418; --v26-muted: #6a5840;
+  --v26-border: rgba(44, 36, 24, 0.18); --v26-accent: #2f5a38; --v26-accent-ink: #f7f1e4; --v26-win: #2f5a38; --v26-win-soft: rgba(47, 90, 56, 0.14);
+  --v26-neg: #8a3030; --v26-bar: #2c2418; --v26-input: #fffdf8; --v26-danger: #8a3030;
+}
+body.theme-betweentwocities .v26-hist-bar, body.theme-betweentwocities .v26-hist-foot { color: #F7F1E4; }
+body.theme-betweentwocities .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 241, 228, 0.12); border-color: rgba(247, 241, 228, 0.28); color: #F7F1E4; }
+body.theme-betweentwocities .v26-hist-foot .v26-hist-btn-ghost { color: #F7F1E4; border-color: rgba(247, 241, 228, 0.35); }
+body.theme-betweentwocities .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
+body.theme-betweentwocities .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(44, 36, 24, 0.18); }
+body.theme-betweentwocities .v26-hist-body .v26-hist-owner { border-top-color: rgba(44, 36, 24, 0.18); }
 
 </style>
 <style id="v25-transitions-css">
@@ -19346,6 +19852,7 @@ body.theme-cascadia { --v25-bg: #f8f3e6; }
 body.theme-azul { --v25-bg: #faf2e1; }
 body.theme-yahtzee { --v25-bg: #fff6e8; }
 body.theme-liars-dice { --v25-bg: #efe4d0; }
+body.theme-betweentwocities { --v25-bg: #efe4cc; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -19793,6 +20300,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -19815,6 +20323,7 @@ body.theme-cascadia .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; -
 body.theme-azul .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #f2c66d; }
 body.theme-yahtzee .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #ffe08a; }
 body.theme-liars-dice .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7efe1; --v27-link: #C99945; }
+body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -20102,6 +20611,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .app-
   color: #3B2618 !important;
 }
 #setup-screen.setup-theme-yahtzee { --st-sticky-bg: #fff6e8; }
+#setup-screen.setup-theme-betweentwocities { --st-sticky-bg: #f6efe0; }
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) {
+  background-color: #f6efe0 !important;
+  background-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
+  --st-sticky-bg: #f6efe0;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .app-brand-mark {
+  color: #2C2418 !important;
+}
+#game-grid .game-card[data-game="betweentwocities"] .game-art {
+  object-fit: cover;
+  object-position: center top;
+  background: #efe4cc;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) {
   background-color: #fff6e8 !important;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%) !important;
@@ -20194,6 +20722,8 @@ body.theme-spoons .tt-dlg-card { --tt-dlg-acc: #c4783a; --tt-dlg-acc-ink: #1a100
 #v21-setup-header .tt-head-art { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; display: block; }
 #setup-screen.setup-theme-yahtzee .tt-head-art,
 #setup-screen.setup-theme-yahtzee #v21-setup-header .tt-head-art { object-fit: cover; object-position: center top; }
+#setup-screen.setup-theme-betweentwocities .tt-head-art,
+#setup-screen.setup-theme-betweentwocities #v21-setup-header .tt-head-art { object-fit: cover; object-position: center top; }
 #v21-setup-header .tt-head-art[hidden] { display: none; }
 #v21-setup-header .v21-setup-game-wrap { flex: 1 1 auto; min-width: 0; }
 .soc-setup-link { min-height: 44px !important; padding: 0 4px !important; display: inline-flex !important; align-items: center; }
@@ -20237,6 +20767,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
   #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; object-position: center top; background: transparent; }
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
+  #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
@@ -22236,7 +22767,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v74-yahtzee-roll-tracker-2026-12-23 -->
+<!-- Build: v75-between-two-cities-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -22360,7 +22891,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v74-yahtzee-roll-tracker-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v75-between-two-cities-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -24464,6 +24995,31 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <p class="liars-dice-msg" id="ld-msg" hidden></p>
 </div>
 
+    <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
+<div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities score tracker">
+  <header class="b2c-hero">
+    <div class="b2c-panorama" aria-hidden="true"></div>
+    <h1 class="b2c-brand">TallyIt</h1>
+  </header>
+  <div class="b2c-score-strip" id="b2c-score-strip" aria-label="Lower city scores"></div>
+  <div class="b2c-city-tabs" id="b2c-city-tabs" role="tablist" aria-label="Cities"></div>
+  <div class="b2c-board">
+    <section class="b2c-card b2c-city" aria-labelledby="b2c-city-h">
+      <div class="b2c-city-head">
+        <h2 class="b2c-city-h" id="b2c-city-h">City</h2>
+        <strong class="b2c-city-total" id="b2c-city-total">0</strong>
+      </div>
+      <div class="b2c-rows" id="b2c-rows"></div>
+    </section>
+    <section class="b2c-card b2c-standings" aria-labelledby="b2c-stand-h">
+      <h2 class="b2c-stand-h" id="b2c-stand-h">Live Player Standings</h2>
+      <p class="b2c-stand-note">Your score is your lower city.</p>
+      <ol class="b2c-stand-list" id="b2c-stand-list"></ol>
+    </section>
+  </div>
+  <p class="b2c-msg" id="b2c-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -25908,6 +26464,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     azul:        { id: 'azul',        name: 'Azul',         low: false },
     yahtzee:     { id: 'yahtzee',     name: 'Yahtzee',      low: false },
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
+    betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -40927,6 +41484,628 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Between Two Cities scoring (window.BetweenTwoCitiesLogic) + UI (window.BetweenTwoCitiesUI) -->
+<script id="betweentwocities-logic">
+/* ==========================================================================
+   TallyIt — Between Two Cities: Essential Edition
+   (window.BetweenTwoCitiesLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest lower-city score wins. Ties break on higher city.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'betweentwocities';
+  const MIN_PLAYERS = 2;
+  const MAX_PLAYERS = 7;
+  const SCORE_MIN = 0;
+  const SCORE_MAX = 99;
+
+  const CATEGORIES = [
+    { key: 'shops', label: 'Shops' },
+    { key: 'factories', label: 'Factories' },
+    { key: 'taverns', label: 'Taverns' },
+    { key: 'offices', label: 'Offices' },
+    { key: 'parks', label: 'Parks' },
+    { key: 'houses', label: 'Houses' },
+    { key: 'civic', label: 'Civic', rule: 'includeCapitals' },
+    { key: 'districts', label: 'Districts', rule: 'includeDistricts' }
+  ];
+  const CAT_BY_KEY = {};
+  CATEGORIES.forEach((c) => { CAT_BY_KEY[c.key] = c; });
+  const ALL_KEYS = CATEGORIES.map((c) => c.key);
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampScore(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(SCORE_MIN, Math.min(SCORE_MAX, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function rulesOf(src) {
+    const raw = src && typeof src === 'object' ? src : {};
+    return {
+      includeCapitals: raw.includeCapitals !== false,
+      includeDistricts: raw.includeDistricts === true
+    };
+  }
+
+  function activeKeys(state) {
+    const rules = rulesOf(state && state.houseRules);
+    return CATEGORIES.filter((c) => {
+      if (c.rule === 'includeCapitals') return rules.includeCapitals;
+      if (c.rule === 'includeDistricts') return rules.includeDistricts;
+      return true;
+    }).map((c) => c.key);
+  }
+
+  function emptyScores() {
+    const scores = {};
+    ALL_KEYS.forEach((k) => { scores[k] = 0; });
+    return scores;
+  }
+
+  function catOf(key) { return CAT_BY_KEY[key] || null; }
+
+  function isLegalScore(value) {
+    const n = int(value);
+    return Number.isFinite(n) && n >= SCORE_MIN && n <= SCORE_MAX;
+  }
+
+  function cityTotal(state, cityIndex) {
+    const city = state && state.cities && state.cities[cityIndex];
+    if (!city) return 0;
+    return activeKeys(state).reduce((s, k) => s + clampScore(city.scores && city.scores[k]), 0);
+  }
+
+  function playerCityIndexes(state, playerIndex) {
+    const n = state && state.players ? state.players.length : 0;
+    const idx = Number(playerIndex);
+    if (!n || !Number.isInteger(idx) || idx < 0 || idx >= n) return [];
+    if (n === 2) return idx === 0 ? [0, 1] : [2, 3];
+    return [(idx - 1 + n) % n, idx];
+  }
+
+  function playerCities(state, playerIndex) {
+    return playerCityIndexes(state, playerIndex).map((index) => {
+      const city = state.cities[index];
+      return {
+        index: index,
+        id: city.id,
+        label: city.label,
+        owners: city.owners.slice(),
+        scores: clone(city.scores),
+        total: cityTotal(state, index)
+      };
+    });
+  }
+
+  function playerSummary(state, playerIndex) {
+    const cities = playerCities(state, playerIndex);
+    const left = cities[0] ? cities[0].total : 0;
+    const right = cities[1] ? cities[1].total : 0;
+    return {
+      leftCity: left,
+      rightCity: right,
+      lowerCity: Math.min(left, right),
+      higherCity: Math.max(left, right),
+      cities: cities
+    };
+  }
+
+  function playerTotal(state, playerIndex) {
+    return playerSummary(state, playerIndex).lowerCity;
+  }
+
+  function refreshScores(state) {
+    state.cities.forEach((c, i) => { c.total = cityTotal(state, i); });
+    state.players.forEach((p, i) => {
+      const sum = playerSummary(state, i);
+      p.score = sum.lowerCity;
+      p.lowerCity = sum.lowerCity;
+      p.higherCity = sum.higherCity;
+      p.leftCity = sum.leftCity;
+      p.rightCity = sum.rightCity;
+    });
+    const ranked = standings(state);
+    state.winner = ranked.filter((r) => r.isWinner).map((r) => r.name).join(', ');
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function cityIndexOf(state, cityIndex) {
+    const idx = Number(cityIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.cities.length) return -1;
+    return idx;
+  }
+
+  function buildCities(names) {
+    const n = names.length;
+    if (n === 2) {
+      return [
+        { id: 'p1a', label: names[0] + ' City A', owners: [0], scores: emptyScores(), total: 0 },
+        { id: 'p1b', label: names[0] + ' City B', owners: [0], scores: emptyScores(), total: 0 },
+        { id: 'p2a', label: names[1] + ' City A', owners: [1], scores: emptyScores(), total: 0 },
+        { id: 'p2b', label: names[1] + ' City B', owners: [1], scores: emptyScores(), total: 0 }
+      ];
+    }
+    const cities = [];
+    for (let i = 0; i < n; i++) {
+      const a = names[i];
+      const b = names[(i + 1) % n];
+      cities.push({
+        id: 'city-' + (i + 1),
+        label: 'City ' + (i + 1) + ' · ' + a + ' & ' + b,
+        owners: [i, (i + 1) % n],
+        scores: emptyScores(),
+        total: 0
+      });
+    }
+    return cities;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Between Two Cities needs 2 to 7 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const houseRules = rulesOf(opts.houseRules);
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Essential Edition',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      houseRules: houseRules,
+      selectedCity: 0,
+      players: src.map((p, i) => {
+        const row = {
+          name: names[i],
+          score: 0,
+          lowerCity: 0,
+          higherCity: 0,
+          leftCity: 0,
+          rightCity: 0
+        };
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      cities: buildCities(names),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalizeScores(src, keys) {
+    const scores = emptyScores();
+    const raw = src && typeof src === 'object' ? src : {};
+    ALL_KEYS.forEach((k) => {
+      scores[k] = isLegalScore(raw[k]) ? int(raw[k]) : 0;
+    });
+    (keys || ALL_KEYS).forEach((k) => {
+      if (!isLegalScore(raw[k]) && raw[k] != null && raw[k] !== '') scores[k] = 0;
+    });
+    return scores;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2', 'Player 3', 'Player 4']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4'], {
+      id: raw.id, startTime: raw.startTime, version: raw.version, houseRules: raw.houseRules
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    const srcCities = Array.isArray(raw.cities) ? raw.cities : [];
+    state.cities.forEach((c, i) => {
+      const src = srcCities[i] && typeof srcCities[i] === 'object' ? srcCities[i] : {};
+      c.scores = normalizeScores(src.scores || src);
+    });
+    if (Number.isInteger(raw.selectedCity) && raw.selectedCity >= 0 && raw.selectedCity < state.cities.length) {
+      state.selectedCity = raw.selectedCity;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, cityIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: cityIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function activeKey(state, key) {
+    return activeKeys(state).indexOf(key) >= 0;
+  }
+
+  function setScore(state, cityIndex, key, value) {
+    if (!state) return fail(state, 'No Between Two Cities game');
+    const idx = cityIndexOf(state, cityIndex);
+    if (idx < 0) return fail(state, 'Unknown city');
+    if (!catOf(key) || !activeKey(state, key)) return fail(state, 'Unknown Between Two Cities category');
+    if (!isLegalScore(value)) return fail(state, 'Scores must be whole numbers from 0 to 99');
+    const next = pushUndo(state);
+    next.cities[idx].scores[key] = int(value);
+    logAction(next, idx, 'score', { key: key, value: int(value), city: next.cities[idx].label });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, cityIndex, key, delta) {
+    if (!state) return fail(state, 'No Between Two Cities game');
+    const idx = cityIndexOf(state, cityIndex);
+    if (idx < 0) return fail(state, 'Unknown city');
+    if (!catOf(key) || !activeKey(state, key)) return fail(state, 'Unknown Between Two Cities category');
+    const step = int(delta);
+    if (!Number.isFinite(step) || step === 0) return fail(state, 'Score step must be a non-zero whole number');
+    const cur = clampScore(state.cities[idx].scores[key]);
+    const nextVal = cur + step;
+    if (nextVal < SCORE_MIN || nextVal > SCORE_MAX) return fail(state, 'That score is outside 0 to 99');
+    return setScore(state, idx, key, nextVal);
+  }
+
+  function selectCity(state, cityIndex) {
+    if (!state) return fail(state, 'No Between Two Cities game');
+    const idx = cityIndexOf(state, cityIndex);
+    if (idx < 0) return fail(state, 'Unknown city');
+    const next = clone(state);
+    next.selectedCity = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function compareRows(a, b) {
+    if (b.lowerCity !== a.lowerCity) return b.lowerCity - a.lowerCity;
+    if (b.higherCity !== a.higherCity) return b.higherCity - a.higherCity;
+    return a.index - b.index;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => {
+      const summary = playerSummary(state, i);
+      return {
+        index: i,
+        name: p.name,
+        score: summary.lowerCity,
+        lowerCity: summary.lowerCity,
+        higherCity: summary.higherCity,
+        leftCity: summary.leftCity,
+        rightCity: summary.rightCity,
+        userId: p.userId || null
+      };
+    });
+    rows.sort(compareRows);
+    rows.forEach((r, k) => {
+      if (k === 0) {
+        r.place = 1;
+      } else {
+        const prev = rows[k - 1];
+        r.place = (r.lowerCity === prev.lowerCity && r.higherCity === prev.higherCity) ? prev.place : k + 1;
+      }
+    });
+    const top = rows[0];
+    rows.forEach((r) => {
+      r.isWinner = !!(top && r.lowerCity === top.lowerCity && r.higherCity === top.higherCity);
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Between Two Cities game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Essential Edition',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      houseRules: rulesOf(state.houseRules),
+      cities: state.cities.map((c, i) => ({
+        id: c.id,
+        label: c.label,
+        owners: c.owners.slice(),
+        ownerNames: c.owners.map((oi) => state.players[oi] && state.players[oi].name).filter(Boolean),
+        scores: clone(c.scores),
+        total: cityTotal(state, i)
+      })),
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const summary = playerSummary(state, i);
+        const out = {
+          name: p.name,
+          score: summary.lowerCity,
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          lowerCity: summary.lowerCity,
+          higherCity: summary.higherCity,
+          leftCity: summary.leftCity,
+          rightCity: summary.rightCity,
+          cities: summary.cities
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      meta: {
+        game_key: GAME_KEY,
+        betweentwocities: {
+          includeCapitals: rulesOf(state.houseRules).includeCapitals,
+          includeDistricts: rulesOf(state.houseRules).includeDistricts,
+          cityCount: state.cities.length,
+          twoPlayer: state.players.length === 2
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      houseRules: rec && rec.houseRules
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      houseRules: rec && rec.houseRules,
+      players: names,
+      cities: rec && rec.cities
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, SCORE_MIN, SCORE_MAX,
+    CATEGORIES, ALL_KEYS,
+    createGame, init: createGame, normalize, activeKeys, isLegalScore,
+    cityTotal, playerCities, playerSummary, playerTotal,
+    setScore, adjustScore, selectCity, canUndo, undo, standings, finish, recordToState
+  };
+  global.BetweenTwoCitiesLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="betweentwocities-ui">
+/* Between Two Cities UI (window.BetweenTwoCitiesUI). Reads window.BetweenTwoCitiesLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selectedCity = 0;
+
+  function api() { return global.BetweenTwoCitiesLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'betweentwocities' ? (g.b2c || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.BetweenTwoCitiesEngineSync) global.BetweenTwoCitiesEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('b2c-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var ICONS = {
+    shops: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.6 11.4 7.4 5.2h17.2l2.8 6.2v3.4c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3c0 1.7-1.4 3-3.1 3s-3.1-1.3-3.1-3z" fill="currentColor"/><path d="M8.2 6.6h2.4v6.2H8.2zm4.6 0h2.4v6.2h-2.4zm4.6 0h2.4v6.2h-2.4zm4.6 0h2.4v6.2H22z" fill="#fbf6ea"/><path d="M6.4 17.6h19.2V27H6.4z" fill="currentColor"/><path d="M13.4 20.2h5.2V27h-5.2z" fill="#fbf6ea"/></svg>',
+    factories: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13.1 4.6h2.4l.5 2.3 2.1.9 1.9-1.4 1.7 1.7-1.4 1.9.9 2.1 2.3.5v2.4l-2.3.5-.9 2.1 1.4 1.9-1.7 1.7-1.9-1.4-2.1.9-.5 2.3h-2.4l-.5-2.3-2.1-.9-1.9 1.4-1.7-1.7 1.4-1.9-.9-2.1-2.3-.5v-2.4l2.3-.5.9-2.1-1.4-1.9 1.7-1.7 1.9 1.4 2.1-.9z" fill="currentColor"/><circle cx="14.3" cy="14.6" r="3.1" fill="#fbf6ea"/><path d="M22.4 16.8h1.8l.4 1.6 1.5.6 1.3-1 1.2 1.2-1 1.3.6 1.5 1.6.4v1.8l-1.6.4-.6 1.5 1 1.3-1.2 1.2-1.3-1-1.5.6-.4 1.6h-1.8l-.4-1.6-1.5-.6-1.3 1-1.2-1.2 1-1.3-.6-1.5-1.6-.4v-1.8l1.6-.4.6-1.5-1-1.3 1.2-1.2 1.3 1 1.5-.6z" fill="currentColor"/><circle cx="23.3" cy="23.4" r="2.1" fill="#fbf6ea"/></svg>',
+    taverns: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11.2 6.2h2.4v14.1a4.3 4.3 0 1 1-2.4-3.9V9.4l11.2-2.4v11.3a4.3 4.3 0 1 1-2.4-3.9V9.1L11.2 11z" fill="currentColor"/></svg>',
+    offices: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 25.2 10 16.4 22.6 4.6l4.8 4.8L15.6 21.2z" fill="currentColor"/><path d="M21.2 6.2 25.8 10.8 23.6 13 19 8.4z" fill="#fbf6ea"/><path d="M6.4 26.6h19.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    parks: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M14.8 19.4h2.4V27h-2.4z" fill="currentColor"/><circle cx="16" cy="10.2" r="5.4" fill="currentColor"/><circle cx="10.6" cy="14.6" r="4.6" fill="currentColor"/><circle cx="21.4" cy="14.6" r="4.6" fill="currentColor"/><circle cx="16" cy="16.2" r="4.8" fill="currentColor"/><path d="M10.2 27h11.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+    houses: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4.8 15.1 16 5.6l11.2 9.5H25V27H7V15.1z" fill="currentColor"/><path d="M20.6 8.2h2.6v4.2h-2.6z" fill="currentColor"/><path d="M13.3 18.4h5.4V27h-5.4z" fill="#fbf6ea"/><path d="M9.2 16.6h3.4v3.4H9.2zm10.2 0h3.4v3.4h-3.4z" fill="#fbf6ea"/></svg>',
+    civic: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7.2 8.4c0-2.2 2.2-3.8 4.2-3.8h9.2c2 0 4.2 1.6 4.2 3.8v1.4H7.2z" fill="currentColor"/><circle cx="8.6" cy="9.2" r="2.6" fill="currentColor"/><circle cx="23.4" cy="9.2" r="2.6" fill="currentColor"/><circle cx="8.6" cy="9.2" r="1.1" fill="#fbf6ea"/><circle cx="23.4" cy="9.2" r="1.1" fill="#fbf6ea"/><path d="M6.4 10.8h19.2v2.2H6.4z" fill="currentColor"/><path d="M11.2 13.2h9.6v10.2h-9.6z" fill="currentColor"/><path d="M13.1 13.2h1.1v10.2h-1.1zm2.35 0h1.1v10.2h-1.1zm2.35 0h1.1v10.2h-1.1z" fill="#fbf6ea"/><path d="M9.4 23.6h13.2v1.8H9.4z" fill="currentColor"/><path d="M7.6 25.6h16.8V28H7.6z" fill="currentColor"/></svg>',
+    districts: '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5.4 5.4h9.2v9.2H5.4zm12 0h9.2v9.2h-9.2zM5.4 17.4h9.2v9.2H5.4zm12 0h9.2v9.2h-9.2z" fill="currentColor"/></svg>'
+  };
+
+  function pickCity(i) {
+    var A = api(); var s = state();
+    selectedCity = i;
+    if (A && s) apply(A.selectCity(s, i));
+    else render();
+  }
+
+  function renderTabs(s) {
+    var box = $('b2c-city-tabs'); if (!box) return;
+    box.textContent = '';
+    s.cities.forEach(function (c, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'b2c-tab' + (selectedCity === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selectedCity === i ? 'true' : 'false');
+      btn.dataset.city = String(i);
+      btn.textContent = s.players.length === 2 ? c.label : ('City ' + (i + 1));
+      btn.addEventListener('click', function () { pickCity(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderCity(s, A) {
+    var city = s.cities[selectedCity];
+    var title = $('b2c-city-h');
+    var total = $('b2c-city-total');
+    if (title) title.textContent = city ? city.label : 'City';
+    if (total) total.textContent = String(A.cityTotal(s, selectedCity));
+    var host = $('b2c-rows'); if (!host) return;
+    host.textContent = '';
+    A.activeKeys(s).forEach(function (key) {
+      var cat = A.CATEGORIES.filter(function (c) { return c.key === key; })[0];
+      var val = city && city.scores ? city.scores[key] : 0;
+      var row = doc.createElement('div');
+      row.className = 'b2c-row b2c-row-' + key;
+      row.dataset.key = key;
+      var icon = doc.createElement('span');
+      icon.className = 'b2c-ico';
+      icon.innerHTML = ICONS[key] || '';
+      var lab = doc.createElement('span');
+      lab.className = 'b2c-lab';
+      lab.textContent = cat ? cat.label : key;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'b2c-step';
+      minus.setAttribute('aria-label', 'Subtract 1 from ' + (cat ? cat.label : key));
+      minus.textContent = '\u22121';
+      minus.addEventListener('click', function () { apply(A.adjustScore(s, selectedCity, key, -1)); });
+      var input = doc.createElement('input');
+      input.type = 'number';
+      input.inputMode = 'numeric';
+      input.min = '0';
+      input.max = '99';
+      input.className = 'b2c-val';
+      input.value = String(val);
+      input.setAttribute('aria-label', (cat ? cat.label : key) + ' score');
+      input.addEventListener('change', function () {
+        apply(A.setScore(state(), selectedCity, key, input.value));
+      });
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'b2c-step';
+      plus.setAttribute('aria-label', 'Add 1 to ' + (cat ? cat.label : key));
+      plus.textContent = '+1';
+      plus.addEventListener('click', function () { apply(A.adjustScore(state(), selectedCity, key, 1)); });
+      var plus5 = doc.createElement('button');
+      plus5.type = 'button';
+      plus5.className = 'b2c-step b2c-step-five';
+      plus5.setAttribute('aria-label', 'Add 5 to ' + (cat ? cat.label : key));
+      plus5.textContent = '+5';
+      plus5.addEventListener('click', function () { apply(A.adjustScore(state(), selectedCity, key, 5)); });
+      row.appendChild(icon);
+      row.appendChild(lab);
+      row.appendChild(minus);
+      row.appendChild(input);
+      row.appendChild(plus);
+      row.appendChild(plus5);
+      host.appendChild(row);
+    });
+  }
+
+  function renderStrip(s, A) {
+    var box = $('b2c-score-strip'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var sum = A.playerSummary(s, i);
+      var tile = doc.createElement('div');
+      tile.className = 'b2c-score-tile' + (sum.lowerCity > 0 && A.standings(s)[0] && A.standings(s)[0].lowerCity === sum.lowerCity && A.standings(s)[0].higherCity === sum.higherCity ? ' is-lead' : '');
+      var name = doc.createElement('span'); name.className = 'b2c-score-name'; name.textContent = p.name;
+      var score = doc.createElement('strong'); score.className = 'b2c-score-num'; score.textContent = String(sum.lowerCity);
+      var lab = doc.createElement('span'); lab.className = 'b2c-score-lab'; lab.textContent = 'Lower city';
+      tile.appendChild(name);
+      tile.appendChild(score);
+      tile.appendChild(lab);
+      box.appendChild(tile);
+    });
+  }
+
+  function renderStandings(s, A) {
+    var list = $('b2c-stand-list'); if (!list) return;
+    list.textContent = '';
+    A.standings(s).forEach(function (r) {
+      var li = doc.createElement('li');
+      li.className = 'b2c-stand-row' + (r.isWinner && r.score > 0 ? ' is-lead' : '');
+      li.dataset.player = String(r.index);
+      var place = doc.createElement('span'); place.className = 'b2c-place'; place.textContent = String(r.place);
+      var name = doc.createElement('span'); name.className = 'b2c-stand-name'; name.textContent = r.name;
+      var score = doc.createElement('strong'); score.className = 'b2c-stand-score'; score.textContent = String(r.lowerCity);
+      var pair = doc.createElement('span'); pair.className = 'b2c-stand-pair'; pair.textContent = r.leftCity + ' + ' + r.rightCity;
+      li.appendChild(place);
+      li.appendChild(name);
+      li.appendChild(score);
+      li.appendChild(pair);
+      list.appendChild(li);
+    });
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.cities) return;
+    if (typeof s.selectedCity === 'number') selectedCity = s.selectedCity;
+    if (selectedCity < 0 || selectedCity >= s.cities.length) selectedCity = 0;
+    showMsg('');
+    renderStrip(s, A);
+    renderTabs(s);
+    renderCity(s, A);
+    renderStandings(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 7) return { ok: false, error: 'Between Two Cities needs 2 to 7 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.BetweenTwoCitiesUI = { render: render };
+  global.BetweenTwoCitiesSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -43061,6 +44240,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul:        'Azul',
     yahtzee:     'Yahtzee',
     liarsdice:   "Liar's Dice",
+    betweentwocities: 'Between Two Cities',
     other:       'Custom'
   };
 
@@ -44054,6 +45234,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'liarsdice', name: "Liar's Dice", img: 'assets/games/liars-dice.jpg', art: 'assets/games/liars-dice.jpg', icon: 'LD', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['5 Dice', '3 Dice', '4 Dice', '6 Dice'], target: () => null, detailedLabel: 'Dice' },
+    { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
+      versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -44116,6 +45298,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isYz = () => !!(currentGame && currentGame.type === 'yahtzee' && YZL());
   const LDL = () => global.LiarsDiceLogic || null;
   const isLd = () => !!(currentGame && currentGame.type === 'liarsdice' && LDL());
+  const B2CL = () => global.BetweenTwoCitiesLogic || null;
+  const isB2c = () => !!(currentGame && currentGame.type === 'betweentwocities' && B2CL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -44355,7 +45539,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -44411,6 +45595,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-yahtzee', yzon);
     const ldon = currentView === 'active' && isLd();
     document.body.classList.toggle('theme-liars-dice', ldon);
+    const b2con = currentView === 'active' && isB2c();
+    document.body.classList.toggle('theme-betweentwocities', b2con);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -44421,7 +45607,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -44597,7 +45783,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -44834,6 +46020,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.LiarsDiceSetup && global.LiarsDiceSetup.pending ? global.LiarsDiceSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || "Liar's Dice needs 2 to 8 players."); return null; }
     }
+    if (selectedGame === 'betweentwocities') {
+      const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Cities needs 2 to 7 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -44903,6 +46093,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'azul') azStartGame();
     if (g.id === 'yahtzee') yzStartGame();
     if (g.id === 'liarsdice') ldStartGame();
+    if (g.id === 'betweentwocities') b2cStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -45127,6 +46318,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const best = Math.max(...scores);
       return (game.players || []).filter((p) => (Number(p.dice != null ? p.dice : p.score) || 0) === best).map((p) => p.name).join(', ');
     }
+    if (game.type === 'betweentwocities') {
+      if (game.b2c && B2CL()) {
+        return B2CL().standings(game.b2c).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+      const rows = (game.players || []).map((p, i) => ({ i: i, name: p.name, score: Number(p.lowerCity != null ? p.lowerCity : p.score) || 0, higher: Number(p.higherCity) || 0 }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      const high = Math.max(...top.map((r) => r.higher));
+      return top.filter((r) => r.higher === high).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -45183,6 +46385,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isAz()) azPrepareFinish(finished);
       if (isYz()) yzPrepareFinish(finished);
       if (isLd()) ldPrepareFinish(finished);
+      if (isB2c()) b2cPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -45229,7 +46432,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else renderGeneric();
     dockNotify();
   }
 
@@ -48038,6 +49241,68 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.BetweenTwoCitiesEngineSync = b2cApply;
+  function b2cApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.b2c = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        lowerCity: p.lowerCity,
+        higherCity: p.higherCity,
+        leftCity: p.leftCity,
+        rightCity: p.rightCity
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.cities = (next.cities || []).map((c) => ({ ...c, scores: { ...(c.scores || {}) } }));
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    currentGame.houseRules = { ...(next.houseRules || currentGame.houseRules || {}) };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function b2cStartGame() {
+    const L = B2CL(); if (!L || !currentGame) return;
+    const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Essential Edition',
+      houseRules: currentGame.houseRules || {}
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Between Two Cities.'); return; }
+    b2cApply(started.state);
+  }
+  function renderBetweenTwoCities() {
+    if (!currentGame) return;
+    if (!currentGame.b2c && B2CL()) b2cStartGame();
+    if (global.BetweenTwoCitiesUI) global.BetweenTwoCitiesUI.render();
+  }
+  function b2cPrepareFinish(finished) {
+    const L = B2CL(); if (!L || !currentGame || !currentGame.b2c) return finished;
+    const rec = L.finish(currentGame.b2c);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.cities = rec.record.cities;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.b2c;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -49174,6 +50439,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ldApply(r.state);
       return true;
     });
+    reg('betweentwocities', () => !!(B2CL() && currentGame && currentGame.b2c && B2CL().canUndo(currentGame.b2c)), () => {
+      if (!B2CL() || !currentGame || !currentGame.b2c) return false;
+      const r = B2CL().undo(currentGame.b2c);
+      if (!r || !r.ok) return false;
+      b2cApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -50035,6 +51307,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'liars dice': 'liarsdice',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
+    'betweentwocities': 'betweentwocities',
+    'between-two-cities': 'betweentwocities',
+    'between_two_cities': 'betweentwocities',
+    'between two cities': 'betweentwocities',
+    'between two cities essential edition': 'betweentwocities',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -51120,6 +52397,33 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     ],
 
+    betweentwocities: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Co-build two cities. Your score is the lower city. Highest lower city wins.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Standard', 'Between Two Cities'],
+        differences: [
+          '3-7 players sit in a ring and share a city with each neighbor.',
+          '2 players each build two cities.',
+          'Capitals Civic scoring is on by default. District cards are optional.'
+        ],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 7, lowWins: false, houseRules: { includeCapitals: true, includeDistricts: false }, notes: 'Highest lower-city score wins.' }
+      },
+      {
+        key: 'two_player',
+        versionLabel: '2-Player',
+        name: '2-Player',
+        tagline: 'Each player builds two cities. Score the lower city.',
+        isDefault: false,
+        aliases: ['2-Player', 'Two Player', '2 Player'],
+        differences: ['Each player builds City A and City B.', 'Score is the lower of those two cities.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, houseRules: { includeCapitals: true, includeDistricts: false }, notes: 'Highest lower-city score wins.' }
+      }
+    ],
+
     phase10: [
       {
         key: 'classic',
@@ -51981,7 +53285,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       liarsdice: 'liarsdice',
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
-      'liars dice': 'liarsdice'
+      'liars dice': 'liarsdice',
+      betweentwocities: 'betweentwocities',
+      'between-two-cities': 'betweentwocities',
+      'between_two_cities': 'betweentwocities',
+      'between two cities': 'betweentwocities'
     };
     return aliases[k] || k;
   }
@@ -52356,6 +53664,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ],
         hint: "Standard Liar's Dice starts each player with 5 dice.",
         diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
+      }
+    ],
+
+    betweentwocities: [
+      {
+        key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Capitals. Civic scores come from those tiles.',
+        diff: (v) => v ? 'Civic scores from Capitals are counted.' : 'Civic scores from Capitals are left out.'
+      },
+      {
+        key: 'includeDistricts', label: 'District cards', type: 'boolean',
+        defaultValue: false,
+        hint: 'Adds a Districts row for Capitals District cards.',
+        diff: (v) => v ? 'District card scores are counted.' : 'District card scores are left out.'
       }
     ],
 
@@ -55224,7 +56547,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -55917,6 +57240,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul:        { name: 'Azul',        low: false, unit: 'Round' },
     yahtzee:     { name: 'Yahtzee',     low: false, unit: null },
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
+    betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -55931,7 +57255,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     cascadia: 'cascadia',
     azul: 'azul',
     yahtzee: 'yahtzee',
-    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice' };
+    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
+    betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -55957,6 +57282,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const AZ = () => lib('AzulLogic', './azul_logic.js');
   const YZ = () => lib('YahtzeeLogic', './yahtzee_logic.js');
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
+  const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -56335,7 +57661,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -56627,6 +57953,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
         extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
+    } else if (gk === 'betweentwocities') {
+      mode = 'categories';
+      scores = players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score));
+      categories = [
+        { key: 'lowerCity', label: 'Lower city', values: players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score)), readOnly: true },
+        { key: 'higherCity', label: 'Higher city', values: players.map((p) => num(p.higherCity)), readOnly: true }
+      ];
+      const cities = Array.isArray(rec.cities) ? rec.cities : [];
+      const L = B2C();
+      const keys = L && typeof L.activeKeys === 'function' ? L.activeKeys({ houseRules: rec.houseRules || {} }) : ['shops', 'factories', 'taverns', 'offices', 'parks', 'houses', 'civic'];
+      const labels = { shops: 'Shops', factories: 'Factories', taverns: 'Taverns', offices: 'Offices', parks: 'Parks', houses: 'Houses', civic: 'Civic', districts: 'Districts' };
+      cities.forEach((city, ci) => {
+        const cityLabel = city.label || ('City ' + (ci + 1));
+        categories.push({
+          key: 'city-' + ci + '-total',
+          label: cityLabel + ' total',
+          values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.total) : '—'),
+          readOnly: true
+        });
+        keys.forEach((k) => {
+          categories.push({
+            key: 'city-' + ci + '-' + k,
+            label: cityLabel + ' ' + (labels[k] || k),
+            values: players.map((p, pi) => (city.owners || []).indexOf(pi) >= 0 ? num(city.scores && city.scores[k]) : '—')
+          });
+        });
+      });
+      extra.cities = cities;
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
         mode = 'categories';
@@ -56921,6 +58276,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'betweentwocities') {
+      rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'lowerCity' || c.key === 'higherCity' || / -total$/.test(c.key) || /-total$/.test(c.key)) {
+          errors.push('Between Two Cities totals come from city categories');
+          return;
+        }
+        const m = /^city-(\d+)-([a-z]+)$/.exec(c.key);
+        if (!m) { errors.push('Unknown Between Two Cities category ' + c.key); return; }
+        const city = rec.cities[Number(m[1])];
+        if (!city) { errors.push('Unknown city ' + m[1]); return; }
+        const v = num(c.value);
+        if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Scores must be whole numbers from 0 to 99'); return; }
+        city.scores = city.scores && typeof city.scores === 'object' ? city.scores : {};
+        city.scores[m[2]] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.cities.length) errors.push('Between Two Cities totals come from city categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === 'yahtzee') {
       const YZ_KEYS = ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'];
       const L = YZ();
@@ -57121,6 +58498,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       scores = rec.players.map((p) => num(p.score));
       extra.completedRows = rec.players.map((p) => num(p.completedRows));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'betweentwocities') {
+      const L = B2C();
+      rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.cities = started.state.cities.map((c, i) => ({
+            id: c.id,
+            label: c.label,
+            owners: c.owners.slice(),
+            ownerNames: c.owners.map((oi) => started.state.players[oi] && started.state.players[oi].name).filter(Boolean),
+            scores: clone(c.scores),
+            total: L.cityTotal(started.state, i)
+          }));
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.lowerCity = summary.lowerCity;
+            p.higherCity = summary.higherCity;
+            p.leftCity = summary.leftCity;
+            p.rightCity = summary.rightCity;
+            p.cities = summary.cities;
+            p.score = summary.lowerCity;
+          });
+          const ranked = L.standings(started.state);
+          rec.winner = ranked.filter((r) => r.isWinner).map((r) => r.name).join(', ');
+          rec.winnerNames = ranked.filter((r) => r.isWinner).map((r) => r.name);
+          rec.players.forEach((p, i) => {
+            const row = ranked.find((r) => r.index === i);
+            p.place = row ? row.place : i + 1;
+            p.isWinner = !!(row && row.isWinner);
+          });
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.cities = rec.cities;
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();
@@ -57856,7 +59269,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -63672,6 +65085,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul: ['Azul', '#FFF8EA', '#4A2312', '#6A3B24', 'rgba(74,35,18,.22)', '#FAF2E1', '#C84B18', '#FFF8EA', SERIF],
     yahtzee: ['Yahtzee', '#FFFDF8', '#2A1A12', '#6A4330', 'rgba(42,26,18,.18)', '#FFF6E8', '#E31C23', '#FFFFFF', SYS],
     liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
+    betweentwocities: ['Between Two Cities', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F6EFE0', '#2F5A38', '#F7F1E4', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -66402,7 +67816,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -67222,12 +68636,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -67537,7 +68951,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -67996,7 +69410,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

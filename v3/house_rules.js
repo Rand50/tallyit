@@ -107,7 +107,11 @@
       liarsdice: 'liarsdice',
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
-      'liars dice': 'liarsdice'
+      'liars dice': 'liarsdice',
+      betweentwocities: 'betweentwocities',
+      'between-two-cities': 'betweentwocities',
+      'between_two_cities': 'betweentwocities',
+      'between two cities': 'betweentwocities'
     };
     return aliases[k] || k;
   }
@@ -482,6 +486,21 @@
         ],
         hint: "Standard Liar's Dice starts each player with 5 dice.",
         diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
+      }
+    ],
+
+    betweentwocities: [
+      {
+        key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Capitals. Civic scores come from those tiles.',
+        diff: (v) => v ? 'Civic scores from Capitals are counted.' : 'Civic scores from Capitals are left out.'
+      },
+      {
+        key: 'includeDistricts', label: 'District cards', type: 'boolean',
+        defaultValue: false,
+        hint: 'Adds a Districts row for Capitals District cards.',
+        diff: (v) => v ? 'District card scores are counted.' : 'District card scores are left out.'
       }
     ],
 

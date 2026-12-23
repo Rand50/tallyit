@@ -199,6 +199,8 @@ body.theme-catan .app-header { display: none; }
 #yz-shell { display: none; }
 /* Liar's Dice Sunlit Pirate Tavern: only shown with body.theme-liars-dice */
 #ld-shell { display: none; }
+/* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
+#b2c-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -384,6 +386,11 @@ __YZ_CSS__
 <!-- ===================== LIAR'S DICE (Sunlit Pirate Tavern; strictly scoped to body.theme-liars-dice) ===================== -->
 <style id="liars-dice-theme">
 __LD_CSS__
+</style>
+
+<!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
+<style id="betweentwocities-theme">
+__B2C_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -714,6 +721,9 @@ __YZ_MARKUP__
 
     <!-- Liar's Dice Sunlit Pirate Tavern: only visible with body.theme-liars-dice -->
 __LD_MARKUP__
+
+    <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
+__B2C_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1054,6 +1064,13 @@ __LD_LOGIC__
 </script>
 <script id="liars-dice-ui">
 __LD_JS__
+</script>
+<!-- Between Two Cities scoring (window.BetweenTwoCitiesLogic) + UI (window.BetweenTwoCitiesUI) -->
+<script id="betweentwocities-logic">
+__B2C_LOGIC__
+</script>
+<script id="betweentwocities-ui">
+__B2C_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

@@ -55,6 +55,7 @@
     azul:        'Azul',
     yahtzee:     'Yahtzee',
     liarsdice:   "Liar's Dice",
+    betweentwocities: 'Between Two Cities',
     other:       'Custom'
   };
 
