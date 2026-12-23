@@ -114,6 +114,10 @@
 .v26-hist-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
 .v26-hist-sec-h h3 { margin: 0; font: 800 0.98rem/1.2 var(--v26-head-font); }
 .v26-hist-hint { color: var(--v26-muted); font-size: 0.78rem; text-align: right; }
+.v26-hist-dice-panel .v26-hist-dice { margin: 0 0 10px; }
+.v26-hist-dice-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.v26-hist-dice-face { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; border: 1px solid var(--v26-border); background: var(--v26-surface); color: var(--v26-muted); font-size: 0.78rem; font-weight: 700; }
+.v26-hist-dice-face b { color: var(--v26-text); font-size: 0.95rem; }
 
 /* ---------- standings ---------- */
 .v26-hist-standings { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }

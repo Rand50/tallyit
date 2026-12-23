@@ -2707,7 +2707,21 @@
   const DLx = () => global.DiceLogic || null;
   let diceAnimTimer = null;
   let dicePendingEvent = null;
+  let dicePendingFaces = [];
   function diceConfigFor(game) { const d = DLx(); return d && game ? d.getDiceConfig(game, GAMES) : null; }
+  function diceUsesFaceLog(cfg) { return !!(cfg && cfg.count > 2 && cfg.sides === 6); }
+  function diceCubeIds(cfg) {
+    if (diceEventOn()) return ['die-1', 'die-2'];
+    const n = (cfg && cfg.count) || 2;
+    const ids = ['die-1', 'die-2'];
+    if (n >= 3) ids.push('die-n3');
+    if (n >= 4) ids.push('die-4');
+    if (n >= 5) ids.push('die-5');
+    return ids.slice(0, Math.max(2, n));
+  }
+  function diceWrapIds(cfg) {
+    return diceCubeIds(cfg).map((id) => id.replace(/^die-/, 'die-wrap-'));
+  }
   function diceEnabled() { return currentView === 'active' && !!currentGame && !!diceConfigFor(currentGame); }
   function diceEventOn() { const d = DLx(); return !!(d && currentGame && isCatan() && d.isEventDieEnabled(currentGame)); }
   function diceEventLabel(id) {
@@ -2732,6 +2746,7 @@
     const m = byId('dice-modal'); if (!m) return;
     const cfg = diceConfigFor(currentGame);
     const title = byId('dice-modal-title'); if (title) title.textContent = cfg && cfg.label && !isCatan() ? `Dice & Rolls · ${cfg.label}` : 'Dice & Rolls';
+    dicePendingFaces = [];
     setHidden(m, false);
     document.body.classList.add('dice-open');
     diceReadoutFromLatest();
@@ -2777,8 +2792,13 @@
   }
   function diceSetFaces(entry) {
     if (!entry) return;
+    const cfg = diceConfigFor(currentGame) || {};
+    const ids = diceCubeIds(cfg);
     if (Array.isArray(entry.dice)) {
-      entry.dice.slice(0, 2).forEach((v, i) => { const d = byId('die-' + (i + 1)); if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v)); });
+      entry.dice.forEach((v, i) => {
+        const d = byId(ids[i]);
+        if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v));
+      });
     }
     const ev = byId('die-3');
     if (ev && entry.eventFace >= 1 && entry.eventFace <= 6) {
@@ -2804,6 +2824,92 @@
     const chips = byId('dice-event-chips');
     if (chips) chips.querySelectorAll('.dice-event-chip').forEach((btn) => btn.classList.toggle('is-on', on && btn.getAttribute('data-event') === dicePendingEvent));
     if (!on) dicePendingEvent = null;
+    syncDiceCountChrome();
+  }
+  function syncDiceCountChrome() {
+    const cfg = diceConfigFor(currentGame) || {};
+    const eventOn = diceEventOn();
+    const count = eventOn ? 2 : (cfg.count || 2);
+    const five = !eventOn && count >= 5;
+    setHidden(byId('die-wrap-n3'), eventOn || count < 3);
+    setHidden(byId('die-wrap-4'), eventOn || count < 4);
+    setHidden(byId('die-wrap-5'), eventOn || count < 5);
+    const stage = byId('dice-stage');
+    if (stage) stage.classList.toggle('is-five-dice', five);
+    const faceLog = diceUsesFaceLog(cfg) && !eventOn;
+    setHidden(byId('dice-face-log'), !faceLog);
+    setHidden(byId('dice-phys-block'), faceLog);
+    setHidden(byId('dice-face-chart-wrap'), !faceLog);
+    const hint = byId('dice-face-hint');
+    if (hint) hint.textContent = `Tap ${count} faces`;
+    renderPendingFaces(count);
+    ensureSumChart(cfg);
+  }
+  function renderPendingFaces(count) {
+    const box = byId('dice-face-picked'); if (!box) return;
+    const n = count || 5;
+    const slots = [];
+    for (let i = 0; i < n; i++) {
+      const v = dicePendingFaces[i];
+      slots.push(`<span class="dice-face-slot${v ? ' is-filled' : ''}" data-slot="${i}">${v || '–'}</span>`);
+    }
+    box.innerHTML = slots.join('');
+    const undo = byId('dice-face-undo');
+    if (undo) undo.disabled = !dicePendingFaces.length;
+  }
+  function ensureSumChart(cfg) {
+    const chart = byId('dice-chart-bars'); if (!chart || !cfg) return;
+    const min = cfg.minSum, max = cfg.maxSum;
+    const wide = (max - min + 1) > 11;
+    const twoD6 = cfg.count === 2 && cfg.sides === 6;
+    chart.classList.toggle('is-wide', wide);
+    chart.classList.toggle('is-2d6', twoD6);
+    chart.setAttribute('aria-label', `Roll distribution chart for totals ${min} through ${max}`);
+    const have = chart.querySelectorAll('.dice-col').length;
+    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) {
+      markSumChartTicks(chart, min, max, wide);
+      return;
+    }
+    let html = '';
+    for (let s = min; s <= max; s++) {
+      html += `<div class="dice-col" data-sum="${s}"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">${s}</span></div>`;
+    }
+    chart.innerHTML = html;
+    markSumChartTicks(chart, min, max, wide);
+  }
+  function markSumChartTicks(chart, min, max, wide) {
+    const ticks = wide ? { 5: 1, 10: 1, 15: 1, 18: 1, 20: 1, 25: 1, 30: 1 } : null;
+    chart.querySelectorAll('.dice-col').forEach((col) => {
+      const sum = Number(col.getAttribute('data-sum'));
+      col.classList.toggle('is-tick', !wide || !!(ticks && ticks[sum]) || sum === min || sum === max);
+    });
+  }
+  function pickPhysicalFace(face) {
+    const cfg = diceConfigFor(currentGame);
+    if (!diceEnabled() || !diceUsesFaceLog(cfg) || diceEventOn()) return null;
+    const n = Number(face);
+    if (!Number.isInteger(n) || n < 1 || n > 6) return null;
+    if (dicePendingFaces.length >= cfg.count) dicePendingFaces = [];
+    dicePendingFaces.push(n);
+    renderPendingFaces(cfg.count);
+    if (dicePendingFaces.length < cfg.count) return dicePendingFaces.slice();
+    const faces = dicePendingFaces.slice();
+    dicePendingFaces = [];
+    const d = DLx(); if (!d) return null;
+    const entry = d.logManualRoll(currentGame, faces, { gamesCatalog: GAMES });
+    if (!entry) { renderPendingFaces(cfg.count); return null; }
+    persistActive();
+    diceSetFaces(entry);
+    diceShowReadout(entry, true);
+    renderDiceUI();
+    return entry;
+  }
+  function undoPhysicalFace() {
+    if (!dicePendingFaces.length) return dicePendingFaces;
+    dicePendingFaces.pop();
+    const cfg = diceConfigFor(currentGame) || {};
+    renderPendingFaces(cfg.count || 5);
+    return dicePendingFaces.slice();
   }
   function toggleEventDie() {
     const d = DLx(); if (!d || !currentGame || !isCatan()) return false;
@@ -2823,9 +2929,13 @@
   }
   function renderDiceUI() {
     const d = DLx(); if (!d || !currentGame) { syncDiceTrigger(); return; }
+    syncEventDieChrome();
     const dist = d.getDistribution(currentGame, { gamesCatalog: GAMES });
     const tr = byId('dice-total-rolls'); if (tr) tr.textContent = `${dist.totalRolls} ${dist.totalRolls === 1 ? 'roll' : 'rolls'}`;
     const latest = dist.recent && dist.recent.length ? dist.recent[0] : null;
+    const wideChart = !!(dist.config && (dist.config.maxSum - dist.config.minSum + 1) > 11);
+    const maxCount = Math.max(1, dist.maxCount || 0);
+    const maxExpected = Math.max(0.0001, ...dist.rows.map((r) => r.expectedCount || 0));
     const scale = Math.max(1, ...dist.rows.map((r) => Math.max(r.actualPct, r.theoreticalPct))) * 1.08;
     const chart = byId('dice-chart-bars');
     if (chart) {
@@ -2833,8 +2943,14 @@
       dist.rows.forEach((r) => {
         const col = chart.querySelector(`.dice-col[data-sum="${r.sum}"]`); if (!col) return;
         const bar = col.querySelector('.dice-col-bar'), exp = col.querySelector('.dice-col-expected'), cnt = col.querySelector('.dice-col-count');
-        if (bar) bar.style.height = (dist.totalRolls ? (r.actualPct / scale) * 100 : 0).toFixed(1) + '%';
-        if (exp) exp.style.bottom = ((r.theoreticalPct / scale) * 100).toFixed(1) + '%';
+        const barPct = wideChart
+          ? (dist.totalRolls ? (r.count / maxCount) * 100 : 0)
+          : (dist.totalRolls ? (r.actualPct / scale) * 100 : 0);
+        const expPct = wideChart
+          ? ((r.expectedCount || 0) / maxExpected) * 100
+          : ((r.theoreticalPct / scale) * 100);
+        if (bar) bar.style.height = barPct.toFixed(1) + '%';
+        if (exp) exp.style.bottom = expPct.toFixed(1) + '%';
         if (cnt) cnt.textContent = r.count ? String(r.count) : '';
         col.classList.toggle('is-hot', !!r.isHot);
         col.classList.toggle('is-latest', !!latest && latest.sum === r.sum);
@@ -2854,6 +2970,28 @@
           }).join('')
         : '<span class="dice-recent-empty">No rolls logged yet</span>';
     }
+    const faceChart = byId('dice-face-chart');
+    if (faceChart && dist.faceCounts) {
+      const faceMax = Math.max(1, ...Object.keys(dist.faceCounts).map((k) => Number(dist.faceCounts[k]) || 0));
+      faceChart.classList.toggle('has-rolls', dist.faceTotal > 0);
+      for (let f = 1; f <= 6; f++) {
+        const col = faceChart.querySelector(`.dice-col[data-face="${f}"]`); if (!col) continue;
+        const count = Number(dist.faceCounts[f]) || 0;
+        const bar = col.querySelector('.dice-col-bar'), cnt = col.querySelector('.dice-col-count');
+        if (bar) bar.style.height = (dist.faceTotal ? (count / faceMax) * 100 : 0).toFixed(1) + '%';
+        if (cnt) cnt.textContent = count ? String(count) : '';
+        col.classList.toggle('is-hot', dist.faceTotal >= 3 && count === faceMax && count > 0);
+        col.setAttribute('aria-label', `Face ${f}: ${count} rolled`);
+      }
+      const faceHot = byId('dice-face-hot');
+      if (faceHot) {
+        const tops = [];
+        if (dist.faceTotal >= 3) {
+          for (let f = 1; f <= 6; f++) if ((Number(dist.faceCounts[f]) || 0) === faceMax && faceMax > 0) tops.push(f);
+        }
+        faceHot.textContent = tops.length ? `Hottest: ${tops.join(', ')}` : 'Faces 1–6';
+      }
+    }
     const evStats = byId('dice-event-stats');
     const ev = dist.eventDie || { total: 0, counts: {} };
     setHidden(evStats, !(ev.total > 0));
@@ -2872,7 +3010,11 @@
     const d = DLx(); if (!d || !diceEnabled()) return null;
     const entry = d.rollDice(currentGame, { gamesCatalog: GAMES });
     if (!entry) return null;
-    const els = ['die-1', 'die-2', 'die-3', 'die-wrap-1', 'die-wrap-2', 'die-wrap-3'].map(byId).filter((el) => el && !el.hidden);
+    const cfgNow = diceConfigFor(currentGame) || {};
+    const cubeIds = diceCubeIds(cfgNow);
+    const wrapIds = diceWrapIds(cfgNow);
+    const extra = diceEventOn() ? ['die-3', 'die-wrap-3'] : [];
+    const els = cubeIds.concat(wrapIds, extra).map(byId).filter((el) => el && !el.hidden);
     els.forEach((el) => el.classList.remove('is-rolling'));
     void (els[0] && els[0].offsetWidth); // force reflow so back-to-back rolls restart the tumble
     diceSetFaces(entry);
@@ -3853,6 +3995,9 @@
     currentGame.rounds = (next.rounds || []).slice();
     currentGame.winner = next.winner;
     currentGame.version = next.version || currentGame.version;
+    const diceOn = !(next.rules && next.rules.diceRoller === false);
+    if (diceOn) currentGame.diceConfig = { count: 5, sides: 6, label: '5d6' };
+    else delete currentGame.diceConfig;
     persistActive();
     try { renderActive(); } catch (_) {}
   }
@@ -3862,7 +4007,8 @@
     const started = L.createGame((pick && pick.sides) || currentGame.players, {
       id: currentGame.id,
       startTime: currentGame.startTime,
-      version: currentGame.version || 'Classic Yahtzee'
+      version: currentGame.version || 'Classic Yahtzee',
+      houseRules: currentGame.houseRules || {}
     });
     if (!started.ok) { alert(started.error || 'Could not start Yahtzee.'); return; }
     yzApply(started.state);
@@ -3870,6 +4016,11 @@
   function renderYahtzee() {
     if (!currentGame) return;
     if (!currentGame.yz && YZL()) yzStartGame();
+    if (currentGame.yz) {
+      const diceOn = !(currentGame.yz.rules && currentGame.yz.rules.diceRoller === false);
+      if (diceOn) currentGame.diceConfig = { count: 5, sides: 6, label: '5d6' };
+      else delete currentGame.diceConfig;
+    }
     if (global.YahtzeeUI) global.YahtzeeUI.render();
   }
   function yzPrepareFinish(finished) {
@@ -5055,7 +5206,7 @@
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
-    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
+    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,

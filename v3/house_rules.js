@@ -618,6 +618,12 @@
 
     yahtzee: [
       {
+        key: 'diceRoller', label: '3D Dice Roller', type: 'boolean',
+        defaultValue: true,
+        hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
+        diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      },
+      {
         key: 'upperBonus', label: 'Upper Section Bonus', type: 'number',
         defaultValue: 35, min: 0, max: 100, step: 5, unit: 'pts',
         hint: 'Bonus for scoring 63+ in the Upper section (Yatzy uses +50).',

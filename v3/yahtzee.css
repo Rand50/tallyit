@@ -166,11 +166,44 @@ body.theme-yahtzee .yz-brand {
 }
 
 body.theme-yahtzee .yz-standings,
+body.theme-yahtzee .yz-roll-row,
 body.theme-yahtzee .yz-switch,
 body.theme-yahtzee .yz-ledger,
 body.theme-yahtzee .yz-grand,
 body.theme-yahtzee .yz-finish,
 body.theme-yahtzee .yz-msg { position: relative; z-index: 1; }
+
+body.theme-yahtzee .yz-roll-row {
+  display: flex;
+  justify-content: center;
+  padding: 2px 16px 6px;
+}
+body.theme-yahtzee .yz-roll-row[hidden] { display: none; }
+body.theme-yahtzee .yz-roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(196, 20, 28, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff4cc 0%, #ffe9a0 100%);
+  color: #2a1a12;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+body.theme-yahtzee .yz-roll[hidden] { display: none; }
+body.theme-yahtzee .yz-roll svg {
+  width: 16px;
+  height: 16px;
+  color: #e31c23;
+}
+body.theme-yahtzee .yz-roll:active { transform: scale(0.97); }
 
 body.theme-yahtzee .yz-standings {
   display: grid;
@@ -554,7 +587,9 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
 @media (max-width: 699px) {
   body.theme-yahtzee .yz-grand { display: none; }
   body.theme-yahtzee .yz-hero { min-height: calc(148px + var(--tt-sat, 0px)); padding-bottom: 6px; }
-  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
+  body.theme-yahtzee .yz-roll-row { padding: 0 16px 2px; }
+  body.theme-yahtzee .yz-roll { min-height: 32px; padding: 0 12px; font-size: 12px; }
   body.theme-yahtzee .yz-seat { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
   body.theme-yahtzee .yz-ledger { gap: 8px; }
   body.theme-yahtzee .yz-card { padding: 8px 8px 6px; }
@@ -575,6 +610,7 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   body.theme-yahtzee .yz-grand { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
   body.theme-yahtzee .yz-brand { font-size: 42px; margin-top: 8px; }
   body.theme-yahtzee .yz-standings { gap: 12px; padding: 10px 28px 8px; }
+  body.theme-yahtzee .yz-roll-row { padding: 2px 28px 8px; }
   body.theme-yahtzee .yz-seat { min-height: 76px; }
   body.theme-yahtzee .yz-seat-score { font-size: 30px; }
   body.theme-yahtzee .yz-switch { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
@@ -608,10 +644,14 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   }
   body.theme-yahtzee .yz-hero { padding-top: 58px; }
   body.theme-yahtzee .yz-brand { margin-top: 8px; font-size: 42px; }
-  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
-  body.theme-yahtzee .yz-seat { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-standings { padding-top: 2px; padding-bottom: 0; }
+  body.theme-yahtzee .yz-roll-row { padding: 0 32px 0; }
+  body.theme-yahtzee .yz-roll { min-height: 30px; }
+  body.theme-yahtzee .yz-seat { min-height: 44px; padding-top: 2px; padding-bottom: 2px; }
+  body.theme-yahtzee .yz-grand { margin-bottom: 2px; min-height: 36px; }
   body.theme-yahtzee .yz-seat-score { font-size: 22px; }
   body.theme-yahtzee .yz-standings,
+  body.theme-yahtzee .yz-roll-row,
   body.theme-yahtzee .yz-switch,
   body.theme-yahtzee .yz-ledger,
   body.theme-yahtzee .yz-grand,
@@ -621,7 +661,13 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     margin-right: auto;
   }
   body.theme-yahtzee .yz-switch { display: none; }
-  body.theme-yahtzee .yz-grand { width: min(1120px, calc(100% - 64px)); }
+  body.theme-yahtzee .yz-grand {
+    width: min(1120px, calc(100% - 64px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+  body.theme-yahtzee .yz-grand .yz-roll { min-height: 32px; }
   body.theme-yahtzee .yz-ledger {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -629,14 +675,14 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     padding: 0 32px 4px;
     width: 100%;
   }
-  body.theme-yahtzee .yz-grand { margin-bottom: 4px; min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-grand { margin-bottom: 0; min-height: 34px; padding-top: 2px; padding-bottom: 2px; }
   body.theme-yahtzee .yz-card { padding: 6px 10px 4px; }
   body.theme-yahtzee .yz-section-h { margin-bottom: 2px; }
   body.theme-yahtzee .yz-row { margin-bottom: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 28px; padding-top: 0; }
-  body.theme-yahtzee .yz-lower .yz-subtotal { display: none; }
-  body.theme-yahtzee .yz-yzbonus { min-height: 44px; margin-top: 2px; }
-  body.theme-yahtzee .yz-subtotal { min-height: 36px; }
+  body.theme-yahtzee .yz-lower .yz-subtotal { display: flex; }
+  body.theme-yahtzee .yz-yzbonus { min-height: 36px; margin-top: 0; }
+  body.theme-yahtzee .yz-subtotal { min-height: 32px; }
   body.theme-yahtzee #yz-shell { padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -115,20 +115,24 @@
 
   function mostRolledOf(counts) {
     const c = counts && typeof counts === 'object' ? counts : {};
+    const keys = Object.keys(c).map(Number).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
     let max = 0;
-    for (let n = 2; n <= 12; n++) max = Math.max(max, num(c[n] != null ? c[n] : c[String(n)]));
+    keys.forEach((n) => { max = Math.max(max, num(c[n] != null ? c[n] : c[String(n)])); });
     if (max <= 0) return [];
-    const tops = [];
-    for (let n = 2; n <= 12; n++) if (num(c[n] != null ? c[n] : c[String(n)]) === max) tops.push(n);
-    return tops;
+    return keys.filter((n) => num(c[n] != null ? c[n] : c[String(n)]) === max);
   }
 
   function enrichDiceStats(stats) {
     if (!stats || typeof stats !== 'object') return null;
     const total = num(stats.totalRolls);
     if (total <= 0) return null;
+    const cfg = stats.config && typeof stats.config === 'object' ? stats.config : null;
+    const sides = cfg && Number(cfg.sides) > 0 ? Number(cfg.sides) : 6;
+    const diceCount = cfg && Number(cfg.count) > 0 ? Number(cfg.count) : 2;
+    const minSum = diceCount;
+    const maxSum = diceCount * sides;
     const counts = {};
-    for (let n = 2; n <= 12; n++) counts[n] = num(stats.counts && (stats.counts[n] != null ? stats.counts[n] : stats.counts[String(n)]));
+    for (let n = minSum; n <= maxSum; n++) counts[n] = num(stats.counts && (stats.counts[n] != null ? stats.counts[n] : stats.counts[String(n)]));
     const out = {
       config: stats.config || null,
       totalRolls: total,
@@ -137,6 +141,18 @@
       counts: counts,
       mostRolled: mostRolledOf(counts)
     };
+    if (stats.faceCounts && typeof stats.faceCounts === 'object') {
+      const faces = {};
+      let faceTotal = 0;
+      for (let f = 1; f <= sides; f++) {
+        faces[f] = num(stats.faceCounts[f] != null ? stats.faceCounts[f] : stats.faceCounts[String(f)]);
+        faceTotal += faces[f];
+      }
+      if (faceTotal > 0) {
+        out.faceCounts = faces;
+        out.faceTotal = faceTotal;
+      }
+    }
     const ev = stats.eventDie || stats.eventCounts;
     if (ev && typeof ev === 'object') {
       const countsEv = ev.counts && typeof ev.counts === 'object' ? ev.counts : ev;

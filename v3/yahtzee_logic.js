@@ -147,6 +147,12 @@
     return idx;
   }
 
+  function normalizeRules(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const diceRoller = src.diceRoller !== false && src.diceRoller !== 0 && src.diceRoller !== '0';
+    return { diceRoller: diceRoller };
+  }
+
   function createGame(players, opts) {
     opts = opts || {};
     const src = Array.isArray(players) ? players : [];
@@ -155,6 +161,7 @@
     }
     const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
     if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const rules = normalizeRules(opts.houseRules || opts.rules);
     const state = {
       id: opts.id || null,
       type: GAME_KEY,
@@ -165,7 +172,8 @@
       target: null,
       lowWins: false,
       winner: null,
-      houseRules: {},
+      houseRules: { diceRoller: rules.diceRoller },
+      rules: rules,
       selected: 0,
       players: src.map((p, i) => {
         const row = {
@@ -201,7 +209,8 @@
     if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2']);
     const names = Array.isArray(raw.players) ? raw.players : [];
     const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
-      id: raw.id, startTime: raw.startTime, version: raw.version
+      id: raw.id, startTime: raw.startTime, version: raw.version,
+      houseRules: raw.houseRules || raw.rules
     });
     if (!started.ok) return started;
     const state = started.state;
@@ -365,7 +374,9 @@
         return out;
       }),
       rounds: clone(state.rounds || []),
-      houseRules: {},
+      houseRules: {
+        diceRoller: !(state.rules && state.rules.diceRoller === false)
+      },
       meta: {
         game_key: GAME_KEY,
         yahtzee: {
@@ -395,7 +406,7 @@
   const api = {
     GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, UPPER_BONUS_LINE, UPPER_BONUS, YAHTZEE_BONUS, MAX_YAHTZEE_BONUS,
     CATEGORIES, UPPER_KEYS, LOWER_KEYS, ALL_KEYS,
-    createGame, init: createGame, normalize, upperChoices, isLegalScore,
+    createGame, init: createGame, normalize, normalizeRules, upperChoices, isLegalScore,
     playerSummary, playerTotal, isComplete, isGameComplete,
     setScore, clearScore, addYahtzeeBonus, removeYahtzeeBonus,
     selectPlayer, canUndo, undo, standings, finish, recordToState
