@@ -129,6 +129,12 @@ async function openGame(b, vp) {
       check(vp.n + ' icon-to-label gap is 8-10px', chrome.gap >= 8 && chrome.gap <= 12, chrome);
       check(vp.n + ' lower-city score strip is visible above the fold', chrome.stripVisible && chrome.stripTiles === 4, chrome);
     }
+    if (vp.n === 'ipad') {
+      check('ipad lower-city score strip stays visible', chrome.stripVisible && chrome.stripTiles === 4, chrome);
+    }
+    if (vp.n === 'desk') {
+      check('desk hides the lower-city score strip', !chrome.stripVisible, chrome);
+    }
     check(vp.n + ' no sideways overflow', await P.evaluate(() => document.documentElement.scrollWidth === innerWidth));
     if (vp.n === 'pwa') check('PWA --tt-sat is 62px', Math.round(started.sat) === 62, started);
     if (vp.n === 'safari') check('Safari --tt-sat is 0px', Math.round(started.sat) === 0, started);
@@ -168,6 +174,22 @@ async function openGame(b, vp) {
       });
       check(vp.n + ' city scorecard and standings sit side by side', layout.side, layout);
       check(vp.n + ' header runs full width', layout.heroW >= layout.vw - 2, layout);
+    }
+    if (vp.n === 'desk') {
+      const fit = await P.evaluate(() => {
+        const city = document.querySelector('.b2c-city').getBoundingClientRect();
+        const stand = document.querySelector('.b2c-standings').getBoundingClientRect();
+        const timer = document.getElementById('tt-gt');
+        const timerTop = timer && !timer.hidden ? timer.getBoundingClientRect().top : innerHeight;
+        return {
+          cityBottom: Math.round(city.bottom),
+          standBottom: Math.round(stand.bottom),
+          timerTop: Math.round(timerTop),
+          cityClear: city.bottom <= timerTop - 1,
+          standClear: stand.bottom <= timerTop - 1
+        };
+      });
+      check('desk card bottoms sit fully above Timer', fit.cityClear && fit.standClear, fit);
     }
 
     const dockClear = await P.evaluate(() => {

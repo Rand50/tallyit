@@ -444,6 +444,7 @@ body.theme-betweentwocities #b2c-shell input:focus-visible { outline: 2px solid 
     min-height: 168px;
     height: 168px;
   }
+  body.theme-betweentwocities .b2c-score-strip { display: none; }
   body.theme-betweentwocities .b2c-row { min-height: 44px; margin-bottom: 2px; }
   body.theme-betweentwocities .b2c-card { padding: 8px 10px; }
   body.theme-betweentwocities .b2c-city-tabs,

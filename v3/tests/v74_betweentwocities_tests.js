@@ -266,6 +266,7 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   assert.match(markup, /id="b2c-shell"/);
   assert.match(markup, /Live Player Standings|Player Standings/);
   assert.match(markup, /id="b2c-score-strip"/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*body\.theme-betweentwocities \.b2c-score-strip \{ display: none; \}/);
   assert.match(css, /#btn-activity/);
   assert.match(ui, /fill="currentColor"/);
   assert.ok(css.indexOf('body.theme-betweentwocities') === css.indexOf('body.theme-'));
