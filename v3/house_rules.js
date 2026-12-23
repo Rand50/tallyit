@@ -108,6 +108,10 @@
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
       'liars dice': 'liarsdice',
+      betweentwocastles: 'betweentwocastles',
+      'between-two-castles': 'betweentwocastles',
+      'between_two_castles': 'betweentwocastles',
+      'between two castles': 'betweentwocastles',
       betweentwocities: 'betweentwocities',
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
@@ -489,6 +493,14 @@
       }
     ],
 
+    betweentwocastles: [
+      {
+        key: 'includeSecrets', label: 'Secrets & Soirees rows', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
+        diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
     betweentwocities: [
       {
         key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',

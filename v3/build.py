@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v75-between-two-cities-2026-12-23'
+BUILD = 'v76-between-two-castles-2026-12-23'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -80,10 +80,10 @@ assert (V/'assets/7wonders/7wonders-papyrus-texture.jpg').stat().st_size > 20000
 assert 'assets/7wonders/7wonders-banner-panorama.jpg' in sw_markup
 assert 'assets/7wonders/7wonders-papyrus-texture.jpg' in sw_css
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia|azul|yahtzee|liars-dice|betweentwocities)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia|azul|yahtzee|liars-dice|betweentwocities|betweentwocastles)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -123,8 +123,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -787,6 +787,49 @@ assert (V/'assets/betweentwocities/b2c-header-a.jpg').is_file()
 assert (V/'assets/betweentwocities/b2c-header-a.webp').is_file()
 assert (V/'assets/games/betweentwocities.jpg').is_file()
 assert 'b2c-header-a' in b2c_css
+# ---- Between Two Castles (Sunlit Bavarian Alps): betweentwocastles.css + markup + logic + UI ----
+btc_css = re.sub(r'/\*.*?\*/', '', (V/'betweentwocastles.css').read_text(), flags=re.S)
+def _btc_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (max-width: 699px)', '@media (min-width: 700px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
+                    raise SystemExit('betweentwocastles.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-betweentwocastles'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-betweentwocastles'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_btc_scope(btc_css)
+assert not _emoji.search(btc_css), 'emoji in betweentwocastles.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', btc_css): raise SystemExit('betweentwocastles.css: no blur, no fixed background-attachment')
+if '--tt-sat-c' in btc_css: raise SystemExit('betweentwocastles.css: use --tt-sat, never --tt-sat-c')
+btc_markup = re.sub(r'<!--.*?-->\s*', '', (V/'betweentwocastles_markup.html').read_text(), flags=re.S).strip()
+assert btc_markup.startswith('<div id="btc-shell"') and btc_markup.count('id="btc-shell"') == 1
+btc_logic = (V/'betweentwocastles_logic.js').read_text(); assert 'global.BetweenTwoCastlesLogic' in btc_logic
+btc_js = (V/'betweentwocastles.js').read_text(); assert 'global.BetweenTwoCastlesUI' in btc_js
+for _n, _t in [('markup', btc_markup), ('js', btc_js), ('logic', btc_logic)]:
+    assert not _emoji.search(_t), 'emoji in between two castles ' + _n
+(D/'assets/betweentwocastles').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/betweentwocastles').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/betweentwocastles'/_p.name).write_bytes(_p.read_bytes())
+(D/'assets/games').mkdir(parents=True, exist_ok=True)
+for _name in ('betweentwocastles.jpg', 'betweentwocastles.webp'):
+    src = V/'assets/games'/_name
+    if src.is_file():
+        (D/'assets/games'/_name).write_bytes(src.read_bytes())
+assert (V/'assets/betweentwocastles/b2castles-box-art.jpg').is_file() and (V/'assets/betweentwocastles/b2castles-box-art.jpg').stat().st_size > 20000, 'missing between two castles box art'
+assert (V/'assets/betweentwocastles/b2castles-header-a.jpg').is_file()
+assert (V/'assets/betweentwocastles/b2castles-header-a.webp').is_file()
+assert (V/'assets/games/betweentwocastles.jpg').is_file()
+assert 'b2castles-header-a' in btc_css
 dock_undo = (V/'dock_undo.js').read_text()
 assert 'TallyDockUndo' in dock_undo and "const EVENT_NAME = 'tally:undo-change'" in dock_undo
 auth_guard_js = (V/'auth_guard.js').read_text()
@@ -807,6 +850,7 @@ html = html.replace('__AZ_CSS__', az_css).replace('__AZ_MARKUP__', az_markup).re
 html = html.replace('__YZ_CSS__', yz_css).replace('__YZ_MARKUP__', yz_markup).replace('__YZ_LOGIC__', yz_logic).replace('__YZ_JS__', yz_js)
 html = html.replace('__LD_CSS__', ld_css).replace('__LD_MARKUP__', ld_markup).replace('__LD_LOGIC__', ld_logic).replace('__LD_JS__', ld_js)
 html = html.replace('__B2C_CSS__', b2c_css).replace('__B2C_MARKUP__', b2c_markup).replace('__B2C_LOGIC__', b2c_logic).replace('__B2C_JS__', b2c_js)
+html = html.replace('__BTC_CSS__', btc_css).replace('__BTC_MARKUP__', btc_markup).replace('__BTC_LOGIC__', btc_logic).replace('__BTC_JS__', btc_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

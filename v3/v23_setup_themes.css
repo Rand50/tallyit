@@ -1197,6 +1197,35 @@
   color: var(--st-muted);
 }
 
+/* 20. BETWEEN TWO CASTLES — Sunlit Bavarian Alps */
+#setup-screen.setup-theme-betweentwocastles {
+  --st-bg: #efe4cc;
+  --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f6efe0;
+  background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  --st-card: #fbf6ea;
+  --st-card-border: rgba(44, 36, 24, 0.18);
+  --st-surface: #f3ead6;
+  --st-surface-border: rgba(44, 36, 24, 0.14);
+  --st-text: #2c2418;
+  --st-muted: #6a5840;
+  --st-accent: #1d4f9c;
+  --st-accent-soft: rgba(29, 79, 156, 0.12);
+  --st-accent-border: rgba(29, 79, 156, 0.4);
+  --st-cta-bg: #1d4f9c;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #163e7c;
+  --st-sticky-bg: #f6efe0;
+  --st-input-bg: #fffdf8;
+  --st-input-text: #2c2418;
+  --st-input-placeholder: #6a5840;
+  --st-chip-bg: #fffdf8;
+  --st-chip-text: #2c2418;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 /* 19. YAHTZEE — Bright Pop Family Tabletop */
 #setup-screen.setup-theme-yahtzee {
   --st-bg: #fff6e8;

@@ -23,6 +23,7 @@
 .v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 
 /* Footer sits on --v26-bar (dark in every theme). --v27-dice / --v27-del / --v27-link
@@ -50,4 +51,5 @@ body.theme-cascadia .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #F7FBFC; -
 body.theme-azul .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #f2c66d; }
 body.theme-yahtzee .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --v27-link: #ffe08a; }
 body.theme-liars-dice .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7efe1; --v27-link: #C99945; }
+body.theme-betweentwocastles .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6efe0; --v27-link: #9bb8e8; }
 body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }

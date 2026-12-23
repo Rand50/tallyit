@@ -71,6 +71,10 @@
     'liars dice': 'liarsdice',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
+    'betweentwocastles': 'betweentwocastles',
+    'between-two-castles': 'betweentwocastles',
+    'between_two_castles': 'betweentwocastles',
+    'between two castles': 'betweentwocastles',
     'betweentwocities': 'betweentwocities',
     'between-two-cities': 'betweentwocities',
     'between_two_cities': 'betweentwocities',
@@ -950,6 +954,22 @@
         aliases: ['6 Dice', 'Six Dice'],
         differences: ['Each player starts with 6 dice.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '6' }, notes: 'Last player standing wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9k. BETWEEN TWO CASTLES
+    // -----------------------------------------------------------------------
+    betweentwocastles: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Co-build castles with both neighbors. Your score is the lower castle.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Essential', 'Between Two Castles'],
+        differences: ['2-8 players.', 'Each player scores the lower of their two castles.', 'Highest lower-castle wins; the higher castle breaks a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { includeSecrets: true }, notes: 'Highest lower castle wins.' }
       }
     ],
 

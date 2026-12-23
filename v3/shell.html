@@ -199,6 +199,8 @@ body.theme-catan .app-header { display: none; }
 #yz-shell { display: none; }
 /* Liar's Dice Sunlit Pirate Tavern: only shown with body.theme-liars-dice */
 #ld-shell { display: none; }
+/* Between Two Castles Sunlit Bavarian Alps: only shown with body.theme-betweentwocastles */
+#btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
@@ -386,6 +388,11 @@ __YZ_CSS__
 <!-- ===================== LIAR'S DICE (Sunlit Pirate Tavern; strictly scoped to body.theme-liars-dice) ===================== -->
 <style id="liars-dice-theme">
 __LD_CSS__
+</style>
+
+<!-- ===================== BETWEEN TWO CASTLES (Sunlit Bavarian Alps; strictly scoped to body.theme-betweentwocastles) ===================== -->
+<style id="betweentwocastles-theme">
+__BTC_CSS__
 </style>
 
 <!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
@@ -722,6 +729,8 @@ __YZ_MARKUP__
     <!-- Liar's Dice Sunlit Pirate Tavern: only visible with body.theme-liars-dice -->
 __LD_MARKUP__
 
+    <!-- Between Two Castles Sunlit Bavarian Alps: only visible with body.theme-betweentwocastles -->
+__BTC_MARKUP__
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
 __B2C_MARKUP__
 
@@ -1064,6 +1073,13 @@ __LD_LOGIC__
 </script>
 <script id="liars-dice-ui">
 __LD_JS__
+</script>
+<!-- Between Two Castles scoring (window.BetweenTwoCastlesLogic) + UI (window.BetweenTwoCastlesUI) -->
+<script id="betweentwocastles-logic">
+__BTC_LOGIC__
+</script>
+<script id="betweentwocastles-ui">
+__BTC_JS__
 </script>
 <!-- Between Two Cities scoring (window.BetweenTwoCitiesLogic) + UI (window.BetweenTwoCitiesUI) -->
 <script id="betweentwocities-logic">
