@@ -1,0 +1,398 @@
+/* Between Two Cities — Sunlit 1920s Master Planner + Art Deco category icons.
+   Every rule starts with body.theme-betweentwocities.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-betweentwocities. */
+body.theme-betweentwocities {
+  --b2c-ivory: #f6efe0;
+  --b2c-page: #efe4cc;
+  --b2c-card: #fbf6ea;
+  --b2c-ink: #2c2418;
+  --b2c-muted: #6a5840;
+  --b2c-gold: #c4922a;
+  --b2c-gold-deep: #9a7018;
+  --b2c-forest: #2f5a38;
+  --b2c-line: rgba(44, 36, 24, 0.16);
+  --b2c-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --b2c-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--b2c-page);
+  background-image: none;
+  color: var(--b2c-ink);
+  font-family: var(--b2c-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-betweentwocities.theme-betweentwocities.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-betweentwocities #generic-board,
+body.theme-betweentwocities #catan-board,
+body.theme-betweentwocities #flip7-board,
+body.theme-betweentwocities #carc-board,
+body.theme-betweentwocities #nz-shell,
+body.theme-betweentwocities #rk-shell,
+body.theme-betweentwocities #sw-shell,
+body.theme-betweentwocities #ht-shell,
+body.theme-betweentwocities #oh-shell,
+body.theme-betweentwocities #qw-shell,
+body.theme-betweentwocities #sp-shell,
+body.theme-betweentwocities #bg-shell,
+body.theme-betweentwocities #ae-board,
+body.theme-betweentwocities #ae-shell,
+body.theme-betweentwocities #ttr-shell,
+body.theme-betweentwocities #tm-shell,
+body.theme-betweentwocities #eu-shell,
+body.theme-betweentwocities #ws-shell,
+body.theme-betweentwocities #hm-shell,
+body.theme-betweentwocities #ca-shell,
+body.theme-betweentwocities #az-shell,
+body.theme-betweentwocities #yz-shell,
+body.theme-betweentwocities #ld-shell,
+body.theme-betweentwocities #dice-open-btn { display: none !important; }
+body.theme-betweentwocities #b2c-shell { display: flex; }
+body.theme-betweentwocities .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-betweentwocities .app-header .app-brand { display: none; }
+body.theme-betweentwocities .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-betweentwocities .app-header .v20-fs-btn,
+body.theme-betweentwocities .app-header .v20-hmenu-btn,
+body.theme-betweentwocities .app-header .v20-inbox-btn,
+body.theme-betweentwocities .app-header button {
+  background: #fbf6ea;
+  border: 1px solid rgba(44, 36, 24, 0.2);
+  color: #2c2418;
+}
+body.theme-betweentwocities #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-betweentwocities.theme-betweentwocities #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-betweentwocities #b2c-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--b2c-page);
+}
+body.theme-betweentwocities #b2c-shell > * { flex: 0 0 auto; }
+body.theme-betweentwocities #b2c-shell *,
+body.theme-betweentwocities #b2c-shell *::before,
+body.theme-betweentwocities #b2c-shell *::after { box-sizing: border-box; }
+
+body.theme-betweentwocities .b2c-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(10px + var(--tt-sat, 0px)) 16px 12px;
+  overflow: hidden;
+  background: #7eafd4;
+}
+body.theme-betweentwocities .b2c-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(36, 28, 16, 0.18) 0%, rgba(36, 28, 16, 0.02) 42%, rgba(239, 228, 204, 0.22) 86%, #efe4cc 100%),
+    url("assets/betweentwocities/b2c-header-a.webp"),
+    url("assets/betweentwocities/b2c-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 38%, center 38%;
+  pointer-events: none;
+}
+body.theme-betweentwocities .b2c-brand {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 0;
+  text-align: left;
+  font-family: var(--b2c-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(28, 20, 10, 0.78), 0 6px 16px rgba(28, 20, 10, 0.42);
+}
+
+body.theme-betweentwocities .b2c-city-tabs,
+body.theme-betweentwocities .b2c-board,
+body.theme-betweentwocities .b2c-msg { position: relative; z-index: 1; }
+
+body.theme-betweentwocities .b2c-city-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+body.theme-betweentwocities .b2c-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: var(--b2c-card);
+  color: var(--b2c-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-tab.is-pick {
+  background: var(--b2c-forest);
+  border-color: #24482c;
+  color: #f7f1e4;
+}
+
+body.theme-betweentwocities .b2c-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 12px 12px;
+}
+body.theme-betweentwocities .b2c-card {
+  background: var(--b2c-card);
+  border: 1px solid rgba(196, 146, 42, 0.38);
+  border-radius: 16px;
+  padding: 12px;
+}
+body.theme-betweentwocities .b2c-city-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+body.theme-betweentwocities .b2c-city-h,
+body.theme-betweentwocities .b2c-stand-h {
+  margin: 0;
+  font-family: var(--b2c-serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--b2c-ink);
+}
+body.theme-betweentwocities .b2c-city-total {
+  font-family: var(--b2c-serif);
+  font-size: 28px;
+  line-height: 1;
+  color: var(--b2c-gold-deep);
+}
+body.theme-betweentwocities .b2c-stand-note {
+  margin: 4px 0 10px;
+  font-size: 14px;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px 56px 44px 44px;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-bottom: 6px;
+}
+body.theme-betweentwocities .b2c-ico {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: #fffaf0;
+}
+body.theme-betweentwocities .b2c-ico svg { width: 22px; height: 22px; }
+body.theme-betweentwocities .b2c-row-shops .b2c-ico { background: #c4922a; }
+body.theme-betweentwocities .b2c-row-factories .b2c-ico { background: #4d5d6b; }
+body.theme-betweentwocities .b2c-row-taverns .b2c-ico { background: #8a3030; }
+body.theme-betweentwocities .b2c-row-offices .b2c-ico { background: #2a4a73; }
+body.theme-betweentwocities .b2c-row-parks .b2c-ico { background: #2f5a38; }
+body.theme-betweentwocities .b2c-row-houses .b2c-ico { background: #7a4a28; }
+body.theme-betweentwocities .b2c-row-civic .b2c-ico { background: #5b3d86; }
+body.theme-betweentwocities .b2c-row-districts .b2c-ico { background: #2f6a6a; }
+body.theme-betweentwocities .b2c-lab {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--b2c-ink);
+}
+body.theme-betweentwocities .b2c-step {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: #fffaf0;
+  color: var(--b2c-ink);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-step-five {
+  background: #f3e2b0;
+  border-color: rgba(196, 146, 42, 0.45);
+}
+body.theme-betweentwocities .b2c-val {
+  width: 56px;
+  min-height: 44px;
+  border: 1px solid var(--b2c-line);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: var(--b2c-ink);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  touch-action: manipulation;
+}
+body.theme-betweentwocities .b2c-stand-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-betweentwocities .b2c-stand-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--b2c-line);
+}
+body.theme-betweentwocities .b2c-stand-row:last-child { border-bottom: 0; }
+body.theme-betweentwocities .b2c-place {
+  font-weight: 700;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-stand-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-betweentwocities .b2c-stand-score {
+  font-family: var(--b2c-serif);
+  font-size: 22px;
+}
+body.theme-betweentwocities .b2c-stand-pair {
+  font-size: 14px;
+  color: var(--b2c-muted);
+}
+body.theme-betweentwocities .b2c-stand-row.is-lead .b2c-stand-score { color: var(--b2c-forest); }
+body.theme-betweentwocities .b2c-msg {
+  margin: 0 12px 8px;
+  color: #8a3030;
+  font-size: 14px;
+}
+
+body.theme-betweentwocities #v262-ctl {
+  --v262-surf: #fbf6ea;
+  --v262-fg: #2c2418;
+  --v262-frame: #e2c98a;
+  --v262-acc: #2f5a38;
+  --v262-acc-ink: #f7f1e4;
+  --v262-acc-frame: #24482c;
+  --v262-danger: #8a3030;
+}
+body.theme-betweentwocities .bottom-nav {
+  --tt-nav-bg: #f6efe0;
+  --tt-nav-fg: #2c2418;
+  --tt-nav-line: rgba(44, 36, 24, 0.14);
+  --tt-nav-dot: #2f5a38;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-betweentwocities .tt-dlg-card { --tt-dlg-acc: #2f5a38; --tt-dlg-acc-ink: #f7f1e4; }
+body.theme-betweentwocities {
+  --ls-surf: #fbf6ea;
+  --ls-ink: #2c2418;
+  --ls-muted: #6a5840;
+  --ls-line: rgba(44, 36, 24, 0.18);
+  --ls-field: #f6efe0;
+  --ls-acc: #2f5a38;
+  --ls-acc-ink: #f7f1e4;
+  --ls-head-font: Georgia, "Iowan Old Style", Palatino, serif;
+}
+body.theme-betweentwocities #b2c-shell button:focus-visible,
+body.theme-betweentwocities #b2c-shell input:focus-visible { outline: 2px solid var(--b2c-forest); outline-offset: 2px; }
+
+@media (max-width: 699px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: calc(108px + var(--tt-sat, 0px));
+    padding-bottom: 8px;
+  }
+  body.theme-betweentwocities .b2c-brand { margin-top: 4px; font-size: 32px; }
+  body.theme-betweentwocities .b2c-city-tabs { padding-top: 8px; padding-bottom: 4px; }
+  body.theme-betweentwocities .b2c-card { padding: 10px; }
+  body.theme-betweentwocities .b2c-row {
+    grid-template-columns: 32px minmax(0, 1fr) 44px 52px 44px 44px;
+    gap: 4px;
+    min-height: 46px;
+    margin-bottom: 4px;
+  }
+  body.theme-betweentwocities .b2c-val { width: 52px; }
+}
+@media (min-width: 700px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-betweentwocities .b2c-brand { font-size: 42px; margin-top: 12px; }
+  body.theme-betweentwocities .b2c-city-tabs { padding: 12px 28px 8px; }
+  body.theme-betweentwocities .b2c-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 16px;
+    padding: 4px 28px 16px;
+    width: 100%;
+  }
+}
+@media (min-width: 1024px) {
+  body.theme-betweentwocities .b2c-hero {
+    min-height: 196px;
+    height: 196px;
+  }
+  body.theme-betweentwocities .b2c-city-tabs,
+  body.theme-betweentwocities .b2c-board {
+    max-width: 1120px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  body.theme-betweentwocities .b2c-board { padding-left: 32px; padding-right: 32px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-betweentwocities .b2c-tab,
+  body.theme-betweentwocities .b2c-step { transition: none; }
+}

@@ -71,6 +71,11 @@
     'liars dice': 'liarsdice',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
+    'betweentwocities': 'betweentwocities',
+    'between-two-cities': 'betweentwocities',
+    'between_two_cities': 'betweentwocities',
+    'between two cities': 'betweentwocities',
+    'between two cities essential edition': 'betweentwocities',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -1153,6 +1158,33 @@
           'Full House scores the actual sum of all 5 dice rather than a flat 25.'
         ],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 8, notes: '15 categories; +50 upper bonus.' }
+      }
+    ],
+
+    betweentwocities: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Co-build two cities. Your score is the lower city. Highest lower city wins.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Standard', 'Between Two Cities'],
+        differences: [
+          '3-7 players sit in a ring and share a city with each neighbor.',
+          '2 players each build two cities.',
+          'Capitals Civic scoring is on by default. District cards are optional.'
+        ],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 7, lowWins: false, houseRules: { includeCapitals: true, includeDistricts: false }, notes: 'Highest lower-city score wins.' }
+      },
+      {
+        key: 'two_player',
+        versionLabel: '2-Player',
+        name: '2-Player',
+        tagline: 'Each player builds two cities. Score the lower city.',
+        isDefault: false,
+        aliases: ['2-Player', 'Two Player', '2 Player'],
+        differences: ['Each player builds City A and City B.', 'Score is the lower of those two cities.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, houseRules: { includeCapitals: true, includeDistricts: false }, notes: 'Highest lower-city score wins.' }
       }
     ],
 

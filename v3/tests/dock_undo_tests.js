@@ -115,6 +115,7 @@ require(path.join(ROOT, 'cascadia_logic.js'));
 require(path.join(ROOT, 'azul_logic.js'));
 require(path.join(ROOT, 'yahtzee_logic.js'));
 require(path.join(ROOT, 'liars_dice_logic.js'));
+require(path.join(ROOT, 'betweentwocities_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -184,6 +185,13 @@ global.LiarsDiceSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 2 || list.length > 8) return { ok: false, error: "Liar's Dice needs 2 to 8 players." };
+    return { ok: true, sides: list };
+  }
+};
+global.BetweenTwoCitiesSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 7) return { ok: false, error: 'Between Two Cities needs 2 to 7 players.' };
     return { ok: true, sides: list };
   }
 };
@@ -580,9 +588,18 @@ t("liarsdice: one -1 Die undoes to the opening table", () => {
   });
 });
 
+t('betweentwocities: one Shops +1 undoes to the opening cities', () => {
+  roundTrip('betweentwocities', () => {
+    const game = g();
+    const r = global.BetweenTwoCitiesLogic.adjustScore(game.b2c, 0, 'shops', 1);
+    assert.ok(r && r.ok, r && r.error);
+    global.BetweenTwoCitiesEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

@@ -188,3 +188,11 @@ body.theme-liars-dice .v26-hist-sheet {
 body.theme-liars-dice .v26-hist-bar, body.theme-liars-dice .v26-hist-foot { color: #F7EFE1; }
 body.theme-liars-dice .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 239, 225, 0.12); border-color: rgba(247, 239, 225, 0.28); color: #F7EFE1; }
 body.theme-liars-dice .v26-hist-foot .v26-hist-btn-ghost { color: #F7EFE1; border-color: rgba(247, 239, 225, 0.35); }
+body.theme-betweentwocities .v26-hist-sheet {
+  --v26-bg: #efe4cc; --v26-bg2: #e6d8b8; --v26-surface: #fbf6ea; --v26-surface2: #f6efe0; --v26-text: #2c2418; --v26-muted: #6a5840;
+  --v26-border: rgba(44, 36, 24, 0.18); --v26-accent: #2f5a38; --v26-accent-ink: #f7f1e4; --v26-win: #2f5a38; --v26-win-soft: rgba(47, 90, 56, 0.14);
+  --v26-neg: #8a3030; --v26-bar: #2f5a38; --v26-input: #fffdf8;
+}
+body.theme-betweentwocities .v26-hist-bar, body.theme-betweentwocities .v26-hist-foot { color: #F7F1E4; }
+body.theme-betweentwocities .v26-hist-bar .v26-hist-iconbtn { background: rgba(247, 241, 228, 0.12); border-color: rgba(247, 241, 228, 0.28); color: #F7F1E4; }
+body.theme-betweentwocities .v26-hist-foot .v26-hist-btn-ghost { color: #F7F1E4; border-color: rgba(247, 241, 228, 0.35); }
