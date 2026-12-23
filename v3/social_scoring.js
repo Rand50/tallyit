@@ -46,6 +46,7 @@
     azul:        { id: 'azul',        name: 'Azul',         low: false },
     yahtzee:     { id: 'yahtzee',     name: 'Yahtzee',      low: false },
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
+    betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

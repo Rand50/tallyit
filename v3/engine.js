@@ -56,6 +56,8 @@
       versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'liarsdice', name: "Liar's Dice", img: 'assets/games/liars-dice.jpg', art: 'assets/games/liars-dice.jpg', icon: 'LD', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['5 Dice', '3 Dice', '4 Dice', '6 Dice'], target: () => null, detailedLabel: 'Dice' },
+    { id: 'betweentwocastles', name: 'Between Two Castles', img: 'assets/games/betweentwocastles.jpg', art: 'assets/games/betweentwocastles.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -118,6 +120,8 @@
   const isYz = () => !!(currentGame && currentGame.type === 'yahtzee' && YZL());
   const LDL = () => global.LiarsDiceLogic || null;
   const isLd = () => !!(currentGame && currentGame.type === 'liarsdice' && LDL());
+  const BTCL = () => global.BetweenTwoCastlesLogic || null;
+  const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -357,7 +361,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocastles'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -413,6 +417,8 @@
     document.body.classList.toggle('theme-yahtzee', yzon);
     const ldon = currentView === 'active' && isLd();
     document.body.classList.toggle('theme-liars-dice', ldon);
+    const btcon = currentView === 'active' && isBtc();
+    document.body.classList.toggle('theme-betweentwocastles', btcon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -423,7 +429,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : btcon ? '#efe4cc' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -599,7 +605,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -836,6 +842,10 @@
       const pick = global.LiarsDiceSetup && global.LiarsDiceSetup.pending ? global.LiarsDiceSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || "Liar's Dice needs 2 to 8 players."); return null; }
     }
+    if (selectedGame === 'betweentwocastles') {
+      const pick = global.BetweenTwoCastlesSetup && global.BetweenTwoCastlesSetup.pending ? global.BetweenTwoCastlesSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Castles needs 2 to 8 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -905,6 +915,7 @@
     if (g.id === 'azul') azStartGame();
     if (g.id === 'yahtzee') yzStartGame();
     if (g.id === 'liarsdice') ldStartGame();
+    if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1129,6 +1140,19 @@
       const best = Math.max(...scores);
       return (game.players || []).filter((p) => (Number(p.dice != null ? p.dice : p.score) || 0) === best).map((p) => p.name).join(', ');
     }
+    if (game.type === 'betweentwocastles') {
+      const rows = (game.players || []).map((p, i) => ({
+        i: i,
+        name: p.name,
+        lower: Number(p.lowerCastle != null ? p.lowerCastle : p.score) || 0,
+        higher: Number(p.higherCastle) || 0
+      }));
+      if (!rows.length) return '';
+      const bestLow = Math.max(...rows.map((r) => r.lower));
+      const top = rows.filter((r) => r.lower === bestLow);
+      const bestHigh = Math.max(...top.map((r) => r.higher));
+      return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -1185,6 +1209,7 @@
       if (isAz()) azPrepareFinish(finished);
       if (isYz()) yzPrepareFinish(finished);
       if (isLd()) ldPrepareFinish(finished);
+      if (isBtc()) btcPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1231,7 +1256,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isBtc()) renderBetweenTwoCastles(); else renderGeneric();
     dockNotify();
   }
 
@@ -4023,6 +4048,70 @@
     }
     if (global.YahtzeeUI) global.YahtzeeUI.render();
   }
+  global.BetweenTwoCastlesEngineSync = btcApply;
+  function btcApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.btc = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        lowerCastle: p.lowerCastle,
+        higherCastle: p.higherCastle,
+        leftCastleTotal: p.leftCastleTotal,
+        rightCastleTotal: p.rightCastleTotal
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function btcStartGame() {
+    const L = BTCL(); if (!L || !currentGame) return;
+    const pick = global.BetweenTwoCastlesSetup && global.BetweenTwoCastlesSetup.pending ? global.BetweenTwoCastlesSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const hr = currentGame.houseRules || {};
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Essential Edition',
+      includeSecrets: hr.includeSecrets !== false,
+      houseRules: hr
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Between Two Castles.'); return; }
+    btcApply(started.state);
+  }
+  function renderBetweenTwoCastles() {
+    if (!currentGame) return;
+    if (!currentGame.btc && BTCL()) btcStartGame();
+    if (global.BetweenTwoCastlesUI) global.BetweenTwoCastlesUI.render();
+  }
+  function btcPrepareFinish(finished) {
+    const L = BTCL(); if (!L || !currentGame || !currentGame.btc) return finished;
+    const rec = L.finish(currentGame.btc);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.castles = rec.record.castles;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.twoPlayer = rec.record.twoPlayer;
+      finished.includeSecrets = rec.record.includeSecrets;
+      finished.lowWins = false;
+    }
+    delete finished.btc;
+    return finished;
+  }
+
   function yzPrepareFinish(finished) {
     const L = YZL(); if (!L || !currentGame || !currentGame.yz) return finished;
     const rec = L.finish(currentGame.yz);
@@ -5174,6 +5263,13 @@
       const r = LDL().undo(currentGame.ld);
       if (!r || !r.ok) return false;
       ldApply(r.state);
+      return true;
+    });
+    reg('betweentwocastles', () => !!(BTCL() && currentGame && currentGame.btc && BTCL().canUndo(currentGame.btc)), () => {
+      if (!BTCL() || !currentGame || !currentGame.btc) return false;
+      const r = BTCL().undo(currentGame.btc);
+      if (!r || !r.ok) return false;
+      btcApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

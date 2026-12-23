@@ -1,0 +1,257 @@
+/* Run: node v3/tests/v75_betweentwocastles_tests.js */
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const BTC = require('../betweentwocastles_logic.js');
+const RT = require('../v26_record_tools.js');
+const Social = require('../social_scoring.js');
+const HR = require('../house_rules.js');
+const VC = require('../variations_catalog.js');
+
+let pass = 0, fail = 0;
+function t(name, fn) {
+  try { fn(); pass++; console.log('PASS', name); }
+  catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
+}
+function read(rel) { return fs.readFileSync(path.join(__dirname, '..', '..', rel), 'utf8'); }
+
+function game(names, opts) {
+  const r = BTC.createGame(names || ['Rand', 'Audrey', 'Sam', 'Mia'], opts || {});
+  assert.ok(r.ok, r.error);
+  return r.state;
+}
+function must(r) {
+  assert.ok(r && r.ok, r && r.error);
+  return r.state;
+}
+function fillCastle(state, castleIndex, value) {
+  let s = state;
+  BTC.activeKeys(s).forEach((k) => { s = must(BTC.setScore(s, castleIndex, k, value)); });
+  return s;
+}
+
+t('createGame: 3-8 ring, default 4 castles, all 15 rows, Secrets on', () => {
+  const s = game();
+  assert.strictEqual(BTC.GAME_KEY, 'betweentwocastles');
+  assert.strictEqual(s.type, 'betweentwocastles');
+  assert.strictEqual(s.players.length, 4);
+  assert.strictEqual(s.castles.length, 4);
+  assert.strictEqual(s.twoPlayer, false);
+  assert.strictEqual(s.includeSecrets, true);
+  assert.strictEqual(BTC.ROWS.length, 15);
+  assert.deepStrictEqual(BTC.ALL_KEYS, [
+    'food', 'living', 'utility', 'outdoor', 'activity', 'corridor', 'downstairs',
+    'sleeping', 'ballrooms', 'towers', 'fountains', 'grandFoyers', 'bonusCards',
+    'royalAttendants', 'throneRoom'
+  ]);
+  assert.deepStrictEqual(s.castles[0].playerIndexes, [0, 1]);
+  assert.deepStrictEqual(s.castles[1].playerIndexes, [1, 2]);
+  assert.deepStrictEqual(s.castles[2].playerIndexes, [2, 3]);
+  assert.deepStrictEqual(s.castles[3].playerIndexes, [3, 0]);
+  assert.ok(!BTC.createGame(['Rand']).ok);
+  assert.ok(!BTC.createGame(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I']).ok);
+  assert.ok(BTC.createGame(['A', 'B']).ok);
+  assert.ok(BTC.createGame(['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']).ok);
+});
+
+t('3-8 ring: Castle N is Player N and Player 1; each player owns two neighbors', () => {
+  const s = game(['P1', 'P2', 'P3']);
+  assert.strictEqual(s.castles.length, 3);
+  assert.deepStrictEqual(BTC.playerCastles(s, 0), { left: 2, right: 0 });
+  assert.deepStrictEqual(BTC.playerCastles(s, 1), { left: 0, right: 1 });
+  assert.deepStrictEqual(BTC.playerCastles(s, 2), { left: 1, right: 2 });
+  assert.strictEqual(BTC.castleBuilders(s, 2), 'P3 & P1');
+});
+
+t('2-player variant builds four solo castles', () => {
+  const s = game(['Rand', 'Audrey']);
+  assert.strictEqual(s.twoPlayer, true);
+  assert.strictEqual(s.castles.length, 4);
+  assert.deepStrictEqual(s.castles.map((c) => c.label), [
+    'Rand Castle A', 'Rand Castle B', 'Audrey Castle A', 'Audrey Castle B'
+  ]);
+  assert.deepStrictEqual(BTC.playerCastles(s, 0), { left: 0, right: 1 });
+  assert.deepStrictEqual(BTC.playerCastles(s, 1), { left: 2, right: 3 });
+});
+
+t('castle total sums active rows; player score is the lower castle', () => {
+  let s = game(['Rand', 'Audrey', 'Sam']);
+  s = must(BTC.setScore(s, 0, 'food', 4));
+  s = must(BTC.setScore(s, 0, 'living', 8));
+  s = must(BTC.setScore(s, 0, 'throneRoom', 1));
+  assert.strictEqual(BTC.castleTotal(s, s.castles[0]), 13);
+  s = fillCastle(s, 1, 2);
+  s = fillCastle(s, 2, 1);
+  const rand = BTC.playerSummary(s, 0);
+  assert.strictEqual(rand.leftCastleTotal, 15);
+  assert.strictEqual(rand.rightCastleTotal, 13);
+  assert.strictEqual(rand.lowerCastle, 13);
+  assert.strictEqual(rand.higherCastle, 15);
+  assert.strictEqual(s.players[0].score, 13);
+});
+
+t('Secrets toggle hides Ballrooms, Activity, and Grand Foyers from the total', () => {
+  let on = game(['Rand', 'Audrey', 'Sam'], { includeSecrets: true });
+  on = must(BTC.setScore(on, 0, 'activity', 3));
+  on = must(BTC.setScore(on, 0, 'ballrooms', 2));
+  on = must(BTC.setScore(on, 0, 'grandFoyers', 1));
+  on = must(BTC.setScore(on, 0, 'food', 4));
+  assert.strictEqual(BTC.castleTotal(on, on.castles[0]), 10);
+  assert.strictEqual(BTC.activeKeys(on).length, 15);
+
+  let off = game(['Rand', 'Audrey', 'Sam'], { includeSecrets: false });
+  assert.strictEqual(off.includeSecrets, false);
+  assert.deepStrictEqual(BTC.activeKeys(off), BTC.ALL_KEYS.filter((k) => BTC.SECRET_KEYS.indexOf(k) < 0));
+  assert.strictEqual(BTC.activeKeys(off).length, 12);
+  const blocked = BTC.setScore(off, 0, 'ballrooms', 5);
+  assert.ok(!blocked.ok);
+  off = must(BTC.setScore(off, 0, 'food', 4));
+  off.castles[0].scores.ballrooms = 9;
+  assert.strictEqual(BTC.castleTotal(off, off.castles[0]), 4);
+});
+
+t('highest lower-castle wins; higher castle breaks a tie; shared win if both match', () => {
+  let s = game(['Rand', 'Audrey', 'Sam']);
+  s = fillCastle(s, 0, 4);
+  s = fillCastle(s, 1, 3);
+  s = fillCastle(s, 2, 2);
+  let ranked = BTC.standings(s);
+  assert.strictEqual(ranked[0].name, 'Audrey');
+  assert.ok(ranked[0].isWinner);
+  assert.strictEqual(s.players[0].score, Math.min(s.players[0].leftCastleTotal, s.players[0].rightCastleTotal));
+  assert.strictEqual(s.players[0].score, 30);
+
+  s = game(['Ann', 'Bo', 'Cy']);
+  BTC.activeKeys(s).forEach((k) => {
+    s = must(BTC.setScore(s, 0, k, 3));
+    s = must(BTC.setScore(s, 1, k, 3));
+    s = must(BTC.setScore(s, 2, k, 2));
+  });
+  ranked = BTC.standings(s);
+  assert.strictEqual(ranked[0].name, 'Bo');
+  assert.strictEqual(ranked[0].lowerCastle, 45);
+  assert.ok(ranked[1].lowerCastle < ranked[0].lowerCastle);
+  assert.strictEqual(ranked.filter((r) => r.isWinner).length, 1);
+
+  s = game(['Ann', 'Bo']);
+  s = must(BTC.setScore(s, 0, 'food', 10));
+  s = must(BTC.setScore(s, 1, 'food', 20));
+  s = must(BTC.setScore(s, 2, 'food', 10));
+  s = must(BTC.setScore(s, 3, 'food', 15));
+  ranked = BTC.standings(s);
+  assert.strictEqual(ranked[0].lowerCastle, ranked[1].lowerCastle);
+  assert.ok(ranked[0].higherCastle > ranked[1].higherCastle);
+  assert.strictEqual(ranked[0].name, 'Ann');
+  assert.strictEqual(ranked.filter((r) => r.isWinner).length, 1);
+
+  s = game(['Ann', 'Bo']);
+  s = fillCastle(s, 0, 2);
+  s = fillCastle(s, 1, 3);
+  s = fillCastle(s, 2, 2);
+  s = fillCastle(s, 3, 3);
+  ranked = BTC.standings(s);
+  assert.strictEqual(ranked[0].lowerCastle, ranked[1].lowerCastle);
+  assert.strictEqual(ranked[0].higherCastle, ranked[1].higherCastle);
+  assert.strictEqual(ranked.filter((r) => r.isWinner).length, 2);
+  assert.strictEqual(s.winner, 'Ann, Bo');
+});
+
+t('bumpScore supports -1 / +1 / +5 and rejects going below 0', () => {
+  let s = game();
+  s = must(BTC.bumpScore(s, 0, 'food', 5));
+  assert.strictEqual(s.castles[0].scores.food, 5);
+  s = must(BTC.bumpScore(s, 0, 'food', 1));
+  assert.strictEqual(s.castles[0].scores.food, 6);
+  s = must(BTC.bumpScore(s, 0, 'food', -1));
+  assert.strictEqual(s.castles[0].scores.food, 5);
+  s = must(BTC.setScore(s, 0, 'food', 0));
+  assert.ok(!BTC.bumpScore(s, 0, 'food', -1).ok);
+});
+
+t('undo restores the previous castle score', () => {
+  let s = game();
+  assert.strictEqual(BTC.canUndo(s), false);
+  s = must(BTC.setScore(s, 0, 'sleeping', 12));
+  assert.strictEqual(BTC.canUndo(s), true);
+  s = must(BTC.undo(s));
+  assert.strictEqual(s.castles[0].scores.sleeping, 0);
+  assert.strictEqual(BTC.canUndo(s), false);
+});
+
+t('finish writes History with per-castle breakdown and lower/higher castles', () => {
+  let s = game(['Rand', 'Audrey', 'Sam', 'Mia']);
+  s = must(BTC.setScore(s, 0, 'food', 4));
+  s = must(BTC.setScore(s, 0, 'living', 8));
+  const fin = BTC.finish(s);
+  assert.ok(fin.ok, fin.error);
+  const rec = fin.record;
+  assert.strictEqual(rec.type, 'betweentwocastles');
+  assert.strictEqual(rec.lowWins, false);
+  assert.strictEqual(rec.castles.length, 4);
+  assert.strictEqual(rec.castles[0].scores.food, 4);
+  assert.strictEqual(rec.castles[0].total, 12);
+  rec.players.forEach((p) => {
+    assert.ok(typeof p.lowerCastle === 'number');
+    assert.ok(typeof p.higherCastle === 'number');
+    assert.strictEqual(p.score, p.lowerCastle);
+  });
+  const d = RT.describeRecord(rec);
+  assert.strictEqual(d.gameKey, 'betweentwocastles');
+  assert.strictEqual(d.gameName, 'Between Two Castles');
+  assert.ok(d.categories.some((c) => c.key === 'lowerCastle'));
+  assert.ok(d.categories.some((c) => c.key === 'higherCastle'));
+  assert.ok(d.extra && Array.isArray(d.extra.castles) && d.extra.castles.length === 4);
+  const lb = Social.computeGroupLeaderboard([rec], [], { gameType: 'betweentwocastles' });
+  assert.ok(Array.isArray(lb));
+});
+
+t('History record_tools edit recomputes castle totals, lower castle, and winner', () => {
+  let s = game(['Rand', 'Audrey', 'Sam']);
+  s = fillCastle(s, 0, 1);
+  s = fillCastle(s, 1, 1);
+  s = fillCastle(s, 2, 1);
+  const rec = BTC.finish(s).record;
+  const edited = RT.recomputeRecord(rec, {
+    categories: [{ index: 0, key: 'castle-0-food', value: 20 }]
+  }, { enforcePermission: false });
+  assert.ok(edited.ok, (edited.errors || []).join('; '));
+  assert.strictEqual(edited.record.castles[0].scores.food, 20);
+  assert.ok(edited.record.players[0].score >= 15);
+});
+
+t('catalog, house rules, and aliases register Between Two Castles', () => {
+  assert.strictEqual(Social.GAMES_META.betweentwocastles.low, false);
+  assert.strictEqual(Social.GAMES_META.betweentwocastles.name, 'Between Two Castles');
+  assert.strictEqual(VC.normalizeGameKey('betweentwocastles'), 'betweentwocastles');
+  assert.strictEqual(VC.normalizeGameKey('Between Two Castles'), 'betweentwocastles');
+  assert.strictEqual(VC.normalizeGameKey('between-two-castles'), 'betweentwocastles');
+  const schema = HR.getRuleSchema('betweentwocastles');
+  assert.ok(Array.isArray(schema));
+  assert.ok(schema.some((r) => r.key === 'includeSecrets' && r.defaultValue === true));
+  assert.strictEqual(RT.GAMES.betweentwocastles.name, 'Between Two Castles');
+  const vars = VC.getVariationsForGame('betweentwocastles');
+  assert.ok(vars.some((v) => v.isDefault));
+});
+
+t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
+  const css = read('v3/betweentwocastles.css');
+  const ui = read('v3/betweentwocastles.js');
+  const markup = read('v3/betweentwocastles_markup.html');
+  const shell = read('v3/shell.html');
+  assert.match(css, /var\(--tt-sat, 0px\)/);
+  assert.ok(!/--tt-sat-c/.test(css), 'Between Two Castles header must not use --tt-sat-c');
+  assert.match(css, /b2castles-header-a/);
+  assert.match(css, /pointer-events:\s*none/);
+  assert.match(ui, /BetweenTwoCastlesEngineSync/);
+  assert.match(markup, /id="btc-shell"/);
+  assert.match(markup, /Save Game/);
+  assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
+  assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
+  assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);
+  assert.match(read('sw.js'), /b2castles-header-a/);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v75-between-two-castles-2026-12-23'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v75-between-two-castles-2026-12-23'/m);
+});
+
+console.log(pass + ' passed, ' + fail + ' failed');
+process.exit(fail ? 1 : 0);

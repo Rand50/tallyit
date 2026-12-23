@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v74-yahtzee-roll-tracker-2026-12-23">
+<meta name="score-tracker-build" content="v75-between-two-castles-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -199,6 +199,8 @@ body.theme-catan .app-header { display: none; }
 #yz-shell { display: none; }
 /* Liar's Dice Sunlit Pirate Tavern: only shown with body.theme-liars-dice */
 #ld-shell { display: none; }
+/* Between Two Castles Sunlit Bavarian Alps: only shown with body.theme-betweentwocastles */
+#btc-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -287,7 +289,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -391,11 +393,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -403,7 +405,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -414,13 +416,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -680,7 +682,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -694,7 +696,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -711,7 +713,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -719,16 +721,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocastles)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -14406,6 +14408,605 @@ body.theme-liars-dice #ld-shell button:focus-visible {
 
 </style>
 
+<!-- ===================== BETWEEN TWO CASTLES (Sunlit Bavarian Alps; strictly scoped to body.theme-betweentwocastles) ===================== -->
+<style id="betweentwocastles-theme">
+
+body.theme-betweentwocastles {
+  --btc-cream: #f6efe0;
+  --btc-page: #efe4cc;
+  --btc-card: #fbf6ea;
+  --btc-ink: #2c2418;
+  --btc-muted: #6a5840;
+  --btc-royal: #1d4f9c;
+  --btc-royal-deep: #163e7c;
+  --btc-gold: #d4a017;
+  --btc-line: rgba(44, 36, 24, 0.14);
+  --btc-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --btc-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--btc-page);
+  background-image: none;
+  color: var(--btc-ink);
+  font-family: var(--btc-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-betweentwocastles.theme-betweentwocastles.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-betweentwocastles #generic-board,
+body.theme-betweentwocastles #catan-board,
+body.theme-betweentwocastles #flip7-board,
+body.theme-betweentwocastles #carc-board,
+body.theme-betweentwocastles #nz-shell,
+body.theme-betweentwocastles #rk-shell,
+body.theme-betweentwocastles #sw-shell,
+body.theme-betweentwocastles #ht-shell,
+body.theme-betweentwocastles #oh-shell,
+body.theme-betweentwocastles #qw-shell,
+body.theme-betweentwocastles #sp-shell,
+body.theme-betweentwocastles #bg-shell,
+body.theme-betweentwocastles #ae-board,
+body.theme-betweentwocastles #ae-shell,
+body.theme-betweentwocastles #ttr-shell,
+body.theme-betweentwocastles #tm-shell,
+body.theme-betweentwocastles #eu-shell,
+body.theme-betweentwocastles #ws-shell,
+body.theme-betweentwocastles #hm-shell,
+body.theme-betweentwocastles #ca-shell,
+body.theme-betweentwocastles #az-shell,
+body.theme-betweentwocastles #yz-shell,
+body.theme-betweentwocastles #ld-shell,
+body.theme-betweentwocastles #dice-open-btn { display: none !important; }
+body.theme-betweentwocastles #btc-shell { display: flex; }
+body.theme-betweentwocastles .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-betweentwocastles .app-header .app-brand { display: none; }
+body.theme-betweentwocastles .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-betweentwocastles .app-header .v20-fs-btn,
+body.theme-betweentwocastles .app-header .v20-hmenu-btn,
+body.theme-betweentwocastles .app-header .v20-inbox-btn,
+body.theme-betweentwocastles .app-header button {
+  background: #fbf6ea;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  color: #2c2418;
+}
+body.theme-betweentwocastles .app-header .v20-fs-btn svg,
+body.theme-betweentwocastles .app-header .v20-hmenu-btn svg,
+body.theme-betweentwocastles .app-header button svg {
+  color: #2c2418;
+  stroke: #2c2418;
+}
+body.theme-betweentwocastles #btn-activity {
+  background: #fbf6ea;
+  border-color: rgba(44, 36, 24, 0.18);
+  color: #2c2418;
+}
+body.theme-betweentwocastles #btn-activity svg {
+  color: #2c2418;
+  stroke: #2c2418;
+}
+body.theme-betweentwocastles #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-betweentwocastles.theme-betweentwocastles #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+body.theme-betweentwocastles #btc-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 calc(4px + var(--v262-dock-h, 56px) + var(--tt-gt-reserve, 52px));
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--btc-page);
+}
+body.theme-betweentwocastles #btc-shell > .btc-hero,
+body.theme-betweentwocastles #btc-shell > .btc-msg { flex: 0 0 auto; }
+body.theme-betweentwocastles #btc-shell *,
+body.theme-betweentwocastles #btc-shell *::before,
+body.theme-betweentwocastles #btc-shell *::after { box-sizing: border-box; }
+
+body.theme-betweentwocastles .btc-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(132px + var(--tt-sat, 0px));
+  padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
+  overflow: hidden;
+  background: #7eb4d8;
+}
+body.theme-betweentwocastles .btc-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(20, 40, 70, 0.08) 0%, rgba(20, 40, 70, 0.02) 48%, rgba(239, 228, 204, 0.42) 88%, #efe4cc 100%),
+    url("assets/betweentwocastles/b2castles-header-a.webp"),
+    url("assets/betweentwocastles/b2castles-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 42%, center 42%;
+  pointer-events: none;
+}
+body.theme-betweentwocastles .btc-brand {
+  position: relative;
+  z-index: 1;
+  margin: 46px 0 0;
+  text-align: left;
+  font-family: var(--btc-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 8px rgba(20, 30, 50, 0.45);
+  pointer-events: none;
+}
+body.theme-betweentwocastles .btc-game-name {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: #fff8ea;
+  font-size: 16px;
+  font-weight: 700;
+  text-shadow: 0 1px 6px rgba(20, 30, 50, 0.4);
+}
+body.theme-betweentwocastles .btc-crest {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  color: #f0c14a;
+}
+body.theme-betweentwocastles .btc-crest svg { width: 22px; height: 22px; }
+
+body.theme-betweentwocastles .btc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 6px 12px 0;
+}
+body.theme-betweentwocastles .btc-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+body.theme-betweentwocastles .btc-modes,
+body.theme-betweentwocastles .btc-tabs { flex: 0 0 auto; }
+body.theme-betweentwocastles .btc-side {
+  flex: 0 0 auto;
+  position: relative;
+  z-index: 3;
+  background: var(--btc-page);
+  padding-top: 4px;
+}
+body.theme-betweentwocastles .btc-modes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e7dcc4;
+}
+body.theme-betweentwocastles .btc-mode {
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--btc-muted);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-betweentwocastles .btc-mode.is-pick {
+  background: #fbf6ea;
+  color: var(--btc-ink);
+}
+body.theme-betweentwocastles .btc-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+body.theme-betweentwocastles .btc-tab {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--btc-line);
+  border-radius: 999px;
+  background: #f3ead6;
+  color: var(--btc-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-betweentwocastles .btc-tab.is-pick {
+  background: #fbf6ea;
+  border-color: var(--btc-royal);
+  color: var(--btc-royal);
+}
+body.theme-betweentwocastles .btc-card,
+body.theme-betweentwocastles .btc-standings {
+  background: var(--btc-card);
+  border: 1px solid var(--btc-line);
+  border-radius: 16px;
+  padding: 12px 12px 10px;
+}
+body.theme-betweentwocastles .btc-card {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+body.theme-betweentwocastles .btc-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+body.theme-betweentwocastles .btc-castle-title {
+  margin: 0;
+  font-family: var(--btc-serif);
+  font-size: 22px;
+  line-height: 1.15;
+}
+body.theme-betweentwocastles .btc-builders {
+  margin: 2px 0 0;
+  color: var(--btc-muted);
+  font-size: 14px;
+}
+body.theme-betweentwocastles .btc-castle-score {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+body.theme-betweentwocastles .btc-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 88px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  contain: paint;
+}
+body.theme-betweentwocastles .btc-card-head,
+body.theme-betweentwocastles .btc-entry,
+body.theme-betweentwocastles .btc-total { flex: 0 0 auto; }
+body.theme-betweentwocastles .btc-entry,
+body.theme-betweentwocastles .btc-total {
+  position: relative;
+  z-index: 2;
+  background: var(--btc-card);
+}
+body.theme-betweentwocastles .btc-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1px solid rgba(44, 36, 24, 0.08);
+  background: transparent;
+  color: var(--btc-ink);
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-betweentwocastles .btc-row.is-pick { background: rgba(29, 79, 156, 0.08); }
+body.theme-betweentwocastles .btc-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+}
+body.theme-betweentwocastles .btc-ico svg { width: 16px; height: 16px; }
+body.theme-betweentwocastles .btc-lab { font-size: 16px; font-weight: 600; }
+body.theme-betweentwocastles .btc-val {
+  min-width: 28px;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+body.theme-betweentwocastles .btc-entry {
+  display: grid;
+  grid-template-columns: 52px 52px 52px minmax(0, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+body.theme-betweentwocastles .btc-step {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--btc-line);
+  border-radius: 12px;
+  background: #f3ead6;
+  color: var(--btc-ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocastles .btc-step:disabled { opacity: 0.4; }
+body.theme-betweentwocastles .btc-direct {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+body.theme-betweentwocastles .btc-direct-lab {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--btc-muted);
+}
+body.theme-betweentwocastles .btc-direct input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--btc-line);
+  border-radius: 12px;
+  background: #fffdf8;
+  color: var(--btc-ink);
+  font-size: 16px;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+body.theme-betweentwocastles .btc-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-betweentwocastles .btc-total strong {
+  font-size: 24px;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-betweentwocastles .btc-standings-h {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--btc-muted);
+}
+body.theme-betweentwocastles .btc-standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-betweentwocastles .btc-standing {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+}
+body.theme-betweentwocastles .btc-place { color: var(--btc-muted); font-weight: 700; }
+body.theme-betweentwocastles .btc-who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.theme-betweentwocastles .btc-pair { color: var(--btc-muted); font-variant-numeric: tabular-nums; }
+body.theme-betweentwocastles .btc-low { font-size: 18px; font-variant-numeric: tabular-nums; }
+body.theme-betweentwocastles .btc-actions {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+body.theme-betweentwocastles .btc-undo,
+body.theme-betweentwocastles .btc-save {
+  min-height: 48px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-betweentwocastles .btc-undo {
+  border: 1px solid var(--btc-line);
+  background: #fbf6ea;
+  color: var(--btc-ink);
+}
+body.theme-betweentwocastles .btc-undo:disabled { opacity: 0.42; }
+body.theme-betweentwocastles .btc-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  background: var(--btc-royal);
+  color: #ffffff;
+}
+body.theme-betweentwocastles .btc-coin { display: inline-flex; width: 22px; height: 22px; }
+body.theme-betweentwocastles .btc-coin svg { width: 22px; height: 22px; }
+body.theme-betweentwocastles .btc-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-betweentwocastles .btc-msg[hidden] { display: none; }
+body.theme-betweentwocastles #btc-shell.is-players .btc-card { display: none; }
+body.theme-betweentwocastles #btc-shell.is-players .btc-tabs { display: none; }
+
+body.theme-betweentwocastles #v262-ctl {
+  --v262-surf: #fbf6ea;
+  --v262-fg: #2c2418;
+  --v262-frame: #e0d2b4;
+  --v262-acc: #1d4f9c;
+  --v262-acc-ink: #ffffff;
+  --v262-acc-frame: #163e7c;
+  --v262-danger: #8f241c;
+}
+body.theme-betweentwocastles .bottom-nav {
+  --tt-nav-bg: #efe4cc;
+  --tt-nav-fg: #2c2418;
+  --tt-nav-line: rgba(44, 36, 24, 0.14);
+  --tt-nav-dot: #1d4f9c;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-betweentwocastles .tt-dlg-card { --tt-dlg-acc: #1d4f9c; --tt-dlg-acc-ink: #ffffff; }
+body.theme-betweentwocastles {
+  --ls-surf: #fbf6ea;
+  --ls-ink: #2c2418;
+  --ls-muted: #6a5840;
+  --ls-line: rgba(44, 36, 24, 0.18);
+  --ls-field: #f3ead6;
+  --ls-acc: #1d4f9c;
+  --ls-acc-ink: #ffffff;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-betweentwocastles #btc-shell button:focus-visible,
+body.theme-betweentwocastles #btc-shell input:focus-visible {
+  outline: 2px solid var(--btc-royal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-betweentwocastles .btc-hero { min-height: calc(96px + var(--tt-sat, 0px)); }
+  body.theme-betweentwocastles .btc-brand { margin-top: 40px; font-size: 28px; }
+  body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 14px; }
+  body.theme-betweentwocastles .btc-card { padding: 8px 10px 6px; }
+  body.theme-betweentwocastles .btc-standings { padding: 6px 10px; }
+  body.theme-betweentwocastles .btc-standings-h { margin-bottom: 2px; }
+  body.theme-betweentwocastles .btc-standings-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+  }
+  body.theme-betweentwocastles .btc-standing {
+    grid-template-columns: 16px minmax(0, 1fr) auto;
+    min-height: 22px;
+    font-size: 14px;
+  }
+  body.theme-betweentwocastles .btc-pair { display: none; }
+  body.theme-betweentwocastles .btc-low { font-size: 15px; }
+  body.theme-betweentwocastles .btc-actions { margin-top: 6px; }
+  body.theme-betweentwocastles .btc-rows { min-height: 0; }
+  body.theme-betweentwocastles .btc-entry { margin-top: 6px; }
+  body.theme-betweentwocastles .btc-total { min-height: 28px; margin-top: 2px; }
+  body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
+  body.theme-betweentwocastles .btc-castle-score { font-size: 26px; }
+  body.theme-betweentwocastles .btc-row { min-height: 36px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-betweentwocastles .btc-hero {
+    min-height: calc(156px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-betweentwocastles .btc-brand { font-size: 42px; margin-top: 58px; }
+  body.theme-betweentwocastles .btc-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    gap: 16px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 8px;
+    align-items: stretch;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+  body.theme-betweentwocastles .btc-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    height: 100%;
+    overflow: hidden;
+  }
+  body.theme-betweentwocastles .btc-card {
+    flex: 1 1 auto;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+  body.theme-betweentwocastles .btc-rows {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    contain: paint;
+  }
+  body.theme-betweentwocastles .btc-entry,
+  body.theme-betweentwocastles .btc-total {
+    position: relative;
+    z-index: 2;
+    background: var(--btc-card);
+  }
+  body.theme-betweentwocastles .btc-hero {
+    min-height: calc(168px + var(--tt-sat, 0px));
+  }
+  body.theme-betweentwocastles .btc-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  body.theme-betweentwocastles .btc-actions { margin-top: 0; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-betweentwocastles .btc-hero {
+    min-height: calc(148px + var(--tt-sat, 0px));
+  }
+  body.theme-betweentwocastles .btc-panorama { background-position: center, center 38%, center 38%; }
+  body.theme-betweentwocastles .btc-row { min-height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-betweentwocastles .btc-step,
+  body.theme-betweentwocastles .btc-save,
+  body.theme-betweentwocastles .btc-undo { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -18342,6 +18943,35 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 }
 
 
+#setup-screen.setup-theme-betweentwocastles {
+  --st-bg: #efe4cc;
+  --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f6efe0;
+  background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
+  --st-card: #fbf6ea;
+  --st-card-border: rgba(44, 36, 24, 0.18);
+  --st-surface: #f3ead6;
+  --st-surface-border: rgba(44, 36, 24, 0.14);
+  --st-text: #2c2418;
+  --st-muted: #6a5840;
+  --st-accent: #1d4f9c;
+  --st-accent-soft: rgba(29, 79, 156, 0.12);
+  --st-accent-border: rgba(29, 79, 156, 0.4);
+  --st-cta-bg: #1d4f9c;
+  --st-cta-text: #ffffff;
+  --st-cta-shadow: 0 4px 0 #163e7c;
+  --st-sticky-bg: #f6efe0;
+  --st-input-bg: #fffdf8;
+  --st-input-text: #2c2418;
+  --st-input-placeholder: #6a5840;
+  --st-chip-bg: #fffdf8;
+  --st-chip-text: #2c2418;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+
 #setup-screen.setup-theme-yahtzee {
   --st-bg: #fff6e8;
   --st-bg-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
@@ -19793,6 +20423,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -20070,6 +20701,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
 #setup-screen.setup-theme-wingspan { --st-sticky-bg: rgb(250, 248, 243); }
 #setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
 #setup-screen.setup-theme-liarsdice { --st-sticky-bg: #f7efe1; }
+#setup-screen.setup-theme-betweentwocastles { --st-sticky-bg: #f6efe0; }
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) {
+  background-color: #f6efe0 !important;
+  background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
+  --st-sticky-bg: #f6efe0;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .app-brand-mark {
+  color: #2c2418 !important;
+}
+#game-grid .game-card[data-game="betweentwocastles"] .game-art {
+  object-fit: cover;
+  object-position: center 28%;
+  background: #7eb4d8;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) {
   background-color: #f7efe1 !important;
   background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%) !important;
@@ -20237,6 +20887,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card .game-art { object-fit: contain; background: #0c0d10; }
   #game-grid .game-card[data-game="yahtzee"] .game-art { object-fit: cover; object-position: center top; background: transparent; }
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
+  #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
@@ -22236,7 +22887,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v74-yahtzee-roll-tracker-2026-12-23 -->
+<!-- Build: v75-between-two-castles-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -22360,7 +23011,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v74-yahtzee-roll-tracker-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v75-between-two-castles-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -24464,6 +25115,68 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   <p class="liars-dice-msg" id="ld-msg" hidden></p>
 </div>
 
+    <!-- Between Two Castles Sunlit Bavarian Alps: only visible with body.theme-betweentwocastles -->
+<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles score tracker">
+  <header class="btc-hero">
+    <div class="btc-panorama" aria-hidden="true"></div>
+    <h1 class="btc-brand">TallyIt</h1>
+    <p class="btc-game-name">
+      <span class="btc-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l3-2 3 2v10"/><path d="M14 20V8l3-2 3 2v12"/><path d="M3 20h18"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
+      Between Two Castles
+    </p>
+  </header>
+  <div class="btc-body">
+    <div class="btc-main">
+      <div class="btc-modes" role="tablist" aria-label="Castles or Players">
+        <button type="button" class="btc-mode is-pick" id="btc-mode-castles" role="tab" aria-selected="true">Castles</button>
+        <button type="button" class="btc-mode" id="btc-mode-players" role="tab" aria-selected="false">Players</button>
+      </div>
+      <div class="btc-tabs" id="btc-castle-tabs" role="tablist" aria-label="Castles"></div>
+      <section class="btc-card" id="btc-card" aria-labelledby="btc-castle-title">
+        <div class="btc-card-head">
+          <div>
+            <h2 class="btc-castle-title" id="btc-castle-title">Castle 1</h2>
+            <p class="btc-builders" id="btc-builders"></p>
+          </div>
+          <strong class="btc-castle-score" id="btc-castle-score">0</strong>
+        </div>
+        <div class="btc-rows" id="btc-rows"></div>
+        <div class="btc-entry" id="btc-entry">
+          <button type="button" class="btc-step" id="btc-minus" aria-label="Subtract 1">-1</button>
+          <button type="button" class="btc-step" id="btc-plus" aria-label="Add 1">+1</button>
+          <button type="button" class="btc-step" id="btc-plus5" aria-label="Add 5">+5</button>
+          <label class="btc-direct">
+            <span class="btc-direct-lab" id="btc-direct-lab">Food</span>
+            <input id="btc-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct score entry">
+          </label>
+        </div>
+        <div class="btc-total">
+          <span>Castle Total</span>
+          <strong id="btc-castle-total">0</strong>
+        </div>
+      </section>
+    </div>
+    <aside class="btc-side">
+      <section class="btc-standings" aria-labelledby="btc-standings-h">
+        <h2 class="btc-standings-h" id="btc-standings-h">Players · Lower Castle</h2>
+        <ol class="btc-standings-list" id="btc-standings"></ol>
+      </section>
+      <div class="btc-actions">
+        <button type="button" class="btc-undo" id="btc-undo">Undo</button>
+        <button type="button" class="btc-save" id="btc-save">
+          <span>Save Game</span>
+          <span class="btc-coin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#fff3c4" stroke-width="1.2"/></svg>
+          </span>
+        </button>
+      </div>
+    </aside>
+  </div>
+  <p class="btc-msg" id="btc-msg" hidden></p>
+</div>
+
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -25908,6 +26621,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     azul:        { id: 'azul',        name: 'Azul',         low: false },
     yahtzee:     { id: 'yahtzee',     name: 'Yahtzee',      low: false },
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
+    betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -40927,6 +41641,679 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Between Two Castles scoring (window.BetweenTwoCastlesLogic) + UI (window.BetweenTwoCastlesUI) -->
+<script id="betweentwocastles-logic">
+/* ==========================================================================
+   TallyIt — Between Two Castles: Essential Edition
+   (window.BetweenTwoCastlesLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Each player scores the LOWER of their two castles.
+   Highest lower-castle wins; ties break on the higher castle, then share.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'betweentwocastles';
+  const MIN_PLAYERS = 2;
+  const MAX_PLAYERS = 8;
+  const DEFAULT_PLAYERS = 4;
+  const MAX_ROW = 99;
+
+  const ROWS = [
+    { key: 'food', label: 'Food', secrets: false },
+    { key: 'living', label: 'Living', secrets: false },
+    { key: 'utility', label: 'Utility', secrets: false },
+    { key: 'outdoor', label: 'Outdoor', secrets: false },
+    { key: 'activity', label: 'Activity', secrets: true },
+    { key: 'corridor', label: 'Corridor', secrets: false },
+    { key: 'downstairs', label: 'Downstairs', secrets: false },
+    { key: 'sleeping', label: 'Sleeping', secrets: false },
+    { key: 'ballrooms', label: 'Ballrooms', secrets: true },
+    { key: 'towers', label: 'Towers', secrets: false },
+    { key: 'fountains', label: 'Fountains', secrets: false },
+    { key: 'grandFoyers', label: 'Grand Foyers', secrets: true },
+    { key: 'bonusCards', label: 'Bonus Cards', secrets: false },
+    { key: 'royalAttendants', label: 'Royal Attendants', secrets: false },
+    { key: 'throneRoom', label: 'Throne Room', secrets: false }
+  ];
+  const ALL_KEYS = ROWS.map((r) => r.key);
+  const SECRET_KEYS = ROWS.filter((r) => r.secrets).map((r) => r.key);
+  const ROW_BY_KEY = {};
+  ROWS.forEach((r) => { ROW_BY_KEY[r.key] = r; });
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampScore(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_ROW, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function includeSecretsOf(opts, houseRules) {
+    if (opts && typeof opts.includeSecrets === 'boolean') return opts.includeSecrets;
+    if (houseRules && typeof houseRules.includeSecrets === 'boolean') return houseRules.includeSecrets;
+    return true;
+  }
+
+  function activeRows(state) {
+    const secrets = !state || state.includeSecrets !== false;
+    return ROWS.filter((r) => secrets || !r.secrets);
+  }
+  function activeKeys(state) {
+    return activeRows(state).map((r) => r.key);
+  }
+
+  function emptyScores() {
+    const scores = {};
+    ALL_KEYS.forEach((k) => { scores[k] = 0; });
+    return scores;
+  }
+
+  function castleTotal(state, castle) {
+    if (!castle) return 0;
+    const keys = activeKeys(state);
+    return keys.reduce((s, k) => s + clampScore(castle.scores && castle.scores[k]), 0);
+  }
+
+  function playerCastles(state, playerIndex) {
+    const n = state && state.players ? state.players.length : 0;
+    if (!n || playerIndex < 0 || playerIndex >= n) return { left: -1, right: -1 };
+    if (state.twoPlayer) {
+      return { left: playerIndex * 2, right: playerIndex * 2 + 1 };
+    }
+    return { left: (playerIndex - 1 + n) % n, right: playerIndex };
+  }
+
+  function playerSummary(state, playerIndex) {
+    const pair = playerCastles(state, playerIndex);
+    const leftTotal = castleTotal(state, state.castles[pair.left]);
+    const rightTotal = castleTotal(state, state.castles[pair.right]);
+    const lowerCastle = Math.min(leftTotal, rightTotal);
+    const higherCastle = Math.max(leftTotal, rightTotal);
+    return {
+      leftIndex: pair.left,
+      rightIndex: pair.right,
+      leftCastleTotal: leftTotal,
+      rightCastleTotal: rightTotal,
+      lowerCastle: lowerCastle,
+      higherCastle: higherCastle,
+      score: lowerCastle
+    };
+  }
+
+  function comparePlayers(a, b) {
+    if (b.lowerCastle !== a.lowerCastle) return b.lowerCastle - a.lowerCastle;
+    if (b.higherCastle !== a.higherCastle) return b.higherCastle - a.higherCastle;
+    return a.index - b.index;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => {
+      const summary = playerSummary(state, i);
+      return {
+        index: i,
+        name: p.name,
+        score: summary.score,
+        lowerCastle: summary.lowerCastle,
+        higherCastle: summary.higherCastle,
+        leftCastleTotal: summary.leftCastleTotal,
+        rightCastleTotal: summary.rightCastleTotal,
+        leftIndex: summary.leftIndex,
+        rightIndex: summary.rightIndex,
+        userId: p.userId || null
+      };
+    });
+    rows.sort(comparePlayers);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        if (r.lowerCastle !== prev.lowerCastle || r.higherCastle !== prev.higherCastle) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function refreshScores(state) {
+    state.castles.forEach((c) => { c.total = castleTotal(state, c); });
+    state.players.forEach((p, i) => {
+      const summary = playerSummary(state, i);
+      p.score = summary.score;
+      p.lowerCastle = summary.lowerCastle;
+      p.higherCastle = summary.higherCastle;
+      p.leftCastleTotal = summary.leftCastleTotal;
+      p.rightCastleTotal = summary.rightCastleTotal;
+    });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    state.winnerNames = names;
+    return state;
+  }
+
+  function castleLabel(state, index) {
+    const c = state && state.castles && state.castles[index];
+    if (!c) return 'Castle';
+    if (state.twoPlayer) return c.label;
+    return 'Castle ' + (index + 1);
+  }
+
+  function castleBuilders(state, index) {
+    const c = state && state.castles && state.castles[index];
+    if (!c || !state.players) return '';
+    const names = (c.playerIndexes || []).map((i) => state.players[i] && state.players[i].name).filter(Boolean);
+    return names.join(' & ');
+  }
+
+  function makeCastles(players, twoPlayer) {
+    if (twoPlayer) {
+      return [
+        { id: 'p1a', label: players[0].name + ' Castle A', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p1b', label: players[0].name + ' Castle B', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p2a', label: players[1].name + ' Castle A', playerIndexes: [1], scores: emptyScores(), total: 0 },
+        { id: 'p2b', label: players[1].name + ' Castle B', playerIndexes: [1], scores: emptyScores(), total: 0 }
+      ];
+    }
+    const n = players.length;
+    const castles = [];
+    for (let i = 0; i < n; i++) {
+      const next = (i + 1) % n;
+      castles.push({
+        id: 'c' + (i + 1),
+        label: 'Castle ' + (i + 1),
+        playerIndexes: [i, next],
+        scores: emptyScores(),
+        total: 0
+      });
+    }
+    return castles;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Between Two Castles needs 2 to 8 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const twoPlayer = src.length === 2;
+    const includeSecrets = includeSecretsOf(opts, opts.houseRules);
+    const builtPlayers = src.map((p, i) => {
+      const row = { name: names[i], score: 0, lowerCastle: 0, higherCastle: 0 };
+      if (p && typeof p === 'object') {
+        if (p.userId) row.userId = p.userId;
+        if (p.isSelf) row.isSelf = true;
+      }
+      return row;
+    });
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || (twoPlayer ? '2-Player Castles' : 'Essential Edition'),
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      winnerNames: [],
+      houseRules: { includeSecrets: includeSecrets },
+      includeSecrets: includeSecrets,
+      twoPlayer: twoPlayer,
+      selectedCastle: 0,
+      selectedRow: 'food',
+      view: 'castles',
+      players: builtPlayers,
+      castles: makeCastles(builtPlayers, twoPlayer),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalizeScores(src) {
+    const scores = emptyScores();
+    const raw = src && typeof src === 'object' ? src : {};
+    ALL_KEYS.forEach((k) => { scores[k] = clampScore(raw[k]); });
+    return scores;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2', 'Player 3', 'Player 4']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4'], {
+      id: raw.id,
+      startTime: raw.startTime,
+      version: raw.version,
+      includeSecrets: includeSecretsOf(raw, raw.houseRules),
+      houseRules: raw.houseRules
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    const srcCastles = Array.isArray(raw.castles) ? raw.castles : [];
+    state.castles.forEach((c, i) => {
+      const src = srcCastles[i] || {};
+      c.scores = normalizeScores(src.scores || src);
+    });
+    if (Number.isInteger(raw.selectedCastle) && raw.selectedCastle >= 0 && raw.selectedCastle < state.castles.length) {
+      state.selectedCastle = raw.selectedCastle;
+    }
+    if (raw.selectedRow && ROW_BY_KEY[raw.selectedRow]) state.selectedRow = raw.selectedRow;
+    if (raw.view === 'players' || raw.view === 'castles') state.view = raw.view;
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, castleIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      castleIndex: castleIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function castleIndexOf(state, castleIndex) {
+    const idx = Number(castleIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.castles.length) return -1;
+    return idx;
+  }
+
+  function rowKeyOf(state, key) {
+    if (!ROW_BY_KEY[key]) return null;
+    if (state.includeSecrets === false && ROW_BY_KEY[key].secrets) return null;
+    return key;
+  }
+
+  function setScore(state, castleIndex, key, value) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const idx = castleIndexOf(state, castleIndex);
+    if (idx < 0) return fail(state, 'Unknown castle');
+    const row = rowKeyOf(state, key);
+    if (!row) return fail(state, 'Unknown score row');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > MAX_ROW) return fail(state, 'Score must be 0 to ' + MAX_ROW);
+    const next = pushUndo(state);
+    next.castles[idx].scores[row] = n;
+    next.selectedCastle = idx;
+    next.selectedRow = row;
+    logAction(next, idx, 'score', { key: row, value: n, castle: next.castles[idx].label });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function bumpScore(state, castleIndex, key, delta) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const idx = castleIndexOf(state, castleIndex);
+    if (idx < 0) return fail(state, 'Unknown castle');
+    const row = rowKeyOf(state, key);
+    if (!row) return fail(state, 'Unknown score row');
+    const cur = clampScore(state.castles[idx].scores[row]);
+    const nextVal = Math.max(0, Math.min(MAX_ROW, cur + int(delta)));
+    if (nextVal === cur) return fail(state, nextVal === 0 ? 'Score is already 0' : 'Score is already ' + MAX_ROW);
+    return setScore(state, idx, row, nextVal);
+  }
+
+  function selectCastle(state, castleIndex) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const idx = castleIndexOf(state, castleIndex);
+    if (idx < 0) return fail(state, 'Unknown castle');
+    const next = clone(state);
+    next.selectedCastle = idx;
+    return ok(next);
+  }
+
+  function selectRow(state, key) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const row = rowKeyOf(state, key);
+    if (!row) return fail(state, 'Unknown score row');
+    const next = clone(state);
+    next.selectedRow = row;
+    return ok(next);
+  }
+
+  function setView(state, view) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    if (view !== 'castles' && view !== 'players') return fail(state, 'Unknown view');
+    const next = clone(state);
+    next.view = view;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const stack = state.undoStack.slice();
+    const prev = stack.pop();
+    const next = clone(prev);
+    next.undoStack = stack;
+    return ok(refreshScores(next));
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Between Two Castles game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const keys = activeKeys(state);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || (state.twoPlayer ? '2-Player Castles' : 'Essential Edition'),
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      twoPlayer: !!state.twoPlayer,
+      includeSecrets: state.includeSecrets !== false,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const summary = playerSummary(state, i);
+        const out = {
+          name: p.name,
+          score: summary.score,
+          lowerCastle: summary.lowerCastle,
+          higherCastle: summary.higherCastle,
+          leftCastleTotal: summary.leftCastleTotal,
+          rightCastleTotal: summary.rightCastleTotal,
+          leftIndex: summary.leftIndex,
+          rightIndex: summary.rightIndex,
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner)
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      castles: state.castles.map((c, i) => ({
+        id: c.id,
+        label: castleLabel(state, i),
+        builders: castleBuilders(state, i),
+        playerIndexes: (c.playerIndexes || []).slice(),
+        scores: clone(c.scores || emptyScores()),
+        total: castleTotal(state, c)
+      })),
+      rounds: clone(state.rounds || []),
+      houseRules: { includeSecrets: state.includeSecrets !== false },
+      meta: {
+        game_key: GAME_KEY,
+        betweentwocastles: {
+          twoPlayer: !!state.twoPlayer,
+          includeSecrets: state.includeSecrets !== false,
+          rows: keys,
+          castleCount: state.castles.length
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      includeSecrets: rec && rec.includeSecrets !== false && !(rec && rec.houseRules && rec.houseRules.includeSecrets === false),
+      houseRules: rec && rec.houseRules
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      players: names,
+      castles: rec && rec.castles,
+      includeSecrets: rec && rec.includeSecrets,
+      houseRules: rec && rec.houseRules
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_PLAYERS, MAX_ROW,
+    ROWS, ALL_KEYS, SECRET_KEYS,
+    createGame, init: createGame, normalize, activeRows, activeKeys,
+    castleTotal, playerCastles, playerSummary, castleLabel, castleBuilders,
+    setScore, bumpScore, selectCastle, selectRow, setView,
+    canUndo, undo, standings, finish, recordToState
+  };
+  global.BetweenTwoCastlesLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="betweentwocastles-ui">
+/* Between Two Castles UI (window.BetweenTwoCastlesUI). Reads window.BetweenTwoCastlesLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+
+  function api() { return global.BetweenTwoCastlesLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'betweentwocastles' ? (g.btc || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That castle score is not legal.');
+      return false;
+    }
+    if (global.BetweenTwoCastlesEngineSync) global.BetweenTwoCastlesEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('btc-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var ICONS = {
+    food: { bg: '#f0c14a', fg: '#7a4b00', d: '<circle cx="12" cy="13.2" r="5.2"/><path d="M12 8.2c.4-1.8 1.8-3 3.4-3.2"/><path d="M10.2 8.6c-.8-1.4-.4-2.8.6-3.6"/>' },
+    living: { bg: '#d94b8c', fg: '#fff', d: '<path d="M5 13.5h14v5.2H5z"/><path d="M6.2 13.5V10a2 2 0 0 1 2-2h7.6a2 2 0 0 1 2 2v3.5"/><path d="M5 18.7v1.4M19 18.7v1.4"/>' },
+    utility: { bg: '#e07a2f', fg: '#fff', d: '<path d="M12 4.8c2.4 2.6 4.4 4.6 4.4 7.4A4.4 4.4 0 0 1 12 16.6 4.4 4.4 0 0 1 7.6 12.2c0-2.8 2-4.8 4.4-7.4z"/><path d="M12 16.6v2.6"/>' },
+    outdoor: { bg: '#3f9a4a', fg: '#fff', d: '<path d="M12 19.2V11"/><path d="M12 12.4c-3.4 0-5.4-2.2-5.4-4.4C9.2 8 12 9.4 12 12.4z"/><path d="M12 11.2c3.2 0 5.2-2 5.2-4.2C14.6 7 12 8.4 12 11.2z"/>' },
+    activity: { bg: '#7cb342', fg: '#fff', d: '<circle cx="9" cy="16.4" r="2.1"/><circle cx="16.2" cy="14.8" r="2.1"/><path d="M11.1 16.4V7.2l7.2-1.6v9.2"/>' },
+    corridor: { bg: '#8a9099', fg: '#fff', d: '<path d="M6 18.5h4v-3h4v-3h4v-3h-3"/><path d="M6 18.5V8.5"/>' },
+    downstairs: { bg: '#3d6cb3', fg: '#fff', d: '<path d="M18 5.5h-4v3h-4v3H6v3h3"/><path d="M18 5.5v10"/>' },
+    sleeping: { bg: '#4a6fd4', fg: '#fff', d: '<path d="M14.8 6.2A6.4 6.4 0 1 0 18 16.4 5.2 5.2 0 0 1 14.8 6.2z"/>' },
+    ballrooms: { bg: '#d4a017', fg: '#fff', d: '<path d="M5 16.8h14"/><path d="M7 16.8V11l5-4.4 5 4.4v5.8"/><path d="M10 16.8v-3.2h4v3.2"/>' },
+    towers: { bg: '#6b7280', fg: '#fff', d: '<path d="M8 19.2V9.2l4-3.4 4 3.4v10"/><path d="M8 12.2h8"/><path d="M10.4 19.2v-3.4h3.2v3.4"/>' },
+    fountains: { bg: '#2aa3a0', fg: '#fff', d: '<path d="M12 5.4c1.8 2.2 3 3.6 3 5.2A3 3 0 0 1 12 13.6 3 3 0 0 1 9 10.6c0-1.6 1.2-3 3-5.2z"/><path d="M6.4 16.8c1.6-1.4 3.4-2 5.6-2s4 .6 5.6 2"/><path d="M5.4 19.2h13.2"/>' },
+    grandFoyers: { bg: '#e06aa0', fg: '#fff', d: '<path d="M5.4 19.2V10.4L12 5.6l6.6 4.8v8.8"/><path d="M9.2 19.2v-5.2h5.6v5.2"/>' },
+    bonusCards: { bg: '#8b5a2b', fg: '#fff', d: '<rect x="6.2" y="6.4" width="8.4" height="11.2" rx="1.2"/><rect x="9.4" y="5.2" width="8.4" height="11.2" rx="1.2"/>' },
+    royalAttendants: { bg: '#7a4a28', fg: '#fff', d: '<circle cx="12" cy="8.2" r="2.4"/><path d="M7.4 18.6c.6-3.2 2.4-4.8 4.6-4.8s4 1.6 4.6 4.8"/>' },
+    throneRoom: { bg: '#c9a227', fg: '#fff', d: '<path d="M7 18.8V11l5-4.6 5 4.6v7.8"/><path d="M9.4 18.8v-4h5.2v4"/><path d="M8.2 11h7.6"/>' }
+  };
+
+  function iconSvg(key) {
+    var ic = ICONS[key] || ICONS.food;
+    return '<span class="btc-ico" style="background:' + ic.bg + ';color:' + ic.fg + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + ic.d + '</svg></span>';
+  }
+
+  function selectedCastle(s) {
+    var i = s && typeof s.selectedCastle === 'number' ? s.selectedCastle : 0;
+    if (!s || !s.castles || i < 0 || i >= s.castles.length) return 0;
+    return i;
+  }
+  function selectedRow(s, A) {
+    var keys = A.activeKeys(s);
+    if (s && s.selectedRow && keys.indexOf(s.selectedRow) >= 0) return s.selectedRow;
+    return keys[0];
+  }
+
+  function renderTabs(s, A) {
+    var box = $('btc-castle-tabs'); if (!box) return;
+    box.textContent = '';
+    var pick = selectedCastle(s);
+    s.castles.forEach(function (c, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btc-tab' + (pick === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', pick === i ? 'true' : 'false');
+      btn.textContent = A.castleLabel(s, i);
+      btn.addEventListener('click', function () {
+        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+        apply(A2.selectCastle(cur, i));
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function renderRows(s, A) {
+    var host = $('btc-rows'); if (!host) return;
+    host.textContent = '';
+    var idx = selectedCastle(s);
+    var castle = s.castles[idx];
+    var rowKey = selectedRow(s, A);
+    A.activeRows(s).forEach(function (row) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
+      btn.dataset.key = row.key;
+      btn.innerHTML = iconSvg(row.key);
+      var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
+      var val = doc.createElement('span'); val.className = 'btc-val';
+      val.textContent = String((castle.scores && castle.scores[row.key]) || 0);
+      btn.appendChild(lab);
+      btn.appendChild(val);
+      btn.addEventListener('click', function () {
+        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+        apply(A2.selectRow(cur, row.key));
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderStandings(s, A) {
+    var box = $('btc-standings'); if (!box) return;
+    box.textContent = '';
+    A.standings(s).forEach(function (r) {
+      var li = doc.createElement('li');
+      li.className = 'btc-standing' + (r.isWinner && r.score > 0 ? ' is-lead' : '');
+      li.innerHTML = '<span class="btc-place">' + r.place + '</span>' +
+        '<span class="btc-who">' + r.name + '</span>' +
+        '<span class="btc-pair">' + r.lowerCastle + ' / ' + r.higherCastle + '</span>' +
+        '<strong class="btc-low">' + r.lowerCastle + '</strong>';
+      box.appendChild(li);
+    });
+  }
+
+  function renderEntry(s, A) {
+    var idx = selectedCastle(s);
+    var key = selectedRow(s, A);
+    var row = A.ROWS.filter(function (r) { return r.key === key; })[0];
+    var val = (s.castles[idx].scores && s.castles[idx].scores[key]) || 0;
+    var lab = $('btc-direct-lab'); if (lab) lab.textContent = row ? row.label : 'Score';
+    var input = $('btc-direct');
+    if (input && doc.activeElement !== input) input.value = String(val);
+    var minus = $('btc-minus'); if (minus) minus.disabled = val <= 0;
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    var castlesBtn = $('btc-mode-castles');
+    var playersBtn = $('btc-mode-players');
+    if (castlesBtn) castlesBtn.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.setView(s, 'castles'));
+    });
+    if (playersBtn) playersBtn.addEventListener('click', function () {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.setView(s, 'players'));
+    });
+    function bump(delta) {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.bumpScore(s, selectedCastle(s), selectedRow(s, A), delta));
+    }
+    var minus = $('btc-minus'); if (minus) minus.addEventListener('click', function () { bump(-1); });
+    var plus = $('btc-plus'); if (plus) plus.addEventListener('click', function () { bump(1); });
+    var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
+    var input = $('btc-direct');
+    if (input) {
+      input.addEventListener('change', function () {
+        var A = api(); var s = state(); if (!A || !s) return;
+        apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
+      });
+    }
+    var undo = $('btc-undo');
+    if (undo) undo.addEventListener('click', function () {
+      if (global.TallyDockUndo && typeof global.TallyDockUndo.undo === 'function') global.TallyDockUndo.undo('betweentwocastles');
+    });
+    var save = $('btc-save');
+    if (save) save.addEventListener('click', function () {
+      if (global.TallyItV262 && typeof global.TallyItV262.log === 'function') global.TallyItV262.log();
+      else {
+        var logBtn = $('v262-log');
+        if (logBtn) logBtn.click();
+      }
+    });
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players || !s.castles) return;
+    bindOnce();
+    showMsg('');
+    var view = s.view === 'players' ? 'players' : 'castles';
+    var shell = $('btc-shell');
+    if (shell) shell.classList.toggle('is-players', view === 'players');
+    var cBtn = $('btc-mode-castles');
+    var pBtn = $('btc-mode-players');
+    if (cBtn) { cBtn.classList.toggle('is-pick', view === 'castles'); cBtn.setAttribute('aria-selected', view === 'castles' ? 'true' : 'false'); }
+    if (pBtn) { pBtn.classList.toggle('is-pick', view === 'players'); pBtn.setAttribute('aria-selected', view === 'players' ? 'true' : 'false'); }
+    renderTabs(s, A);
+    var idx = selectedCastle(s);
+    var title = $('btc-castle-title'); if (title) title.textContent = A.castleLabel(s, idx);
+    var builders = $('btc-builders'); if (builders) builders.textContent = A.castleBuilders(s, idx);
+    var total = A.castleTotal(s, s.castles[idx]);
+    var score = $('btc-castle-score'); if (score) score.textContent = String(total);
+    var tot = $('btc-castle-total'); if (tot) tot.textContent = String(total);
+    renderRows(s, A);
+    renderEntry(s, A);
+    renderStandings(s, A);
+    var undo = $('btc-undo');
+    if (undo) undo.disabled = !A.canUndo(s);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 2 || list.length > 8) return { ok: false, error: 'Between Two Castles needs 2 to 8 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.BetweenTwoCastlesUI = { render: render };
+  global.BetweenTwoCastlesSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -43061,6 +44448,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul:        'Azul',
     yahtzee:     'Yahtzee',
     liarsdice:   "Liar's Dice",
+    betweentwocastles: 'Between Two Castles',
     other:       'Custom'
   };
 
@@ -44054,6 +45442,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Classic Yahtzee'], target: () => null, detailedLabel: 'Scorecard' },
     { id: 'liarsdice', name: "Liar's Dice", img: 'assets/games/liars-dice.jpg', art: 'assets/games/liars-dice.jpg', icon: 'LD', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['5 Dice', '3 Dice', '4 Dice', '6 Dice'], target: () => null, detailedLabel: 'Dice' },
+    { id: 'betweentwocastles', name: 'Between Two Castles', img: 'assets/games/betweentwocastles.jpg', art: 'assets/games/betweentwocastles.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -44116,6 +45506,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isYz = () => !!(currentGame && currentGame.type === 'yahtzee' && YZL());
   const LDL = () => global.LiarsDiceLogic || null;
   const isLd = () => !!(currentGame && currentGame.type === 'liarsdice' && LDL());
+  const BTCL = () => global.BetweenTwoCastlesLogic || null;
+  const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -44355,7 +45747,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocastles'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -44411,6 +45803,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-yahtzee', yzon);
     const ldon = currentView === 'active' && isLd();
     document.body.classList.toggle('theme-liars-dice', ldon);
+    const btcon = currentView === 'active' && isBtc();
+    document.body.classList.toggle('theme-betweentwocastles', btcon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -44421,7 +45815,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : btcon ? '#efe4cc' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -44597,7 +45991,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -44834,6 +46228,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.LiarsDiceSetup && global.LiarsDiceSetup.pending ? global.LiarsDiceSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || "Liar's Dice needs 2 to 8 players."); return null; }
     }
+    if (selectedGame === 'betweentwocastles') {
+      const pick = global.BetweenTwoCastlesSetup && global.BetweenTwoCastlesSetup.pending ? global.BetweenTwoCastlesSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Castles needs 2 to 8 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -44903,6 +46301,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'azul') azStartGame();
     if (g.id === 'yahtzee') yzStartGame();
     if (g.id === 'liarsdice') ldStartGame();
+    if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -45127,6 +46526,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const best = Math.max(...scores);
       return (game.players || []).filter((p) => (Number(p.dice != null ? p.dice : p.score) || 0) === best).map((p) => p.name).join(', ');
     }
+    if (game.type === 'betweentwocastles') {
+      const rows = (game.players || []).map((p, i) => ({
+        i: i,
+        name: p.name,
+        lower: Number(p.lowerCastle != null ? p.lowerCastle : p.score) || 0,
+        higher: Number(p.higherCastle) || 0
+      }));
+      if (!rows.length) return '';
+      const bestLow = Math.max(...rows.map((r) => r.lower));
+      const top = rows.filter((r) => r.lower === bestLow);
+      const bestHigh = Math.max(...top.map((r) => r.higher));
+      return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -45183,6 +46595,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isAz()) azPrepareFinish(finished);
       if (isYz()) yzPrepareFinish(finished);
       if (isLd()) ldPrepareFinish(finished);
+      if (isBtc()) btcPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -45229,7 +46642,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isBtc()) renderBetweenTwoCastles(); else renderGeneric();
     dockNotify();
   }
 
@@ -48021,6 +49434,70 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     if (global.YahtzeeUI) global.YahtzeeUI.render();
   }
+  global.BetweenTwoCastlesEngineSync = btcApply;
+  function btcApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.btc = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        lowerCastle: p.lowerCastle,
+        higherCastle: p.higherCastle,
+        leftCastleTotal: p.leftCastleTotal,
+        rightCastleTotal: p.rightCastleTotal
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function btcStartGame() {
+    const L = BTCL(); if (!L || !currentGame) return;
+    const pick = global.BetweenTwoCastlesSetup && global.BetweenTwoCastlesSetup.pending ? global.BetweenTwoCastlesSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const hr = currentGame.houseRules || {};
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Essential Edition',
+      includeSecrets: hr.includeSecrets !== false,
+      houseRules: hr
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Between Two Castles.'); return; }
+    btcApply(started.state);
+  }
+  function renderBetweenTwoCastles() {
+    if (!currentGame) return;
+    if (!currentGame.btc && BTCL()) btcStartGame();
+    if (global.BetweenTwoCastlesUI) global.BetweenTwoCastlesUI.render();
+  }
+  function btcPrepareFinish(finished) {
+    const L = BTCL(); if (!L || !currentGame || !currentGame.btc) return finished;
+    const rec = L.finish(currentGame.btc);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.castles = rec.record.castles;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.twoPlayer = rec.record.twoPlayer;
+      finished.includeSecrets = rec.record.includeSecrets;
+      finished.lowWins = false;
+    }
+    delete finished.btc;
+    return finished;
+  }
+
   function yzPrepareFinish(finished) {
     const L = YZL(); if (!L || !currentGame || !currentGame.yz) return finished;
     const rec = L.finish(currentGame.yz);
@@ -49174,6 +50651,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ldApply(r.state);
       return true;
     });
+    reg('betweentwocastles', () => !!(BTCL() && currentGame && currentGame.btc && BTCL().canUndo(currentGame.btc)), () => {
+      if (!BTCL() || !currentGame || !currentGame.btc) return false;
+      const r = BTCL().undo(currentGame.btc);
+      if (!r || !r.ok) return false;
+      btcApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -50035,6 +51519,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'liars dice': 'liarsdice',
     'uno': 'uno',
     'yahtzee': 'yahtzee',
+    'betweentwocastles': 'betweentwocastles',
+    'between-two-castles': 'betweentwocastles',
+    'between_two_castles': 'betweentwocastles',
+    'between two castles': 'betweentwocastles',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -50909,6 +52397,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['6 Dice', 'Six Dice'],
         differences: ['Each player starts with 6 dice.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { startingDice: '6' }, notes: 'Last player standing wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9k. BETWEEN TWO CASTLES
+    // -----------------------------------------------------------------------
+    betweentwocastles: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Co-build castles with both neighbors. Your score is the lower castle.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Essential', 'Between Two Castles'],
+        differences: ['2-8 players.', 'Each player scores the lower of their two castles.', 'Highest lower-castle wins; the higher castle breaks a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { includeSecrets: true }, notes: 'Highest lower castle wins.' }
       }
     ],
 
@@ -51981,7 +53485,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       liarsdice: 'liarsdice',
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
-      'liars dice': 'liarsdice'
+      'liars dice': 'liarsdice',
+      betweentwocastles: 'betweentwocastles',
+      'between-two-castles': 'betweentwocastles',
+      'between_two_castles': 'betweentwocastles',
+      'between two castles': 'betweentwocastles'
     };
     return aliases[k] || k;
   }
@@ -52356,6 +53864,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ],
         hint: "Standard Liar's Dice starts each player with 5 dice.",
         diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
+      }
+    ],
+
+    betweentwocastles: [
+      {
+        key: 'includeSecrets', label: 'Secrets & Soirees rows', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
+        diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
       }
     ],
 
@@ -55224,7 +56741,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocastles');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -55917,6 +57434,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul:        { name: 'Azul',        low: false, unit: 'Round' },
     yahtzee:     { name: 'Yahtzee',     low: false, unit: null },
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
+    betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -55931,7 +57449,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     cascadia: 'cascadia',
     azul: 'azul',
     yahtzee: 'yahtzee',
-    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice' };
+    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -55957,6 +57476,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const AZ = () => lib('AzulLogic', './azul_logic.js');
   const YZ = () => lib('YahtzeeLogic', './yahtzee_logic.js');
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
+  const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -56335,7 +57855,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocastles') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -56405,6 +57925,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'azul') {
         const rowsDone = extra.completedRows || [];
         if (a.score === extra.bestScore) return (rowsDone[b.index] || 0) - (rowsDone[a.index] || 0);
+      }
+      if (gk === 'betweentwocastles') {
+        const higher = extra.higherCastle || [];
+        return (higher[b.index] || 0) - (higher[a.index] || 0);
       }
       return 0;
     });
@@ -56627,6 +58151,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
         extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
+    } else if (gk === 'betweentwocastles') {
+      mode = 'categories';
+      scores = players.map((p) => num(p.lowerCastle != null ? p.lowerCastle : p.score));
+      extra.higherCastle = players.map((p) => num(p.higherCastle));
+      extra.castles = Array.isArray(rec.castles) ? rec.castles : [];
+      extra.twoPlayer = !!rec.twoPlayer;
+      extra.includeSecrets = rec.includeSecrets !== false;
+      categories = [
+        { key: 'lowerCastle', label: 'Lower Castle', values: scores, readOnly: true },
+        { key: 'higherCastle', label: 'Higher Castle', values: extra.higherCastle, readOnly: true }
+      ];
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
         mode = 'categories';
@@ -56746,6 +58282,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       winnerNames,
       winner: winnerText || winnerNames.join(', '),
       edited: rec.meta && rec.meta.edited ? clone(rec.meta.edited) : null,
+      extra,
       notes
     };
   }
@@ -56921,6 +58458,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'betweentwocastles') {
+      rec.castles = Array.isArray(rec.castles) ? rec.castles : [];
+      (edits.categories || []).forEach((c) => {
+        if (c.key === 'lowerCastle' || c.key === 'higherCastle') { errors.push('Between Two Castles totals come from castle rows'); return; }
+        const m = /^castle-(\d+)-([A-Za-z]+)$/.exec(c.key || '');
+        if (!m) { errors.push('Unknown Between Two Castles category ' + c.key); return; }
+        const ci = Number(m[1]);
+        const row = m[2];
+        if (!rec.castles[ci]) { errors.push('Unknown castle ' + ci); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Castle scores cannot be negative'); return; }
+        rec.castles[ci].scores = rec.castles[ci].scores && typeof rec.castles[ci].scores === 'object' ? rec.castles[ci].scores : {};
+        rec.castles[ci].scores[row] = v;
+        changes.push('cat:' + ci + ':' + row);
+      });
+      if (scoreEdits.length && rec.castles.length) errors.push('Between Two Castles totals come from castle rows; edit those instead');
     } else if (gk === 'yahtzee') {
       const YZ_KEYS = ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'];
       const L = YZ();
@@ -57121,6 +58674,33 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       scores = rec.players.map((p) => num(p.score));
       extra.completedRows = rec.players.map((p) => num(p.completedRows));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'betweentwocastles') {
+      const L = BTC();
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.castles = started.state.castles.map((c, i) => ({
+            id: c.id,
+            label: L.castleLabel(started.state, i),
+            builders: L.castleBuilders(started.state, i),
+            playerIndexes: (c.playerIndexes || []).slice(),
+            scores: c.scores,
+            total: L.castleTotal(started.state, c)
+          }));
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.lowerCastle = summary.lowerCastle;
+            p.higherCastle = summary.higherCastle;
+            p.leftCastleTotal = summary.leftCastleTotal;
+            p.rightCastleTotal = summary.rightCastleTotal;
+            p.score = summary.score;
+          });
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.higherCastle = rec.players.map((p) => num(p.higherCastle));
+      extra.castles = rec.castles || [];
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();
@@ -57856,7 +59436,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocastles: 'theme-betweentwocastles', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -58418,12 +59998,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ${model.winnerNames && model.winnerNames.length ? `<li class="is-winner"><span class="v26-hist-elim-r">Last one standing</span><span class="v26-hist-elim-n">${esc(model.winner)}</span>${IC.crown}</li>` : ''}</ol>
     </section>`;
   }
+  function castleBreakdown(model) {
+    const castles = (model.extra && model.extra.castles) || [];
+    if (!castles.length) return '';
+    const keys = [
+      ['food', 'Food'], ['living', 'Living'], ['utility', 'Utility'], ['outdoor', 'Outdoor'], ['activity', 'Activity'],
+      ['corridor', 'Corridor'], ['downstairs', 'Downstairs'], ['sleeping', 'Sleeping'], ['ballrooms', 'Ballrooms'],
+      ['towers', 'Towers'], ['fountains', 'Fountains'], ['grandFoyers', 'Grand Foyers'], ['bonusCards', 'Bonus Cards'],
+      ['royalAttendants', 'Royal Attendants'], ['throneRoom', 'Throne Room']
+    ];
+    const showSecrets = model.extra && model.extra.includeSecrets !== false;
+    const rows = keys.filter((pair) => showSecrets || ['activity', 'ballrooms', 'grandFoyers'].indexOf(pair[0]) < 0);
+    return castles.map((c) => {
+      const body = rows.map(([key, label]) => `<tr><th scope="row">${esc(label)}</th><td>${esc((c.scores && c.scores[key]) || 0)}</td></tr>`).join('');
+      return `<section class="v26-hist-sec" aria-label="${esc(c.label || 'Castle')}">
+        <div class="v26-hist-sec-h"><h3>${esc(c.label || 'Castle')}</h3><span class="v26-hist-hint">${esc(c.builders || '')} · ${esc(c.total || 0)}</span></div>
+        <table class="v26-hist-table"><thead><tr><th scope="col">Room</th><th scope="col">Score</th></tr></thead><tbody>${body}<tr><th scope="row">Castle Total</th><td>${esc(c.total || 0)}</td></tr></tbody></table>
+      </section>`;
+    }).join('');
+  }
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
     if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
+    if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);
     const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
     return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
@@ -63672,6 +65272,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul: ['Azul', '#FFF8EA', '#4A2312', '#6A3B24', 'rgba(74,35,18,.22)', '#FAF2E1', '#C84B18', '#FFF8EA', SERIF],
     yahtzee: ['Yahtzee', '#FFFDF8', '#2A1A12', '#6A4330', 'rgba(42,26,18,.18)', '#FFF6E8', '#E31C23', '#FFFFFF', SYS],
     liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
+    betweentwocastles: ['Between Two Castles', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F3EAD6', '#1D4F9C', '#FFFFFF', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -66402,7 +68003,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocastles: 'Between Two Castles', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -67222,12 +68823,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocastles: 'Between Two Castles', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -67537,7 +69138,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocastles: 'Between Two Castles', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -67996,7 +69597,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocastles: 'Between Two Castles', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

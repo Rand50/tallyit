@@ -41,6 +41,7 @@
     azul:        { name: 'Azul',        low: false, unit: 'Round' },
     yahtzee:     { name: 'Yahtzee',     low: false, unit: null },
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
+    betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -55,7 +56,8 @@
     cascadia: 'cascadia',
     azul: 'azul',
     yahtzee: 'yahtzee',
-    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice' };
+    liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -81,6 +83,7 @@
   const AZ = () => lib('AzulLogic', './azul_logic.js');
   const YZ = () => lib('YahtzeeLogic', './yahtzee_logic.js');
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
+  const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -459,7 +462,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocastles') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -529,6 +532,10 @@
       if (gk === 'azul') {
         const rowsDone = extra.completedRows || [];
         if (a.score === extra.bestScore) return (rowsDone[b.index] || 0) - (rowsDone[a.index] || 0);
+      }
+      if (gk === 'betweentwocastles') {
+        const higher = extra.higherCastle || [];
+        return (higher[b.index] || 0) - (higher[a.index] || 0);
       }
       return 0;
     });
@@ -751,6 +758,18 @@
         }
         extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
       }
+    } else if (gk === 'betweentwocastles') {
+      mode = 'categories';
+      scores = players.map((p) => num(p.lowerCastle != null ? p.lowerCastle : p.score));
+      extra.higherCastle = players.map((p) => num(p.higherCastle));
+      extra.castles = Array.isArray(rec.castles) ? rec.castles : [];
+      extra.twoPlayer = !!rec.twoPlayer;
+      extra.includeSecrets = rec.includeSecrets !== false;
+      categories = [
+        { key: 'lowerCastle', label: 'Lower Castle', values: scores, readOnly: true },
+        { key: 'higherCastle', label: 'Higher Castle', values: extra.higherCastle, readOnly: true }
+      ];
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
         mode = 'categories';
@@ -870,6 +889,7 @@
       winnerNames,
       winner: winnerText || winnerNames.join(', '),
       edited: rec.meta && rec.meta.edited ? clone(rec.meta.edited) : null,
+      extra,
       notes
     };
   }
@@ -1045,6 +1065,22 @@
       });
       if (scoreEdits.length && rec.players.some((p) => Array.isArray(p.rounds))) errors.push('Azul totals come from rounds and bonuses; edit those instead');
       else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
+    } else if (gk === 'betweentwocastles') {
+      rec.castles = Array.isArray(rec.castles) ? rec.castles : [];
+      (edits.categories || []).forEach((c) => {
+        if (c.key === 'lowerCastle' || c.key === 'higherCastle') { errors.push('Between Two Castles totals come from castle rows'); return; }
+        const m = /^castle-(\d+)-([A-Za-z]+)$/.exec(c.key || '');
+        if (!m) { errors.push('Unknown Between Two Castles category ' + c.key); return; }
+        const ci = Number(m[1]);
+        const row = m[2];
+        if (!rec.castles[ci]) { errors.push('Unknown castle ' + ci); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Castle scores cannot be negative'); return; }
+        rec.castles[ci].scores = rec.castles[ci].scores && typeof rec.castles[ci].scores === 'object' ? rec.castles[ci].scores : {};
+        rec.castles[ci].scores[row] = v;
+        changes.push('cat:' + ci + ':' + row);
+      });
+      if (scoreEdits.length && rec.castles.length) errors.push('Between Two Castles totals come from castle rows; edit those instead');
     } else if (gk === 'yahtzee') {
       const YZ_KEYS = ['aces', 'twos', 'threes', 'fours', 'fives', 'sixes', 'threeKind', 'fourKind', 'fullHouse', 'smallStraight', 'largeStraight', 'yahtzee', 'chance'];
       const L = YZ();
@@ -1245,6 +1281,33 @@
       }
       scores = rec.players.map((p) => num(p.score));
       extra.completedRows = rec.players.map((p) => num(p.completedRows));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'betweentwocastles') {
+      const L = BTC();
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.castles = started.state.castles.map((c, i) => ({
+            id: c.id,
+            label: L.castleLabel(started.state, i),
+            builders: L.castleBuilders(started.state, i),
+            playerIndexes: (c.playerIndexes || []).slice(),
+            scores: c.scores,
+            total: L.castleTotal(started.state, c)
+          }));
+          rec.players.forEach((p, i) => {
+            const summary = L.playerSummary(started.state, i);
+            p.lowerCastle = summary.lowerCastle;
+            p.higherCastle = summary.higherCastle;
+            p.leftCastleTotal = summary.leftCastleTotal;
+            p.rightCastleTotal = summary.rightCastleTotal;
+            p.score = summary.score;
+          });
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.higherCastle = rec.players.map((p) => num(p.higherCastle));
+      extra.castles = rec.castles || [];
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();

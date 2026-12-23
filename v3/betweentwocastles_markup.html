@@ -1,0 +1,60 @@
+<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles score tracker">
+  <header class="btc-hero">
+    <div class="btc-panorama" aria-hidden="true"></div>
+    <h1 class="btc-brand">TallyIt</h1>
+    <p class="btc-game-name">
+      <span class="btc-crest" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10l3-2 3 2v10"/><path d="M14 20V8l3-2 3 2v12"/><path d="M3 20h18"/><path d="M10 20v-5h4v5"/></svg>
+      </span>
+      Between Two Castles
+    </p>
+  </header>
+  <div class="btc-body">
+    <div class="btc-main">
+      <div class="btc-modes" role="tablist" aria-label="Castles or Players">
+        <button type="button" class="btc-mode is-pick" id="btc-mode-castles" role="tab" aria-selected="true">Castles</button>
+        <button type="button" class="btc-mode" id="btc-mode-players" role="tab" aria-selected="false">Players</button>
+      </div>
+      <div class="btc-tabs" id="btc-castle-tabs" role="tablist" aria-label="Castles"></div>
+      <section class="btc-card" id="btc-card" aria-labelledby="btc-castle-title">
+        <div class="btc-card-head">
+          <div>
+            <h2 class="btc-castle-title" id="btc-castle-title">Castle 1</h2>
+            <p class="btc-builders" id="btc-builders"></p>
+          </div>
+          <strong class="btc-castle-score" id="btc-castle-score">0</strong>
+        </div>
+        <div class="btc-rows" id="btc-rows"></div>
+        <div class="btc-entry" id="btc-entry">
+          <button type="button" class="btc-step" id="btc-minus" aria-label="Subtract 1">-1</button>
+          <button type="button" class="btc-step" id="btc-plus" aria-label="Add 1">+1</button>
+          <button type="button" class="btc-step" id="btc-plus5" aria-label="Add 5">+5</button>
+          <label class="btc-direct">
+            <span class="btc-direct-lab" id="btc-direct-lab">Food</span>
+            <input id="btc-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct score entry">
+          </label>
+        </div>
+        <div class="btc-total">
+          <span>Castle Total</span>
+          <strong id="btc-castle-total">0</strong>
+        </div>
+      </section>
+    </div>
+    <aside class="btc-side">
+      <section class="btc-standings" aria-labelledby="btc-standings-h">
+        <h2 class="btc-standings-h" id="btc-standings-h">Players · Lower Castle</h2>
+        <ol class="btc-standings-list" id="btc-standings"></ol>
+      </section>
+      <div class="btc-actions">
+        <button type="button" class="btc-undo" id="btc-undo">Undo</button>
+        <button type="button" class="btc-save" id="btc-save">
+          <span>Save Game</span>
+          <span class="btc-coin" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#fff3c4" stroke-width="1.2"/></svg>
+          </span>
+        </button>
+      </div>
+    </aside>
+  </div>
+  <p class="btc-msg" id="btc-msg" hidden></p>
+</div>

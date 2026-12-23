@@ -25,7 +25,7 @@
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocastles: 'theme-betweentwocastles', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -587,12 +587,32 @@
       ${model.winnerNames && model.winnerNames.length ? `<li class="is-winner"><span class="v26-hist-elim-r">Last one standing</span><span class="v26-hist-elim-n">${esc(model.winner)}</span>${IC.crown}</li>` : ''}</ol>
     </section>`;
   }
+  function castleBreakdown(model) {
+    const castles = (model.extra && model.extra.castles) || [];
+    if (!castles.length) return '';
+    const keys = [
+      ['food', 'Food'], ['living', 'Living'], ['utility', 'Utility'], ['outdoor', 'Outdoor'], ['activity', 'Activity'],
+      ['corridor', 'Corridor'], ['downstairs', 'Downstairs'], ['sleeping', 'Sleeping'], ['ballrooms', 'Ballrooms'],
+      ['towers', 'Towers'], ['fountains', 'Fountains'], ['grandFoyers', 'Grand Foyers'], ['bonusCards', 'Bonus Cards'],
+      ['royalAttendants', 'Royal Attendants'], ['throneRoom', 'Throne Room']
+    ];
+    const showSecrets = model.extra && model.extra.includeSecrets !== false;
+    const rows = keys.filter((pair) => showSecrets || ['activity', 'ballrooms', 'grandFoyers'].indexOf(pair[0]) < 0);
+    return castles.map((c) => {
+      const body = rows.map(([key, label]) => `<tr><th scope="row">${esc(label)}</th><td>${esc((c.scores && c.scores[key]) || 0)}</td></tr>`).join('');
+      return `<section class="v26-hist-sec" aria-label="${esc(c.label || 'Castle')}">
+        <div class="v26-hist-sec-h"><h3>${esc(c.label || 'Castle')}</h3><span class="v26-hist-hint">${esc(c.builders || '')} · ${esc(c.total || 0)}</span></div>
+        <table class="v26-hist-table"><thead><tr><th scope="col">Room</th><th scope="col">Score</th></tr></thead><tbody>${body}<tr><th scope="row">Castle Total</th><td>${esc(c.total || 0)}</td></tr></tbody></table>
+      </section>`;
+    }).join('');
+  }
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
     if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
+    if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);
     const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
     return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')

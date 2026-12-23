@@ -107,7 +107,11 @@
       liarsdice: 'liarsdice',
       'liars-dice': 'liarsdice',
       "liar's dice": 'liarsdice',
-      'liars dice': 'liarsdice'
+      'liars dice': 'liarsdice',
+      betweentwocastles: 'betweentwocastles',
+      'between-two-castles': 'betweentwocastles',
+      'between_two_castles': 'betweentwocastles',
+      'between two castles': 'betweentwocastles'
     };
     return aliases[k] || k;
   }
@@ -482,6 +486,15 @@
         ],
         hint: "Standard Liar's Dice starts each player with 5 dice.",
         diff: (v, d) => `Start with ${v} dice (instead of ${d}).`
+      }
+    ],
+
+    betweentwocastles: [
+      {
+        key: 'includeSecrets', label: 'Secrets & Soirees rows', type: 'boolean',
+        defaultValue: true,
+        hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
+        diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
       }
     ],
 
