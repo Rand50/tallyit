@@ -259,6 +259,10 @@
         if (logBtn) logBtn.click();
       }
     });
+    var roll = $('yz-roll');
+    if (roll) roll.addEventListener('click', function () {
+      if (global.openDiceModal) global.openDiceModal();
+    });
   }
 
   function render() {
@@ -269,6 +273,11 @@
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
+    var roll = $('yz-roll');
+    var rollRow = roll && roll.parentElement;
+    var diceOn = !(s.rules && s.rules.diceRoller === false);
+    if (roll) roll.hidden = !diceOn;
+    if (rollRow && rollRow.classList.contains('yz-roll-row')) rollRow.hidden = !diceOn;
     renderTabs(s);
     renderRows(s, A, 'upper', 'yz-upper-rows');
     renderRows(s, A, 'lower', 'yz-lower-rows');

@@ -1008,3 +1008,103 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
   }
   .die-event-face svg { width: 22px; height: 22px; }
 }
+
+/* ---------- 5d6 stage, face log, and face chart (Yahtzee) ---------- */
+.dice-stage.is-five-dice {
+  --die-sz: 46px;
+  --die-half: 23px;
+  gap: 0.38rem;
+  flex-wrap: nowrap;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dice-stage.is-five-dice .die-face { padding: 6px; border-radius: 8px; }
+.dice-stage.is-five-dice .pip { width: 7px; height: 7px; }
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 9px; height: 9px; }
+.dice-stage.is-five-dice .die-shadow { width: 38px; height: 8px; }
+
+.dice-face-log { display: none; }
+.dice-face-log:not([hidden]):not(.hidden) { display: block; }
+
+.dice-face-picked {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.36rem;
+  margin-bottom: 0.45rem;
+}
+
+.dice-face-slot {
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px dashed var(--dm-border-strong);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-face-slot.is-filled {
+  border-style: solid;
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.12);
+}
+
+.dice-face-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.36rem;
+}
+
+.dice-face-btn {
+  min-height: 44px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dice-face-btn:active { transform: scale(0.94); background: var(--dm-surface2); }
+
+.dice-face-undo {
+  margin-top: 0.45rem;
+  min-height: 36px;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: transparent;
+  color: var(--dm-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dice-face-chart { grid-template-columns: repeat(6, 1fr); }
+
+.dice-chart.is-wide {
+  display: flex;
+  overflow-x: auto;
+  gap: 3px;
+  grid-template-columns: none;
+  scrollbar-width: none;
+}
+.dice-chart.is-wide::-webkit-scrollbar { display: none; }
+.dice-chart.is-wide .dice-col { flex: 0 0 18px; }
+
+#dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
+
+@media (max-width: 420px) {
+  .dice-stage.is-five-dice {
+    --die-sz: 42px;
+    --die-half: 21px;
+    gap: 0.28rem;
+  }
+}

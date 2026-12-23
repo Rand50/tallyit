@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v73-liars-dice-2026-12-21">
+<meta name="score-tracker-build" content="v74-yahtzee-roll-tracker-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -3414,6 +3414,106 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
     gap: 0.55rem;
   }
   .die-event-face svg { width: 22px; height: 22px; }
+}
+
+
+.dice-stage.is-five-dice {
+  --die-sz: 46px;
+  --die-half: 23px;
+  gap: 0.38rem;
+  flex-wrap: nowrap;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.dice-stage.is-five-dice .die-face { padding: 6px; border-radius: 8px; }
+.dice-stage.is-five-dice .pip { width: 7px; height: 7px; }
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 9px; height: 9px; }
+.dice-stage.is-five-dice .die-shadow { width: 38px; height: 8px; }
+
+.dice-face-log { display: none; }
+.dice-face-log:not([hidden]):not(.hidden) { display: block; }
+
+.dice-face-picked {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.36rem;
+  margin-bottom: 0.45rem;
+}
+
+.dice-face-slot {
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px dashed var(--dm-border-strong);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.dice-face-slot.is-filled {
+  border-style: solid;
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.12);
+}
+
+.dice-face-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.36rem;
+}
+
+.dice-face-btn {
+  min-height: 44px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.dice-face-btn:active { transform: scale(0.94); background: var(--dm-surface2); }
+
+.dice-face-undo {
+  margin-top: 0.45rem;
+  min-height: 36px;
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: transparent;
+  color: var(--dm-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dice-face-chart { grid-template-columns: repeat(6, 1fr); }
+
+.dice-chart.is-wide {
+  display: flex;
+  overflow-x: auto;
+  gap: 3px;
+  grid-template-columns: none;
+  scrollbar-width: none;
+}
+.dice-chart.is-wide::-webkit-scrollbar { display: none; }
+.dice-chart.is-wide .dice-col { flex: 0 0 18px; }
+
+#dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
+
+@media (max-width: 420px) {
+  .dice-stage.is-five-dice {
+    --die-sz: 42px;
+    --die-half: 21px;
+    gap: 0.28rem;
+  }
 }
 
 /* v15 mount points for the shared Dice trigger */
@@ -13199,11 +13299,44 @@ body.theme-yahtzee .yz-brand {
 }
 
 body.theme-yahtzee .yz-standings,
+body.theme-yahtzee .yz-roll-row,
 body.theme-yahtzee .yz-switch,
 body.theme-yahtzee .yz-ledger,
 body.theme-yahtzee .yz-grand,
 body.theme-yahtzee .yz-finish,
 body.theme-yahtzee .yz-msg { position: relative; z-index: 1; }
+
+body.theme-yahtzee .yz-roll-row {
+  display: flex;
+  justify-content: center;
+  padding: 2px 16px 6px;
+}
+body.theme-yahtzee .yz-roll-row[hidden] { display: none; }
+body.theme-yahtzee .yz-roll {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(196, 20, 28, 0.35);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fff4cc 0%, #ffe9a0 100%);
+  color: #2a1a12;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+}
+body.theme-yahtzee .yz-roll[hidden] { display: none; }
+body.theme-yahtzee .yz-roll svg {
+  width: 16px;
+  height: 16px;
+  color: #e31c23;
+}
+body.theme-yahtzee .yz-roll:active { transform: scale(0.97); }
 
 body.theme-yahtzee .yz-standings {
   display: grid;
@@ -13587,7 +13720,9 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
 @media (max-width: 699px) {
   body.theme-yahtzee .yz-grand { display: none; }
   body.theme-yahtzee .yz-hero { min-height: calc(148px + var(--tt-sat, 0px)); padding-bottom: 6px; }
-  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
+  body.theme-yahtzee .yz-roll-row { padding: 0 16px 2px; }
+  body.theme-yahtzee .yz-roll { min-height: 32px; padding: 0 12px; font-size: 12px; }
   body.theme-yahtzee .yz-seat { min-height: 52px; padding-top: 6px; padding-bottom: 6px; }
   body.theme-yahtzee .yz-ledger { gap: 8px; }
   body.theme-yahtzee .yz-card { padding: 8px 8px 6px; }
@@ -13608,6 +13743,7 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   body.theme-yahtzee .yz-grand { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
   body.theme-yahtzee .yz-brand { font-size: 42px; margin-top: 8px; }
   body.theme-yahtzee .yz-standings { gap: 12px; padding: 10px 28px 8px; }
+  body.theme-yahtzee .yz-roll-row { padding: 2px 28px 8px; }
   body.theme-yahtzee .yz-seat { min-height: 76px; }
   body.theme-yahtzee .yz-seat-score { font-size: 30px; }
   body.theme-yahtzee .yz-switch { width: calc(100% - 56px); margin-left: 28px; margin-right: 28px; }
@@ -13641,10 +13777,14 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   }
   body.theme-yahtzee .yz-hero { padding-top: 58px; }
   body.theme-yahtzee .yz-brand { margin-top: 8px; font-size: 42px; }
-  body.theme-yahtzee .yz-standings { padding-top: 4px; padding-bottom: 2px; }
-  body.theme-yahtzee .yz-seat { min-height: 48px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-standings { padding-top: 2px; padding-bottom: 0; }
+  body.theme-yahtzee .yz-roll-row { padding: 0 32px 0; }
+  body.theme-yahtzee .yz-roll { min-height: 30px; }
+  body.theme-yahtzee .yz-seat { min-height: 44px; padding-top: 2px; padding-bottom: 2px; }
+  body.theme-yahtzee .yz-grand { margin-bottom: 2px; min-height: 36px; }
   body.theme-yahtzee .yz-seat-score { font-size: 22px; }
   body.theme-yahtzee .yz-standings,
+  body.theme-yahtzee .yz-roll-row,
   body.theme-yahtzee .yz-switch,
   body.theme-yahtzee .yz-ledger,
   body.theme-yahtzee .yz-grand,
@@ -13662,14 +13802,14 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     padding: 0 32px 4px;
     width: 100%;
   }
-  body.theme-yahtzee .yz-grand { margin-bottom: 4px; min-height: 40px; padding-top: 4px; padding-bottom: 4px; }
+  body.theme-yahtzee .yz-grand { margin-bottom: 0; min-height: 34px; padding-top: 2px; padding-bottom: 2px; }
   body.theme-yahtzee .yz-card { padding: 6px 10px 4px; }
   body.theme-yahtzee .yz-section-h { margin-bottom: 2px; }
   body.theme-yahtzee .yz-row { margin-bottom: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 28px; padding-top: 0; }
   body.theme-yahtzee .yz-lower .yz-subtotal { display: none; }
-  body.theme-yahtzee .yz-yzbonus { min-height: 44px; margin-top: 2px; }
-  body.theme-yahtzee .yz-subtotal { min-height: 36px; }
+  body.theme-yahtzee .yz-yzbonus { min-height: 36px; margin-top: 0; }
+  body.theme-yahtzee .yz-subtotal { min-height: 32px; }
   body.theme-yahtzee #yz-shell { padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -22054,7 +22194,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v73-liars-dice-2026-12-21 -->
+<!-- Build: v74-yahtzee-roll-tracker-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -22178,7 +22318,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v73-liars-dice-2026-12-21</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v74-yahtzee-roll-tracker-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -24178,6 +24318,19 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     <h1 class="yz-brand">TallyIt</h1>
   </header>
   <div class="yz-standings" id="yz-standings" role="tablist" aria-label="Standings"></div>
+  <div class="yz-roll-row">
+    <button type="button" class="yz-roll" id="yz-roll" aria-label="Open Dice Roller and Roll Tracker">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>
+        <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+        <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
+      </svg>
+      <span>Roll Dice</span>
+    </button>
+  </div>
   <div class="yz-switch">
     <button type="button" class="yz-switch-nav" id="yz-prev" aria-label="Previous player">&#8249;</button>
     <div class="yz-tabs" id="yz-tabs" role="tablist" aria-label="Players"></div>
@@ -25116,6 +25269,47 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
           <span class="die-caption hidden" id="die-cap-2" hidden>Red</span>
         </div>
 
+        <!-- Extra regular dice for 3d6–5d6 (Yahtzee 5d6). Hidden for Catan / Backgammon 2d6. -->
+        <div class="die-wrap hidden" id="die-wrap-n3" hidden>
+          <div class="die-scene">
+            <div class="die-cube" id="die-n3" data-face="3">
+              <div class="die-face f1"><span class="pip mc"></span></div>
+              <div class="die-face f2"><span class="pip tl"></span><span class="pip br"></span></div>
+              <div class="die-face f3"><span class="pip tl"></span><span class="pip mc"></span><span class="pip br"></span></div>
+              <div class="die-face f4"><span class="pip tl"></span><span class="pip tr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f5"><span class="pip tl"></span><span class="pip tr"></span><span class="pip mc"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f6"><span class="pip tl"></span><span class="pip tr"></span><span class="pip ml"></span><span class="pip mr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="die-wrap hidden" id="die-wrap-4" hidden>
+          <div class="die-scene">
+            <div class="die-cube" id="die-4" data-face="4">
+              <div class="die-face f1"><span class="pip mc"></span></div>
+              <div class="die-face f2"><span class="pip tl"></span><span class="pip br"></span></div>
+              <div class="die-face f3"><span class="pip tl"></span><span class="pip mc"></span><span class="pip br"></span></div>
+              <div class="die-face f4"><span class="pip tl"></span><span class="pip tr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f5"><span class="pip tl"></span><span class="pip tr"></span><span class="pip mc"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f6"><span class="pip tl"></span><span class="pip tr"></span><span class="pip ml"></span><span class="pip mr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+        </div>
+        <div class="die-wrap hidden" id="die-wrap-5" hidden>
+          <div class="die-scene">
+            <div class="die-cube" id="die-5" data-face="5">
+              <div class="die-face f1"><span class="pip mc"></span></div>
+              <div class="die-face f2"><span class="pip tl"></span><span class="pip br"></span></div>
+              <div class="die-face f3"><span class="pip tl"></span><span class="pip mc"></span><span class="pip br"></span></div>
+              <div class="die-face f4"><span class="pip tl"></span><span class="pip tr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f5"><span class="pip tl"></span><span class="pip tr"></span><span class="pip mc"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f6"><span class="pip tl"></span><span class="pip tr"></span><span class="pip ml"></span><span class="pip mr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+        </div>
+
         <!-- Die 3 / Cities & Knights Event Die -->
         <div class="die-wrap hidden" id="die-wrap-3" hidden>
           <div class="die-scene">
@@ -25152,8 +25346,32 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
       </button>
     </div>
 
+    <!-- Physical face log for 5d6 (Yahtzee). Hidden for 2d6 Catan / Backgammon. -->
+    <div id="dice-face-log" class="dice-face-log hidden" hidden>
+      <div class="dice-sec-head">
+        <span class="dice-sec-label">Physical Dice</span>
+        <span id="dice-face-hint" class="dice-sec-hint">Tap 5 faces</span>
+      </div>
+      <div id="dice-face-picked" class="dice-face-picked" aria-live="polite">
+        <span class="dice-face-slot" data-slot="0">–</span>
+        <span class="dice-face-slot" data-slot="1">–</span>
+        <span class="dice-face-slot" data-slot="2">–</span>
+        <span class="dice-face-slot" data-slot="3">–</span>
+        <span class="dice-face-slot" data-slot="4">–</span>
+      </div>
+      <div id="dice-face-grid" class="dice-face-grid" role="group" aria-label="Log physical Yahtzee dice faces">
+        <button type="button" class="dice-face-btn" data-face="1" onclick="window.pickPhysicalFace && pickPhysicalFace(1)">1</button>
+        <button type="button" class="dice-face-btn" data-face="2" onclick="window.pickPhysicalFace && pickPhysicalFace(2)">2</button>
+        <button type="button" class="dice-face-btn" data-face="3" onclick="window.pickPhysicalFace && pickPhysicalFace(3)">3</button>
+        <button type="button" class="dice-face-btn" data-face="4" onclick="window.pickPhysicalFace && pickPhysicalFace(4)">4</button>
+        <button type="button" class="dice-face-btn" data-face="5" onclick="window.pickPhysicalFace && pickPhysicalFace(5)">5</button>
+        <button type="button" class="dice-face-btn" data-face="6" onclick="window.pickPhysicalFace && pickPhysicalFace(6)">6</button>
+      </div>
+      <button type="button" id="dice-face-undo" class="dice-face-undo" onclick="window.undoPhysicalFace && undoPhysicalFace()">Undo face</button>
+    </div>
+
     <!-- Physical Dice Quick-Log (2..12) -->
-    <div>
+    <div id="dice-phys-block">
       <div class="dice-sec-head">
         <span class="dice-sec-label">Physical Dice</span>
         <span class="dice-sec-hint">Tap to log</span>
@@ -25179,8 +25397,26 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
       </div>
     </div>
 
+    <!-- Face distribution for 5d6 -->
+    <div id="dice-face-chart-wrap" class="hidden" hidden>
+      <div class="dice-sec-head">
+        <span class="dice-sec-label">Face Distribution</span>
+        <span id="dice-face-hot" class="dice-sec-hint">Faces 1–6</span>
+      </div>
+      <div class="dice-chart-card">
+        <div id="dice-face-chart" class="dice-chart dice-face-chart" aria-label="Face distribution for 1 through 6">
+          <div class="dice-col" data-face="1"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">1</span></div>
+          <div class="dice-col" data-face="2"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">2</span></div>
+          <div class="dice-col" data-face="3"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">3</span></div>
+          <div class="dice-col" data-face="4"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">4</span></div>
+          <div class="dice-col" data-face="5"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">5</span></div>
+          <div class="dice-col" data-face="6"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div></div><span class="dice-col-label">6</span></div>
+        </div>
+      </div>
+    </div>
+
     <!-- Roll Distribution Bar Chart (2..12) -->
-    <div>
+    <div id="dice-sum-chart-wrap">
       <div class="dice-sec-head">
         <span class="dice-sec-label">Roll Distribution</span>
         <span id="dice-hot-summary" class="dice-sec-hint">Expected vs. actual</span>
@@ -39632,6 +39868,12 @@ window.SocialUI = (function () {
     return idx;
   }
 
+  function normalizeRules(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const diceRoller = src.diceRoller !== false && src.diceRoller !== 0 && src.diceRoller !== '0';
+    return { diceRoller: diceRoller };
+  }
+
   function createGame(players, opts) {
     opts = opts || {};
     const src = Array.isArray(players) ? players : [];
@@ -39640,6 +39882,7 @@ window.SocialUI = (function () {
     }
     const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
     if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const rules = normalizeRules(opts.houseRules || opts.rules);
     const state = {
       id: opts.id || null,
       type: GAME_KEY,
@@ -39650,7 +39893,8 @@ window.SocialUI = (function () {
       target: null,
       lowWins: false,
       winner: null,
-      houseRules: {},
+      houseRules: { diceRoller: rules.diceRoller },
+      rules: rules,
       selected: 0,
       players: src.map((p, i) => {
         const row = {
@@ -39686,7 +39930,8 @@ window.SocialUI = (function () {
     if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2']);
     const names = Array.isArray(raw.players) ? raw.players : [];
     const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
-      id: raw.id, startTime: raw.startTime, version: raw.version
+      id: raw.id, startTime: raw.startTime, version: raw.version,
+      houseRules: raw.houseRules || raw.rules
     });
     if (!started.ok) return started;
     const state = started.state;
@@ -39850,7 +40095,9 @@ window.SocialUI = (function () {
         return out;
       }),
       rounds: clone(state.rounds || []),
-      houseRules: {},
+      houseRules: {
+        diceRoller: !(state.rules && state.rules.diceRoller === false)
+      },
       meta: {
         game_key: GAME_KEY,
         yahtzee: {
@@ -39880,7 +40127,7 @@ window.SocialUI = (function () {
   const api = {
     GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, UPPER_BONUS_LINE, UPPER_BONUS, YAHTZEE_BONUS, MAX_YAHTZEE_BONUS,
     CATEGORIES, UPPER_KEYS, LOWER_KEYS, ALL_KEYS,
-    createGame, init: createGame, normalize, upperChoices, isLegalScore,
+    createGame, init: createGame, normalize, normalizeRules, upperChoices, isLegalScore,
     playerSummary, playerTotal, isComplete, isGameComplete,
     setScore, clearScore, addYahtzeeBonus, removeYahtzeeBonus,
     selectPlayer, canUndo, undo, standings, finish, recordToState
@@ -40152,6 +40399,10 @@ window.SocialUI = (function () {
         if (logBtn) logBtn.click();
       }
     });
+    var roll = $('yz-roll');
+    if (roll) roll.addEventListener('click', function () {
+      if (global.openDiceModal) global.openDiceModal();
+    });
   }
 
   function render() {
@@ -40162,6 +40413,11 @@ window.SocialUI = (function () {
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
+    var roll = $('yz-roll');
+    var rollRow = roll && roll.parentElement;
+    var diceOn = !(s.rules && s.rules.diceRoller === false);
+    if (roll) roll.hidden = !diceOn;
+    if (rollRow && rollRow.classList.contains('yz-roll-row')) rollRow.hidden = !diceOn;
     renderTabs(s);
     renderRows(s, A, 'upper', 'yz-upper-rows');
     renderRows(s, A, 'lower', 'yz-lower-rows');
@@ -41927,6 +42183,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let totalRolls = 0;
     let digitalCount = 0;
     let manualCount = 0;
+    const faceCounts = {};
+    for (let f = 1; f <= cfg.sides; f++) faceCounts[f] = 0;
+    let faceTotal = 0;
 
     for (const r of rolls) {
       if (!r || !Number.isInteger(r.sum)) continue;
@@ -41935,6 +42194,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       totalRolls++;
       if (r.source === 'manual') manualCount++;
       else digitalCount++;
+      if (Array.isArray(r.dice) && r.dice.length === cfg.count) {
+        r.dice.forEach((face) => {
+          const n = Number(face);
+          if (Number.isInteger(n) && n >= 1 && n <= cfg.sides) {
+            faceCounts[n] = (faceCounts[n] || 0) + 1;
+            faceTotal++;
+          }
+        });
+      }
     }
 
     let maxCount = 0;
@@ -41980,7 +42248,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       counts,
       rows,
       recent,
-      eventDie
+      eventDie,
+      faceCounts,
+      faceTotal
     };
   }
 
@@ -42005,6 +42275,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       counts: dist.counts
     };
     if (dist.eventDie && dist.eventDie.total > 0) summary.eventDie = dist.eventDie;
+    if (dist.faceTotal > 0) {
+      summary.faceCounts = dist.faceCounts;
+      summary.faceTotal = dist.faceTotal;
+    }
     return summary;
   }
 
@@ -46379,7 +46653,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const DLx = () => global.DiceLogic || null;
   let diceAnimTimer = null;
   let dicePendingEvent = null;
+  let dicePendingFaces = [];
   function diceConfigFor(game) { const d = DLx(); return d && game ? d.getDiceConfig(game, GAMES) : null; }
+  function diceUsesFaceLog(cfg) { return !!(cfg && cfg.count > 2 && cfg.sides === 6); }
+  function diceCubeIds(cfg) {
+    if (diceEventOn()) return ['die-1', 'die-2'];
+    const n = (cfg && cfg.count) || 2;
+    const ids = ['die-1', 'die-2'];
+    if (n >= 3) ids.push('die-n3');
+    if (n >= 4) ids.push('die-4');
+    if (n >= 5) ids.push('die-5');
+    return ids.slice(0, Math.max(2, n));
+  }
+  function diceWrapIds(cfg) {
+    return diceCubeIds(cfg).map((id) => id.replace(/^die-/, 'die-wrap-'));
+  }
   function diceEnabled() { return currentView === 'active' && !!currentGame && !!diceConfigFor(currentGame); }
   function diceEventOn() { const d = DLx(); return !!(d && currentGame && isCatan() && d.isEventDieEnabled(currentGame)); }
   function diceEventLabel(id) {
@@ -46404,6 +46692,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const m = byId('dice-modal'); if (!m) return;
     const cfg = diceConfigFor(currentGame);
     const title = byId('dice-modal-title'); if (title) title.textContent = cfg && cfg.label && !isCatan() ? `Dice & Rolls · ${cfg.label}` : 'Dice & Rolls';
+    dicePendingFaces = [];
     setHidden(m, false);
     document.body.classList.add('dice-open');
     diceReadoutFromLatest();
@@ -46449,8 +46738,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function diceSetFaces(entry) {
     if (!entry) return;
+    const cfg = diceConfigFor(currentGame) || {};
+    const ids = diceCubeIds(cfg);
     if (Array.isArray(entry.dice)) {
-      entry.dice.slice(0, 2).forEach((v, i) => { const d = byId('die-' + (i + 1)); if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v)); });
+      entry.dice.forEach((v, i) => {
+        const d = byId(ids[i]);
+        if (d && v >= 1 && v <= 6) d.setAttribute('data-face', String(v));
+      });
     }
     const ev = byId('die-3');
     if (ev && entry.eventFace >= 1 && entry.eventFace <= 6) {
@@ -46476,6 +46770,79 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const chips = byId('dice-event-chips');
     if (chips) chips.querySelectorAll('.dice-event-chip').forEach((btn) => btn.classList.toggle('is-on', on && btn.getAttribute('data-event') === dicePendingEvent));
     if (!on) dicePendingEvent = null;
+    syncDiceCountChrome();
+  }
+  function syncDiceCountChrome() {
+    const cfg = diceConfigFor(currentGame) || {};
+    const eventOn = diceEventOn();
+    const count = eventOn ? 2 : (cfg.count || 2);
+    const five = !eventOn && count >= 5;
+    setHidden(byId('die-wrap-n3'), eventOn || count < 3);
+    setHidden(byId('die-wrap-4'), eventOn || count < 4);
+    setHidden(byId('die-wrap-5'), eventOn || count < 5);
+    const stage = byId('dice-stage');
+    if (stage) stage.classList.toggle('is-five-dice', five);
+    const faceLog = diceUsesFaceLog(cfg) && !eventOn;
+    setHidden(byId('dice-face-log'), !faceLog);
+    setHidden(byId('dice-phys-block'), faceLog);
+    setHidden(byId('dice-face-chart-wrap'), !faceLog);
+    const hint = byId('dice-face-hint');
+    if (hint) hint.textContent = `Tap ${count} faces`;
+    renderPendingFaces(count);
+    ensureSumChart(cfg);
+  }
+  function renderPendingFaces(count) {
+    const box = byId('dice-face-picked'); if (!box) return;
+    const n = count || 5;
+    const slots = [];
+    for (let i = 0; i < n; i++) {
+      const v = dicePendingFaces[i];
+      slots.push(`<span class="dice-face-slot${v ? ' is-filled' : ''}" data-slot="${i}">${v || '–'}</span>`);
+    }
+    box.innerHTML = slots.join('');
+    const undo = byId('dice-face-undo');
+    if (undo) undo.disabled = !dicePendingFaces.length;
+  }
+  function ensureSumChart(cfg) {
+    const chart = byId('dice-chart-bars'); if (!chart || !cfg) return;
+    const min = cfg.minSum, max = cfg.maxSum;
+    const wide = (max - min + 1) > 11;
+    chart.classList.toggle('is-wide', wide);
+    chart.setAttribute('aria-label', `Roll distribution chart for totals ${min} through ${max}`);
+    const have = chart.querySelectorAll('.dice-col').length;
+    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) return;
+    let html = '';
+    for (let s = min; s <= max; s++) {
+      html += `<div class="dice-col" data-sum="${s}"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">${s}</span></div>`;
+    }
+    chart.innerHTML = html;
+  }
+  function pickPhysicalFace(face) {
+    const cfg = diceConfigFor(currentGame);
+    if (!diceEnabled() || !diceUsesFaceLog(cfg) || diceEventOn()) return null;
+    const n = Number(face);
+    if (!Number.isInteger(n) || n < 1 || n > 6) return null;
+    if (dicePendingFaces.length >= cfg.count) dicePendingFaces = [];
+    dicePendingFaces.push(n);
+    renderPendingFaces(cfg.count);
+    if (dicePendingFaces.length < cfg.count) return dicePendingFaces.slice();
+    const faces = dicePendingFaces.slice();
+    dicePendingFaces = [];
+    const d = DLx(); if (!d) return null;
+    const entry = d.logManualRoll(currentGame, faces, { gamesCatalog: GAMES });
+    if (!entry) { renderPendingFaces(cfg.count); return null; }
+    persistActive();
+    diceSetFaces(entry);
+    diceShowReadout(entry, true);
+    renderDiceUI();
+    return entry;
+  }
+  function undoPhysicalFace() {
+    if (!dicePendingFaces.length) return dicePendingFaces;
+    dicePendingFaces.pop();
+    const cfg = diceConfigFor(currentGame) || {};
+    renderPendingFaces(cfg.count || 5);
+    return dicePendingFaces.slice();
   }
   function toggleEventDie() {
     const d = DLx(); if (!d || !currentGame || !isCatan()) return false;
@@ -46495,6 +46862,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function renderDiceUI() {
     const d = DLx(); if (!d || !currentGame) { syncDiceTrigger(); return; }
+    syncEventDieChrome();
     const dist = d.getDistribution(currentGame, { gamesCatalog: GAMES });
     const tr = byId('dice-total-rolls'); if (tr) tr.textContent = `${dist.totalRolls} ${dist.totalRolls === 1 ? 'roll' : 'rolls'}`;
     const latest = dist.recent && dist.recent.length ? dist.recent[0] : null;
@@ -46526,6 +46894,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           }).join('')
         : '<span class="dice-recent-empty">No rolls logged yet</span>';
     }
+    const faceChart = byId('dice-face-chart');
+    if (faceChart && dist.faceCounts) {
+      const faceMax = Math.max(1, ...Object.keys(dist.faceCounts).map((k) => Number(dist.faceCounts[k]) || 0));
+      faceChart.classList.toggle('has-rolls', dist.faceTotal > 0);
+      for (let f = 1; f <= 6; f++) {
+        const col = faceChart.querySelector(`.dice-col[data-face="${f}"]`); if (!col) continue;
+        const count = Number(dist.faceCounts[f]) || 0;
+        const bar = col.querySelector('.dice-col-bar'), cnt = col.querySelector('.dice-col-count');
+        if (bar) bar.style.height = (dist.faceTotal ? (count / faceMax) * 100 : 0).toFixed(1) + '%';
+        if (cnt) cnt.textContent = count ? String(count) : '';
+        col.classList.toggle('is-hot', dist.faceTotal >= 3 && count === faceMax && count > 0);
+        col.setAttribute('aria-label', `Face ${f}: ${count} rolled`);
+      }
+      const faceHot = byId('dice-face-hot');
+      if (faceHot) {
+        const tops = [];
+        if (dist.faceTotal >= 3) {
+          for (let f = 1; f <= 6; f++) if ((Number(dist.faceCounts[f]) || 0) === faceMax && faceMax > 0) tops.push(f);
+        }
+        faceHot.textContent = tops.length ? `Hottest: ${tops.join(', ')}` : 'Faces 1–6';
+      }
+    }
     const evStats = byId('dice-event-stats');
     const ev = dist.eventDie || { total: 0, counts: {} };
     setHidden(evStats, !(ev.total > 0));
@@ -46544,7 +46934,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const d = DLx(); if (!d || !diceEnabled()) return null;
     const entry = d.rollDice(currentGame, { gamesCatalog: GAMES });
     if (!entry) return null;
-    const els = ['die-1', 'die-2', 'die-3', 'die-wrap-1', 'die-wrap-2', 'die-wrap-3'].map(byId).filter((el) => el && !el.hidden);
+    const cfgNow = diceConfigFor(currentGame) || {};
+    const cubeIds = diceCubeIds(cfgNow);
+    const wrapIds = diceWrapIds(cfgNow);
+    const extra = diceEventOn() ? ['die-3', 'die-wrap-3'] : [];
+    const els = cubeIds.concat(wrapIds, extra).map(byId).filter((el) => el && !el.hidden);
     els.forEach((el) => el.classList.remove('is-rolling'));
     void (els[0] && els[0].offsetWidth); // force reflow so back-to-back rolls restart the tumble
     diceSetFaces(entry);
@@ -47525,6 +47919,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentGame.rounds = (next.rounds || []).slice();
     currentGame.winner = next.winner;
     currentGame.version = next.version || currentGame.version;
+    const diceOn = !(next.rules && next.rules.diceRoller === false);
+    if (diceOn) currentGame.diceConfig = { count: 5, sides: 6, label: '5d6' };
+    else delete currentGame.diceConfig;
     persistActive();
     try { renderActive(); } catch (_) {}
   }
@@ -47534,7 +47931,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const started = L.createGame((pick && pick.sides) || currentGame.players, {
       id: currentGame.id,
       startTime: currentGame.startTime,
-      version: currentGame.version || 'Classic Yahtzee'
+      version: currentGame.version || 'Classic Yahtzee',
+      houseRules: currentGame.houseRules || {}
     });
     if (!started.ok) { alert(started.error || 'Could not start Yahtzee.'); return; }
     yzApply(started.state);
@@ -47542,6 +47940,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function renderYahtzee() {
     if (!currentGame) return;
     if (!currentGame.yz && YZL()) yzStartGame();
+    if (currentGame.yz) {
+      const diceOn = !(currentGame.yz.rules && currentGame.yz.rules.diceRoller === false);
+      if (diceOn) currentGame.diceConfig = { count: 5, sides: 6, label: '5d6' };
+      else delete currentGame.diceConfig;
+    }
     if (global.YahtzeeUI) global.YahtzeeUI.render();
   }
   function yzPrepareFinish(finished) {
@@ -48727,7 +49130,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
-    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
+    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
@@ -52014,6 +52417,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ],
 
     yahtzee: [
+      {
+        key: 'diceRoller', label: '3D Dice Roller', type: 'boolean',
+        defaultValue: true,
+        hint: 'Shows Roll Dice on the scoring screen and opens the 3D dice roller.',
+        diff: (v) => v ? '3D dice roller on.' : '3D dice roller off.'
+      },
       {
         key: 'upperBonus', label: 'Upper Section Bonus', type: 'number',
         defaultValue: 35, min: 0, max: 100, step: 5, unit: 'pts',
@@ -65530,20 +65939,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function mostRolledOf(counts) {
     const c = counts && typeof counts === 'object' ? counts : {};
+    const keys = Object.keys(c).map(Number).filter((n) => Number.isFinite(n)).sort((a, b) => a - b);
     let max = 0;
-    for (let n = 2; n <= 12; n++) max = Math.max(max, num(c[n] != null ? c[n] : c[String(n)]));
+    keys.forEach((n) => { max = Math.max(max, num(c[n] != null ? c[n] : c[String(n)])); });
     if (max <= 0) return [];
-    const tops = [];
-    for (let n = 2; n <= 12; n++) if (num(c[n] != null ? c[n] : c[String(n)]) === max) tops.push(n);
-    return tops;
+    return keys.filter((n) => num(c[n] != null ? c[n] : c[String(n)]) === max);
   }
 
   function enrichDiceStats(stats) {
     if (!stats || typeof stats !== 'object') return null;
     const total = num(stats.totalRolls);
     if (total <= 0) return null;
+    const cfg = stats.config && typeof stats.config === 'object' ? stats.config : null;
+    const sides = cfg && Number(cfg.sides) > 0 ? Number(cfg.sides) : 6;
+    const diceCount = cfg && Number(cfg.count) > 0 ? Number(cfg.count) : 2;
+    const minSum = diceCount;
+    const maxSum = diceCount * sides;
     const counts = {};
-    for (let n = 2; n <= 12; n++) counts[n] = num(stats.counts && (stats.counts[n] != null ? stats.counts[n] : stats.counts[String(n)]));
+    for (let n = minSum; n <= maxSum; n++) counts[n] = num(stats.counts && (stats.counts[n] != null ? stats.counts[n] : stats.counts[String(n)]));
     const out = {
       config: stats.config || null,
       totalRolls: total,
@@ -65552,6 +65965,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       counts: counts,
       mostRolled: mostRolledOf(counts)
     };
+    if (stats.faceCounts && typeof stats.faceCounts === 'object') {
+      const faces = {};
+      let faceTotal = 0;
+      for (let f = 1; f <= sides; f++) {
+        faces[f] = num(stats.faceCounts[f] != null ? stats.faceCounts[f] : stats.faceCounts[String(f)]);
+        faceTotal += faces[f];
+      }
+      if (faceTotal > 0) {
+        out.faceCounts = faces;
+        out.faceTotal = faceTotal;
+      }
+    }
     const ev = stats.eventDie || stats.eventCounts;
     if (ev && typeof ev === 'object') {
       const countsEv = ev.counts && typeof ev.counts === 'object' ? ev.counts : ev;

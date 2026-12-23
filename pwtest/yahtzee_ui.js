@@ -171,6 +171,21 @@ async function fillCard(P, playerIndex) {
     }));
     check(vp.n + ' leader crown shows when one player is ahead', after.crown, after);
     check(vp.n + ' YAHTZEE pill uses a crimson-to-gold gradient', /gradient/.test(after.yahtzeeBg || ''), after);
+    const rollBtn = await P.evaluate(() => {
+      const b = document.getElementById('yz-roll');
+      const r = b && b.getBoundingClientRect();
+      const g = window.ScoreTracker.getState().currentGame;
+      return {
+        visible: !!(b && !b.hidden && r && r.width > 40 && r.height >= 32),
+        text: b && b.textContent.replace(/\s+/g, ' ').trim(),
+        w: r && r.width,
+        full: r && r.width > innerWidth * 0.86,
+        cfg: g && g.diceConfig,
+        diceRoller: g && g.yz && g.yz.rules && g.yz.rules.diceRoller
+      };
+    });
+    check(vp.n + ' compact Roll Dice button is on the scoring screen', rollBtn.visible && /Roll Dice/.test(rollBtn.text || '') && !rollBtn.full, rollBtn);
+    check(vp.n + ' Yahtzee diceConfig is 5d6 when diceRoller is on', rollBtn.cfg && rollBtn.cfg.count === 5 && rollBtn.cfg.sides === 6 && rollBtn.cfg.label === '5d6' && rollBtn.diceRoller !== false, rollBtn);
     if (vp.n === 'pwa' || vp.n === 'safari') {
       const fold = await P.evaluate(() => {
         const six = document.querySelector('.yz-row[data-key="sixes"]').getBoundingClientRect();
@@ -223,10 +238,123 @@ async function fillCard(P, playerIndex) {
     await ctx.close();
   }
 
-  await startAndScore(PWA, 'iphone-pwa.png');
-  await startAndScore(SAFARI, 'iphone-safari.png');
-  await startAndScore(IPAD, 'ipad.png');
-  await startAndScore(DESK, 'desktop.png');
+  await startAndScore(PWA, 'yahtzee-roll-iphone-pwa.png');
+  await startAndScore(SAFARI, 'yahtzee-roll-iphone-safari.png');
+  await startAndScore(IPAD, 'yahtzee-roll-ipad.png');
+  await startAndScore(DESK, 'yahtzee-roll-desktop.png');
+
+  async function rollTracker(vp, shotName) {
+    const { ctx, P, errs } = await openGame(vp);
+    await P.click('#game-grid .game-card[data-game="yahtzee"]');
+    await L.sleep(350);
+    await addPlayer(P, 'Rand');
+    await addPlayer(P, 'Audrey');
+    await P.click('#btn-v21-start-scoring');
+    await L.sleep(700);
+    await P.click('#yz-roll');
+    await L.sleep(350);
+    const opened = await P.evaluate(() => {
+      const m = document.getElementById('dice-modal');
+      const vis = (id) => {
+        const el = document.getElementById(id);
+        return !!(el && !el.hidden && getComputedStyle(el).display !== 'none');
+      };
+      const sheet = document.querySelector('#dice-modal .dice-sheet');
+      const sr = sheet && sheet.getBoundingClientRect();
+      return {
+        open: m && !m.hidden,
+        title: (document.getElementById('dice-modal-title') || {}).textContent,
+        d1: vis('die-wrap-1'), d2: vis('die-wrap-2'), d3: vis('die-wrap-n3'), d4: vis('die-wrap-4'), d5: vis('die-wrap-5'),
+        event: vis('die-wrap-3'),
+        faceLog: vis('dice-face-log'),
+        phys2d6: vis('dice-phys-block'),
+        overflow: document.documentElement.scrollWidth > innerWidth + 1,
+        sheetW: sr && sr.width,
+        dice: [...document.querySelectorAll('#dice-stage .die-wrap')].filter((el) => !el.hidden && getComputedStyle(el).display !== 'none').map((el) => {
+          const r = el.getBoundingClientRect();
+          return { id: el.id, w: r.width, left: r.left, right: r.right };
+        })
+      };
+    });
+    check(vp.n + ' Roll Dice opens the 5d6 modal', opened.open && /5d6/.test(opened.title || ''), opened);
+    check(vp.n + ' modal shows five dice and hides the C&K event die', opened.d1 && opened.d2 && opened.d3 && opened.d4 && opened.d5 && !opened.event, opened);
+    check(vp.n + ' physical 5d6 uses face log, not the 2d6 sum grid', opened.faceLog && !opened.phys2d6, opened);
+    check(vp.n + ' 5d6 modal does not overflow the viewport', !opened.overflow && opened.sheetW <= vp.w + 1, opened);
+    const diceFit = opened.dice.length === 5 && opened.dice.every((d) => d.left >= -1 && d.right <= vp.w + 1 && d.w >= 28);
+    check(vp.n + ' five dice stay on screen without squishing below 28px', diceFit, opened.dice);
+
+    await P.click('#dice-roll-btn');
+    await L.sleep(200);
+    await P.click('#dice-roll-btn');
+    await L.sleep(200);
+    await P.click('#dice-roll-btn');
+    await L.sleep(200);
+    for (const f of [6, 6, 5, 5, 5, 1, 2, 3, 4, 5, 4, 4, 4, 4, 1]) {
+      await P.click('#dice-face-grid .dice-face-btn[data-face="' + f + '"]');
+      await L.sleep(40);
+    }
+    const rolled = await P.evaluate(() => {
+      const g = window.ScoreTracker.getState().currentGame;
+      const dist = window.DiceLogic.getDistribution(g);
+      return {
+        n: g.diceRolls.length,
+        digital: dist.digitalCount,
+        manual: dist.manualCount,
+        faces: dist.faceCounts,
+        faceTotal: dist.faceTotal,
+        last: g.diceRolls[g.diceRolls.length - 1],
+        hot: (document.getElementById('dice-total-rolls') || {}).textContent
+      };
+    });
+    check(vp.n + ' virtual rolls and physical 5-face logs both record', rolled.n === 6 && rolled.digital === 3 && rolled.manual === 3 && rolled.faceTotal === 30, rolled);
+    check(vp.n + ' physical log stored explicit faces', rolled.last && Array.isArray(rolled.last.dice) && rolled.last.dice.length === 5, rolled.last);
+    await P.screenshot({ path: path.join(OUT, shotName), fullPage: false });
+    await P.evaluate(() => window.closeDiceModal && closeDiceModal());
+    const pageErrs = errs.filter((e) => !/favicon|Download the React DevTools/i.test(e));
+    check(vp.n + ' dice modal has zero console or page errors', pageErrs.length === 0, pageErrs);
+    return { ctx, P };
+  }
+
+  {
+    const { ctx } = await rollTracker(PWA, 'yahtzee-5d6-modal-iphone.png');
+    await ctx.close();
+  }
+  {
+    const { ctx } = await rollTracker(DESK, 'yahtzee-5d6-modal-desktop.png');
+    await ctx.close();
+  }
+
+  // diceRoller off hides the button
+  {
+    const { ctx, P } = await openGame(PWA);
+    await P.click('#game-grid .game-card[data-game="yahtzee"]');
+    await L.sleep(350);
+    await addPlayer(P, 'Rand');
+    await addPlayer(P, 'Audrey');
+    await P.evaluate(() => { if (window.v22ToggleHouseRules) window.v22ToggleHouseRules(true); });
+    await L.sleep(150);
+    const knob = await P.$('#v22-hr-knobs .v22-hr-row[data-key="diceRoller"] input');
+    check('Yahtzee setup shows the 3D Dice Roller toggle', !!knob, !!knob);
+    if (knob) await P.evaluate(() => {
+      const input = document.querySelector('#v22-hr-knobs .v22-hr-row[data-key="diceRoller"] input');
+      if (input && input.checked) input.click();
+    });
+    await L.sleep(80);
+    await P.click('#btn-v21-start-scoring');
+    await L.sleep(700);
+    const off = await P.evaluate(() => {
+      const g = window.ScoreTracker.getState().currentGame;
+      const b = document.getElementById('yz-roll');
+      return {
+        hidden: !b || b.hidden || getComputedStyle(b).display === 'none' || (b.parentElement && b.parentElement.hidden),
+        cfg: g && g.diceConfig,
+        diceRoller: g && g.yz && g.yz.rules && g.yz.rules.diceRoller,
+        house: g && g.houseRules
+      };
+    });
+    check('diceRoller off hides Roll Dice and clears 5d6 config', off.hidden && !off.cfg && off.diceRoller === false, off);
+    await ctx.close();
+  }
 
   // Finish + History
   {
@@ -237,6 +365,18 @@ async function fillCard(P, playerIndex) {
     await addPlayer(P, 'Audrey');
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
+    await P.click('#yz-roll');
+    await L.sleep(250);
+    await P.click('#dice-roll-btn');
+    await L.sleep(150);
+    await P.click('#dice-roll-btn');
+    await L.sleep(150);
+    for (const f of [1, 1, 1, 1, 1]) {
+      await P.click('#dice-face-grid .dice-face-btn[data-face="' + f + '"]');
+      await L.sleep(40);
+    }
+    await P.evaluate(() => window.closeDiceModal && closeDiceModal());
+    await L.sleep(150);
     await fillCard(P, 0);
     await fillCard(P, 1);
     const done = await P.evaluate(() => {
@@ -272,7 +412,27 @@ async function fillCard(P, playerIndex) {
       return { n: cards.length, text: cards.map((c) => c.textContent).join(' | ') };
     });
     check('History shows the finished Yahtzee game', /Yahtzee/.test(hist.text), hist);
-    await P.screenshot({ path: path.join(OUT, 'history.png'), fullPage: false });
+    const saved = await P.evaluate(() => {
+      const h = (window.ScoreTracker.getState().history || []).find((x) => x.type === 'yahtzee');
+      return h && h.meta && h.meta.diceStats;
+    });
+    check('Finished Yahtzee record stores diceStats for 5d6', !!(saved && saved.totalRolls === 3 && saved.config && saved.config.label === '5d6' && saved.faceCounts && saved.counts && (saved.counts[5] >= 1 || saved.counts['5'] >= 1)), saved);
+    const card = await P.$('.v27-hl-card[data-game="yahtzee"], .history-item, .v27-hl-card');
+    if (card) await card.click();
+    await L.sleep(500);
+    const detail = await P.evaluate(() => {
+      const sheet = document.getElementById('v26-hist-sheet') || document.body;
+      return { text: sheet.textContent || '', dice: !!document.querySelector('.v26-hist-dice, .history-dice') };
+    });
+    check('History detail shows the Yahtzee roll tracker summary', /dice rolls?/.test(detail.text) || detail.dice, detail);
+    await P.evaluate(() => {
+      const body = document.querySelector('#v26-hist-sheet .v26-hist-body');
+      if (body) body.scrollTop = body.scrollHeight;
+      const line = document.querySelector('.v26-hist-dice, .history-dice');
+      if (line) line.scrollIntoView({ block: 'end' });
+    });
+    await L.sleep(200);
+    await P.screenshot({ path: path.join(OUT, 'yahtzee-history-dicestats.png'), fullPage: false });
     await ctx.close();
   }
 
