@@ -2861,15 +2861,28 @@
     const chart = byId('dice-chart-bars'); if (!chart || !cfg) return;
     const min = cfg.minSum, max = cfg.maxSum;
     const wide = (max - min + 1) > 11;
+    const twoD6 = cfg.count === 2 && cfg.sides === 6;
     chart.classList.toggle('is-wide', wide);
+    chart.classList.toggle('is-2d6', twoD6);
     chart.setAttribute('aria-label', `Roll distribution chart for totals ${min} through ${max}`);
     const have = chart.querySelectorAll('.dice-col').length;
-    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) return;
+    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) {
+      markSumChartTicks(chart, min, max, wide);
+      return;
+    }
     let html = '';
     for (let s = min; s <= max; s++) {
       html += `<div class="dice-col" data-sum="${s}"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">${s}</span></div>`;
     }
     chart.innerHTML = html;
+    markSumChartTicks(chart, min, max, wide);
+  }
+  function markSumChartTicks(chart, min, max, wide) {
+    const ticks = wide ? { 5: 1, 10: 1, 15: 1, 18: 1, 20: 1, 25: 1, 30: 1 } : null;
+    chart.querySelectorAll('.dice-col').forEach((col) => {
+      const sum = Number(col.getAttribute('data-sum'));
+      col.classList.toggle('is-tick', !wide || !!(ticks && ticks[sum]) || sum === min || sum === max);
+    });
   }
   function pickPhysicalFace(face) {
     const cfg = diceConfigFor(currentGame);
@@ -2920,6 +2933,9 @@
     const dist = d.getDistribution(currentGame, { gamesCatalog: GAMES });
     const tr = byId('dice-total-rolls'); if (tr) tr.textContent = `${dist.totalRolls} ${dist.totalRolls === 1 ? 'roll' : 'rolls'}`;
     const latest = dist.recent && dist.recent.length ? dist.recent[0] : null;
+    const wideChart = !!(dist.config && (dist.config.maxSum - dist.config.minSum + 1) > 11);
+    const maxCount = Math.max(1, dist.maxCount || 0);
+    const maxExpected = Math.max(0.0001, ...dist.rows.map((r) => r.expectedCount || 0));
     const scale = Math.max(1, ...dist.rows.map((r) => Math.max(r.actualPct, r.theoreticalPct))) * 1.08;
     const chart = byId('dice-chart-bars');
     if (chart) {
@@ -2927,8 +2943,14 @@
       dist.rows.forEach((r) => {
         const col = chart.querySelector(`.dice-col[data-sum="${r.sum}"]`); if (!col) return;
         const bar = col.querySelector('.dice-col-bar'), exp = col.querySelector('.dice-col-expected'), cnt = col.querySelector('.dice-col-count');
-        if (bar) bar.style.height = (dist.totalRolls ? (r.actualPct / scale) * 100 : 0).toFixed(1) + '%';
-        if (exp) exp.style.bottom = ((r.theoreticalPct / scale) * 100).toFixed(1) + '%';
+        const barPct = wideChart
+          ? (dist.totalRolls ? (r.count / maxCount) * 100 : 0)
+          : (dist.totalRolls ? (r.actualPct / scale) * 100 : 0);
+        const expPct = wideChart
+          ? ((r.expectedCount || 0) / maxExpected) * 100
+          : ((r.theoreticalPct / scale) * 100);
+        if (bar) bar.style.height = barPct.toFixed(1) + '%';
+        if (exp) exp.style.bottom = expPct.toFixed(1) + '%';
         if (cnt) cnt.textContent = r.count ? String(r.count) : '';
         col.classList.toggle('is-hot', !!r.isHot);
         col.classList.toggle('is-latest', !!latest && latest.sum === r.sum);

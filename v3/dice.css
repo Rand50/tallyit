@@ -599,8 +599,8 @@ body.theme-catan #die-2 .pip {
   transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1), background .2s ease;
 }
 
-.dice-col[data-sum="6"] .dice-col-bar,
-.dice-col[data-sum="8"] .dice-col-bar {
+.dice-chart.is-2d6 .dice-col[data-sum="6"] .dice-col-bar,
+.dice-chart.is-2d6 .dice-col[data-sum="8"] .dice-col-bar {
   background: rgba(224, 82, 82, 0.52);
 }
 
@@ -638,8 +638,8 @@ body.theme-catan #die-2 .pip {
   line-height: 1;
 }
 
-.dice-col[data-sum="6"] .dice-col-label,
-.dice-col[data-sum="8"] .dice-col-label {
+.dice-chart.is-2d6 .dice-col[data-sum="6"] .dice-col-label,
+.dice-chart.is-2d6 .dice-col[data-sum="8"] .dice-col-label {
   color: var(--dm-crimson);
 }
 
@@ -1011,18 +1011,26 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 
 /* ---------- 5d6 stage, face log, and face chart (Yahtzee) ---------- */
 .dice-stage.is-five-dice {
-  --die-sz: 46px;
-  --die-half: 23px;
-  gap: 0.38rem;
+  --die-sz: 38px;
+  --die-half: 19px;
+  gap: 10px;
   flex-wrap: nowrap;
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+  overflow: visible;
 }
 
-.dice-stage.is-five-dice .die-face { padding: 6px; border-radius: 8px; }
-.dice-stage.is-five-dice .pip { width: 7px; height: 7px; }
-.dice-stage.is-five-dice .die-face.f1 .pip { width: 9px; height: 9px; }
-.dice-stage.is-five-dice .die-shadow { width: 38px; height: 8px; }
+.dice-stage.is-five-dice .die-wrap { flex: 0 0 auto; }
+.dice-stage.is-five-dice .die-face { padding: 5px; border-radius: 7px; }
+.dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
+.dice-stage.is-five-dice .die-shadow { width: 30px; height: 7px; }
+.dice-stage.is-five-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); }
+.dice-stage.is-five-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); }
+.dice-stage.is-five-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); }
+.dice-stage.is-five-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); }
 
 .dice-face-log { display: none; }
 .dice-face-log:not([hidden]):not(.hidden) { display: block; }
@@ -1090,21 +1098,45 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 .dice-face-chart { grid-template-columns: repeat(6, 1fr); }
 
 .dice-chart.is-wide {
-  display: flex;
-  overflow-x: auto;
-  gap: 3px;
-  grid-template-columns: none;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  overflow: visible;
+  gap: 1px;
+  width: 100%;
 }
-.dice-chart.is-wide::-webkit-scrollbar { display: none; }
-.dice-chart.is-wide .dice-col { flex: 0 0 18px; }
+.dice-chart.is-wide .dice-col { min-width: 0; gap: 2px; }
+.dice-chart.is-wide .dice-col-count { font-size: 0.52rem; min-height: 0.7rem; }
+.dice-chart.is-wide .dice-col-label {
+  font-size: 0.5rem;
+  letter-spacing: -0.03em;
+}
+.dice-chart.is-wide .dice-col:not(.is-tick) .dice-col-label { visibility: hidden; }
+.dice-chart.is-wide .dice-col-bar { transition: none; }
+.dice-chart.is-wide .dice-col-expected { left: 0; right: 0; }
 
 #dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
 
 @media (max-width: 420px) {
   .dice-stage.is-five-dice {
+    --die-sz: 34px;
+    --die-half: 17px;
+    gap: 8px;
+  }
+  .dice-chart.is-wide .dice-col-label { font-size: 0.46rem; }
+  .dice-sheet { gap: 0.42rem; max-height: 92dvh; padding-bottom: 0.7rem; }
+  .dice-face-chart { height: 76px; }
+  .dice-chart.is-wide { height: 88px; }
+  .dice-stage-card { padding: 0.55rem 0.65rem 0.5rem; gap: 0.42rem; }
+  .dice-face-slot { min-height: 30px; }
+  .dice-face-btn { min-height: 38px; }
+  .dice-face-undo { min-height: 32px; margin-top: 0.3rem; }
+  .dice-chart-legend { margin-top: 0.3rem; padding-top: 0.28rem; }
+}
+
+@media (min-width: 700px) {
+  .dice-stage.is-five-dice {
     --die-sz: 42px;
     --die-half: 21px;
-    gap: 0.28rem;
+    gap: 12px;
   }
 }

@@ -3006,8 +3006,8 @@ body.theme-catan #die-2 .pip {
   transition: height 280ms cubic-bezier(0.22, 1, 0.36, 1), background .2s ease;
 }
 
-.dice-col[data-sum="6"] .dice-col-bar,
-.dice-col[data-sum="8"] .dice-col-bar {
+.dice-chart.is-2d6 .dice-col[data-sum="6"] .dice-col-bar,
+.dice-chart.is-2d6 .dice-col[data-sum="8"] .dice-col-bar {
   background: rgba(224, 82, 82, 0.52);
 }
 
@@ -3045,8 +3045,8 @@ body.theme-catan #die-2 .pip {
   line-height: 1;
 }
 
-.dice-col[data-sum="6"] .dice-col-label,
-.dice-col[data-sum="8"] .dice-col-label {
+.dice-chart.is-2d6 .dice-col[data-sum="6"] .dice-col-label,
+.dice-chart.is-2d6 .dice-col[data-sum="8"] .dice-col-label {
   color: var(--dm-crimson);
 }
 
@@ -3418,18 +3418,26 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 
 
 .dice-stage.is-five-dice {
-  --die-sz: 46px;
-  --die-half: 23px;
-  gap: 0.38rem;
+  --die-sz: 38px;
+  --die-half: 19px;
+  gap: 10px;
   flex-wrap: nowrap;
-  padding-left: 0;
-  padding-right: 0;
+  padding-left: 2px;
+  padding-right: 2px;
+  overflow: visible;
 }
 
-.dice-stage.is-five-dice .die-face { padding: 6px; border-radius: 8px; }
-.dice-stage.is-five-dice .pip { width: 7px; height: 7px; }
-.dice-stage.is-five-dice .die-face.f1 .pip { width: 9px; height: 9px; }
-.dice-stage.is-five-dice .die-shadow { width: 38px; height: 8px; }
+.dice-stage.is-five-dice .die-wrap { flex: 0 0 auto; }
+.dice-stage.is-five-dice .die-face { padding: 5px; border-radius: 7px; }
+.dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
+.dice-stage.is-five-dice .die-shadow { width: 30px; height: 7px; }
+.dice-stage.is-five-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); }
+.dice-stage.is-five-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); }
+.dice-stage.is-five-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); }
+.dice-stage.is-five-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); }
 
 .dice-face-log { display: none; }
 .dice-face-log:not([hidden]):not(.hidden) { display: block; }
@@ -3497,22 +3505,46 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 .dice-face-chart { grid-template-columns: repeat(6, 1fr); }
 
 .dice-chart.is-wide {
-  display: flex;
-  overflow-x: auto;
-  gap: 3px;
-  grid-template-columns: none;
-  scrollbar-width: none;
+  display: grid;
+  grid-template-columns: repeat(26, minmax(0, 1fr));
+  overflow: visible;
+  gap: 1px;
+  width: 100%;
 }
-.dice-chart.is-wide::-webkit-scrollbar { display: none; }
-.dice-chart.is-wide .dice-col { flex: 0 0 18px; }
+.dice-chart.is-wide .dice-col { min-width: 0; gap: 2px; }
+.dice-chart.is-wide .dice-col-count { font-size: 0.52rem; min-height: 0.7rem; }
+.dice-chart.is-wide .dice-col-label {
+  font-size: 0.5rem;
+  letter-spacing: -0.03em;
+}
+.dice-chart.is-wide .dice-col:not(.is-tick) .dice-col-label { visibility: hidden; }
+.dice-chart.is-wide .dice-col-bar { transition: none; }
+.dice-chart.is-wide .dice-col-expected { left: 0; right: 0; }
 
 #dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
 
 @media (max-width: 420px) {
   .dice-stage.is-five-dice {
+    --die-sz: 34px;
+    --die-half: 17px;
+    gap: 8px;
+  }
+  .dice-chart.is-wide .dice-col-label { font-size: 0.46rem; }
+  .dice-sheet { gap: 0.42rem; max-height: 92dvh; padding-bottom: 0.7rem; }
+  .dice-face-chart { height: 76px; }
+  .dice-chart.is-wide { height: 88px; }
+  .dice-stage-card { padding: 0.55rem 0.65rem 0.5rem; gap: 0.42rem; }
+  .dice-face-slot { min-height: 30px; }
+  .dice-face-btn { min-height: 38px; }
+  .dice-face-undo { min-height: 32px; margin-top: 0.3rem; }
+  .dice-chart-legend { margin-top: 0.3rem; padding-top: 0.28rem; }
+}
+
+@media (min-width: 700px) {
+  .dice-stage.is-five-dice {
     --die-sz: 42px;
     --die-half: 21px;
-    gap: 0.28rem;
+    gap: 12px;
   }
 }
 
@@ -13794,7 +13826,13 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     margin-right: auto;
   }
   body.theme-yahtzee .yz-switch { display: none; }
-  body.theme-yahtzee .yz-grand { width: min(1120px, calc(100% - 64px)); }
+  body.theme-yahtzee .yz-grand {
+    width: min(1120px, calc(100% - 64px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+  body.theme-yahtzee .yz-grand .yz-roll { min-height: 32px; }
   body.theme-yahtzee .yz-ledger {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -13807,7 +13845,7 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   body.theme-yahtzee .yz-section-h { margin-bottom: 2px; }
   body.theme-yahtzee .yz-row { margin-bottom: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 28px; padding-top: 0; }
-  body.theme-yahtzee .yz-lower .yz-subtotal { display: none; }
+  body.theme-yahtzee .yz-lower .yz-subtotal { display: flex; }
   body.theme-yahtzee .yz-yzbonus { min-height: 36px; margin-top: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 32px; }
   body.theme-yahtzee #yz-shell { padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
@@ -18964,6 +19002,10 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 .v26-hist-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 2px 8px; }
 .v26-hist-sec-h h3 { margin: 0; font: 800 0.98rem/1.2 var(--v26-head-font); }
 .v26-hist-hint { color: var(--v26-muted); font-size: 0.78rem; text-align: right; }
+.v26-hist-dice-panel .v26-hist-dice { margin: 0 0 10px; }
+.v26-hist-dice-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.v26-hist-dice-face { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; border-radius: 10px; border: 1px solid var(--v26-border); background: var(--v26-surface); color: var(--v26-muted); font-size: 0.78rem; font-weight: 700; }
+.v26-hist-dice-face b { color: var(--v26-text); font-size: 0.95rem; }
 
 
 .v26-hist-standings { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
@@ -25422,7 +25464,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <span id="dice-hot-summary" class="dice-sec-hint">Expected vs. actual</span>
       </div>
       <div class="dice-chart-card">
-        <div id="dice-chart-bars" class="dice-chart" aria-label="Roll distribution chart for totals 2 through 12">
+        <div id="dice-chart-bars" class="dice-chart is-2d6" aria-label="Roll distribution chart for totals 2 through 12">
           <div class="dice-col" data-sum="2"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">2</span></div>
           <div class="dice-col" data-sum="3"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">3</span></div>
           <div class="dice-col" data-sum="4"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">4</span></div>
@@ -40414,10 +40456,20 @@ window.SocialUI = (function () {
     showMsg('');
     renderStandings(s, A);
     var roll = $('yz-roll');
-    var rollRow = roll && roll.parentElement;
+    var rollRow = doc.querySelector('.yz-roll-row');
+    var grand = doc.querySelector('.yz-grand');
     var diceOn = !(s.rules && s.rules.diceRoller === false);
+    var desk = global.matchMedia && global.matchMedia('(min-width: 1024px)').matches;
+    if (roll && grand && rollRow) {
+      if (desk) {
+        if (roll.parentElement !== grand) grand.insertBefore(roll, grand.querySelector('strong'));
+        rollRow.hidden = true;
+      } else {
+        if (roll.parentElement !== rollRow) rollRow.appendChild(roll);
+        rollRow.hidden = !diceOn;
+      }
+    }
     if (roll) roll.hidden = !diceOn;
-    if (rollRow && rollRow.classList.contains('yz-roll-row')) rollRow.hidden = !diceOn;
     renderTabs(s);
     renderRows(s, A, 'upper', 'yz-upper-rows');
     renderRows(s, A, 'lower', 'yz-lower-rows');
@@ -46807,15 +46859,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const chart = byId('dice-chart-bars'); if (!chart || !cfg) return;
     const min = cfg.minSum, max = cfg.maxSum;
     const wide = (max - min + 1) > 11;
+    const twoD6 = cfg.count === 2 && cfg.sides === 6;
     chart.classList.toggle('is-wide', wide);
+    chart.classList.toggle('is-2d6', twoD6);
     chart.setAttribute('aria-label', `Roll distribution chart for totals ${min} through ${max}`);
     const have = chart.querySelectorAll('.dice-col').length;
-    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) return;
+    if (have === (max - min + 1) && chart.querySelector(`.dice-col[data-sum="${min}"]`) && chart.querySelector(`.dice-col[data-sum="${max}"]`)) {
+      markSumChartTicks(chart, min, max, wide);
+      return;
+    }
     let html = '';
     for (let s = min; s <= max; s++) {
       html += `<div class="dice-col" data-sum="${s}"><span class="dice-col-count"></span><div class="dice-col-track"><div class="dice-col-bar"></div><div class="dice-col-expected"></div></div><span class="dice-col-label">${s}</span></div>`;
     }
     chart.innerHTML = html;
+    markSumChartTicks(chart, min, max, wide);
+  }
+  function markSumChartTicks(chart, min, max, wide) {
+    const ticks = wide ? { 5: 1, 10: 1, 15: 1, 18: 1, 20: 1, 25: 1, 30: 1 } : null;
+    chart.querySelectorAll('.dice-col').forEach((col) => {
+      const sum = Number(col.getAttribute('data-sum'));
+      col.classList.toggle('is-tick', !wide || !!(ticks && ticks[sum]) || sum === min || sum === max);
+    });
   }
   function pickPhysicalFace(face) {
     const cfg = diceConfigFor(currentGame);
@@ -46866,6 +46931,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const dist = d.getDistribution(currentGame, { gamesCatalog: GAMES });
     const tr = byId('dice-total-rolls'); if (tr) tr.textContent = `${dist.totalRolls} ${dist.totalRolls === 1 ? 'roll' : 'rolls'}`;
     const latest = dist.recent && dist.recent.length ? dist.recent[0] : null;
+    const wideChart = !!(dist.config && (dist.config.maxSum - dist.config.minSum + 1) > 11);
+    const maxCount = Math.max(1, dist.maxCount || 0);
+    const maxExpected = Math.max(0.0001, ...dist.rows.map((r) => r.expectedCount || 0));
     const scale = Math.max(1, ...dist.rows.map((r) => Math.max(r.actualPct, r.theoreticalPct))) * 1.08;
     const chart = byId('dice-chart-bars');
     if (chart) {
@@ -46873,8 +46941,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       dist.rows.forEach((r) => {
         const col = chart.querySelector(`.dice-col[data-sum="${r.sum}"]`); if (!col) return;
         const bar = col.querySelector('.dice-col-bar'), exp = col.querySelector('.dice-col-expected'), cnt = col.querySelector('.dice-col-count');
-        if (bar) bar.style.height = (dist.totalRolls ? (r.actualPct / scale) * 100 : 0).toFixed(1) + '%';
-        if (exp) exp.style.bottom = ((r.theoreticalPct / scale) * 100).toFixed(1) + '%';
+        const barPct = wideChart
+          ? (dist.totalRolls ? (r.count / maxCount) * 100 : 0)
+          : (dist.totalRolls ? (r.actualPct / scale) * 100 : 0);
+        const expPct = wideChart
+          ? ((r.expectedCount || 0) / maxExpected) * 100
+          : ((r.theoreticalPct / scale) * 100);
+        if (bar) bar.style.height = barPct.toFixed(1) + '%';
+        if (exp) exp.style.bottom = expPct.toFixed(1) + '%';
         if (cnt) cnt.textContent = r.count ? String(r.count) : '';
         col.classList.toggle('is-hot', !!r.isHot);
         col.classList.toggle('is-latest', !!latest && latest.sum === r.sum);
@@ -58355,6 +58429,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
       + (ae ? aeTeam(ae) : standings(model)) + main
       + ((() => { try { return (global.TallyItCatanLogged && TallyItCatanLogged.detailHtml) ? TallyItCatanLogged.detailHtml(d.record) : ''; } catch (_) { return ''; } })())
+      + diceStatsSection(d)
       + (!d.canEdit ? `<p class="v26-hist-ro">${IC.lock}<span>${d.creatorGone ? 'Read-only. The player who recorded this game deleted their account.' : 'Read-only' + (d.record && (d.record.createdByName) ? '. Only ' + esc(d.record.createdByName) + ' can edit this game.' : '. Only the player who recorded this game can edit it.')}</span></p>` : '')
       + footerArea(d);
   }
@@ -58369,8 +58444,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     // v53: Catan roll stats render as a histogram in the scorecard; keep the muted line for other dice games.
     const rec = d && d.record;
     if (rec && String(rec.type || rec.game_key || '') === 'catan' && global.TallyItCatanLogged) return '';
+    if (st.faceCounts) return '';
     const n = Number(st.totalRolls);
     return `<p class="v26-hist-dice">${n} dice ${n === 1 ? 'roll' : 'rolls'}</p>`;
+  }
+  function diceStatsSection(d) {
+    const st = diceStatsOf(d); if (!st || !st.faceCounts) return '';
+    const rec = d && d.record;
+    if (rec && String(rec.type || rec.game_key || '') === 'catan') return '';
+    const n = Number(st.totalRolls);
+    const label = (st.config && st.config.label) || '';
+    const faces = [1, 2, 3, 4, 5, 6].map((f) => {
+      const c = Number(st.faceCounts[f] != null ? st.faceCounts[f] : st.faceCounts[String(f)]) || 0;
+      return `<span class="v26-hist-dice-face"><b>${f}</b> ${c}</span>`;
+    }).join('');
+    return `<section class="v26-hist-sec v26-hist-dice-panel" aria-label="Roll stats">
+      <div class="v26-hist-sec-h"><h3>Roll stats</h3><span class="v26-hist-hint">${n} dice ${n === 1 ? 'roll' : 'rolls'}${label ? ' · ' + esc(label) : ''}</span></div>
+      <p class="v26-hist-dice">${n} dice ${n === 1 ? 'roll' : 'rolls'}${st.digitalCount != null ? ' · ' + Number(st.digitalCount) + ' digital' : ''}${st.manualCount != null ? ' · ' + Number(st.manualCount) + ' physical' : ''}</p>
+      <div class="v26-hist-dice-faces">${faces}</div>
+    </section>`;
   }
   function footerArea(d) {
     const dice = diceLine(d), owner = ownerActions(d);

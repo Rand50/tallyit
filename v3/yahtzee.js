@@ -274,10 +274,20 @@
     showMsg('');
     renderStandings(s, A);
     var roll = $('yz-roll');
-    var rollRow = roll && roll.parentElement;
+    var rollRow = doc.querySelector('.yz-roll-row');
+    var grand = doc.querySelector('.yz-grand');
     var diceOn = !(s.rules && s.rules.diceRoller === false);
+    var desk = global.matchMedia && global.matchMedia('(min-width: 1024px)').matches;
+    if (roll && grand && rollRow) {
+      if (desk) {
+        if (roll.parentElement !== grand) grand.insertBefore(roll, grand.querySelector('strong'));
+        rollRow.hidden = true;
+      } else {
+        if (roll.parentElement !== rollRow) rollRow.appendChild(roll);
+        rollRow.hidden = !diceOn;
+      }
+    }
     if (roll) roll.hidden = !diceOn;
-    if (rollRow && rollRow.classList.contains('yz-roll-row')) rollRow.hidden = !diceOn;
     renderTabs(s);
     renderRows(s, A, 'upper', 'yz-upper-rows');
     renderRows(s, A, 'lower', 'yz-lower-rows');

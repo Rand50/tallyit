@@ -661,7 +661,13 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
     margin-right: auto;
   }
   body.theme-yahtzee .yz-switch { display: none; }
-  body.theme-yahtzee .yz-grand { width: min(1120px, calc(100% - 64px)); }
+  body.theme-yahtzee .yz-grand {
+    width: min(1120px, calc(100% - 64px));
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 12px;
+  }
+  body.theme-yahtzee .yz-grand .yz-roll { min-height: 32px; }
   body.theme-yahtzee .yz-ledger {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -674,7 +680,7 @@ body.theme-yahtzee #yz-shell input:focus-visible { outline: 2px solid var(--yz-s
   body.theme-yahtzee .yz-section-h { margin-bottom: 2px; }
   body.theme-yahtzee .yz-row { margin-bottom: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 28px; padding-top: 0; }
-  body.theme-yahtzee .yz-lower .yz-subtotal { display: none; }
+  body.theme-yahtzee .yz-lower .yz-subtotal { display: flex; }
   body.theme-yahtzee .yz-yzbonus { min-height: 36px; margin-top: 0; }
   body.theme-yahtzee .yz-subtotal { min-height: 32px; }
   body.theme-yahtzee #yz-shell { padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
