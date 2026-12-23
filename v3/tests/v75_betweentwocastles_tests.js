@@ -244,7 +244,9 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /BetweenTwoCastlesEngineSync/);
   assert.match(markup, /id="btc-shell"/);
-  assert.match(markup, /Save Game/);
+  assert.ok(!/id="btc-undo"/.test(markup) && !/id="btc-save"/.test(markup), 'scoring uses the shared dock, not a second Undo / Save Game bar');
+  assert.ok(!/btc-modes/.test(markup), 'Players standings stay visible, so the Castles / Players toggle is omitted');
+  assert.match(ui, /tt-44-exempt/);
   assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);

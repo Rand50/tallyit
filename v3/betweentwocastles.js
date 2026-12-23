@@ -89,7 +89,7 @@
     A.activeRows(s).forEach(function (row) {
       var btn = doc.createElement('button');
       btn.type = 'button';
-      btn.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
+      btn.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
       btn.dataset.key = row.key;
       btn.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
@@ -133,16 +133,6 @@
   function bindOnce() {
     if (!doc || bindOnce.done) return;
     bindOnce.done = true;
-    var castlesBtn = $('btc-mode-castles');
-    var playersBtn = $('btc-mode-players');
-    if (castlesBtn) castlesBtn.addEventListener('click', function () {
-      var A = api(); var s = state(); if (!A || !s) return;
-      apply(A.setView(s, 'castles'));
-    });
-    if (playersBtn) playersBtn.addEventListener('click', function () {
-      var A = api(); var s = state(); if (!A || !s) return;
-      apply(A.setView(s, 'players'));
-    });
     function bump(delta) {
       var A = api(); var s = state(); if (!A || !s) return;
       apply(A.bumpScore(s, selectedCastle(s), selectedRow(s, A), delta));
@@ -157,18 +147,6 @@
         apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
       });
     }
-    var undo = $('btc-undo');
-    if (undo) undo.addEventListener('click', function () {
-      if (global.TallyDockUndo && typeof global.TallyDockUndo.undo === 'function') global.TallyDockUndo.undo('betweentwocastles');
-    });
-    var save = $('btc-save');
-    if (save) save.addEventListener('click', function () {
-      if (global.TallyItV262 && typeof global.TallyItV262.log === 'function') global.TallyItV262.log();
-      else {
-        var logBtn = $('v262-log');
-        if (logBtn) logBtn.click();
-      }
-    });
   }
 
   function render() {
@@ -176,13 +154,6 @@
     if (!A || !s || !doc || !s.players || !s.castles) return;
     bindOnce();
     showMsg('');
-    var view = s.view === 'players' ? 'players' : 'castles';
-    var shell = $('btc-shell');
-    if (shell) shell.classList.toggle('is-players', view === 'players');
-    var cBtn = $('btc-mode-castles');
-    var pBtn = $('btc-mode-players');
-    if (cBtn) { cBtn.classList.toggle('is-pick', view === 'castles'); cBtn.setAttribute('aria-selected', view === 'castles' ? 'true' : 'false'); }
-    if (pBtn) { pBtn.classList.toggle('is-pick', view === 'players'); pBtn.setAttribute('aria-selected', view === 'players' ? 'true' : 'false'); }
     renderTabs(s, A);
     var idx = selectedCastle(s);
     var title = $('btc-castle-title'); if (title) title.textContent = A.castleLabel(s, idx);
@@ -193,8 +164,6 @@
     renderRows(s, A);
     renderEntry(s, A);
     renderStandings(s, A);
-    var undo = $('btc-undo');
-    if (undo) undo.disabled = !A.canUndo(s);
   }
 
   function pending(chosen) {

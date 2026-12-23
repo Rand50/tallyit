@@ -113,10 +113,10 @@ body.theme-betweentwocastles #btc-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
   min-height: 0;
   margin: 0;
-  padding: 0 0 calc(4px + var(--v262-dock-h, 56px) + var(--tt-gt-reserve, 52px));
+  padding: 0 0 8px;
   box-sizing: border-box;
   overflow: hidden;
   background: var(--btc-page);
@@ -131,8 +131,8 @@ body.theme-betweentwocastles .btc-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(132px + var(--tt-sat, 0px));
-  padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
+  min-height: calc(118px + var(--tt-sat, 0px));
+  padding: calc(4px + var(--tt-sat, 0px)) 16px 10px;
   overflow: hidden;
   background: #7eb4d8;
 }
@@ -143,24 +143,25 @@ body.theme-betweentwocastles .btc-panorama {
   top: 0;
   bottom: 0;
   background-image:
+    linear-gradient(90deg, rgba(12, 18, 28, 0.62) 0%, rgba(12, 18, 28, 0.28) 38%, rgba(12, 18, 28, 0.04) 62%, transparent 78%),
     linear-gradient(180deg, rgba(20, 40, 70, 0.08) 0%, rgba(20, 40, 70, 0.02) 48%, rgba(239, 228, 204, 0.42) 88%, #efe4cc 100%),
     url("assets/betweentwocastles/b2castles-header-a.webp"),
     url("assets/betweentwocastles/b2castles-header-a.jpg");
-  background-repeat: no-repeat, no-repeat, no-repeat;
-  background-size: 100% 100%, cover, cover;
-  background-position: center, center 42%, center 42%;
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 100% 100%, cover, cover;
+  background-position: center, center, center 42%, center 42%;
   pointer-events: none;
 }
 body.theme-betweentwocastles .btc-brand {
   position: relative;
   z-index: 1;
-  margin: 46px 0 0;
+  margin: 42px 0 0;
   text-align: left;
   font-family: var(--btc-serif);
   font-size: 34px;
   font-weight: 700;
   color: #ffffff;
-  text-shadow: 0 1px 8px rgba(20, 30, 50, 0.45);
+  text-shadow: 0 1px 2px rgba(8, 12, 20, 0.9), 0 2px 12px rgba(8, 12, 20, 0.75);
   pointer-events: none;
 }
 body.theme-betweentwocastles .btc-game-name {
@@ -169,17 +170,18 @@ body.theme-betweentwocastles .btc-game-name {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 8px 0 0;
+  margin: 6px 0 0;
   color: #fff8ea;
   font-size: 16px;
   font-weight: 700;
-  text-shadow: 0 1px 6px rgba(20, 30, 50, 0.4);
+  text-shadow: 0 1px 2px rgba(8, 12, 20, 0.92), 0 2px 10px rgba(8, 12, 20, 0.78);
 }
 body.theme-betweentwocastles .btc-crest {
   display: inline-flex;
   width: 22px;
   height: 22px;
   color: #f0c14a;
+  filter: drop-shadow(0 1px 2px rgba(8, 12, 20, 0.85));
 }
 body.theme-betweentwocastles .btc-crest svg { width: 22px; height: 22px; }
 
@@ -189,47 +191,20 @@ body.theme-betweentwocastles .btc-body {
   gap: 8px;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  padding: 6px 12px 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px 12px 8px;
 }
 body.theme-betweentwocastles .btc-main {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
 }
-body.theme-betweentwocastles .btc-modes,
 body.theme-betweentwocastles .btc-tabs { flex: 0 0 auto; }
 body.theme-betweentwocastles .btc-side {
-  flex: 0 0 auto;
   position: relative;
   z-index: 3;
   background: var(--btc-page);
-  padding-top: 4px;
-}
-body.theme-betweentwocastles .btc-modes {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px;
-  padding: 4px;
-  border-radius: 999px;
-  background: #e7dcc4;
-}
-body.theme-betweentwocastles .btc-mode {
-  min-height: 44px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--btc-muted);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-}
-body.theme-betweentwocastles .btc-mode.is-pick {
-  background: #fbf6ea;
-  color: var(--btc-ink);
 }
 body.theme-betweentwocastles .btc-tabs {
   display: flex;
@@ -260,63 +235,47 @@ body.theme-betweentwocastles .btc-standings {
   background: var(--btc-card);
   border: 1px solid var(--btc-line);
   border-radius: 16px;
-  padding: 12px 12px 10px;
+  padding: 10px 12px 8px;
 }
 body.theme-betweentwocastles .btc-card {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
 }
 body.theme-betweentwocastles .btc-card-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 body.theme-betweentwocastles .btc-castle-title {
   margin: 0;
   font-family: var(--btc-serif);
-  font-size: 22px;
+  font-size: 20px;
   line-height: 1.15;
 }
 body.theme-betweentwocastles .btc-builders {
   margin: 2px 0 0;
   color: var(--btc-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 body.theme-betweentwocastles .btc-castle-score {
-  font-size: 32px;
+  font-size: 28px;
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 body.theme-betweentwocastles .btc-rows {
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  min-height: 88px;
-  overflow-x: hidden;
-  overflow-y: auto;
-  contain: paint;
-}
-body.theme-betweentwocastles .btc-card-head,
-body.theme-betweentwocastles .btc-entry,
-body.theme-betweentwocastles .btc-total { flex: 0 0 auto; }
-body.theme-betweentwocastles .btc-entry,
-body.theme-betweentwocastles .btc-total {
-  position: relative;
-  z-index: 2;
-  background: var(--btc-card);
 }
 body.theme-betweentwocastles .btc-row {
   display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  min-height: 44px;
+  min-height: 30px;
+  height: 30px;
   padding: 0 4px;
   border: 0;
   border-bottom: 1px solid rgba(44, 36, 24, 0.08);
@@ -330,15 +289,15 @@ body.theme-betweentwocastles .btc-ico {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
 }
-body.theme-betweentwocastles .btc-ico svg { width: 16px; height: 16px; }
-body.theme-betweentwocastles .btc-lab { font-size: 16px; font-weight: 600; }
+body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
+body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
 body.theme-betweentwocastles .btc-val {
-  min-width: 28px;
-  font-size: 18px;
+  min-width: 24px;
+  font-size: 16px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -347,7 +306,7 @@ body.theme-betweentwocastles .btc-entry {
   display: grid;
   grid-template-columns: 52px 52px 52px minmax(0, 1fr);
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 body.theme-betweentwocastles .btc-step {
   min-height: 44px;
@@ -389,17 +348,17 @@ body.theme-betweentwocastles .btc-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 44px;
-  margin-top: 8px;
-  font-size: 16px;
+  min-height: 32px;
+  margin-top: 6px;
+  font-size: 15px;
   font-weight: 700;
 }
 body.theme-betweentwocastles .btc-total strong {
-  font-size: 24px;
+  font-size: 22px;
   font-variant-numeric: tabular-nums;
 }
 body.theme-betweentwocastles .btc-standings-h {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   font-size: 14px;
   font-weight: 700;
   color: var(--btc-muted);
@@ -414,53 +373,19 @@ body.theme-betweentwocastles .btc-standing {
   grid-template-columns: 22px minmax(0, 1fr) auto auto;
   gap: 8px;
   align-items: center;
-  min-height: 36px;
+  min-height: 32px;
   font-size: 15px;
 }
 body.theme-betweentwocastles .btc-place { color: var(--btc-muted); font-weight: 700; }
 body.theme-betweentwocastles .btc-who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body.theme-betweentwocastles .btc-pair { color: var(--btc-muted); font-variant-numeric: tabular-nums; }
 body.theme-betweentwocastles .btc-low { font-size: 18px; font-variant-numeric: tabular-nums; }
-body.theme-betweentwocastles .btc-actions {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-body.theme-betweentwocastles .btc-undo,
-body.theme-betweentwocastles .btc-save {
-  min-height: 48px;
-  border-radius: 999px;
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-body.theme-betweentwocastles .btc-undo {
-  border: 1px solid var(--btc-line);
-  background: #fbf6ea;
-  color: var(--btc-ink);
-}
-body.theme-betweentwocastles .btc-undo:disabled { opacity: 0.42; }
-body.theme-betweentwocastles .btc-save {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 0;
-  background: var(--btc-royal);
-  color: #ffffff;
-}
-body.theme-betweentwocastles .btc-coin { display: inline-flex; width: 22px; height: 22px; }
-body.theme-betweentwocastles .btc-coin svg { width: 22px; height: 22px; }
 body.theme-betweentwocastles .btc-msg {
   margin: 8px 12px 0;
   color: #8f241c;
   font-size: 14px;
 }
 body.theme-betweentwocastles .btc-msg[hidden] { display: none; }
-body.theme-betweentwocastles #btc-shell.is-players .btc-card { display: none; }
-body.theme-betweentwocastles #btc-shell.is-players .btc-tabs { display: none; }
 
 body.theme-betweentwocastles #v262-ctl {
   --v262-surf: #fbf6ea;
@@ -496,100 +421,75 @@ body.theme-betweentwocastles #btc-shell input:focus-visible {
 }
 
 @media (max-width: 699px) {
-  body.theme-betweentwocastles .btc-hero { min-height: calc(96px + var(--tt-sat, 0px)); }
-  body.theme-betweentwocastles .btc-brand { margin-top: 40px; font-size: 28px; }
+  body.theme-betweentwocastles .btc-hero { min-height: calc(88px + var(--tt-sat, 0px)); }
+  body.theme-betweentwocastles .btc-brand { margin-top: 38px; font-size: 28px; }
   body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 14px; }
   body.theme-betweentwocastles .btc-card { padding: 8px 10px 6px; }
-  body.theme-betweentwocastles .btc-standings { padding: 6px 10px; }
-  body.theme-betweentwocastles .btc-standings-h { margin-bottom: 2px; }
+  body.theme-betweentwocastles .btc-standings { padding: 8px 10px; }
   body.theme-betweentwocastles .btc-standings-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 10px;
+    display: flex;
+    flex-direction: column;
   }
   body.theme-betweentwocastles .btc-standing {
-    grid-template-columns: 16px minmax(0, 1fr) auto;
-    min-height: 22px;
+    grid-template-columns: 20px minmax(0, 1fr) auto auto;
+    min-height: 28px;
     font-size: 14px;
+    border-top: 1px solid rgba(44, 36, 24, 0.08);
   }
-  body.theme-betweentwocastles .btc-pair { display: none; }
-  body.theme-betweentwocastles .btc-low { font-size: 15px; }
-  body.theme-betweentwocastles .btc-actions { margin-top: 6px; }
-  body.theme-betweentwocastles .btc-rows { min-height: 0; }
-  body.theme-betweentwocastles .btc-entry { margin-top: 6px; }
-  body.theme-betweentwocastles .btc-total { min-height: 28px; margin-top: 2px; }
+  body.theme-betweentwocastles .btc-standing:first-child { border-top: 0; }
+  body.theme-betweentwocastles .btc-pair { display: inline; }
+  body.theme-betweentwocastles .btc-low { font-size: 16px; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
-  body.theme-betweentwocastles .btc-castle-score { font-size: 26px; }
-  body.theme-betweentwocastles .btc-row { min-height: 36px; }
+  body.theme-betweentwocastles .btc-castle-score { font-size: 24px; }
 }
 
 @media (min-width: 700px) {
   body.theme-betweentwocastles .btc-hero {
-    min-height: calc(156px + var(--tt-sat, 0px));
+    min-height: calc(132px + var(--tt-sat, 0px));
     padding-left: 28px;
     padding-right: 28px;
   }
-  body.theme-betweentwocastles .btc-brand { font-size: 42px; margin-top: 58px; }
+  body.theme-betweentwocastles .btc-brand { font-size: 40px; margin-top: 52px; }
   body.theme-betweentwocastles .btc-body {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
     gap: 16px;
     width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 12px 0 8px;
-    align-items: stretch;
-    flex: 1 1 auto;
-    min-height: 0;
-    overflow: hidden;
-  }
-  body.theme-betweentwocastles .btc-main {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-    height: 100%;
-    overflow: hidden;
-  }
-  body.theme-betweentwocastles .btc-card {
-    flex: 1 1 auto;
-    min-height: 0;
-    height: auto;
-    overflow: hidden;
-  }
-  body.theme-betweentwocastles .btc-rows {
-    min-height: 0;
-    flex: 1 1 0;
-    overflow-x: hidden;
+    padding: 10px 0 8px;
+    align-items: start;
     overflow-y: auto;
-    contain: paint;
-  }
-  body.theme-betweentwocastles .btc-entry,
-  body.theme-betweentwocastles .btc-total {
-    position: relative;
-    z-index: 2;
-    background: var(--btc-card);
-  }
-  body.theme-betweentwocastles .btc-hero {
-    min-height: calc(168px + var(--tt-sat, 0px));
   }
   body.theme-betweentwocastles .btc-side {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    min-height: 0;
   }
-  body.theme-betweentwocastles .btc-actions { margin-top: 0; }
 }
 
 @media (min-width: 1024px) {
   body.theme-betweentwocastles .btc-hero {
-    min-height: calc(148px + var(--tt-sat, 0px));
+    min-height: calc(64px + var(--tt-sat, 0px));
+    padding-bottom: 2px;
   }
-  body.theme-betweentwocastles .btc-panorama { background-position: center, center 38%, center 38%; }
-  body.theme-betweentwocastles .btc-row { min-height: 36px; }
+  body.theme-betweentwocastles .btc-brand { margin-top: 28px; font-size: 30px; }
+  body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 15px; }
+  body.theme-betweentwocastles .btc-panorama { background-position: left center, center, center 38%, center 38%; }
+  body.theme-betweentwocastles .btc-body { padding-top: 4px; gap: 12px; }
+  body.theme-betweentwocastles .btc-card { padding: 6px 12px 4px; }
+  body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
+  body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
+  body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
+  body.theme-betweentwocastles .btc-row { min-height: 28px; height: 28px; }
+  body.theme-betweentwocastles .btc-entry {
+    margin-top: 4px;
+    align-items: end;
+  }
+  body.theme-betweentwocastles .btc-direct { flex-direction: row; align-items: center; gap: 8px; }
+  body.theme-betweentwocastles .btc-direct-lab { flex: 0 0 auto; }
+  body.theme-betweentwocastles .btc-total { min-height: 26px; margin-top: 2px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.theme-betweentwocastles .btc-step,
-  body.theme-betweentwocastles .btc-save,
-  body.theme-betweentwocastles .btc-undo { transition: none; }
+  body.theme-betweentwocastles .btc-step { transition: none; }
 }

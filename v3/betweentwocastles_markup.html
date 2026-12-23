@@ -11,10 +11,6 @@
   </header>
   <div class="btc-body">
     <div class="btc-main">
-      <div class="btc-modes" role="tablist" aria-label="Castles or Players">
-        <button type="button" class="btc-mode is-pick" id="btc-mode-castles" role="tab" aria-selected="true">Castles</button>
-        <button type="button" class="btc-mode" id="btc-mode-players" role="tab" aria-selected="false">Players</button>
-      </div>
       <div class="btc-tabs" id="btc-castle-tabs" role="tablist" aria-label="Castles"></div>
       <section class="btc-card" id="btc-card" aria-labelledby="btc-castle-title">
         <div class="btc-card-head">
@@ -45,15 +41,6 @@
         <h2 class="btc-standings-h" id="btc-standings-h">Players · Lower Castle</h2>
         <ol class="btc-standings-list" id="btc-standings"></ol>
       </section>
-      <div class="btc-actions">
-        <button type="button" class="btc-undo" id="btc-undo">Undo</button>
-        <button type="button" class="btc-save" id="btc-save">
-          <span>Save Game</span>
-          <span class="btc-coin" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.2" fill="#f0c14a" stroke="#c4921a" stroke-width="1.4"/><circle cx="12" cy="12" r="5.2" fill="none" stroke="#fff3c4" stroke-width="1.2"/></svg>
-          </span>
-        </button>
-      </div>
     </aside>
   </div>
   <p class="btc-msg" id="btc-msg" hidden></p>
