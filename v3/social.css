@@ -826,3 +826,95 @@
   overflow-anchor: none;
 }
 #setup-screen:has(#setup-all-friends-sheet:not([hidden])) { overflow: visible; }
+
+/* ---------- Game Setup seating order (adjacent castle / city pairing) ---------- */
+.player-list.is-seating {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+}
+.player-list.is-seating .player-chip.seat-row {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 52px;
+  padding: 0.2rem 0.35rem 0.2rem 0.7rem;
+  border-radius: 12px;
+}
+.seat-num {
+  flex: 0 0 1.35rem;
+  color: var(--st-muted, var(--muted));
+  font: 700 0.82rem/1 var(--font);
+  text-align: center;
+}
+.seat-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.seat-identity > span:not(.soc-friend-dot):not(.soc-you-badge) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seat-moves {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+}
+.seat-move {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-surface, var(--bg));
+  color: var(--st-text, var(--text));
+  font: 700 18px/1 var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.seat-move:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#app-shell .player-list.is-seating .player-chip .chip-remove {
+  margin: 0 !important;
+}
+.setup-seating-hint {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--st-muted, var(--muted));
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.setup-seating-preview {
+  margin: 0.15rem 0 0.7rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--st-surface-border, var(--border));
+  border-radius: 12px;
+  background: var(--st-surface, var(--surface2));
+  color: var(--st-text, var(--text));
+}
+.setup-seating-preview[hidden] { display: none !important; }
+.setup-seating-preview-title {
+  font: 700 0.82rem/1.2 var(--font);
+  margin-bottom: 0.4rem;
+}
+.setup-seating-preview-list {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  display: grid;
+  gap: 0.22rem;
+}
+.setup-seating-preview-list li {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}

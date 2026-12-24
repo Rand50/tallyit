@@ -214,8 +214,8 @@ t('markup, safe-area, IP, and cache stay scoped to Wyrmspan', () => {
   assert.ok(!/assets\/games\/wyrmspan/.test(css + markup), 'Play tile art stays out of scoring screens');
   assert.match(shell, /id="wy-shell"|__WY_MARKUP__/);
   assert.match(read('sw.js'), /wyrmspan-header/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v84-setup-search-ios-fix-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v84-setup-search-ios-fix-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v85-b2-seating-reorder-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v85-b2-seating-reorder-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

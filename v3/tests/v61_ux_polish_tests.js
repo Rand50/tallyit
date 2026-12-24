@@ -103,10 +103,10 @@ t('Dock label is Pause on every game', () => {
 t('service worker cache matches BUILD (v67 7 wonders option A)', () => {
   const sw = read('sw.js');
   const build = read('v3/build.py');
-  assert.ok(/const CACHE_NAME = 'v84-setup-search-ios-fix-2026-12-24'/.test(sw));
-  assert.ok(/^BUILD = 'v84-setup-search-ios-fix-2026-12-24'/m.test(build));
-  assert.ok(/const CACHE_NAME = 'v84-setup-search-ios-fix-2026-12-24'/.test(sw));
-  assert.ok(/^BUILD = 'v84-setup-search-ios-fix-2026-12-24'/m.test(build));
+  assert.ok(/const CACHE_NAME = 'v85-b2-seating-reorder-2026-12-24'/.test(sw));
+  assert.ok(/^BUILD = 'v85-b2-seating-reorder-2026-12-24'/m.test(build));
+  assert.ok(/const CACHE_NAME = 'v85-b2-seating-reorder-2026-12-24'/.test(sw));
+  assert.ok(/^BUILD = 'v85-b2-seating-reorder-2026-12-24'/m.test(build));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
