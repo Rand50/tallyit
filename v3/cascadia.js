@@ -176,6 +176,8 @@
     var hab = $('ca-habitats');
     var tok = $('ca-tokens');
     if (!wild || !hab || !tok) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && (wild.contains(active) || hab.contains(active) || tok.contains(active))) return;
     wild.textContent = '';
     hab.textContent = '';
     tok.textContent = '';

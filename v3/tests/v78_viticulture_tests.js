@@ -183,8 +183,8 @@ t('markup, safe-area, original header art, and cache stay scoped to Viticulture'
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="vt-shell"|__VT_MARKUP__/);
   assert.match(read('sw.js'), /viticulture-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v83-setup-friend-search-2026-12-23'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v83-setup-friend-search-2026-12-23'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v86-ios-keyboard-stability-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v86-ios-keyboard-stability-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

@@ -19,9 +19,9 @@ function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
 const SIGNIN_OK = 'Check your email and tap the sign-in link — no password needed.';
 const EMPTY_ACT = 'No activity yet — friend requests, shared game recaps, and game-night updates will show up here.';
 
-t('service worker cache and BUILD are v83-setup-friend-search-2026-12-23', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v83-setup-friend-search-2026-12-23'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v83-setup-friend-search-2026-12-23'/m);
+t('service worker cache and BUILD are v86-ios-keyboard-stability-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v86-ios-keyboard-stability-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v86-ios-keyboard-stability-2026-12-24'/m);
 });
 
 t('sign-in screen uses plain English instead of magic-link jargon', () => {

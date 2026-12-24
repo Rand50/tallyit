@@ -142,10 +142,11 @@
     if (!host) return;
     const hits = filterFriends(friends, q);
     if (!hits.length) {
-      host.innerHTML = '<p class="sfs-empty" role="status">No matching friends</p>';
+      const empty = '<p class="sfs-empty" role="status">No matching friends</p>';
+      if (host.innerHTML !== empty) host.innerHTML = empty;
       return;
     }
-    host.innerHTML = hits.map((f) => {
+    const html = hits.map((f) => {
       const st = rowState(f, {
         selectedIds,
         addedIds: ctx.addedIds,
@@ -163,6 +164,7 @@
         + (st.added ? '<span class="sfs-added">Added</span>' : '')
         + '</button>';
     }).join('');
+    if (host.innerHTML !== html) host.innerHTML = html;
   }
 
   function renderCta(prefix, ctx) {
@@ -189,7 +191,7 @@
     const clear = byId(clearId);
     if (clear) clear.hidden = !String(value || '').length;
     const input = byId(inputId);
-    if (input && input.value !== value) input.value = value;
+    if (input && input.value !== value && doc.activeElement !== input) input.value = value;
   }
 
   function paint() {

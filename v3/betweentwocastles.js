@@ -84,8 +84,33 @@
     });
   }
 
+  function typingDirect() {
+    var input = $('btc-direct');
+    return !!(input && doc.activeElement === input);
+  }
+
+  function paintRowValues(s, A) {
+    var host = $('btc-rows'); if (!host) return;
+    var idx = selectedCastle(s);
+    var castle = s.castles[idx];
+    var rowKey = selectedRow(s, A);
+    var live = typingDirect() ? $('btc-direct').value : null;
+    A.activeRows(s).forEach(function (row) {
+      var btn = host.querySelector('.btc-row[data-key="' + row.key + '"]');
+      if (!btn) return;
+      btn.classList.toggle('is-pick', row.key === rowKey);
+      var val = btn.querySelector('.btc-val');
+      var shown = (live != null && row.key === rowKey && live !== '') ? live : String((castle.scores && castle.scores[row.key]) || 0);
+      if (val && val.textContent !== shown) val.textContent = shown;
+    });
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
+    if (typingDirect() && host.querySelector('.btc-row')) {
+      paintRowValues(s, A);
+      return;
+    }
     host.textContent = '';
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
@@ -417,6 +442,18 @@
     var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
     var input = $('btc-direct');
     if (input) {
+      input.addEventListener('input', function () {
+        var A = api(); var s = state(); if (!A || !s) return;
+        paintRowValues(s, A);
+        var raw = String(input.value || '').trim();
+        var n = raw === '' ? ((s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0) : Math.trunc(Number(raw));
+        if (!Number.isFinite(n)) return;
+        var idx = selectedCastle(s);
+        var key = selectedRow(s, A);
+        var preview = A.castleTotal(s, s.castles[idx]) - ((s.castles[idx].scores && s.castles[idx].scores[key]) || 0) + Math.max(0, n);
+        var score = $('btc-castle-score'); if (score) score.textContent = String(preview);
+        var tot = $('btc-castle-total'); if (tot) tot.textContent = String(preview);
+      });
       input.addEventListener('change', function () {
         var A = api(); var s = state(); if (!A || !s) return;
         apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
@@ -438,7 +475,7 @@
     if (!A || !s || !doc || !s.players || !s.castles) return;
     bindOnce();
     showMsg('');
-    renderTabs(s, A);
+    if (!(typingDirect() && $('btc-castle-tabs') && $('btc-castle-tabs').querySelector('.btc-tab'))) renderTabs(s, A);
     var idx = selectedCastle(s);
     var title = $('btc-castle-title'); if (title) title.textContent = A.castleLabel(s, idx);
     var builders = $('btc-builders'); if (builders) builders.textContent = A.castleBuilders(s, idx);
@@ -447,7 +484,7 @@
     var tot = $('btc-castle-total'); if (tot) tot.textContent = String(total);
     renderRows(s, A);
     renderEntry(s, A);
-    renderStandings(s, A);
+    if (!typingDirect()) renderStandings(s, A);
   }
 
   function pending(chosen) {

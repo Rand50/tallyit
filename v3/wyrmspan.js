@@ -110,6 +110,8 @@
 
   function renderRows(s, A) {
     var host = $('wy-rows'); if (!host) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && host.contains(active)) return;
     host.textContent = '';
     var p = player();
     A.CATEGORIES.forEach(function (cat) {

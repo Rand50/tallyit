@@ -4936,8 +4936,15 @@
     players.filter((p) => !deselected.has(p) && !hide.has(lc(p))).forEach((p) => push({ name: p }));
     return out;
   }
+  function setupSearchFocused() {
+    const a = document.activeElement;
+    return !!(a && (a.id === 'setup-friend-search' || a.id === 'setup-all-friends-search'));
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
+    // A social refresh while the friend search is focused used to rewrite the chips and
+    // results under the caret. Keep the focused field still and refresh after blur.
+    if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
     if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
         <button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button></span>`);

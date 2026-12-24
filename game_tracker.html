@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v83-setup-friend-search-2026-12-23">
+<meta name="score-tracker-build" content="v86-ios-keyboard-stability-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -25636,7 +25636,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v83-setup-friend-search-2026-12-23 -->
+<!-- Build: v86-ios-keyboard-stability-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -25760,7 +25760,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v83-setup-friend-search-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v86-ios-keyboard-stability-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -32713,10 +32713,11 @@ window.SocialUI = (function () {
     if (!host) return;
     const hits = filterFriends(friends, q);
     if (!hits.length) {
-      host.innerHTML = '<p class="sfs-empty" role="status">No matching friends</p>';
+      const empty = '<p class="sfs-empty" role="status">No matching friends</p>';
+      if (host.innerHTML !== empty) host.innerHTML = empty;
       return;
     }
-    host.innerHTML = hits.map((f) => {
+    const html = hits.map((f) => {
       const st = rowState(f, {
         selectedIds,
         addedIds: ctx.addedIds,
@@ -32734,6 +32735,7 @@ window.SocialUI = (function () {
         + (st.added ? '<span class="sfs-added">Added</span>' : '')
         + '</button>';
     }).join('');
+    if (host.innerHTML !== html) host.innerHTML = html;
   }
 
   function renderCta(prefix, ctx) {
@@ -32760,7 +32762,7 @@ window.SocialUI = (function () {
     const clear = byId(clearId);
     if (clear) clear.hidden = !String(value || '').length;
     const input = byId(inputId);
-    if (input && input.value !== value) input.value = value;
+    if (input && input.value !== value && doc.activeElement !== input) input.value = value;
   }
 
   function paint() {
@@ -41612,8 +41614,14 @@ window.SocialUI = (function () {
     apply(A.setScore(s, selected, key, n));
   }
 
+  function editingInputFocused(sel) {
+    var a = doc.activeElement;
+    return !!(editing && a && a.tagName === 'INPUT' && a.closest && a.closest(sel));
+  }
+
   function renderHabitats(s, A) {
     var host = $('ws-habitats'); if (!host) return;
+    if (editingInputFocused('#ws-habitats')) return;
     host.textContent = '';
     A.HABITATS.forEach(function (hab) {
       var band = doc.createElement('section');
@@ -42221,6 +42229,8 @@ window.SocialUI = (function () {
 
   function renderBands(s, A) {
     var host = $('hm-bands'); if (!host) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && (host.contains(active) || ($('hm-foot') && $('hm-foot').contains(active)))) return;
     host.textContent = '';
     A.BANDS.forEach(function (band) {
       var section = doc.createElement('section');
@@ -42251,6 +42261,8 @@ window.SocialUI = (function () {
 
   function renderFoot(s, A) {
     var foot = $('hm-foot'); if (!foot) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && foot.contains(active)) return;
     foot.textContent = '';
     var p = player();
     var total = A.playerTotal(s, selected);
@@ -42979,6 +42991,8 @@ window.SocialUI = (function () {
     var hab = $('ca-habitats');
     var tok = $('ca-tokens');
     if (!wild || !hab || !tok) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && (wild.contains(active) || hab.contains(active) || tok.contains(active))) return;
     wild.textContent = '';
     hab.textContent = '';
     tok.textContent = '';
@@ -45536,8 +45550,33 @@ window.SocialUI = (function () {
     });
   }
 
+  function typingDirect() {
+    var input = $('btc-direct');
+    return !!(input && doc.activeElement === input);
+  }
+
+  function paintRowValues(s, A) {
+    var host = $('btc-rows'); if (!host) return;
+    var idx = selectedCastle(s);
+    var castle = s.castles[idx];
+    var rowKey = selectedRow(s, A);
+    var live = typingDirect() ? $('btc-direct').value : null;
+    A.activeRows(s).forEach(function (row) {
+      var btn = host.querySelector('.btc-row[data-key="' + row.key + '"]');
+      if (!btn) return;
+      btn.classList.toggle('is-pick', row.key === rowKey);
+      var val = btn.querySelector('.btc-val');
+      var shown = (live != null && row.key === rowKey && live !== '') ? live : String((castle.scores && castle.scores[row.key]) || 0);
+      if (val && val.textContent !== shown) val.textContent = shown;
+    });
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
+    if (typingDirect() && host.querySelector('.btc-row')) {
+      paintRowValues(s, A);
+      return;
+    }
     host.textContent = '';
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
@@ -45869,6 +45908,18 @@ window.SocialUI = (function () {
     var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
     var input = $('btc-direct');
     if (input) {
+      input.addEventListener('input', function () {
+        var A = api(); var s = state(); if (!A || !s) return;
+        paintRowValues(s, A);
+        var raw = String(input.value || '').trim();
+        var n = raw === '' ? ((s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0) : Math.trunc(Number(raw));
+        if (!Number.isFinite(n)) return;
+        var idx = selectedCastle(s);
+        var key = selectedRow(s, A);
+        var preview = A.castleTotal(s, s.castles[idx]) - ((s.castles[idx].scores && s.castles[idx].scores[key]) || 0) + Math.max(0, n);
+        var score = $('btc-castle-score'); if (score) score.textContent = String(preview);
+        var tot = $('btc-castle-total'); if (tot) tot.textContent = String(preview);
+      });
       input.addEventListener('change', function () {
         var A = api(); var s = state(); if (!A || !s) return;
         apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
@@ -45890,7 +45941,7 @@ window.SocialUI = (function () {
     if (!A || !s || !doc || !s.players || !s.castles) return;
     bindOnce();
     showMsg('');
-    renderTabs(s, A);
+    if (!(typingDirect() && $('btc-castle-tabs') && $('btc-castle-tabs').querySelector('.btc-tab'))) renderTabs(s, A);
     var idx = selectedCastle(s);
     var title = $('btc-castle-title'); if (title) title.textContent = A.castleLabel(s, idx);
     var builders = $('btc-builders'); if (builders) builders.textContent = A.castleBuilders(s, idx);
@@ -45899,7 +45950,7 @@ window.SocialUI = (function () {
     var tot = $('btc-castle-total'); if (tot) tot.textContent = String(total);
     renderRows(s, A);
     renderEntry(s, A);
-    renderStandings(s, A);
+    if (!typingDirect()) renderStandings(s, A);
   }
 
   function pending(chosen) {
@@ -46424,6 +46475,18 @@ window.SocialUI = (function () {
     if (title) title.textContent = city ? city.label : 'City';
     if (total) total.textContent = String(A.cityTotal(s, selectedCity));
     var host = $('b2c-rows'); if (!host) return;
+    var focused = doc.activeElement;
+    if (focused && focused.classList && focused.classList.contains('b2c-val') && host.contains(focused)) {
+      A.activeKeys(s).forEach(function (key) {
+        var row = host.querySelector('.b2c-row[data-key="' + key + '"]');
+        var input = row && row.querySelector('.b2c-val');
+        if (!input || input === focused) return;
+        var next = String(city && city.scores ? city.scores[key] : 0);
+        if (input.value !== next) input.value = next;
+      });
+      if (total) total.textContent = String(A.cityTotal(s, selectedCity));
+      return;
+    }
     host.textContent = '';
     A.activeKeys(s).forEach(function (key) {
       var cat = A.CATEGORIES.filter(function (c) { return c.key === key; })[0];
@@ -47001,6 +47064,8 @@ window.SocialUI = (function () {
 
   function renderRows(s, A) {
     var host = $('wy-rows'); if (!host) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && host.contains(active)) return;
     host.textContent = '';
     var p = player();
     A.CATEGORIES.forEach(function (cat) {
@@ -47650,6 +47715,8 @@ window.SocialUI = (function () {
     var leaders = A.tiedLeaders(s);
     var show = leaders.length > 1;
     box.hidden = !show;
+    var active = doc.activeElement;
+    if (active && active.tagName === 'INPUT' && rows.contains(active)) return;
     rows.textContent = '';
     if (!show) return;
     leaders.forEach(function (row) {
@@ -48264,6 +48331,8 @@ window.SocialUI = (function () {
     var tied = A.isTied(s);
     box.hidden = !tied;
     var rows = $('lb-tie-rows'); if (!rows) return;
+    var active = doc.activeElement;
+    if (active && active.classList && active.classList.contains('lb-tie-input') && rows.contains(active)) return;
     rows.textContent = '';
     if (!tied) return;
     A.tiedLeaders(s).forEach(function (row) {
@@ -56351,8 +56420,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     players.filter((p) => !deselected.has(p) && !hide.has(lc(p))).forEach((p) => push({ name: p }));
     return out;
   }
+  function setupSearchFocused() {
+    const a = document.activeElement;
+    return !!(a && (a.id === 'setup-friend-search' || a.id === 'setup-all-friends-search'));
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
+    // A social refresh while the friend search is focused used to rewrite the chips and
+    // results under the caret. Keep the focused field still and refresh after blur.
+    if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
     if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
         <button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button></span>`);
@@ -68046,11 +68122,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     raf = 0;
     var on = wanted(), bar = byId('v262-ctl');
     if (!bar) return;
-    bar.hidden = !on;
+    if (bar.hidden !== !on) bar.hidden = !on;
     root.classList.toggle('v262-ctl-on', on);
     if (doc.body) doc.body.classList.toggle('v262-ctl-body', on);
     measure();
-    if (on) { var g = cur(); bar.setAttribute('data-game', g.type || ''); }
+    if (on) { var g = cur(); var gk = g.type || ''; if (bar.getAttribute('data-game') !== gk) bar.setAttribute('data-game', gk); }
     else if (!byId('v262-del-modal').hidden && !pendingDeleteId) closeDelete();
   }
   // the dock sits directly above the bottom nav, whatever height/offset the game's themed nav has
@@ -69464,8 +69540,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var b = byId('v262-undo'); if (!b) return;
     var h = H(), key = gameKey(), has = !!(h && h.hasUndo());
     root.classList.toggle('tt-dock-undo', has);
-    b.disabled = !(has && key && h.canUndo(key));
-    b.setAttribute('aria-disabled', String(b.disabled));
+    var dis = !(has && key && h.canUndo(key));
+    if (b.disabled !== dis) b.disabled = dis;
+    if (b.getAttribute('aria-disabled') !== String(dis)) b.setAttribute('aria-disabled', String(dis));
   }
   function dockUndo() { var h = H(), key = gameKey(); if (!h || !key) return false; var ok = h.undo(key); syncUndo(); return ok; }
 
@@ -69477,7 +69554,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var on = sheetOpen();
     if (root.classList.contains('tt-sheet-open') !== on) root.classList.toggle('tt-sheet-open', on);
     var nav = doc.querySelector('.bottom-nav'), dock = byId('v262-ctl');
-    [nav, dock].forEach(function (el) { if (!el) return; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    [nav, dock].forEach(function (el) {
+      if (!el) return;
+      if (on) { if (!el.hasAttribute('inert')) el.setAttribute('inert', ''); }
+      else if (el.hasAttribute('inert')) el.removeAttribute('inert');
+    });
   }
 
   // ---------------- Custom game chrome (UI-013 / QA-011) ----------------
@@ -69500,7 +69581,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (sel) {
       var one = sel.options.length <= 1, lab = doc.querySelector('label[for="version-select"]');
       sel.classList.toggle('tt-single', one); if (lab) lab.classList.toggle('tt-single', one);
-      sel.setAttribute('aria-hidden', String(one)); if (one) sel.tabIndex = -1; else sel.removeAttribute('tabindex');
+      if (sel.getAttribute('aria-hidden') !== String(one)) sel.setAttribute('aria-hidden', String(one));
+      if (one) { if (sel.tabIndex !== -1) sel.tabIndex = -1; }
+      else if (sel.hasAttribute('tabindex')) sel.removeAttribute('tabindex');
     }
     // UI-018 A: the Ready bar is exactly as wide as the setup card at every size (phone card 365 vs bar 378 before gate 2)
     var cta = byId('v21-sticky-cta'), card = byId('setup-screen');
@@ -69641,7 +69724,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       i.addEventListener('focus', function () { var row = nameRow(); if (row && !row.classList.contains('tt-dirty')) nameBase = i.value; });
       i.addEventListener('input', syncName);
     }
-    var c = byId('btn-copy-code'); if (c) { c.setAttribute('aria-label', 'Copy friend code'); c.title = 'Copy friend code'; }
+    var c = byId('btn-copy-code'); if (c) {
+      if (c.getAttribute('aria-label') !== 'Copy friend code') c.setAttribute('aria-label', 'Copy friend code');
+      if (c.title !== 'Copy friend code') c.title = 'Copy friend code';
+    }
   }
   // Create Group: "+" with an empty name says why nothing happened (QA-010)
   function addGroupGuest() {
@@ -72223,7 +72309,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
   };
   const svg = (k, cls) => `<svg class="${cls || 'tt-fb-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-  const setVars = (el, vars) => { Object.keys(vars).forEach((k) => el.style.setProperty(k, vars[k])); };
+  const setVars = (el, vars) => { Object.keys(vars).forEach((k) => { if (el.style.getPropertyValue(k) !== vars[k]) el.style.setProperty(k, vars[k]); }); };
 
   // ---------------- adapter: SocialAPI (v3/social_auth.js) when present, the same calls inline otherwise ----------------
   function fbErr(error) {
@@ -72332,13 +72418,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     root.classList.toggle('tt-fb-on', show);
     root.classList.toggle('tt-fb-setup', show && ctx.screen === 'setup');
     root.classList.toggle('tt-fb-kb', show && keyboardUp());
-    if (!show) { if (chip) { chip.hidden = true; collapse(false); chip.classList.remove('is-yield'); } if (padSig) { padSig = ''; padE = 0; root.style.removeProperty('--tt-fb-pad'); } return; }
+    if (!show) { if (chip) { if (!chip.hidden) chip.hidden = true; collapse(false); chip.classList.remove('is-yield'); } if (padSig) { padSig = ''; padE = 0; root.style.removeProperty('--tt-fb-pad'); } return; }
     ensureChip();
     setVars(chip, chipVars(ctx.key)); chip.dataset.game = ctx.key; chip.dataset.screen = ctx.screen;
-    const r = ctx.anchor.getBoundingClientRect(), pos = place(r, root.clientWidth || global.innerWidth, global.innerHeight);
-    chip.style.right = pos.right + 'px'; chip.style.bottom = pos.bottom + 'px';
+    const typing = !!(doc.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(doc.activeElement.tagName));
+    if (!typing) {
+      const r = ctx.anchor.getBoundingClientRect(), pos = place(r, root.clientWidth || global.innerWidth, global.innerHeight);
+      const right = pos.right + 'px', bottom = pos.bottom + 'px';
+      if (chip.style.right !== right) chip.style.right = right;
+      if (chip.style.bottom !== bottom) chip.style.bottom = bottom;
+    }
     if (chip.hidden) chip.hidden = false;
-    checkSpot(false); maybeHint(); fitPad();
+    checkSpot(false); maybeHint(); if (!typing) fitPad();
   }
   // ---- bottom room, sized to the real footprint: the expanded button (icon + "Feedback") plus an 8px gap, measured against the
   //      lowest row under it. Screens whose last row already clears it get 0 (their layout, and backgrounds sized to the page, stay put).
@@ -72458,7 +72549,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     return b;
   }
-  function syncMenu() { const b = ensureMenuItem(); if (b) b.hidden = !on(); }
+  function syncMenu() { const b = ensureMenuItem(); if (b && b.hidden !== !on()) b.hidden = !on(); }
 
   // ---------------- Admin: tile + inbox ----------------
   const ADM = { ok: null, key: '', status: 'all', items: [], cursor: null, counts: null, byGame: [], loading: false, err: null, view: 'list', cur: null, saving: false, saved: '', noteErr: '' };
@@ -73641,23 +73732,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return wrap;
   }
 
+  function typingNow() {
+    const a = doc.activeElement;
+    if (!a) return false;
+    const tag = a.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable;
+  }
+  function setHidden(el, hide) { if (el && el.hidden !== !!hide) el.hidden = !!hide; }
+  function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function setAttr(el, key, value) { if (el && el.getAttribute(key) !== value) el.setAttribute(key, value); }
+  function setStyle(el, prop, value) { if (el && el.style[prop] !== value) el.style[prop] = value; }
+  function setVar(el, name, value) {
+    if (!el) return;
+    if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+  }
+
   function applyDockTheme() {
     const dock = byId('v262-ctl');
     if (!dock || !wrap) return;
     const cs = global.getComputedStyle(dock);
     ['--v262-surf', '--v262-fg', '--v262-frame', '--v262-acc', '--v262-acc-ink'].forEach((k) => {
       const v = cs.getPropertyValue(k);
-      if (v) wrap.style.setProperty(k, v.trim());
+      if (v) setVar(wrap, k, v.trim());
     });
   }
 
   function clearReserve() {
     const root = doc.documentElement;
-    root.classList.remove('tt-gt-on');
-    root.style.removeProperty('--tt-gt-pad');
-    root.style.removeProperty('--tt-gt-view-max');
+    if (root.classList.contains('tt-gt-on')) root.classList.remove('tt-gt-on');
+    if (root.style.getPropertyValue('--tt-gt-pad')) root.style.removeProperty('--tt-gt-pad');
+    if (root.style.getPropertyValue('--tt-gt-view-max')) root.style.removeProperty('--tt-gt-view-max');
     const view = byId('view-active');
-    if (view) { view.style.maxHeight = ''; view.style.overflowY = ''; view.style.overflowX = ''; }
+    if (view) {
+      setStyle(view, 'maxHeight', '');
+      setStyle(view, 'overflowY', '');
+      setStyle(view, 'overflowX', '');
+    }
   }
 
   function reserveBand() {
@@ -73665,32 +73775,40 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const view = byId('view-active');
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
     if (!view || !tray) return;
-    root.classList.add('tt-gt-on');
-    root.style.setProperty('--tt-gt-pad', '60px');
+    if (!root.classList.contains('tt-gt-on')) root.classList.add('tt-gt-on');
+    setVar(root, '--tt-gt-pad', '60px');
+    // Keyboard / focused score fields: keep the last measured band so iOS visualViewport
+    // resizes cannot rewrite the scoring shell height on every keystroke.
+    if (typingNow() && root.style.getPropertyValue('--tt-gt-view-max')) {
+      setStyle(view, 'overflowX', 'hidden');
+      setStyle(view, 'overflowY', 'auto');
+      return;
+    }
     const top = Math.max(0, view.getBoundingClientRect().top);
     const trayTop = tray.getBoundingClientRect().top;
     const maxH = Math.max(160, Math.floor(trayTop - 8 - 44 - 20 - top));
-    root.style.setProperty('--tt-gt-view-max', maxH + 'px');
-    view.style.maxHeight = maxH + 'px';
-    view.style.overflowX = 'hidden';
-    view.style.overflowY = 'auto';
+    setVar(root, '--tt-gt-view-max', maxH + 'px');
+    setStyle(view, 'maxHeight', maxH + 'px');
+    setStyle(view, 'overflowX', 'hidden');
+    setStyle(view, 'overflowY', 'auto');
   }
 
   function place() {
     if (!wrap || wrap.hidden) return;
+    if (typingNow()) return;
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
     if (!tray) return;
     const r = tray.getBoundingClientRect();
-    wrap.style.left = Math.round(r.left) + 'px';
-    wrap.style.right = 'auto';
-    wrap.style.bottom = Math.round(global.innerHeight - r.top + 8) + 'px';
+    setStyle(wrap, 'left', Math.round(r.left) + 'px');
+    setStyle(wrap, 'right', 'auto');
+    setStyle(wrap, 'bottom', Math.round(global.innerHeight - r.top + 8) + 'px');
   }
 
   function renderPill() {
     ensureUi();
     const g = current();
     const on = activeView() === 'view-active' && !!g && !sheetOpen();
-    wrap.hidden = !on;
+    setHidden(wrap, !on);
     if (!on) { stopTick(); clearReserve(); return; }
     reserveBand();
     applyDockTheme();
@@ -73705,25 +73823,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const lbl = wrap.querySelector('.tt-gt-lbl');
     const dot = wrap.querySelector('.tt-gt-dot');
     const watch = wrap.querySelector('.tt-gt-watch');
+    function setWatch(kind, markup) {
+      if (!watch) return;
+      if (watch.getAttribute('data-ico') === kind) return;
+      watch.setAttribute('data-ico', kind);
+      watch.innerHTML = markup;
+    }
     if (idle) {
-      if (lbl) lbl.textContent = 'Timer';
-      if (dot) dot.hidden = true;
-      if (watch) watch.innerHTML = STOPWATCH;
-      pill.setAttribute('aria-label', 'Start game timer');
-      resetBtn.hidden = true;
+      setText(lbl, 'Timer');
+      setHidden(dot, true);
+      setWatch('stopwatch', STOPWATCH);
+      setAttr(pill, 'aria-label', 'Start game timer');
+      setHidden(resetBtn, true);
     } else if (s.running) {
-      if (lbl) lbl.textContent = formatLive(ms);
-      if (dot) dot.hidden = false;
-      if (watch) watch.innerHTML = PAUSE_ICO;
-      pill.setAttribute('aria-label', 'Pause game timer, ' + formatLive(ms));
-      resetBtn.hidden = true;
+      setText(lbl, formatLive(ms));
+      setHidden(dot, false);
+      setWatch('pause', PAUSE_ICO);
+      setAttr(pill, 'aria-label', 'Pause game timer, ' + formatLive(ms));
+      setHidden(resetBtn, true);
       startTick();
     } else {
-      if (lbl) lbl.textContent = formatLive(ms);
-      if (dot) dot.hidden = true;
-      if (watch) watch.innerHTML = PLAY_ICO;
-      pill.setAttribute('aria-label', 'Resume game timer, ' + formatLive(ms));
-      resetBtn.hidden = false;
+      setText(lbl, formatLive(ms));
+      setHidden(dot, true);
+      setWatch('play', PLAY_ICO);
+      setAttr(pill, 'aria-label', 'Resume game timer, ' + formatLive(ms));
+      setHidden(resetBtn, false);
       stopTick();
     }
     place();
