@@ -15596,12 +15596,15 @@ body.theme-viticulture .vt-final-year {
 body.theme-viticulture .vt-tuscany {
   background: #7a1f2b;
   color: #fff8ea;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.18);
+}
+body.theme-viticulture .vt-tuscany.is-on {
+  background: #5c1620;
 }
 body.theme-viticulture .vt-final-year {
   background: #5c6b32;
   color: #fff8ea;
 }
-body.theme-viticulture .vt-tuscany[hidden],
 body.theme-viticulture .vt-final-year[hidden] { display: none; }
 
 body.theme-viticulture .vt-body {
@@ -15625,39 +15628,45 @@ body.theme-viticulture .vt-card {
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  min-height: 88px;
-  padding: 12px 14px 10px;
-  border: 1.5px solid #c4a574;
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, #fffaf0 0%, #f6ead0 100%);
+  min-height: 108px;
+  padding: 14px 16px 12px;
+  border: 1.5px solid #8a6232;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fbf3de 0%, #f3e4c4 100%);
   color: var(--vt-ink);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.08);
+  align-items: stretch;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #a67c42;
 }
 body.theme-viticulture .vt-card.is-pick {
   border-color: #7a1f2b;
-  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.28);
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #7a1f2b;
 }
-body.theme-viticulture .vt-vine {
+body.theme-viticulture .vt-cluster {
   position: absolute;
-  width: 36px;
-  height: 36px;
-  color: #6b3a58;
+  width: 42px;
+  height: 42px;
   pointer-events: none;
-  opacity: 0.9;
 }
-body.theme-viticulture .vt-vine svg { width: 36px; height: 36px; }
-body.theme-viticulture .vt-vine-tl { top: 4px; left: 4px; }
-body.theme-viticulture .vt-vine-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+body.theme-viticulture .vt-cluster svg { width: 42px; height: 42px; display: block; }
+body.theme-viticulture .vt-cluster-tl { top: 5px; left: 5px; }
+body.theme-viticulture .vt-cluster-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+body.theme-viticulture .vt-cluster-bl { bottom: 4px; left: 5px; transform: scaleY(-1); }
+body.theme-viticulture .vt-cluster-br { bottom: 4px; right: 5px; transform: scale(-1); }
 body.theme-viticulture .vt-card-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 10px;
+  width: 100%;
+  padding: 2px 28px 0;
 }
 body.theme-viticulture .vt-name {
   font-family: var(--vt-serif);
@@ -15679,38 +15688,59 @@ body.theme-viticulture .vt-bar-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 8px;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0 28px;
 }
 body.theme-viticulture .vt-bar {
   position: relative;
   display: block;
-  flex: 1 1 auto;
-  height: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 12px;
   border-radius: 999px;
-  background: #e0cc9e;
-  overflow: hidden;
+  background: #ead9b0;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(90, 48, 28, 0.12);
 }
 body.theme-viticulture .vt-fill {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--vt-olive);
+  background: #5c6b32;
+}
+body.theme-viticulture .vt-goal-tick {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #7a1f2b;
 }
 body.theme-viticulture .vt-mark {
   flex: 0 0 auto;
-  min-width: 18px;
-  font-size: 12px;
+  min-width: 28px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--vt-burgundy);
-  text-align: right;
+  text-align: left;
 }
 body.theme-viticulture .vt-card-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
-  margin-left: 8px;
-  font-size: 12px;
+  margin: 2px 0 0 28px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--vt-olive-deep);
+  color: #8a6232;
 }
+body.theme-viticulture .vt-crest {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+body.theme-viticulture .vt-crest svg { width: 18px; height: 18px; }
 body.theme-viticulture .vt-pad {
   display: flex;
   flex-direction: column;
@@ -15832,14 +15862,20 @@ body.theme-viticulture #vt-shell input:focus-visible {
 }
 
 @media (max-width: 699px) {
-  body.theme-viticulture .vt-hero { min-height: calc(118px + var(--tt-sat, 0px)); padding-bottom: 8px; }
-  body.theme-viticulture .vt-brand { margin-top: 34px; font-size: 28px; }
-  body.theme-viticulture .vt-game-name { font-size: 24px; }
-  body.theme-viticulture .vt-body { gap: 8px; padding: 6px 12px 8px; }
-  body.theme-viticulture .vt-cards { gap: 6px; }
-  body.theme-viticulture .vt-card { min-height: 68px; padding: 8px 10px 6px; gap: 4px; }
+  body.theme-viticulture .vt-hero { min-height: calc(108px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-viticulture .vt-brand { margin-top: 32px; font-size: 26px; }
+  body.theme-viticulture .vt-game-name { font-size: 22px; }
+  body.theme-viticulture .vt-body { gap: 6px; padding: 4px 12px 6px; }
+  body.theme-viticulture .vt-cards { gap: 5px; }
+  body.theme-viticulture .vt-card { min-height: 78px; padding: 8px 10px 6px; gap: 4px; }
   body.theme-viticulture .vt-name { font-size: 18px; }
   body.theme-viticulture .vt-vp { font-size: 26px; }
+  body.theme-viticulture .vt-cluster { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-cluster svg { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-card-top,
+  body.theme-viticulture .vt-bar-row { padding-left: 24px; padding-right: 24px; }
+  body.theme-viticulture .vt-card-final { margin-left: 24px; }
+  body.theme-viticulture .vt-bar { height: 10px; }
 }
 
 @media (min-width: 700px) {
@@ -15858,9 +15894,18 @@ body.theme-viticulture #vt-shell input:focus-visible {
   body.theme-viticulture .vt-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
-  body.theme-viticulture .vt-pad { max-width: 560px; }
+  body.theme-viticulture .vt-card { min-height: 148px; padding: 20px 22px 16px; }
+  body.theme-viticulture .vt-pad {
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+  }
+  body.theme-viticulture .vt-pad-who { text-align: center; }
+  body.theme-viticulture .vt-steps { width: 100%; }
+  body.theme-viticulture .vt-tie-cue { width: 100%; text-align: center; }
+  body.theme-viticulture .vt-tie { width: 100%; }
 }
 
 @media (min-width: 1024px) {
@@ -19935,6 +19980,10 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   background: #7a1f2b;
   color: #fff8ea;
   border-color: #5c1620;
+}
+#setup-screen.setup-theme-viticulture .v23-hero-art {
+  object-fit: cover;
+  object-position: center 42%;
 }
 
 
@@ -26241,7 +26290,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     <p class="vt-edition">Essential Edition</p>
     <div class="vt-goal-row">
       <p class="vt-goal" id="vt-goal">Goal: 20 VP — reaching 20 finishes the year</p>
-      <span class="vt-tuscany" id="vt-tuscany" hidden>Tuscany: 25</span>
+      <span class="vt-tuscany" id="vt-tuscany">Tuscany: 25</span>
       <span class="vt-final-year" id="vt-final-year" hidden>Final year</span>
     </div>
   </header>
@@ -44382,7 +44431,21 @@ window.SocialUI = (function () {
     m.hidden = false; m.textContent = text;
   }
 
-  var VINE = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40c8-2 12-10 12-18"/><path d="M20 22c-6-1-10-6-10-12 6 1 10 6 10 12z"/><path d="M20 22c6-1 10-6 10-12-6 1-10 6-10 12z"/><path d="M22 28c4 1 8-1 10-5"/><circle cx="30" cy="30" r="2.2"/><circle cx="34" cy="26" r="2.2"/><circle cx="32" cy="34" r="2.2"/></svg>';
+  var CLUSTER = '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+    '<path d="M10 46c8-4 12-12 13-22" fill="none" stroke="#6a7a32" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M22 18c-8 1-13-5-12-12 8 1 13 6 12 12z" fill="#6f8a34"/>' +
+    '<path d="M24 20c8-1 13-7 12-14-8 1-13 7-12 14z" fill="#8aa344"/>' +
+    '<path d="M18 28c-7 2-12-2-13-8 7 0 12 3 13 8z" fill="#5c742c"/>' +
+    '<circle cx="30" cy="28" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="37" cy="25" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="33" cy="34" r="4.1" fill="#5a2454"/>' +
+    '<circle cx="40" cy="32" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="36" cy="40" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="29" cy="39" r="3.6" fill="#5a2454"/>' +
+    '<circle cx="42" cy="38" r="3.4" fill="#6b2d62"/>' +
+    '</svg>';
+  var CREST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.1 3.4 3.9.4-2.9 2.7.9 3.8L12 10.8 7.999 12.7l.9-3.8-2.9-2.7 3.9-.4z" fill="#f0d27a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.2 13.2h11.6l-1.2 7.2H7.4z" fill="#d4a84a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var SETUP_ART = 'assets/viticulture/viticulture-header-a.webp';
 
   function selectedIndex(s) {
     var i = s && typeof s.selectedPlayer === 'number' ? s.selectedPlayer : 0;
@@ -44405,15 +44468,17 @@ window.SocialUI = (function () {
       var pct = Math.max(0, Math.min(100, (Number(p.score) || 0) / target * 100));
       var reached = (Number(p.score) || 0) >= target;
       btn.innerHTML =
-        '<span class="vt-vine vt-vine-tl">' + VINE + '</span>' +
-        '<span class="vt-vine vt-vine-tr">' + VINE + '</span>' +
+        '<span class="vt-cluster vt-cluster-tl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-tr">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-bl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-br">' + CLUSTER + '</span>' +
         '<span class="vt-card-top"><span class="vt-name"></span><strong class="vt-vp"></strong></span>' +
-        '<span class="vt-bar-row" aria-hidden="true"><span class="vt-bar"><span class="vt-fill"></span></span><span class="vt-mark"></span></span>' +
-        (reached ? '<span class="vt-card-final">Final year</span>' : '');
+        '<span class="vt-bar-row" aria-hidden="true"><span class="vt-bar"><span class="vt-fill"></span><span class="vt-goal-tick"></span></span><span class="vt-mark"></span></span>' +
+        (reached ? '<span class="vt-card-final"><span class="vt-crest">' + CREST + '</span> Final year</span>' : '');
       btn.querySelector('.vt-name').textContent = p.name;
       btn.querySelector('.vt-vp').textContent = String(p.score || 0);
       btn.querySelector('.vt-fill').style.width = pct + '%';
-      btn.querySelector('.vt-mark').textContent = String(target);
+      btn.querySelector('.vt-mark').textContent = '| ' + String(target);
       btn.addEventListener('click', function () {
         var A2 = api(); var cur = state(); if (!A2 || !cur) return;
         apply(A2.selectPlayer(cur, i));
@@ -44437,7 +44502,11 @@ window.SocialUI = (function () {
     var edition = doc.querySelector('.vt-edition');
     var target = s.target || 20;
     if (goal) goal.textContent = 'Goal: ' + target + ' VP — reaching ' + target + ' finishes the year';
-    if (tus) tus.hidden = !s.tuscany;
+    if (tus) {
+      tus.hidden = false;
+      tus.classList.toggle('is-on', !!s.tuscany);
+      tus.textContent = 'Tuscany: 25';
+    }
     if (fin) fin.hidden = !s.finalYear;
     if (edition) edition.textContent = s.tuscany ? 'Tuscany' : 'Essential Edition';
   }
@@ -44514,12 +44583,22 @@ window.SocialUI = (function () {
     return { ok: true, tuscany: tuscanyFromSetup(), sides: list };
   }
 
+  function swapSetupArt(on) {
+    var art = doc.getElementById('v23-hero-art');
+    if (!art) return;
+    if (on) {
+      if (art.getAttribute('src') !== SETUP_ART) art.setAttribute('src', SETUP_ART);
+      art.hidden = false;
+    }
+  }
+
   function renderSetup() {
     var scr = doc.getElementById('setup-screen');
     var box = doc.getElementById('vt-setup');
     if (!scr || !box) return;
     var on = scr.classList.contains('setup-theme-viticulture');
     box.hidden = !on;
+    swapSetupArt(on);
     var btn = doc.getElementById('vt-tuscany-toggle');
     if (!btn) return;
     var tus = on && tuscanyFromSetup();

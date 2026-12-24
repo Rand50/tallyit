@@ -1322,6 +1322,10 @@
   color: #fff8ea;
   border-color: #5c1620;
 }
+#setup-screen.setup-theme-viticulture .v23-hero-art {
+  object-fit: cover;
+  object-position: center 42%;
+}
 
 /* 20. BETWEEN TWO CITIES — Sunlit 1920s Master Planner */
 #setup-screen.setup-theme-betweentwocities {

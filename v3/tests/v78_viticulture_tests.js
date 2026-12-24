@@ -173,7 +173,10 @@ t('markup, safe-area, original header art, and cache stay scoped to Viticulture'
   assert.ok(!/viticulture-box-art|box-art/.test(css), 'scoring CSS must not use box art');
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /ViticultureEngineSync/);
+  assert.match(ui, /viticulture-header-a\.webp/);
+  assert.match(ui, /vt-cluster/);
   assert.match(markup, /id="vt-shell"/);
+  assert.match(markup, /Tuscany: 25/);
   assert.match(markup, /Tiebreaker: Lira/);
   assert.ok(!/id="vt-undo"/.test(markup) && !/id="vt-save"/.test(markup), 'scoring uses the shared dock, not a second Undo / Save Game bar');
   assert.ok(css.indexOf('body.theme-viticulture') === css.indexOf('body.theme-'));

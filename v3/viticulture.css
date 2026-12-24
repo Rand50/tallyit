@@ -218,12 +218,15 @@ body.theme-viticulture .vt-final-year {
 body.theme-viticulture .vt-tuscany {
   background: #7a1f2b;
   color: #fff8ea;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.18);
+}
+body.theme-viticulture .vt-tuscany.is-on {
+  background: #5c1620;
 }
 body.theme-viticulture .vt-final-year {
   background: #5c6b32;
   color: #fff8ea;
 }
-body.theme-viticulture .vt-tuscany[hidden],
 body.theme-viticulture .vt-final-year[hidden] { display: none; }
 
 body.theme-viticulture .vt-body {
@@ -247,39 +250,45 @@ body.theme-viticulture .vt-card {
   flex-direction: column;
   gap: 8px;
   width: 100%;
-  min-height: 88px;
-  padding: 12px 14px 10px;
-  border: 1.5px solid #c4a574;
-  border-radius: 14px;
-  background:
-    linear-gradient(180deg, #fffaf0 0%, #f6ead0 100%);
+  min-height: 108px;
+  padding: 14px 16px 12px;
+  border: 1.5px solid #8a6232;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fbf3de 0%, #f3e4c4 100%);
   color: var(--vt-ink);
   text-align: left;
   cursor: pointer;
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.08);
+  align-items: stretch;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #a67c42;
 }
 body.theme-viticulture .vt-card.is-pick {
   border-color: #7a1f2b;
-  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.28);
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #7a1f2b;
 }
-body.theme-viticulture .vt-vine {
+body.theme-viticulture .vt-cluster {
   position: absolute;
-  width: 36px;
-  height: 36px;
-  color: #6b3a58;
+  width: 42px;
+  height: 42px;
   pointer-events: none;
-  opacity: 0.9;
 }
-body.theme-viticulture .vt-vine svg { width: 36px; height: 36px; }
-body.theme-viticulture .vt-vine-tl { top: 4px; left: 4px; }
-body.theme-viticulture .vt-vine-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+body.theme-viticulture .vt-cluster svg { width: 42px; height: 42px; display: block; }
+body.theme-viticulture .vt-cluster-tl { top: 5px; left: 5px; }
+body.theme-viticulture .vt-cluster-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+body.theme-viticulture .vt-cluster-bl { bottom: 4px; left: 5px; transform: scaleY(-1); }
+body.theme-viticulture .vt-cluster-br { bottom: 4px; right: 5px; transform: scale(-1); }
 body.theme-viticulture .vt-card-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  padding: 0 10px;
+  width: 100%;
+  padding: 2px 28px 0;
 }
 body.theme-viticulture .vt-name {
   font-family: var(--vt-serif);
@@ -301,38 +310,59 @@ body.theme-viticulture .vt-bar-row {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 0 8px;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0 28px;
 }
 body.theme-viticulture .vt-bar {
   position: relative;
   display: block;
-  flex: 1 1 auto;
-  height: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 12px;
   border-radius: 999px;
-  background: #e0cc9e;
-  overflow: hidden;
+  background: #ead9b0;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(90, 48, 28, 0.12);
 }
 body.theme-viticulture .vt-fill {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--vt-olive);
+  background: #5c6b32;
+}
+body.theme-viticulture .vt-goal-tick {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #7a1f2b;
 }
 body.theme-viticulture .vt-mark {
   flex: 0 0 auto;
-  min-width: 18px;
-  font-size: 12px;
+  min-width: 28px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--vt-burgundy);
-  text-align: right;
+  text-align: left;
 }
 body.theme-viticulture .vt-card-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   align-self: flex-start;
-  margin-left: 8px;
-  font-size: 12px;
+  margin: 2px 0 0 28px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--vt-olive-deep);
+  color: #8a6232;
 }
+body.theme-viticulture .vt-crest {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+body.theme-viticulture .vt-crest svg { width: 18px; height: 18px; }
 body.theme-viticulture .vt-pad {
   display: flex;
   flex-direction: column;
@@ -454,14 +484,20 @@ body.theme-viticulture #vt-shell input:focus-visible {
 }
 
 @media (max-width: 699px) {
-  body.theme-viticulture .vt-hero { min-height: calc(118px + var(--tt-sat, 0px)); padding-bottom: 8px; }
-  body.theme-viticulture .vt-brand { margin-top: 34px; font-size: 28px; }
-  body.theme-viticulture .vt-game-name { font-size: 24px; }
-  body.theme-viticulture .vt-body { gap: 8px; padding: 6px 12px 8px; }
-  body.theme-viticulture .vt-cards { gap: 6px; }
-  body.theme-viticulture .vt-card { min-height: 68px; padding: 8px 10px 6px; gap: 4px; }
+  body.theme-viticulture .vt-hero { min-height: calc(108px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-viticulture .vt-brand { margin-top: 32px; font-size: 26px; }
+  body.theme-viticulture .vt-game-name { font-size: 22px; }
+  body.theme-viticulture .vt-body { gap: 6px; padding: 4px 12px 6px; }
+  body.theme-viticulture .vt-cards { gap: 5px; }
+  body.theme-viticulture .vt-card { min-height: 78px; padding: 8px 10px 6px; gap: 4px; }
   body.theme-viticulture .vt-name { font-size: 18px; }
   body.theme-viticulture .vt-vp { font-size: 26px; }
+  body.theme-viticulture .vt-cluster { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-cluster svg { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-card-top,
+  body.theme-viticulture .vt-bar-row { padding-left: 24px; padding-right: 24px; }
+  body.theme-viticulture .vt-card-final { margin-left: 24px; }
+  body.theme-viticulture .vt-bar { height: 10px; }
 }
 
 @media (min-width: 700px) {
@@ -480,9 +516,18 @@ body.theme-viticulture #vt-shell input:focus-visible {
   body.theme-viticulture .vt-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: 14px;
   }
-  body.theme-viticulture .vt-pad { max-width: 560px; }
+  body.theme-viticulture .vt-card { min-height: 148px; padding: 20px 22px 16px; }
+  body.theme-viticulture .vt-pad {
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+  }
+  body.theme-viticulture .vt-pad-who { text-align: center; }
+  body.theme-viticulture .vt-steps { width: 100%; }
+  body.theme-viticulture .vt-tie-cue { width: 100%; text-align: center; }
+  body.theme-viticulture .vt-tie { width: 100%; }
 }
 
 @media (min-width: 1024px) {

@@ -26,7 +26,21 @@
     m.hidden = false; m.textContent = text;
   }
 
-  var VINE = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 40c8-2 12-10 12-18"/><path d="M20 22c-6-1-10-6-10-12 6 1 10 6 10 12z"/><path d="M20 22c6-1 10-6 10-12-6 1-10 6-10 12z"/><path d="M22 28c4 1 8-1 10-5"/><circle cx="30" cy="30" r="2.2"/><circle cx="34" cy="26" r="2.2"/><circle cx="32" cy="34" r="2.2"/></svg>';
+  var CLUSTER = '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+    '<path d="M10 46c8-4 12-12 13-22" fill="none" stroke="#6a7a32" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M22 18c-8 1-13-5-12-12 8 1 13 6 12 12z" fill="#6f8a34"/>' +
+    '<path d="M24 20c8-1 13-7 12-14-8 1-13 7-12 14z" fill="#8aa344"/>' +
+    '<path d="M18 28c-7 2-12-2-13-8 7 0 12 3 13 8z" fill="#5c742c"/>' +
+    '<circle cx="30" cy="28" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="37" cy="25" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="33" cy="34" r="4.1" fill="#5a2454"/>' +
+    '<circle cx="40" cy="32" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="36" cy="40" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="29" cy="39" r="3.6" fill="#5a2454"/>' +
+    '<circle cx="42" cy="38" r="3.4" fill="#6b2d62"/>' +
+    '</svg>';
+  var CREST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.1 3.4 3.9.4-2.9 2.7.9 3.8L12 10.8 7.999 12.7l.9-3.8-2.9-2.7 3.9-.4z" fill="#f0d27a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.2 13.2h11.6l-1.2 7.2H7.4z" fill="#d4a84a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var SETUP_ART = 'assets/viticulture/viticulture-header-a.webp';
 
   function selectedIndex(s) {
     var i = s && typeof s.selectedPlayer === 'number' ? s.selectedPlayer : 0;
@@ -49,15 +63,17 @@
       var pct = Math.max(0, Math.min(100, (Number(p.score) || 0) / target * 100));
       var reached = (Number(p.score) || 0) >= target;
       btn.innerHTML =
-        '<span class="vt-vine vt-vine-tl">' + VINE + '</span>' +
-        '<span class="vt-vine vt-vine-tr">' + VINE + '</span>' +
+        '<span class="vt-cluster vt-cluster-tl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-tr">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-bl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-br">' + CLUSTER + '</span>' +
         '<span class="vt-card-top"><span class="vt-name"></span><strong class="vt-vp"></strong></span>' +
-        '<span class="vt-bar-row" aria-hidden="true"><span class="vt-bar"><span class="vt-fill"></span></span><span class="vt-mark"></span></span>' +
-        (reached ? '<span class="vt-card-final">Final year</span>' : '');
+        '<span class="vt-bar-row" aria-hidden="true"><span class="vt-bar"><span class="vt-fill"></span><span class="vt-goal-tick"></span></span><span class="vt-mark"></span></span>' +
+        (reached ? '<span class="vt-card-final"><span class="vt-crest">' + CREST + '</span> Final year</span>' : '');
       btn.querySelector('.vt-name').textContent = p.name;
       btn.querySelector('.vt-vp').textContent = String(p.score || 0);
       btn.querySelector('.vt-fill').style.width = pct + '%';
-      btn.querySelector('.vt-mark').textContent = String(target);
+      btn.querySelector('.vt-mark').textContent = '| ' + String(target);
       btn.addEventListener('click', function () {
         var A2 = api(); var cur = state(); if (!A2 || !cur) return;
         apply(A2.selectPlayer(cur, i));
@@ -81,7 +97,11 @@
     var edition = doc.querySelector('.vt-edition');
     var target = s.target || 20;
     if (goal) goal.textContent = 'Goal: ' + target + ' VP — reaching ' + target + ' finishes the year';
-    if (tus) tus.hidden = !s.tuscany;
+    if (tus) {
+      tus.hidden = false;
+      tus.classList.toggle('is-on', !!s.tuscany);
+      tus.textContent = 'Tuscany: 25';
+    }
     if (fin) fin.hidden = !s.finalYear;
     if (edition) edition.textContent = s.tuscany ? 'Tuscany' : 'Essential Edition';
   }
@@ -158,12 +178,22 @@
     return { ok: true, tuscany: tuscanyFromSetup(), sides: list };
   }
 
+  function swapSetupArt(on) {
+    var art = doc.getElementById('v23-hero-art');
+    if (!art) return;
+    if (on) {
+      if (art.getAttribute('src') !== SETUP_ART) art.setAttribute('src', SETUP_ART);
+      art.hidden = false;
+    }
+  }
+
   function renderSetup() {
     var scr = doc.getElementById('setup-screen');
     var box = doc.getElementById('vt-setup');
     if (!scr || !box) return;
     var on = scr.classList.contains('setup-theme-viticulture');
     box.hidden = !on;
+    swapSetupArt(on);
     var btn = doc.getElementById('vt-tuscany-toggle');
     if (!btn) return;
     var tus = on && tuscanyFromSetup();

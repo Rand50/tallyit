@@ -21,7 +21,37 @@ async function addPlayer(P, name) {
 }
 
 async function ensureFour(P) {
-  for (const n of ['Rand', 'Audrey', 'Sam', 'Mia']) await addPlayer(P, n);
+  for (const n of ['Rand', 'Audrey', 'Sam', 'Alex']) await addPlayer(P, n);
+}
+
+async function seedMidGame(P) {
+  await P.evaluate(() => {
+    const g = window.ScoreTracker.getState().currentGame.vt;
+    const scores = [21, 17, 14, 9];
+    let state = g;
+    scores.forEach((vp, i) => {
+      const r = window.ViticultureLogic.setScore(state, i, vp);
+      if (r && r.ok) state = r.state;
+    });
+    window.ViticultureEngineSync(state);
+  });
+  await L.sleep(180);
+}
+
+async function resetScores(P) {
+  await P.evaluate(() => {
+    const g = window.ScoreTracker.getState().currentGame.vt;
+    let state = g;
+    g.players.forEach((_, i) => {
+      const r = window.ViticultureLogic.setScore(state, i, 0);
+      if (r && r.ok) state = r.state;
+    });
+    window.ViticultureEngineSync(state);
+    const again = window.ScoreTracker.getState().currentGame.vt;
+    const picked = window.ViticultureLogic.selectPlayer(again, 0);
+    if (picked && picked.ok) window.ViticultureEngineSync(picked.state);
+  });
+  await L.sleep(120);
 }
 
 async function openGame(P) {
@@ -78,16 +108,27 @@ async function openGame(P) {
       start: !!document.getElementById('btn-v21-start-scoring')
     }));
     check('Setup uses Viticulture theme and Tuscany toggle', /setup-theme-viticulture/.test(setup.cls) && /Essential/.test(setup.versions.join(',')) && setup.toggle && !setup.toggleHidden, setup);
-    await P.evaluate(() => {
-      const t = document.getElementById('vt-tuscany-toggle');
-      if (t) t.scrollIntoView({ block: 'center' });
-    });
+    await P.evaluate(() => window.scrollTo(0, 0));
     await L.sleep(120);
+    const setupArt = await P.evaluate(() => {
+      const art = document.getElementById('v23-hero-art');
+      const src = art && art.getAttribute('src');
+      return {
+        src,
+        header: /viticulture-header-a\.(webp|jpg)/.test(src || ''),
+        box: /viticulture-box-art|games\/viticulture/.test(src || ''),
+        title: (document.getElementById('v21-setup-game-name') || {}).textContent,
+        scrollY: window.scrollY
+      };
+    });
+    check('Setup thumbnail uses original Tuscan header art, not box art', setupArt.header && !setupArt.box, setupArt);
+    check('Setup screenshot is captured at the top of the page', setupArt.scrollY === 0 && /Viticulture/.test(setupArt.title || ''), setupArt);
     await P.screenshot({ path: `${OUT}/viticulture-setup-phone.png`, fullPage: false });
     check('Setup has no sideways scroll', await overflow());
 
     await P.click('#btn-v21-start-scoring');
     await L.sleep(800);
+    await seedMidGame(P);
     const started = await P.evaluate(() => {
       const g = window.ScoreTracker.getState().currentGame;
       const hero = document.querySelector('.vt-hero');
@@ -139,7 +180,17 @@ async function openGame(P) {
         boxArt: /viticulture-box-art|games\/viticulture/.test(bg || ''),
         headerArt: /viticulture-header-a/.test(bg || ''),
         overflow: document.documentElement.scrollWidth === innerWidth,
-        floor
+        floor,
+        tuscany: document.getElementById('vt-tuscany') && !document.getElementById('vt-tuscany').hidden && /Tuscany: 25/.test(document.getElementById('vt-tuscany').textContent || ''),
+        scores: (g && g.vt && g.vt.players || []).map((p) => p.score),
+        marks: [...document.querySelectorAll('.vt-mark')].map((el) => el.textContent.trim()),
+        fills: [...document.querySelectorAll('.vt-fill')].map((el) => el.style.width),
+        finalCard: !!document.querySelector('.vt-card-final'),
+        clusters: document.querySelectorAll('.vt-cluster').length,
+        barW: (document.querySelector('.vt-bar') || {}).getBoundingClientRect ? document.querySelector('.vt-bar').getBoundingClientRect().width : 0,
+        nameLeft: document.querySelector('.vt-name') && document.querySelector('.vt-name').getBoundingClientRect().left,
+        vpRight: document.querySelector('.vt-vp') && document.querySelector('.vt-vp').getBoundingClientRect().right,
+        cardRight: document.querySelector('.vt-card') && document.querySelector('.vt-card').getBoundingClientRect().right
       };
     });
     check('PWA tracker opens Viticulture', started.view === 'view-active' && /theme-viticulture/.test(started.body) && started.type === 'viticulture' && started.players === 4 && started.target === 20, started);
@@ -150,6 +201,8 @@ async function openGame(P) {
     check('PWA scoring uses original header art, not box art', started.headerArt && !started.boxArt, started);
     check('PWA has no duplicate Undo or Save Game bar', !started.customUndo && !started.customSave && started.dockUndo && started.dockLog, started);
     check('PWA shows VP cards and -1/+1/+2/+3/+5', started.cards === 4 && started.steps.join(',') === '-1,+1,+2,+3,+5', started);
+    check('PWA scoring header shows the Tuscany: 25 pill', started.tuscany, started);
+    check('PWA mid-game scores show progress, | 20 markers, and Final year', started.scores.join(',') === '21,17,14,9' && started.marks.every((m) => m === '| 20') && started.fills.every((w) => /%$/.test(w)) && started.finalCard && started.clusters === 16 && started.barW > 180 && started.vpRight > started.nameLeft + 80, started);
     check('PWA shows the Lira Cellar Grapes cue', /Lira/.test(started.cue || '') && /Cellar/.test(started.cue || '') && /Grapes/.test(started.cue || ''), started);
     const cueClear = await P.evaluate(() => {
       const cue = document.querySelector('.vt-tie-cue');
@@ -165,6 +218,7 @@ async function openGame(P) {
     check('PWA tiebreaker cue sits above Timer and the dock', cueClear.visible, cueClear);
     check('PWA tracker has no sideways scroll', started.overflow, started);
     await P.screenshot({ path: `${OUT}/viticulture-score-iphone-pwa.png`, fullPage: false });
+    await resetScores(P);
 
     await P.click('.vt-step[data-delta="5"]');
     await L.sleep(120);
@@ -212,13 +266,15 @@ async function openGame(P) {
     const hist = await P.evaluate(() => document.body.innerText);
     check('History lists the finished Viticulture game', /Viticulture/.test(hist) && /Rand/.test(hist), hist.slice(0, 280));
     check('History detail shows standings and VP', /Final standings|Standings/.test(hist) && /20/.test(hist), hist.slice(0, 400));
-    await P.evaluate(() => {
-      const body = document.querySelector('#v26-hist-sheet .v26-hist-body');
-      const del = document.querySelector('#v26-hist-sheet [data-act="delete"]');
-      if (del) del.scrollIntoView({ block: 'end' });
-      else if (body) body.scrollTop = body.scrollHeight;
-    });
-    await L.sleep(200);
+    for (let i = 0; i < 4; i++) {
+      await P.evaluate(() => {
+        const body = document.querySelector('#v26-hist-sheet .v26-hist-body');
+        const del = document.querySelector('#v26-hist-sheet [data-act="delete"]');
+        if (body) body.scrollTop = body.scrollHeight;
+        if (del) del.scrollIntoView({ block: 'center' });
+      });
+      await L.sleep(150);
+    }
     const histFoot = await P.evaluate(() => {
       const del = document.querySelector('#v26-hist-sheet [data-act="delete"]');
       const r = del && del.getBoundingClientRect();
@@ -243,19 +299,25 @@ async function openGame(P) {
     await openGame(P);
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
+    await seedMidGame(P);
     const safari = await P.evaluate(() => {
       const hero = document.querySelector('.vt-hero').getBoundingClientRect();
       const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
+      const g = window.ScoreTracker.getState().currentGame.vt;
       return {
         top: hero.top,
         sat,
         overflow: document.documentElement.scrollWidth === innerWidth,
         customUndo: !!document.getElementById('vt-undo'),
-        cards: document.querySelectorAll('#vt-cards .vt-card').length
+        cards: document.querySelectorAll('#vt-cards .vt-card').length,
+        scores: g.players.map((p) => p.score),
+        tuscany: document.getElementById('vt-tuscany') && /Tuscany: 25/.test(document.getElementById('vt-tuscany').textContent || ''),
+        finalCard: !!document.querySelector('.vt-card-final')
       };
     });
     check('Safari header starts at y=0 with no extra inset', safari.top <= 0.5 && safari.sat < 1 && safari.overflow, safari);
     check('Safari shows player VP cards', !safari.customUndo && safari.cards === 4, safari);
+    check('Safari mid-game scores show Final year and Tuscany pill', safari.scores.join(',') === '21,17,14,9' && safari.tuscany && safari.finalCard, safari);
     await P.screenshot({ path: `${OUT}/viticulture-score-iphone-safari.png`, fullPage: false });
     await ctx.close();
   }
@@ -268,6 +330,7 @@ async function openGame(P) {
     await openGame(P);
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
+    await seedMidGame(P);
     const layout = await P.evaluate(() => {
       const hero = document.querySelector('.vt-hero').getBoundingClientRect();
       const cards = [...document.querySelectorAll('#vt-cards .vt-card')];
@@ -275,6 +338,9 @@ async function openGame(P) {
       const last = cards[cards.length - 1];
       const lastR = last && last.getBoundingClientRect();
       const steps = document.querySelector('.vt-steps').getBoundingClientRect();
+      const cardsBox = document.getElementById('vt-cards').getBoundingClientRect();
+      const cue = document.querySelector('.vt-tie-cue').getBoundingClientRect();
+      const g = window.ScoreTracker.getState().currentGame.vt;
       const dock = document.getElementById('v262-ctl');
       const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
       const timer = document.getElementById('tt-gt');
@@ -293,13 +359,21 @@ async function openGame(P) {
         lastVisible: !!(lastR && lastR.top >= 0 && lastR.bottom <= floor + 1),
         stepsVisible: steps.bottom <= floor + 1 && steps.top >= 0,
         brand: brand && brand.textContent,
-        title: title && title.textContent
+        title: title && title.textContent,
+        stepsW: steps.width,
+        cardsW: cardsBox.width,
+        cueW: cue.width,
+        scores: g.players.map((p) => p.score),
+        cardH: cards[0] && cards[0].getBoundingClientRect().height,
+        tuscany: document.getElementById('vt-tuscany') && /Tuscany: 25/.test(document.getElementById('vt-tuscany').textContent || '')
       };
     });
     check(vp.n + ' header runs full width', layout.heroW >= vp.w - 2, layout);
     check(vp.n + ' uses a 2-column player card layout', layout.cols === 2 && layout.bodyW > 560, layout);
     check(vp.n + ' has no duplicate Undo or Save Game bar', !layout.customUndo && !layout.customSave, layout);
     check(vp.n + ' shows player cards and VP steps above the dock', layout.cards === 4 && layout.lastVisible && layout.stepsVisible, layout);
+    check(vp.n + ' centers the stepper across the 2-column card grid', Math.abs(layout.stepsW - layout.cardsW) <= 4 && Math.abs(layout.cueW - layout.cardsW) <= 8, layout);
+    check(vp.n + ' mid-game cards are tall with visible progress', layout.cardH >= 110 && layout.scores.join(',') === '21,17,14,9' && layout.tuscany, layout);
     check(vp.n + ' has no sideways scroll', layout.overflow, layout);
     await P.screenshot({ path: `${OUT}/${vp.shot}`, fullPage: false });
     await ctx.close();
