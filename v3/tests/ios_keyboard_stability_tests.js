@@ -27,6 +27,8 @@ t('game timer writes label, icon, hidden, and aria only when the value changed',
   assert.match(js, /if \(watch\.getAttribute\('data-ico'\) === kind\) return;/);
   assert.match(js, /if \(typingNow\(\) && root\.style\.getPropertyValue\('--tt-gt-view-max'\)\)/);
   assert.match(js, /if \(typingNow\(\)\) return;/);
+  assert.match(js, /function trayReady\(/);
+  assert.match(js, /if \(!trayReady\(tray\) && root\.style\.getPropertyValue\('--tt-gt-view-max'\)\) return;/);
   assert.ok(!/if \(watch\) watch\.innerHTML = STOPWATCH;/.test(js), 'idle timer must not rewrite the SVG on every sync');
   assert.ok(!/if \(lbl\) lbl\.textContent = 'Timer';/.test(js), 'idle timer must not rewrite the label on every sync');
 });
@@ -46,27 +48,27 @@ t('dock, undo, copy, and feedback menu skip unchanged attribute writes', () => {
 t('Between Two Castles typing keeps the score input and updates totals in place', () => {
   const ui = read('v3/betweentwocastles.js');
   assert.match(ui, /function typingDirect\(/);
+  assert.match(ui, /function focusedScoreInput\(/);
   assert.match(ui, /function paintRowValues\(/);
   assert.match(ui, /if \(typingDirect\(\) && host\.querySelector\('\.btc-row'\)\)/);
-  assert.match(ui, /input\.addEventListener\('input'/);
+  assert.match(ui, /addEventListener\('input'/);
   assert.match(ui, /paintLiveEntry\(s, A\)/);
-  assert.match(ui, /if \(input && doc\.activeElement !== input\) input\.value = String\(val\);/);
+  assert.match(ui, /if \(!input \|\| input === focused\) return;/);
 });
 
-t('Between Two Castles live input syncs standings, the -1 button, and leading zeros', () => {
+t('Between Two Castles live input syncs standings and leading zeros', () => {
   const ui = read('v3/betweentwocastles.js');
   assert.match(ui, /function paintStandings\(/);
   assert.match(ui, /function previewState\(/);
   assert.match(ui, /setText\(li\.querySelector\('\.btc-pair'\), r\.lowerCastle \+ ' \/ ' \+ r\.higherCastle\)/);
   assert.match(ui, /setText\(li\.querySelector\('\.btc-low'\), String\(r\.lowerCastle\)\)/);
   assert.match(ui, /if \(li\.classList\.contains\('is-lead'\) !== lead\) li\.classList\.toggle\('is-lead', lead\);/);
-  assert.match(ui, /function setDisabled\(btn, dis\) \{\s*if \(btn && btn\.disabled !== !!dis\) btn\.disabled = !!dis;/);
-  assert.match(ui, /setDisabled\(\$\('btc-minus'\), minusDisabled\(s, A\)\)/);
   assert.match(ui, /function normalizeDirectValue\(raw\)/);
   assert.match(ui, /if \(!\/\^0\\d\/\.test\(text\)\) return text;/);
-  assert.match(ui, /input\.addEventListener\('focus'/);
-  assert.match(ui, /input\.select\(\)/);
+  assert.match(ui, /addEventListener\('focusin'|addEventListener\('focus'/);
+  assert.match(ui, /input\.select\(\)|focused\.select\(\)/);
   assert.match(ui, /if \(normalized !== '' && input\.value !== normalized\)/);
+  assert.match(ui, /value === '0'|value === \"0\"/);
 });
 
 t('normalizeDirectValue turns 08 into 8 and leaves an empty edit alone', () => {

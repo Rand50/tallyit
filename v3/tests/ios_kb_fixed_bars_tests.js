@@ -62,6 +62,7 @@ t('keyboard module treats text, search, and number fields as keyboard fields', (
   assert.strictEqual(kb.isKeyboardField(fakeField('INPUT', 'button')), false);
   assert.strictEqual(kb.isKeyboardField(fakeField('BUTTON', '')), false);
   assert.strictEqual(kb.BLUR_MS, 120);
+  assert.match(read('v3/ios_keyboard.js'), /dispatchEvent\(new Event\('resize'\)\)/);
 });
 
 t('focusin on a search field sets body.tt-kb-open', () => {
@@ -131,19 +132,19 @@ t('desktop layout is not given a blanket hide of the bottom dock', () => {
   assert.ok(!/body\.tt-kb-open[^{]*\.bottom-nav[^{]*\{[^}]*display:\s*none/.test(outside), 'dock hide must stay inside the mobile/touch media query');
 });
 
-t('Between Two Castles scorepad sits on the selected category row', () => {
+t('Between Two Castles scores are inline numeric inputs on each category row', () => {
   const markup = read('v3/betweentwocastles_markup.html');
   const ui = read('v3/betweentwocastles.js');
   const css = read('v3/betweentwocastles.css');
-  const minus = markup.indexOf('id="btc-minus"');
-  const input = markup.indexOf('id="btc-direct"');
-  const plus = markup.indexOf('id="btc-plus"');
-  assert.ok(minus >= 0 && input > minus && plus > input, 'scorepad order must be -1, input, +1');
-  assert.match(ui, /function placeEntry\(/);
-  assert.match(ui, /btc-entry/);
-  assert.match(ui, /\.btc-row\.is-pick|is-pick/);
+  assert.ok(!/id="btc-entry"/.test(markup), 'separate scorepad drawer must be gone');
+  assert.ok(!/id="btc-minus"/.test(markup) && !/id="btc-plus"/.test(markup), 'row scores replace the -1/+1 pad');
+  assert.match(ui, /input\.type = 'text'/);
+  assert.match(ui, /input\.inputMode = 'numeric'|inputMode = 'numeric'/);
+  assert.match(ui, /pattern.*=.*\[0-9\]\*|setAttribute\('pattern', '\[0-9\]\*'\)/);
+  assert.match(ui, /className = 'btc-val'|className = \"btc-val\"/);
+  assert.match(ui, /function focusedScoreInput\(/);
+  assert.match(css, /\.btc-row input\.btc-val[\s\S]*?font-size:\s*16px/);
   assert.match(css, /\.btc-body \{[\s\S]*?padding:[^;]*var\(--tt-gt-pad/);
-  assert.ok(!/position:\s*(fixed|sticky)/.test(css.match(/\.btc-entry \{[^}]+\}/)[0]), 'inline scorepad must stay in normal flow');
 });
 
 t('built page includes the keyboard module after the shared chrome', () => {

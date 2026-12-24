@@ -288,6 +288,14 @@
     }
   }
 
+  function trayReady(tray) {
+    if (!tray) return false;
+    const dock = byId('v262-ctl');
+    if (dock && (dock.hidden || global.getComputedStyle(dock).display === 'none')) return false;
+    const r = tray.getBoundingClientRect();
+    return r.height > 1 && r.top > 1;
+  }
+
   function reserveBand() {
     const root = doc.documentElement;
     const view = byId('view-active');
@@ -302,6 +310,8 @@
       setStyle(view, 'overflowY', 'auto');
       return;
     }
+    // Hidden dock (tt-kb-open) reports tray top 0; keep the last good band.
+    if (!trayReady(tray) && root.style.getPropertyValue('--tt-gt-view-max')) return;
     const top = Math.max(0, view.getBoundingClientRect().top);
     const trayTop = tray.getBoundingClientRect().top;
     const maxH = Math.max(160, Math.floor(trayTop - 8 - 44 - 20 - top));
@@ -315,7 +325,7 @@
     if (!wrap || wrap.hidden) return;
     if (typingNow()) return;
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
-    if (!tray) return;
+    if (!tray || !trayReady(tray)) return;
     const r = tray.getBoundingClientRect();
     setStyle(wrap, 'left', Math.round(r.left) + 'px');
     setStyle(wrap, 'right', 'auto');
@@ -602,7 +612,7 @@
       sync();
     }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     doc.addEventListener('click', () => { global.setTimeout(sync, 0); }, true);
-    global.addEventListener('resize', place);
+    global.addEventListener('resize', sync);
     global.addEventListener('pageshow', sync);
     doc.addEventListener('visibilitychange', () => { renderPill(); });
     const hist = byId('history-list');

@@ -28,8 +28,12 @@
 
     function setOpen(on) {
       if (!doc.body || !doc.body.classList) return;
+      var was = doc.body.classList.contains('tt-kb-open');
       if (on) doc.body.classList.add('tt-kb-open');
       else doc.body.classList.remove('tt-kb-open');
+      if (was && !on) {
+        try { global.dispatchEvent(new Event('resize')); } catch (_) {}
+      }
     }
 
     function open() {

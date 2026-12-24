@@ -61,6 +61,12 @@
   }
   function selectedRow(s, A) {
     var keys = A.activeKeys(s);
+    var input = focusedScoreInput();
+    if (input) {
+      var row = input.closest ? input.closest('.btc-row') : null;
+      var key = row && row.dataset ? row.dataset.key : '';
+      if (key && keys.indexOf(key) >= 0) return key;
+    }
     if (s && s.selectedRow && keys.indexOf(s.selectedRow) >= 0) return s.selectedRow;
     return keys[0];
   }
@@ -84,16 +90,20 @@
     });
   }
 
+  function focusedScoreInput() {
+    var a = doc && doc.activeElement;
+    if (!a || String(a.tagName).toUpperCase() !== 'INPUT') return null;
+    if (!a.classList || !a.classList.contains('btc-val')) return null;
+    var host = $('btc-rows');
+    return host && host.contains(a) ? a : null;
+  }
+
   function typingDirect() {
-    var input = $('btc-direct');
-    return !!(input && doc.activeElement === input);
+    return !!focusedScoreInput();
   }
 
   function setText(el, text) {
     if (el && el.textContent !== text) el.textContent = text;
-  }
-  function setDisabled(btn, dis) {
-    if (btn && btn.disabled !== !!dis) btn.disabled = !!dis;
   }
 
   function normalizeDirectValue(raw) {
@@ -106,17 +116,13 @@
 
   function typedScore(s, A) {
     var stored = (s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0;
-    if (!typingDirect()) return stored;
-    var raw = normalizeDirectValue($('btc-direct').value);
+    var input = focusedScoreInput();
+    if (!input) return stored;
+    var raw = normalizeDirectValue(input.value);
     if (raw === '') return stored;
     var n = Math.trunc(Number(raw));
     if (!Number.isFinite(n)) return stored;
     return Math.max(0, n);
-  }
-
-  function minusDisabled(s, A) {
-    if (typingDirect() && normalizeDirectValue($('btc-direct').value) === '') return true;
-    return typedScore(s, A) <= 0;
   }
 
   function previewState(s, A) {
@@ -138,15 +144,16 @@
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
     var rowKey = selectedRow(s, A);
-    var live = typingDirect() ? normalizeDirectValue($('btc-direct').value) : null;
+    var focused = focusedScoreInput();
     A.activeRows(s).forEach(function (row) {
-      var btn = host.querySelector('.btc-row[data-key="' + row.key + '"]');
-      if (!btn) return;
+      var el = host.querySelector('.btc-row[data-key="' + row.key + '"]');
+      if (!el) return;
       var pick = row.key === rowKey;
-      if (btn.classList.contains('is-pick') !== pick) btn.classList.toggle('is-pick', pick);
-      var val = btn.querySelector('.btc-val');
-      var shown = (live != null && row.key === rowKey && live !== '') ? live : String((castle.scores && castle.scores[row.key]) || 0);
-      setText(val, shown);
+      if (el.classList.contains('is-pick') !== pick) el.classList.toggle('is-pick', pick);
+      var input = el.querySelector('.btc-val');
+      if (!input || input === focused) return;
+      var shown = String((castle.scores && castle.scores[row.key]) || 0);
+      if (input.value !== shown) input.value = shown;
     });
   }
 
@@ -171,16 +178,18 @@
   }
 
   function paintLiveEntry(s, A) {
-    var input = $('btc-direct');
-    if (input && typingDirect()) {
-      var normalized = normalizeDirectValue(input.value);
+    var input = focusedScoreInput();
+    if (input) {
+      var digits = String(input.value || '').replace(/\D/g, '');
+      var normalized = normalizeDirectValue(digits);
       if (normalized !== '' && input.value !== normalized) {
         input.value = normalized;
         try { input.setSelectionRange(normalized.length, normalized.length); } catch (_) {}
+      } else if (input.value !== digits) {
+        input.value = digits;
       }
     }
     var n = typedScore(s, A);
-    setDisabled($('btc-minus'), minusDisabled(s, A));
     paintRowValues(s, A);
     var idx = selectedCastle(s);
     var key = selectedRow(s, A);
@@ -190,54 +199,36 @@
     paintStandings(s, A);
   }
 
-  function parkEntry() {
-    var entry = $('btc-entry');
-    var card = $('btc-card');
-    if (!entry || !card) return;
-    var total = card.querySelector('.btc-total');
-    if (total) card.insertBefore(entry, total);
-    else card.appendChild(entry);
-  }
-
-  function placeEntry() {
-    var host = $('btc-rows');
-    var entry = $('btc-entry');
-    if (!host || !entry) return;
-    var row = host.querySelector('.btc-row.is-pick');
-    if (row && row.parentNode === host) row.after(entry);
-    else host.appendChild(entry);
-  }
-
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
+    bindRows();
     if (typingDirect() && host.querySelector('.btc-row')) {
       paintRowValues(s, A);
-      placeEntry();
       return;
     }
-    parkEntry();
     host.textContent = '';
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
-      btn.dataset.key = row.key;
-      btn.innerHTML = iconSvg(row.key);
+      var el = doc.createElement('div');
+      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.dataset.key = row.key;
+      el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
-      var val = doc.createElement('span'); val.className = 'btc-val';
-      val.textContent = String((castle.scores && castle.scores[row.key]) || 0);
-      btn.appendChild(lab);
-      btn.appendChild(val);
-      btn.addEventListener('click', function () {
-        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
-        apply(A2.selectRow(cur, row.key));
-      });
-      host.appendChild(btn);
+      var input = doc.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.setAttribute('pattern', '[0-9]*');
+      input.className = 'btc-val';
+      input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('aria-label', row.label + ' score');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('enterkeyhint', 'done');
+      el.appendChild(lab);
+      el.appendChild(input);
+      host.appendChild(el);
     });
-    placeEntry();
   }
 
   function renderStandings(s, A, force) {
@@ -259,15 +250,52 @@
     });
   }
 
-  function renderEntry(s, A) {
-    var idx = selectedCastle(s);
-    var key = selectedRow(s, A);
-    var row = A.ROWS.filter(function (r) { return r.key === key; })[0];
-    var val = (s.castles[idx].scores && s.castles[idx].scores[key]) || 0;
-    var lab = $('btc-direct-lab'); if (lab) lab.textContent = row ? row.label : 'Score';
-    var input = $('btc-direct');
-    if (input && doc.activeElement !== input) input.value = String(val);
-    setDisabled($('btc-minus'), typingDirect() ? minusDisabled(s, A) : val <= 0);
+  function commitScoreInput(input) {
+    if (!input) return;
+    var row = input.closest ? input.closest('.btc-row') : null;
+    var key = row && row.dataset ? row.dataset.key : '';
+    var raw = normalizeDirectValue(String(input.value || '').replace(/\D/g, ''));
+    if (raw === '') { input.value = '0'; raw = '0'; }
+    else if (input.value !== raw) input.value = raw;
+    var A = api(); var s = state(); if (!A || !s || !key) return;
+    var stored = (s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[key]) || 0;
+    if (String(stored) === String(Number(raw))) return;
+    apply(A.setScore(s, selectedCastle(s), key, raw));
+  }
+
+  function bindRows() {
+    var host = $('btc-rows');
+    if (!host || host.__btcBound) return;
+    host.__btcBound = true;
+    host.addEventListener('click', function (e) {
+      var row = e.target.closest && e.target.closest('.btc-row');
+      if (!row || !host.contains(row)) return;
+      var input = row.querySelector('.btc-val');
+      if (input && e.target !== input) {
+        try { input.focus(); } catch (_) {}
+      }
+    });
+    host.addEventListener('focusin', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      var row = input.closest ? input.closest('.btc-row') : null;
+      var key = row && row.dataset ? row.dataset.key : '';
+      var A = api(); var s = state();
+      if (A && s && key && s.selectedRow !== key) apply(A.selectRow(s, key));
+      if (input.value === '0') input.value = '';
+      else try { input.select(); } catch (_) {}
+    });
+    host.addEventListener('input', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      var A = api(); var s = state(); if (!A || !s) return;
+      paintLiveEntry(s, A);
+    });
+    host.addEventListener('focusout', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      commitScoreInput(input);
+    });
   }
 
   function showAuthNote(html) {
@@ -544,27 +572,7 @@
   function bindOnce() {
     if (!doc || bindOnce.done) return;
     bindOnce.done = true;
-    function bump(delta) {
-      var A = api(); var s = state(); if (!A || !s) return;
-      apply(A.bumpScore(s, selectedCastle(s), selectedRow(s, A), delta));
-    }
-    var minus = $('btc-minus'); if (minus) minus.addEventListener('click', function () { bump(-1); });
-    var plus = $('btc-plus'); if (plus) plus.addEventListener('click', function () { bump(1); });
-    var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
-    var input = $('btc-direct');
-    if (input) {
-      input.addEventListener('focus', function () {
-        try { input.select(); } catch (_) {}
-      });
-      input.addEventListener('input', function () {
-        var A = api(); var s = state(); if (!A || !s) return;
-        paintLiveEntry(s, A);
-      });
-      input.addEventListener('change', function () {
-        var A = api(); var s = state(); if (!A || !s) return;
-        apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), normalizeDirectValue(input.value)));
-      });
-    }
+    bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
@@ -593,7 +601,6 @@
       setText($('btc-castle-total'), String(total));
     }
     renderRows(s, A);
-    renderEntry(s, A);
     renderStandings(s, A);
   }
 
