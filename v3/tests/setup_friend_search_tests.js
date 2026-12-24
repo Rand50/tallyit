@@ -133,6 +133,14 @@ t('markup: QUICK-ADD FRIENDS has search, All friends sheet, and existing chips h
   assert.match(shell, /openSetupAllFriends/);
 });
 
+t('markup: both search wrappers keep the left magnifying glass icon', () => {
+  const shell = read('v3/shell.html');
+  const inline = shell.match(/id="setup-friend-search-wrap"[\s\S]*?<\/div>/);
+  const sheet = shell.match(/id="setup-all-friends-sheet"[\s\S]*?id="setup-all-friends-search"/);
+  assert.ok(inline && /class="sfs-search-ico"/.test(inline[0]) && /<circle cx="11" cy="11"/.test(inline[0]));
+  assert.ok(sheet && /class="sfs-search-ico"/.test(sheet[0]) && /<circle cx="11" cy="11"/.test(sheet[0]));
+});
+
 t('engine wires search sync and batch add without changing chip 1-tap ids', () => {
   const engine = read('v3/engine.js');
   assert.match(engine, /TallyItSetupFriendSearch/);
@@ -144,6 +152,154 @@ t('engine wires search sync and batch add without changing chip 1-tap ids', () =
 t('cache version is v86-ios-keyboard-stability-2026-12-24', () => {
   assert.match(read('sw.js'), /const CACHE_NAME = 'v86-ios-keyboard-stability-2026-12-24'/);
   assert.match(read('v3/build.py'), /^BUILD = 'v86-ios-keyboard-stability-2026-12-24'/m);
+});
+
+function makeClassList() {
+  const set = new Set();
+  return {
+    toggle(name, force) {
+      if (force === true) set.add(name);
+      else if (force === false) set.delete(name);
+      else if (set.has(name)) set.delete(name);
+      else set.add(name);
+    },
+    contains(name) { return set.has(name); },
+    add(name) { set.add(name); }
+  };
+}
+
+function makeEl(id, tag) {
+  const el = {
+    id: id || '',
+    tagName: String(tag || 'div').toUpperCase(),
+    hidden: false,
+    value: '',
+    disabled: false,
+    textContent: '',
+    className: '',
+    classList: makeClassList(),
+    attributes: {},
+    _listeners: {},
+    _html: '',
+    innerHTMLWrites: 0,
+    setAttribute(k, v) { this.attributes[k] = String(v); },
+    getAttribute(k) { return this.attributes[k]; },
+    hasAttribute(k) { return Object.prototype.hasOwnProperty.call(this.attributes, k); },
+    addEventListener(type, fn) { (this._listeners[type] = this._listeners[type] || []).push(fn); },
+    dispatch(type) {
+      const ev = { target: this, key: '', preventDefault() {} };
+      (this._listeners[type] || []).forEach((fn) => fn(ev));
+      (fakeDoc._listeners[type] || []).forEach((fn) => fn(ev));
+    },
+    focus() { fakeDoc.activeElement = this; },
+    closest() { return null; }
+  };
+  Object.defineProperty(el, 'innerHTML', {
+    get() { return el._html; },
+    set(v) { el._html = String(v); el.innerHTMLWrites += 1; }
+  });
+  return el;
+}
+
+const fakeIds = [
+  'setup-friend-search', 'setup-friend-search-clear', 'setup-friend-search-wrap',
+  'setup-friend-picks', 'setup-friend-search-results', 'setup-friend-cta',
+  'setup-friend-add', 'setup-friend-clear', 'setup-friend-cap',
+  'setup-all-friends-sheet', 'setup-all-friends-search', 'setup-all-friends-search-clear',
+  'setup-all-friends-results', 'setup-all-friends-cta', 'setup-all-friends-add',
+  'setup-all-friends-clear', 'setup-all-friends-cap'
+];
+const fakeNodes = {};
+fakeIds.forEach((id) => {
+  fakeNodes[id] = makeEl(id, id.indexOf('search') !== -1 && id.indexOf('results') === -1 && id.indexOf('wrap') === -1 && id.indexOf('clear') === -1 ? 'input' : 'div');
+});
+const fakeDoc = {
+  readyState: 'complete',
+  activeElement: null,
+  _listeners: {},
+  getElementById(id) { return fakeNodes[id] || null; },
+  addEventListener(type, fn) { (this._listeners[type] = this._listeners[type] || []).push(fn); }
+};
+
+function loadSearchUi() {
+  global.document = fakeDoc;
+  global.window = global;
+  global.setupFriendSearchContext = () => ({
+    friends: FRIENDS,
+    addedIds: [],
+    rosterCount: 1,
+    maxPlayers: 8
+  });
+  const resolved = require.resolve('../setup_friend_search.js');
+  delete require.cache[resolved];
+  return require('../setup_friend_search.js');
+}
+
+t('inline QUICK-ADD FRIENDS search keeps the same input node while typing', () => {
+  const ui = loadSearchUi();
+  ui._reset();
+  ui.sync(global.setupFriendSearchContext());
+  const input = fakeDoc.getElementById('setup-friend-search');
+  const wrap = fakeDoc.getElementById('setup-friend-search-wrap');
+  const results = fakeDoc.getElementById('setup-friend-search-results');
+  input.focus();
+  const wrapWrites = wrap.innerHTMLWrites;
+  ['a', 'au', 'aud', 'audr'].forEach((q) => {
+    input.value = q;
+    input.dispatch('input');
+    assert.strictEqual(fakeDoc.getElementById('setup-friend-search'), input);
+    assert.strictEqual(fakeDoc.activeElement, input);
+    assert.strictEqual(wrap.innerHTMLWrites, wrapWrites);
+    assert.strictEqual(input.value, q);
+  });
+  assert.ok(results.innerHTMLWrites >= 1);
+  assert.match(results.innerHTML, /Audrey K/);
+});
+
+t('All friends sheet search keeps the same input node while typing', () => {
+  const ui = loadSearchUi();
+  ui._reset();
+  ui.openSheet();
+  const input = fakeDoc.getElementById('setup-all-friends-search');
+  const results = fakeDoc.getElementById('setup-all-friends-results');
+  input.focus();
+  ['a', 'au', 'aud', 'audr'].forEach((q) => {
+    input.value = q;
+    input.dispatch('input');
+    assert.strictEqual(fakeDoc.getElementById('setup-all-friends-search'), input);
+    assert.strictEqual(fakeDoc.activeElement, input);
+    assert.strictEqual(input.value, q);
+  });
+  assert.match(results.innerHTML, /Audrey K/);
+  assert.ok(results.innerHTMLWrites >= 1);
+  assert.match(results.innerHTML, /Audrey K/);
+});
+
+t('css: both friend search inputs specify font-size >= 16px on mobile', () => {
+  const css = read('v3/social.css');
+  const shared = css.match(/\.sfs-search-input[\s\S]{0,180}\{[^}]+\}/);
+  assert.ok(shared, 'missing .sfs-search-input rule');
+  const sharedSize = shared[0].match(/font-size:\s*(\d+(?:\.\d+)?)px/);
+  assert.ok(sharedSize && Number(sharedSize[1]) >= 16, 'shared search input font-size must be >= 16px');
+  assert.match(css, /#setup-friend-search[\s\S]{0,240}font-size:\s*16px/);
+  assert.match(css, /#setup-all-friends-search[\s\S]{0,240}font-size:\s*16px/);
+  assert.match(css, /@media[^{]*(max-width:\s*1023px|pointer:\s*coarse)[\s\S]*?(#setup-friend-search|#setup-all-friends-search|\.sfs-search-input)[\s\S]{0,240}font-size:\s*16px/);
+});
+
+t('css: friend search results stay capped and do not anchor-scroll while filtering', () => {
+  const css = read('v3/social.css');
+  const block = css.match(/#setup-friend-search-results\s*\{[^}]+\}/);
+  assert.ok(block, 'missing inline results rule');
+  assert.match(block[0], /max-height:\s*220px/);
+  assert.match(block[0], /overflow-anchor:\s*none/);
+  assert.match(css, /@media \(min-width: 1024px\)[\s\S]*#setup-friend-search-results\s*\{[^}]*max-height:\s*100px/);
+  const sheet = css.match(/#setup-all-friends-results\s*\{[^}]+\}/);
+  assert.ok(sheet, 'missing All friends results rule');
+  assert.match(sheet[0], /overflow-anchor:\s*none/);
+  const ico = css.match(/\.sfs-search-ico\s*\{[^}]+\}/);
+  assert.ok(ico, 'missing search icon rule');
+  assert.match(ico[0], /z-index:\s*1/);
+  assert.doesNotMatch(css, /#setup-friend-search,\s*#setup-all-friends-search\s*\{[^}]*transform:/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

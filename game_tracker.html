@@ -1350,6 +1350,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .sfs-search-ico {
   position: absolute;
   left: 12px;
+  z-index: 1;
   width: 16px;
   height: 16px;
   color: var(--st-muted, var(--muted));
@@ -1357,7 +1358,9 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   display: inline-flex;
 }
 .sfs-search-ico svg { width: 16px; height: 16px; }
-.sfs-search-input {
+.sfs-search-input,
+#setup-friend-search,
+#setup-all-friends-search {
   width: 100%;
   box-sizing: border-box;
   min-height: 44px;
@@ -1372,6 +1375,13 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   outline: none;
   -webkit-appearance: none;
   appearance: none;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .sfs-search-input,
+  #setup-friend-search,
+  #setup-all-friends-search {
+    font-size: 16px;
+  }
 }
 .sfs-search-input::-webkit-search-cancel-button,
 .sfs-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
@@ -1411,6 +1421,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   max-height: 220px;
   overflow-y: auto;
   overflow-x: hidden;
+  overflow-anchor: none;
   padding: 2px 4px 4px 2px;
   box-sizing: border-box;
   scrollbar-width: thin;
@@ -1553,12 +1564,20 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   max-height: min(88vh, 720px);
   overflow-x: hidden;
   overflow-y: auto;
+  overflow-anchor: none;
   background: var(--st-card, var(--surface, #14161b));
   color: var(--st-text, var(--text));
   border: 1px solid var(--st-card-border, rgba(148, 163, 184, 0.22));
   border-radius: 16px;
   padding: 1rem 1rem 1.1rem;
   box-sizing: border-box;
+}
+#setup-all-friends-results {
+  max-height: min(52vh, 360px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  -webkit-overflow-scrolling: touch;
 }
 .sfs-sheet-head {
   display: flex;
@@ -1584,7 +1603,105 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 }
 .sfs-sheet-close svg { width: 16px; height: 16px; }
 #setup-friend-picks[hidden] { display: none !important; }
+#setup-screen,
+#setup-friend-search-wrap,
+#setup-all-friends-sheet,
+.sfs-sheet {
+  overflow-anchor: none;
+}
 #setup-screen:has(#setup-all-friends-sheet:not([hidden])) { overflow: visible; }
+
+/* ---------- Game Setup seating order (adjacent castle / city pairing) ---------- */
+.player-list.is-seating {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+}
+.player-list.is-seating .player-chip.seat-row {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 52px;
+  padding: 0.2rem 0.35rem 0.2rem 0.7rem;
+  border-radius: 12px;
+}
+.seat-num {
+  flex: 0 0 1.35rem;
+  color: var(--st-muted, var(--muted));
+  font: 700 0.82rem/1 var(--font);
+  text-align: center;
+}
+.seat-identity {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.seat-identity > span:not(.soc-friend-dot):not(.soc-you-badge) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.seat-moves {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  flex: 0 0 auto;
+}
+.seat-move {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-surface, var(--bg));
+  color: var(--st-text, var(--text));
+  font: 700 18px/1 var(--font);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.seat-move:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+#app-shell .player-list.is-seating .player-chip .chip-remove {
+  margin: 0 !important;
+}
+.setup-seating-hint {
+  margin: 0.15rem 0 0.45rem;
+  color: var(--st-muted, var(--muted));
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.setup-seating-preview {
+  margin: 0.15rem 0 0.7rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--st-surface-border, var(--border));
+  border-radius: 12px;
+  background: var(--st-surface, var(--surface2));
+  color: var(--st-text, var(--text));
+}
+.setup-seating-preview[hidden] { display: none !important; }
+.setup-seating-preview-title {
+  font: 700 0.82rem/1.2 var(--font);
+  margin-bottom: 0.4rem;
+}
+.setup-seating-preview-list {
+  margin: 0;
+  padding: 0 0 0 1.15rem;
+  display: grid;
+  gap: 0.22rem;
+}
+.setup-seating-preview-list li {
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
 
 
 
@@ -25913,9 +26030,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
       </div>
       <div id="setup-players-section">
         <h3 style="margin-top:1.1rem">Players</h3>
+        <p id="setup-seating-hint" class="setup-seating-hint" hidden>Match this order to seats around the table.</p>
 
         <!-- Signed-in user pre-selected as a (You) chip + selected friends/guests -->
         <div class="player-list" id="player-chips"></div>
+        <div id="setup-seating-preview" class="setup-seating-preview" hidden></div>
         <div id="setup-active-group-note" class="soc-active-group-note hidden" hidden>
           <span id="setup-active-group-label"></span>
           <button type="button" class="soc-setup-link" onclick="clearSetupGroup && clearSetupGroup()">Clear group</button>
@@ -32705,37 +32824,41 @@ window.SocialUI = (function () {
 
   function setHidden(el, hide) {
     if (!el) return;
-    el.hidden = !!hide;
-    el.classList.toggle('hidden', !!hide);
+    hide = !!hide;
+    if (el.hidden === hide && el.classList.contains('hidden') === hide) return;
+    el.hidden = hide;
+    el.classList.toggle('hidden', hide);
   }
 
   function renderRows(host, friends, q, ctx) {
     if (!host) return;
     const hits = filterFriends(friends, q);
+    let html;
     if (!hits.length) {
-      const empty = '<p class="sfs-empty" role="status">No matching friends</p>';
-      if (host.innerHTML !== empty) host.innerHTML = empty;
-      return;
+      html = '<p class="sfs-empty" role="status">No matching friends</p>';
+    } else {
+      html = hits.map((f) => {
+        const st = rowState(f, {
+          selectedIds,
+          addedIds: ctx.addedIds,
+          rosterCount: ctx.rosterCount,
+          maxPlayers: ctx.maxPlayers
+        });
+        const cls = ['sfs-row', st.selected ? 'is-selected' : '', st.added ? 'is-added' : '', st.disabled ? 'is-disabled' : ''].filter(Boolean).join(' ');
+        const mark = st.added ? 'Added' : (st.selected ? CHECK_ICO : '');
+        return '<button type="button" class="' + cls + '" data-sfs-uid="' + esc(st.uid) + '"'
+          + (st.disabled ? ' disabled' : '')
+          + ' aria-pressed="' + (st.selected ? 'true' : 'false') + '"'
+          + ' aria-label="' + esc(st.name + (st.added ? ', Added' : (st.selected ? ', selected' : ''))) + '">'
+          + '<span class="sfs-check" aria-hidden="true">' + mark + '</span>'
+          + '<span class="sfs-name">' + esc(st.name) + '</span>'
+          + (st.added ? '<span class="sfs-added">Added</span>' : '')
+          + '</button>';
+      }).join('');
     }
-    const html = hits.map((f) => {
-      const st = rowState(f, {
-        selectedIds,
-        addedIds: ctx.addedIds,
-        rosterCount: ctx.rosterCount,
-        maxPlayers: ctx.maxPlayers
-      });
-      const cls = ['sfs-row', st.selected ? 'is-selected' : '', st.added ? 'is-added' : '', st.disabled ? 'is-disabled' : ''].filter(Boolean).join(' ');
-      const mark = st.added ? 'Added' : (st.selected ? CHECK_ICO : '');
-      return '<button type="button" class="' + cls + '" data-sfs-uid="' + esc(st.uid) + '"'
-        + (st.disabled ? ' disabled' : '')
-        + ' aria-pressed="' + (st.selected ? 'true' : 'false') + '"'
-        + ' aria-label="' + esc(st.name + (st.added ? ', Added' : (st.selected ? ', selected' : ''))) + '">'
-        + '<span class="sfs-check" aria-hidden="true">' + mark + '</span>'
-        + '<span class="sfs-name">' + esc(st.name) + '</span>'
-        + (st.added ? '<span class="sfs-added">Added</span>' : '')
-        + '</button>';
-    }).join('');
-    if (host.innerHTML !== html) host.innerHTML = html;
+    if (host.getAttribute && host.getAttribute('data-sfs-html') === html) return;
+    if (host.setAttribute) host.setAttribute('data-sfs-html', html);
+    host.innerHTML = html;
   }
 
   function renderCta(prefix, ctx) {
@@ -32746,51 +32869,80 @@ window.SocialUI = (function () {
     const n = selectedIds.length;
     setHidden(wrap, n < 1);
     if (btn) {
-      btn.textContent = addLabel(n);
+      const label = addLabel(n);
+      if (btn.textContent !== label) btn.textContent = label;
       btn.disabled = n < 1;
     }
-    if (clear) clear.hidden = n < 1;
+    if (clear && clear.hidden !== (n < 1)) clear.hidden = n < 1;
     const room = remainingSlots(ctx.rosterCount, ctx.maxPlayers);
     const showCap = !!(ctx.maxPlayers && (n >= room || ctx.rosterCount >= ctx.maxPlayers));
     if (note) {
-      note.textContent = showCap ? capNote(ctx.maxPlayers) : '';
+      const text = showCap ? capNote(ctx.maxPlayers) : '';
+      if (note.textContent !== text) note.textContent = text;
       setHidden(note, !showCap);
     }
   }
 
   function syncClear(inputId, clearId, value) {
     const clear = byId(clearId);
-    if (clear) clear.hidden = !String(value || '').length;
+    const hideClear = !String(value || '').length;
+    if (clear && clear.hidden !== hideClear) clear.hidden = hideClear;
     const input = byId(inputId);
-    if (input && input.value !== value && doc.activeElement !== input) input.value = value;
+    // Never rewrite a focused field. iOS Safari drops the caret and jumps the keyboard.
+    if (input && doc.activeElement !== input && input.value !== value) input.value = value;
+  }
+
+  function keepScroll(run) {
+    const y = global.scrollY || 0;
+    const sheet = doc.querySelector && doc.querySelector('.sfs-sheet');
+    const sheetY = sheet ? sheet.scrollTop : 0;
+    const results = byId('setup-friend-search-results');
+    const resultsY = results ? results.scrollTop : 0;
+    const sheetResults = byId('setup-all-friends-results');
+    const sheetResultsY = sheetResults ? sheetResults.scrollTop : 0;
+    run();
+    if ((global.scrollY || 0) !== y && typeof global.scrollTo === 'function') global.scrollTo(0, y);
+    if (sheet && sheet.scrollTop !== sheetY) sheet.scrollTop = sheetY;
+    if (results && results.scrollTop !== resultsY) results.scrollTop = resultsY;
+    if (sheetResults && sheetResults.scrollTop !== sheetResultsY) sheetResults.scrollTop = sheetResultsY;
+  }
+
+  function paintInline(ctx) {
+    keepScroll(() => {
+      const friends = ctx.friends || [];
+      const searching = lc(query).length > 0;
+      const picks = byId('setup-friend-picks');
+      const results = byId('setup-friend-search-results');
+      const searchWrap = byId('setup-friend-search-wrap');
+      setHidden(searchWrap, !friends.length);
+      syncClear('setup-friend-search', 'setup-friend-search-clear', query);
+      if (picks) setHidden(picks, searching);
+      if (results) {
+        setHidden(results, !searching);
+        if (searching) renderRows(results, friends, query, ctx);
+      }
+      renderCta('setup-friend', ctx);
+    });
+  }
+
+  function paintSheet(ctx) {
+    keepScroll(() => {
+      const sheet = byId('setup-all-friends-sheet');
+      if (!sheet) return;
+      setHidden(sheet, !sheetOpen);
+      if (!sheetOpen) return;
+      const friends = ctx.friends || [];
+      syncClear('setup-all-friends-search', 'setup-all-friends-search-clear', sheetQuery);
+      renderRows(byId('setup-all-friends-results'), friends, sheetQuery, ctx);
+      renderCta('setup-all-friends', ctx);
+    });
   }
 
   function paint() {
     const ctx = ctxNow();
     lastCtx = ctx;
-    const friends = ctx.friends || [];
-    const searching = lc(query).length > 0;
-    const picks = byId('setup-friend-picks');
-    const results = byId('setup-friend-search-results');
-    const searchWrap = byId('setup-friend-search-wrap');
-    setHidden(searchWrap, !friends.length);
-    syncClear('setup-friend-search', 'setup-friend-search-clear', query);
-    if (picks) setHidden(picks, searching);
-    if (results) {
-      setHidden(results, !searching);
-      if (searching) renderRows(results, friends, query, ctx);
-    }
-    renderCta('setup-friend', ctx);
-
-    const sheet = byId('setup-all-friends-sheet');
-    if (sheet) {
-      setHidden(sheet, !sheetOpen);
-      if (sheetOpen) {
-        syncClear('setup-all-friends-search', 'setup-all-friends-search-clear', sheetQuery);
-        renderRows(byId('setup-all-friends-results'), friends, sheetQuery, ctx);
-        renderCta('setup-all-friends', ctx);
-      }
-    }
+    paintInline(ctx);
+    paintSheet(ctx);
   }
 
   function pruneSelected(ctx) {
@@ -32855,11 +33007,21 @@ window.SocialUI = (function () {
     bound = true;
     const inline = byId('setup-friend-search');
     if (inline) {
-      inline.addEventListener('input', () => { query = inline.value; paint(); });
+      inline.addEventListener('input', () => {
+        query = inline.value;
+        const ctx = ctxNow();
+        lastCtx = ctx;
+        paintInline(ctx);
+      });
     }
     const sheetInput = byId('setup-all-friends-search');
     if (sheetInput) {
-      sheetInput.addEventListener('input', () => { sheetQuery = sheetInput.value; paint(); });
+      sheetInput.addEventListener('input', () => {
+        sheetQuery = sheetInput.value;
+        const ctx = ctxNow();
+        lastCtx = ctx;
+        paintSheet(ctx);
+      });
     }
     doc.addEventListener('click', (ev) => {
       const t = ev.target && ev.target.closest ? ev.target.closest('[data-sfs-uid], [data-sfs-act]') : null;
@@ -32897,6 +33059,171 @@ window.SocialUI = (function () {
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
   else bind();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="setup-seating">
+/* TallyIt Game Setup: seating order for adjacent castle/city pairing.
+   Used only when a game sets seatingOrderPairing. Preview pairs come from
+   the same createGame() path the scoring screens use. */
+(function (global) {
+  'use strict';
+
+  const lc = (s) => String(s == null ? '' : s).trim().toLowerCase();
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  function nameOf(p) {
+    return typeof p === 'string' ? p : String((p && (p.name || p.display_name)) || '');
+  }
+
+  function usesSeating(game) {
+    if (!game) return false;
+    if (typeof game === 'string') return false;
+    return game.seatingOrderPairing === 'castle' || game.seatingOrderPairing === 'city';
+  }
+
+  function participantKey(p) {
+    if (!p) return '';
+    if (typeof p === 'string') return 'guest:' + lc(p);
+    if (p.isSelf) return 'self:' + lc(p.name);
+    if (p.userId) return 'friend:' + String(p.userId);
+    return 'guest:' + lc(p.name);
+  }
+
+  function moveItem(list, index, delta) {
+    const src = Array.isArray(list) ? list.slice() : [];
+    const from = Number(index);
+    const step = Number(delta);
+    if (!Number.isInteger(from) || !Number.isInteger(step) || from < 0 || from >= src.length) return src;
+    const to = from + step;
+    if (to < 0 || to >= src.length) return src;
+    const item = src[from];
+    src.splice(from, 1);
+    src.splice(to, 0, item);
+    return src;
+  }
+
+  function reconcileOrder(participants, previousOrder) {
+    const live = Array.isArray(participants) ? participants : [];
+    const keys = live.map(participantKey).filter(Boolean);
+    const seen = new Set();
+    const next = [];
+    (previousOrder || []).forEach((key) => {
+      const k = String(key || '');
+      if (!k || seen.has(k) || keys.indexOf(k) === -1) return;
+      seen.add(k);
+      next.push(k);
+    });
+    keys.forEach((k) => {
+      if (seen.has(k)) return;
+      seen.add(k);
+      next.push(k);
+    });
+    return next;
+  }
+
+  function applyOrder(participants, order) {
+    const live = Array.isArray(participants) ? participants.slice() : [];
+    const byKey = {};
+    live.forEach((p) => { byKey[participantKey(p)] = p; });
+    const out = [];
+    const used = new Set();
+    (order || []).forEach((key) => {
+      const p = byKey[key];
+      if (!p || used.has(key)) return;
+      used.add(key);
+      out.push(p);
+    });
+    live.forEach((p) => {
+      const k = participantKey(p);
+      if (used.has(k)) return;
+      used.add(k);
+      out.push(p);
+    });
+    return out;
+  }
+
+  function castleLogic() {
+    if (global.BetweenTwoCastlesLogic) return global.BetweenTwoCastlesLogic;
+    try { return require('./betweentwocastles_logic.js'); } catch (_) { return null; }
+  }
+  function cityLogic() {
+    if (global.BetweenTwoCitiesLogic) return global.BetweenTwoCitiesLogic;
+    try { return require('./betweentwocities_logic.js'); } catch (_) { return null; }
+  }
+
+  function castlePreviewItems(state, L) {
+    if (!state) return [];
+    if (state.twoPlayer) {
+      return (state.players || []).map((p) => nameOf(p) + ' · Castle A & Castle B');
+    }
+    return (state.castles || []).map((_, i) => L.castleBuilders(state, i));
+  }
+
+  function cityPreviewItems(state) {
+    if (!state) return [];
+    if ((state.players || []).length === 2) {
+      return state.players.map((p) => nameOf(p) + ' · City A & City B');
+    }
+    return (state.cities || []).map((c) => (c.owners || []).map((i) => nameOf(state.players[i])).filter(Boolean).join(' & '));
+  }
+
+  function previewTeams(gameId, names) {
+    const list = (Array.isArray(names) ? names : []).map(nameOf).filter(Boolean);
+    if (gameId === 'betweentwocastles') {
+      const L = castleLogic();
+      if (!L) return null;
+      const started = L.createGame(list);
+      if (!started || !started.ok) return { title: 'Castle teams', items: [] };
+      return { title: 'Castle teams', items: castlePreviewItems(started.state, L) };
+    }
+    if (gameId === 'betweentwocities') {
+      const L = cityLogic();
+      if (!L) return null;
+      const started = L.createGame(list);
+      if (!started || !started.ok) return { title: 'City teams', items: [] };
+      return { title: 'City teams', items: cityPreviewItems(started.state) };
+    }
+    return null;
+  }
+
+  function renderPreviewHtml(gameId, names) {
+    const preview = previewTeams(gameId, names);
+    if (!preview || !preview.items.length) return '';
+    return '<div class="setup-seating-preview-title">' + esc(preview.title) + '</div>' +
+      '<ol class="setup-seating-preview-list">' +
+      preview.items.map((item) => '<li>' + esc(item) + '</li>').join('') +
+      '</ol>';
+  }
+
+  function renderSeatRowHtml(opts) {
+    const o = opts || {};
+    const player = o.player || {};
+    const name = nameOf(player) || 'Player';
+    const index = Number(o.index) || 0;
+    const total = Number(o.total) || 0;
+    const upOff = index <= 0;
+    const downOff = index >= total - 1;
+    const cls = ['player-chip', 'seat-row', player.isSelf ? 'is-self' : '', (!player.isSelf && (player.isFriend || player.userId)) ? 'is-friend' : ''].filter(Boolean).join(' ');
+    return '<div class="' + cls + '" data-seat="' + index + '">' +
+      '<span class="seat-num" aria-hidden="true">' + (index + 1) + '</span>' +
+      '<span class="seat-identity">' + (o.identityHtml || ('<span>' + esc(name) + '</span>')) + '</span>' +
+      '<span class="seat-moves">' +
+        '<button type="button" class="seat-move" data-seat-move="' + index + '" data-dir="-1" aria-label="Move ' + esc(name) + ' up" onclick="moveSetupPlayer(' + index + ',-1)"' + (upOff ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="seat-move" data-seat-move="' + index + '" data-dir="1" aria-label="Move ' + esc(name) + ' down" onclick="moveSetupPlayer(' + index + ',1)"' + (downOff ? ' disabled' : '') + '>↓</button>' +
+      '</span>' +
+      (o.removeHtml || '') +
+      '</div>';
+  }
+
+  const api = {
+    usesSeating, participantKey, moveItem, reconcileOrder, applyOrder,
+    previewTeams, renderPreviewHtml, renderSeatRowHtml
+  };
+  global.TallyItSetupSeating = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -51630,9 +51957,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     { id: 'liarsdice', name: "Liar's Dice", img: 'assets/games/liars-dice.jpg', art: 'assets/games/liars-dice.jpg', icon: 'LD', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['5 Dice', '3 Dice', '4 Dice', '6 Dice'], target: () => null, detailedLabel: 'Dice' },
     { id: 'betweentwocastles', name: 'Between Two Castles', img: 'assets/games/betweentwocastles.jpg', art: 'assets/games/betweentwocastles.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
-      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
+      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles', seatingOrderPairing: 'castle' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
-      versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+      versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities', seatingOrderPairing: 'city' },
     { id: 'wyrmspan', name: 'Wyrmspan', img: 'assets/games/wyrmspan.jpg', art: 'assets/games/wyrmspan.jpg', icon: 'WY', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2, artPos: 'center top',
       versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
     { id: 'viticulture', name: 'Viticulture', img: 'assets/games/viticulture.jpg', art: 'assets/games/viticulture.jpg', icon: 'VT', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
@@ -51668,6 +51995,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   let currentGame = null, currentView = 'new';
   let selectedGame = 'flip7', selectedVersion = null;
   let rematchRoster = null; // v57: exact player order for a rematch start
+  let setupSeatOrder = []; // seating-order pairing games: stable keys for the Players list
   // v23 Hearts / Oh Hell ledgers
   const HTL = () => global.TallyItHearts || null;
   const OHL = () => global.TallyItOhHell || null;
@@ -52352,13 +52680,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function selectGame(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null;
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null; rematchRoster = null;
+    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = [];
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -56492,7 +56820,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setupFriends.forEach((f) => set.add(lc(f.name)));
     return set;
   }
-  function setupParticipants() {
+  function seatingApi() { return global.TallyItSetupSeating || null; }
+  function seatingOn() {
+    const api = seatingApi();
+    return !!(api && api.usesSeating(gameById(selectedGame)));
+  }
+  function rawSetupParticipants() {
     if (rematchRoster && rematchRoster.length) {
       return rematchRoster.map((p) => {
         const o = { name: p.name };
@@ -56513,23 +56846,84 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const a = document.activeElement;
     return !!(a && (a.id === 'setup-friend-search' || a.id === 'setup-all-friends-search'));
   }
+  function setupParticipants() {
+    const raw = rawSetupParticipants();
+    const api = seatingApi();
+    if (!api || !seatingOn()) return raw;
+    setupSeatOrder = api.reconcileOrder(raw, setupSeatOrder);
+    return api.applyOrder(raw, setupSeatOrder);
+  }
+  function moveSetupPlayer(index, dir) {
+    const api = seatingApi();
+    if (!api || !seatingOn()) return;
+    const next = api.moveItem(setupParticipants(), index, dir);
+    setupSeatOrder = next.map((p) => api.participantKey(p));
+    if (rematchRoster && rematchRoster.length) {
+      rematchRoster = next.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      });
+    }
+    renderSetupPlayers();
+  }
+  function seatingIdentityHtml(p) {
+    if (p && p.isSelf) return `<span>${esc(p.name)}</span> <span class="soc-you-badge">You</span>`;
+    if (p && p.userId) return `<span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(p.name)}</span>`;
+    return `<span>${esc(p && p.name)}</span>`;
+  }
+  function seatingRemoveHtml(p) {
+    if (p && p.isSelf) return `<button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button>`;
+    if (p && p.userId) return `<button type="button" class="chip-remove" aria-label="Remove ${esc(p.name)}" onclick="removeSetupFriend('${esc(p.userId)}')">×</button>`;
+    const i = players.findIndex((n) => lc(n) === lc(p && p.name));
+    return `<button type="button" class="chip-remove" aria-label="Remove ${esc(p && p.name)}" onclick="removePlayer(${i})">×</button>`;
+  }
+  function renderSetupSeatingChrome(ordered) {
+    const hint = byId('setup-seating-hint');
+    const preview = byId('setup-seating-preview');
+    const chipsEl = byId('player-chips');
+    const on = seatingOn();
+    if (chipsEl) chipsEl.classList.toggle('is-seating', on);
+    setHidden(hint, !on);
+    if (!preview) return;
+    const api = seatingApi();
+    const html = on && api ? api.renderPreviewHtml(selectedGame, (ordered || []).map((p) => p.name)) : '';
+    preview.innerHTML = html;
+    setHidden(preview, !html);
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
     // A social refresh while the friend search is focused used to rewrite the chips and
     // results under the caret. Keep the focused field still and refresh after blur.
     if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
-    if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
+    const ordered = setupParticipants();
+    if (seatingOn()) {
+      const api = seatingApi();
+      ordered.forEach((p, i) => {
+        chips.push(api.renderSeatRowHtml({
+          player: p,
+          index: i,
+          total: ordered.length,
+          identityHtml: seatingIdentityHtml(p),
+          removeHtml: seatingRemoveHtml(p)
+        }));
+      });
+    } else {
+      if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
         <button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button></span>`);
-    setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
+      setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
         <button type="button" class="chip-remove" aria-label="Remove ${esc(f.name)}" onclick="removeSetupFriend('${esc(f.userId)}')">×</button></span>`));
-    players.forEach((p, i) => {
-      if (hide.has(lc(p)) || deselected.has(p)) return;
-      chips.push(`<span class="player-chip"><span>${esc(p)}</span>
+      players.forEach((p, i) => {
+        if (hide.has(lc(p)) || deselected.has(p)) return;
+        chips.push(`<span class="player-chip"><span>${esc(p)}</span>
           <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="removePlayer(${i})">×</button></span>`);
-    });
+      });
+    }
     if (selfPlayer && !selfIncluded) chips.push(`<button type="button" class="soc-friend-pick soc-add-self" id="btn-add-self" onclick="addSelf()"><span>+</span><span>Add me (${esc(selfPlayer.name)})</span></button>`);
     chipsEl.innerHTML = chips.length ? chips.join('') : '<span class="small">Add players below</span>';
+    renderSetupSeatingChrome(ordered);
     v21UpdateSetupMeta();
     const note = byId('setup-active-group-note');
     setHidden(note, !setupGroup);
@@ -56625,6 +57019,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }).filter(Boolean);
     if (!roster.length) return false;
     rematchRoster = roster;
+    setupSeatOrder = [];
     selectedGame = g.id;
     selectedVersion = spec.version && g.versions.includes(spec.version) ? spec.version : (spec.version || g.versions[0]);
     setupGroup = null;
@@ -57290,7 +57685,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
-    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
+    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, moveSetupPlayer, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,

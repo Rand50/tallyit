@@ -998,6 +998,7 @@ html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).repl
            .replace('__SOCIAL_AUTH__', (V/'social_auth.js').read_text()) \
            .replace('__SOCIAL_UI__', (V/'social_ui.js').read_text()) \
            .replace('__SETUP_FRIEND_SEARCH__', (V/'setup_friend_search.js').read_text()) \
+           .replace('__SETUP_SEATING__', (V/'setup_seating.js').read_text()) \
            .replace('__DICE_CSS__', dice_css).replace('__DICE_TRIGGER__', dice_trigger).replace('__DICE_MODAL__', dice_modal) \
            .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'engine.js').read_text()) \
            .replace('__V20_CSS__', v20_css).replace('__V20_REQ_TRIGGER__', v20['REQUEST_GAME_TRIGGER']).replace('__V20_VAR_BAR__', v20['VARIATION_BAR']) \

@@ -134,37 +134,41 @@
 
   function setHidden(el, hide) {
     if (!el) return;
-    el.hidden = !!hide;
-    el.classList.toggle('hidden', !!hide);
+    hide = !!hide;
+    if (el.hidden === hide && el.classList.contains('hidden') === hide) return;
+    el.hidden = hide;
+    el.classList.toggle('hidden', hide);
   }
 
   function renderRows(host, friends, q, ctx) {
     if (!host) return;
     const hits = filterFriends(friends, q);
+    let html;
     if (!hits.length) {
-      const empty = '<p class="sfs-empty" role="status">No matching friends</p>';
-      if (host.innerHTML !== empty) host.innerHTML = empty;
-      return;
+      html = '<p class="sfs-empty" role="status">No matching friends</p>';
+    } else {
+      html = hits.map((f) => {
+        const st = rowState(f, {
+          selectedIds,
+          addedIds: ctx.addedIds,
+          rosterCount: ctx.rosterCount,
+          maxPlayers: ctx.maxPlayers
+        });
+        const cls = ['sfs-row', st.selected ? 'is-selected' : '', st.added ? 'is-added' : '', st.disabled ? 'is-disabled' : ''].filter(Boolean).join(' ');
+        const mark = st.added ? 'Added' : (st.selected ? CHECK_ICO : '');
+        return '<button type="button" class="' + cls + '" data-sfs-uid="' + esc(st.uid) + '"'
+          + (st.disabled ? ' disabled' : '')
+          + ' aria-pressed="' + (st.selected ? 'true' : 'false') + '"'
+          + ' aria-label="' + esc(st.name + (st.added ? ', Added' : (st.selected ? ', selected' : ''))) + '">'
+          + '<span class="sfs-check" aria-hidden="true">' + mark + '</span>'
+          + '<span class="sfs-name">' + esc(st.name) + '</span>'
+          + (st.added ? '<span class="sfs-added">Added</span>' : '')
+          + '</button>';
+      }).join('');
     }
-    const html = hits.map((f) => {
-      const st = rowState(f, {
-        selectedIds,
-        addedIds: ctx.addedIds,
-        rosterCount: ctx.rosterCount,
-        maxPlayers: ctx.maxPlayers
-      });
-      const cls = ['sfs-row', st.selected ? 'is-selected' : '', st.added ? 'is-added' : '', st.disabled ? 'is-disabled' : ''].filter(Boolean).join(' ');
-      const mark = st.added ? 'Added' : (st.selected ? CHECK_ICO : '');
-      return '<button type="button" class="' + cls + '" data-sfs-uid="' + esc(st.uid) + '"'
-        + (st.disabled ? ' disabled' : '')
-        + ' aria-pressed="' + (st.selected ? 'true' : 'false') + '"'
-        + ' aria-label="' + esc(st.name + (st.added ? ', Added' : (st.selected ? ', selected' : ''))) + '">'
-        + '<span class="sfs-check" aria-hidden="true">' + mark + '</span>'
-        + '<span class="sfs-name">' + esc(st.name) + '</span>'
-        + (st.added ? '<span class="sfs-added">Added</span>' : '')
-        + '</button>';
-    }).join('');
-    if (host.innerHTML !== html) host.innerHTML = html;
+    if (host.getAttribute && host.getAttribute('data-sfs-html') === html) return;
+    if (host.setAttribute) host.setAttribute('data-sfs-html', html);
+    host.innerHTML = html;
   }
 
   function renderCta(prefix, ctx) {
@@ -175,51 +179,80 @@
     const n = selectedIds.length;
     setHidden(wrap, n < 1);
     if (btn) {
-      btn.textContent = addLabel(n);
+      const label = addLabel(n);
+      if (btn.textContent !== label) btn.textContent = label;
       btn.disabled = n < 1;
     }
-    if (clear) clear.hidden = n < 1;
+    if (clear && clear.hidden !== (n < 1)) clear.hidden = n < 1;
     const room = remainingSlots(ctx.rosterCount, ctx.maxPlayers);
     const showCap = !!(ctx.maxPlayers && (n >= room || ctx.rosterCount >= ctx.maxPlayers));
     if (note) {
-      note.textContent = showCap ? capNote(ctx.maxPlayers) : '';
+      const text = showCap ? capNote(ctx.maxPlayers) : '';
+      if (note.textContent !== text) note.textContent = text;
       setHidden(note, !showCap);
     }
   }
 
   function syncClear(inputId, clearId, value) {
     const clear = byId(clearId);
-    if (clear) clear.hidden = !String(value || '').length;
+    const hideClear = !String(value || '').length;
+    if (clear && clear.hidden !== hideClear) clear.hidden = hideClear;
     const input = byId(inputId);
-    if (input && input.value !== value && doc.activeElement !== input) input.value = value;
+    // Never rewrite a focused field. iOS Safari drops the caret and jumps the keyboard.
+    if (input && doc.activeElement !== input && input.value !== value) input.value = value;
+  }
+
+  function keepScroll(run) {
+    const y = global.scrollY || 0;
+    const sheet = doc.querySelector && doc.querySelector('.sfs-sheet');
+    const sheetY = sheet ? sheet.scrollTop : 0;
+    const results = byId('setup-friend-search-results');
+    const resultsY = results ? results.scrollTop : 0;
+    const sheetResults = byId('setup-all-friends-results');
+    const sheetResultsY = sheetResults ? sheetResults.scrollTop : 0;
+    run();
+    if ((global.scrollY || 0) !== y && typeof global.scrollTo === 'function') global.scrollTo(0, y);
+    if (sheet && sheet.scrollTop !== sheetY) sheet.scrollTop = sheetY;
+    if (results && results.scrollTop !== resultsY) results.scrollTop = resultsY;
+    if (sheetResults && sheetResults.scrollTop !== sheetResultsY) sheetResults.scrollTop = sheetResultsY;
+  }
+
+  function paintInline(ctx) {
+    keepScroll(() => {
+      const friends = ctx.friends || [];
+      const searching = lc(query).length > 0;
+      const picks = byId('setup-friend-picks');
+      const results = byId('setup-friend-search-results');
+      const searchWrap = byId('setup-friend-search-wrap');
+      setHidden(searchWrap, !friends.length);
+      syncClear('setup-friend-search', 'setup-friend-search-clear', query);
+      if (picks) setHidden(picks, searching);
+      if (results) {
+        setHidden(results, !searching);
+        if (searching) renderRows(results, friends, query, ctx);
+      }
+      renderCta('setup-friend', ctx);
+    });
+  }
+
+  function paintSheet(ctx) {
+    keepScroll(() => {
+      const sheet = byId('setup-all-friends-sheet');
+      if (!sheet) return;
+      setHidden(sheet, !sheetOpen);
+      if (!sheetOpen) return;
+      const friends = ctx.friends || [];
+      syncClear('setup-all-friends-search', 'setup-all-friends-search-clear', sheetQuery);
+      renderRows(byId('setup-all-friends-results'), friends, sheetQuery, ctx);
+      renderCta('setup-all-friends', ctx);
+    });
   }
 
   function paint() {
     const ctx = ctxNow();
     lastCtx = ctx;
-    const friends = ctx.friends || [];
-    const searching = lc(query).length > 0;
-    const picks = byId('setup-friend-picks');
-    const results = byId('setup-friend-search-results');
-    const searchWrap = byId('setup-friend-search-wrap');
-    setHidden(searchWrap, !friends.length);
-    syncClear('setup-friend-search', 'setup-friend-search-clear', query);
-    if (picks) setHidden(picks, searching);
-    if (results) {
-      setHidden(results, !searching);
-      if (searching) renderRows(results, friends, query, ctx);
-    }
-    renderCta('setup-friend', ctx);
-
-    const sheet = byId('setup-all-friends-sheet');
-    if (sheet) {
-      setHidden(sheet, !sheetOpen);
-      if (sheetOpen) {
-        syncClear('setup-all-friends-search', 'setup-all-friends-search-clear', sheetQuery);
-        renderRows(byId('setup-all-friends-results'), friends, sheetQuery, ctx);
-        renderCta('setup-all-friends', ctx);
-      }
-    }
+    paintInline(ctx);
+    paintSheet(ctx);
   }
 
   function pruneSelected(ctx) {
@@ -284,11 +317,21 @@
     bound = true;
     const inline = byId('setup-friend-search');
     if (inline) {
-      inline.addEventListener('input', () => { query = inline.value; paint(); });
+      inline.addEventListener('input', () => {
+        query = inline.value;
+        const ctx = ctxNow();
+        lastCtx = ctx;
+        paintInline(ctx);
+      });
     }
     const sheetInput = byId('setup-all-friends-search');
     if (sheetInput) {
-      sheetInput.addEventListener('input', () => { sheetQuery = sheetInput.value; paint(); });
+      sheetInput.addEventListener('input', () => {
+        sheetQuery = sheetInput.value;
+        const ctx = ctxNow();
+        lastCtx = ctx;
+        paintSheet(ctx);
+      });
     }
     doc.addEventListener('click', (ev) => {
       const t = ev.target && ev.target.closest ? ev.target.closest('[data-sfs-uid], [data-sfs-act]') : null;

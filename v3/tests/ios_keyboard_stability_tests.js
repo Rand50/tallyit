@@ -97,7 +97,8 @@ t('Game Setup friend search does not rewrite the focused field or chips under th
   const search = read('v3/setup_friend_search.js');
   const engine = read('v3/engine.js');
   assert.match(search, /doc\.activeElement !== input/);
-  assert.match(search, /if \(host\.innerHTML !== html\) host\.innerHTML = html;/);
+  assert.match(search, /data-sfs-html/);
+  assert.match(search, /function keepScroll\(/);
   assert.match(engine, /function setupSearchFocused\(/);
   assert.match(engine, /if \(setupSearchFocused\(\)\) \{ syncSetupFriendSearch\(\); return; \}/);
 });
