@@ -142,9 +142,11 @@
 
 #setup-screen[class*="setup-theme-"] select,
 #setup-screen[class*="setup-theme-"] input[type="text"],
+#setup-screen[class*="setup-theme-"] input[type="search"],
 #setup-screen[class*="setup-theme-"] input[type="number"],
 #setup-screen[class*="setup-theme-"] #version-select,
-#setup-screen[class*="setup-theme-"] #new-player-name {
+#setup-screen[class*="setup-theme-"] #new-player-name,
+#setup-screen[class*="setup-theme-"] #setup-friend-search {
   background: var(--st-input-bg);
   border: 1.5px solid var(--st-surface-border);
   color: var(--st-input-text);

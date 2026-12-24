@@ -4961,6 +4961,34 @@
       const gp = byId('setup-group-presets'); if (gp) gp.innerHTML = groups.map((g) => ui.renderGroupPresetPill(g, !!(setupGroup && setupGroup.id === g.id))).join('');
       const fp = byId('setup-friend-picks'); if (fp) fp.innerHTML = acc.map((f) => ui.renderFriendPickPill(f, setupFriends.some((s) => s.userId === f.userId))).join('');
     }
+    syncSetupFriendSearch();
+  }
+  function setupFriendSearchContext() {
+    const acc = social.friends.accepted || [];
+    const g = gameById(selectedGame);
+    return {
+      friends: acc,
+      addedIds: setupFriends.map((f) => f.userId),
+      rosterCount: setupParticipants().length,
+      maxPlayers: (g && g.maxPlayers) || 0
+    };
+  }
+  function syncSetupFriendSearch() {
+    const api = global.TallyItSetupFriendSearch;
+    if (api && typeof api.sync === 'function') api.sync(setupFriendSearchContext());
+  }
+  function addSetupFriendsBatch(uids) {
+    const acc = social.friends.accepted || [];
+    const g = gameById(selectedGame);
+    const max = (g && g.maxPlayers) || 0;
+    (uids || []).forEach((uid) => {
+      if (!uid || setupFriends.some((f) => String(f.userId) === String(uid))) return;
+      if (max && setupParticipants().length >= max) return;
+      const f = acc.find((a) => String(a.userId) === String(uid));
+      if (!f) return;
+      setupFriends.push({ name: memberName(f), userId: f.userId });
+    });
+    if (currentView === 'new') renderSetupPlayers();
   }
   function removeSelf() { selfIncluded = false; renderSetupPlayers(); }
   function addSelf() { selfIncluded = true; renderSetupPlayers(); }
@@ -5682,7 +5710,7 @@
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
-    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
+    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,

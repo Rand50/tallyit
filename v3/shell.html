@@ -570,9 +570,20 @@ __V21_SETUP_HEADER__
         <div id="setup-friends-wrap" class="soc-setup-block hidden" hidden>
           <div class="soc-setup-label">
             <span>Quick-add Friends</span>
-            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('friends')">All friends</button>
+            <button type="button" class="soc-setup-link" onclick="openSetupAllFriends && openSetupAllFriends()">All friends</button>
+          </div>
+          <div id="setup-friend-search-wrap" class="sfs-search-wrap">
+            <span class="sfs-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+            <input type="search" id="setup-friend-search" class="sfs-search-input" placeholder="Search friends..." autocomplete="off" enterkeyhint="search" aria-label="Search friends">
+            <button type="button" class="sfs-search-clear" id="setup-friend-search-clear" data-sfs-act="clear-search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
           <div class="soc-strip" id="setup-friend-picks" role="list" aria-label="Quick add friends"></div>
+          <div id="setup-friend-search-results" class="sfs-results" role="list" aria-label="Matching friends" hidden></div>
+          <p id="setup-friend-cap" class="sfs-cap" role="status" hidden></p>
+          <div id="setup-friend-cta" class="sfs-cta" hidden>
+            <button type="button" class="sfs-add-btn" id="setup-friend-add" data-sfs-act="add">Add friends</button>
+            <button type="button" class="sfs-clear-link" id="setup-friend-clear" data-sfs-act="clear-picks">Clear</button>
+          </div>
         </div>
 
         <!-- Casual guest name input -->
@@ -620,6 +631,26 @@ __V22_HOUSE_RULES__
       </div>
     </div>
 __V21_STICKY_CTA__
+  <!-- Game Setup: All friends search + multi-select sheet -->
+  <div id="setup-all-friends-sheet" class="sfs-sheet-backdrop hidden" hidden role="dialog" aria-modal="true" aria-labelledby="setup-all-friends-title">
+    <div class="sfs-sheet">
+      <div class="sfs-sheet-head">
+        <h3 id="setup-all-friends-title">All friends</h3>
+        <button type="button" class="sfs-sheet-close" data-sfs-act="close-sheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="sfs-search-wrap">
+        <span class="sfs-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+        <input type="search" id="setup-all-friends-search" class="sfs-search-input" placeholder="Search friends..." autocomplete="off" enterkeyhint="search" aria-label="Search friends">
+        <button type="button" class="sfs-search-clear" id="setup-all-friends-search-clear" data-sfs-act="clear-sheet-search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="setup-all-friends-results" class="sfs-results" role="list" aria-label="All friends"></div>
+      <p id="setup-all-friends-cap" class="sfs-cap" role="status" hidden></p>
+      <div id="setup-all-friends-cta" class="sfs-cta" hidden>
+        <button type="button" class="sfs-add-btn" id="setup-all-friends-add" data-sfs-act="add">Add friends</button>
+        <button type="button" class="sfs-clear-link" id="setup-all-friends-clear" data-sfs-act="clear-picks">Clear</button>
+      </div>
+    </div>
+  </div>
   </div>
   </section>
 
@@ -991,6 +1022,9 @@ __SOCIAL_AUTH__
 </script>
 <script id="social-ui-helpers">
 __SOCIAL_UI__
+</script>
+<script id="setup-friend-search">
+__SETUP_FRIEND_SEARCH__
 </script>
 
 <!-- Nertz scoring logic (window.NertzLogic): signed round add/subtract + Got Nertz caller, Solo + Teams, undo, target, finish payloads -->
