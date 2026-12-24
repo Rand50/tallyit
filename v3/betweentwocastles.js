@@ -2,6 +2,10 @@
 (function (global) {
   'use strict';
   var doc = global.document;
+  var SCAN_URL = 'https://lezfdnqqfejqyxqwlcfg.supabase.co/functions/v1/scan-castle';
+  var scanDraft = null;
+  var scanThumb = '';
+  var scanBusy = false;
 
   function api() { return global.BetweenTwoCastlesLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -130,6 +134,277 @@
     var minus = $('btc-minus'); if (minus) minus.disabled = val <= 0;
   }
 
+  function showAuthNote(html) {
+    var box = $('btc-scan-auth'); if (!box) return;
+    if (!html) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false;
+    box.innerHTML = html;
+    var btn = box.querySelector('button');
+    if (btn) btn.addEventListener('click', function () {
+      try { if (typeof global.showView === 'function') global.showView('login-view'); } catch (_) {}
+    });
+  }
+
+  function setSheetOpen(on) {
+    var sheet = $('btc-scan-sheet'); if (!sheet) return;
+    sheet.hidden = !on;
+    try {
+      if (doc.documentElement) doc.documentElement.classList.toggle('tt-sheet-open', !!on);
+    } catch (_) {}
+  }
+
+  function compressPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          var longest = Math.max(w, h) || 1;
+          if (longest > 1280) {
+            var scale = 1280 / longest;
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+          }
+          var canvas = doc.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          URL.revokeObjectURL(url);
+          resolve(dataUrl);
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('photo')); };
+      img.src = url;
+    });
+  }
+
+  async function currentSession() {
+    try {
+      var client = global.sb;
+      if (client && client.auth && typeof client.auth.getSession === 'function') {
+        var res = await client.auth.getSession();
+        return res && res.data && res.data.session ? res.data.session : null;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function roomNote(scan, key) {
+    var rooms = (scan.rooms || []).filter(function (r) { return r.category === key; });
+    if (!rooms.length) return '';
+    var bits = rooms.map(function (r) { return (r.points || 0) + ' pts'; });
+    var label = rooms.length + ' ' + (rooms[0].name ? '' : '');
+    var names = rooms.map(function (r) { return r.name; }).filter(Boolean);
+    if (rooms.length === 1 && rooms[0].note) return rooms[0].note;
+    return rooms.length + ' rooms (' + bits.join(' + ') + ')' + (names.length ? ': ' + names.join(', ') : '');
+  }
+
+  function draftTotal(A, s) {
+    if (!scanDraft) return 0;
+    return A.activeKeys(s).reduce(function (n, k) { return n + (scanDraft.categories[k] || 0); }, 0);
+  }
+
+  function renderScanRows(s, A) {
+    var host = $('btc-scan-rows'); if (!host) return;
+    host.textContent = '';
+    if (!scanDraft) return;
+    A.activeRows(s).forEach(function (row) {
+      var wrap = doc.createElement('div');
+      wrap.className = 'btc-scan-row';
+      wrap.dataset.key = row.key;
+      var lab = doc.createElement('div');
+      var title = doc.createElement('span'); title.className = 'btc-scan-row-lab'; title.textContent = row.label;
+      var note = doc.createElement('span'); note.className = 'btc-scan-row-note';
+      note.textContent = roomNote(scanDraft, row.key) || ((scanDraft.categories[row.key] || 0) + ' pts');
+      lab.appendChild(title);
+      lab.appendChild(note);
+      var minus = doc.createElement('button');
+      minus.type = 'button'; minus.className = 'btc-scan-step'; minus.textContent = '-';
+      minus.setAttribute('aria-label', 'Subtract 1 from ' + row.label);
+      var val = doc.createElement('span'); val.className = 'btc-scan-val';
+      val.textContent = String(scanDraft.categories[row.key] || 0);
+      var plus = doc.createElement('button');
+      plus.type = 'button'; plus.className = 'btc-scan-step'; plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Add 1 to ' + row.label);
+      minus.addEventListener('click', function () { bumpDraft(row.key, -1); });
+      plus.addEventListener('click', function () { bumpDraft(row.key, 1); });
+      wrap.appendChild(lab);
+      wrap.appendChild(minus);
+      wrap.appendChild(val);
+      wrap.appendChild(plus);
+      host.appendChild(wrap);
+    });
+  }
+
+  function bumpDraft(key, delta) {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft) return;
+    var cur = scanDraft.categories[key] || 0;
+    scanDraft.categories[key] = Math.max(0, Math.min(A.MAX_ROW, cur + delta));
+    scanDraft.total = draftTotal(A, s);
+    fillReview(s, A, false);
+  }
+
+  function fillReview(s, A, scanning) {
+    var thumb = $('btc-scan-thumb');
+    if (thumb) {
+      if (scanThumb) { thumb.src = scanThumb; thumb.hidden = false; }
+      else thumb.hidden = true;
+    }
+    var conf = $('btc-scan-conf');
+    var total = $('btc-scan-total');
+    var status = $('btc-scan-status');
+    var warn = $('btc-scan-warn');
+    var applyBtn = $('btc-scan-apply');
+    if (scanning) {
+      if (conf) conf.textContent = 'Scanning';
+      if (total) total.textContent = '—';
+      if (status) { status.hidden = false; status.textContent = 'Reading the castle photo…'; }
+      if (warn) { warn.hidden = true; warn.textContent = ''; }
+      var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+      if (applyBtn) applyBtn.disabled = true;
+      return;
+    }
+    if (!scanDraft) return;
+    var label = scanDraft.confidence === 'high' ? 'High' : scanDraft.confidence === 'medium' ? 'Medium' : 'Low';
+    if (conf) conf.textContent = label + ' confidence';
+    if (total) total.textContent = String(draftTotal(A, s));
+    if (status) { status.hidden = true; status.textContent = ''; }
+    renderScanRows(s, A);
+    if (warn) {
+      var notes = (scanDraft.warnings || []).slice();
+      if (notes.length) {
+        warn.hidden = false;
+        warn.textContent = 'Double-check: ' + notes.join(' ');
+      } else {
+        warn.hidden = true;
+        warn.textContent = '';
+      }
+    }
+    if (applyBtn) applyBtn.disabled = false;
+  }
+
+  function showScanError(text) {
+    scanBusy = false;
+    scanDraft = null;
+    var status = $('btc-scan-status');
+    if (status) { status.hidden = false; status.textContent = text; }
+    var applyBtn = $('btc-scan-apply'); if (applyBtn) applyBtn.disabled = true;
+    var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+  }
+
+  async function sendScan(dataUrl, castleName) {
+    if (global.btcScanMock) {
+      return { ok: true, data: global.btcScanMock };
+    }
+    var session = await currentSession();
+    if (!session || !session.access_token) {
+      return { ok: false, error: 'not_signed_in', message: 'Scan Castle needs a free TallyIt account. Sign in, then try again.' };
+    }
+    var res;
+    try {
+      res = await fetch(SCAN_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token
+        },
+        body: JSON.stringify({ image: dataUrl, mimeType: 'image/jpeg', castleName: castleName })
+      });
+    } catch (_) {
+      return { ok: false, error: 'network', message: 'Could not reach Scan Castle. Check the connection, then retry or enter scores by hand.' };
+    }
+    var body = null;
+    try { body = await res.json(); } catch (_) { body = null; }
+    if (res.status === 401) return { ok: false, error: 'not_signed_in', message: 'Scan Castle needs a free TallyIt account. Sign in, then try again.' };
+    if (res.status === 429) return { ok: false, error: 'rate_limited', message: (body && body.message) || 'Scan Castle is limited to 15 scans per day. Enter scores by hand or try tomorrow.' };
+    if (!res.ok || !body || body.ok !== true) {
+      return { ok: false, error: (body && body.error) || 'scan_failed', message: (body && body.message) || 'Could not read that castle photo. Retry or enter scores by hand.' };
+    }
+    return { ok: true, data: body };
+  }
+
+  async function onPhotoChosen(file) {
+    var A = api(); var s = state(); if (!A || !s || !file) return;
+    showAuthNote('');
+    setSheetOpen(true);
+    scanBusy = true;
+    scanDraft = null;
+    fillReview(s, A, true);
+    var dataUrl;
+    try { dataUrl = await compressPhoto(file); }
+    catch (_) {
+      showScanError('That photo could not be read. Retake it or enter scores by hand.');
+      return;
+    }
+    scanThumb = dataUrl;
+    fillReview(s, A, true);
+    var idx = selectedCastle(s);
+    var result = await sendScan(dataUrl, A.castleLabel(s, idx));
+    if (!result.ok) {
+      if (result.error === 'not_signed_in') {
+        setSheetOpen(false);
+        showAuthNote('Scan Castle needs a free TallyIt account. <button type="button">Sign in</button>');
+        return;
+      }
+      showScanError(result.message);
+      return;
+    }
+    scanDraft = A.sanitizeScan(result.data);
+    scanBusy = false;
+    fillReview(s, A, false);
+  }
+
+  function closeScan(retake) {
+    scanBusy = false;
+    scanDraft = null;
+    setSheetOpen(false);
+    if (retake) {
+      var input = $('btc-scan-file');
+      if (input) { input.value = ''; input.click(); }
+    }
+  }
+
+  function applyScanDraft() {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft || scanBusy) return;
+    var ok = apply(A.applyScan(s, selectedCastle(s), scanDraft.categories));
+    if (ok) {
+      scanDraft = null;
+      setSheetOpen(false);
+    }
+  }
+
+  async function startScan() {
+    showAuthNote('');
+    if (global.btcScanMock) {
+      var input = $('btc-scan-file');
+      if (input) input.click();
+      return;
+    }
+    var session = await currentSession();
+    if (!session || !session.access_token) {
+      showAuthNote('Scan Castle needs a free TallyIt account. <button type="button">Sign in</button>');
+      return;
+    }
+    var file = $('btc-scan-file');
+    if (file) file.click();
+  }
+
+  function previewScan(raw, thumb) {
+    var A = api(); var s = state(); if (!A || !s) return;
+    scanThumb = thumb || scanThumb || '';
+    scanDraft = A.sanitizeScan(raw);
+    scanBusy = false;
+    setSheetOpen(true);
+    fillReview(s, A, false);
+  }
+
   function bindOnce() {
     if (!doc || bindOnce.done) return;
     bindOnce.done = true;
@@ -147,6 +422,15 @@
         apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
       });
     }
+    var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    var file = $('btc-scan-file');
+    if (file) file.addEventListener('change', function () {
+      var picked = file.files && file.files[0];
+      if (picked) onPhotoChosen(picked);
+    });
+    var applyBtn = $('btc-scan-apply'); if (applyBtn) applyBtn.addEventListener('click', applyScanDraft);
+    var cancelBtn = $('btc-scan-cancel'); if (cancelBtn) cancelBtn.addEventListener('click', function () { closeScan(true); });
+    var scrim = $('btc-scan-scrim'); if (scrim) scrim.addEventListener('click', function () { closeScan(false); });
   }
 
   function render() {
@@ -172,6 +456,6 @@
     return { ok: true, sides: list };
   }
 
-  global.BetweenTwoCastlesUI = { render: render };
+  global.BetweenTwoCastlesUI = { render: render, previewScan: previewScan };
   global.BetweenTwoCastlesSetup = { pending: pending };
 })(typeof window !== 'undefined' ? window : globalThis);
