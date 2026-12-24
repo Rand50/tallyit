@@ -115,7 +115,8 @@
       betweentwocities: 'betweentwocities',
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
-      'between two cities': 'betweentwocities'
+      'between two cities': 'betweentwocities',
+      wyrmspan: 'wyrmspan'
     };
     return aliases[k] || k;
   }
@@ -499,6 +500,14 @@
         defaultValue: true,
         hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
+    wyrmspan: [
+      {
+        key: 'officialScorepad', label: 'Official scorepad', type: 'boolean',
+        defaultValue: true,
+        hint: 'Eight official categories. Tied leaders break on most visible dragons.',
+        diff: (v) => v ? 'Official Wyrmspan scoring is on.' : 'Official Wyrmspan scoring is on.'
       }
     ],
     betweentwocities: [

@@ -168,6 +168,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
 #setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
 #setup-screen.setup-theme-liarsdice { --st-sticky-bg: #f7efe1; }
 #setup-screen.setup-theme-betweentwocastles { --st-sticky-bg: #f6efe0; }
+#setup-screen.setup-theme-wyrmspan { --st-sticky-bg: #F7F3EA; }
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) {
+  background-color: #F7F3EA !important;
+  background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%) !important;
+  --st-sticky-bg: #F7F3EA;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand-mark {
+  color: #2A2118 !important;
+}
+#game-grid .game-card[data-game="wyrmspan"] .game-art {
+  object-fit: cover;
+  object-position: center top;
+  background: #d7e6ef;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) {
   background-color: #f6efe0 !important;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
@@ -376,6 +395,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
   #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
+  #game-grid .game-card[data-game="wyrmspan"] .game-art { object-fit: cover; object-position: center top; background: #d7e6ef; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }

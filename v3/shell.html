@@ -203,6 +203,8 @@ body.theme-catan .app-header { display: none; }
 #btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
+/* Wyrmspan Sunlit Crystal Grotto: only shown with body.theme-wyrmspan */
+#wy-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -398,6 +400,11 @@ __BTC_CSS__
 <!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
 <style id="betweentwocities-theme">
 __B2C_CSS__
+</style>
+
+<!-- ===================== WYRMSPAN (Sunlit Crystal Grotto; strictly scoped to body.theme-wyrmspan) ===================== -->
+<style id="wyrmspan-theme">
+__WY_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -733,6 +740,8 @@ __LD_MARKUP__
 __BTC_MARKUP__
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
 __B2C_MARKUP__
+    <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
+__WY_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1087,6 +1096,13 @@ __B2C_LOGIC__
 </script>
 <script id="betweentwocities-ui">
 __B2C_JS__
+</script>
+<!-- Wyrmspan scoring (window.WyrmspanLogic) + UI (window.WyrmspanUI) -->
+<script id="wyrmspan-logic">
+__WY_LOGIC__
+</script>
+<script id="wyrmspan-ui">
+__WY_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

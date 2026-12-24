@@ -80,6 +80,7 @@
     'between_two_cities': 'betweentwocities',
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
+    'wyrmspan': 'wyrmspan',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -970,6 +971,22 @@
         aliases: ['Essential Edition', 'Essential', 'Between Two Castles'],
         differences: ['2-8 players.', 'Each player scores the lower of their two castles.', 'Highest lower-castle wins; the higher castle breaks a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { includeSecrets: true }, notes: 'Highest lower castle wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9l. WYRMSPAN
+    // -----------------------------------------------------------------------
+    wyrmspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Guild, dragons, eggs, cache, tucked cards, objectives, and leftovers.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Wyrmspan'],
+        differences: ['1-5 players, including solo.', 'Eight official scorepad categories.', 'Highest total wins. Tied leaders break on most visible dragons.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: {}, notes: 'Highest total wins.' }
       }
     ],
 
