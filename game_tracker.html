@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v76-between-two-castles-2026-12-23">
+<meta name="score-tracker-build" content="v79-wyrmspan-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -203,6 +203,8 @@ body.theme-catan .app-header { display: none; }
 #btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
+/* Wyrmspan Sunlit Crystal Grotto: only shown with body.theme-wyrmspan */
+#wy-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -291,7 +293,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -395,11 +397,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -407,7 +409,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -418,13 +420,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -684,7 +686,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -698,7 +700,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -715,7 +717,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -723,16 +725,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -15373,6 +15375,521 @@ body.theme-betweentwocities #b2c-shell input:focus-visible { outline: 2px solid 
 
 </style>
 
+<!-- ===================== WYRMSPAN (Sunlit Crystal Grotto; strictly scoped to body.theme-wyrmspan) ===================== -->
+<style id="wyrmspan-theme">
+
+body.theme-wyrmspan {
+  --wy-parchment: #F7F3EA;
+  --wy-page: #F2ECE0;
+  --wy-card: #FBF6EC;
+  --wy-ink: #2A2118;
+  --wy-muted: #6A5840;
+  --wy-sand: #C4A574;
+  --wy-gold: #C88A2E;
+  --wy-gold-deep: #A56E1C;
+  --wy-amber: #D99B38;
+  --wy-line: rgba(42, 33, 24, 0.16);
+  --wy-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --wy-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--wy-page);
+  background-image: none;
+  color: var(--wy-ink);
+  font-family: var(--wy-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-wyrmspan.theme-wyrmspan.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-wyrmspan #generic-board,
+body.theme-wyrmspan #catan-board,
+body.theme-wyrmspan #flip7-board,
+body.theme-wyrmspan #carc-board,
+body.theme-wyrmspan #nz-shell,
+body.theme-wyrmspan #rk-shell,
+body.theme-wyrmspan #sw-shell,
+body.theme-wyrmspan #ht-shell,
+body.theme-wyrmspan #oh-shell,
+body.theme-wyrmspan #qw-shell,
+body.theme-wyrmspan #sp-shell,
+body.theme-wyrmspan #bg-shell,
+body.theme-wyrmspan #ae-board,
+body.theme-wyrmspan #ae-shell,
+body.theme-wyrmspan #ttr-shell,
+body.theme-wyrmspan #tm-shell,
+body.theme-wyrmspan #eu-shell,
+body.theme-wyrmspan #ws-shell,
+body.theme-wyrmspan #hm-shell,
+body.theme-wyrmspan #ca-shell,
+body.theme-wyrmspan #az-shell,
+body.theme-wyrmspan #yz-shell,
+body.theme-wyrmspan #ld-shell,
+body.theme-wyrmspan #btc-shell,
+body.theme-wyrmspan #b2c-shell,
+body.theme-wyrmspan #dice-open-btn { display: none !important; }
+body.theme-wyrmspan #wy-shell { display: flex; }
+body.theme-wyrmspan .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-wyrmspan .app-header .app-brand { display: none; }
+body.theme-wyrmspan .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn,
+body.theme-wyrmspan .app-header .v20-hmenu-btn,
+body.theme-wyrmspan .app-header .v20-inbox-btn,
+body.theme-wyrmspan .app-header button {
+  background: #FBF6EC;
+  border: 1px solid rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn svg,
+body.theme-wyrmspan .app-header .v20-hmenu-btn svg,
+body.theme-wyrmspan .app-header button svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #btn-activity {
+  background: #FBF6EC;
+  border-color: rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan #btn-activity svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-wyrmspan.theme-wyrmspan #view-active.view.active {
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  box-sizing: border-box !important;
+}
+body.theme-wyrmspan #wy-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  margin: 0;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--tt-gt-h, 48px) + 72px);
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--wy-page);
+}
+body.theme-wyrmspan #wy-shell *,
+body.theme-wyrmspan #wy-shell *::before,
+body.theme-wyrmspan #wy-shell *::after { box-sizing: border-box; }
+
+body.theme-wyrmspan .wy-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 18px;
+  overflow: hidden;
+  background: #C9A066;
+}
+body.theme-wyrmspan .wy-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(42, 28, 12, 0.42) 0%, rgba(42, 28, 12, 0.12) 38%, rgba(242, 236, 224, 0.18) 78%, #F2ECE0 100%),
+    url("assets/wyrmspan/wyrmspan-header-a.webp"),
+    url("assets/wyrmspan/wyrmspan-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 42%, center 42%;
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-brand {
+  position: relative;
+  z-index: 1;
+  margin: 36px 0 0;
+  text-align: left;
+  font-family: var(--wy-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #FFF8EA;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.88), 0 2px 14px rgba(28, 18, 8, 0.7);
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  color: #FFF4DC;
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.9), 0 2px 10px rgba(28, 18, 8, 0.72);
+}
+
+body.theme-wyrmspan .wy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 12px 8px;
+}
+body.theme-wyrmspan .wy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.theme-wyrmspan .wy-pill {
+  flex: 1 1 72px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wy-line);
+  border-radius: 999px;
+  background: #F3E6CC;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wyrmspan .wy-pill.is-pick {
+  background: var(--wy-gold);
+  border-color: var(--wy-gold-deep);
+  color: #FFF8EA;
+}
+body.theme-wyrmspan .wy-card,
+body.theme-wyrmspan .wy-standings {
+  background: var(--wy-card);
+  border: 1px solid rgba(196, 165, 116, 0.55);
+  border-radius: 18px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 8px 18px rgba(80, 56, 24, 0.06);
+}
+body.theme-wyrmspan .wy-pad-title {
+  margin: 0 0 4px;
+  font-family: var(--wy-serif);
+  font-size: 18px;
+}
+body.theme-wyrmspan .wy-hint {
+  margin: 0 0 8px;
+  color: var(--wy-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+body.theme-wyrmspan .wy-rows {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+body.theme-wyrmspan .wy-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 2px 0;
+  border-top: 1px solid rgba(42, 33, 24, 0.08);
+}
+body.theme-wyrmspan .wy-row:first-child { border-top: 0; }
+body.theme-wyrmspan .wy-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #FFF8EA;
+}
+body.theme-wyrmspan .wy-ico svg { width: 16px; height: 16px; }
+body.theme-wyrmspan .wy-lab {
+  font-family: var(--wy-serif);
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 0;
+}
+body.theme-wyrmspan .wy-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 33, 24, 0.22);
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wyrmspan .wy-val,
+body.theme-wyrmspan .wy-edit input {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+body.theme-wyrmspan .wy-val {
+  border-bottom: 1px dashed rgba(42, 33, 24, 0.28);
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-edit input {
+  width: 64px;
+  border: 1px solid var(--wy-line);
+  border-radius: 10px;
+  background: #FFFDF8;
+}
+body.theme-wyrmspan .wy-helper { margin-top: 8px; }
+body.theme-wyrmspan .wy-helper-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #F3E6CC;
+  color: var(--wy-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-helper-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.theme-wyrmspan .wy-helper-body[hidden] { display: none; }
+body.theme-wyrmspan .wy-helper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-helper-field input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-wyrmspan .wy-helper-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--wy-muted);
+  font-size: 13px;
+}
+body.theme-wyrmspan .wy-tie {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(200, 138, 46, 0.4);
+  border-radius: 14px;
+  background: #F8E8C8;
+}
+body.theme-wyrmspan .wy-tie[hidden] { display: none; }
+body.theme-wyrmspan .wy-tie-h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-ink);
+}
+body.theme-wyrmspan .wy-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+body.theme-wyrmspan .wy-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #E8C57A 0%, #D99B38 100%);
+  color: #2A2118;
+  font-family: var(--wy-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+body.theme-wyrmspan .wy-total strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-wyrmspan .wy-standings-h {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-wyrmspan .wy-standing {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+}
+body.theme-wyrmspan .wy-place { color: var(--wy-muted); font-weight: 700; }
+body.theme-wyrmspan .wy-who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.theme-wyrmspan .wy-pts { font-size: 18px; font-variant-numeric: tabular-nums; }
+body.theme-wyrmspan .wy-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-wyrmspan .wy-msg[hidden] { display: none; }
+
+body.theme-wyrmspan #v262-ctl {
+  --v262-surf: #FBF6EC;
+  --v262-fg: #2A2118;
+  --v262-frame: #E0D0B0;
+  --v262-acc: #C88A2E;
+  --v262-acc-ink: #FFF8EA;
+  --v262-acc-frame: #A56E1C;
+  --v262-danger: #8f241c;
+}
+body.theme-wyrmspan .bottom-nav {
+  --tt-nav-bg: #F2ECE0;
+  --tt-nav-fg: #2A2118;
+  --tt-nav-line: rgba(42, 33, 24, 0.14);
+  --tt-nav-dot: #C88A2E;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-wyrmspan .tt-dlg-card { --tt-dlg-acc: #C88A2E; --tt-dlg-acc-ink: #FFF8EA; }
+body.theme-wyrmspan {
+  --ls-surf: #FBF6EC;
+  --ls-ink: #2A2118;
+  --ls-muted: #6A5840;
+  --ls-line: rgba(42, 33, 24, 0.18);
+  --ls-field: #F3E6CC;
+  --ls-acc: #C88A2E;
+  --ls-acc-ink: #FFF8EA;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-wyrmspan #wy-shell button:focus-visible,
+body.theme-wyrmspan #wy-shell input:focus-visible {
+  outline: 2px solid var(--wy-gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(92px + var(--tt-sat, 0px));
+    padding-bottom: 8px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 22px; font-size: 26px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 18px; }
+  body.theme-wyrmspan .wy-body { gap: 8px; padding-top: 6px; }
+  body.theme-wyrmspan .wy-pills { order: 0; }
+  body.theme-wyrmspan .wy-side { order: 1; }
+  body.theme-wyrmspan .wy-main { order: 2; }
+  body.theme-wyrmspan .wy-standings { padding: 6px 10px; }
+  body.theme-wyrmspan .wy-standings-h { margin: 0 0 4px; font-size: 12px; }
+  body.theme-wyrmspan .wy-standings-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  body.theme-wyrmspan .wy-standing {
+    display: flex;
+    grid-template-columns: none;
+    gap: 4px;
+    min-height: 24px;
+    font-size: 13px;
+  }
+  body.theme-wyrmspan .wy-pts { font-size: 14px; }
+  body.theme-wyrmspan .wy-card { padding: 8px 10px 8px; }
+  body.theme-wyrmspan .wy-pad-title { display: none; }
+  body.theme-wyrmspan .wy-hint { display: none; }
+  body.theme-wyrmspan .wy-lab { font-size: 15px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan .wy-helper { margin-top: 4px; }
+  body.theme-wyrmspan .wy-total { min-height: 44px; margin-top: 6px; }
+  body.theme-wyrmspan .wy-total strong { font-size: 26px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(168px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-wyrmspan .wy-brand { font-size: 40px; margin-top: 48px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 24px; }
+  body.theme-wyrmspan .wy-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+    gap: 16px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 8px;
+    align-items: start;
+  }
+  body.theme-wyrmspan .wy-pills { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(96px + var(--tt-sat, 0px));
+    padding-bottom: 6px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 18px; font-size: 30px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 18px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan .wy-panorama { background-position: center, center 38%, center 38%; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan #wy-shell { padding-bottom: calc(var(--v262-dock-h, 78px) + 56px); }
+  body.theme-wyrmspan .wy-card { margin-bottom: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-wyrmspan .wy-step { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -19309,6 +19826,37 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 }
 
 
+#setup-screen.setup-theme-wyrmspan #v23-hero-art,
+#setup-screen.setup-theme-wyrmspan .v23-hero-art { display: none !important; }
+#setup-screen.setup-theme-wyrmspan {
+  --st-bg: #F2ECE0;
+  --st-bg-image: linear-gradient(180deg, rgba(42, 28, 12, 0.18), rgba(247, 243, 234, 0.72)), url("assets/wyrmspan/wyrmspan-header-a.webp");
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #F7F3EA;
+  background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%);
+  --st-card: #FBF6EC;
+  --st-card-border: rgba(42, 33, 24, 0.18);
+  --st-surface: #F3E6CC;
+  --st-surface-border: rgba(42, 33, 24, 0.14);
+  --st-text: #2A2118;
+  --st-muted: #6A5840;
+  --st-accent: #C88A2E;
+  --st-accent-soft: rgba(200, 138, 46, 0.14);
+  --st-accent-border: rgba(200, 138, 46, 0.42);
+  --st-cta-bg: #C88A2E;
+  --st-cta-text: #FFF8EA;
+  --st-cta-shadow: 0 4px 0 #A56E1C;
+  --st-sticky-bg: #F7F3EA;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #2A2118;
+  --st-input-placeholder: #6A5840;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #2A2118;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
@@ -20336,6 +20884,14 @@ body.theme-betweentwocities .v26-hist-foot .v26-hist-btn-ghost { color: #F7F1E4;
 body.theme-betweentwocities .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
 body.theme-betweentwocities .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(44, 36, 24, 0.18); }
 body.theme-betweentwocities .v26-hist-body .v26-hist-owner { border-top-color: rgba(44, 36, 24, 0.18); }
+body.theme-wyrmspan .v26-hist-sheet {
+  --v26-bg: #F2ECE0; --v26-bg2: #E8DCC4; --v26-surface: #FBF6EC; --v26-surface2: #F7F3EA; --v26-text: #2A2118; --v26-muted: #6A5840;
+  --v26-border: rgba(42, 33, 24, 0.16); --v26-accent: #C88A2E; --v26-accent-ink: #FFF8EA; --v26-win: #C88A2E; --v26-win-soft: rgba(200, 138, 46, 0.16);
+  --v26-neg: #8a3030; --v26-bar: #2A2118; --v26-input: #FFFDF8; --v26-danger: #8a3030;
+}
+body.theme-wyrmspan .v26-hist-bar, body.theme-wyrmspan .v26-hist-foot { color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }
 
 </style>
 <style id="v25-transitions-css">
@@ -20383,6 +20939,7 @@ body.theme-azul { --v25-bg: #faf2e1; }
 body.theme-yahtzee { --v25-bg: #fff6e8; }
 body.theme-liars-dice { --v25-bg: #efe4d0; }
 body.theme-betweentwocities { --v25-bg: #efe4cc; }
+body.theme-wyrmspan { --v25-bg: #F2ECE0; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -20832,6 +21389,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -20856,6 +21414,7 @@ body.theme-yahtzee .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --
 body.theme-liars-dice .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7efe1; --v27-link: #C99945; }
 body.theme-betweentwocastles .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6efe0; --v27-link: #9bb8e8; }
 body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }
+body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; --v27-link: #C88A2E; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -21112,6 +21671,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
 #setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
 #setup-screen.setup-theme-liarsdice { --st-sticky-bg: #f7efe1; }
 #setup-screen.setup-theme-betweentwocastles { --st-sticky-bg: #f6efe0; }
+#setup-screen.setup-theme-wyrmspan { --st-sticky-bg: #F7F3EA; }
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) {
+  background-color: #F7F3EA !important;
+  background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%) !important;
+  --st-sticky-bg: #F7F3EA;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand-mark {
+  color: #2A2118 !important;
+}
+#game-grid .game-card[data-game="wyrmspan"] .game-art {
+  object-fit: cover;
+  object-position: center top;
+  background: #d7e6ef;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) {
   background-color: #f6efe0 !important;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
@@ -21320,6 +21898,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
   #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
+  #game-grid .game-card[data-game="wyrmspan"] .game-art { object-fit: cover; object-position: center top; background: #d7e6ef; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
@@ -23319,7 +23898,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v76-between-two-castles-2026-12-23 -->
+<!-- Build: v79-wyrmspan-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -23443,7 +24022,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v76-between-two-castles-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v79-wyrmspan-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -25619,6 +26198,51 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   </div>
   <p class="b2c-msg" id="b2c-msg" hidden></p>
 </div>
+    <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
+<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">
+  <header class="wy-hero">
+    <div class="wy-panorama" aria-hidden="true"></div>
+    <h1 class="wy-brand">TallyIt</h1>
+    <p class="wy-game-name">Wyrmspan</p>
+  </header>
+  <div class="wy-body">
+    <div class="wy-pills" id="wy-pills" role="tablist" aria-label="Players"></div>
+    <div class="wy-main">
+      <section class="wy-card" aria-labelledby="wy-pad-title">
+        <h2 class="wy-pad-title" id="wy-pad-title">Scorepad</h2>
+        <p class="wy-hint" id="wy-obj-hint">Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.</p>
+        <div class="wy-rows" id="wy-rows"></div>
+        <div class="wy-total">
+          <span>Total</span>
+          <strong id="wy-total">0</strong>
+        </div>
+        <div class="wy-helper" id="wy-helper">
+          <button type="button" class="wy-helper-toggle" id="wy-helper-toggle" aria-expanded="false">Coins and items helper</button>
+          <div class="wy-helper-body" id="wy-helper-body" hidden>
+            <label class="wy-helper-field">Coins
+              <input id="wy-coins" type="number" inputmode="numeric" min="0" step="1" aria-label="Remaining coins">
+            </label>
+            <label class="wy-helper-field">Items
+              <input id="wy-items" type="number" inputmode="numeric" min="0" step="1" aria-label="Leftover items">
+            </label>
+            <p class="wy-helper-note">Each coin is 1 VP. Every 4 leftover items add 1 VP, rounded down.</p>
+          </div>
+        </div>
+        <div class="wy-tie" id="wy-tie" hidden>
+          <p class="wy-tie-h">Tied for first. Most visible dragons wins. Tucked cards do not count.</p>
+          <div class="wy-tie-rows" id="wy-tie-rows"></div>
+        </div>
+      </section>
+    </div>
+    <aside class="wy-side">
+      <section class="wy-standings" aria-labelledby="wy-standings-h">
+        <h2 class="wy-standings-h" id="wy-standings-h">Standings</h2>
+        <ol class="wy-standings-list" id="wy-standings"></ol>
+      </section>
+    </aside>
+  </div>
+  <p class="wy-msg" id="wy-msg" hidden></p>
+</div>
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -27066,6 +27690,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
     betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
+    wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -43349,6 +43974,626 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Wyrmspan scoring (window.WyrmspanLogic) + UI (window.WyrmspanUI) -->
+<script id="wyrmspan-logic">
+/* ==========================================================================
+   TallyIt — Wyrmspan end-of-game scoring (window.WyrmspanLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. Tied leaders break on visible dragons.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'wyrmspan';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 5;
+  const DEFAULT_PLAYERS = 2;
+  const MAX_SCORE = 999;
+  const CATEGORIES = [
+    { key: 'guild', label: 'Dragon Guild' },
+    { key: 'dragons', label: 'Dragons' },
+    { key: 'abilities', label: 'End-Game Abilities' },
+    { key: 'eggs', label: 'Eggs' },
+    { key: 'cached', label: 'Cached Resources' },
+    { key: 'tucked', label: 'Tucked Cards' },
+    { key: 'objectives', label: 'Public Objectives' },
+    { key: 'leftovers', label: 'Coins & Items' }
+  ];
+  const ALL_KEYS = CATEGORIES.map((c) => c.key);
+  const CAT_BY_KEY = {};
+  CATEGORIES.forEach((c) => { CAT_BY_KEY[c.key] = c; });
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampScore(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_SCORE, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function leftoverVp(coins, items) {
+    const c = Math.max(0, int(coins) || 0);
+    const i = Math.max(0, int(items) || 0);
+    return c + Math.floor(i / 4);
+  }
+
+  function emptyPlayer(name) {
+    const row = { name: name, score: 0, visibleDragons: 0, coins: 0, items: 0 };
+    ALL_KEYS.forEach((k) => { row[k] = 0; });
+    return row;
+  }
+
+  function playerTotal(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    return ALL_KEYS.reduce((s, k) => s + clampScore(p[k]), 0);
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    state.winnerNames = names;
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Wyrmspan needs 1 to 5 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Base Game',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      winnerNames: [],
+      selected: 0,
+      players: src.map((p, i) => {
+        const row = emptyPlayer(names[i]);
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalizePlayer(src, fallbackName) {
+    const raw = src && typeof src === 'object' ? src : { name: src };
+    const row = emptyPlayer(String(nameOf(raw) || fallbackName || 'Player').trim() || 'Player');
+    ALL_KEYS.forEach((k) => { row[k] = clampScore(raw[k]); });
+    row.visibleDragons = clampScore(raw.visibleDragons);
+    row.coins = clampScore(raw.coins);
+    row.items = clampScore(raw.items);
+    if (raw.userId) row.userId = raw.userId;
+    if (raw.isSelf) row.isSelf = true;
+    return row;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: raw.id, startTime: raw.startTime, version: raw.version
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    state.players = names.map((p, i) => normalizePlayer(p, 'Player ' + (i + 1)));
+    if (Number.isInteger(raw.selected) && raw.selected >= 0 && raw.selected < state.players.length) {
+      state.selected = raw.selected;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, playerIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: playerIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function setScore(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!CAT_BY_KEY[key]) return fail(state, 'Unknown Wyrmspan category');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Score must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    next.selected = idx;
+    logAction(next, idx, 'category', { key: key, value: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!CAT_BY_KEY[key]) return fail(state, 'Unknown Wyrmspan category');
+    const cur = clampScore(state.players[idx][key]);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setScore(state, idx, key, Math.max(0, cur + d));
+  }
+
+  function setLeftovers(state, playerIndex, coins, items) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const c = int(coins);
+    const i = int(items);
+    if (!Number.isFinite(c) || c < 0 || !Number.isFinite(i) || i < 0) {
+      return fail(state, 'Coins and items must be whole numbers 0 or higher');
+    }
+    if (c > MAX_SCORE || i > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx].coins = c;
+    next.players[idx].items = i;
+    next.players[idx].leftovers = leftoverVp(c, i);
+    next.selected = idx;
+    logAction(next, idx, 'leftovers', { coins: c, items: i, value: next.players[idx].leftovers, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function setVisibleDragons(state, playerIndex, value) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Visible dragons must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx].visibleDragons = n;
+    logAction(next, idx, 'tiebreak', { visibleDragons: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function leaderScore(state) {
+    if (!state || !state.players || !state.players.length) return 0;
+    return state.players.reduce((m, p, i) => Math.max(m, playerTotal(state, i)), 0);
+  }
+
+  function needsTiebreak(state) {
+    if (!state || !Array.isArray(state.players) || state.players.length < 2) return false;
+    const best = leaderScore(state);
+    return state.players.filter((p, i) => playerTotal(state, i) === best).length > 1;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => ({
+      index: i,
+      name: p.name,
+      score: playerTotal(state, i),
+      visibleDragons: clampScore(p.visibleDragons),
+      userId: p.userId || null
+    }));
+    const best = rows.reduce((m, r) => Math.max(m, r.score), 0);
+    const leaders = rows.filter((r) => r.score === best);
+    const dragonBreak = leaders.length > 1;
+    const bestDragons = dragonBreak ? leaders.reduce((m, r) => Math.max(m, r.visibleDragons), 0) : 0;
+    rows.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (dragonBreak && a.score === best && b.score === best && b.visibleDragons !== a.visibleDragons) {
+        return b.visibleDragons - a.visibleDragons;
+      }
+      return a.index - b.index;
+    });
+    rows.forEach((r, k) => {
+      if (k === 0) r.place = 1;
+      else {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const sameDragons = !dragonBreak || r.score !== best || r.visibleDragons === prev.visibleDragons;
+        r.place = (sameScore && sameDragons) ? prev.place : k + 1;
+      }
+      r.isWinner = r.score === best && (!dragonBreak || r.visibleDragons === bestDragons);
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Wyrmspan game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Base Game',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: playerTotal(state, i),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          visibleDragons: clampScore(p.visibleDragons),
+          coins: clampScore(p.coins),
+          items: clampScore(p.items)
+        };
+        ALL_KEYS.forEach((k) => { out[k] = clampScore(p[k]); });
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      meta: {
+        game_key: GAME_KEY,
+        wyrmspan: {
+          categories: ALL_KEYS.slice(),
+          tiebreak: 'visibleDragons'
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      players: names
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_PLAYERS, MAX_SCORE,
+    CATEGORIES, ALL_KEYS,
+    leftoverVp, createGame, init: createGame, normalize,
+    playerTotal, setScore, adjustScore, setLeftovers, setVisibleDragons,
+    selectPlayer, canUndo, undo, needsTiebreak, standings, finish, recordToState
+  };
+  global.WyrmspanLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="wyrmspan-ui">
+/* Wyrmspan UI (window.WyrmspanUI). Reads window.WyrmspanLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+  var helperOpen = false;
+
+  function api() { return global.WyrmspanLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'wyrmspan' ? (g.wy || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.WyrmspanEngineSync) global.WyrmspanEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('wy-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var ICONS = {
+    guild: { bg: '#C88A2E', d: '<path d="M12 4.4l1.8 3.8 4.2.6-3 3 0.7 4.2L12 14.2 8.3 16l.7-4.2-3-3 4.2-.6z"/>' },
+    dragons: { bg: '#3D6FA8', d: '<path d="M5 14c2.4-1 3.6-3 4-6 1.6 2.2 3.4 3.2 6 3.2 1.8 0 3.2-.6 4.2-1.6"/><path d="M8.4 16.8c1.4 1.6 3.2 2.4 5.2 2.4"/>' },
+    abilities: { bg: '#7A4EA3', d: '<path d="M12 4.6l1.4 4.2h4.4l-3.6 2.6 1.4 4.2L12 13.2 8.4 15.6l1.4-4.2-3.6-2.6h4.4z"/>' },
+    eggs: { bg: '#C45A4A', d: '<path d="M12 4.2c3.2 0 5.8 4 5.8 8.2 0 3.8-2.4 6.8-5.8 6.8S6.2 16.2 6.2 12.4C6.2 8.2 8.8 4.2 12 4.2z"/>' },
+    cached: { bg: '#C9A227', d: '<circle cx="12" cy="12" r="6.4"/><path d="M12 8.4v7.2M9.4 10.2h5.2"/>' },
+    tucked: { bg: '#3F8F86', d: '<rect x="6.2" y="6.4" width="8.2" height="11" rx="1.2"/><rect x="9.6" y="5.2" width="8.2" height="11" rx="1.2"/>' },
+    objectives: { bg: '#3F8A45', d: '<circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.4"/>' },
+    leftovers: { bg: '#6B7C3A', d: '<circle cx="12" cy="12" r="6.6"/><path d="M12 8.6v6.8M9.6 12h4.8"/>' }
+  };
+
+  function iconSvg(key) {
+    var ic = ICONS[key] || ICONS.guild;
+    return '<span class="wy-ico" style="background:' + ic.bg + '" aria-hidden="true">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + ic.d + '</svg></span>';
+  }
+
+  function player() {
+    var s = state();
+    if (!s) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
+  }
+
+  function renderPills(s, A) {
+    var box = $('wy-pills'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wy-pill' + (selected === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.textContent = p.name;
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function commitEdit(key, raw) {
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    apply(A.setScore(s, selected, key, n));
+  }
+
+  function renderRows(s, A) {
+    var host = $('wy-rows'); if (!host) return;
+    host.textContent = '';
+    var p = player();
+    A.CATEGORIES.forEach(function (cat) {
+      var val = p ? (Number(p[cat.key]) || 0) : 0;
+      var row = doc.createElement('div');
+      row.className = 'wy-row';
+      row.dataset.cat = cat.key;
+      if (cat.key === 'objectives') row.title = 'Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.';
+      row.innerHTML = iconSvg(cat.key);
+      var lab = doc.createElement('span');
+      lab.className = 'wy-lab';
+      lab.textContent = cat.label;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'wy-step';
+      minus.setAttribute('aria-label', 'Decrease ' + cat.label);
+      minus.textContent = '\u2212';
+      minus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, -1)); });
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'wy-step';
+      plus.setAttribute('aria-label', 'Increase ' + cat.label);
+      plus.textContent = '+';
+      plus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, 1)); });
+      row.appendChild(lab);
+      row.appendChild(minus);
+      if (editing === cat.key) {
+        var wrap = doc.createElement('label');
+        wrap.className = 'wy-edit';
+        var inp = doc.createElement('input');
+        inp.type = 'number';
+        inp.inputMode = 'numeric';
+        inp.min = '0';
+        inp.step = '1';
+        inp.value = String(val);
+        inp.setAttribute('aria-label', cat.label + ' score');
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') commitEdit(cat.key, inp.value);
+          if (ev.key === 'Escape') { editing = null; render(); }
+        });
+        inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
+        wrap.appendChild(inp);
+        row.appendChild(wrap);
+        setTimeout(function () { try { inp.focus(); inp.select(); } catch (_) {} }, 0);
+      } else {
+        var num = doc.createElement('button');
+        num.type = 'button';
+        num.className = 'wy-val';
+        num.setAttribute('aria-label', cat.label + ' ' + val + ', tap to type a score');
+        num.textContent = String(val);
+        num.addEventListener('click', function () { editing = cat.key; render(); });
+        row.appendChild(num);
+      }
+      row.appendChild(plus);
+      host.appendChild(row);
+    });
+  }
+
+  function renderHelper(s) {
+    var p = player();
+    var toggle = $('wy-helper-toggle');
+    var body = $('wy-helper-body');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', helperOpen ? 'true' : 'false');
+    }
+    if (body) body.hidden = !helperOpen;
+    var coins = $('wy-coins');
+    var items = $('wy-items');
+    if (coins && doc.activeElement !== coins) coins.value = String((p && p.coins) || 0);
+    if (items && doc.activeElement !== items) items.value = String((p && p.items) || 0);
+  }
+
+  function renderTie(s, A) {
+    var box = $('wy-tie');
+    var rows = $('wy-tie-rows');
+    if (!box || !rows) return;
+    var need = A.needsTiebreak(s);
+    box.hidden = !need;
+    rows.textContent = '';
+    if (!need) return;
+    var best = A.standings(s)[0] ? A.standings(s)[0].score : 0;
+    s.players.forEach(function (p, i) {
+      if (A.playerTotal(s, i) !== best) return;
+      var row = doc.createElement('div');
+      row.className = 'wy-tie-row';
+      var name = doc.createElement('span');
+      name.className = 'wy-lab';
+      name.textContent = p.name;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'wy-step';
+      minus.setAttribute('aria-label', 'Decrease visible dragons for ' + p.name);
+      minus.textContent = '\u2212';
+      minus.addEventListener('click', function () {
+        apply(A.setVisibleDragons(s, i, Math.max(0, (Number(p.visibleDragons) || 0) - 1)));
+      });
+      var val = doc.createElement('span');
+      val.className = 'wy-val';
+      val.textContent = String(Number(p.visibleDragons) || 0);
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'wy-step';
+      plus.setAttribute('aria-label', 'Increase visible dragons for ' + p.name);
+      plus.textContent = '+';
+      plus.addEventListener('click', function () {
+        apply(A.setVisibleDragons(s, i, (Number(p.visibleDragons) || 0) + 1));
+      });
+      row.appendChild(name);
+      row.appendChild(minus);
+      row.appendChild(val);
+      row.appendChild(plus);
+      rows.appendChild(row);
+    });
+  }
+
+  function renderStandings(s, A) {
+    var box = $('wy-standings'); if (!box) return;
+    box.textContent = '';
+    A.standings(s).forEach(function (r) {
+      var li = doc.createElement('li');
+      li.className = 'wy-standing' + (r.isWinner && r.score > 0 ? ' is-lead' : '');
+      li.innerHTML = '<span class="wy-place">' + r.place + '</span>' +
+        '<span class="wy-who">' + r.name + '</span>' +
+        '<strong class="wy-pts">' + r.score + '</strong>';
+      box.appendChild(li);
+    });
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    var toggle = $('wy-helper-toggle');
+    if (toggle) toggle.addEventListener('click', function () {
+      helperOpen = !helperOpen;
+      render();
+    });
+    function commitHelper() {
+      var A = api(); var s = state(); if (!A || !s) return;
+      var coins = $('wy-coins'); var items = $('wy-items');
+      apply(A.setLeftovers(s, selected, coins ? coins.value : 0, items ? items.value : 0));
+    }
+    var coins = $('wy-coins');
+    var items = $('wy-items');
+    if (coins) coins.addEventListener('change', commitHelper);
+    if (items) items.addEventListener('change', commitHelper);
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    bindOnce();
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    renderPills(s, A);
+    var title = $('wy-pad-title');
+    if (title) title.textContent = (s.players[selected] && s.players[selected].name) || 'Scorepad';
+    renderRows(s, A);
+    renderHelper(s);
+    renderTie(s, A);
+    var tot = $('wy-total');
+    if (tot) tot.textContent = String(A.playerTotal(s, selected));
+    renderStandings(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 5) return { ok: false, error: 'Wyrmspan needs 1 to 5 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.WyrmspanUI = { render: render };
+  global.WyrmspanSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -45485,6 +46730,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice:   "Liar's Dice",
     betweentwocastles: 'Between Two Castles',
     betweentwocities: 'Between Two Cities',
+    wyrmspan:    'Wyrmspan',
     other:       'Custom'
   };
 
@@ -46482,6 +47728,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
       versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+    { id: 'wyrmspan', name: 'Wyrmspan', img: 'assets/games/wyrmspan.jpg', art: 'assets/games/wyrmspan.jpg', icon: 'WY', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2, artPos: 'center top',
+      versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -46548,6 +47796,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   const B2CL = () => global.BetweenTwoCitiesLogic || null;
   const isB2c = () => !!(currentGame && currentGame.type === 'betweentwocities' && B2CL());
+  const WYL = () => global.WyrmspanLogic || null;
+  const isWy = () => !!(currentGame && currentGame.type === 'wyrmspan' && WYL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -46787,7 +48037,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -46847,6 +48097,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-betweentwocastles', btcon);
     const b2con = currentView === 'active' && isB2c();
     document.body.classList.toggle('theme-betweentwocities', b2con);
+    const wyon = currentView === 'active' && isWy();
+    document.body.classList.toggle('theme-wyrmspan', wyon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -46857,7 +48109,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : wyon ? '#F2ECE0' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -47033,7 +48285,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -47278,6 +48530,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Cities needs 2 to 7 players.'); return null; }
     }
+    if (selectedGame === 'wyrmspan') {
+      const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wyrmspan needs 1 to 5 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -47349,6 +48605,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'liarsdice') ldStartGame();
     if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'betweentwocities') b2cStartGame();
+    if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -47584,6 +48841,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const high = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === high).map((r) => r.name).join(', ');
     }
+    if (game.type === 'wyrmspan') {
+      if (game.wy && WYL()) {
+        return WYL().standings(game.wy).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+    }
     if (game.type === 'betweentwocastles') {
       const rows = (game.players || []).map((p, i) => ({
         i: i,
@@ -47655,6 +48917,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isLd()) ldPrepareFinish(finished);
       if (isBtc()) btcPrepareFinish(finished);
       if (isB2c()) b2cPrepareFinish(finished);
+      if (isWy()) wyPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -47701,7 +48964,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else renderGeneric();
     dockNotify();
   }
 
@@ -50636,6 +51899,69 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.WyrmspanEngineSync = wyApply;
+  function wyApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.wy = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        guild: p.guild,
+        dragons: p.dragons,
+        abilities: p.abilities,
+        eggs: p.eggs,
+        cached: p.cached,
+        tucked: p.tucked,
+        objectives: p.objectives,
+        leftovers: p.leftovers,
+        visibleDragons: p.visibleDragons,
+        coins: p.coins,
+        items: p.items
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function wyStartGame() {
+    const L = WYL(); if (!L || !currentGame) return;
+    const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Base Game'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Wyrmspan.'); return; }
+    wyApply(started.state);
+  }
+  function renderWyrmspan() {
+    if (!currentGame) return;
+    if (!currentGame.wy && WYL()) wyStartGame();
+    if (global.WyrmspanUI) global.WyrmspanUI.render();
+  }
+  function wyPrepareFinish(finished) {
+    const L = WYL(); if (!L || !currentGame || !currentGame.wy) return finished;
+    const rec = L.finish(currentGame.wy);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.wy;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -51786,6 +53112,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       btcApply(r.state);
       return true;
     });
+    reg('wyrmspan', () => !!(WYL() && currentGame && currentGame.wy && WYL().canUndo(currentGame.wy)), () => {
+      if (!WYL() || !currentGame || !currentGame.wy) return false;
+      const r = WYL().undo(currentGame.wy);
+      if (!r || !r.ok) return false;
+      wyApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -52656,6 +53989,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'between_two_cities': 'betweentwocities',
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
+    'wyrmspan': 'wyrmspan',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -53546,6 +54880,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Essential Edition', 'Essential', 'Between Two Castles'],
         differences: ['2-8 players.', 'Each player scores the lower of their two castles.', 'Highest lower-castle wins; the higher castle breaks a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { includeSecrets: true }, notes: 'Highest lower castle wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9l. WYRMSPAN
+    // -----------------------------------------------------------------------
+    wyrmspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Guild, dragons, eggs, cache, tucked cards, objectives, and leftovers.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Wyrmspan'],
+        differences: ['1-5 players, including solo.', 'Eight official scorepad categories.', 'Highest total wins. Tied leaders break on most visible dragons.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: {}, notes: 'Highest total wins.' }
       }
     ],
 
@@ -54653,7 +56003,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       betweentwocities: 'betweentwocities',
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
-      'between two cities': 'betweentwocities'
+      'between two cities': 'betweentwocities',
+      wyrmspan: 'wyrmspan'
     };
     return aliases[k] || k;
   }
@@ -55037,6 +56388,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: true,
         hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
+    wyrmspan: [
+      {
+        key: 'officialScorepad', label: 'Official scorepad', type: 'boolean',
+        defaultValue: true,
+        hint: 'Eight official categories. Tied leaders break on most visible dragons.',
+        diff: (v) => v ? 'Official Wyrmspan scoring is on.' : 'Official Wyrmspan scoring is on.'
       }
     ],
     betweentwocities: [
@@ -57919,7 +59278,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -58614,6 +59973,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
+    wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -58630,7 +59990,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     yahtzee: 'yahtzee',
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
-    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
+    wyrmspan: 'wyrmspan' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -58658,6 +60019,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
+  const WY = () => lib('WyrmspanLogic', './wyrmspan_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -59036,7 +60398,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -59110,6 +60472,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'betweentwocastles') {
         const higher = extra.higherCastle || [];
         return (higher[b.index] || 0) - (higher[a.index] || 0);
+      }
+      if (gk === 'wyrmspan') {
+        const dragons = extra.visibleDragons || [];
+        if (a.score === extra.bestScore) return (dragons[b.index] || 0) - (dragons[a.index] || 0);
       }
       return 0;
     });
@@ -59227,6 +60593,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (extra.eliminations.length) {
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
+      }
+    } else if (gk === 'wyrmspan') {
+      extra.visibleDragons = players.map((p) => num(p.visibleDragons));
+      extra.bestScore = players.reduce((m, p) => Math.max(m, num(p.score)), 0);
+      if (players.some((p) => p.guild != null || p.dragons != null || p.eggs != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'guild', label: 'Dragon Guild', values: players.map((p) => num(p.guild)) },
+          { key: 'dragons', label: 'Dragons', values: players.map((p) => num(p.dragons)) },
+          { key: 'abilities', label: 'End-Game Abilities', values: players.map((p) => num(p.abilities)) },
+          { key: 'eggs', label: 'Eggs', values: players.map((p) => num(p.eggs)) },
+          { key: 'cached', label: 'Cached Resources', values: players.map((p) => num(p.cached)) },
+          { key: 'tucked', label: 'Tucked Cards', values: players.map((p) => num(p.tucked)) },
+          { key: 'objectives', label: 'Public Objectives', values: players.map((p) => num(p.objectives)) },
+          { key: 'leftovers', label: 'Coins & Items', values: players.map((p) => num(p.leftovers)) },
+          { key: 'visibleDragons', label: 'Visible Dragons', values: extra.visibleDragons }
+        ];
       }
     } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar) || players.some((p) => p.nectar != null);
@@ -59579,6 +60963,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
       }
       if (scoreEdits.length) errors.push('Spoons scores come from the elimination order; edit that instead');
+    } else if (gk === 'wyrmspan') {
+      const WY_KEYS = ['guild', 'dragons', 'abilities', 'eggs', 'cached', 'tucked', 'objectives', 'leftovers', 'visibleDragons'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!WY_KEYS.includes(c.key)) { errors.push('Unknown Wyrmspan category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Wyrmspan scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.guild != null || p.dragons != null)) errors.push('Wyrmspan totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === 'wingspan') {
       const WS_KEYS = ['birds', 'foodOnCards', 'eggs', 'roundGoals', 'tuckedCards', 'bonusCards', 'nectar'];
       (edits.categories || []).forEach((c) => {
@@ -59815,7 +61213,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let scores = rec.players.map((p) => num(p.score));
     const extra = {};
     if (gk === 'spoons') extra.eliminations = spoonsEliminations(rec);
-    else if (gk === 'wingspan') {
+    else if (gk === 'wyrmspan') {
+      rec.players.forEach((p) => {
+        p.score = num(p.guild) + num(p.dragons) + num(p.abilities) + num(p.eggs) + num(p.cached) + num(p.tucked) + num(p.objectives) + num(p.leftovers);
+        p.visibleDragons = num(p.visibleDragons);
+      });
+      scores = rec.players.map((p) => num(p.score));
+      extra.visibleDragons = rec.players.map((p) => num(p.visibleDragons));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar);
       rec.players.forEach((p) => {
         p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
@@ -60703,7 +62109,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', wyrmspan: 'theme-wyrmspan', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -66541,6 +67947,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
     betweentwocastles: ['Between Two Castles', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F3EAD6', '#1D4F9C', '#FFFFFF', SERIF],
     betweentwocities: ['Between Two Cities', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F6EFE0', '#2F5A38', '#F7F1E4', SERIF],
+    wyrmspan: ['Wyrmspan', '#FBF6EC', '#2A2118', '#6A5840', 'rgba(42,33,24,.18)', '#F3E6CC', '#8A5A12', '#FFF8EA', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -69271,7 +70678,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -70091,12 +71498,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -70406,7 +71813,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -70865,7 +72272,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

@@ -1,0 +1,512 @@
+/* Wyrmspan — Sunlit Crystal Grotto and Naturalist Parchment.
+   Every rule starts with body.theme-wyrmspan.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-wyrmspan. */
+body.theme-wyrmspan {
+  --wy-parchment: #F7F3EA;
+  --wy-page: #F2ECE0;
+  --wy-card: #FBF6EC;
+  --wy-ink: #2A2118;
+  --wy-muted: #6A5840;
+  --wy-sand: #C4A574;
+  --wy-gold: #C88A2E;
+  --wy-gold-deep: #A56E1C;
+  --wy-amber: #D99B38;
+  --wy-line: rgba(42, 33, 24, 0.16);
+  --wy-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --wy-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--wy-page);
+  background-image: none;
+  color: var(--wy-ink);
+  font-family: var(--wy-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-wyrmspan.theme-wyrmspan.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-wyrmspan #generic-board,
+body.theme-wyrmspan #catan-board,
+body.theme-wyrmspan #flip7-board,
+body.theme-wyrmspan #carc-board,
+body.theme-wyrmspan #nz-shell,
+body.theme-wyrmspan #rk-shell,
+body.theme-wyrmspan #sw-shell,
+body.theme-wyrmspan #ht-shell,
+body.theme-wyrmspan #oh-shell,
+body.theme-wyrmspan #qw-shell,
+body.theme-wyrmspan #sp-shell,
+body.theme-wyrmspan #bg-shell,
+body.theme-wyrmspan #ae-board,
+body.theme-wyrmspan #ae-shell,
+body.theme-wyrmspan #ttr-shell,
+body.theme-wyrmspan #tm-shell,
+body.theme-wyrmspan #eu-shell,
+body.theme-wyrmspan #ws-shell,
+body.theme-wyrmspan #hm-shell,
+body.theme-wyrmspan #ca-shell,
+body.theme-wyrmspan #az-shell,
+body.theme-wyrmspan #yz-shell,
+body.theme-wyrmspan #ld-shell,
+body.theme-wyrmspan #btc-shell,
+body.theme-wyrmspan #b2c-shell,
+body.theme-wyrmspan #dice-open-btn { display: none !important; }
+body.theme-wyrmspan #wy-shell { display: flex; }
+body.theme-wyrmspan .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-wyrmspan .app-header .app-brand { display: none; }
+body.theme-wyrmspan .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn,
+body.theme-wyrmspan .app-header .v20-hmenu-btn,
+body.theme-wyrmspan .app-header .v20-inbox-btn,
+body.theme-wyrmspan .app-header button {
+  background: #FBF6EC;
+  border: 1px solid rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn svg,
+body.theme-wyrmspan .app-header .v20-hmenu-btn svg,
+body.theme-wyrmspan .app-header button svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #btn-activity {
+  background: #FBF6EC;
+  border-color: rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan #btn-activity svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-wyrmspan.theme-wyrmspan #view-active.view.active {
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  box-sizing: border-box !important;
+}
+body.theme-wyrmspan #wy-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  margin: 0;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--tt-gt-h, 48px) + 72px);
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--wy-page);
+}
+body.theme-wyrmspan #wy-shell *,
+body.theme-wyrmspan #wy-shell *::before,
+body.theme-wyrmspan #wy-shell *::after { box-sizing: border-box; }
+
+body.theme-wyrmspan .wy-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 18px;
+  overflow: hidden;
+  background: #C9A066;
+}
+body.theme-wyrmspan .wy-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(42, 28, 12, 0.42) 0%, rgba(42, 28, 12, 0.12) 38%, rgba(242, 236, 224, 0.18) 78%, #F2ECE0 100%),
+    url("assets/wyrmspan/wyrmspan-header-a.webp"),
+    url("assets/wyrmspan/wyrmspan-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 42%, center 42%;
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-brand {
+  position: relative;
+  z-index: 1;
+  margin: 36px 0 0;
+  text-align: left;
+  font-family: var(--wy-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #FFF8EA;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.88), 0 2px 14px rgba(28, 18, 8, 0.7);
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  color: #FFF4DC;
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.9), 0 2px 10px rgba(28, 18, 8, 0.72);
+}
+
+body.theme-wyrmspan .wy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 12px 8px;
+}
+body.theme-wyrmspan .wy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+body.theme-wyrmspan .wy-pill {
+  flex: 1 1 72px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wy-line);
+  border-radius: 999px;
+  background: #F3E6CC;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wyrmspan .wy-pill.is-pick {
+  background: var(--wy-gold);
+  border-color: var(--wy-gold-deep);
+  color: #FFF8EA;
+}
+body.theme-wyrmspan .wy-card,
+body.theme-wyrmspan .wy-standings {
+  background: var(--wy-card);
+  border: 1px solid rgba(196, 165, 116, 0.55);
+  border-radius: 18px;
+  padding: 12px 12px 10px;
+  box-shadow: 0 8px 18px rgba(80, 56, 24, 0.06);
+}
+body.theme-wyrmspan .wy-pad-title {
+  margin: 0 0 4px;
+  font-family: var(--wy-serif);
+  font-size: 18px;
+}
+body.theme-wyrmspan .wy-hint {
+  margin: 0 0 8px;
+  color: var(--wy-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+body.theme-wyrmspan .wy-rows {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+body.theme-wyrmspan .wy-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 2px 0;
+  border-top: 1px solid rgba(42, 33, 24, 0.08);
+}
+body.theme-wyrmspan .wy-row:first-child { border-top: 0; }
+body.theme-wyrmspan .wy-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #FFF8EA;
+}
+body.theme-wyrmspan .wy-ico svg { width: 16px; height: 16px; }
+body.theme-wyrmspan .wy-lab {
+  font-family: var(--wy-serif);
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 0;
+}
+body.theme-wyrmspan .wy-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 33, 24, 0.22);
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wyrmspan .wy-val,
+body.theme-wyrmspan .wy-edit input {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+body.theme-wyrmspan .wy-val {
+  border-bottom: 1px dashed rgba(42, 33, 24, 0.28);
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-edit input {
+  width: 64px;
+  border: 1px solid var(--wy-line);
+  border-radius: 10px;
+  background: #FFFDF8;
+}
+body.theme-wyrmspan .wy-helper { margin-top: 8px; }
+body.theme-wyrmspan .wy-helper-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #F3E6CC;
+  color: var(--wy-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-helper-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.theme-wyrmspan .wy-helper-body[hidden] { display: none; }
+body.theme-wyrmspan .wy-helper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-helper-field input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-wyrmspan .wy-helper-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--wy-muted);
+  font-size: 13px;
+}
+body.theme-wyrmspan .wy-tie {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(200, 138, 46, 0.4);
+  border-radius: 14px;
+  background: #F8E8C8;
+}
+body.theme-wyrmspan .wy-tie[hidden] { display: none; }
+body.theme-wyrmspan .wy-tie-h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-ink);
+}
+body.theme-wyrmspan .wy-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+body.theme-wyrmspan .wy-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #E8C57A 0%, #D99B38 100%);
+  color: #2A2118;
+  font-family: var(--wy-serif);
+  font-size: 20px;
+  font-weight: 700;
+}
+body.theme-wyrmspan .wy-total strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-wyrmspan .wy-standings-h {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-wyrmspan .wy-standing {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+}
+body.theme-wyrmspan .wy-place { color: var(--wy-muted); font-weight: 700; }
+body.theme-wyrmspan .wy-who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.theme-wyrmspan .wy-pts { font-size: 18px; font-variant-numeric: tabular-nums; }
+body.theme-wyrmspan .wy-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-wyrmspan .wy-msg[hidden] { display: none; }
+
+body.theme-wyrmspan #v262-ctl {
+  --v262-surf: #FBF6EC;
+  --v262-fg: #2A2118;
+  --v262-frame: #E0D0B0;
+  --v262-acc: #C88A2E;
+  --v262-acc-ink: #FFF8EA;
+  --v262-acc-frame: #A56E1C;
+  --v262-danger: #8f241c;
+}
+body.theme-wyrmspan .bottom-nav {
+  --tt-nav-bg: #F2ECE0;
+  --tt-nav-fg: #2A2118;
+  --tt-nav-line: rgba(42, 33, 24, 0.14);
+  --tt-nav-dot: #C88A2E;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-wyrmspan .tt-dlg-card { --tt-dlg-acc: #C88A2E; --tt-dlg-acc-ink: #FFF8EA; }
+body.theme-wyrmspan {
+  --ls-surf: #FBF6EC;
+  --ls-ink: #2A2118;
+  --ls-muted: #6A5840;
+  --ls-line: rgba(42, 33, 24, 0.18);
+  --ls-field: #F3E6CC;
+  --ls-acc: #C88A2E;
+  --ls-acc-ink: #FFF8EA;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-wyrmspan #wy-shell button:focus-visible,
+body.theme-wyrmspan #wy-shell input:focus-visible {
+  outline: 2px solid var(--wy-gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(92px + var(--tt-sat, 0px));
+    padding-bottom: 8px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 22px; font-size: 26px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 18px; }
+  body.theme-wyrmspan .wy-body { gap: 8px; padding-top: 6px; }
+  body.theme-wyrmspan .wy-pills { order: 0; }
+  body.theme-wyrmspan .wy-side { order: 1; }
+  body.theme-wyrmspan .wy-main { order: 2; }
+  body.theme-wyrmspan .wy-standings { padding: 6px 10px; }
+  body.theme-wyrmspan .wy-standings-h { margin: 0 0 4px; font-size: 12px; }
+  body.theme-wyrmspan .wy-standings-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  body.theme-wyrmspan .wy-standing {
+    display: flex;
+    grid-template-columns: none;
+    gap: 4px;
+    min-height: 24px;
+    font-size: 13px;
+  }
+  body.theme-wyrmspan .wy-pts { font-size: 14px; }
+  body.theme-wyrmspan .wy-card { padding: 8px 10px 8px; }
+  body.theme-wyrmspan .wy-pad-title { display: none; }
+  body.theme-wyrmspan .wy-hint { display: none; }
+  body.theme-wyrmspan .wy-lab { font-size: 15px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan .wy-helper { margin-top: 4px; }
+  body.theme-wyrmspan .wy-total { min-height: 44px; margin-top: 6px; }
+  body.theme-wyrmspan .wy-total strong { font-size: 26px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(168px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-wyrmspan .wy-brand { font-size: 40px; margin-top: 48px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 24px; }
+  body.theme-wyrmspan .wy-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+    gap: 16px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 8px;
+    align-items: start;
+  }
+  body.theme-wyrmspan .wy-pills { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(96px + var(--tt-sat, 0px));
+    padding-bottom: 6px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 18px; font-size: 30px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 18px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan .wy-panorama { background-position: center, center 38%, center 38%; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; }
+  body.theme-wyrmspan #wy-shell { padding-bottom: calc(var(--v262-dock-h, 78px) + 56px); }
+  body.theme-wyrmspan .wy-card { margin-bottom: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-wyrmspan .wy-step { transition: none; }
+}

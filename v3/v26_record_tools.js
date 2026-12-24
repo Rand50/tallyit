@@ -43,6 +43,7 @@
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
+    wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -59,7 +60,8 @@
     yahtzee: 'yahtzee',
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
-    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
+    wyrmspan: 'wyrmspan' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -87,6 +89,7 @@
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
+  const WY = () => lib('WyrmspanLogic', './wyrmspan_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -465,7 +468,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -539,6 +542,10 @@
       if (gk === 'betweentwocastles') {
         const higher = extra.higherCastle || [];
         return (higher[b.index] || 0) - (higher[a.index] || 0);
+      }
+      if (gk === 'wyrmspan') {
+        const dragons = extra.visibleDragons || [];
+        if (a.score === extra.bestScore) return (dragons[b.index] || 0) - (dragons[a.index] || 0);
       }
       return 0;
     });
@@ -656,6 +663,24 @@
       if (extra.eliminations.length) {
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
+      }
+    } else if (gk === 'wyrmspan') {
+      extra.visibleDragons = players.map((p) => num(p.visibleDragons));
+      extra.bestScore = players.reduce((m, p) => Math.max(m, num(p.score)), 0);
+      if (players.some((p) => p.guild != null || p.dragons != null || p.eggs != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'guild', label: 'Dragon Guild', values: players.map((p) => num(p.guild)) },
+          { key: 'dragons', label: 'Dragons', values: players.map((p) => num(p.dragons)) },
+          { key: 'abilities', label: 'End-Game Abilities', values: players.map((p) => num(p.abilities)) },
+          { key: 'eggs', label: 'Eggs', values: players.map((p) => num(p.eggs)) },
+          { key: 'cached', label: 'Cached Resources', values: players.map((p) => num(p.cached)) },
+          { key: 'tucked', label: 'Tucked Cards', values: players.map((p) => num(p.tucked)) },
+          { key: 'objectives', label: 'Public Objectives', values: players.map((p) => num(p.objectives)) },
+          { key: 'leftovers', label: 'Coins & Items', values: players.map((p) => num(p.leftovers)) },
+          { key: 'visibleDragons', label: 'Visible Dragons', values: extra.visibleDragons }
+        ];
       }
     } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar) || players.some((p) => p.nectar != null);
@@ -1008,6 +1033,20 @@
         }
       }
       if (scoreEdits.length) errors.push('Spoons scores come from the elimination order; edit that instead');
+    } else if (gk === 'wyrmspan') {
+      const WY_KEYS = ['guild', 'dragons', 'abilities', 'eggs', 'cached', 'tucked', 'objectives', 'leftovers', 'visibleDragons'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!WY_KEYS.includes(c.key)) { errors.push('Unknown Wyrmspan category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Wyrmspan scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.guild != null || p.dragons != null)) errors.push('Wyrmspan totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === 'wingspan') {
       const WS_KEYS = ['birds', 'foodOnCards', 'eggs', 'roundGoals', 'tuckedCards', 'bonusCards', 'nectar'];
       (edits.categories || []).forEach((c) => {
@@ -1244,7 +1283,15 @@
     let scores = rec.players.map((p) => num(p.score));
     const extra = {};
     if (gk === 'spoons') extra.eliminations = spoonsEliminations(rec);
-    else if (gk === 'wingspan') {
+    else if (gk === 'wyrmspan') {
+      rec.players.forEach((p) => {
+        p.score = num(p.guild) + num(p.dragons) + num(p.abilities) + num(p.eggs) + num(p.cached) + num(p.tucked) + num(p.objectives) + num(p.leftovers);
+        p.visibleDragons = num(p.visibleDragons);
+      });
+      scores = rec.players.map((p) => num(p.score));
+      extra.visibleDragons = rec.players.map((p) => num(p.visibleDragons));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar);
       rec.players.forEach((p) => {
         p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
