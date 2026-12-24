@@ -273,10 +273,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="b2c-shell"|__B2C_MARKUP__/);
   assert.match(read('sw.js'), /betweentwocities|b2c-header/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v87-ios-kb-fixed-bars-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v87-ios-kb-fixed-bars-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v88-ios-kb-fill-space-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v88-ios-kb-fill-space-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v88-ios-kb-fill-space-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v88-ios-kb-fill-space-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
