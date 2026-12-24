@@ -49,6 +49,7 @@
     betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
     wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
+    viticulture: { id: 'viticulture', name: 'Viticulture', low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

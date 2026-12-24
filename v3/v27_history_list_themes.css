@@ -26,6 +26,7 @@
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
 
 /* Footer sits on --v26-bar (dark in every theme). --v27-dice / --v27-del / --v27-link
    are chosen per theme to stay at least 4.5:1 on that bar, without one shared grey.
@@ -55,3 +56,4 @@ body.theme-liars-dice .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7efe1;
 body.theme-betweentwocastles .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6efe0; --v27-link: #9bb8e8; }
 body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }
 body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; --v27-link: #C88A2E; }
+body.theme-viticulture .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a4a30; --v27-link: #7a1f2b; }

@@ -116,7 +116,9 @@
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
       'between two cities': 'betweentwocities',
-      wyrmspan: 'wyrmspan'
+      wyrmspan: 'wyrmspan',
+      viticulture: 'viticulture',
+      'viticulture essential edition': 'viticulture'
     };
     return aliases[k] || k;
   }
@@ -522,6 +524,15 @@
         defaultValue: false,
         hint: 'Adds a Districts row for Capitals District cards.',
         diff: (v) => v ? 'District card scores are counted.' : 'District card scores are left out.'
+      }
+    ],
+
+    viticulture: [
+      {
+        key: 'tuscany', label: 'Tuscany: 25 VP', type: 'boolean',
+        defaultValue: false,
+        hint: 'Essential Edition ends the year at 20 VP. Turn on for the Tuscany 25 VP goal.',
+        diff: (v) => v ? 'Tuscany goal is 25 VP.' : 'Essential Edition goal is 20 VP.'
       }
     ],
 

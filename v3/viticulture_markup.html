@@ -1,0 +1,32 @@
+<div id="vt-shell" class="vt-shell" aria-label="Viticulture score tracker">
+  <header class="vt-hero">
+    <div class="vt-panorama" aria-hidden="true"></div>
+    <h1 class="vt-brand">TallyIt</h1>
+    <p class="vt-game-name">Viticulture</p>
+    <p class="vt-edition">Essential Edition</p>
+    <div class="vt-goal-row">
+      <p class="vt-goal" id="vt-goal">Goal: 20 VP — reaching 20 finishes the year</p>
+      <span class="vt-tuscany" id="vt-tuscany">Tuscany: 25</span>
+      <span class="vt-final-year" id="vt-final-year" hidden>Final year</span>
+    </div>
+  </header>
+  <div class="vt-body">
+    <div class="vt-cards" id="vt-cards" role="list" aria-label="Players"></div>
+    <div class="vt-pad" id="vt-pad">
+      <p class="vt-pad-who" id="vt-pad-who">Rand</p>
+      <div class="vt-steps" role="group" aria-label="Victory point steps">
+        <button type="button" class="vt-step" data-delta="-1" aria-label="Subtract 1 VP">-1</button>
+        <button type="button" class="vt-step" data-delta="1" aria-label="Add 1 VP">+1</button>
+        <button type="button" class="vt-step" data-delta="2" aria-label="Add 2 VP">+2</button>
+        <button type="button" class="vt-step" data-delta="3" aria-label="Add 3 VP">+3</button>
+        <button type="button" class="vt-step" data-delta="5" aria-label="Add 5 VP">+5</button>
+      </div>
+      <p class="vt-tie-cue">Tiebreaker: Lira → Cellar → Grapes</p>
+      <div class="vt-tie" id="vt-tie" hidden>
+        <p class="vt-tie-h">Tied at the top. Enter leftover Lira, wine in the cellar, then grapes.</p>
+        <div class="vt-tie-rows" id="vt-tie-rows"></div>
+      </div>
+    </div>
+  </div>
+  <p class="vt-msg" id="vt-msg" hidden></p>
+</div>

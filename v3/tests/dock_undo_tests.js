@@ -118,6 +118,7 @@ require(path.join(ROOT, 'liars_dice_logic.js'));
 require(path.join(ROOT, 'betweentwocities_logic.js'));
 require(path.join(ROOT, 'betweentwocastles_logic.js'));
 require(path.join(ROOT, 'wyrmspan_logic.js'));
+require(path.join(ROOT, 'viticulture_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -209,6 +210,13 @@ global.WyrmspanSetup = {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 1 || list.length > 5) return { ok: false, error: 'Wyrmspan needs 1 to 5 players.' };
     return { ok: true, sides: list };
+  }
+};
+global.ViticultureSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Viticulture needs 1 to 6 players.' };
+    return { ok: true, tuscany: false, sides: list };
   }
 };
 loadScript('v21_controller.js');
@@ -631,9 +639,18 @@ t('wyrmspan: one Dragon Guild point undoes to the opening pad', () => {
   });
 });
 
+t('viticulture: one +5 VP undoes to the opening vineyard', () => {
+  roundTrip('viticulture', () => {
+    const game = g();
+    const r = global.ViticultureLogic.bumpScore(game.vt, 0, 5);
+    assert.ok(r && r.ok, r && r.error);
+    global.ViticultureEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

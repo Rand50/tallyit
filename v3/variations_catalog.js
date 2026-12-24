@@ -81,6 +81,8 @@
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
     'wyrmspan': 'wyrmspan',
+    'viticulture': 'viticulture',
+    'viticulture essential edition': 'viticulture',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -987,6 +989,22 @@
         aliases: ['Base Game', 'Standard', 'Wyrmspan'],
         differences: ['1-5 players, including solo.', 'Eight official scorepad categories.', 'Highest total wins. Tied leaders break on most visible dragons.'],
         scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: {}, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9m. VITICULTURE
+    // -----------------------------------------------------------------------
+    viticulture: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Race to 20 VP. Reaching 20 finishes the year; leftover Lira, cellar wine, then grapes break a tie.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Essential', 'Viticulture'],
+        differences: ['1-6 players.', 'Default goal is 20 VP.', 'Optional Tuscany goal is 25 VP.', 'Highest VP wins; ties break on Lira, then Cellar, then Grapes.'],
+        scoringOverrides: { targetScore: 20, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { tuscany: false }, notes: 'Highest VP wins.' }
       }
     ],
 

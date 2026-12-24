@@ -187,6 +187,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .
   object-position: center top;
   background: #d7e6ef;
 }
+#setup-screen.setup-theme-viticulture { --st-sticky-bg: #f6efe0; }
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) {
+  background-color: #f6efe0 !important;
+  background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
+  --st-sticky-bg: #f6efe0;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .app-brand-mark {
+  color: #3a2414 !important;
+}
+#game-grid .game-card[data-game="viticulture"] .game-art {
+  object-fit: cover;
+  object-position: center;
+  background: #3f778f;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) {
   background-color: #f6efe0 !important;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
@@ -396,6 +415,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
   #game-grid .game-card[data-game="wyrmspan"] .game-art { object-fit: cover; object-position: center top; background: #d7e6ef; }
+  #game-grid .game-card[data-game="viticulture"] .game-art { object-fit: cover; object-position: center; background: #3f778f; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
