@@ -52,11 +52,17 @@
   }
   html body.tt-kb-open #btc-shell,
   html body.tt-kb-open #vt-shell,
+  html body.tt-kb-open #az-shell,
+  html body.tt-kb-open #b2c-shell,
+  html body.tt-kb-open #lb-shell,
   html body.tt-kb-open.theme-euchre #view-active.view.active {
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body {
+  html body.tt-kb-open .btc-body,
+  html body.tt-kb-open .az-body,
+  html body.tt-kb-open .b2c-body,
+  html body.tt-kb-open .lb-body {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #b2c-shell,

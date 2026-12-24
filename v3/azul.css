@@ -104,7 +104,7 @@ body.theme-azul #view-active {
 body.theme-azul.theme-azul #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-azul #az-shell {
@@ -113,14 +113,26 @@ body.theme-azul #az-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
   min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background: var(--az-cream);
 }
-body.theme-azul #az-shell > * { flex: 0 0 auto; }
+body.theme-azul #az-shell > .az-hero { flex: 0 0 auto; }
+body.theme-azul .az-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+}
+body.theme-azul .az-body > * { flex: 0 0 auto; }
 body.theme-azul #az-shell *,
 body.theme-azul #az-shell *::before,
 body.theme-azul #az-shell *::after { box-sizing: border-box; }
@@ -555,7 +567,7 @@ body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terr
   body.theme-azul .az-standings { padding: 8px 28px 8px; }
   body.theme-azul .az-seat { min-height: 72px; }
   body.theme-azul .az-ledger { gap: 10px; padding-bottom: 28px; }
-  body.theme-azul #az-shell { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
+  body.theme-azul .az-body { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (min-width: 768px) {
   body.theme-azul .az-hero {

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v89-extras-menu-2026-12-24">
+<meta name="score-tracker-build" content="v90-header-scroll-overlap-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -13040,7 +13040,7 @@ body.theme-azul #view-active {
 body.theme-azul.theme-azul #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-azul #az-shell {
@@ -13049,14 +13049,26 @@ body.theme-azul #az-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
   min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background: var(--az-cream);
 }
-body.theme-azul #az-shell > * { flex: 0 0 auto; }
+body.theme-azul #az-shell > .az-hero { flex: 0 0 auto; }
+body.theme-azul .az-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+}
+body.theme-azul .az-body > * { flex: 0 0 auto; }
 body.theme-azul #az-shell *,
 body.theme-azul #az-shell *::before,
 body.theme-azul #az-shell *::after { box-sizing: border-box; }
@@ -13491,7 +13503,7 @@ body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terr
   body.theme-azul .az-standings { padding: 8px 28px 8px; }
   body.theme-azul .az-seat { min-height: 72px; }
   body.theme-azul .az-ledger { gap: 10px; padding-bottom: 28px; }
-  body.theme-azul #az-shell { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
+  body.theme-azul .az-body { padding-bottom: calc(36px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px)); }
 }
 @media (min-width: 768px) {
   body.theme-azul .az-hero {
@@ -15558,7 +15570,7 @@ body.theme-betweentwocities #view-active {
 body.theme-betweentwocities.theme-betweentwocities #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-betweentwocities #b2c-shell {
@@ -15567,14 +15579,26 @@ body.theme-betweentwocities #b2c-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
   min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background: var(--b2c-page);
 }
-body.theme-betweentwocities #b2c-shell > * { flex: 0 0 auto; }
+body.theme-betweentwocities #b2c-shell > .b2c-hero { flex: 0 0 auto; }
+body.theme-betweentwocities .b2c-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+}
+body.theme-betweentwocities .b2c-body > * { flex: 0 0 auto; }
 body.theme-betweentwocities #b2c-shell *,
 body.theme-betweentwocities #b2c-shell *::before,
 body.theme-betweentwocities #b2c-shell *::after { box-sizing: border-box; }
@@ -17170,7 +17194,7 @@ body.theme-libertalia #view-active {
 body.theme-libertalia.theme-libertalia #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-libertalia #lb-shell {
@@ -17179,17 +17203,19 @@ body.theme-libertalia #lb-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  min-height: 100svh;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
+  min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background-color: transparent;
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
   background-repeat: repeat;
   background-size: 420px auto;
 }
-body.theme-libertalia #lb-shell > * { flex: 0 0 auto; }
+body.theme-libertalia #lb-shell > .lb-hero,
+body.theme-libertalia #lb-shell > .lb-msg { flex: 0 0 auto; }
 body.theme-libertalia #lb-shell *,
 body.theme-libertalia #lb-shell *::before,
 body.theme-libertalia #lb-shell *::after { box-sizing: border-box; }
@@ -17245,10 +17271,18 @@ body.theme-libertalia .lb-game-name {
 body.theme-libertalia .lb-body {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   width: min(560px, calc(100% - 20px));
   margin: -8px auto 0;
-  padding: 8px 0 4px;
+  padding: 8px 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
+body.theme-libertalia .lb-body > * { flex: 0 0 auto; }
 body.theme-libertalia .lb-chart {
   position: absolute;
   right: -8px;
@@ -17513,7 +17547,7 @@ body.theme-libertalia #gf-hist-players { display: none; }
     width: min(1120px, calc(100% - 48px));
     margin-top: 8px;
     padding-top: 16px;
-    padding-bottom: 12px;
+    padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
   }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
@@ -25784,11 +25818,17 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   }
   html body.tt-kb-open #btc-shell,
   html body.tt-kb-open #vt-shell,
+  html body.tt-kb-open #az-shell,
+  html body.tt-kb-open #b2c-shell,
+  html body.tt-kb-open #lb-shell,
   html body.tt-kb-open.theme-euchre #view-active.view.active {
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body {
+  html body.tt-kb-open .btc-body,
+  html body.tt-kb-open .az-body,
+  html body.tt-kb-open .b2c-body,
+  html body.tt-kb-open .lb-body {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #b2c-shell,
@@ -26029,7 +26069,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 </style>
 </head>
 <body>
-<!-- Build: v89-extras-menu-2026-12-24 -->
+<!-- Build: v90-header-scroll-overlap-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26153,7 +26193,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v89-extras-menu-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v90-header-scroll-overlap-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -28120,6 +28160,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
     <div class="az-panorama" aria-hidden="true"></div>
     <h1 class="az-brand">TallyIt</h1>
   </header>
+  <div class="az-body">
   <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
   <div class="az-tabs" id="az-tabs" role="tablist" aria-label="Players"></div>
   <div class="az-ledger">
@@ -28186,6 +28227,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
     </div>
   </div>
   <p class="az-msg" id="az-msg" hidden></p>
+  </div>
 </div>
 
     <!-- Yahtzee Bright Pop Family Tabletop: only visible with body.theme-yahtzee -->
@@ -28372,6 +28414,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
     <div class="b2c-panorama" aria-hidden="true"></div>
     <h1 class="b2c-brand">TallyIt</h1>
   </header>
+  <div class="b2c-body">
   <div class="b2c-score-strip" id="b2c-score-strip" aria-label="Lower city scores"></div>
   <div class="b2c-city-tabs" id="b2c-city-tabs" role="tablist" aria-label="Cities"></div>
   <div class="b2c-board">
@@ -28389,6 +28432,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
     </section>
   </div>
   <p class="b2c-msg" id="b2c-msg" hidden></p>
+  </div>
 </div>
     <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
 <div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">

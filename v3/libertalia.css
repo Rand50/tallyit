@@ -102,7 +102,7 @@ body.theme-libertalia #view-active {
 body.theme-libertalia.theme-libertalia #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-libertalia #lb-shell {
@@ -111,17 +111,19 @@ body.theme-libertalia #lb-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  min-height: 100svh;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
+  min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background-color: transparent;
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
   background-repeat: repeat;
   background-size: 420px auto;
 }
-body.theme-libertalia #lb-shell > * { flex: 0 0 auto; }
+body.theme-libertalia #lb-shell > .lb-hero,
+body.theme-libertalia #lb-shell > .lb-msg { flex: 0 0 auto; }
 body.theme-libertalia #lb-shell *,
 body.theme-libertalia #lb-shell *::before,
 body.theme-libertalia #lb-shell *::after { box-sizing: border-box; }
@@ -177,10 +179,18 @@ body.theme-libertalia .lb-game-name {
 body.theme-libertalia .lb-body {
   position: relative;
   z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
   width: min(560px, calc(100% - 20px));
   margin: -8px auto 0;
-  padding: 8px 0 4px;
+  padding: 8px 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
+body.theme-libertalia .lb-body > * { flex: 0 0 auto; }
 body.theme-libertalia .lb-chart {
   position: absolute;
   right: -8px;
@@ -445,7 +455,7 @@ body.theme-libertalia #gf-hist-players { display: none; }
     width: min(1120px, calc(100% - 48px));
     margin-top: 8px;
     padding-top: 16px;
-    padding-bottom: 12px;
+    padding-bottom: calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
   }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }

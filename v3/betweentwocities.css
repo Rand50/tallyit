@@ -95,7 +95,7 @@ body.theme-betweentwocities #view-active {
 body.theme-betweentwocities.theme-betweentwocities #view-active.view.active {
   max-height: var(--tt-gt-view-max, none) !important;
   overflow-x: hidden !important;
-  overflow-y: auto !important;
+  overflow-y: hidden !important;
   box-sizing: border-box !important;
 }
 body.theme-betweentwocities #b2c-shell {
@@ -104,14 +104,26 @@ body.theme-betweentwocities #b2c-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
   min-height: 0;
   margin: 0;
-  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  padding: 0 0 8px;
   box-sizing: border-box;
-  overflow: visible;
+  overflow: hidden;
   background: var(--b2c-page);
 }
-body.theme-betweentwocities #b2c-shell > * { flex: 0 0 auto; }
+body.theme-betweentwocities #b2c-shell > .b2c-hero { flex: 0 0 auto; }
+body.theme-betweentwocities .b2c-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 0 calc(12px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+}
+body.theme-betweentwocities .b2c-body > * { flex: 0 0 auto; }
 body.theme-betweentwocities #b2c-shell *,
 body.theme-betweentwocities #b2c-shell *::before,
 body.theme-betweentwocities #b2c-shell *::after { box-sizing: border-box; }
