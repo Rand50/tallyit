@@ -15,9 +15,9 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v87-ios-kb-fixed-bars-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v87-ios-kb-fixed-bars-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'/m);
+t('cache version is v88-ios-kb-fill-space-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v88-ios-kb-fill-space-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v88-ios-kb-fill-space-2026-12-24'/m);
 });
 
 t('game timer writes label, icon, hidden, and aria only when the value changed', () => {
