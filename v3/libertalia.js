@@ -38,23 +38,13 @@
   }
 
   function renderVoyages(s) {
-    var box = $('lb-voyage-tabs'); if (!box) return;
-    box.textContent = '';
     var pick = selectedVoyage(s);
-    for (var v = 0; v < 3; v++) {
-      (function (voyage) {
-        var btn = doc.createElement('button');
-        btn.type = 'button';
-        btn.className = 'lb-voyage' + (pick === voyage ? ' is-pick' : '');
-        btn.setAttribute('role', 'tab');
-        btn.setAttribute('aria-selected', pick === voyage ? 'true' : 'false');
-        btn.textContent = 'Voyage ' + (voyage + 1);
-        btn.addEventListener('click', function () {
-          var A = api(); var cur = state(); if (!A || !cur) return;
-          apply(A.selectVoyage(cur, voyage));
-        });
-        box.appendChild(btn);
-      })(v);
+    var cols = doc.querySelectorAll('#lb-ledger .lb-col');
+    for (var i = 0; i < cols.length; i++) {
+      var btn = cols[i];
+      var voyage = Number(btn.getAttribute('data-voyage'));
+      btn.classList.toggle('is-pick', pick === voyage);
+      btn.setAttribute('aria-selected', pick === voyage ? 'true' : 'false');
     }
   }
 
@@ -166,6 +156,13 @@
       input.addEventListener('change', function () {
         var A = api(); var s = state(); if (!A || !s) return;
         apply(A.setScore(s, selectedPlayer(s), selectedVoyage(s), input.value));
+      });
+    }
+    var cols = doc.querySelectorAll('#lb-ledger .lb-col');
+    for (var i = 0; i < cols.length; i++) {
+      cols[i].addEventListener('click', function (ev) {
+        var A = api(); var cur = state(); if (!A || !cur) return;
+        apply(A.selectVoyage(cur, Number(ev.currentTarget.getAttribute('data-voyage'))));
       });
     }
   }

@@ -189,6 +189,10 @@ t('markup, safe-area, original header, and cache stay scoped to Libertalia', () 
   assert.match(ui, /LibertaliaEngineSync/);
   assert.match(markup, /id="lb-shell"/);
   assert.match(markup, /Tiebreaker: Reputation/);
+  assert.ok(!/id="lb-voyage-tabs"/.test(markup), 'voyage pills are replaced by clickable column headers');
+  assert.match(markup, /class="lb-col"/);
+  assert.match(read('v3/engine.js'), /setupImg: 'assets\/libertalia\/libertalia-header-a\.webp'/);
+  assert.match(read('v3/engine.js'), /art: 'assets\/libertalia\/libertalia-header-a\.webp'/);
   assert.ok(!/id="lb-undo"/.test(markup) && !/id="lb-save"/.test(markup), 'scoring uses the shared dock, not a second Undo / Save Game bar');
   assert.ok(css.indexOf('body.theme-libertalia') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));

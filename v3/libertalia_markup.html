@@ -13,15 +13,14 @@
         <path d="M60 14l6 28-6-6-6 6z"/>
       </svg>
     </div>
-    <div class="lb-voyages" id="lb-voyage-tabs" role="tablist" aria-label="Voyages"></div>
     <div class="lb-ledger-wrap">
       <table class="lb-ledger" id="lb-ledger">
         <thead>
           <tr>
             <th scope="col">Player</th>
-            <th scope="col">Voyage 1</th>
-            <th scope="col">Voyage 2</th>
-            <th scope="col">Voyage 3</th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="0" role="tab">Voyage 1</button></th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="1" role="tab">Voyage 2</button></th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="2" role="tab">Voyage 3</button></th>
             <th scope="col">Total</th>
           </tr>
         </thead>
@@ -38,12 +37,13 @@
         <input id="lb-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct doubloon entry">
       </label>
     </div>
+    <p class="lb-tie-cue" id="lb-tie-cue">
+      <span class="lb-tie-rule" aria-hidden="true"></span>
+      Tiebreaker: Reputation
+      <svg class="lb-tie-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M7 7l10 10M17 7L7 17"/></svg>
+      <span class="lb-tie-rule" aria-hidden="true"></span>
+    </p>
     <div class="lb-tie" id="lb-tie" hidden>
-      <p class="lb-tie-cue" id="lb-tie-cue">
-        <span class="lb-tie-rule" aria-hidden="true"></span>
-        Tiebreaker: Reputation
-        <span class="lb-tie-rule" aria-hidden="true"></span>
-      </p>
       <div class="lb-tie-rows" id="lb-tie-rows"></div>
     </div>
   </div>

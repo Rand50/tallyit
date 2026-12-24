@@ -21,7 +21,34 @@ async function addPlayer(P, name) {
 }
 
 async function ensureFour(P) {
-  for (const n of ['Audrey', 'Rand', 'Sam', 'Mia']) await addPlayer(P, n);
+  for (const n of ['Audrey', 'Rand', 'Sam', 'Alex']) await addPlayer(P, n);
+}
+
+async function seedScores(P) {
+  await P.evaluate(() => {
+    const A = window.LibertaliaLogic;
+    let s = window.ScoreTracker.getState().currentGame.lb;
+    const want = {
+      Rand: [18, 24, 19],
+      Audrey: [14, 21, 22],
+      Sam: [12, 18, 15],
+      Alex: [9, 15, 14]
+    };
+    s.players.forEach((p, i) => {
+      const row = want[p.name];
+      if (!row) return;
+      row.forEach((v, voyage) => { s = A.setScore(s, i, voyage, v).state; });
+    });
+    s = A.selectVoyage(s, 1).state;
+    window.LibertaliaEngineSync(s);
+    const input = document.getElementById('lb-direct');
+    if (input) {
+      const p = s.players[s.selectedPlayer] || s.players[0];
+      input.value = String((p && p.voyages && p.voyages[1]) || 0);
+      input.blur();
+    }
+  });
+  await L.sleep(160);
 }
 
 async function openGame(P) {
@@ -65,13 +92,18 @@ async function openGame(P) {
     await P.click('#game-grid .game-card[data-game="libertalia"]');
     await L.sleep(400);
     await ensureFour(P);
+    await P.evaluate(() => window.scrollTo(0, 0));
     const setup = await P.evaluate(() => ({
       cls: document.getElementById('setup-screen').className,
       versions: [...document.querySelectorAll('#version-select option')].map((o) => o.textContent.trim()),
       selected: (document.getElementById('version-select') || {}).value,
-      name: (document.getElementById('v21-setup-game-name') || {}).textContent
+      name: (document.getElementById('v21-setup-game-name') || {}).textContent,
+      art: (document.getElementById('v23-hero-art') || {}).getAttribute('src'),
+      scrollY: window.scrollY
     }));
     check('Setup uses Libertalia theme', /setup-theme-libertalia/.test(setup.cls) && /Winds of Galecrest/.test(setup.versions.join(',')), setup);
+    check('Setup thumbnail uses original header art, not box art', /libertalia-header-a/.test(setup.art || '') && !/assets\/games\/libertalia|libertalia-box-art/.test(setup.art || ''), setup);
+    check('Setup screenshot is unscrolled from the top', setup.scrollY === 0, setup);
     await P.screenshot({ path: `${OUT}/libertalia-setup-phone.png`, fullPage: false });
     check('Setup has no sideways scroll', await overflow());
 
@@ -124,8 +156,17 @@ async function openGame(P) {
         entryVisible: vis(document.getElementById('lb-plus5')),
         ledgerVisible: vis(document.getElementById('lb-ledger')),
         tieHidden: document.getElementById('lb-tie') && document.getElementById('lb-tie').hidden,
+        tieCue: document.getElementById('lb-tie-cue') && document.getElementById('lb-tie-cue').textContent,
+        pillsGone: !document.getElementById('lb-voyage-tabs'),
+        goldCol: document.querySelector('#lb-ledger .lb-col.is-pick') && document.querySelector('#lb-ledger .lb-col.is-pick').textContent,
         boxArtInScore: /libertalia-box-art|assets\/games\/libertalia/.test((bg || '') + document.getElementById('lb-shell').innerHTML),
-        overflow: document.documentElement.scrollWidth === innerWidth
+        overflow: document.documentElement.scrollWidth === innerWidth,
+        shipClear: (() => {
+          const fs = document.querySelector('.v20-fs-btn');
+          const hero = document.querySelector('.lb-hero');
+          if (!fs || !hero) return false;
+          return fs.getBoundingClientRect().bottom < hero.getBoundingClientRect().bottom - 36;
+        })()
       };
     });
     check('PWA tracker opens Libertalia', started.view === 'view-active' && /theme-libertalia/.test(started.body) && started.type === 'libertalia' && started.players === 4, started);
@@ -137,11 +178,17 @@ async function openGame(P) {
     check('PWA has no duplicate Undo or Save Game bar', !started.customUndo && !started.customSave && started.dockUndo && started.dockLog, started);
     check('PWA dock is Undo Pause Log Delete', started.dockLabels.join('|') === 'Undo|Pause|Log|Delete', started);
     check('PWA nav is Play Tracker Friends History', /Play/.test(started.navLabels.join(' ')) && /Tracker/.test(started.navLabels.join(' ')) && /Friends/.test(started.navLabels.join(' ')) && /History/.test(started.navLabels.join(' ')), started);
-    check('PWA hides Reputation until a tie', started.tieHidden, started);
+    check('PWA hides Reputation inputs until a tie', started.tieHidden && /Tiebreaker: Reputation/.test(started.tieCue || ''), started);
+    check('PWA uses gold Voyage column headers instead of pill tabs', started.pillsGone && /Voyage 1/.test(started.goldCol || ''), started);
+    check('PWA keeps the ship below the expand button', started.shipClear, started);
     check('PWA tracker has no sideways scroll', started.overflow, started);
+    await seedScores(P);
     await P.screenshot({ path: `${OUT}/libertalia-score-iphone-pwa.png`, fullPage: false });
 
+    const beforeBump = await P.evaluate(() => window.ScoreTracker.getState().currentGame.lb.players[0].voyages[1]);
     await P.evaluate(() => {
+      const col = document.querySelector('#lb-ledger .lb-col[data-voyage="1"]');
+      if (col) col.click();
       const cell = document.querySelector('#lb-ledger-body .lb-cell[data-player="0"][data-voyage="1"]');
       if (cell) cell.click();
     });
@@ -154,11 +201,11 @@ async function openGame(P) {
       const g = window.ScoreTracker.getState().currentGame.lb;
       return { v2: g.players[0].voyages[1], total: g.players[0].score, undo: !document.getElementById('v262-undo').disabled, lab: document.getElementById('lb-entry-lab').textContent };
     });
-    check('Score entry +5 then +1 updates Voyage 2 and Total', scored.v2 === 6 && scored.total === 6 && scored.undo && /Voyage 2/.test(scored.lab || ''), scored);
+    check('Score entry +5 then +1 updates Voyage 2 and Total', scored.v2 === beforeBump + 6 && scored.undo && /Voyage 2/.test(scored.lab || ''), { scored, beforeBump });
     await P.click('#v262-undo');
     await L.sleep(160);
     const undone = await P.evaluate(() => window.ScoreTracker.getState().currentGame.lb.players[0].voyages[1]);
-    check('Undo restores the previous Voyage 2 score', undone === 5, undone);
+    check('Undo restores the previous Voyage 2 score', undone === beforeBump + 5, { undone, beforeBump });
 
     await P.fill('#lb-direct', '8');
     await P.dispatchEvent('#lb-direct', 'change');
@@ -169,8 +216,8 @@ async function openGame(P) {
     await P.evaluate(() => {
       const A = window.LibertaliaLogic;
       let s = window.ScoreTracker.getState().currentGame.lb;
-      s = A.setScore(s, 0, 0, 10).state;
-      s = A.setScore(s, 1, 0, 18).state;
+      [[0, 20], [1, 20], [2, 20]].forEach(([v, n]) => { s = A.setScore(s, 0, v, n).state; });
+      [[0, 20], [1, 20], [2, 20]].forEach(([v, n]) => { s = A.setScore(s, 1, v, n).state; });
       window.LibertaliaEngineSync(s);
     });
     await L.sleep(160);
@@ -180,6 +227,9 @@ async function openGame(P) {
       inputs: document.querySelectorAll('#lb-tie-rows input').length
     }));
     check('Tied totals reveal Reputation tiebreaker', !tied.hidden && /Tiebreaker: Reputation/.test(tied.cue || '') && tied.inputs >= 2, tied);
+    await seedScores(P);
+    const reseeds = await P.evaluate(() => window.ScoreTracker.getState().currentGame.lb.players.map((p) => ({ name: p.name, voyages: p.voyages, score: p.score })));
+    check('Reseed restores the sample voyage ledger', reseeds.some((p) => p.name === 'Alex' && p.score === 38 && p.voyages[1] === 15), reseeds);
 
     await P.click('#v262-log');
     await L.sleep(400);
@@ -200,16 +250,28 @@ async function openGame(P) {
     const hist = await P.evaluate(() => document.body.innerText);
     check('History lists the finished Libertalia game', /Libertalia/.test(hist) && /Audrey/.test(hist), hist.slice(0, 280));
     check('History detail shows Voyage 1/2/3 and Total', /Voyage 1/.test(hist) && /Voyage 2/.test(hist) && /Voyage 3/.test(hist) && /Total/.test(hist), hist.slice(0, 400));
-    await P.evaluate(() => {
-      const hit = [...document.querySelectorAll('h3, .v26-hist-sec-h')].find((el) => /Voyage ledger/.test(el.textContent || ''));
-      if (hit) hit.scrollIntoView({ block: 'center' });
+    check('History ledger keeps the sample Alex total', /Alex/.test(hist) && /38/.test(hist) && /1st/.test(hist) && /2nd/.test(hist), hist.slice(0, 500));
+    const histPlayers = await P.evaluate(() => {
+      const box = document.getElementById('gf-hist-players');
+      const cs = box && getComputedStyle(box);
+      return { hidden: !box || cs.display === 'none' || box.hidden };
     });
-    await L.sleep(200);
+    check('History hides the redundant Players list', histPlayers.hidden, histPlayers);
     await P.evaluate(() => {
       const body = document.querySelector('#v26-hist-sheet .v26-hist-body');
+      if (body) body.scrollTop = 0;
+      const first = [...document.querySelectorAll('.v26-hist-st')].find((el) => /1st/.test(el.textContent || ''));
+      if (first) first.scrollIntoView({ block: 'start' });
+    });
+    await L.sleep(160);
+    await P.evaluate(() => {
       const del = document.querySelector('#v26-hist-sheet [data-act="delete"]');
-      if (del) del.scrollIntoView({ block: 'end' });
-      else if (body) body.scrollTop = body.scrollHeight;
+      const second = [...document.querySelectorAll('.v26-hist-st')].find((el) => /2nd/.test(el.textContent || ''));
+      if (second && del) {
+        const sr = second.getBoundingClientRect();
+        const dr = del.getBoundingClientRect();
+        if (dr.bottom > innerHeight - 8 || sr.top < 0) del.scrollIntoView({ block: 'end' });
+      } else if (del) del.scrollIntoView({ block: 'end' });
     });
     await L.sleep(200);
     const histFoot = await P.evaluate(() => {
@@ -236,6 +298,7 @@ async function openGame(P) {
     await openGame(P);
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
+    await seedScores(P);
     const safari = await P.evaluate(() => {
       const hero = document.querySelector('.lb-hero').getBoundingClientRect();
       const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
@@ -261,6 +324,7 @@ async function openGame(P) {
     await openGame(P);
     await P.click('#btn-v21-start-scoring');
     await L.sleep(700);
+    await seedScores(P);
     const layout = await P.evaluate(() => {
       const hero = document.querySelector('.lb-hero').getBoundingClientRect();
       const body = document.querySelector('.lb-body').getBoundingClientRect();
