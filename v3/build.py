@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v86-ios-keyboard-stability-2026-12-24'
+BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1633,5 +1633,20 @@ if 'id="v58-share-recap-css"' not in html:
 assert html.count('id="v58-share-recap"') == 1 and html.count('id="v58-share-recap-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v58 share recap ok', len(html))
+# ---- v87 iOS keyboard: hide fixed bottom chrome while a field is focused ----
+_kb_css = (V/'ios_keyboard.css').read_text()
+_kb_js = (V/'ios_keyboard.js').read_text(); assert 'global.TallyItIosKeyboard' in _kb_js
+for _n, _t in [('css', _kb_css), ('js', _kb_js)]:
+    assert not _emoji.search(_t), 'emoji in ios keyboard ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _kb_css, flags=re.S)): raise SystemExit('ios_keyboard.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="ios-keyboard-css"' not in html:
+    html = html.replace('</head>', '<style id="ios-keyboard-css">\n' + _kb_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="ios-keyboard">\n' + _kb_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="ios-keyboard"') == 1 and html.count('id="ios-keyboard-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('ios keyboard ok', len(html))
+
 
 

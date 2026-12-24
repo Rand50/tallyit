@@ -449,7 +449,7 @@
     padding-right: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
-    min-height: calc(100dvh - 132px) !important;
+    min-height: calc(100svh - 132px) !important;
   }
 
   #setup-screen.setup-theme-7wonders::before {
@@ -1107,7 +1107,7 @@
 #setup-screen.setup-theme-azul {
   --st-bg: #faf2e1;
   --st-bg-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #faf2e1;
   background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
   --st-card: #fff8ea;
@@ -1135,7 +1135,7 @@
 #setup-screen.setup-theme-liarsdice {
   --st-bg: #efe4d0;
   --st-bg-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f7efe1;
   background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
   --st-card: #f7efe1;
@@ -1163,7 +1163,7 @@
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
   background-color: #f8f3e6;
   background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
   --st-card: #fffaf0;
@@ -1205,7 +1205,7 @@
 #setup-screen.setup-theme-wyrmspan {
   --st-bg: #F2ECE0;
   --st-bg-image: linear-gradient(180deg, rgba(42, 28, 12, 0.18), rgba(247, 243, 234, 0.72)), url("assets/wyrmspan/wyrmspan-header-a.webp");
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #F7F3EA;
   background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%);
   --st-card: #FBF6EC;
@@ -1234,7 +1234,7 @@
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -1263,7 +1263,7 @@
 #setup-screen.setup-theme-yahtzee {
   --st-bg: #fff6e8;
   --st-bg-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #fff6e8;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
   --st-card: #fffdf8;
@@ -1292,7 +1292,7 @@
 #setup-screen.setup-theme-viticulture {
   --st-bg: #f3e6cc;
   --st-bg-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -1364,7 +1364,7 @@
 #setup-screen.setup-theme-betweentwocities {
   --st-bg: #f6efe0;
   --st-bg-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -1393,7 +1393,7 @@
 #setup-screen.setup-theme-libertalia {
   --st-bg: #e8d3a4;
   --st-bg-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f3e4bf;
   background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
   --st-card: #f6e7c4;

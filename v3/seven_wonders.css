@@ -1168,7 +1168,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   body.theme-seven-wonders #view-active #sw-shell {
     max-width: none !important;
     width: 100% !important;
-    min-height: var(--tt-gt-view-max, calc(100dvh - 168px));
+    min-height: var(--tt-gt-view-max, calc(100svh - 168px));
     display: flex;
     flex-direction: column;
   }

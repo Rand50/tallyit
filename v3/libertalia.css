@@ -19,7 +19,7 @@ body.theme-libertalia {
   background-size: 420px auto;
   color: var(--lb-ink);
   font-family: var(--lb-sans);
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
 }
 body.theme-libertalia.theme-libertalia.v262-ctl-body.v262-ctl-body {
@@ -111,7 +111,7 @@ body.theme-libertalia #lb-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   margin: 0;
   padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
   box-sizing: border-box;

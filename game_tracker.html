@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v86-ios-keyboard-stability-2026-12-24">
+<meta name="score-tracker-build" content="v87-ios-kb-fixed-bars-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -42,7 +42,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
 
 /* ---------- Login (neutral navy) ---------- */
-#login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
+#login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 20%, rgba(34,211,238,0.14), transparent 60%), linear-gradient(180deg, #0f172a 0%, var(--bg) 60%, #070c16 100%); }
 #login-view:not([hidden]):not(.auth-hidden) { display: flex; }
 #login-view[hidden], #login-view.auth-hidden, #app-shell[hidden], #app-shell.auth-hidden, .auth-hidden { display: none !important; }
@@ -6846,7 +6846,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   body.theme-seven-wonders #view-active #sw-shell {
     max-width: none !important;
     width: 100% !important;
-    min-height: var(--tt-gt-view-max, calc(100dvh - 168px));
+    min-height: var(--tt-gt-view-max, calc(100svh - 168px));
     display: flex;
     flex-direction: column;
   }
@@ -9589,7 +9589,7 @@ body.theme-backgammon .bg-board {
   margin: 0 auto;
   aspect-ratio: 720 / 1180;
   height: auto;
-  max-height: calc(100dvh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 72px);
+  max-height: calc(100svh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 72px);
   min-height: 0;
   padding: clamp(64px, 16vw, 108px) clamp(22px, 6.4vw, 48px) clamp(16px, 3.6vw, 26px);
   overflow: hidden;
@@ -10019,7 +10019,7 @@ body.theme-tickettoride #ttr-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
   box-sizing: border-box;
@@ -10583,7 +10583,7 @@ body.theme-terraformingmars #tm-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 8px);
   box-sizing: border-box;
@@ -11537,7 +11537,7 @@ body.theme-wingspan #ws-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: calc(8px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 12px);
   box-sizing: border-box;
@@ -14978,7 +14978,7 @@ body.theme-betweentwocastles .btc-body {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 6px 12px 8px;
+  padding: 6px 12px calc(12px + var(--tt-gt-pad, 60px));
 }
 body.theme-betweentwocastles .btc-main {
   display: flex;
@@ -15135,9 +15135,9 @@ body.theme-betweentwocastles .btc-val {
 }
 body.theme-betweentwocastles .btc-entry {
   display: grid;
-  grid-template-columns: 52px 52px 52px minmax(0, 1fr);
+  grid-template-columns: 52px minmax(72px, 1fr) 52px 52px;
   gap: 8px;
-  margin-top: 8px;
+  margin: 4px 0 6px;
 }
 body.theme-betweentwocastles .btc-step {
   min-height: 44px;
@@ -17109,7 +17109,7 @@ body.theme-libertalia {
   background-size: 420px auto;
   color: var(--lb-ink);
   font-family: var(--lb-sans);
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
 }
 body.theme-libertalia.theme-libertalia.v262-ctl-body.v262-ctl-body {
@@ -17201,7 +17201,7 @@ body.theme-libertalia #lb-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   margin: 0;
   padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
   box-sizing: border-box;
@@ -20759,7 +20759,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
     padding-right: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
-    min-height: calc(100dvh - 132px) !important;
+    min-height: calc(100svh - 132px) !important;
   }
 
   #setup-screen.setup-theme-7wonders::before {
@@ -21417,7 +21417,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-azul {
   --st-bg: #faf2e1;
   --st-bg-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #faf2e1;
   background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
   --st-card: #fff8ea;
@@ -21445,7 +21445,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-liarsdice {
   --st-bg: #efe4d0;
   --st-bg-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f7efe1;
   background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
   --st-card: #f7efe1;
@@ -21473,7 +21473,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
   background-color: #f8f3e6;
   background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
   --st-card: #fffaf0;
@@ -21515,7 +21515,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-wyrmspan {
   --st-bg: #F2ECE0;
   --st-bg-image: linear-gradient(180deg, rgba(42, 28, 12, 0.18), rgba(247, 243, 234, 0.72)), url("assets/wyrmspan/wyrmspan-header-a.webp");
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #F7F3EA;
   background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%);
   --st-card: #FBF6EC;
@@ -21544,7 +21544,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21573,7 +21573,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-yahtzee {
   --st-bg: #fff6e8;
   --st-bg-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #fff6e8;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
   --st-card: #fffdf8;
@@ -21602,7 +21602,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-viticulture {
   --st-bg: #f3e6cc;
   --st-bg-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21674,7 +21674,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocities {
   --st-bg: #f6efe0;
   --st-bg-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21703,7 +21703,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-libertalia {
   --st-bg: #e8d3a4;
   --st-bg-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f3e4bf;
   background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
   --st-card: #f6e7c4;
@@ -23476,7 +23476,7 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
     background-image: none !important;
   }
   body:has(#view-new.view.active #setup-screen.setup-theme-euchre) #view-new {
-    min-height: calc(100dvh - 210px);
+    min-height: calc(100svh - 210px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -23936,7 +23936,7 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 #v30-edit[hidden] { display: none !important; }
 :is(#v21-end-game-modal, #v30-edit).v30-ls { background: rgba(6, 7, 10, 0.8); }
 .v30-ls .v21-modal-sheet { background: var(--ls-mat), var(--ls-surf); background-color: var(--ls-surf); border: 1px solid var(--ls-line); color: var(--ls-ink);
-  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100svh - 24px); overflow-y: auto; }
 .v30-ls .v21-modal-handle { background: var(--ls-line); }
 .v30-ls .v21-modal-head { margin-bottom: 14px; }
 .v30-ls .v21-modal-title { font: 700 18px/1.2 var(--ls-head-font); color: var(--ls-ink); }
@@ -25751,9 +25751,46 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 
 </style>
+<style id="ios-keyboard-css">
+/* iPhone / touch keyboard: take fixed bottom chrome out of the compositing
+   layer while a field is focused. Desktop (fine pointer, wide viewport) keeps
+   the dock, Ready bar, timer, and action tray. */
+@media (max-width: 900px), (pointer: coarse) {
+  html body.tt-kb-open .bottom-nav,
+  html body.tt-kb-open .bottom-nav * {
+    display: none !important;
+  }
+  html body.tt-kb-open #v262-ctl,
+  html body.tt-kb-open .tt-gt,
+  html body.tt-kb-open .tt-fb-chip {
+    display: none !important;
+  }
+  html body.tt-kb-open #v21-setup-spacer {
+    display: none !important;
+    height: 0 !important;
+  }
+  html body.tt-kb-open #v21-sticky-cta {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: min(100%, var(--tt-col, 560px)) !important;
+    max-width: var(--tt-col, 560px) !important;
+    margin: 12px auto 20px !important;
+  }
+  html body.tt-kb-open,
+  html body.tt-kb-open #login-view,
+  html body.tt-kb-open #setup-screen,
+  html body.tt-kb-open #view-active {
+    min-height: 100svh;
+  }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v86-ios-keyboard-stability-2026-12-24 -->
+<!-- Build: v87-ios-kb-fixed-bars-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -25877,7 +25914,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v86-ios-keyboard-stability-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v87-ios-kb-fixed-bars-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -28057,12 +28094,12 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <div class="btc-rows" id="btc-rows"></div>
         <div class="btc-entry" id="btc-entry">
           <button type="button" class="btc-step" id="btc-minus" aria-label="Subtract 1">-1</button>
-          <button type="button" class="btc-step" id="btc-plus" aria-label="Add 1">+1</button>
-          <button type="button" class="btc-step" id="btc-plus5" aria-label="Add 5">+5</button>
           <label class="btc-direct">
             <span class="btc-direct-lab" id="btc-direct-lab">Food</span>
             <input id="btc-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct score entry">
           </label>
+          <button type="button" class="btc-step" id="btc-plus" aria-label="Add 1">+1</button>
+          <button type="button" class="btc-step" id="btc-plus5" aria-label="Add 5">+5</button>
         </div>
         <div class="btc-total">
           <span>Castle Total</span>
@@ -45983,12 +46020,32 @@ window.SocialUI = (function () {
     paintStandings(s, A);
   }
 
+  function parkEntry() {
+    var entry = $('btc-entry');
+    var card = $('btc-card');
+    if (!entry || !card) return;
+    var total = card.querySelector('.btc-total');
+    if (total) card.insertBefore(entry, total);
+    else card.appendChild(entry);
+  }
+
+  function placeEntry() {
+    var host = $('btc-rows');
+    var entry = $('btc-entry');
+    if (!host || !entry) return;
+    var row = host.querySelector('.btc-row.is-pick');
+    if (row && row.parentNode === host) row.after(entry);
+    else host.appendChild(entry);
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
     if (typingDirect() && host.querySelector('.btc-row')) {
       paintRowValues(s, A);
+      placeEntry();
       return;
     }
+    parkEntry();
     host.textContent = '';
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
@@ -46010,6 +46067,7 @@ window.SocialUI = (function () {
       });
       host.appendChild(btn);
     });
+    placeEntry();
   }
 
   function renderStandings(s, A, force) {
@@ -77878,6 +77936,69 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     renderCard, openSheet, closeSheet, decorateDetail, CARD_W, CARD_H
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="ios-keyboard">
+/* TallyIt iOS keyboard chrome (window.TallyItIosKeyboard).
+   While a text, search, or number field is focused, body.tt-kb-open is set so
+   mobile CSS can hide position:fixed bottom bars that iOS Safari lifts into
+   the middle of the screen. A 120ms blur debounce keeps the class on when
+   focus moves from one field to the next. */
+(function (global) {
+  'use strict';
+
+  var BLUR_MS = 120;
+  var SKIP_TYPES = {
+    checkbox: 1, radio: 1, button: 1, submit: 1, reset: 1,
+    file: 1, hidden: 1, range: 1, color: 1, image: 1
+  };
+
+  function isKeyboardField(el) {
+    if (!el || !el.tagName) return false;
+    var tag = String(el.tagName).toUpperCase();
+    if (tag === 'TEXTAREA' || el.isContentEditable) return true;
+    if (tag !== 'INPUT') return false;
+    var type = String(el.type || 'text').toLowerCase();
+    return !SKIP_TYPES[type];
+  }
+
+  function attach(doc) {
+    if (!doc || !doc.body || doc.__ttKbBound) return;
+    doc.__ttKbBound = true;
+    var timer = null;
+
+    function setOpen(on) {
+      if (!doc.body || !doc.body.classList) return;
+      if (on) doc.body.classList.add('tt-kb-open');
+      else doc.body.classList.remove('tt-kb-open');
+    }
+
+    function open() {
+      if (timer) { clearTimeout(timer); timer = null; }
+      setOpen(true);
+    }
+
+    function scheduleClose() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = null;
+        if (!isKeyboardField(doc.activeElement)) setOpen(false);
+      }, BLUR_MS);
+    }
+
+    doc.addEventListener('focusin', function (e) {
+      if (isKeyboardField(e && e.target) || isKeyboardField(doc.activeElement)) open();
+    });
+    doc.addEventListener('focusout', function () {
+      scheduleClose();
+    });
+  }
+
+  var api = { BLUR_MS: BLUR_MS, isKeyboardField: isKeyboardField, attach: attach };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TallyItIosKeyboard = api;
+  if (global.document) attach(global.document);
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 
 </script>
 </body>

@@ -190,12 +190,32 @@
     paintStandings(s, A);
   }
 
+  function parkEntry() {
+    var entry = $('btc-entry');
+    var card = $('btc-card');
+    if (!entry || !card) return;
+    var total = card.querySelector('.btc-total');
+    if (total) card.insertBefore(entry, total);
+    else card.appendChild(entry);
+  }
+
+  function placeEntry() {
+    var host = $('btc-rows');
+    var entry = $('btc-entry');
+    if (!host || !entry) return;
+    var row = host.querySelector('.btc-row.is-pick');
+    if (row && row.parentNode === host) row.after(entry);
+    else host.appendChild(entry);
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
     if (typingDirect() && host.querySelector('.btc-row')) {
       paintRowValues(s, A);
+      placeEntry();
       return;
     }
+    parkEntry();
     host.textContent = '';
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
@@ -217,6 +237,7 @@
       });
       host.appendChild(btn);
     });
+    placeEntry();
   }
 
   function renderStandings(s, A, force) {
