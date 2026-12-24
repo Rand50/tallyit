@@ -342,6 +342,9 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.match(ui, /0\.82/);
   assert.match(ui, /1280/);
   assert.match(css, /btc-scan-btn/);
+  assert.match(css, /\.btc-scan-row \{[\s\S]*?height:\s*auto;[\s\S]*?min-height:\s*52px;[\s\S]*?padding:\s*8px 0;/);
+  assert.match(css, /\.btc-scan-row-note \{[\s\S]*?line-height:\s*1\.3;/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 27px; height: 27px; \}/);
   assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);

@@ -128,10 +128,24 @@ async function shot(P, name) {
         total: total && total.textContent,
         warn: warn && !warn.hidden && /Double-check/.test(warn.textContent || ''),
         applyVisible: !!(apply && apply.getBoundingClientRect().bottom <= innerHeight && apply.getBoundingClientRect().height >= 40),
-        overflow: document.documentElement.scrollWidth === innerWidth
+        overflow: document.documentElement.scrollWidth === innerWidth,
+        foodNoteClear: (() => {
+          const food = rows[0];
+          const living = rows[1];
+          const note = food && food.querySelector('.btc-scan-row-note');
+          const foodStep = food && food.querySelector('.btc-scan-step');
+          const livingStep = living && living.querySelector('.btc-scan-step');
+          if (!food || !living || !note || !foodStep || !livingStep) return false;
+          const nr = note.getBoundingClientRect();
+          const fr = food.getBoundingClientRect();
+          const lr = living.getBoundingClientRect();
+          const fs = foodStep.getBoundingClientRect();
+          const ls = livingStep.getBoundingClientRect();
+          return nr.bottom <= fr.bottom - 2 && nr.bottom < lr.top && ls.top - fs.bottom >= 6;
+        })()
       };
     });
-    check('Review Scan sheet shows 15 rows, confidence, total, and Apply', review.open && review.rows === 15 && review.labels[0] === 'Food' && review.labels[14] === 'Throne Room' && /High/.test(review.conf) && review.apply === 'Apply to Scorepad' && review.warn && review.applyVisible && review.overflow, review);
+    check('Review Scan sheet shows 15 rows, confidence, total, and Apply', review.open && review.rows === 15 && review.labels[0] === 'Food' && review.labels[14] === 'Throne Room' && /High/.test(review.conf) && review.apply === 'Apply to Scorepad' && review.warn && review.applyVisible && review.foodNoteClear && review.overflow, review);
     await shot(P, '03-b2castles-review-sheet-phone.png');
     await P.click('#btc-scan-apply');
     await L.sleep(300);
@@ -166,9 +180,23 @@ async function shot(P, name) {
     await startCastles(P);
     const info = await P.evaluate(() => {
       const btn = document.getElementById('btc-scan-btn');
-      return { btn: !!(btn && /Scan Castle/.test(btn.textContent) && btn.getBoundingClientRect().height >= 40), overflow: document.documentElement.scrollWidth === innerWidth };
+      const card = document.getElementById('btc-card');
+      const total = document.getElementById('btc-castle-total');
+      const timer = [...document.querySelectorAll('button, [role=button]')].find((el) => /Timer/.test(el.textContent || ''));
+      const cr = card && card.getBoundingClientRect();
+      const tr = total && total.getBoundingClientRect();
+      const timerTop = timer ? timer.getBoundingClientRect().top : innerHeight;
+      return {
+        btn: !!(btn && /Scan Castle/.test(btn.textContent) && btn.getBoundingClientRect().height >= 40),
+        overflow: document.documentElement.scrollWidth === innerWidth,
+        cardBottom: cr && cr.bottom,
+        totalBottom: tr && tr.bottom,
+        timerTop,
+        unclipped: !!(cr && tr && cr.bottom <= timerTop - 2 && tr.bottom <= cr.bottom - 2 && tr.height >= 18)
+      };
     });
     check('desktop shows Scan Castle without sideways scroll', info.btn && info.overflow, info);
+    check('desktop Castle Total and card bottom sit fully above Timer', info.unclipped, info);
     await shot(P, '05-b2castles-desktop.png');
     await ctx.close();
   }
