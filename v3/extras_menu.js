@@ -15,11 +15,32 @@
     wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
   };
 
+  const GAME_IDS = [
+    'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
+    'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
+    'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+  ];
+
   const GAME_EXTRAS = {
     betweentwocastles: [
       { id: 'scan-castle', label: 'Scan Castle', hint: 'Photo → scores' }
     ]
   };
+
+  const DICE_BY_GAME = {
+    catan: { defaultLabel: '2d6', options: [{ label: 'd6', count: 1, sides: 6 }, { label: '2d6', count: 2, sides: 6 }] },
+    backgammon: { defaultLabel: '2d6', options: [{ label: 'd6', count: 1, sides: 6 }, { label: '2d6', count: 2, sides: 6 }] },
+    yahtzee: { defaultLabel: '5d6', options: [{ label: 'd6', count: 1, sides: 6 }, { label: '5d6', count: 5, sides: 6 }] },
+    liarsdice: { defaultLabel: '5d6', options: [{ label: 'd6', count: 1, sides: 6 }, { label: '5d6', count: 5, sides: 6 }] },
+    other: { defaultLabel: 'd6', options: [
+      { label: 'd6', count: 1, sides: 6 },
+      { label: 'd10', count: 1, sides: 10 },
+      { label: 'd20', count: 1, sides: 20 },
+      { label: '2d6', count: 2, sides: 6 }
+    ] }
+  };
+
+  const COUNTER_GAMES = { catan: true, backgammon: true, yahtzee: true, liarsdice: true, other: true };
 
   function pad2(n) { return n < 10 ? '0' + n : String(n); }
 
@@ -152,9 +173,28 @@
     return GAME_NAMES[String(gameId || '')] || 'Game';
   }
 
+  function listGameIds() { return GAME_IDS.slice(); }
+
+  function getExtrasConfig(gameId) {
+    const id = String(gameId || '');
+    const dice = DICE_BY_GAME[id] ? {
+      defaultLabel: DICE_BY_GAME[id].defaultLabel,
+      options: DICE_BY_GAME[id].options.map((o) => Object.assign({}, o))
+    } : null;
+    const counter = !!COUNTER_GAMES[id] && !!dice;
+    return {
+      timer: true,
+      dice: dice,
+      counter: counter,
+      counterLabel: counter ? 'Roll Counter' : null,
+      tools: getGameExtras(id)
+    };
+  }
+
   const PURE = {
     STORE_KEY, formatBadge, badgeVisible, rollDie, rollDice, emptyCounter, cloneCounter,
     bumpCounter, resetCounter, getCounter, putCounter, clearCounter, getGameExtras, gameDisplayName,
+    listGameIds, getExtrasConfig,
     setStorage(s) { customStorage = s || null; },
     memoryStorage
   };
@@ -340,10 +380,20 @@
     if (!menu) return;
     const g = current();
     const type = g ? String(g.type || '') : '';
-    const tools = getGameExtras(type);
+    const cfg = getExtrasConfig(type);
+    const tools = cfg.tools;
     const snap = timerSnap();
     const count = getCounter(sessionIdOf(g)).value;
     const toggleLbl = snap.running ? 'Pause' : (snap.used && snap.elapsedMs > 0 ? 'Resume' : 'Start');
+    if (cfg.dice) {
+      const allowed = cfg.dice.options.some((o) => o.count === dieCount && o.sides === dieSides);
+      if (!allowed) {
+        const def = cfg.dice.options.find((o) => o.label === cfg.dice.defaultLabel) || cfg.dice.options[0];
+        dieCount = def.count;
+        dieSides = def.sides;
+        lastRoll = null;
+      }
+    }
     let html =
       '<div class="tt-ex-sec">' +
         '<div class="tt-ex-kicker">Timer</div>' +
@@ -352,19 +402,20 @@
           '<button type="button" class="tt-ex-btn" data-ex="timer-toggle">' + toggleLbl + '</button>' +
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="timer-reset">Reset</button>' +
         '</div>' +
-      '</div>' +
-      '<div class="tt-ex-sec">' +
+      '</div>';
+    if (cfg.dice) {
+      html += '<div class="tt-ex-sec">' +
         '<div class="tt-ex-kicker">Dice Roller</div>' +
-        '<div class="tt-ex-dice">' +
-          '<button type="button" class="tt-ex-die' + (dieCount === 1 && dieSides === 6 ? ' is-on' : '') + '" data-ex="die" data-n="1" data-s="6">d6</button>' +
-          '<button type="button" class="tt-ex-die' + (dieCount === 1 && dieSides === 10 ? ' is-on' : '') + '" data-ex="die" data-n="1" data-s="10">d10</button>' +
-          '<button type="button" class="tt-ex-die' + (dieCount === 1 && dieSides === 20 ? ' is-on' : '') + '" data-ex="die" data-n="1" data-s="20">d20</button>' +
-          '<button type="button" class="tt-ex-die' + (dieCount === 2 && dieSides === 6 ? ' is-on' : '') + '" data-ex="die" data-n="2" data-s="6">2d6</button>' +
-        '</div>' +
-        '<div class="tt-ex-roll" data-ex="dice-result">Tap a die</div>' +
-      '</div>' +
-      '<div class="tt-ex-sec">' +
-        '<div class="tt-ex-kicker">Counter</div>' +
+        '<div class="tt-ex-dice">';
+      cfg.dice.options.forEach((opt) => {
+        const on = dieCount === opt.count && dieSides === opt.sides;
+        html += '<button type="button" class="tt-ex-die' + (on ? ' is-on' : '') + '" data-ex="die" data-n="' + opt.count + '" data-s="' + opt.sides + '">' + opt.label + '</button>';
+      });
+      html += '</div><div class="tt-ex-roll" data-ex="dice-result">Tap a die</div></div>';
+    }
+    if (cfg.counter) {
+      html += '<div class="tt-ex-sec">' +
+        '<div class="tt-ex-kicker">' + (cfg.counterLabel || 'Roll Counter') + '</div>' +
         '<div class="tt-ex-counter">' +
           '<button type="button" class="tt-ex-step" data-ex="count-dec" aria-label="Decrease counter">−</button>' +
           '<span class="tt-ex-count" data-ex="counter-val">' + count + '</span>' +
@@ -372,6 +423,7 @@
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="count-reset">Reset</button>' +
         '</div>' +
       '</div>';
+    }
     if (tools.length) {
       html += '<div class="tt-ex-sec tt-ex-tools">' +
         '<div class="tt-ex-kicker">Game Tools · ' + gameDisplayName(type) + '</div>';
@@ -419,6 +471,10 @@
         b.classList.toggle('is-on', on);
       });
       paintDice();
+      if (sid && getExtrasConfig(g && g.type).counter) {
+        putCounter(sid, bumpCounter(getCounter(sid), 1));
+        paintCounter();
+      }
       return;
     }
     if (k === 'count-inc' && sid) { putCounter(sid, bumpCounter(getCounter(sid), 1)); paintCounter(); return; }

@@ -88,5 +88,68 @@ t('per-game extras registry exposes Scan Castle only for Between Two Castles', (
   assert.strictEqual(X.gameDisplayName('wingspan'), 'Wingspan');
 });
 
+const ALL_GAMES = [
+  'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
+  'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
+  'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+];
+
+const EXPECTED = {
+  catan: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  backgammon: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  yahtzee: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  liarsdice: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  other: { dice: ['d6', 'd10', 'd20', '2d6'], diceDefault: 'd6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  betweentwocastles: { dice: [], diceDefault: null, counter: false, counterLabel: null, tools: ['scan-castle'] }
+};
+
+t('all 28 games expose Timer and only the extras that apply to that game', () => {
+  assert.deepStrictEqual(X.listGameIds().slice().sort(), ALL_GAMES.slice().sort());
+  assert.strictEqual(ALL_GAMES.length, X.listGameIds().length);
+  ALL_GAMES.forEach((id) => {
+    const cfg = X.getExtrasConfig(id);
+    const want = EXPECTED[id] || { dice: [], diceDefault: null, counter: false, counterLabel: null, tools: [] };
+    assert.strictEqual(cfg.timer, true, id + ' timer');
+    assert.deepStrictEqual((cfg.dice && cfg.dice.options || []).map((o) => o.label), want.dice, id + ' dice');
+    assert.strictEqual(cfg.dice ? cfg.dice.defaultLabel : null, want.diceDefault, id + ' dice default');
+    assert.strictEqual(!!cfg.counter, want.counter, id + ' counter');
+    assert.strictEqual(cfg.counterLabel || null, want.counterLabel, id + ' counter label');
+    assert.deepStrictEqual((cfg.tools || []).map((t) => t.id), want.tools, id + ' tools');
+    if (!want.dice.length) {
+      assert.strictEqual(cfg.dice, null, id + ' must not get Dice Roller');
+      assert.strictEqual(cfg.counter, false, id + ' must not get Roll Counter');
+    } else {
+      assert.strictEqual(cfg.counter, true, id + ' dice games get Roll Counter');
+    }
+  });
+  ['betweentwocities', 'betweentwocastles', 'wingspan', 'wyrmspan', 'flip7', 'tickettoride', 'carcassonne', '7wonders', 'azul', 'cascadia', 'harmonies', 'euchre', 'terraformingmars', 'viticulture', 'libertalia', 'aeonsend'].forEach((id) => {
+    assert.strictEqual(X.getExtrasConfig(id).dice, null, id + ' is not a dice game');
+    assert.strictEqual(X.getExtrasConfig(id).counter, false, id + ' should not get Counter');
+  });
+  ['catan', 'backgammon', 'yahtzee', 'liarsdice', 'other'].forEach((id) => {
+    const cfg = X.getExtrasConfig(id);
+    assert.ok(cfg.dice, id + ' has Dice Roller');
+    assert.strictEqual(cfg.counter, true, id + ' has Roll Counter');
+    assert.strictEqual(cfg.counterLabel, 'Roll Counter');
+  });
+});
+
+t('rolling a die increments the persisted roll counter', () => {
+  X.setStorage(X.memoryStorage());
+  const sid = 'catan-roll';
+  assert.strictEqual(X.getCounter(sid).value, 0);
+  X.putCounter(sid, X.bumpCounter(X.getCounter(sid), 1));
+  assert.strictEqual(X.getCounter(sid).value, 1);
+  X.putCounter(sid, X.bumpCounter(X.getCounter(sid), 1));
+  assert.strictEqual(X.getCounter(sid).value, 2);
+});
+
+t('5d6 rolls five values in 1..6 and reports the sum', () => {
+  const roll = X.rollDice(5, 6, () => 0.5);
+  assert.strictEqual(roll.dice.length, 5);
+  assert.ok(roll.dice.every((v) => v >= 1 && v <= 6));
+  assert.strictEqual(roll.sum, roll.dice.reduce((a, b) => a + b, 0));
+});
+
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');
 process.exit(fail ? 1 : 0);

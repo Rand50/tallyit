@@ -10,12 +10,11 @@ const OUT = process.env.OUT || '/opt/cursor/artifacts';
 L.fs.mkdirSync(OUT, { recursive: true });
 
 const GAMES = [
-  { id: 'betweentwocastles', n: 4 },
-  { id: 'wingspan', n: 3 },
-  { id: 'flip7', n: 2 },
-  { id: 'catan', n: 3 },
-  { id: 'aeonsend', n: 2, ae: true },
-  { id: 'terraformingmars', n: 2 }
+  { id: 'betweentwocities', n: 4, dice: false, counter: false, tools: false },
+  { id: 'betweentwocastles', n: 4, dice: false, counter: false, tools: true },
+  { id: 'catan', n: 3, dice: true, diceSel: '[data-ex="die"][data-n="2"][data-s="6"]', diceMin: 2, diceMax: 12, counter: true, tools: false },
+  { id: 'yahtzee', n: 2, dice: true, diceSel: '[data-ex="die"][data-n="5"][data-s="6"]', diceMin: 5, diceMax: 30, counter: true, tools: false },
+  { id: 'other', n: 2, dice: true, diceSel: '[data-ex="die"][data-n="1"][data-s="20"]', diceMin: 1, diceMax: 20, counter: true, tools: false }
 ];
 const VPS = [
   { n: 'phone402', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34 },
@@ -123,6 +122,9 @@ async function probe(P) {
       toolsKicker: !!(menu && /Game Tools/.test(menu.textContent || '')),
       timerLive: menu && menu.querySelector('[data-ex="timer-live"]') ? menu.querySelector('[data-ex="timer-live"]').textContent : '',
       diceResult: menu && menu.querySelector('[data-ex="dice-result"]') ? menu.querySelector('[data-ex="dice-result"]').textContent : '',
+      hasDice: !!(menu && /Dice Roller/.test(menu.textContent || '')),
+      hasCounter: !!(menu && /Roll Counter/.test(menu.textContent || '')),
+      diceLabels: menu ? [...menu.querySelectorAll('[data-ex="die"]')].map((b) => b.textContent.trim()) : [],
       counter: menu && menu.querySelector('[data-ex="counter-val"]') ? menu.querySelector('[data-ex="counter-val"]').textContent : ''
     };
   });
@@ -158,10 +160,25 @@ async function probe(P) {
       await L.sleep(200);
       const opened = await probe(P);
       check(tag + ' dropdown opens in viewport', opened.extrasOpen && opened.menuBox && opened.menuBox.l >= 0 && opened.menuBox.r <= opened.innerW && opened.menuBox.t >= 0 && opened.menuBox.b <= (vp.h + 1), opened);
+      check(tag + ' Timer is always present', /Timer/.test(opened.timerLive) || opened.timerLive === '0:00' || !!opened.timerLive, opened);
+      check(tag + ' Dice Roller matches game', !!opened.hasDice === !!game.dice, opened);
+      check(tag + ' Counter matches game', !!opened.hasCounter === !!game.counter, opened);
       if (game.id === 'betweentwocastles') {
         check(tag + ' Scan Castle under Game Tools', opened.scanInMenu && opened.toolsKicker && opened.scanInCard, opened);
       } else {
         check(tag + ' no empty Game Tools section', !opened.toolsKicker, opened);
+      }
+      if (game.id === 'betweentwocities') {
+        check(tag + ' Between Two Cities is Timer only', !opened.hasDice && !opened.hasCounter && !opened.toolsKicker, opened);
+      }
+      if (game.id === 'catan') {
+        check(tag + ' Catan dice are d6 and 2d6', opened.diceLabels.join(',') === 'd6,2d6', opened);
+      }
+      if (game.id === 'yahtzee') {
+        check(tag + ' Yahtzee dice are d6 and 5d6', opened.diceLabels.join(',') === 'd6,5d6', opened);
+      }
+      if (game.id === 'other') {
+        check(tag + ' Custom dice are d6 d10 d20 2d6', opened.diceLabels.join(',') === 'd6,d10,d20,2d6', opened);
       }
 
       await P.click('[data-ex="timer-toggle"]');
@@ -175,25 +192,34 @@ async function probe(P) {
       const reset = await probe(P);
       check(tag + ' timer Reset returns to 0:00', /^0:00$/.test(reset.timerLive), reset);
 
-      await P.click('[data-ex="die"][data-s="20"]');
-      await L.sleep(80);
-      const rolled = await probe(P);
-      const d20 = Number(rolled.diceResult);
-      check(tag + ' d20 rolls in bounds', d20 >= 1 && d20 <= 20, rolled);
+      if (game.dice) {
+        await P.click(game.diceSel);
+        await L.sleep(80);
+        const rolled = await probe(P);
+        const raw = String(rolled.diceResult || '');
+        const sum = raw.indexOf('=') >= 0 ? Number(raw.split('=').pop().trim()) : Number(raw);
+        check(tag + ' dice roll stays in bounds', sum >= game.diceMin && sum <= game.diceMax, rolled);
+        if (game.counter) {
+          check(tag + ' roll auto-increments Roll Counter', rolled.counter === '1', rolled);
+          await P.click('[data-ex="count-reset"]');
+        }
+      }
 
-      await P.click('[data-ex="count-inc"]');
-      await P.click('[data-ex="count-inc"]');
-      await P.click('[data-ex="count-dec"]');
-      await L.sleep(50);
-      const counted = await probe(P);
-      check(tag + ' counter increments and decrements', counted.counter === '1', counted);
-      await P.click('#btn-extras');
-      await L.sleep(80);
-      await P.click('#btn-extras');
-      await L.sleep(80);
-      const persisted = await probe(P);
-      check(tag + ' counter survives close/reopen', persisted.counter === '1', persisted);
-      await P.click('[data-ex="count-reset"]');
+      if (game.counter) {
+        await P.click('[data-ex="count-inc"]');
+        await P.click('[data-ex="count-inc"]');
+        await P.click('[data-ex="count-dec"]');
+        await L.sleep(50);
+        const counted = await probe(P);
+        check(tag + ' counter increments and decrements', counted.counter === '1', counted);
+        await P.click('#btn-extras');
+        await L.sleep(80);
+        await P.click('#btn-extras');
+        await L.sleep(80);
+        const persisted = await probe(P);
+        check(tag + ' counter survives close/reopen', persisted.counter === '1', persisted);
+        await P.click('[data-ex="count-reset"]');
+      }
 
       await P.click('[data-ex="timer-toggle"]');
       await L.sleep(1100);
@@ -201,7 +227,7 @@ async function probe(P) {
       await L.sleep(120);
       const badge = await probe(P);
       check(tag + ' running badge shows while closed', !badge.extrasOpen && !badge.badgeHidden && /^\d{2}:\d{2}$/.test(badge.badgeText), badge);
-      if (vp.n === 'phone402' && (game.id === 'betweentwocastles' || game.id === 'wingspan' || game.id === 'aeonsend')) {
+      if (vp.n === 'phone402' && (game.id === 'betweentwocastles' || game.id === 'betweentwocities' || game.id === 'catan')) {
         await P.screenshot({ path: `${OUT}/extras-${game.id}-${vp.n}-badge.png`, fullPage: false });
       }
       await P.click('#btn-extras');
