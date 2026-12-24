@@ -250,23 +250,42 @@
     return wrap;
   }
 
+  function typingNow() {
+    const a = doc.activeElement;
+    if (!a) return false;
+    const tag = a.tagName;
+    return tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || a.isContentEditable;
+  }
+  function setHidden(el, hide) { if (el && el.hidden !== !!hide) el.hidden = !!hide; }
+  function setText(el, text) { if (el && el.textContent !== text) el.textContent = text; }
+  function setAttr(el, key, value) { if (el && el.getAttribute(key) !== value) el.setAttribute(key, value); }
+  function setStyle(el, prop, value) { if (el && el.style[prop] !== value) el.style[prop] = value; }
+  function setVar(el, name, value) {
+    if (!el) return;
+    if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value);
+  }
+
   function applyDockTheme() {
     const dock = byId('v262-ctl');
     if (!dock || !wrap) return;
     const cs = global.getComputedStyle(dock);
     ['--v262-surf', '--v262-fg', '--v262-frame', '--v262-acc', '--v262-acc-ink'].forEach((k) => {
       const v = cs.getPropertyValue(k);
-      if (v) wrap.style.setProperty(k, v.trim());
+      if (v) setVar(wrap, k, v.trim());
     });
   }
 
   function clearReserve() {
     const root = doc.documentElement;
-    root.classList.remove('tt-gt-on');
-    root.style.removeProperty('--tt-gt-pad');
-    root.style.removeProperty('--tt-gt-view-max');
+    if (root.classList.contains('tt-gt-on')) root.classList.remove('tt-gt-on');
+    if (root.style.getPropertyValue('--tt-gt-pad')) root.style.removeProperty('--tt-gt-pad');
+    if (root.style.getPropertyValue('--tt-gt-view-max')) root.style.removeProperty('--tt-gt-view-max');
     const view = byId('view-active');
-    if (view) { view.style.maxHeight = ''; view.style.overflowY = ''; view.style.overflowX = ''; }
+    if (view) {
+      setStyle(view, 'maxHeight', '');
+      setStyle(view, 'overflowY', '');
+      setStyle(view, 'overflowX', '');
+    }
   }
 
   function reserveBand() {
@@ -274,32 +293,40 @@
     const view = byId('view-active');
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
     if (!view || !tray) return;
-    root.classList.add('tt-gt-on');
-    root.style.setProperty('--tt-gt-pad', '60px');
+    if (!root.classList.contains('tt-gt-on')) root.classList.add('tt-gt-on');
+    setVar(root, '--tt-gt-pad', '60px');
+    // Keyboard / focused score fields: keep the last measured band so iOS visualViewport
+    // resizes cannot rewrite the scoring shell height on every keystroke.
+    if (typingNow() && root.style.getPropertyValue('--tt-gt-view-max')) {
+      setStyle(view, 'overflowX', 'hidden');
+      setStyle(view, 'overflowY', 'auto');
+      return;
+    }
     const top = Math.max(0, view.getBoundingClientRect().top);
     const trayTop = tray.getBoundingClientRect().top;
     const maxH = Math.max(160, Math.floor(trayTop - 8 - 44 - 20 - top));
-    root.style.setProperty('--tt-gt-view-max', maxH + 'px');
-    view.style.maxHeight = maxH + 'px';
-    view.style.overflowX = 'hidden';
-    view.style.overflowY = 'auto';
+    setVar(root, '--tt-gt-view-max', maxH + 'px');
+    setStyle(view, 'maxHeight', maxH + 'px');
+    setStyle(view, 'overflowX', 'hidden');
+    setStyle(view, 'overflowY', 'auto');
   }
 
   function place() {
     if (!wrap || wrap.hidden) return;
+    if (typingNow()) return;
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
     if (!tray) return;
     const r = tray.getBoundingClientRect();
-    wrap.style.left = Math.round(r.left) + 'px';
-    wrap.style.right = 'auto';
-    wrap.style.bottom = Math.round(global.innerHeight - r.top + 8) + 'px';
+    setStyle(wrap, 'left', Math.round(r.left) + 'px');
+    setStyle(wrap, 'right', 'auto');
+    setStyle(wrap, 'bottom', Math.round(global.innerHeight - r.top + 8) + 'px');
   }
 
   function renderPill() {
     ensureUi();
     const g = current();
     const on = activeView() === 'view-active' && !!g && !sheetOpen();
-    wrap.hidden = !on;
+    setHidden(wrap, !on);
     if (!on) { stopTick(); clearReserve(); return; }
     reserveBand();
     applyDockTheme();
@@ -314,25 +341,31 @@
     const lbl = wrap.querySelector('.tt-gt-lbl');
     const dot = wrap.querySelector('.tt-gt-dot');
     const watch = wrap.querySelector('.tt-gt-watch');
+    function setWatch(kind, markup) {
+      if (!watch) return;
+      if (watch.getAttribute('data-ico') === kind) return;
+      watch.setAttribute('data-ico', kind);
+      watch.innerHTML = markup;
+    }
     if (idle) {
-      if (lbl) lbl.textContent = 'Timer';
-      if (dot) dot.hidden = true;
-      if (watch) watch.innerHTML = STOPWATCH;
-      pill.setAttribute('aria-label', 'Start game timer');
-      resetBtn.hidden = true;
+      setText(lbl, 'Timer');
+      setHidden(dot, true);
+      setWatch('stopwatch', STOPWATCH);
+      setAttr(pill, 'aria-label', 'Start game timer');
+      setHidden(resetBtn, true);
     } else if (s.running) {
-      if (lbl) lbl.textContent = formatLive(ms);
-      if (dot) dot.hidden = false;
-      if (watch) watch.innerHTML = PAUSE_ICO;
-      pill.setAttribute('aria-label', 'Pause game timer, ' + formatLive(ms));
-      resetBtn.hidden = true;
+      setText(lbl, formatLive(ms));
+      setHidden(dot, false);
+      setWatch('pause', PAUSE_ICO);
+      setAttr(pill, 'aria-label', 'Pause game timer, ' + formatLive(ms));
+      setHidden(resetBtn, true);
       startTick();
     } else {
-      if (lbl) lbl.textContent = formatLive(ms);
-      if (dot) dot.hidden = true;
-      if (watch) watch.innerHTML = PLAY_ICO;
-      pill.setAttribute('aria-label', 'Resume game timer, ' + formatLive(ms));
-      resetBtn.hidden = false;
+      setText(lbl, formatLive(ms));
+      setHidden(dot, true);
+      setWatch('play', PLAY_ICO);
+      setAttr(pill, 'aria-label', 'Resume game timer, ' + formatLive(ms));
+      setHidden(resetBtn, false);
       stopTick();
     }
     place();

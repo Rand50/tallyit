@@ -155,8 +155,14 @@
     apply(A.setScore(s, selected, key, n));
   }
 
+  function editingInputFocused(sel) {
+    var a = doc.activeElement;
+    return !!(editing && a && a.tagName === 'INPUT' && a.closest && a.closest(sel));
+  }
+
   function renderHabitats(s, A) {
     var host = $('ws-habitats'); if (!host) return;
+    if (editingInputFocused('#ws-habitats')) return;
     host.textContent = '';
     A.HABITATS.forEach(function (hab) {
       var band = doc.createElement('section');

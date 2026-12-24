@@ -147,7 +147,7 @@
     eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>'
   };
   const svg = (k, cls) => `<svg class="${cls || 'tt-fb-ic'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[k]}</svg>`;
-  const setVars = (el, vars) => { Object.keys(vars).forEach((k) => el.style.setProperty(k, vars[k])); };
+  const setVars = (el, vars) => { Object.keys(vars).forEach((k) => { if (el.style.getPropertyValue(k) !== vars[k]) el.style.setProperty(k, vars[k]); }); };
 
   // ---------------- adapter: SocialAPI (v3/social_auth.js) when present, the same calls inline otherwise ----------------
   function fbErr(error) {
@@ -256,13 +256,18 @@
     root.classList.toggle('tt-fb-on', show);
     root.classList.toggle('tt-fb-setup', show && ctx.screen === 'setup');
     root.classList.toggle('tt-fb-kb', show && keyboardUp());
-    if (!show) { if (chip) { chip.hidden = true; collapse(false); chip.classList.remove('is-yield'); } if (padSig) { padSig = ''; padE = 0; root.style.removeProperty('--tt-fb-pad'); } return; }
+    if (!show) { if (chip) { if (!chip.hidden) chip.hidden = true; collapse(false); chip.classList.remove('is-yield'); } if (padSig) { padSig = ''; padE = 0; root.style.removeProperty('--tt-fb-pad'); } return; }
     ensureChip();
     setVars(chip, chipVars(ctx.key)); chip.dataset.game = ctx.key; chip.dataset.screen = ctx.screen;
-    const r = ctx.anchor.getBoundingClientRect(), pos = place(r, root.clientWidth || global.innerWidth, global.innerHeight);
-    chip.style.right = pos.right + 'px'; chip.style.bottom = pos.bottom + 'px';
+    const typing = !!(doc.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(doc.activeElement.tagName));
+    if (!typing) {
+      const r = ctx.anchor.getBoundingClientRect(), pos = place(r, root.clientWidth || global.innerWidth, global.innerHeight);
+      const right = pos.right + 'px', bottom = pos.bottom + 'px';
+      if (chip.style.right !== right) chip.style.right = right;
+      if (chip.style.bottom !== bottom) chip.style.bottom = bottom;
+    }
     if (chip.hidden) chip.hidden = false;
-    checkSpot(false); maybeHint(); fitPad();
+    checkSpot(false); maybeHint(); if (!typing) fitPad();
   }
   // ---- bottom room, sized to the real footprint: the expanded button (icon + "Feedback") plus an 8px gap, measured against the
   //      lowest row under it. Screens whose last row already clears it get 0 (their layout, and backgrounds sized to the page, stay put).
@@ -382,7 +387,7 @@
     }
     return b;
   }
-  function syncMenu() { const b = ensureMenuItem(); if (b) b.hidden = !on(); }
+  function syncMenu() { const b = ensureMenuItem(); if (b && b.hidden !== !on()) b.hidden = !on(); }
 
   // ---------------- Admin: tile + inbox ----------------
   const ADM = { ok: null, key: '', status: 'all', items: [], cursor: null, counts: null, byGame: [], loading: false, err: null, view: 'list', cur: null, saving: false, saved: '', noteErr: '' };

@@ -46,8 +46,9 @@
     var b = byId('v262-undo'); if (!b) return;
     var h = H(), key = gameKey(), has = !!(h && h.hasUndo());
     root.classList.toggle('tt-dock-undo', has);
-    b.disabled = !(has && key && h.canUndo(key));
-    b.setAttribute('aria-disabled', String(b.disabled));
+    var dis = !(has && key && h.canUndo(key));
+    if (b.disabled !== dis) b.disabled = dis;
+    if (b.getAttribute('aria-disabled') !== String(dis)) b.setAttribute('aria-disabled', String(dis));
   }
   function dockUndo() { var h = H(), key = gameKey(); if (!h || !key) return false; var ok = h.undo(key); syncUndo(); return ok; }
 
@@ -59,7 +60,11 @@
     var on = sheetOpen();
     if (root.classList.contains('tt-sheet-open') !== on) root.classList.toggle('tt-sheet-open', on);
     var nav = doc.querySelector('.bottom-nav'), dock = byId('v262-ctl');
-    [nav, dock].forEach(function (el) { if (!el) return; if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); });
+    [nav, dock].forEach(function (el) {
+      if (!el) return;
+      if (on) { if (!el.hasAttribute('inert')) el.setAttribute('inert', ''); }
+      else if (el.hasAttribute('inert')) el.removeAttribute('inert');
+    });
   }
 
   // ---------------- Custom game chrome (UI-013 / QA-011) ----------------
@@ -82,7 +87,9 @@
     if (sel) {
       var one = sel.options.length <= 1, lab = doc.querySelector('label[for="version-select"]');
       sel.classList.toggle('tt-single', one); if (lab) lab.classList.toggle('tt-single', one);
-      sel.setAttribute('aria-hidden', String(one)); if (one) sel.tabIndex = -1; else sel.removeAttribute('tabindex');
+      if (sel.getAttribute('aria-hidden') !== String(one)) sel.setAttribute('aria-hidden', String(one));
+      if (one) { if (sel.tabIndex !== -1) sel.tabIndex = -1; }
+      else if (sel.hasAttribute('tabindex')) sel.removeAttribute('tabindex');
     }
     // UI-018 A: the Ready bar is exactly as wide as the setup card at every size (phone card 365 vs bar 378 before gate 2)
     var cta = byId('v21-sticky-cta'), card = byId('setup-screen');
@@ -223,7 +230,10 @@
       i.addEventListener('focus', function () { var row = nameRow(); if (row && !row.classList.contains('tt-dirty')) nameBase = i.value; });
       i.addEventListener('input', syncName);
     }
-    var c = byId('btn-copy-code'); if (c) { c.setAttribute('aria-label', 'Copy friend code'); c.title = 'Copy friend code'; }
+    var c = byId('btn-copy-code'); if (c) {
+      if (c.getAttribute('aria-label') !== 'Copy friend code') c.setAttribute('aria-label', 'Copy friend code');
+      if (c.title !== 'Copy friend code') c.title = 'Copy friend code';
+    }
   }
   // Create Group: "+" with an empty name says why nothing happened (QA-010)
   function addGroupGuest() {

@@ -160,6 +160,8 @@
 
   function renderBands(s, A) {
     var host = $('hm-bands'); if (!host) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && (host.contains(active) || ($('hm-foot') && $('hm-foot').contains(active)))) return;
     host.textContent = '';
     A.BANDS.forEach(function (band) {
       var section = doc.createElement('section');
@@ -190,6 +192,8 @@
 
   function renderFoot(s, A) {
     var foot = $('hm-foot'); if (!foot) return;
+    var active = doc.activeElement;
+    if (editing && active && active.tagName === 'INPUT' && foot.contains(active)) return;
     foot.textContent = '';
     var p = player();
     var total = A.playerTotal(s, selected);

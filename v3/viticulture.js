@@ -113,6 +113,8 @@
     var leaders = A.tiedLeaders(s);
     var show = leaders.length > 1;
     box.hidden = !show;
+    var active = doc.activeElement;
+    if (active && active.tagName === 'INPUT' && rows.contains(active)) return;
     rows.textContent = '';
     if (!show) return;
     leaders.forEach(function (row) {

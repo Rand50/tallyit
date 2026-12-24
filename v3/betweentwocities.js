@@ -68,6 +68,18 @@
     if (title) title.textContent = city ? city.label : 'City';
     if (total) total.textContent = String(A.cityTotal(s, selectedCity));
     var host = $('b2c-rows'); if (!host) return;
+    var focused = doc.activeElement;
+    if (focused && focused.classList && focused.classList.contains('b2c-val') && host.contains(focused)) {
+      A.activeKeys(s).forEach(function (key) {
+        var row = host.querySelector('.b2c-row[data-key="' + key + '"]');
+        var input = row && row.querySelector('.b2c-val');
+        if (!input || input === focused) return;
+        var next = String(city && city.scores ? city.scores[key] : 0);
+        if (input.value !== next) input.value = next;
+      });
+      if (total) total.textContent = String(A.cityTotal(s, selectedCity));
+      return;
+    }
     host.textContent = '';
     A.activeKeys(s).forEach(function (key) {
       var cat = A.CATEGORIES.filter(function (c) { return c.key === key; })[0];

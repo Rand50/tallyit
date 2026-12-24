@@ -22,11 +22,11 @@
     raf = 0;
     var on = wanted(), bar = byId('v262-ctl');
     if (!bar) return;
-    bar.hidden = !on;
+    if (bar.hidden !== !on) bar.hidden = !on;
     root.classList.toggle('v262-ctl-on', on);
     if (doc.body) doc.body.classList.toggle('v262-ctl-body', on);
     measure();
-    if (on) { var g = cur(); bar.setAttribute('data-game', g.type || ''); }
+    if (on) { var g = cur(); var gk = g.type || ''; if (bar.getAttribute('data-game') !== gk) bar.setAttribute('data-game', gk); }
     else if (!byId('v262-del-modal').hidden && !pendingDeleteId) closeDelete();
   }
   // the dock sits directly above the bottom nav, whatever height/offset the game's themed nav has

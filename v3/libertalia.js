@@ -114,6 +114,8 @@
     var tied = A.isTied(s);
     box.hidden = !tied;
     var rows = $('lb-tie-rows'); if (!rows) return;
+    var active = doc.activeElement;
+    if (active && active.classList && active.classList.contains('lb-tie-input') && rows.contains(active)) return;
     rows.textContent = '';
     if (!tied) return;
     A.tiedLeaders(s).forEach(function (row) {

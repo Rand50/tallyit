@@ -4942,6 +4942,10 @@
     players.filter((p) => !deselected.has(p) && !hide.has(lc(p))).forEach((p) => push({ name: p }));
     return out;
   }
+  function setupSearchFocused() {
+    const a = document.activeElement;
+    return !!(a && (a.id === 'setup-friend-search' || a.id === 'setup-all-friends-search'));
+  }
   function setupParticipants() {
     const raw = rawSetupParticipants();
     const api = seatingApi();
@@ -4990,6 +4994,9 @@
   }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
+    // A social refresh while the friend search is focused used to rewrite the chips and
+    // results under the caret. Keep the focused field still and refresh after blur.
+    if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
     const ordered = setupParticipants();
     if (seatingOn()) {
