@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v81-libertalia-2026-12-23">
+<meta name="score-tracker-build" content="v82-b2castles-scan-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -14667,6 +14667,52 @@ body.theme-betweentwocastles .btc-card-head {
   gap: 12px;
   margin-bottom: 4px;
 }
+body.theme-betweentwocastles .btc-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+body.theme-betweentwocastles .btc-scan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(29, 79, 156, 0.28);
+  border-radius: 12px;
+  background: #f3ead6;
+  color: #1d4f9c;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+body.theme-betweentwocastles .btc-scan-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+body.theme-betweentwocastles .btc-scan-file { display: none; }
+body.theme-betweentwocastles .btc-scan-auth {
+  margin: 0 0 6px;
+  color: #6a5840;
+  font-size: 13px;
+}
+body.theme-betweentwocastles .btc-scan-auth[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-auth button {
+  margin-left: 6px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(29, 79, 156, 0.28);
+  border-radius: 12px;
+  background: #1d4f9c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
 body.theme-betweentwocastles .btc-castle-title {
   margin: 0;
   font-family: var(--btc-serif);
@@ -14839,6 +14885,155 @@ body.theme-betweentwocastles #btc-shell input:focus-visible {
   outline-offset: 2px;
 }
 
+body.theme-betweentwocastles .btc-scan-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+body.theme-betweentwocastles .btc-scan-sheet[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(44, 36, 24, 0.42);
+}
+body.theme-betweentwocastles .btc-scan-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: min(88svh, 760px);
+  overflow: hidden;
+  padding: 14px 14px calc(12px + var(--tt-sab, 0px));
+  border: 1px solid var(--btc-line);
+  border-radius: 16px 16px 0 0;
+  background: #fbf6ea;
+  color: var(--btc-ink);
+}
+body.theme-betweentwocastles .btc-scan-title {
+  margin: 0 0 10px;
+  font-family: var(--btc-serif);
+  font-size: 20px;
+}
+body.theme-betweentwocastles .btc-scan-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+body.theme-betweentwocastles .btc-scan-thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #efe4cc;
+  border: 1px solid var(--btc-line);
+}
+body.theme-betweentwocastles .btc-scan-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+body.theme-betweentwocastles .btc-scan-conf {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1d4f9c;
+}
+body.theme-betweentwocastles .btc-scan-total {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+body.theme-betweentwocastles .btc-scan-status {
+  margin: 0 0 8px;
+  color: var(--btc-muted);
+  font-size: 14px;
+}
+body.theme-betweentwocastles .btc-scan-rows {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+body.theme-betweentwocastles .btc-scan-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 36px 44px;
+  gap: 6px;
+  align-items: center;
+  min-height: 48px;
+  padding: 2px 0;
+  border-bottom: 1px solid rgba(44, 36, 24, 0.08);
+}
+body.theme-betweentwocastles .btc-scan-row-lab {
+  font-size: 14px;
+  font-weight: 700;
+}
+body.theme-betweentwocastles .btc-scan-row-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--btc-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+body.theme-betweentwocastles .btc-scan-step {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--btc-line);
+  border-radius: 12px;
+  background: #f3ead6;
+  color: var(--btc-ink);
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-betweentwocastles .btc-scan-val {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-betweentwocastles .btc-scan-warn {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 1px solid rgba(212, 160, 23, 0.35);
+  border-radius: 12px;
+  background: #f6efe0;
+  color: #6a5840;
+  font-size: 13px;
+}
+body.theme-betweentwocastles .btc-scan-warn[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-top: 12px;
+}
+body.theme-betweentwocastles .btc-scan-apply,
+body.theme-betweentwocastles .btc-scan-cancel {
+  min-height: 44px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-betweentwocastles .btc-scan-apply {
+  border: 1px solid #163e7c;
+  background: #1d4f9c;
+  color: #ffffff;
+}
+body.theme-betweentwocastles .btc-scan-apply:disabled { opacity: 0.45; }
+body.theme-betweentwocastles .btc-scan-cancel {
+  border: 1px solid var(--btc-line);
+  background: #f3ead6;
+  color: var(--btc-ink);
+}
+
 @media (max-width: 699px) {
   body.theme-betweentwocastles .btc-hero { min-height: calc(88px + var(--tt-sat, 0px)); }
   body.theme-betweentwocastles .btc-brand { margin-top: 38px; font-size: 28px; }
@@ -14860,6 +15055,7 @@ body.theme-betweentwocastles #btc-shell input:focus-visible {
   body.theme-betweentwocastles .btc-low { font-size: 16px; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 24px; }
+  body.theme-betweentwocastles .btc-scan-btn { padding: 0 8px; font-size: 12px; }
 }
 
 @media (min-width: 700px) {
@@ -14884,6 +15080,8 @@ body.theme-betweentwocastles #btc-shell input:focus-visible {
     flex-direction: column;
     gap: 12px;
   }
+  body.theme-betweentwocastles .btc-scan-sheet { align-items: center; }
+  body.theme-betweentwocastles .btc-scan-panel { border-radius: 16px; }
 }
 
 @media (min-width: 1024px) {
@@ -25183,7 +25381,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v81-libertalia-2026-12-23 -->
+<!-- Build: v82-b2castles-scan-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -25307,7 +25505,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v81-libertalia-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v82-b2castles-scan-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -27441,8 +27639,16 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <h2 class="btc-castle-title" id="btc-castle-title">Castle 1</h2>
             <p class="btc-builders" id="btc-builders"></p>
           </div>
-          <strong class="btc-castle-score" id="btc-castle-score">0</strong>
+          <div class="btc-head-actions">
+            <button type="button" class="btc-scan-btn" id="btc-scan-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h3l1.4-2.2h6.2L16.5 8.5h3A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.6" r="3.1"/></svg>
+              Scan Castle
+            </button>
+            <strong class="btc-castle-score" id="btc-castle-score">0</strong>
+          </div>
         </div>
+        <p class="btc-scan-auth" id="btc-scan-auth" hidden></p>
+        <input class="btc-scan-file" id="btc-scan-file" type="file" accept="image/*" capture="environment" hidden>
         <div class="btc-rows" id="btc-rows"></div>
         <div class="btc-entry" id="btc-entry">
           <button type="button" class="btc-step" id="btc-minus" aria-label="Subtract 1">-1</button>
@@ -27467,6 +27673,26 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     </aside>
   </div>
   <p class="btc-msg" id="btc-msg" hidden></p>
+  <div class="btc-scan-sheet" id="btc-scan-sheet" hidden>
+    <div class="btc-scan-scrim" id="btc-scan-scrim"></div>
+    <div class="btc-scan-panel" role="dialog" aria-modal="true" aria-labelledby="btc-scan-title">
+      <h2 class="btc-scan-title" id="btc-scan-title">Review Scan</h2>
+      <div class="btc-scan-preview">
+        <img class="btc-scan-thumb" id="btc-scan-thumb" alt="Scanned castle">
+        <div class="btc-scan-meta">
+          <span class="btc-scan-conf" id="btc-scan-conf">Scanning</span>
+          <strong class="btc-scan-total" id="btc-scan-total">0</strong>
+        </div>
+      </div>
+      <p class="btc-scan-status" id="btc-scan-status">Reading the castle photo…</p>
+      <div class="btc-scan-rows" id="btc-scan-rows"></div>
+      <p class="btc-scan-warn" id="btc-scan-warn" hidden></p>
+      <div class="btc-scan-actions">
+        <button type="button" class="btc-scan-apply" id="btc-scan-apply">Apply to Scorepad</button>
+        <button type="button" class="btc-scan-cancel" id="btc-scan-cancel">Cancel / Retake Photo</button>
+      </div>
+    </div>
+  </div>
 </div>
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
 <div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities score tracker">
@@ -44523,6 +44749,55 @@ window.SocialUI = (function () {
     return { ok: true, record: record, error: null };
   }
 
+  function scanInt(v) {
+    const n = Math.trunc(Number(v));
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_ROW, n));
+  }
+
+  function sanitizeScan(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const conf = String(src.confidence || '').toLowerCase();
+    const confidence = conf === 'high' || conf === 'medium' || conf === 'low' ? conf : 'low';
+    const catsIn = src.categories && typeof src.categories === 'object' ? src.categories : {};
+    const categories = emptyScores();
+    ALL_KEYS.forEach((k) => { categories[k] = scanInt(catsIn[k]); });
+    const rooms = [];
+    (Array.isArray(src.rooms) ? src.rooms : []).forEach((room) => {
+      if (!room || typeof room !== 'object') return;
+      const category = ROW_BY_KEY[room.category] ? room.category : null;
+      if (!category) return;
+      rooms.push({
+        name: String(room.name || '').trim() || (ROW_BY_KEY[category].label + ' room'),
+        category: category,
+        points: scanInt(room.points),
+        note: String(room.note == null ? '' : room.note).trim()
+      });
+    });
+    const warnings = [];
+    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
+      if (typeof w !== 'string') return;
+      const text = w.trim();
+      if (text) warnings.push(text);
+    });
+    const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
+    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total };
+  }
+
+  function applyScan(state, castleIndex, categories) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const idx = castleIndexOf(state, castleIndex);
+    if (idx < 0) return fail(state, 'Unknown castle');
+    const next = pushUndo(state);
+    const keys = activeKeys(next);
+    const src = categories && typeof categories === 'object' ? categories : {};
+    keys.forEach((k) => { next.castles[idx].scores[k] = clampScore(src[k]); });
+    next.selectedCastle = idx;
+    logAction(next, idx, 'scan', { castle: next.castles[idx].label, scores: clone(next.castles[idx].scores) });
+    refreshScores(next);
+    return ok(next);
+  }
+
   function recordToState(rec) {
     const names = (rec && rec.players) || [];
     const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2'], {
@@ -44550,7 +44825,8 @@ window.SocialUI = (function () {
     createGame, init: createGame, normalize, activeRows, activeKeys,
     castleTotal, playerCastles, playerSummary, castleLabel, castleBuilders,
     setScore, bumpScore, selectCastle, selectRow, setView,
-    canUndo, undo, standings, finish, recordToState
+    canUndo, undo, standings, finish, recordToState,
+    sanitizeScan, applyScan
   };
   global.BetweenTwoCastlesLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -44562,6 +44838,10 @@ window.SocialUI = (function () {
 (function (global) {
   'use strict';
   var doc = global.document;
+  var SCAN_URL = 'https://lezfdnqqfejqyxqwlcfg.supabase.co/functions/v1/scan-castle';
+  var scanDraft = null;
+  var scanThumb = '';
+  var scanBusy = false;
 
   function api() { return global.BetweenTwoCastlesLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -44690,6 +44970,277 @@ window.SocialUI = (function () {
     var minus = $('btc-minus'); if (minus) minus.disabled = val <= 0;
   }
 
+  function showAuthNote(html) {
+    var box = $('btc-scan-auth'); if (!box) return;
+    if (!html) { box.hidden = true; box.textContent = ''; return; }
+    box.hidden = false;
+    box.innerHTML = html;
+    var btn = box.querySelector('button');
+    if (btn) btn.addEventListener('click', function () {
+      try { if (typeof global.showView === 'function') global.showView('login-view'); } catch (_) {}
+    });
+  }
+
+  function setSheetOpen(on) {
+    var sheet = $('btc-scan-sheet'); if (!sheet) return;
+    sheet.hidden = !on;
+    try {
+      if (doc.documentElement) doc.documentElement.classList.toggle('tt-sheet-open', !!on);
+    } catch (_) {}
+  }
+
+  function compressPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var w = img.naturalWidth || img.width;
+          var h = img.naturalHeight || img.height;
+          var longest = Math.max(w, h) || 1;
+          if (longest > 1280) {
+            var scale = 1280 / longest;
+            w = Math.max(1, Math.round(w * scale));
+            h = Math.max(1, Math.round(h * scale));
+          }
+          var canvas = doc.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+          URL.revokeObjectURL(url);
+          resolve(dataUrl);
+        } catch (e) {
+          URL.revokeObjectURL(url);
+          reject(e);
+        }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error('photo')); };
+      img.src = url;
+    });
+  }
+
+  async function currentSession() {
+    try {
+      var client = global.sb;
+      if (client && client.auth && typeof client.auth.getSession === 'function') {
+        var res = await client.auth.getSession();
+        return res && res.data && res.data.session ? res.data.session : null;
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function roomNote(scan, key) {
+    var rooms = (scan.rooms || []).filter(function (r) { return r.category === key; });
+    if (!rooms.length) return '';
+    var bits = rooms.map(function (r) { return (r.points || 0) + ' pts'; });
+    var label = rooms.length + ' ' + (rooms[0].name ? '' : '');
+    var names = rooms.map(function (r) { return r.name; }).filter(Boolean);
+    if (rooms.length === 1 && rooms[0].note) return rooms[0].note;
+    return rooms.length + ' rooms (' + bits.join(' + ') + ')' + (names.length ? ': ' + names.join(', ') : '');
+  }
+
+  function draftTotal(A, s) {
+    if (!scanDraft) return 0;
+    return A.activeKeys(s).reduce(function (n, k) { return n + (scanDraft.categories[k] || 0); }, 0);
+  }
+
+  function renderScanRows(s, A) {
+    var host = $('btc-scan-rows'); if (!host) return;
+    host.textContent = '';
+    if (!scanDraft) return;
+    A.activeRows(s).forEach(function (row) {
+      var wrap = doc.createElement('div');
+      wrap.className = 'btc-scan-row';
+      wrap.dataset.key = row.key;
+      var lab = doc.createElement('div');
+      var title = doc.createElement('span'); title.className = 'btc-scan-row-lab'; title.textContent = row.label;
+      var note = doc.createElement('span'); note.className = 'btc-scan-row-note';
+      note.textContent = roomNote(scanDraft, row.key) || ((scanDraft.categories[row.key] || 0) + ' pts');
+      lab.appendChild(title);
+      lab.appendChild(note);
+      var minus = doc.createElement('button');
+      minus.type = 'button'; minus.className = 'btc-scan-step'; minus.textContent = '-';
+      minus.setAttribute('aria-label', 'Subtract 1 from ' + row.label);
+      var val = doc.createElement('span'); val.className = 'btc-scan-val';
+      val.textContent = String(scanDraft.categories[row.key] || 0);
+      var plus = doc.createElement('button');
+      plus.type = 'button'; plus.className = 'btc-scan-step'; plus.textContent = '+';
+      plus.setAttribute('aria-label', 'Add 1 to ' + row.label);
+      minus.addEventListener('click', function () { bumpDraft(row.key, -1); });
+      plus.addEventListener('click', function () { bumpDraft(row.key, 1); });
+      wrap.appendChild(lab);
+      wrap.appendChild(minus);
+      wrap.appendChild(val);
+      wrap.appendChild(plus);
+      host.appendChild(wrap);
+    });
+  }
+
+  function bumpDraft(key, delta) {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft) return;
+    var cur = scanDraft.categories[key] || 0;
+    scanDraft.categories[key] = Math.max(0, Math.min(A.MAX_ROW, cur + delta));
+    scanDraft.total = draftTotal(A, s);
+    fillReview(s, A, false);
+  }
+
+  function fillReview(s, A, scanning) {
+    var thumb = $('btc-scan-thumb');
+    if (thumb) {
+      if (scanThumb) { thumb.src = scanThumb; thumb.hidden = false; }
+      else thumb.hidden = true;
+    }
+    var conf = $('btc-scan-conf');
+    var total = $('btc-scan-total');
+    var status = $('btc-scan-status');
+    var warn = $('btc-scan-warn');
+    var applyBtn = $('btc-scan-apply');
+    if (scanning) {
+      if (conf) conf.textContent = 'Scanning';
+      if (total) total.textContent = '—';
+      if (status) { status.hidden = false; status.textContent = 'Reading the castle photo…'; }
+      if (warn) { warn.hidden = true; warn.textContent = ''; }
+      var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+      if (applyBtn) applyBtn.disabled = true;
+      return;
+    }
+    if (!scanDraft) return;
+    var label = scanDraft.confidence === 'high' ? 'High' : scanDraft.confidence === 'medium' ? 'Medium' : 'Low';
+    if (conf) conf.textContent = label + ' confidence';
+    if (total) total.textContent = String(draftTotal(A, s));
+    if (status) { status.hidden = true; status.textContent = ''; }
+    renderScanRows(s, A);
+    if (warn) {
+      var notes = (scanDraft.warnings || []).slice();
+      if (notes.length) {
+        warn.hidden = false;
+        warn.textContent = 'Double-check: ' + notes.join(' ');
+      } else {
+        warn.hidden = true;
+        warn.textContent = '';
+      }
+    }
+    if (applyBtn) applyBtn.disabled = false;
+  }
+
+  function showScanError(text) {
+    scanBusy = false;
+    scanDraft = null;
+    var status = $('btc-scan-status');
+    if (status) { status.hidden = false; status.textContent = text; }
+    var applyBtn = $('btc-scan-apply'); if (applyBtn) applyBtn.disabled = true;
+    var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+  }
+
+  async function sendScan(dataUrl, castleName) {
+    if (global.btcScanMock) {
+      return { ok: true, data: global.btcScanMock };
+    }
+    var session = await currentSession();
+    if (!session || !session.access_token) {
+      return { ok: false, error: 'not_signed_in', message: 'Scan Castle needs a free TallyIt account. Sign in, then try again.' };
+    }
+    var res;
+    try {
+      res = await fetch(SCAN_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + session.access_token
+        },
+        body: JSON.stringify({ image: dataUrl, mimeType: 'image/jpeg', castleName: castleName })
+      });
+    } catch (_) {
+      return { ok: false, error: 'network', message: 'Could not reach Scan Castle. Check the connection, then retry or enter scores by hand.' };
+    }
+    var body = null;
+    try { body = await res.json(); } catch (_) { body = null; }
+    if (res.status === 401) return { ok: false, error: 'not_signed_in', message: 'Scan Castle needs a free TallyIt account. Sign in, then try again.' };
+    if (res.status === 429) return { ok: false, error: 'rate_limited', message: (body && body.message) || 'Scan Castle is limited to 15 scans per day. Enter scores by hand or try tomorrow.' };
+    if (!res.ok || !body || body.ok !== true) {
+      return { ok: false, error: (body && body.error) || 'scan_failed', message: (body && body.message) || 'Could not read that castle photo. Retry or enter scores by hand.' };
+    }
+    return { ok: true, data: body };
+  }
+
+  async function onPhotoChosen(file) {
+    var A = api(); var s = state(); if (!A || !s || !file) return;
+    showAuthNote('');
+    setSheetOpen(true);
+    scanBusy = true;
+    scanDraft = null;
+    fillReview(s, A, true);
+    var dataUrl;
+    try { dataUrl = await compressPhoto(file); }
+    catch (_) {
+      showScanError('That photo could not be read. Retake it or enter scores by hand.');
+      return;
+    }
+    scanThumb = dataUrl;
+    fillReview(s, A, true);
+    var idx = selectedCastle(s);
+    var result = await sendScan(dataUrl, A.castleLabel(s, idx));
+    if (!result.ok) {
+      if (result.error === 'not_signed_in') {
+        setSheetOpen(false);
+        showAuthNote('Scan Castle needs a free TallyIt account. <button type="button">Sign in</button>');
+        return;
+      }
+      showScanError(result.message);
+      return;
+    }
+    scanDraft = A.sanitizeScan(result.data);
+    scanBusy = false;
+    fillReview(s, A, false);
+  }
+
+  function closeScan(retake) {
+    scanBusy = false;
+    scanDraft = null;
+    setSheetOpen(false);
+    if (retake) {
+      var input = $('btc-scan-file');
+      if (input) { input.value = ''; input.click(); }
+    }
+  }
+
+  function applyScanDraft() {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft || scanBusy) return;
+    var ok = apply(A.applyScan(s, selectedCastle(s), scanDraft.categories));
+    if (ok) {
+      scanDraft = null;
+      setSheetOpen(false);
+    }
+  }
+
+  async function startScan() {
+    showAuthNote('');
+    if (global.btcScanMock) {
+      var input = $('btc-scan-file');
+      if (input) input.click();
+      return;
+    }
+    var session = await currentSession();
+    if (!session || !session.access_token) {
+      showAuthNote('Scan Castle needs a free TallyIt account. <button type="button">Sign in</button>');
+      return;
+    }
+    var file = $('btc-scan-file');
+    if (file) file.click();
+  }
+
+  function previewScan(raw, thumb) {
+    var A = api(); var s = state(); if (!A || !s) return;
+    scanThumb = thumb || scanThumb || '';
+    scanDraft = A.sanitizeScan(raw);
+    scanBusy = false;
+    setSheetOpen(true);
+    fillReview(s, A, false);
+  }
+
   function bindOnce() {
     if (!doc || bindOnce.done) return;
     bindOnce.done = true;
@@ -44707,6 +45258,15 @@ window.SocialUI = (function () {
         apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
       });
     }
+    var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    var file = $('btc-scan-file');
+    if (file) file.addEventListener('change', function () {
+      var picked = file.files && file.files[0];
+      if (picked) onPhotoChosen(picked);
+    });
+    var applyBtn = $('btc-scan-apply'); if (applyBtn) applyBtn.addEventListener('click', applyScanDraft);
+    var cancelBtn = $('btc-scan-cancel'); if (cancelBtn) cancelBtn.addEventListener('click', function () { closeScan(true); });
+    var scrim = $('btc-scan-scrim'); if (scrim) scrim.addEventListener('click', function () { closeScan(false); });
   }
 
   function render() {
@@ -44732,7 +45292,7 @@ window.SocialUI = (function () {
     return { ok: true, sides: list };
   }
 
-  global.BetweenTwoCastlesUI = { render: render };
+  global.BetweenTwoCastlesUI = { render: render, previewScan: previewScan };
   global.BetweenTwoCastlesSetup = { pending: pending };
 })(typeof window !== 'undefined' ? window : globalThis);
 
