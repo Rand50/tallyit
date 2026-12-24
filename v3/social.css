@@ -566,6 +566,7 @@
 .sfs-search-ico {
   position: absolute;
   left: 12px;
+  z-index: 1;
   width: 16px;
   height: 16px;
   color: var(--st-muted, var(--muted));
@@ -573,7 +574,9 @@
   display: inline-flex;
 }
 .sfs-search-ico svg { width: 16px; height: 16px; }
-.sfs-search-input {
+.sfs-search-input,
+#setup-friend-search,
+#setup-all-friends-search {
   width: 100%;
   box-sizing: border-box;
   min-height: 44px;
@@ -588,6 +591,13 @@
   outline: none;
   -webkit-appearance: none;
   appearance: none;
+}
+@media (max-width: 1023px), (pointer: coarse) {
+  .sfs-search-input,
+  #setup-friend-search,
+  #setup-all-friends-search {
+    font-size: 16px;
+  }
 }
 .sfs-search-input::-webkit-search-cancel-button,
 .sfs-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
@@ -627,6 +637,7 @@
   max-height: 220px;
   overflow-y: auto;
   overflow-x: hidden;
+  overflow-anchor: none;
   padding: 2px 4px 4px 2px;
   box-sizing: border-box;
   scrollbar-width: thin;
@@ -769,12 +780,20 @@
   max-height: min(88vh, 720px);
   overflow-x: hidden;
   overflow-y: auto;
+  overflow-anchor: none;
   background: var(--st-card, var(--surface, #14161b));
   color: var(--st-text, var(--text));
   border: 1px solid var(--st-card-border, rgba(148, 163, 184, 0.22));
   border-radius: 16px;
   padding: 1rem 1rem 1.1rem;
   box-sizing: border-box;
+}
+#setup-all-friends-results {
+  max-height: min(52vh, 360px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-anchor: none;
+  -webkit-overflow-scrolling: touch;
 }
 .sfs-sheet-head {
   display: flex;
@@ -800,6 +819,12 @@
 }
 .sfs-sheet-close svg { width: 16px; height: 16px; }
 #setup-friend-picks[hidden] { display: none !important; }
+#setup-screen,
+#setup-friend-search-wrap,
+#setup-all-friends-sheet,
+.sfs-sheet {
+  overflow-anchor: none;
+}
 #setup-screen:has(#setup-all-friends-sheet:not([hidden])) { overflow: visible; }
 
 /* ---------- Game Setup seating order (adjacent castle / city pairing) ---------- */
