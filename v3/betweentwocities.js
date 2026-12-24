@@ -107,8 +107,36 @@
       input.className = 'b2c-val';
       input.value = String(val);
       input.setAttribute('aria-label', (cat ? cat.label : key) + ' score');
+      input.addEventListener('focus', function () {
+        if (input.value === '0') input.value = '';
+        else try { input.select(); } catch (_) {}
+      });
+      input.addEventListener('input', function () {
+        var raw = String(input.value || '');
+        if (/^0\d/.test(raw)) {
+          var n = Math.trunc(Number(raw));
+          if (Number.isFinite(n)) input.value = String(n);
+        }
+        var live = state();
+        var apiNow = api();
+        if (!live || !apiNow) return;
+        var typed = Math.trunc(Number(input.value));
+        if (!Number.isFinite(typed) || input.value === '') typed = (city && city.scores ? city.scores[key] : 0) || 0;
+        var preview = Object.assign({}, live);
+        preview.cities = live.cities.map(function (c, i) {
+          if (i !== selectedCity) return c;
+          var scores = Object.assign({}, c.scores || {});
+          scores[key] = Math.max(0, typed);
+          return Object.assign({}, c, { scores: scores });
+        });
+        var totalEl = $('b2c-city-total');
+        if (totalEl) totalEl.textContent = String(apiNow.cityTotal(preview, selectedCity));
+      });
       input.addEventListener('change', function () {
-        apply(A.setScore(state(), selectedCity, key, input.value));
+        apply(A.setScore(state(), selectedCity, key, input.value === '' ? 0 : input.value));
+      });
+      input.addEventListener('blur', function () {
+        if (input.value === '') input.value = '0';
       });
       var plus = doc.createElement('button');
       plus.type = 'button';

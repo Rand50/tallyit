@@ -264,7 +264,8 @@
         openPlayersSheet();
       });
     }
-    b.hidden = !(gameIsOpen() && meId());
+    const hidePlayers = !(gameIsOpen() && meId());
+    if (b.hidden !== hidePlayers) b.hidden = hidePlayers;
   }
 
   function sheetEl() {

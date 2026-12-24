@@ -19,7 +19,7 @@
 #v30-edit[hidden] { display: none !important; }
 :is(#v21-end-game-modal, #v30-edit).v30-ls { background: rgba(6, 7, 10, 0.8); }
 .v30-ls .v21-modal-sheet { background: var(--ls-mat), var(--ls-surf); background-color: var(--ls-surf); border: 1px solid var(--ls-line); color: var(--ls-ink);
-  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100svh - 24px); overflow-y: auto; }
 .v30-ls .v21-modal-handle { background: var(--ls-line); }
 .v30-ls .v21-modal-head { margin-bottom: 14px; }
 .v30-ls .v21-modal-title { font: 700 18px/1.2 var(--ls-head-font); color: var(--ls-ink); }

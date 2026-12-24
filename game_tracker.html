@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v86-ios-keyboard-stability-2026-12-24">
+<meta name="score-tracker-build" content="v87-ios-kb-fixed-bars-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -42,7 +42,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
 
 /* ---------- Login (neutral navy) ---------- */
-#login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
+#login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
   background: radial-gradient(circle at 50% 20%, rgba(34,211,238,0.14), transparent 60%), linear-gradient(180deg, #0f172a 0%, var(--bg) 60%, #070c16 100%); }
 #login-view:not([hidden]):not(.auth-hidden) { display: flex; }
 #login-view[hidden], #login-view.auth-hidden, #app-shell[hidden], #app-shell.auth-hidden, .auth-hidden { display: none !important; }
@@ -6846,7 +6846,7 @@ body.theme-seven-wonders #view-active #sw-shell {
   body.theme-seven-wonders #view-active #sw-shell {
     max-width: none !important;
     width: 100% !important;
-    min-height: var(--tt-gt-view-max, calc(100dvh - 168px));
+    min-height: var(--tt-gt-view-max, calc(100svh - 168px));
     display: flex;
     flex-direction: column;
   }
@@ -9589,7 +9589,7 @@ body.theme-backgammon .bg-board {
   margin: 0 auto;
   aspect-ratio: 720 / 1180;
   height: auto;
-  max-height: calc(100dvh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 72px);
+  max-height: calc(100svh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 72px);
   min-height: 0;
   padding: clamp(64px, 16vw, 108px) clamp(22px, 6.4vw, 48px) clamp(16px, 3.6vw, 26px);
   overflow: hidden;
@@ -10019,7 +10019,7 @@ body.theme-tickettoride #ttr-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
   box-sizing: border-box;
@@ -10583,7 +10583,7 @@ body.theme-terraformingmars #tm-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 8px);
   box-sizing: border-box;
@@ -11537,7 +11537,7 @@ body.theme-wingspan #ws-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
   padding: calc(8px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 12px);
   box-sizing: border-box;
@@ -14978,7 +14978,7 @@ body.theme-betweentwocastles .btc-body {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 6px 12px 8px;
+  padding: 6px 12px calc(12px + var(--tt-gt-pad, 60px));
 }
 body.theme-betweentwocastles .btc-main {
   display: flex;
@@ -15025,6 +15025,8 @@ body.theme-betweentwocastles .btc-standings {
 body.theme-betweentwocastles .btc-card {
   display: flex;
   flex-direction: column;
+  overflow: visible;
+  padding-bottom: 12px;
 }
 body.theme-betweentwocastles .btc-card-head {
   display: flex;
@@ -15105,8 +15107,8 @@ body.theme-betweentwocastles .btc-row {
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 30px;
-  height: 30px;
+  min-height: 32px;
+  height: 32px;
   padding: 0 4px;
   border: 0;
   border-bottom: 1px solid rgba(44, 36, 24, 0.08);
@@ -15126,54 +15128,33 @@ body.theme-betweentwocastles .btc-ico {
 }
 body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
 body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
-body.theme-betweentwocastles .btc-val {
-  min-width: 24px;
-  font-size: 16px;
+body.theme-betweentwocastles .btc-val,
+body.theme-betweentwocastles .btc-row input.btc-val,
+body.theme-betweentwocastles.theme-betweentwocastles #btc-rows input.btc-val {
+  width: 52px;
+  min-width: 44px !important;
+  min-height: 28px !important;
+  height: 28px !important;
+  max-height: 28px !important;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--btc-ink);
+  font-size: 16px !important;
   font-weight: 700;
+  line-height: 28px;
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-body.theme-betweentwocastles .btc-entry {
-  display: grid;
-  grid-template-columns: 52px 52px 52px minmax(0, 1fr);
-  gap: 8px;
-  margin-top: 8px;
-}
-body.theme-betweentwocastles .btc-step {
-  min-height: 44px;
-  min-width: 44px;
-  border: 1px solid var(--btc-line);
-  border-radius: 12px;
-  background: #f3ead6;
-  color: var(--btc-ink);
-  font-size: 16px;
-  font-weight: 700;
-  cursor: pointer;
+  box-sizing: border-box;
   touch-action: manipulation;
 }
-body.theme-betweentwocastles .btc-step:disabled { opacity: 0.4; }
-body.theme-betweentwocastles .btc-direct {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-body.theme-betweentwocastles .btc-direct-lab {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--btc-muted);
-}
-body.theme-betweentwocastles .btc-direct input {
-  width: 100%;
-  min-height: 44px;
-  padding: 0 10px;
-  border: 1px solid var(--btc-line);
-  border-radius: 12px;
+body.theme-betweentwocastles .btc-row.is-pick input.btc-val,
+body.theme-betweentwocastles .btc-row input.btc-val:focus {
+  border-color: var(--btc-royal);
   background: #fffdf8;
-  color: var(--btc-ink);
-  font-size: 16px;
-  font-weight: 700;
-  touch-action: manipulation;
+  outline: none;
 }
 body.theme-betweentwocastles .btc-total {
   display: flex;
@@ -15429,11 +15410,12 @@ body.theme-betweentwocastles .btc-scan-cancel {
 
 @media (min-width: 700px) {
   body.theme-betweentwocastles .btc-hero {
-    min-height: calc(132px + var(--tt-sat, 0px));
+    min-height: calc(104px + var(--tt-sat, 0px));
     padding-left: 28px;
     padding-right: 28px;
+    padding-bottom: 6px;
   }
-  body.theme-betweentwocastles .btc-brand { font-size: 40px; margin-top: 52px; }
+  body.theme-betweentwocastles .btc-brand { font-size: 36px; margin-top: 28px; }
   body.theme-betweentwocastles .btc-body {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
@@ -15462,23 +15444,19 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 15px; }
   body.theme-betweentwocastles .btc-panorama { background-position: left center, center, center 38%, center 38%; }
   body.theme-betweentwocastles .btc-body { padding-top: 4px; gap: 12px; }
-  body.theme-betweentwocastles .btc-card { padding: 5px 12px 4px; }
+  body.theme-betweentwocastles .btc-card { padding: 5px 12px 12px; }
   body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
   body.theme-betweentwocastles .btc-scan-btn { min-height: 44px; padding: 0 10px; }
-  body.theme-betweentwocastles .btc-row { min-height: 27px; height: 27px; }
-  body.theme-betweentwocastles .btc-entry {
-    margin-top: 3px;
-    align-items: end;
-  }
-  body.theme-betweentwocastles .btc-direct { flex-direction: row; align-items: center; gap: 8px; }
-  body.theme-betweentwocastles .btc-direct-lab { flex: 0 0 auto; }
+  body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-betweentwocastles .btc-row { min-height: 30px; height: 30px; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body.theme-betweentwocastles .btc-step { transition: none; }
+  body.theme-betweentwocastles .btc-row input.btc-val { transition: none; }
 }
 
 </style>
@@ -17109,7 +17087,7 @@ body.theme-libertalia {
   background-size: 420px auto;
   color: var(--lb-ink);
   font-family: var(--lb-sans);
-  min-height: 100dvh;
+  min-height: 100svh;
   overflow-x: hidden;
 }
 body.theme-libertalia.theme-libertalia.v262-ctl-body.v262-ctl-body {
@@ -17201,7 +17179,7 @@ body.theme-libertalia #lb-shell {
   flex-direction: column;
   width: 100%;
   max-width: 100%;
-  min-height: 100dvh;
+  min-height: 100svh;
   margin: 0;
   padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
   box-sizing: border-box;
@@ -20759,7 +20737,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
     padding-right: 0 !important;
     border: 0 !important;
     box-shadow: none !important;
-    min-height: calc(100dvh - 132px) !important;
+    min-height: calc(100svh - 132px) !important;
   }
 
   #setup-screen.setup-theme-7wonders::before {
@@ -21417,7 +21395,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-azul {
   --st-bg: #faf2e1;
   --st-bg-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #faf2e1;
   background-image: linear-gradient(180deg, #f3d7b0 0%, #f6ebcf 28%, #faf2e1 52%, #faf2e1 100%);
   --st-card: #fff8ea;
@@ -21445,7 +21423,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-liarsdice {
   --st-bg: #efe4d0;
   --st-bg-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f7efe1;
   background-image: linear-gradient(180deg, #e2c48a 0%, #efe4d0 28%, #f7efe1 52%, #f7efe1 100%);
   --st-card: #f7efe1;
@@ -21473,7 +21451,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-cascadia {
   --st-bg: #f8f3e6;
   --st-bg-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px) - 88px);
   background-color: #f8f3e6;
   background-image: linear-gradient(180deg, #d7e4ea 0%, #f3ead4 28%, #f8f3e6 52%, #f8f3e6 100%);
   --st-card: #fffaf0;
@@ -21515,7 +21493,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-wyrmspan {
   --st-bg: #F2ECE0;
   --st-bg-image: linear-gradient(180deg, rgba(42, 28, 12, 0.18), rgba(247, 243, 234, 0.72)), url("assets/wyrmspan/wyrmspan-header-a.webp");
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #F7F3EA;
   background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%);
   --st-card: #FBF6EC;
@@ -21544,7 +21522,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21573,7 +21551,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-yahtzee {
   --st-bg: #fff6e8;
   --st-bg-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #fff6e8;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%);
   --st-card: #fffdf8;
@@ -21602,7 +21580,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-viticulture {
   --st-bg: #f3e6cc;
   --st-bg-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21674,7 +21652,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocities {
   --st-bg: #f6efe0;
   --st-bg-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #d7e6c8 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21703,7 +21681,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-libertalia {
   --st-bg: #e8d3a4;
   --st-bg-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
-  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f3e4bf;
   background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
   --st-card: #f6e7c4;
@@ -23476,7 +23454,7 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
     background-image: none !important;
   }
   body:has(#view-new.view.active #setup-screen.setup-theme-euchre) #view-new {
-    min-height: calc(100dvh - 210px);
+    min-height: calc(100svh - 210px);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -23936,7 +23914,7 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 #v30-edit[hidden] { display: none !important; }
 :is(#v21-end-game-modal, #v30-edit).v30-ls { background: rgba(6, 7, 10, 0.8); }
 .v30-ls .v21-modal-sheet { background: var(--ls-mat), var(--ls-surf); background-color: var(--ls-surf); border: 1px solid var(--ls-line); color: var(--ls-ink);
-  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100dvh - 24px); overflow-y: auto; }
+  font-family: var(--ls-body-font); box-shadow: 0 22px 56px rgba(0, 0, 0, 0.5); max-height: calc(100svh - 24px); overflow-y: auto; }
 .v30-ls .v21-modal-handle { background: var(--ls-line); }
 .v30-ls .v21-modal-head { margin-bottom: 14px; }
 .v30-ls .v21-modal-title { font: 700 18px/1.2 var(--ls-head-font); color: var(--ls-ink); }
@@ -25751,9 +25729,46 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 
 </style>
+<style id="ios-keyboard-css">
+/* Phone keyboard: take fixed bottom chrome out of the compositing
+   layer while a field is focused. iPad and desktop keep the dock,
+   Ready bar, timer, and action tray. */
+@media (max-width: 600px) {
+  html body.tt-kb-open .bottom-nav,
+  html body.tt-kb-open .bottom-nav * {
+    display: none !important;
+  }
+  html body.tt-kb-open #v262-ctl,
+  html body.tt-kb-open .tt-gt,
+  html body.tt-kb-open .tt-fb-chip {
+    display: none !important;
+  }
+  html body.tt-kb-open #v21-setup-spacer {
+    display: none !important;
+    height: 0 !important;
+  }
+  html body.tt-kb-open #v21-sticky-cta {
+    position: static !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: min(100%, var(--tt-col, 560px)) !important;
+    max-width: var(--tt-col, 560px) !important;
+    margin: 12px auto 20px !important;
+  }
+  html body.tt-kb-open,
+  html body.tt-kb-open #login-view,
+  html body.tt-kb-open #setup-screen,
+  html body.tt-kb-open #view-active {
+    min-height: 100svh;
+  }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v86-ios-keyboard-stability-2026-12-24 -->
+<!-- Build: v87-ios-kb-fixed-bars-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -25877,7 +25892,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v86-ios-keyboard-stability-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v87-ios-kb-fixed-bars-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -28055,15 +28070,6 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <p class="btc-scan-auth" id="btc-scan-auth" hidden></p>
         <input class="btc-scan-file" id="btc-scan-file" type="file" accept="image/*" capture="environment" hidden>
         <div class="btc-rows" id="btc-rows"></div>
-        <div class="btc-entry" id="btc-entry">
-          <button type="button" class="btc-step" id="btc-minus" aria-label="Subtract 1">-1</button>
-          <button type="button" class="btc-step" id="btc-plus" aria-label="Add 1">+1</button>
-          <button type="button" class="btc-step" id="btc-plus5" aria-label="Add 5">+5</button>
-          <label class="btc-direct">
-            <span class="btc-direct-lab" id="btc-direct-lab">Food</span>
-            <input id="btc-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct score entry">
-          </label>
-        </div>
         <div class="btc-total">
           <span>Castle Total</span>
           <strong id="btc-castle-total">0</strong>
@@ -45854,6 +45860,12 @@ window.SocialUI = (function () {
   }
   function selectedRow(s, A) {
     var keys = A.activeKeys(s);
+    var input = focusedScoreInput();
+    if (input) {
+      var row = input.closest ? input.closest('.btc-row') : null;
+      var key = row && row.dataset ? row.dataset.key : '';
+      if (key && keys.indexOf(key) >= 0) return key;
+    }
     if (s && s.selectedRow && keys.indexOf(s.selectedRow) >= 0) return s.selectedRow;
     return keys[0];
   }
@@ -45877,16 +45889,20 @@ window.SocialUI = (function () {
     });
   }
 
+  function focusedScoreInput() {
+    var a = doc && doc.activeElement;
+    if (!a || String(a.tagName).toUpperCase() !== 'INPUT') return null;
+    if (!a.classList || !a.classList.contains('btc-val')) return null;
+    var host = $('btc-rows');
+    return host && host.contains(a) ? a : null;
+  }
+
   function typingDirect() {
-    var input = $('btc-direct');
-    return !!(input && doc.activeElement === input);
+    return !!focusedScoreInput();
   }
 
   function setText(el, text) {
     if (el && el.textContent !== text) el.textContent = text;
-  }
-  function setDisabled(btn, dis) {
-    if (btn && btn.disabled !== !!dis) btn.disabled = !!dis;
   }
 
   function normalizeDirectValue(raw) {
@@ -45899,17 +45915,13 @@ window.SocialUI = (function () {
 
   function typedScore(s, A) {
     var stored = (s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0;
-    if (!typingDirect()) return stored;
-    var raw = normalizeDirectValue($('btc-direct').value);
+    var input = focusedScoreInput();
+    if (!input) return stored;
+    var raw = normalizeDirectValue(input.value);
     if (raw === '') return stored;
     var n = Math.trunc(Number(raw));
     if (!Number.isFinite(n)) return stored;
     return Math.max(0, n);
-  }
-
-  function minusDisabled(s, A) {
-    if (typingDirect() && normalizeDirectValue($('btc-direct').value) === '') return true;
-    return typedScore(s, A) <= 0;
   }
 
   function previewState(s, A) {
@@ -45931,15 +45943,16 @@ window.SocialUI = (function () {
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
     var rowKey = selectedRow(s, A);
-    var live = typingDirect() ? normalizeDirectValue($('btc-direct').value) : null;
+    var focused = focusedScoreInput();
     A.activeRows(s).forEach(function (row) {
-      var btn = host.querySelector('.btc-row[data-key="' + row.key + '"]');
-      if (!btn) return;
+      var el = host.querySelector('.btc-row[data-key="' + row.key + '"]');
+      if (!el) return;
       var pick = row.key === rowKey;
-      if (btn.classList.contains('is-pick') !== pick) btn.classList.toggle('is-pick', pick);
-      var val = btn.querySelector('.btc-val');
-      var shown = (live != null && row.key === rowKey && live !== '') ? live : String((castle.scores && castle.scores[row.key]) || 0);
-      setText(val, shown);
+      if (el.classList.contains('is-pick') !== pick) el.classList.toggle('is-pick', pick);
+      var input = el.querySelector('.btc-val');
+      if (!input || input === focused) return;
+      var shown = String((castle.scores && castle.scores[row.key]) || 0);
+      if (input.value !== shown) input.value = shown;
     });
   }
 
@@ -45964,16 +45977,18 @@ window.SocialUI = (function () {
   }
 
   function paintLiveEntry(s, A) {
-    var input = $('btc-direct');
-    if (input && typingDirect()) {
-      var normalized = normalizeDirectValue(input.value);
+    var input = focusedScoreInput();
+    if (input) {
+      var digits = String(input.value || '').replace(/\D/g, '');
+      var normalized = normalizeDirectValue(digits);
       if (normalized !== '' && input.value !== normalized) {
         input.value = normalized;
         try { input.setSelectionRange(normalized.length, normalized.length); } catch (_) {}
+      } else if (input.value !== digits) {
+        input.value = digits;
       }
     }
     var n = typedScore(s, A);
-    setDisabled($('btc-minus'), minusDisabled(s, A));
     paintRowValues(s, A);
     var idx = selectedCastle(s);
     var key = selectedRow(s, A);
@@ -45985,6 +46000,7 @@ window.SocialUI = (function () {
 
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
+    bindRows();
     if (typingDirect() && host.querySelector('.btc-row')) {
       paintRowValues(s, A);
       return;
@@ -45994,21 +46010,23 @@ window.SocialUI = (function () {
     var castle = s.castles[idx];
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
-      btn.dataset.key = row.key;
-      btn.innerHTML = iconSvg(row.key);
+      var el = doc.createElement('div');
+      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.dataset.key = row.key;
+      el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
-      var val = doc.createElement('span'); val.className = 'btc-val';
-      val.textContent = String((castle.scores && castle.scores[row.key]) || 0);
-      btn.appendChild(lab);
-      btn.appendChild(val);
-      btn.addEventListener('click', function () {
-        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
-        apply(A2.selectRow(cur, row.key));
-      });
-      host.appendChild(btn);
+      var input = doc.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.setAttribute('pattern', '[0-9]*');
+      input.className = 'btc-val';
+      input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('aria-label', row.label + ' score');
+      input.setAttribute('autocomplete', 'off');
+      input.setAttribute('enterkeyhint', 'done');
+      el.appendChild(lab);
+      el.appendChild(input);
+      host.appendChild(el);
     });
   }
 
@@ -46031,15 +46049,52 @@ window.SocialUI = (function () {
     });
   }
 
-  function renderEntry(s, A) {
-    var idx = selectedCastle(s);
-    var key = selectedRow(s, A);
-    var row = A.ROWS.filter(function (r) { return r.key === key; })[0];
-    var val = (s.castles[idx].scores && s.castles[idx].scores[key]) || 0;
-    var lab = $('btc-direct-lab'); if (lab) lab.textContent = row ? row.label : 'Score';
-    var input = $('btc-direct');
-    if (input && doc.activeElement !== input) input.value = String(val);
-    setDisabled($('btc-minus'), typingDirect() ? minusDisabled(s, A) : val <= 0);
+  function commitScoreInput(input) {
+    if (!input) return;
+    var row = input.closest ? input.closest('.btc-row') : null;
+    var key = row && row.dataset ? row.dataset.key : '';
+    var raw = normalizeDirectValue(String(input.value || '').replace(/\D/g, ''));
+    if (raw === '') { input.value = '0'; raw = '0'; }
+    else if (input.value !== raw) input.value = raw;
+    var A = api(); var s = state(); if (!A || !s || !key) return;
+    var stored = (s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[key]) || 0;
+    if (String(stored) === String(Number(raw))) return;
+    apply(A.setScore(s, selectedCastle(s), key, raw));
+  }
+
+  function bindRows() {
+    var host = $('btc-rows');
+    if (!host || host.__btcBound) return;
+    host.__btcBound = true;
+    host.addEventListener('click', function (e) {
+      var row = e.target.closest && e.target.closest('.btc-row');
+      if (!row || !host.contains(row)) return;
+      var input = row.querySelector('.btc-val');
+      if (input && e.target !== input) {
+        try { input.focus(); } catch (_) {}
+      }
+    });
+    host.addEventListener('focusin', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      var row = input.closest ? input.closest('.btc-row') : null;
+      var key = row && row.dataset ? row.dataset.key : '';
+      var A = api(); var s = state();
+      if (A && s && key && s.selectedRow !== key) apply(A.selectRow(s, key));
+      if (input.value === '0') input.value = '';
+      else try { input.select(); } catch (_) {}
+    });
+    host.addEventListener('input', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      var A = api(); var s = state(); if (!A || !s) return;
+      paintLiveEntry(s, A);
+    });
+    host.addEventListener('focusout', function (e) {
+      var input = e.target;
+      if (!input || !input.classList || !input.classList.contains('btc-val')) return;
+      commitScoreInput(input);
+    });
   }
 
   function showAuthNote(html) {
@@ -46316,27 +46371,7 @@ window.SocialUI = (function () {
   function bindOnce() {
     if (!doc || bindOnce.done) return;
     bindOnce.done = true;
-    function bump(delta) {
-      var A = api(); var s = state(); if (!A || !s) return;
-      apply(A.bumpScore(s, selectedCastle(s), selectedRow(s, A), delta));
-    }
-    var minus = $('btc-minus'); if (minus) minus.addEventListener('click', function () { bump(-1); });
-    var plus = $('btc-plus'); if (plus) plus.addEventListener('click', function () { bump(1); });
-    var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
-    var input = $('btc-direct');
-    if (input) {
-      input.addEventListener('focus', function () {
-        try { input.select(); } catch (_) {}
-      });
-      input.addEventListener('input', function () {
-        var A = api(); var s = state(); if (!A || !s) return;
-        paintLiveEntry(s, A);
-      });
-      input.addEventListener('change', function () {
-        var A = api(); var s = state(); if (!A || !s) return;
-        apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), normalizeDirectValue(input.value)));
-      });
-    }
+    bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
@@ -46365,7 +46400,6 @@ window.SocialUI = (function () {
       setText($('btc-castle-total'), String(total));
     }
     renderRows(s, A);
-    renderEntry(s, A);
     renderStandings(s, A);
   }
 
@@ -46930,8 +46964,36 @@ window.SocialUI = (function () {
       input.className = 'b2c-val';
       input.value = String(val);
       input.setAttribute('aria-label', (cat ? cat.label : key) + ' score');
+      input.addEventListener('focus', function () {
+        if (input.value === '0') input.value = '';
+        else try { input.select(); } catch (_) {}
+      });
+      input.addEventListener('input', function () {
+        var raw = String(input.value || '');
+        if (/^0\d/.test(raw)) {
+          var n = Math.trunc(Number(raw));
+          if (Number.isFinite(n)) input.value = String(n);
+        }
+        var live = state();
+        var apiNow = api();
+        if (!live || !apiNow) return;
+        var typed = Math.trunc(Number(input.value));
+        if (!Number.isFinite(typed) || input.value === '') typed = (city && city.scores ? city.scores[key] : 0) || 0;
+        var preview = Object.assign({}, live);
+        preview.cities = live.cities.map(function (c, i) {
+          if (i !== selectedCity) return c;
+          var scores = Object.assign({}, c.scores || {});
+          scores[key] = Math.max(0, typed);
+          return Object.assign({}, c, { scores: scores });
+        });
+        var totalEl = $('b2c-city-total');
+        if (totalEl) totalEl.textContent = String(apiNow.cityTotal(preview, selectedCity));
+      });
       input.addEventListener('change', function () {
-        apply(A.setScore(state(), selectedCity, key, input.value));
+        apply(A.setScore(state(), selectedCity, key, input.value === '' ? 0 : input.value));
+      });
+      input.addEventListener('blur', function () {
+        if (input.value === '') input.value = '0';
       });
       var plus = doc.createElement('button');
       plus.type = 'button';
@@ -73463,7 +73525,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         openPlayersSheet();
       });
     }
-    b.hidden = !(gameIsOpen() && meId());
+    const hidePlayers = !(gameIsOpen() && meId());
+    if (b.hidden !== hidePlayers) b.hidden = hidePlayers;
   }
 
   function sheetEl() {
@@ -74254,6 +74317,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function trayReady(tray) {
+    if (!tray) return false;
+    const dock = byId('v262-ctl');
+    if (dock && (dock.hidden || global.getComputedStyle(dock).display === 'none')) return false;
+    const r = tray.getBoundingClientRect();
+    return r.height > 1 && r.top > 1;
+  }
+
   function reserveBand() {
     const root = doc.documentElement;
     const view = byId('view-active');
@@ -74268,6 +74339,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       setStyle(view, 'overflowY', 'auto');
       return;
     }
+    // Hidden dock (tt-kb-open) reports tray top 0; keep the last good band.
+    if (!trayReady(tray) && root.style.getPropertyValue('--tt-gt-view-max')) return;
     const top = Math.max(0, view.getBoundingClientRect().top);
     const trayTop = tray.getBoundingClientRect().top;
     const maxH = Math.max(160, Math.floor(trayTop - 8 - 44 - 20 - top));
@@ -74281,7 +74354,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!wrap || wrap.hidden) return;
     if (typingNow()) return;
     const tray = doc.querySelector('#v262-ctl .v262-ctl-in');
-    if (!tray) return;
+    if (!tray || !trayReady(tray)) return;
     const r = tray.getBoundingClientRect();
     setStyle(wrap, 'left', Math.round(r.left) + 'px');
     setStyle(wrap, 'right', 'auto');
@@ -74568,7 +74641,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       sync();
     }).observe(doc.documentElement, { attributes: true, attributeFilter: ['class'] });
     doc.addEventListener('click', () => { global.setTimeout(sync, 0); }, true);
-    global.addEventListener('resize', place);
+    global.addEventListener('resize', sync);
     global.addEventListener('pageshow', sync);
     doc.addEventListener('visibilitychange', () => { renderPill(); });
     const hist = byId('history-list');
@@ -77878,6 +77951,158 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     renderCard, openSheet, closeSheet, decorateDetail, CARD_W, CARD_H
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="ios-keyboard">
+/* TallyIt iOS keyboard chrome (window.TallyItIosKeyboard).
+   While a text, search, or number field is focused, body.tt-kb-open is set so
+   phone CSS can hide position:fixed bottom bars that iOS Safari lifts into
+   the middle of the screen. A 120ms blur debounce keeps the class on when
+   focus moves from one field to the next. If a game re-render detaches the
+   focused input, teardown still clears tt-kb-open. */
+(function (global) {
+  'use strict';
+
+  var BLUR_MS = 120;
+  var SKIP_TYPES = {
+    checkbox: 1, radio: 1, button: 1, submit: 1, reset: 1,
+    file: 1, hidden: 1, range: 1, color: 1, image: 1
+  };
+
+  function isKeyboardField(el) {
+    if (!el || !el.tagName) return false;
+    var tag = String(el.tagName).toUpperCase();
+    if (tag === 'TEXTAREA' || el.isContentEditable) return true;
+    if (tag !== 'INPUT') return false;
+    var type = String(el.type || 'text').toLowerCase();
+    return !SKIP_TYPES[type];
+  }
+
+  function isLiveField(el) {
+    return isKeyboardField(el) && el.isConnected !== false;
+  }
+
+  function attach(doc) {
+    if (!doc || !doc.body || doc.__ttKbBound) return;
+    doc.__ttKbBound = true;
+    var timer = null;
+    var watch = null;
+    var tracked = null;
+
+    function setOpen(on) {
+      if (!doc.body || !doc.body.classList) return;
+      var was = doc.body.classList.contains('tt-kb-open');
+      if (on) doc.body.classList.add('tt-kb-open');
+      else doc.body.classList.remove('tt-kb-open');
+      if (on) startWatch();
+      else {
+        tracked = null;
+        stopWatch();
+      }
+      if (was && !on) {
+        try { global.dispatchEvent(new Event('resize')); } catch (_) {}
+      }
+    }
+
+    function open(el) {
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (isLiveField(el)) tracked = el;
+      else if (isLiveField(doc.activeElement)) tracked = doc.activeElement;
+      setOpen(true);
+    }
+
+    function shouldStayOpen() {
+      if (tracked && tracked.isConnected === false) return false;
+      return isLiveField(doc.activeElement);
+    }
+
+    function reconcile() {
+      if (!doc.body || !doc.body.classList.contains('tt-kb-open')) return;
+      if (!shouldStayOpen()) setOpen(false);
+    }
+
+    function scheduleClose() {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () {
+        timer = null;
+        if (!shouldStayOpen()) setOpen(false);
+      }, BLUR_MS);
+    }
+
+    function startWatch() {
+      if (watch) return;
+      watch = setInterval(reconcile, 200);
+    }
+    function stopWatch() {
+      if (!watch) return;
+      clearInterval(watch);
+      watch = null;
+    }
+
+    function laterCheck() {
+      if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(reconcile);
+      else setTimeout(reconcile, 0);
+      scheduleClose();
+    }
+
+    doc.addEventListener('focusin', function (e) {
+      if (isKeyboardField(e && e.target) || isLiveField(doc.activeElement)) open(e && e.target);
+    });
+    doc.addEventListener('focusout', function () {
+      scheduleClose();
+    });
+    doc.addEventListener('blur', function (e) {
+      if (isKeyboardField(e && e.target)) laterCheck();
+    }, true);
+    doc.addEventListener('change', function (e) {
+      if (isKeyboardField(e && e.target)) laterCheck();
+    }, true);
+    function onPointer() {
+      if (doc.body.classList.contains('tt-kb-open')) laterCheck();
+    }
+    doc.addEventListener('pointerdown', onPointer, true);
+    doc.addEventListener('click', function (e) {
+      var nav = e && e.target && e.target.closest && e.target.closest('.bottom-nav');
+      if (nav) setOpen(false);
+      else onPointer();
+    }, true);
+    doc.addEventListener('scroll', function () {
+      if (doc.body.classList.contains('tt-kb-open')) reconcile();
+    }, true);
+
+    doc.__ttKbReconcile = reconcile;
+    doc.__ttKbClose = function () { setOpen(false); };
+  }
+
+  function reconcile(doc) {
+    var d = doc || global.document;
+    if (d && typeof d.__ttKbReconcile === 'function') d.__ttKbReconcile();
+  }
+
+  var api = { BLUR_MS: BLUR_MS, isKeyboardField: isKeyboardField, attach: attach, reconcile: reconcile };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TallyItIosKeyboard = api;
+  if (global.document) attach(global.document);
+
+  function hookShowView() {
+    var orig = global.showView;
+    if (typeof orig !== 'function' || orig.__ttKb) return;
+    var wrapped = function () {
+      try {
+        if (global.document && typeof global.document.__ttKbClose === 'function') global.document.__ttKbClose();
+        else if (global.document && global.document.body) global.document.body.classList.remove('tt-kb-open');
+      } catch (_) {}
+      return orig.apply(this, arguments);
+    };
+    wrapped.__ttKb = true;
+    global.showView = wrapped;
+  }
+  if (global.document) {
+    hookShowView();
+    if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', hookShowView);
+    setTimeout(hookShowView, 0);
+  }
+})(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 
 </script>
 </body>

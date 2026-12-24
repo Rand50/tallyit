@@ -344,15 +344,16 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.match(css, /btc-scan-btn/);
   assert.match(css, /\.btc-scan-row \{[\s\S]*?height:\s*auto;[\s\S]*?min-height:\s*52px;[\s\S]*?padding:\s*8px 0;/);
   assert.match(css, /\.btc-scan-row-note \{[\s\S]*?line-height:\s*1\.3;/);
-  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 27px; height: 27px; \}/);
+  assert.match(css, /@media \(min-width: 700px\) \{[\s\S]*?\.btc-hero \{[\s\S]*?min-height:\s*calc\(104px \+ var\(--tt-sat, 0px\)\)/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 30px; height: 30px; \}/);
   assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);
   assert.match(read('sw.js'), /b2castles-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v86-ios-keyboard-stability-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v86-ios-keyboard-stability-2026-12-24'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v86-ios-keyboard-stability-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v86-ios-keyboard-stability-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v87-ios-kb-fixed-bars-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v87-ios-kb-fixed-bars-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v87-ios-kb-fixed-bars-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
