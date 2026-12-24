@@ -133,6 +133,14 @@ t('markup: QUICK-ADD FRIENDS has search, All friends sheet, and existing chips h
   assert.match(shell, /openSetupAllFriends/);
 });
 
+t('markup: both search wrappers keep the left magnifying glass icon', () => {
+  const shell = read('v3/shell.html');
+  const inline = shell.match(/id="setup-friend-search-wrap"[\s\S]*?<\/div>/);
+  const sheet = shell.match(/id="setup-all-friends-sheet"[\s\S]*?id="setup-all-friends-search"/);
+  assert.ok(inline && /class="sfs-search-ico"/.test(inline[0]) && /<circle cx="11" cy="11"/.test(inline[0]));
+  assert.ok(sheet && /class="sfs-search-ico"/.test(sheet[0]) && /<circle cx="11" cy="11"/.test(sheet[0]));
+});
+
 t('engine wires search sync and batch add without changing chip 1-tap ids', () => {
   const engine = read('v3/engine.js');
   assert.match(engine, /TallyItSetupFriendSearch/);
@@ -288,7 +296,10 @@ t('css: friend search results stay capped and do not anchor-scroll while filteri
   const sheet = css.match(/#setup-all-friends-results\s*\{[^}]+\}/);
   assert.ok(sheet, 'missing All friends results rule');
   assert.match(sheet[0], /overflow-anchor:\s*none/);
-  assert.match(css, /#setup-friend-search[\s\S]{0,80}#setup-all-friends-search[\s\S]{0,80}transform:\s*translateZ\(0\)/);
+  const ico = css.match(/\.sfs-search-ico\s*\{[^}]+\}/);
+  assert.ok(ico, 'missing search icon rule');
+  assert.match(ico[0], /z-index:\s*1/);
+  assert.doesNotMatch(css, /#setup-friend-search,\s*#setup-all-friends-search\s*\{[^}]*transform:/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
