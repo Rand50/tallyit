@@ -1,9 +1,9 @@
 /* TallyIt optional game timer (window.TallyItGameTimer).
-   One compact Timer pill on every active game, sitting in the shared chrome above the dock
-   (left edge of the dock tray). Idle is a quiet "Timer" control. Start / pause / resume / reset.
-   Wall-clock elapsed from { elapsedMs, running, startedAtMs } so reloads and backgrounding never drift.
-   Leave / park pauses. Delete clears. Opening Log freezes a running timer; Keep playing leaves it paused.
-   Logged duration_seconds rides on the history record and games.payload / payload.meta (no schema change).
+   Timer state stays on every active game. The floating pill is gone: Start / Pause / Reset
+   live in the header Extras menu. Wall-clock elapsed from { elapsedMs, running, startedAtMs }
+   so reloads and backgrounding never drift. Leave / park pauses. Delete clears. Opening Log
+   freezes a running timer; Keep playing leaves it paused. Logged duration_seconds rides on
+   the history record and games.payload / payload.meta (no schema change).
    Node tests: v3/tests/game_timer_tests.js */
 (function (global) {
   'use strict';
@@ -332,53 +332,22 @@
     setStyle(wrap, 'bottom', Math.round(global.innerHeight - r.top + 8) + 'px');
   }
 
+  let rendering = false;
   function renderPill() {
-    ensureUi();
-    const g = current();
-    const on = activeView() === 'view-active' && !!g && !sheetOpen();
-    setHidden(wrap, !on);
-    if (!on) { stopTick(); clearReserve(); return; }
-    reserveBand();
-    applyDockTheme();
-    const sid = sessionIdOf(g);
-    const s = getState(sid);
-    const ms = elapsedMs(s, now());
-    const idle = !s.used && ms <= 0 && !s.running;
-    const paused = s.used && !s.running;
-    wrap.classList.toggle('is-idle', idle);
-    wrap.classList.toggle('is-running', !!s.running);
-    wrap.classList.toggle('is-paused', paused);
-    const lbl = wrap.querySelector('.tt-gt-lbl');
-    const dot = wrap.querySelector('.tt-gt-dot');
-    const watch = wrap.querySelector('.tt-gt-watch');
-    function setWatch(kind, markup) {
-      if (!watch) return;
-      if (watch.getAttribute('data-ico') === kind) return;
-      watch.setAttribute('data-ico', kind);
-      watch.innerHTML = markup;
-    }
-    if (idle) {
-      setText(lbl, 'Timer');
-      setHidden(dot, true);
-      setWatch('stopwatch', STOPWATCH);
-      setAttr(pill, 'aria-label', 'Start game timer');
-      setHidden(resetBtn, true);
-    } else if (s.running) {
-      setText(lbl, formatLive(ms));
-      setHidden(dot, false);
-      setWatch('pause', PAUSE_ICO);
-      setAttr(pill, 'aria-label', 'Pause game timer, ' + formatLive(ms));
-      setHidden(resetBtn, true);
-      startTick();
-    } else {
-      setText(lbl, formatLive(ms));
-      setHidden(dot, true);
-      setWatch('play', PLAY_ICO);
-      setAttr(pill, 'aria-label', 'Resume game timer, ' + formatLive(ms));
-      setHidden(resetBtn, false);
+    if (rendering) return;
+    rendering = true;
+    try {
+      ensureUi();
+      // Floating timer chrome is retired. Keep the node hidden and reclaim the dock band.
+      setHidden(wrap, true);
       stopTick();
+      clearReserve();
+      if (global.TallyItExtras && typeof TallyItExtras.sync === 'function') {
+        try { TallyItExtras.sync(); } catch (_) {}
+      }
+    } finally {
+      rendering = false;
     }
-    place();
   }
 
   function startTick() {

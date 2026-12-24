@@ -193,7 +193,7 @@ body.theme-betweentwocastles .btc-body {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 6px 12px calc(12px + var(--tt-gt-pad, 60px));
+  padding: 6px 12px calc(12px + var(--tt-gt-pad, 0px));
 }
 body.theme-betweentwocastles .btc-main {
   display: flex;

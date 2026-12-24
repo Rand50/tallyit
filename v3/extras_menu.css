@@ -1,0 +1,213 @@
+/* TallyIt Option A Extras menu. Shared header chrome on active scoring screens.
+   Cream card, 44px taps, 1.75px SVG, no blur, no emoji. High contrast on every theme. */
+
+.tt-extras-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.tt-extras-wrap[hidden] { display: none !important; }
+
+.tt-extras-btn {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 22, 27, 0.88);
+  color: #f4f1ea;
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+.tt-extras-btn:hover,
+.tt-extras-btn:active { filter: brightness(1.06); }
+body .app-header .tt-extras-btn.is-open,
+body .app-header .tt-extras-btn[aria-expanded="true"],
+.tt-extras-btn.is-open,
+.tt-extras-btn[aria-expanded="true"] {
+  background: #1e3a8a !important;
+  border-color: #1e3a8a !important;
+  color: #ffffff !important;
+}
+.tt-extras-btn:focus-visible { outline: 2px solid #d4a853; outline-offset: 2px; }
+
+.tt-extras-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 36px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #1e3a8a;
+  color: #ffffff;
+  border: 1px solid #ffffff;
+  font: 700 10px/18px -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  pointer-events: none;
+}
+.tt-extras-badge[hidden] { display: none !important; }
+
+.tt-extras-menu {
+  position: fixed;
+  top: 56px;
+  right: 12px;
+  left: auto;
+  z-index: 160;
+  width: min(312px, calc(100vw - 24px));
+  max-width: calc(100vw - 24px);
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  background: #faf8f3;
+  color: #1c1915;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tt-extras-menu[hidden] { display: none !important; }
+
+.tt-ex-sec { display: flex; flex-direction: column; gap: 8px; }
+.tt-ex-kicker {
+  font: 700 11px/1.2 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5c554c;
+}
+.tt-ex-timer, .tt-ex-counter, .tt-ex-dice {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tt-ex-live, .tt-ex-count, .tt-ex-roll {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  font-weight: 700;
+  color: #1c1915;
+}
+.tt-ex-live { min-width: 64px; font-size: 20px; }
+.tt-ex-count { min-width: 36px; text-align: center; font-size: 20px; }
+.tt-ex-roll {
+  min-height: 28px;
+  font-size: 16px;
+}
+
+.tt-ex-btn, .tt-ex-die, .tt-ex-step, .tt-ex-tool {
+  box-sizing: border-box;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  background: #ffffff;
+  color: #1c1915;
+  font: 700 14px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.tt-ex-btn { padding: 0 12px; }
+.tt-ex-btn-quiet { background: #f3efe6; }
+.tt-ex-die { min-width: 44px; padding: 0 10px; }
+.tt-ex-die.is-on { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+/* Game themes restyle every .app-header button. Keep Extras menu controls on the cream card. */
+body .app-header .tt-extras-menu .tt-ex-btn,
+body .app-header .tt-extras-menu .tt-ex-die,
+body .app-header .tt-extras-menu .tt-ex-step,
+body .app-header .tt-extras-menu .tt-ex-tool {
+  background: #ffffff;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  color: #1c1915;
+}
+body .app-header .tt-extras-menu .tt-ex-btn-quiet { background: #f3efe6; color: #1c1915; }
+body .app-header .tt-extras-menu .tt-ex-die.is-on {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+.tt-ex-step { width: 44px; padding: 0; font-size: 20px; }
+.tt-ex-tool {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 0 12px;
+  text-align: left;
+}
+.tt-ex-tool-hint { font-weight: 600; font-size: 12px; color: #5c554c; }
+.tt-ex-btn:focus-visible, .tt-ex-die:focus-visible, .tt-ex-step:focus-visible, .tt-ex-tool:focus-visible {
+  outline: 2px solid #1e3a8a;
+  outline-offset: 2px;
+}
+
+/* Games that hide the shared header on scoring: restore a transparent action cluster. */
+body.tt-extras-header-overlay .app-header {
+  display: flex !important;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 48;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.tt-extras-header-overlay .app-header .app-brand { display: none !important; }
+body.tt-extras-header-overlay .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.tt-extras-header-overlay .app-header .v20-fs-btn,
+body.tt-extras-header-overlay .app-header .v20-hmenu-btn,
+body.tt-extras-header-overlay .app-header #btn-activity,
+body.tt-extras-header-overlay .tt-extras-btn {
+  background: #faf8f3;
+  border: 1px solid rgba(28, 25, 21, 0.22);
+  color: #1c1915;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+body.tt-extras-header-overlay .app-header .v20-hmenu-btn svg,
+body.tt-extras-header-overlay .app-header #btn-activity svg,
+body.tt-extras-header-overlay .tt-extras-btn {
+  color: #1c1915;
+  stroke: #1c1915;
+}
+body.tt-extras-header-overlay .app-header .tt-extras-btn.is-open,
+body.tt-extras-header-overlay .app-header .tt-extras-btn[aria-expanded="true"] {
+  background: #1e3a8a !important;
+  border-color: #1e3a8a !important;
+  color: #ffffff !important;
+}
+
+/* Keep scoring titles and first controls below the restored header cluster. */
+body.tt-extras-header-overlay #view-active.view.active {
+  padding-top: calc(52px + var(--tt-sat, 0px)) !important;
+}
+
+html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-events: none !important; }

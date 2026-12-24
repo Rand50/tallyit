@@ -15,22 +15,25 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v88-ios-kb-fill-space-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v88-ios-kb-fill-space-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v88-ios-kb-fill-space-2026-12-24'/m);
+t('cache version is v90-header-scroll-overlap-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v90-header-scroll-overlap-2026-12-24'/m);
 });
 
-t('game timer writes label, icon, hidden, and aria only when the value changed', () => {
+t('game timer keeps the floating pill hidden and skips unchanged hidden writes', () => {
   const js = read('v3/game_timer.js');
   assert.match(js, /function setHidden\(el, hide\) \{ if \(el && el\.hidden !== !!hide\) el\.hidden = !!hide; \}/);
   assert.match(js, /function setText\(el, text\) \{ if \(el && el\.textContent !== text\) el\.textContent = text; \}/);
-  assert.match(js, /if \(watch\.getAttribute\('data-ico'\) === kind\) return;/);
+  assert.match(js, /setHidden\(wrap, true\)/);
+  assert.match(js, /clearReserve\(\)/);
   assert.match(js, /if \(typingNow\(\) && root\.style\.getPropertyValue\('--tt-gt-view-max'\)\)/);
   assert.match(js, /if \(typingNow\(\)\) return;/);
   assert.match(js, /function trayReady\(/);
-  assert.match(js, /if \(!trayReady\(tray\) && root\.style\.getPropertyValue\('--tt-gt-view-max'\)\) return;/);
   assert.ok(!/if \(watch\) watch\.innerHTML = STOPWATCH;/.test(js), 'idle timer must not rewrite the SVG on every sync');
   assert.ok(!/if \(lbl\) lbl\.textContent = 'Timer';/.test(js), 'idle timer must not rewrite the label on every sync');
+  const extras = read('v3/extras_menu.js');
+  assert.match(extras, /data-ex="timer-toggle"/);
+  assert.match(extras, /data-ex="timer-reset"/);
 });
 
 t('dock, undo, copy, and feedback menu skip unchanged attribute writes', () => {
