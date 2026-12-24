@@ -240,6 +240,8 @@ body.theme-betweentwocastles .btc-standings {
 body.theme-betweentwocastles .btc-card {
   display: flex;
   flex-direction: column;
+  overflow: visible;
+  padding-bottom: 12px;
 }
 body.theme-betweentwocastles .btc-card-head {
   display: flex;
@@ -342,21 +344,25 @@ body.theme-betweentwocastles .btc-ico {
 body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
 body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
 body.theme-betweentwocastles .btc-val,
-body.theme-betweentwocastles .btc-row input.btc-val {
-  width: 44px;
-  min-width: 36px !important;
+body.theme-betweentwocastles .btc-row input.btc-val,
+body.theme-betweentwocastles.theme-betweentwocastles #btc-rows input.btc-val {
+  width: 52px;
+  min-width: 44px !important;
   min-height: 28px !important;
-  height: 28px;
+  height: 28px !important;
+  max-height: 28px !important;
   margin: 0;
-  padding: 0 4px;
+  padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: var(--btc-ink);
   font-size: 16px !important;
   font-weight: 700;
+  line-height: 28px;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  box-sizing: border-box;
   touch-action: manipulation;
 }
 body.theme-betweentwocastles .btc-row.is-pick input.btc-val,
@@ -652,13 +658,15 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 15px; }
   body.theme-betweentwocastles .btc-panorama { background-position: left center, center, center 38%, center 38%; }
   body.theme-betweentwocastles .btc-body { padding-top: 4px; gap: 12px; }
-  body.theme-betweentwocastles .btc-card { padding: 5px 12px 4px; }
+  body.theme-betweentwocastles .btc-card { padding: 5px 12px 12px; }
   body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
   body.theme-betweentwocastles .btc-scan-btn { min-height: 44px; padding: 0 10px; }
-  body.theme-betweentwocastles .btc-row { min-height: 32px; height: 32px; }
+  body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-betweentwocastles .btc-row { min-height: 30px; height: 30px; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

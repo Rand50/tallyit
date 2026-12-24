@@ -21,13 +21,14 @@ function t(name, fn) {
 function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
 function fakeField(tag, type) {
-  return { tagName: String(tag || 'INPUT').toUpperCase(), type: type || 'text', isContentEditable: false };
+  return { tagName: String(tag || 'INPUT').toUpperCase(), type: type || 'text', isContentEditable: false, isConnected: true };
 }
 
 function makeDoc() {
-  const listeners = { focusin: [], focusout: [] };
+  const listeners = {};
   const classes = new Set();
   const body = {
+    tagName: 'BODY',
     classList: {
       add(c) { classes.add(c); },
       remove(c) { classes.delete(c); },
@@ -104,6 +105,22 @@ t('blur restore waits about 120ms, then clears tt-kb-open', async () => {
   assert.ok(!doc.body.classList.contains('tt-kb-open'), 'tt-kb-open stayed after blur');
 });
 
+t('removing a focused input without focusout still clears tt-kb-open', async () => {
+  const kb = require('../ios_keyboard.js');
+  const doc = makeDoc();
+  kb.attach(doc);
+  const input = fakeField('INPUT', 'number');
+  doc.activeElement = input;
+  doc.fire('focusin', input);
+  assert.ok(doc.body.classList.contains('tt-kb-open'));
+  input.isConnected = false;
+  doc.activeElement = doc.body;
+  if (typeof kb.reconcile === 'function') kb.reconcile(doc);
+  else doc.fire('pointerdown', input);
+  await sleep(160);
+  assert.ok(!doc.body.classList.contains('tt-kb-open'), 'tt-kb-open stayed after the focused input was detached');
+});
+
 t('checkbox focus does not open the keyboard class', () => {
   const kb = require('../ios_keyboard.js');
   const doc = makeDoc();
@@ -116,7 +133,8 @@ t('checkbox focus does not open the keyboard class', () => {
 
 t('mobile CSS hides the fixed dock, action bar, and timer, and un-fixes Start Scoring', () => {
   const css = read('v3/ios_keyboard.css');
-  assert.match(css, /@media[^{]*(max-width:\s*900px|pointer:\s*coarse)/);
+  assert.match(css, /@media\s*\(\s*max-width:\s*600px\s*\)/);
+  assert.ok(!/pointer:\s*coarse/.test(css), 'iPad must keep chrome while typing');
   assert.match(css, /body\.tt-kb-open[\s\S]*\.bottom-nav[\s\S]*display:\s*none\s*!important/);
   assert.match(css, /body\.tt-kb-open[\s\S]*#v262-ctl[\s\S]*display:\s*none\s*!important/);
   assert.match(css, /body\.tt-kb-open[\s\S]*\.tt-gt[\s\S]*display:\s*none\s*!important/);
@@ -144,7 +162,22 @@ t('Between Two Castles scores are inline numeric inputs on each category row', (
   assert.match(ui, /className = 'btc-val'|className = \"btc-val\"/);
   assert.match(ui, /function focusedScoreInput\(/);
   assert.match(css, /\.btc-row input\.btc-val[\s\S]*?font-size:\s*16px/);
+  assert.match(css, /#btc-rows input\.btc-val[\s\S]*?min-height:\s*28px\s*!important/);
+  assert.match(css, /#btc-rows input\.btc-val[\s\S]*?height:\s*28px/);
   assert.match(css, /\.btc-body \{[\s\S]*?padding:[^;]*var\(--tt-gt-pad/);
+});
+
+t('Between Two Cities clears a focused 0 and updates the city total while typing', () => {
+  const ui = read('v3/betweentwocities.js');
+  assert.match(ui, /addEventListener\('input'/);
+  assert.match(ui, /addEventListener\('focus'/);
+  assert.match(ui, /value === '0'|value === \"0\"/);
+  assert.match(ui, /cityTotal/);
+});
+
+t('Players menu hidden flag is written only when it changes', () => {
+  const js = read('v3/game_friends.js');
+  assert.match(js, /if \(b\.hidden !==/);
 });
 
 t('built page includes the keyboard module after the shared chrome', () => {

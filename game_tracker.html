@@ -15025,6 +15025,8 @@ body.theme-betweentwocastles .btc-standings {
 body.theme-betweentwocastles .btc-card {
   display: flex;
   flex-direction: column;
+  overflow: visible;
+  padding-bottom: 12px;
 }
 body.theme-betweentwocastles .btc-card-head {
   display: flex;
@@ -15127,21 +15129,25 @@ body.theme-betweentwocastles .btc-ico {
 body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
 body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
 body.theme-betweentwocastles .btc-val,
-body.theme-betweentwocastles .btc-row input.btc-val {
-  width: 44px;
-  min-width: 36px !important;
+body.theme-betweentwocastles .btc-row input.btc-val,
+body.theme-betweentwocastles.theme-betweentwocastles #btc-rows input.btc-val {
+  width: 52px;
+  min-width: 44px !important;
   min-height: 28px !important;
-  height: 28px;
+  height: 28px !important;
+  max-height: 28px !important;
   margin: 0;
-  padding: 0 4px;
+  padding: 0 8px;
   border: 1px solid transparent;
   border-radius: 8px;
   background: transparent;
   color: var(--btc-ink);
   font-size: 16px !important;
   font-weight: 700;
+  line-height: 28px;
   font-variant-numeric: tabular-nums;
   text-align: right;
+  box-sizing: border-box;
   touch-action: manipulation;
 }
 body.theme-betweentwocastles .btc-row.is-pick input.btc-val,
@@ -15437,13 +15443,15 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-game-name { margin-top: 2px; font-size: 15px; }
   body.theme-betweentwocastles .btc-panorama { background-position: left center, center, center 38%, center 38%; }
   body.theme-betweentwocastles .btc-body { padding-top: 4px; gap: 12px; }
-  body.theme-betweentwocastles .btc-card { padding: 5px 12px 4px; }
+  body.theme-betweentwocastles .btc-card { padding: 5px 12px 12px; }
   body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
   body.theme-betweentwocastles .btc-scan-btn { min-height: 44px; padding: 0 10px; }
-  body.theme-betweentwocastles .btc-row { min-height: 32px; height: 32px; }
+  body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
+  body.theme-betweentwocastles .btc-row { min-height: 30px; height: 30px; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -25721,10 +25729,10 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 
 </style>
 <style id="ios-keyboard-css">
-/* iPhone / touch keyboard: take fixed bottom chrome out of the compositing
-   layer while a field is focused. Desktop (fine pointer, wide viewport) keeps
-   the dock, Ready bar, timer, and action tray. */
-@media (max-width: 900px), (pointer: coarse) {
+/* Phone keyboard: take fixed bottom chrome out of the compositing
+   layer while a field is focused. iPad and desktop keep the dock,
+   Ready bar, timer, and action tray. */
+@media (max-width: 600px) {
   html body.tt-kb-open .bottom-nav,
   html body.tt-kb-open .bottom-nav * {
     display: none !important;
@@ -46955,8 +46963,36 @@ window.SocialUI = (function () {
       input.className = 'b2c-val';
       input.value = String(val);
       input.setAttribute('aria-label', (cat ? cat.label : key) + ' score');
+      input.addEventListener('focus', function () {
+        if (input.value === '0') input.value = '';
+        else try { input.select(); } catch (_) {}
+      });
+      input.addEventListener('input', function () {
+        var raw = String(input.value || '');
+        if (/^0\d/.test(raw)) {
+          var n = Math.trunc(Number(raw));
+          if (Number.isFinite(n)) input.value = String(n);
+        }
+        var live = state();
+        var apiNow = api();
+        if (!live || !apiNow) return;
+        var typed = Math.trunc(Number(input.value));
+        if (!Number.isFinite(typed) || input.value === '') typed = (city && city.scores ? city.scores[key] : 0) || 0;
+        var preview = Object.assign({}, live);
+        preview.cities = live.cities.map(function (c, i) {
+          if (i !== selectedCity) return c;
+          var scores = Object.assign({}, c.scores || {});
+          scores[key] = Math.max(0, typed);
+          return Object.assign({}, c, { scores: scores });
+        });
+        var totalEl = $('b2c-city-total');
+        if (totalEl) totalEl.textContent = String(apiNow.cityTotal(preview, selectedCity));
+      });
       input.addEventListener('change', function () {
-        apply(A.setScore(state(), selectedCity, key, input.value));
+        apply(A.setScore(state(), selectedCity, key, input.value === '' ? 0 : input.value));
+      });
+      input.addEventListener('blur', function () {
+        if (input.value === '') input.value = '0';
       });
       var plus = doc.createElement('button');
       plus.type = 'button';
@@ -73488,7 +73524,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         openPlayersSheet();
       });
     }
-    b.hidden = !(gameIsOpen() && meId());
+    const hidePlayers = !(gameIsOpen() && meId());
+    if (b.hidden !== hidePlayers) b.hidden = hidePlayers;
   }
 
   function sheetEl() {
@@ -77918,9 +77955,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 <script id="ios-keyboard">
 /* TallyIt iOS keyboard chrome (window.TallyItIosKeyboard).
    While a text, search, or number field is focused, body.tt-kb-open is set so
-   mobile CSS can hide position:fixed bottom bars that iOS Safari lifts into
+   phone CSS can hide position:fixed bottom bars that iOS Safari lifts into
    the middle of the screen. A 120ms blur debounce keeps the class on when
-   focus moves from one field to the next. */
+   focus moves from one field to the next. If a game re-render detaches the
+   focused input, teardown still clears tt-kb-open. */
 (function (global) {
   'use strict';
 
@@ -77939,46 +77977,130 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return !SKIP_TYPES[type];
   }
 
+  function isLiveField(el) {
+    return isKeyboardField(el) && el.isConnected !== false;
+  }
+
   function attach(doc) {
     if (!doc || !doc.body || doc.__ttKbBound) return;
     doc.__ttKbBound = true;
     var timer = null;
+    var watch = null;
+    var tracked = null;
 
     function setOpen(on) {
       if (!doc.body || !doc.body.classList) return;
       var was = doc.body.classList.contains('tt-kb-open');
       if (on) doc.body.classList.add('tt-kb-open');
       else doc.body.classList.remove('tt-kb-open');
+      if (on) startWatch();
+      else {
+        tracked = null;
+        stopWatch();
+      }
       if (was && !on) {
         try { global.dispatchEvent(new Event('resize')); } catch (_) {}
       }
     }
 
-    function open() {
+    function open(el) {
       if (timer) { clearTimeout(timer); timer = null; }
+      if (isLiveField(el)) tracked = el;
+      else if (isLiveField(doc.activeElement)) tracked = doc.activeElement;
       setOpen(true);
+    }
+
+    function shouldStayOpen() {
+      if (tracked && tracked.isConnected === false) return false;
+      return isLiveField(doc.activeElement);
+    }
+
+    function reconcile() {
+      if (!doc.body || !doc.body.classList.contains('tt-kb-open')) return;
+      if (!shouldStayOpen()) setOpen(false);
     }
 
     function scheduleClose() {
       if (timer) clearTimeout(timer);
       timer = setTimeout(function () {
         timer = null;
-        if (!isKeyboardField(doc.activeElement)) setOpen(false);
+        if (!shouldStayOpen()) setOpen(false);
       }, BLUR_MS);
     }
 
+    function startWatch() {
+      if (watch) return;
+      watch = setInterval(reconcile, 200);
+    }
+    function stopWatch() {
+      if (!watch) return;
+      clearInterval(watch);
+      watch = null;
+    }
+
+    function laterCheck() {
+      if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(reconcile);
+      else setTimeout(reconcile, 0);
+      scheduleClose();
+    }
+
     doc.addEventListener('focusin', function (e) {
-      if (isKeyboardField(e && e.target) || isKeyboardField(doc.activeElement)) open();
+      if (isKeyboardField(e && e.target) || isLiveField(doc.activeElement)) open(e && e.target);
     });
     doc.addEventListener('focusout', function () {
       scheduleClose();
     });
+    doc.addEventListener('blur', function (e) {
+      if (isKeyboardField(e && e.target)) laterCheck();
+    }, true);
+    doc.addEventListener('change', function (e) {
+      if (isKeyboardField(e && e.target)) laterCheck();
+    }, true);
+    function onPointer() {
+      if (doc.body.classList.contains('tt-kb-open')) laterCheck();
+    }
+    doc.addEventListener('pointerdown', onPointer, true);
+    doc.addEventListener('click', function (e) {
+      var nav = e && e.target && e.target.closest && e.target.closest('.bottom-nav');
+      if (nav) setOpen(false);
+      else onPointer();
+    }, true);
+    doc.addEventListener('scroll', function () {
+      if (doc.body.classList.contains('tt-kb-open')) reconcile();
+    }, true);
+
+    doc.__ttKbReconcile = reconcile;
+    doc.__ttKbClose = function () { setOpen(false); };
   }
 
-  var api = { BLUR_MS: BLUR_MS, isKeyboardField: isKeyboardField, attach: attach };
+  function reconcile(doc) {
+    var d = doc || global.document;
+    if (d && typeof d.__ttKbReconcile === 'function') d.__ttKbReconcile();
+  }
+
+  var api = { BLUR_MS: BLUR_MS, isKeyboardField: isKeyboardField, attach: attach, reconcile: reconcile };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.TallyItIosKeyboard = api;
   if (global.document) attach(global.document);
+
+  function hookShowView() {
+    var orig = global.showView;
+    if (typeof orig !== 'function' || orig.__ttKb) return;
+    var wrapped = function () {
+      try {
+        if (global.document && typeof global.document.__ttKbClose === 'function') global.document.__ttKbClose();
+        else if (global.document && global.document.body) global.document.body.classList.remove('tt-kb-open');
+      } catch (_) {}
+      return orig.apply(this, arguments);
+    };
+    wrapped.__ttKb = true;
+    global.showView = wrapped;
+  }
+  if (global.document) {
+    hookShowView();
+    if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', hookShowView);
+    setTimeout(hookShowView, 0);
+  }
 })(typeof window !== 'undefined' ? window : (typeof globalThis !== 'undefined' ? globalThis : this));
 
 </script>

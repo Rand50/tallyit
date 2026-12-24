@@ -1,7 +1,7 @@
-/* iPhone / touch keyboard: take fixed bottom chrome out of the compositing
-   layer while a field is focused. Desktop (fine pointer, wide viewport) keeps
-   the dock, Ready bar, timer, and action tray. */
-@media (max-width: 900px), (pointer: coarse) {
+/* Phone keyboard: take fixed bottom chrome out of the compositing
+   layer while a field is focused. iPad and desktop keep the dock,
+   Ready bar, timer, and action tray. */
+@media (max-width: 600px) {
   html body.tt-kb-open .bottom-nav,
   html body.tt-kb-open .bottom-nav * {
     display: none !important;
