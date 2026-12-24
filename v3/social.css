@@ -1,6 +1,7 @@
 /* Touch & mobile-safe defaults */
 .soc-tab, .soc-pill, .soc-preset-pill, .soc-friend-pick, .soc-copy-btn,
-.soc-icon-btn, .soc-filter-pill, .soc-modal-close {
+.soc-icon-btn, .soc-filter-pill, .soc-modal-close, .sfs-row, .sfs-add-btn,
+.sfs-search-clear, .sfs-clear-link, .sfs-sheet-close {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
@@ -552,3 +553,224 @@
 .soc-lb-filter-row select { width: auto; max-width: 60%; padding: .35rem .6rem; border-radius: 10px; }
 .soc-add-self { margin: 0; }
 .soc-outgoing-note { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Game Setup friend search + multi-select ---------- */
+.sfs-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 0.55rem;
+  box-sizing: border-box;
+}
+.sfs-search-ico {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--st-muted, var(--muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+.sfs-search-ico svg { width: 16px; height: 16px; }
+.sfs-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 48px 10px 36px;
+  border-radius: 12px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-input-bg, var(--bg));
+  color: var(--st-input-text, var(--text));
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sfs-search-input::-webkit-search-cancel-button,
+.sfs-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.sfs-search-input:focus {
+  border-color: var(--st-accent, var(--accent));
+  box-shadow: 0 0 0 3px var(--st-accent-soft, rgba(212, 168, 83, 0.15));
+}
+.sfs-search-input::placeholder { color: var(--st-input-placeholder, var(--muted)); }
+.sfs-search-clear {
+  position: absolute;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--st-muted, var(--muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sfs-search-clear[hidden] { display: none !important; }
+.sfs-search-clear svg { width: 16px; height: 16px; }
+.sfs-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0 0.45rem;
+  max-width: 100%;
+}
+.sfs-results[hidden] { display: none !important; }
+.sfs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-surface, var(--surface2));
+  color: var(--st-text, var(--text));
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.sfs-row.is-selected {
+  background: var(--st-accent-soft, rgba(212, 168, 83, 0.15));
+  border-color: var(--st-accent, var(--accent));
+}
+.sfs-row.is-added,
+.sfs-row:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+.sfs-check {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--st-surface-border, var(--border));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--st-accent, var(--accent));
+  background: var(--st-input-bg, var(--bg));
+}
+.sfs-row.is-selected .sfs-check {
+  border-color: var(--st-accent, var(--accent));
+  background: var(--st-accent-soft, rgba(212, 168, 83, 0.18));
+}
+.sfs-check svg { width: 14px; height: 14px; }
+.sfs-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sfs-added {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--st-muted, var(--muted));
+}
+.sfs-empty {
+  margin: 0.2rem 0 0.5rem;
+  padding: 0.85rem 0.75rem;
+  border-radius: 12px;
+  border: 1px dashed var(--st-surface-border, var(--border));
+  color: var(--st-muted, var(--muted));
+  font-size: 14px;
+  text-align: center;
+}
+.sfs-cap {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  color: var(--st-muted, var(--muted));
+}
+.sfs-cap[hidden] { display: none !important; }
+.sfs-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.15rem 0 0.2rem;
+  scroll-margin-bottom: 108px;
+}
+.sfs-add-btn { scroll-margin-bottom: 108px; }
+.sfs-cta[hidden] { display: none !important; }
+.sfs-add-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--st-cta-bg, var(--accent));
+  color: var(--st-cta-text, #0c0d10);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sfs-clear-link {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  border: none;
+  background: none;
+  color: var(--st-accent, var(--accent));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sfs-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  background: rgba(4, 8, 18, 0.78);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+.sfs-sheet-backdrop[hidden] { display: none !important; }
+@media (min-width: 560px) {
+  .sfs-sheet-backdrop { align-items: center; }
+}
+.sfs-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: min(88vh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--st-card, var(--surface, #14161b));
+  color: var(--st-text, var(--text));
+  border: 1px solid var(--st-card-border, rgba(148, 163, 184, 0.22));
+  border-radius: 16px;
+  padding: 1rem 1rem 1.1rem;
+  box-sizing: border-box;
+}
+.sfs-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.sfs-sheet-head h3 { margin: 0; font-size: 18px; }
+.sfs-sheet-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--st-surface, var(--surface2));
+  border: 1px solid var(--st-surface-border, var(--border));
+  color: var(--st-muted, var(--muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sfs-sheet-close svg { width: 16px; height: 16px; }
+#setup-friend-picks[hidden] { display: none !important; }
+#setup-screen:has(#setup-all-friends-sheet:not([hidden])) { overflow: visible; }

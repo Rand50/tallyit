@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v81-libertalia-2026-12-23">
+<meta name="score-tracker-build" content="v83-setup-friend-search-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -784,7 +784,8 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 <style id="social-theme">
 /* Touch & mobile-safe defaults */
 .soc-tab, .soc-pill, .soc-preset-pill, .soc-friend-pick, .soc-copy-btn,
-.soc-icon-btn, .soc-filter-pill, .soc-modal-close {
+.soc-icon-btn, .soc-filter-pill, .soc-modal-close, .sfs-row, .sfs-add-btn,
+.sfs-search-clear, .sfs-clear-link, .sfs-sheet-close {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
   -webkit-user-select: none;
@@ -1336,6 +1337,227 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .soc-lb-filter-row select { width: auto; max-width: 60%; padding: .35rem .6rem; border-radius: 10px; }
 .soc-add-self { margin: 0; }
 .soc-outgoing-note { font-size: .8rem; color: var(--muted); }
+
+/* ---------- Game Setup friend search + multi-select ---------- */
+.sfs-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0 0 0.55rem;
+  box-sizing: border-box;
+}
+.sfs-search-ico {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--st-muted, var(--muted));
+  pointer-events: none;
+  display: inline-flex;
+}
+.sfs-search-ico svg { width: 16px; height: 16px; }
+.sfs-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 10px 48px 10px 36px;
+  border-radius: 12px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-input-bg, var(--bg));
+  color: var(--st-input-text, var(--text));
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.25;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.sfs-search-input::-webkit-search-cancel-button,
+.sfs-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.sfs-search-input:focus {
+  border-color: var(--st-accent, var(--accent));
+  box-shadow: 0 0 0 3px var(--st-accent-soft, rgba(212, 168, 83, 0.15));
+}
+.sfs-search-input::placeholder { color: var(--st-input-placeholder, var(--muted)); }
+.sfs-search-clear {
+  position: absolute;
+  right: 2px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--st-muted, var(--muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sfs-search-clear[hidden] { display: none !important; }
+.sfs-search-clear svg { width: 16px; height: 16px; }
+.sfs-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0 0 0.45rem;
+  max-width: 100%;
+}
+.sfs-results[hidden] { display: none !important; }
+.sfs-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid var(--st-surface-border, var(--border));
+  background: var(--st-surface, var(--surface2));
+  color: var(--st-text, var(--text));
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.sfs-row.is-selected {
+  background: var(--st-accent-soft, rgba(212, 168, 83, 0.15));
+  border-color: var(--st-accent, var(--accent));
+}
+.sfs-row.is-added,
+.sfs-row:disabled {
+  opacity: 0.72;
+  cursor: default;
+}
+.sfs-check {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 1.5px solid var(--st-surface-border, var(--border));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--st-accent, var(--accent));
+  background: var(--st-input-bg, var(--bg));
+}
+.sfs-row.is-selected .sfs-check {
+  border-color: var(--st-accent, var(--accent));
+  background: var(--st-accent-soft, rgba(212, 168, 83, 0.18));
+}
+.sfs-check svg { width: 14px; height: 14px; }
+.sfs-name { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.sfs-added {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--st-muted, var(--muted));
+}
+.sfs-empty {
+  margin: 0.2rem 0 0.5rem;
+  padding: 0.85rem 0.75rem;
+  border-radius: 12px;
+  border: 1px dashed var(--st-surface-border, var(--border));
+  color: var(--st-muted, var(--muted));
+  font-size: 14px;
+  text-align: center;
+}
+.sfs-cap {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  color: var(--st-muted, var(--muted));
+}
+.sfs-cap[hidden] { display: none !important; }
+.sfs-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.15rem 0 0.2rem;
+  scroll-margin-bottom: 108px;
+}
+.sfs-add-btn { scroll-margin-bottom: 108px; }
+.sfs-cta[hidden] { display: none !important; }
+.sfs-add-btn {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--st-cta-bg, var(--accent));
+  color: var(--st-cta-text, #0c0d10);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sfs-clear-link {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.4rem;
+  border: none;
+  background: none;
+  color: var(--st-accent, var(--accent));
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sfs-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 92;
+  background: rgba(4, 8, 18, 0.78);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.75rem;
+  box-sizing: border-box;
+}
+.sfs-sheet-backdrop[hidden] { display: none !important; }
+@media (min-width: 560px) {
+  .sfs-sheet-backdrop { align-items: center; }
+}
+.sfs-sheet {
+  width: 100%;
+  max-width: 460px;
+  max-height: min(88vh, 720px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--st-card, var(--surface, #14161b));
+  color: var(--st-text, var(--text));
+  border: 1px solid var(--st-card-border, rgba(148, 163, 184, 0.22));
+  border-radius: 16px;
+  padding: 1rem 1rem 1.1rem;
+  box-sizing: border-box;
+}
+.sfs-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.sfs-sheet-head h3 { margin: 0; font-size: 18px; }
+.sfs-sheet-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--st-surface, var(--surface2));
+  border: 1px solid var(--st-surface-border, var(--border));
+  color: var(--st-muted, var(--muted));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.sfs-sheet-close svg { width: 16px; height: 16px; }
+#setup-friend-picks[hidden] { display: none !important; }
+#setup-screen:has(#setup-all-friends-sheet:not([hidden])) { overflow: visible; }
 
 
 
@@ -19886,9 +20108,11 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 
 #setup-screen[class*="setup-theme-"] select,
 #setup-screen[class*="setup-theme-"] input[type="text"],
+#setup-screen[class*="setup-theme-"] input[type="search"],
 #setup-screen[class*="setup-theme-"] input[type="number"],
 #setup-screen[class*="setup-theme-"] #version-select,
-#setup-screen[class*="setup-theme-"] #new-player-name {
+#setup-screen[class*="setup-theme-"] #new-player-name,
+#setup-screen[class*="setup-theme-"] #setup-friend-search {
   background: var(--st-input-bg);
   border: 1.5px solid var(--st-surface-border);
   color: var(--st-input-text);
@@ -25183,7 +25407,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v81-libertalia-2026-12-23 -->
+<!-- Build: v83-setup-friend-search-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -25307,7 +25531,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v81-libertalia-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v83-setup-friend-search-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -25481,9 +25705,20 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
         <div id="setup-friends-wrap" class="soc-setup-block hidden" hidden>
           <div class="soc-setup-label">
             <span>Quick-add Friends</span>
-            <button type="button" class="soc-setup-link" onclick="showView('social'); SocialUI.switchSocialTab('friends')">All friends</button>
+            <button type="button" class="soc-setup-link" onclick="openSetupAllFriends && openSetupAllFriends()">All friends</button>
+          </div>
+          <div id="setup-friend-search-wrap" class="sfs-search-wrap">
+            <span class="sfs-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+            <input type="search" id="setup-friend-search" class="sfs-search-input" placeholder="Search friends..." autocomplete="off" enterkeyhint="search" aria-label="Search friends">
+            <button type="button" class="sfs-search-clear" id="setup-friend-search-clear" data-sfs-act="clear-search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
           </div>
           <div class="soc-strip" id="setup-friend-picks" role="list" aria-label="Quick add friends"></div>
+          <div id="setup-friend-search-results" class="sfs-results" role="list" aria-label="Matching friends" hidden></div>
+          <p id="setup-friend-cap" class="sfs-cap" role="status" hidden></p>
+          <div id="setup-friend-cta" class="sfs-cta" hidden>
+            <button type="button" class="sfs-add-btn" id="setup-friend-add" data-sfs-act="add">Add friends</button>
+            <button type="button" class="sfs-clear-link" id="setup-friend-clear" data-sfs-act="clear-picks">Clear</button>
+          </div>
         </div>
 
         <!-- Casual guest name input -->
@@ -25600,6 +25835,26 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     </svg>
   </button>
 </div>
+  <!-- Game Setup: All friends search + multi-select sheet -->
+  <div id="setup-all-friends-sheet" class="sfs-sheet-backdrop hidden" hidden role="dialog" aria-modal="true" aria-labelledby="setup-all-friends-title">
+    <div class="sfs-sheet">
+      <div class="sfs-sheet-head">
+        <h3 id="setup-all-friends-title">All friends</h3>
+        <button type="button" class="sfs-sheet-close" data-sfs-act="close-sheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div class="sfs-search-wrap">
+        <span class="sfs-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span>
+        <input type="search" id="setup-all-friends-search" class="sfs-search-input" placeholder="Search friends..." autocomplete="off" enterkeyhint="search" aria-label="Search friends">
+        <button type="button" class="sfs-search-clear" id="setup-all-friends-search-clear" data-sfs-act="clear-sheet-search" aria-label="Clear search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </div>
+      <div id="setup-all-friends-results" class="sfs-results" role="list" aria-label="All friends"></div>
+      <p id="setup-all-friends-cap" class="sfs-cap" role="status" hidden></p>
+      <div id="setup-all-friends-cta" class="sfs-cta" hidden>
+        <button type="button" class="sfs-add-btn" id="setup-all-friends-add" data-sfs-act="add">Add friends</button>
+        <button type="button" class="sfs-clear-link" id="setup-all-friends-clear" data-sfs-act="clear-picks">Clear</button>
+      </div>
+    </div>
+  </div>
   </div>
   </section>
 
@@ -32054,6 +32309,336 @@ window.SocialUI = (function () {
     copyFriendCode
   };
 })();
+
+</script>
+<script id="setup-friend-search">
+/* TallyIt Game Setup: friend search + multi-select.
+   Pure helpers are unit-tested. UI lives on QUICK-ADD FRIENDS and the All friends sheet.
+   Empty search keeps the existing 1-tap friend chips. */
+(function (global) {
+  'use strict';
+
+  const lc = (s) => String(s == null ? '' : s).trim().toLowerCase();
+  const esc = (s) => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+
+  function friendId(f) {
+    return String((f && (f.userId || f.user_id || f.id)) || '');
+  }
+  function friendName(f) {
+    return String((f && (f.displayName || f.display_name || f.name || f.fullName || f.full_name)) || 'Friend');
+  }
+  function haystack(f) {
+    if (!f) return '';
+    return [
+      f.displayName, f.display_name, f.name, f.fullName, f.full_name,
+      f.username, f.userName, f.handle, f.friendCode, f.friend_code
+    ].filter((v) => v != null && String(v).trim() !== '').map(lc).join(' ');
+  }
+  function filterFriends(friends, query) {
+    const list = Array.isArray(friends) ? friends : [];
+    const q = lc(query);
+    if (!q) return list.slice();
+    return list.filter((f) => haystack(f).indexOf(q) !== -1);
+  }
+  function remainingSlots(rosterCount, maxPlayers) {
+    const max = Number(maxPlayers);
+    if (!max || max < 1) return Infinity;
+    return Math.max(0, max - (Number(rosterCount) || 0));
+  }
+  function idList(ids) {
+    return (ids || []).map((id) => String(id)).filter(Boolean);
+  }
+  function isAdded(uid, addedIds) {
+    const id = String(uid || '');
+    return !!id && idList(addedIds).some((a) => a.toLowerCase() === id.toLowerCase());
+  }
+  function togglePick(selectedIds, uid, opts) {
+    const o = opts || {};
+    const id = String(uid || '');
+    const selected = idList(selectedIds);
+    if (!id) return selected;
+    if (isAdded(id, o.addedIds)) return selected;
+    const idx = selected.findIndex((s) => s.toLowerCase() === id.toLowerCase());
+    if (idx !== -1) {
+      selected.splice(idx, 1);
+      return selected;
+    }
+    if (selected.length >= remainingSlots(o.rosterCount, o.maxPlayers)) return selected;
+    selected.push(id);
+    return selected;
+  }
+  function rowState(friend, opts) {
+    const o = opts || {};
+    const uid = friendId(friend);
+    const added = isAdded(uid, o.addedIds);
+    const selected = idList(o.selectedIds).some((s) => s.toLowerCase() === uid.toLowerCase());
+    const room = remainingSlots(o.rosterCount, o.maxPlayers);
+    const capped = !added && !selected && idList(o.selectedIds).length >= room;
+    return {
+      uid,
+      name: friendName(friend),
+      added,
+      selected,
+      capped,
+      disabled: added || capped,
+      label: added ? 'Added' : (selected ? 'Selected' : 'Select')
+    };
+  }
+  function planBatchAdd(spec) {
+    const s = spec || {};
+    const friends = Array.isArray(s.friends) ? s.friends : [];
+    const byId = new Map(friends.map((f) => [friendId(f).toLowerCase(), f]));
+    const added = idList(s.addedIds);
+    const room = remainingSlots(s.rosterCount, s.maxPlayers);
+    const add = [];
+    let skippedDup = 0;
+    idList(s.selectedIds).forEach((id) => {
+      if (isAdded(id, added) || add.some((f) => friendId(f).toLowerCase() === id.toLowerCase())) {
+        skippedDup += 1;
+        return;
+      }
+      const f = byId.get(id.toLowerCase());
+      if (!f) return;
+      if (add.length >= room) return;
+      add.push(f);
+    });
+    const wanted = idList(s.selectedIds).filter((id) => !isAdded(id, added)).length;
+    return { add, skippedDup, capped: wanted > add.length };
+  }
+  function addLabel(n) {
+    const c = Number(n) || 0;
+    return c === 1 ? 'Add 1 friend' : 'Add ' + c + ' friends';
+  }
+  function capNote(maxPlayers) {
+    const max = Number(maxPlayers) || 0;
+    return max ? ('Max ' + max + ' players for this game') : '';
+  }
+
+  const api = {
+    friendId, friendName, haystack, filterFriends, remainingSlots,
+    togglePick, rowState, planBatchAdd, addLabel, capNote, isAdded
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TallyItSetupFriendSearch = api;
+
+  const doc = global.document;
+  if (!doc) return;
+
+  const SEARCH_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>';
+  const CHECK_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  const X_ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+
+  let query = '';
+  let sheetQuery = '';
+  let selectedIds = [];
+  let sheetOpen = false;
+  let bound = false;
+  let lastCtx = { friends: [], addedIds: [], rosterCount: 0, maxPlayers: 0 };
+
+  function byId(id) { return doc.getElementById(id); }
+  function ctxNow() {
+    if (typeof global.setupFriendSearchContext === 'function') {
+      try { return global.setupFriendSearchContext() || lastCtx; } catch (_) { return lastCtx; }
+    }
+    return lastCtx;
+  }
+
+  function setHidden(el, hide) {
+    if (!el) return;
+    el.hidden = !!hide;
+    el.classList.toggle('hidden', !!hide);
+  }
+
+  function renderRows(host, friends, q, ctx) {
+    if (!host) return;
+    const hits = filterFriends(friends, q);
+    if (!hits.length) {
+      host.innerHTML = '<p class="sfs-empty" role="status">No matching friends</p>';
+      return;
+    }
+    host.innerHTML = hits.map((f) => {
+      const st = rowState(f, {
+        selectedIds,
+        addedIds: ctx.addedIds,
+        rosterCount: ctx.rosterCount,
+        maxPlayers: ctx.maxPlayers
+      });
+      const cls = ['sfs-row', st.selected ? 'is-selected' : '', st.added ? 'is-added' : '', st.disabled ? 'is-disabled' : ''].filter(Boolean).join(' ');
+      const mark = st.added ? 'Added' : (st.selected ? CHECK_ICO : '');
+      return '<button type="button" class="' + cls + '" data-sfs-uid="' + esc(st.uid) + '"'
+        + (st.disabled ? ' disabled' : '')
+        + ' aria-pressed="' + (st.selected ? 'true' : 'false') + '"'
+        + ' aria-label="' + esc(st.name + (st.added ? ', Added' : (st.selected ? ', selected' : ''))) + '">'
+        + '<span class="sfs-check" aria-hidden="true">' + mark + '</span>'
+        + '<span class="sfs-name">' + esc(st.name) + '</span>'
+        + (st.added ? '<span class="sfs-added">Added</span>' : '')
+        + '</button>';
+    }).join('');
+  }
+
+  function renderCta(prefix, ctx) {
+    const wrap = byId(prefix + '-cta');
+    const btn = byId(prefix + '-add');
+    const clear = byId(prefix + '-clear');
+    const note = byId(prefix + '-cap');
+    const n = selectedIds.length;
+    setHidden(wrap, n < 1);
+    if (btn) {
+      btn.textContent = addLabel(n);
+      btn.disabled = n < 1;
+    }
+    if (clear) clear.hidden = n < 1;
+    const room = remainingSlots(ctx.rosterCount, ctx.maxPlayers);
+    const showCap = !!(ctx.maxPlayers && (n >= room || ctx.rosterCount >= ctx.maxPlayers));
+    if (note) {
+      note.textContent = showCap ? capNote(ctx.maxPlayers) : '';
+      setHidden(note, !showCap);
+    }
+  }
+
+  function syncClear(inputId, clearId, value) {
+    const clear = byId(clearId);
+    if (clear) clear.hidden = !String(value || '').length;
+    const input = byId(inputId);
+    if (input && input.value !== value) input.value = value;
+  }
+
+  function paint() {
+    const ctx = ctxNow();
+    lastCtx = ctx;
+    const friends = ctx.friends || [];
+    const searching = lc(query).length > 0;
+    const picks = byId('setup-friend-picks');
+    const results = byId('setup-friend-search-results');
+    const searchWrap = byId('setup-friend-search-wrap');
+    setHidden(searchWrap, !friends.length);
+    syncClear('setup-friend-search', 'setup-friend-search-clear', query);
+    if (picks) setHidden(picks, searching);
+    if (results) {
+      setHidden(results, !searching);
+      if (searching) renderRows(results, friends, query, ctx);
+    }
+    renderCta('setup-friend', ctx);
+
+    const sheet = byId('setup-all-friends-sheet');
+    if (sheet) {
+      setHidden(sheet, !sheetOpen);
+      if (sheetOpen) {
+        syncClear('setup-all-friends-search', 'setup-all-friends-search-clear', sheetQuery);
+        renderRows(byId('setup-all-friends-results'), friends, sheetQuery, ctx);
+        renderCta('setup-all-friends', ctx);
+      }
+    }
+  }
+
+  function pruneSelected(ctx) {
+    const live = new Set((ctx.friends || []).map((f) => friendId(f).toLowerCase()));
+    selectedIds = selectedIds.filter((id) => live.has(String(id).toLowerCase()) && !isAdded(id, ctx.addedIds));
+  }
+
+  function sync(ctx) {
+    lastCtx = ctx || ctxNow();
+    pruneSelected(lastCtx);
+    paint();
+  }
+
+  function onToggle(uid) {
+    const ctx = ctxNow();
+    selectedIds = togglePick(selectedIds, uid, {
+      addedIds: ctx.addedIds,
+      rosterCount: ctx.rosterCount,
+      maxPlayers: ctx.maxPlayers
+    });
+    paint();
+  }
+
+  function clearSelection() {
+    selectedIds = [];
+    paint();
+  }
+
+  function commitAdd() {
+    const ctx = ctxNow();
+    const plan = planBatchAdd({
+      friends: ctx.friends,
+      selectedIds,
+      addedIds: ctx.addedIds,
+      rosterCount: ctx.rosterCount,
+      maxPlayers: ctx.maxPlayers
+    });
+    if (typeof global.addSetupFriendsBatch === 'function') {
+      global.addSetupFriendsBatch(plan.add.map((f) => friendId(f)));
+    }
+    selectedIds = [];
+    query = '';
+    sheetQuery = '';
+    sheetOpen = false;
+    paint();
+  }
+
+  function openSheet() {
+    sheetOpen = true;
+    sheetQuery = query;
+    paint();
+    const input = byId('setup-all-friends-search');
+    if (input) try { input.focus(); } catch (_) {}
+  }
+  function closeSheet() {
+    sheetOpen = false;
+    paint();
+  }
+
+  function bind() {
+    if (bound) return;
+    bound = true;
+    const inline = byId('setup-friend-search');
+    if (inline) {
+      inline.addEventListener('input', () => { query = inline.value; paint(); });
+    }
+    const sheetInput = byId('setup-all-friends-search');
+    if (sheetInput) {
+      sheetInput.addEventListener('input', () => { sheetQuery = sheetInput.value; paint(); });
+    }
+    doc.addEventListener('click', (ev) => {
+      const t = ev.target && ev.target.closest ? ev.target.closest('[data-sfs-uid], [data-sfs-act]') : null;
+      if (!t) return;
+      if (t.hasAttribute('data-sfs-uid')) {
+        if (t.disabled) return;
+        onToggle(t.getAttribute('data-sfs-uid'));
+        return;
+      }
+      const act = t.getAttribute('data-sfs-act');
+      if (act === 'clear-search') { query = ''; paint(); const i = byId('setup-friend-search'); if (i) i.focus(); }
+      else if (act === 'clear-sheet-search') { sheetQuery = ''; paint(); const i = byId('setup-all-friends-search'); if (i) i.focus(); }
+      else if (act === 'clear-picks') clearSelection();
+      else if (act === 'add') commitAdd();
+      else if (act === 'close-sheet') closeSheet();
+    });
+    const sheet = byId('setup-all-friends-sheet');
+    if (sheet) {
+      sheet.addEventListener('click', (ev) => { if (ev.target === sheet) closeSheet(); });
+    }
+    doc.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape' && sheetOpen) { ev.preventDefault(); closeSheet(); }
+    });
+  }
+
+  api.sync = sync;
+  api.bind = bind;
+  api.openSheet = openSheet;
+  api.closeSheet = closeSheet;
+  api.getSelectedIds = () => selectedIds.slice();
+  api._reset = () => { query = ''; sheetQuery = ''; selectedIds = []; sheetOpen = false; };
+
+  global.openSetupAllFriends = openSheet;
+  global.closeSetupAllFriends = closeSheet;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bind, { once: true });
+  else bind();
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 
@@ -55200,6 +55785,34 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const gp = byId('setup-group-presets'); if (gp) gp.innerHTML = groups.map((g) => ui.renderGroupPresetPill(g, !!(setupGroup && setupGroup.id === g.id))).join('');
       const fp = byId('setup-friend-picks'); if (fp) fp.innerHTML = acc.map((f) => ui.renderFriendPickPill(f, setupFriends.some((s) => s.userId === f.userId))).join('');
     }
+    syncSetupFriendSearch();
+  }
+  function setupFriendSearchContext() {
+    const acc = social.friends.accepted || [];
+    const g = gameById(selectedGame);
+    return {
+      friends: acc,
+      addedIds: setupFriends.map((f) => f.userId),
+      rosterCount: setupParticipants().length,
+      maxPlayers: (g && g.maxPlayers) || 0
+    };
+  }
+  function syncSetupFriendSearch() {
+    const api = global.TallyItSetupFriendSearch;
+    if (api && typeof api.sync === 'function') api.sync(setupFriendSearchContext());
+  }
+  function addSetupFriendsBatch(uids) {
+    const acc = social.friends.accepted || [];
+    const g = gameById(selectedGame);
+    const max = (g && g.maxPlayers) || 0;
+    (uids || []).forEach((uid) => {
+      if (!uid || setupFriends.some((f) => String(f.userId) === String(uid))) return;
+      if (max && setupParticipants().length >= max) return;
+      const f = acc.find((a) => String(a.userId) === String(uid));
+      if (!f) return;
+      setupFriends.push({ name: memberName(f), userId: f.userId });
+    });
+    if (currentView === 'new') renderSetupPlayers();
   }
   function removeSelf() { selfIncluded = false; renderSetupPlayers(); }
   function addSelf() { selfIncluded = true; renderSetupPlayers(); }
@@ -55921,7 +56534,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
-    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
+    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
