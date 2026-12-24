@@ -53,8 +53,12 @@ function asUser(token: string) {
   });
 }
 
-async function scanImage(payload: { mimeType: string; data: string; castleName: string; apiKey: string }) {
-  const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent';
+const PRIMARY_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent';
+const FALLBACK_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent';
+const BUSY = { ok: false, status: 503, message: 'Scan Castle is busy. Try again in a moment or enter scores by hand.' };
+const SCAN_FAIL = { ok: false, status: 502, message: 'Could not read that castle photo. Try again or enter scores by hand.' };
+
+async function callGemini(url: string, payload: { mimeType: string; data: string; castleName: string; apiKey: string }) {
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -72,13 +76,25 @@ async function scanImage(payload: { mimeType: string; data: string; castleName: 
       generationConfig: { responseMimeType: 'application/json', temperature: 0.1 },
     }),
   });
-  if (res.status === 429) return { ok: false, status: 503, message: 'Scan Castle is busy. Try again in a moment or enter scores by hand.' };
-  if (!res.ok) return { ok: false, status: 502, message: 'Could not read that castle photo. Try again or enter scores by hand.' };
+  if (res.status === 429 || res.status === 503) return { ok: false, httpStatus: res.status, ...BUSY };
+  if (!res.ok) return { ok: false, httpStatus: res.status, ...SCAN_FAIL };
   const json = await res.json();
   const text = json?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text || '').join('') || '';
   const parsed = parseGeminiJson(text);
-  if (!parsed) return { ok: false, status: 502, message: 'Could not read that castle photo. Try again or enter scores by hand.' };
+  if (!parsed) return { ok: false, httpStatus: res.status, ...SCAN_FAIL };
   return { ok: true, data: parsed };
+}
+
+async function scanImage(payload: { mimeType: string; data: string; castleName: string; apiKey: string }) {
+  const first = await callGemini(PRIMARY_URL, payload);
+  if (first.ok) return first;
+  if (first.httpStatus === 429 || first.httpStatus === 503) {
+    const second = await callGemini(FALLBACK_URL, payload);
+    if (second.ok) return second;
+    if (second.httpStatus === 429 || second.httpStatus === 503) return BUSY;
+    return second;
+  }
+  return first;
 }
 
 const handle = createHandler({

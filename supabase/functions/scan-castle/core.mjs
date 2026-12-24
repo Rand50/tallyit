@@ -86,8 +86,19 @@ export function sanitizeScan(raw) {
     const text = w.trim();
     if (text) warnings.push(text);
   });
+  if (rooms.length > 0) {
+    const roomSums = {};
+    ALL_KEYS.forEach((k) => { roomSums[k] = 0; });
+    rooms.forEach((room) => { roomSums[room.category] += room.points; });
+    ALL_KEYS.forEach((k) => {
+      const roomCount = rooms.filter((room) => room.category === k).length;
+      if (k === 'bonusCards' && categories.bonusCards > 0 && roomCount === 0) return;
+      if (roomCount > 0 || categories[k] > 0) categories[k] = scanInt(roomSums[k]);
+    });
+  }
   const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
-  return { confidence, categories, rooms, warnings, total };
+  const guarded = total === 0 && rooms.length === 0 ? 'low' : confidence;
+  return { confidence: guarded, categories, rooms, warnings, total };
 }
 
 export function parseGeminiJson(text) {

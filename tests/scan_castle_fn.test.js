@@ -51,14 +51,45 @@ const KEYS = [
       warnings: ['blurry outdoor tile']
     });
     assert.deepStrictEqual(Object.keys(scan.categories), KEYS);
-    assert.strictEqual(scan.categories.food, 4);
-    assert.strictEqual(scan.categories.living, 0);
-    assert.strictEqual(scan.categories.utility, 6);
-    assert.strictEqual(scan.categories.outdoor, 99);
+    assert.strictEqual(scan.categories.food, 0);
+    assert.strictEqual(scan.categories.living, 3);
+    assert.strictEqual(scan.categories.utility, 0);
+    assert.strictEqual(scan.categories.outdoor, 0);
     assert.ok(!('alcove' in scan.categories));
     assert.strictEqual(scan.confidence, 'medium');
     assert.strictEqual(scan.rooms[0].name, 'Map Room');
     assert.deepStrictEqual(scan.warnings, ['blurry outdoor tile']);
+  });
+
+  t('sanitizeScan drops phantom category totals when rooms are present and keeps bonusCards', () => {
+    const scan = sanitizeScan({
+      confidence: 'high',
+      categories: { food: 7, living: 8, grandFoyers: 8, bonusCards: 4, throneRoom: 4 },
+      rooms: [
+        { name: 'Wine Room', category: 'food', points: 4, note: 'sleeping rooms above and below' },
+        { name: 'Kitchen', category: 'food', points: 3, note: 'utility rooms left and right' }
+      ],
+      warnings: []
+    });
+    assert.strictEqual(scan.rooms.length, 2);
+    assert.strictEqual(scan.categories.food, 7);
+    assert.strictEqual(scan.categories.living, 0);
+    assert.strictEqual(scan.categories.grandFoyers, 0);
+    assert.strictEqual(scan.categories.throneRoom, 0);
+    assert.strictEqual(scan.categories.bonusCards, 4);
+    assert.strictEqual(scan.total, 11);
+  });
+
+  t('sanitizeScan forces low confidence when total and rooms are both empty', () => {
+    const scan = sanitizeScan({
+      confidence: 'medium',
+      categories: { food: 0, living: 0 },
+      rooms: [],
+      warnings: ['blurry photo']
+    });
+    assert.strictEqual(scan.total, 0);
+    assert.strictEqual(scan.rooms.length, 0);
+    assert.strictEqual(scan.confidence, 'low');
   });
 
   t('OPTIONS preflight 204, GET 405', async () => {
@@ -96,8 +127,8 @@ const KEYS = [
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.ok, true);
     assert.strictEqual(r.body.confidence, 'high');
-    assert.strictEqual(r.body.categories.food, 7);
-    assert.strictEqual(r.body.categories.throneRoom, 4);
+    assert.strictEqual(r.body.categories.food, 4);
+    assert.strictEqual(r.body.categories.throneRoom, 0);
     assert.ok(!('alcove' in r.body.categories));
     assert.strictEqual(r.body.rooms[0].category, 'food');
     assert.strictEqual(h.calls[1][0], 'scanImage');
@@ -131,8 +162,13 @@ const KEYS = [
     assert.ok(/Deno\.env\.get\('SUPABASE_URL'\)/.test(src));
     assert.ok(/Deno\.env\.get\('SUPABASE_ANON_KEY'\)/.test(src));
     assert.ok(/auth\.getUser\(token\)/.test(src));
-    assert.ok(/gemini-2\.5-flash/.test(src));
+    assert.ok(/gemini-3\.5-flash-lite/.test(src));
+    assert.ok(/gemini-3\.1-flash-lite/.test(src));
+    assert.ok(/generativelanguage\.googleapis\.com\/v1beta\/models\/gemini-3\.5-flash-lite:generateContent/.test(src));
+    assert.ok(/status === 429/.test(src) && /status === 503/.test(src));
+    assert.ok(/Scan Castle is busy/.test(src));
     assert.ok(/responseMimeType/.test(src));
+    assert.ok(!/gemini-2\.5-flash/.test(src));
     assert.ok(!/eyJ[A-Za-z0-9_-]{10,}/.test(src), 'no hard-coded JWT-looking keys');
     const cfg = fs.readFileSync(path.join(__dirname, '../supabase/config.toml'), 'utf8');
     assert.ok(/\[functions\.scan-castle\]/.test(cfg) && /verify_jwt\s*=\s*true/.test(cfg));
