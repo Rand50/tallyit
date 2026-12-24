@@ -623,6 +623,33 @@
   max-width: 100%;
 }
 .sfs-results[hidden] { display: none !important; }
+#setup-friend-search-results {
+  max-height: 220px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 4px 4px 2px;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: var(--st-accent-border, rgba(212, 168, 83, 0.45)) transparent;
+  -webkit-overflow-scrolling: touch;
+}
+#setup-friend-search-results::-webkit-scrollbar { width: 6px; }
+#setup-friend-search-results::-webkit-scrollbar-thumb {
+  background: var(--st-accent-border, rgba(212, 168, 83, 0.45));
+  border-radius: 999px;
+}
+#setup-friend-search-results::-webkit-scrollbar-track { background: transparent; }
+@media (min-width: 1024px) {
+  #setup-friend-search-results {
+    max-height: 100px;
+    gap: 4px;
+    padding: 2px 4px 2px 2px;
+  }
+  #setup-friend-search-results .sfs-row {
+    padding-top: 0.28rem;
+    padding-bottom: 0.28rem;
+  }
+}
 .sfs-row {
   display: flex;
   align-items: center;
