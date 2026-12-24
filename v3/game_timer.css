@@ -1,9 +1,9 @@
-/* TallyIt optional game timer. Shared chrome: one pill above the dock on every active game.
+/* TallyIt optional game timer. Logic stays; the floating pill is retired in favor of Extras.
    Solid surfaces, 44px taps, tabular-nums, 1.75px SVG, no blur, no emoji. */
 
 .tt-gt {
   --v262-surf: #14161b; --v262-fg: #f2f3f5; --v262-frame: rgba(255,255,255,0.22); --v262-acc: #d4a853; --v262-acc-ink: #14161b;
-  position: fixed; z-index: 46; display: flex; align-items: center; gap: 6px;
+  position: fixed; z-index: 46; display: none !important; align-items: center; gap: 6px;
   left: 12px; bottom: 160px; margin: 0; padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
   pointer-events: none;

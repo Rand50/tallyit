@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v88-ios-kb-fill-space-2026-12-24'
+BUILD = 'v89-extras-menu-2026-12-24'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1647,6 +1647,22 @@ if 'id="ios-keyboard-css"' not in html:
 assert html.count('id="ios-keyboard"') == 1 and html.count('id="ios-keyboard-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('ios keyboard ok', len(html))
+# ---- v89 Option A Extras menu: header dropdown for Timer, Dice Roller, Counter, per-game tools ----
+_ex_css = (V/'extras_menu.css').read_text()
+_ex_js = (V/'extras_menu.js').read_text(); assert 'global.TallyItExtras' in _ex_js and 'function getGameExtras' in _ex_js
+for _n, _t in [('css', _ex_css), ('js', _ex_js)]:
+    assert not _emoji.search(_t), 'emoji in extras menu ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _ex_css, flags=re.S)): raise SystemExit('extras_menu.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="extras-menu-css"' not in html:
+    _ex_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _ex_css)
+    _ex_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _ex_css_out)
+    html = html.replace('</head>', '<style id="extras-menu-css">\n' + _ex_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="extras-menu">\n' + _ex_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="extras-menu"') == 1 and html.count('id="extras-menu-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('extras menu ok', len(html))
 
 
 

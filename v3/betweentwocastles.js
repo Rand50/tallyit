@@ -610,6 +610,6 @@
     return { ok: true, sides: list };
   }
 
-  global.BetweenTwoCastlesUI = { render: render, previewScan: previewScan };
+  global.BetweenTwoCastlesUI = { render: render, previewScan: previewScan, startScan: startScan };
   global.BetweenTwoCastlesSetup = { pending: pending };
 })(typeof window !== 'undefined' ? window : globalThis);
