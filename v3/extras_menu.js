@@ -216,7 +216,7 @@
   }
 
   let wrap = null, btn = null, menu = null, badge = null, open = false, tick = 0, lastSid = '';
-  let dieSides = 6, dieCount = 1, lastRoll = null;
+  let dieSides = 6, dieCount = 1, lastRoll = null, lastDiceGame = '';
 
   function svg(inner) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
@@ -323,6 +323,7 @@
       btn.style.background = '';
       btn.style.borderColor = '';
       btn.style.color = '';
+      lastDiceGame = '';
       renderMenu();
       placeMenu();
     } else {
@@ -386,13 +387,16 @@
     const count = getCounter(sessionIdOf(g)).value;
     const toggleLbl = snap.running ? 'Pause' : (snap.used && snap.elapsedMs > 0 ? 'Resume' : 'Start');
     if (cfg.dice) {
+      const def = cfg.dice.options.find((o) => o.label === cfg.dice.defaultLabel) || cfg.dice.options[0];
       const allowed = cfg.dice.options.some((o) => o.count === dieCount && o.sides === dieSides);
-      if (!allowed) {
-        const def = cfg.dice.options.find((o) => o.label === cfg.dice.defaultLabel) || cfg.dice.options[0];
+      if (lastDiceGame !== type || !allowed) {
         dieCount = def.count;
         dieSides = def.sides;
         lastRoll = null;
+        lastDiceGame = type;
       }
+    } else {
+      lastDiceGame = '';
     }
     let html =
       '<div class="tt-ex-sec">' +

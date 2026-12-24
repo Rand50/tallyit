@@ -25941,6 +25941,21 @@ body .app-header .tt-extras-btn[aria-expanded="true"],
 .tt-ex-btn-quiet { background: #f3efe6; }
 .tt-ex-die { min-width: 44px; padding: 0 10px; }
 .tt-ex-die.is-on { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+/* Game themes restyle every .app-header button. Keep Extras menu controls on the cream card. */
+body .app-header .tt-extras-menu .tt-ex-btn,
+body .app-header .tt-extras-menu .tt-ex-die,
+body .app-header .tt-extras-menu .tt-ex-step,
+body .app-header .tt-extras-menu .tt-ex-tool {
+  background: #ffffff;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  color: #1c1915;
+}
+body .app-header .tt-extras-menu .tt-ex-btn-quiet { background: #f3efe6; color: #1c1915; }
+body .app-header .tt-extras-menu .tt-ex-die.is-on {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
 .tt-ex-step { width: 44px; padding: 0; font-size: 20px; }
 .tt-ex-tool {
   display: flex;
@@ -78539,7 +78554,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   let wrap = null, btn = null, menu = null, badge = null, open = false, tick = 0, lastSid = '';
-  let dieSides = 6, dieCount = 1, lastRoll = null;
+  let dieSides = 6, dieCount = 1, lastRoll = null, lastDiceGame = '';
 
   function svg(inner) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>';
@@ -78646,6 +78661,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       btn.style.background = '';
       btn.style.borderColor = '';
       btn.style.color = '';
+      lastDiceGame = '';
       renderMenu();
       placeMenu();
     } else {
@@ -78709,13 +78725,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const count = getCounter(sessionIdOf(g)).value;
     const toggleLbl = snap.running ? 'Pause' : (snap.used && snap.elapsedMs > 0 ? 'Resume' : 'Start');
     if (cfg.dice) {
+      const def = cfg.dice.options.find((o) => o.label === cfg.dice.defaultLabel) || cfg.dice.options[0];
       const allowed = cfg.dice.options.some((o) => o.count === dieCount && o.sides === dieSides);
-      if (!allowed) {
-        const def = cfg.dice.options.find((o) => o.label === cfg.dice.defaultLabel) || cfg.dice.options[0];
+      if (lastDiceGame !== type || !allowed) {
         dieCount = def.count;
         dieSides = def.sides;
         lastRoll = null;
+        lastDiceGame = type;
       }
+    } else {
+      lastDiceGame = '';
     }
     let html =
       '<div class="tt-ex-sec">' +

@@ -127,6 +127,21 @@ body .app-header .tt-extras-btn[aria-expanded="true"],
 .tt-ex-btn-quiet { background: #f3efe6; }
 .tt-ex-die { min-width: 44px; padding: 0 10px; }
 .tt-ex-die.is-on { background: #1e3a8a; border-color: #1e3a8a; color: #ffffff; }
+/* Game themes restyle every .app-header button. Keep Extras menu controls on the cream card. */
+body .app-header .tt-extras-menu .tt-ex-btn,
+body .app-header .tt-extras-menu .tt-ex-die,
+body .app-header .tt-extras-menu .tt-ex-step,
+body .app-header .tt-extras-menu .tt-ex-tool {
+  background: #ffffff;
+  border: 1px solid rgba(44, 36, 24, 0.18);
+  color: #1c1915;
+}
+body .app-header .tt-extras-menu .tt-ex-btn-quiet { background: #f3efe6; color: #1c1915; }
+body .app-header .tt-extras-menu .tt-ex-die.is-on {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
 .tt-ex-step { width: 44px; padding: 0; font-size: 20px; }
 .tt-ex-tool {
   display: flex;

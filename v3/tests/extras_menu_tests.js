@@ -144,6 +144,16 @@ t('rolling a die increments the persisted roll counter', () => {
   assert.strictEqual(X.getCounter(sid).value, 2);
 });
 
+t('Extras menu dice active state beats game header button CSS', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'extras_menu.css'), 'utf8');
+  assert.match(css, /body \.app-header \.tt-extras-menu \.tt-ex-die\.is-on \{[\s\S]*background:\s*#1e3a8a/);
+  const yahtzee = fs.readFileSync(path.join(__dirname, '..', 'yahtzee.css'), 'utf8');
+  assert.match(yahtzee, /body\.theme-yahtzee \.app-header button/);
+  assert.strictEqual(X.getExtrasConfig('yahtzee').dice.defaultLabel, '5d6');
+});
+
 t('5d6 rolls five values in 1..6 and reports the sum', () => {
   const roll = X.rollDice(5, 6, () => 0.5);
   assert.strictEqual(roll.dice.length, 5);
