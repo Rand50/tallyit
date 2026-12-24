@@ -115,7 +115,10 @@
       betweentwocities: 'betweentwocities',
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
-      'between two cities': 'betweentwocities'
+      'between two cities': 'betweentwocities',
+      libertalia: 'libertalia',
+      'winds of galecrest': 'libertalia',
+      'libertalia winds of galecrest': 'libertalia'
     };
     return aliases[k] || k;
   }
@@ -501,6 +504,7 @@
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
       }
     ],
+    libertalia: [],
     betweentwocities: [
       {
         key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',

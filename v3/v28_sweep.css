@@ -237,6 +237,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-
   object-position: center top;
   background: #efe4cc;
 }
+#setup-screen.setup-theme-libertalia { --st-sticky-bg: #f3e4bf; }
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) {
+  background-color: #f3e4bf !important;
+  background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%) !important;
+  --st-sticky-bg: #f3e4bf;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .app-brand-mark {
+  color: #3a2a16 !important;
+}
+#game-grid .game-card[data-game="libertalia"] .game-art {
+  object-fit: cover;
+  object-position: center;
+  background: #3aa0c8;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) {
   background-color: #fff6e8 !important;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%) !important;
@@ -376,6 +395,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
   #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
+  #game-grid .game-card[data-game="libertalia"] .game-art { object-fit: cover; object-position: center; background: #3aa0c8; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }

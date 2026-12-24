@@ -80,6 +80,10 @@
     'between_two_cities': 'betweentwocities',
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
+    'libertalia': 'libertalia',
+    'winds of galecrest': 'libertalia',
+    'libertalia winds of galecrest': 'libertalia',
+    'libertalia: winds of galecrest': 'libertalia',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -970,6 +974,22 @@
         aliases: ['Essential Edition', 'Essential', 'Between Two Castles'],
         differences: ['2-8 players.', 'Each player scores the lower of their two castles.', 'Highest lower-castle wins; the higher castle breaks a tie.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 8, lowWins: false, houseRules: { includeSecrets: true }, notes: 'Highest lower castle wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9l. LIBERTALIA
+    // -----------------------------------------------------------------------
+    libertalia: [
+      {
+        key: 'winds',
+        versionLabel: 'Winds of Galecrest',
+        name: 'Winds of Galecrest',
+        tagline: 'Three voyages. Highest doubloon total wins.',
+        isDefault: true,
+        aliases: ['Winds of Galecrest', 'Libertalia', 'Libertalia: Winds of Galecrest'],
+        differences: ['1-6 players.', 'Score Voyage 1, Voyage 2, and Voyage 3.', 'Highest total wins; Reputation breaks a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: {}, notes: 'Highest Reputation wins ties.' }
       }
     ],
 

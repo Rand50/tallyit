@@ -117,6 +117,7 @@ require(path.join(ROOT, 'yahtzee_logic.js'));
 require(path.join(ROOT, 'liars_dice_logic.js'));
 require(path.join(ROOT, 'betweentwocities_logic.js'));
 require(path.join(ROOT, 'betweentwocastles_logic.js'));
+require(path.join(ROOT, 'libertalia_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
 global.BackgammonSetup = {
@@ -200,6 +201,13 @@ global.BetweenTwoCastlesSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 2 || list.length > 8) return { ok: false, error: 'Between Two Castles needs 2 to 8 players.' };
+    return { ok: true, sides: list };
+  }
+};
+global.LibertaliaSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Libertalia needs 1 to 6 players.' };
     return { ok: true, sides: list };
   }
 };
@@ -614,9 +622,18 @@ t('betweentwocastles: one Food score undoes to the opening castle', () => {
   });
 });
 
+t('libertalia: one Voyage 1 score undoes to the opening ledger', () => {
+  roundTrip('libertalia', () => {
+    const game = g();
+    const r = global.LibertaliaLogic.setScore(game.lb, 0, 0, 4);
+    assert.ok(r && r.ok, r && r.error);
+    global.LibertaliaEngineSync(r.state);
+  });
+});
+
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'libertalia', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

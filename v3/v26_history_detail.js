@@ -25,7 +25,7 @@
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', libertalia: 'theme-libertalia', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -606,10 +606,28 @@
       </section>`;
     }).join('');
   }
+  function voyageBreakdown(model) {
+    const players = model.players || [];
+    if (!players.length) return '';
+    const cats = {};
+    (model.categories || []).forEach((c) => { cats[c.key] = c; });
+    const body = players.map((p, i) => {
+      const v1 = cats.voyage1 ? cats.voyage1.values[i] : 0;
+      const v2 = cats.voyage2 ? cats.voyage2.values[i] : 0;
+      const v3 = cats.voyage3 ? cats.voyage3.values[i] : 0;
+      const total = cats.total ? cats.total.values[i] : p.score;
+      return `<tr><th scope="row">${esc(p.name)}</th><td>${esc(v1)}</td><td>${esc(v2)}</td><td>${esc(v3)}</td><td>${esc(total)}</td></tr>`;
+    }).join('');
+    return `<section class="v26-hist-sec" aria-label="Voyage ledger">
+      <div class="v26-hist-sec-h"><h3>Voyage ledger</h3><span class="v26-hist-hint">Doubloons by voyage</span></div>
+      <table class="v26-hist-table"><thead><tr><th scope="col">Player</th><th scope="col">Voyage 1</th><th scope="col">Voyage 2</th><th scope="col">Voyage 3</th><th scope="col">Total</th></tr></thead><tbody>${body}</tbody></table>
+    </section>`;
+  }
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
-    if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
+    if (model.gameKey === 'libertalia') main = voyageBreakdown(model);
+    else if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
     if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);

@@ -43,6 +43,7 @@
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
+    libertalia:  { name: 'Libertalia',  low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -59,7 +60,8 @@
     yahtzee: 'yahtzee',
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
-    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
+    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -87,6 +89,7 @@
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
+  const LB = () => lib('LibertaliaLogic', './libertalia_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -465,7 +468,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -539,6 +542,15 @@
       if (gk === 'betweentwocastles') {
         const higher = extra.higherCastle || [];
         return (higher[b.index] || 0) - (higher[a.index] || 0);
+      }
+      if (gk === 'libertalia') {
+        const reps = extra.reputation || [];
+        if (a.score === extra.bestScore) {
+          const ar = reps[a.index];
+          const br = reps[b.index];
+          if (ar == null && br == null) return 0;
+          return (br == null ? -1 : br) - (ar == null ? -1 : ar);
+        }
       }
       return 0;
     });
@@ -772,6 +784,23 @@
         { key: 'lowerCastle', label: 'Lower Castle', values: scores, readOnly: true },
         { key: 'higherCastle', label: 'Higher Castle', values: extra.higherCastle, readOnly: true }
       ];
+    } else if (gk === 'libertalia') {
+      mode = 'categories';
+      scores = players.map((p) => {
+        const v = Array.isArray(p.voyages) ? p.voyages : [0, 0, 0];
+        return num(v[0]) + num(v[1]) + num(v[2]);
+      });
+      extra.reputation = players.map((p) => (p.reputation == null || p.reputation === '' ? null : num(p.reputation)));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+      categories = [
+        { key: 'voyage1', label: 'Voyage 1', values: players.map((p) => num(p.voyages && p.voyages[0])) },
+        { key: 'voyage2', label: 'Voyage 2', values: players.map((p) => num(p.voyages && p.voyages[1])) },
+        { key: 'voyage3', label: 'Voyage 3', values: players.map((p) => num(p.voyages && p.voyages[2])) },
+        { key: 'total', label: 'Total', values: scores, readOnly: true }
+      ];
+      if (extra.reputation.some((n) => n != null)) {
+        categories.push({ key: 'reputation', label: 'Reputation', values: extra.reputation.map((n) => (n == null ? '—' : n)) });
+      }
     } else if (gk === 'betweentwocities') {
       mode = 'categories';
       scores = players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score));
@@ -1112,6 +1141,30 @@
         changes.push('cat:' + ci + ':' + row);
       });
       if (scoreEdits.length && rec.castles.length) errors.push('Between Two Castles totals come from castle rows; edit those instead');
+    } else if (gk === 'libertalia') {
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'total') { errors.push('Libertalia totals come from the three voyages'); return; }
+        p.voyages = Array.isArray(p.voyages) ? p.voyages.slice(0, 3) : [0, 0, 0];
+        while (p.voyages.length < 3) p.voyages.push(0);
+        const v = num(c.value);
+        if (c.key === 'voyage1' || c.key === 'voyage2' || c.key === 'voyage3') {
+          if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Voyage doubloons must be whole numbers from 0 to 99'); return; }
+          p.voyages[Number(c.key.slice(-1)) - 1] = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        if (c.key === 'reputation') {
+          if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Reputation must be a whole number from 0 to 99'); return; }
+          p.reputation = v;
+          changes.push('cat:' + c.index + ':reputation');
+          return;
+        }
+        errors.push('Unknown Libertalia category ' + c.key);
+      });
+      if (scoreEdits.length) errors.push('Libertalia totals come from the three voyages; edit those instead');
     } else if (gk === 'betweentwocities') {
       rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
       (edits.categories || []).forEach((c) => {
@@ -1361,6 +1414,31 @@
       scores = rec.players.map((p) => num(p.score));
       extra.higherCastle = rec.players.map((p) => num(p.higherCastle));
       extra.castles = rec.castles || [];
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'libertalia') {
+      const L = LB();
+      rec.players.forEach((p) => {
+        p.voyages = Array.isArray(p.voyages) ? [num(p.voyages[0]), num(p.voyages[1]), num(p.voyages[2])] : [0, 0, 0];
+        p.score = p.voyages[0] + p.voyages[1] + p.voyages[2];
+        if (p.reputation === '' || p.reputation == null) p.reputation = null;
+        else p.reputation = num(p.reputation);
+      });
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.players.forEach((p, i) => {
+            p.voyages = started.state.players[i].voyages.slice();
+            p.score = started.state.players[i].score;
+            p.reputation = started.state.players[i].reputation;
+          });
+          rec.winner = started.state.winner;
+          rec.winnerNames = started.state.winnerNames;
+          rec.tied = started.state.tied;
+          rec.tiebreaker = started.state.tiebreaker;
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.reputation = rec.players.map((p) => (p.reputation == null ? null : num(p.reputation)));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'betweentwocities') {
       const L = B2C();

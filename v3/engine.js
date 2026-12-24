@@ -60,6 +60,8 @@
       versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
       versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+    { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/games/libertalia.jpg', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
+      versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -126,6 +128,8 @@
   const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   const B2CL = () => global.BetweenTwoCitiesLogic || null;
   const isB2c = () => !!(currentGame && currentGame.type === 'betweentwocities' && B2CL());
+  const LBL = () => global.LibertaliaLogic || null;
+  const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -365,7 +369,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -425,6 +429,8 @@
     document.body.classList.toggle('theme-betweentwocastles', btcon);
     const b2con = currentView === 'active' && isB2c();
     document.body.classList.toggle('theme-betweentwocities', b2con);
+    const lbon = currentView === 'active' && isLb();
+    document.body.classList.toggle('theme-libertalia', lbon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -435,7 +441,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : lbon ? '#dcc48a' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -611,7 +617,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'libertalia', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -856,6 +862,10 @@
       const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Cities needs 2 to 7 players.'); return null; }
     }
+    if (selectedGame === 'libertalia') {
+      const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Libertalia needs 1 to 6 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -927,6 +937,7 @@
     if (g.id === 'liarsdice') ldStartGame();
     if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'betweentwocities') b2cStartGame();
+    if (g.id === 'libertalia') lbStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1175,6 +1186,24 @@
       const bestHigh = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
     }
+    if (game.type === 'libertalia') {
+      if (game.lb && LBL()) {
+        return LBL().standings(game.lb).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+      const rows = (game.players || []).map((p) => ({
+        name: p.name,
+        score: Number(p.score) || 0,
+        reputation: p.reputation == null || p.reputation === '' ? null : Number(p.reputation)
+      }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      if (top.length === 1) return top[0].name;
+      const withRep = top.filter((r) => r.reputation != null);
+      if (!withRep.length) return top.map((r) => r.name).join(', ');
+      const bestRep = Math.max(...withRep.map((r) => r.reputation));
+      return withRep.filter((r) => r.reputation === bestRep).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -1233,6 +1262,7 @@
       if (isLd()) ldPrepareFinish(finished);
       if (isBtc()) btcPrepareFinish(finished);
       if (isB2c()) b2cPrepareFinish(finished);
+      if (isLb()) lbPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1279,7 +1309,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isLb()) renderLibertalia(); else renderGeneric();
     dockNotify();
   }
 
@@ -4214,6 +4244,63 @@
     return finished;
   }
 
+  global.LibertaliaEngineSync = lbApply;
+  function lbApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.lb = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        voyages: (p.voyages || [0, 0, 0]).slice(),
+        reputation: p.reputation
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function lbStartGame() {
+    const L = LBL(); if (!L || !currentGame) return;
+    const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Winds of Galecrest'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Libertalia.'); return; }
+    lbApply(started.state);
+  }
+  function renderLibertalia() {
+    if (!currentGame) return;
+    if (!currentGame.lb && LBL()) lbStartGame();
+    if (global.LibertaliaUI) global.LibertaliaUI.render();
+  }
+  function lbPrepareFinish(finished) {
+    const L = LBL(); if (!L || !currentGame || !currentGame.lb) return finished;
+    const rec = L.finish(currentGame.lb);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.tied = rec.record.tied;
+      finished.tiebreaker = rec.record.tiebreaker;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.lb;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -5362,6 +5449,13 @@
       const r = BTCL().undo(currentGame.btc);
       if (!r || !r.ok) return false;
       btcApply(r.state);
+      return true;
+    });
+    reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {
+      if (!LBL() || !currentGame || !currentGame.lb) return false;
+      const r = LBL().undo(currentGame.lb);
+      if (!r || !r.ok) return false;
+      lbApply(r.state);
       return true;
     });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {

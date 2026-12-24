@@ -48,6 +48,7 @@
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
     betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
+    libertalia:  { id: 'libertalia',  name: 'Libertalia',  low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

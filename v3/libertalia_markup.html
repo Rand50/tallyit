@@ -1,0 +1,51 @@
+<div id="lb-shell" class="lb-shell" aria-label="Libertalia score tracker">
+  <header class="lb-hero">
+    <div class="lb-panorama" aria-hidden="true"></div>
+    <h1 class="lb-brand">TallyIt</h1>
+    <p class="lb-game-name">Libertalia</p>
+  </header>
+  <div class="lb-body">
+    <div class="lb-chart" aria-hidden="true">
+      <svg class="lb-rose" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="46"/>
+        <circle cx="60" cy="60" r="18"/>
+        <path d="M60 8v104M8 60h104M22 22l76 76M98 22L22 98"/>
+        <path d="M60 14l6 28-6-6-6 6z"/>
+      </svg>
+    </div>
+    <div class="lb-voyages" id="lb-voyage-tabs" role="tablist" aria-label="Voyages"></div>
+    <div class="lb-ledger-wrap">
+      <table class="lb-ledger" id="lb-ledger">
+        <thead>
+          <tr>
+            <th scope="col">Player</th>
+            <th scope="col">Voyage 1</th>
+            <th scope="col">Voyage 2</th>
+            <th scope="col">Voyage 3</th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody id="lb-ledger-body"></tbody>
+      </table>
+    </div>
+    <p class="lb-entry-lab" id="lb-entry-lab">Voyage 1 doubloons</p>
+    <div class="lb-entry" id="lb-entry">
+      <button type="button" class="lb-step" id="lb-minus" aria-label="Subtract 1">-1</button>
+      <button type="button" class="lb-step" id="lb-plus" aria-label="Add 1">+1</button>
+      <button type="button" class="lb-step" id="lb-plus5" aria-label="Add 5">+5</button>
+      <label class="lb-direct">
+        <span class="lb-direct-lab" id="lb-direct-lab">Doubloons</span>
+        <input id="lb-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct doubloon entry">
+      </label>
+    </div>
+    <div class="lb-tie" id="lb-tie" hidden>
+      <p class="lb-tie-cue" id="lb-tie-cue">
+        <span class="lb-tie-rule" aria-hidden="true"></span>
+        Tiebreaker: Reputation
+        <span class="lb-tie-rule" aria-hidden="true"></span>
+      </p>
+      <div class="lb-tie-rows" id="lb-tie-rows"></div>
+    </div>
+  </div>
+  <p class="lb-msg" id="lb-msg" hidden></p>
+</div>
