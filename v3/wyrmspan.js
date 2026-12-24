@@ -29,21 +29,37 @@
     m.hidden = false; m.textContent = text;
   }
 
-  var ICONS = {
-    guild: { bg: '#C88A2E', d: '<path d="M12 4.4l1.8 3.8 4.2.6-3 3 0.7 4.2L12 14.2 8.3 16l.7-4.2-3-3 4.2-.6z"/>' },
-    dragons: { bg: '#3D6FA8', d: '<path d="M5 14c2.4-1 3.6-3 4-6 1.6 2.2 3.4 3.2 6 3.2 1.8 0 3.2-.6 4.2-1.6"/><path d="M8.4 16.8c1.4 1.6 3.2 2.4 5.2 2.4"/>' },
-    abilities: { bg: '#7A4EA3', d: '<path d="M12 4.6l1.4 4.2h4.4l-3.6 2.6 1.4 4.2L12 13.2 8.4 15.6l1.4-4.2-3.6-2.6h4.4z"/>' },
-    eggs: { bg: '#C45A4A', d: '<path d="M12 4.2c3.2 0 5.8 4 5.8 8.2 0 3.8-2.4 6.8-5.8 6.8S6.2 16.2 6.2 12.4C6.2 8.2 8.8 4.2 12 4.2z"/>' },
-    cached: { bg: '#C9A227', d: '<circle cx="12" cy="12" r="6.4"/><path d="M12 8.4v7.2M9.4 10.2h5.2"/>' },
-    tucked: { bg: '#3F8F86', d: '<rect x="6.2" y="6.4" width="8.2" height="11" rx="1.2"/><rect x="9.6" y="5.2" width="8.2" height="11" rx="1.2"/>' },
-    objectives: { bg: '#3F8A45', d: '<circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="3.4"/>' },
-    leftovers: { bg: '#6B7C3A', d: '<circle cx="12" cy="12" r="6.6"/><path d="M12 8.6v6.8M9.6 12h4.8"/>' }
+  var GEMS = {
+    guild: { hi: '#F6D48A', mid: '#E0A84A', base: '#C88A2E', shade: '#A56E1C', deep: '#8A5A12' },
+    dragons: { hi: '#8EB6E8', mid: '#4A7FBF', base: '#2F5F9A', shade: '#1E4474', deep: '#16345A' },
+    abilities: { hi: '#D2B4F0', mid: '#9A6BC4', base: '#7A4EA3', shade: '#5A347C', deep: '#3F2458' },
+    eggs: { hi: '#F0A8A0', mid: '#D4655A', base: '#B83E36', shade: '#8A2A26', deep: '#641C1A' },
+    cached: { hi: '#F6E08A', mid: '#E0B84A', base: '#C9A227', shade: '#9A7818', deep: '#6E5410' },
+    tucked: { hi: '#8ED4CC', mid: '#4AADA4', base: '#2F8A84', shade: '#1F6662', deep: '#164844' },
+    objectives: { hi: '#9ED4A0', mid: '#4EAE62', base: '#2F8A45', shade: '#1F6632', deep: '#164824' },
+    leftovers: { hi: '#D4E08A', mid: '#A8BE4A', base: '#7A9430', shade: '#5A7020', deep: '#3E5016' }
   };
 
   function iconSvg(key) {
-    var ic = ICONS[key] || ICONS.guild;
-    return '<span class="wy-ico" style="background:' + ic.bg + '" aria-hidden="true">' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + ic.d + '</svg></span>';
+    var g = GEMS[key] || GEMS.guild;
+    var cid = 'wy-gem-' + key;
+    return '<span class="wy-ico" aria-hidden="true">' +
+      '<svg viewBox="0 0 32 32">' +
+      '<defs><clipPath id="' + cid + '"><circle cx="16" cy="16" r="11.3"/></clipPath></defs>' +
+      '<circle cx="16" cy="16" r="14.7" fill="#8A6A28"/>' +
+      '<circle cx="16" cy="16" r="13.6" fill="#E4C57A"/>' +
+      '<circle cx="16" cy="16" r="12.3" fill="#F7E7B8"/>' +
+      '<g clip-path="url(#' + cid + ')">' +
+      '<circle cx="16" cy="16" r="11.3" fill="' + g.base + '"/>' +
+      '<polygon points="16,4.7 25.1,11.4 16,16.1 6.9,11.4" fill="' + g.hi + '"/>' +
+      '<polygon points="6.9,11.4 16,16.1 12.2,26.8 5.1,18.6" fill="' + g.shade + '"/>' +
+      '<polygon points="25.1,11.4 26.9,18.6 19.8,26.8 16,16.1" fill="' + g.deep + '"/>' +
+      '<polygon points="12.2,26.8 16,16.1 19.8,26.8" fill="' + g.mid + '"/>' +
+      '<polygon points="6.9,11.4 16,4.7 16,16.1" fill="' + g.mid + '" opacity="0.55"/>' +
+      '<polygon points="16,4.7 19.6,9.3 16,11.5 12.4,9.3" fill="#fff" opacity="0.58"/>' +
+      '</g>' +
+      '<circle cx="16" cy="16" r="11.3" fill="none" stroke="' + g.deep + '" stroke-width="0.7"/>' +
+      '</svg></span>';
   }
 
   function player() {
@@ -72,6 +88,12 @@
       btn.setAttribute('role', 'tab');
       btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
       btn.textContent = p.name;
+      if (selected === i) {
+        var notch = doc.createElement('span');
+        notch.className = 'wy-pill-notch';
+        notch.setAttribute('aria-hidden', 'true');
+        btn.appendChild(notch);
+      }
       btn.addEventListener('click', function () { pickSeat(i); });
       box.appendChild(btn);
     });

@@ -204,6 +204,9 @@ body.theme-wyrmspan .v26-hist-sheet {
   --v26-border: rgba(42, 33, 24, 0.16); --v26-accent: #C88A2E; --v26-accent-ink: #FFF8EA; --v26-win: #C88A2E; --v26-win-soft: rgba(200, 138, 46, 0.16);
   --v26-neg: #8a3030; --v26-bar: #2A2118; --v26-input: #FFFDF8; --v26-danger: #8a3030;
 }
-body.theme-wyrmspan .v26-hist-bar, body.theme-wyrmspan .v26-hist-foot { color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-bar { color: #FFF8EA; }
 body.theme-wyrmspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
-body.theme-wyrmspan .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }
+body.theme-wyrmspan .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
+body.theme-wyrmspan .v26-hist-body .v26-hist-foot { background: transparent; color: #2A2118; border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-body .v26-hist-owner { border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-foot .v26-hist-btn-ghost { color: #2A2118; border-color: rgba(42, 33, 24, 0.22); }

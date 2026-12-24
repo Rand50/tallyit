@@ -110,14 +110,53 @@ async function fillScores(P) {
         panoTop: pano && pano.getBoundingClientRect().top,
         bg: pano && getComputedStyle(pano).backgroundImage,
         boxInScore: /wyrmspan-box|assets\/games\/wyrmspan/.test((pano && getComputedStyle(pano).backgroundImage) || ''),
-        overflow: document.documentElement.scrollWidth <= innerWidth
+        overflow: document.documentElement.scrollWidth <= innerWidth,
+        gems: [...document.querySelectorAll('#wy-rows .wy-ico svg')].map((svg) => ({
+          circles: svg.querySelectorAll('circle').length,
+          polys: svg.querySelectorAll('polygon').length
+        })),
+        notch: (() => {
+          const n = document.querySelector('.wy-pill.is-pick .wy-pill-notch');
+          if (!n) return null;
+          const r = n.getBoundingClientRect();
+          return { w: r.width, h: r.height, bottom: r.bottom };
+        })()
       };
     });
     check('Phone tracker opens Wyrmspan with 8 rows', started.view === 'view-active' && /theme-wyrmspan/.test(started.body) && started.type === 'wyrmspan' && started.rows === 8, started);
+    check('Phone gems are faceted medallions', started.gems.length === 8 && started.gems.every((g) => g.circles >= 3 && g.polys >= 4), started.gems);
+    check('Active player tab shows a pointer notch', started.notch && started.notch.w >= 10 && started.notch.h >= 6, started.notch);
     check('Phone scorepad is not an inner scroll trap', started.rowsOverflow !== 'auto' && started.rowsOverflow !== 'scroll', started);
     check('Phone has no duplicate Undo or Save bar', !started.customUndo && !started.customSave, started);
     check('Scoring header uses grotto art, not box art', /wyrmspan-header/.test(started.bg || '') && !started.boxInScore, started);
     check('Phone tracker has no sideways scroll', started.overflow, started);
+    const phoneClear = await P.evaluate(() => {
+      const timer = document.getElementById('tt-gt') || document.querySelector('.tt-gt, #game-timer, .wy-timer');
+      const timerEl = [...document.querySelectorAll('button, [role="button"]')].find((el) => /^Timer$/.test((el.textContent || '').trim()));
+      const card = document.querySelector('.wy-card');
+      const helper = document.getElementById('wy-helper-toggle');
+      const total = document.getElementById('wy-total');
+      const dock = document.getElementById('v262-ctl');
+      const t = (timerEl || timer);
+      const tr = t && t.getBoundingClientRect();
+      const hits = (el) => {
+        if (!el || !tr) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > tr.top + 1 && r.top < tr.bottom - 1 && r.right > tr.left + 1 && r.left < tr.right - 1;
+      };
+      const cardBottom = card && card.getBoundingClientRect().bottom;
+      return {
+        helperHit: hits(helper),
+        totalHit: hits(total),
+        cardHit: hits(card),
+        helperBottom: helper && helper.getBoundingClientRect().bottom,
+        cardBottom,
+        timerTop: tr && tr.top,
+        dockTop: dock && dock.getBoundingClientRect().top,
+        clear: tr && cardBottom != null ? tr.top - cardBottom : null
+      };
+    });
+    check('Phone Timer does not overlap Total, helper, or scorepad card', !phoneClear.helperHit && !phoneClear.totalHit && !phoneClear.cardHit && phoneClear.clear >= 6, phoneClear);
     await P.evaluate(() => window.scrollTo(0, 0));
     await L.sleep(80);
     await P.screenshot({ path: `${OUT}/03-active-phone.png`, fullPage: false });
@@ -193,6 +232,18 @@ async function fillScores(P) {
       };
     });
     check('History shows Wyrmspan breakdown and Delete game', /Wyrmspan/.test(hist.text) && /Dragon Guild/.test(hist.text) && /Delete game/.test(hist.del || '') && hist.visible, { del: hist.del, snippet: hist.text.slice(0, 280) });
+    const delStyle = await P.evaluate(() => {
+      const del = document.querySelector('#v26-hist-sheet [data-act="delete"]');
+      const foot = document.querySelector('#v26-hist-sheet .v26-hist-foot, #v26-hist-sheet .v26-hist-owner');
+      const dcs = del && getComputedStyle(del);
+      const fcs = foot && getComputedStyle(foot);
+      return {
+        delBg: dcs && dcs.backgroundColor,
+        footBg: fcs && fcs.backgroundColor,
+        delColor: dcs && dcs.color
+      };
+    });
+    check('History Delete game sits on a light parchment footer', delStyle.footBg && !/rgb\(42,\s*33,\s*24\)/.test(delStyle.footBg) && /rgb\(138,\s*48,\s*48\)/.test(delStyle.delColor || ''), delStyle);
     await P.screenshot({ path: `${OUT}/07-history-phone.png`, fullPage: false });
     const pageErrs = errs.filter((e) => !/favicon|Download the React DevTools/i.test(e));
     check('Phone flow has zero page errors', pageErrs.length === 0, pageErrs);
@@ -228,6 +279,21 @@ async function fillScores(P) {
     check('PWA header art bleeds to y=0', pwa.heroTop <= 0.5 && pwa.panoTop <= 0.5, pwa);
     check('PWA wordmark and menu sit below the 62px inset', pwa.sat >= 61 && pwa.brandTop >= pwa.sat - 1 && pwa.btnTop >= pwa.sat - 1, pwa);
     check('PWA has no sideways scroll', pwa.overflow, pwa);
+    const pwaClear = await P.evaluate(() => {
+      const timerEl = [...document.querySelectorAll('button, [role="button"]')].find((el) => /^Timer$/.test((el.textContent || '').trim()));
+      const card = document.querySelector('.wy-card');
+      const helper = document.getElementById('wy-helper-toggle');
+      const total = document.getElementById('wy-total');
+      const tr = timerEl && timerEl.getBoundingClientRect();
+      const hits = (el) => {
+        if (!el || !tr) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > tr.top + 1 && r.top < tr.bottom - 1 && r.right > tr.left + 1 && r.left < tr.right - 1;
+      };
+      const cardBottom = card && card.getBoundingClientRect().bottom;
+      return { helperHit: hits(helper), totalHit: hits(total), cardHit: hits(card), helperBottom: helper && helper.getBoundingClientRect().bottom, cardBottom, timerTop: tr && tr.top, clear: tr && cardBottom != null ? tr.top - cardBottom : null };
+    });
+    check('PWA Timer does not overlap Total, helper, or scorepad card', !pwaClear.helperHit && !pwaClear.totalHit && !pwaClear.cardHit && pwaClear.clear >= 6, pwaClear);
     await P.screenshot({ path: `${OUT}/04-active-phone-pwa.png`, fullPage: false });
     await ctx.close();
   }
@@ -264,6 +330,31 @@ async function fillScores(P) {
     check(vp.n + ' uses scorepad + standings columns', layout.cols >= 2 && layout.sideBySide && layout.bodyW > 560, layout);
     check(vp.n + ' shows all 8 rows', layout.rows === 8, layout);
     check(vp.n + ' has no sideways scroll', layout.overflow, layout);
+    const clear = await P.evaluate(() => {
+      const timerEl = [...document.querySelectorAll('button, [role="button"]')].find((el) => /^Timer$/.test((el.textContent || '').trim()));
+      const card = document.querySelector('.wy-card');
+      const helper = document.getElementById('wy-helper-toggle');
+      const total = document.getElementById('wy-total');
+      const tr = timerEl && timerEl.getBoundingClientRect();
+      const hits = (el) => {
+        if (!el || !tr) return false;
+        const r = el.getBoundingClientRect();
+        return r.bottom > tr.top + 1 && r.top < tr.bottom - 1 && r.right > tr.left + 1 && r.left < tr.right - 1;
+      };
+      const hero = document.querySelector('.wy-panorama');
+      const cardBottom = card && card.getBoundingClientRect().bottom;
+      return {
+        helperHit: hits(helper),
+        totalHit: hits(total),
+        cardHit: hits(card),
+        cardBottom,
+        timerTop: tr && tr.top,
+        clear: tr && cardBottom != null ? tr.top - cardBottom : null,
+        bgPos: hero && getComputedStyle(hero).backgroundPosition
+      };
+    });
+    check(vp.n + ' Timer does not overlap Total, helper, or scorepad card', !clear.helperHit && !clear.totalHit && !clear.cardHit && clear.clear >= 6, clear);
+    if (vp.n === 'desk') check('Desktop hero frames the grotto crystals', /68%/.test(clear.bgPos || ''), clear);
     await P.screenshot({ path: `${OUT}/${vp.shot}`, fullPage: false });
     await ctx.close();
   }
