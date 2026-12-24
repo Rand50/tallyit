@@ -29,6 +29,10 @@ t('Azul locks the view and scrolls .az-body below the hero', () => {
   assert.match(css, /#az-shell \{[\s\S]*overflow:\s*hidden/);
   assert.match(css, /\.az-body \{[\s\S]*overflow-y:\s*auto/);
   assert.match(css, /\.az-body > \* \{ flex:\s*0 0 auto; \}/);
+  assert.match(css, /\.az-hero \{[\s\S]*min-height:\s*calc\(47\.1875vw \+ var\(--tt-sat, 0px\)\)/);
+  assert.match(css, /\.az-hero \{[\s\S]*padding:\s*calc\(4px \+ var\(--tt-sat, 0px\)\)/);
+  assert.match(css, /\.az-brand \{[\s\S]*margin:\s*13vw 0 0;/);
+  assert.ok(!/\.az-brand \{[\s\S]*margin:\s*calc\(13vw - var\(--tt-sat/.test(css), 'Azul wordmark must not pull back up into the PWA header buttons');
   assert.match(markup, /<div class="az-body">/);
   assert.ok(markup.indexOf('az-hero') < markup.indexOf('az-body'));
   assert.ok(markup.indexOf('az-body') < markup.indexOf('az-floor-pills'));

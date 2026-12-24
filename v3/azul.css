@@ -168,8 +168,8 @@ body.theme-azul .az-panorama {
 body.theme-azul .az-brand {
   position: relative;
   z-index: 1;
-  /* Sit TallyIt inside the arch. PWA safe-area padding already drops the wordmark, so ease the extra margin back by --tt-sat. */
-  margin: calc(13vw - var(--tt-sat, 0px) * 0.4) 0 0;
+  /* Sit TallyIt inside the arch. Hero padding already includes --tt-sat, so the wordmark drops with the PWA buttons and stays below y=112. */
+  margin: 13vw 0 0;
   text-align: center;
   font-family: var(--az-serif);
   font-size: 30px;

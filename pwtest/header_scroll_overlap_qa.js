@@ -140,6 +140,19 @@ function scanOverlap() {
         const tabsH = await P.evaluate(() => document.querySelector('.b2c-city-tabs').getBoundingClientRect().height);
         check(tag + ' city tabs keep their tap height', tabsH >= 40, tabsH);
       }
+      if (game.id === 'azul') {
+        const brand = await P.evaluate(() => {
+          const el = document.querySelector('.az-brand');
+          const r = el.getBoundingClientRect();
+          const btns = [...document.querySelectorAll('.app-header .app-header-actions button, .app-header .tt-extras-btn')]
+            .map((b) => b.getBoundingClientRect())
+            .filter((b) => b.width > 2 && b.height > 2);
+          const hits = btns.filter((b) => Math.min(r.right, b.right) - Math.max(r.left, b.left) > 1.5 && Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top) > 1.5);
+          return { top: r.top, bottom: r.bottom, hits: hits.length, panoTop: document.querySelector('.az-panorama').getBoundingClientRect().top };
+        });
+        check(tag + ' TallyIt wordmark does not overlap header buttons', brand.hits === 0, brand);
+        if (vp.n === 'pwa') check(tag + ' TallyIt wordmark sits below y=112', brand.top >= 112, brand);
+      }
       await P.screenshot({ path: path.join(OUT, 'overlap-' + game.id + '-' + vp.n + '-top.png') });
 
       await P.evaluate((sel) => {
