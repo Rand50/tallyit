@@ -199,6 +199,17 @@ body.theme-betweentwocities .v26-hist-foot .v26-hist-btn-ghost { color: #F7F1E4;
 body.theme-betweentwocities .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
 body.theme-betweentwocities .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(44, 36, 24, 0.18); }
 body.theme-betweentwocities .v26-hist-body .v26-hist-owner { border-top-color: rgba(44, 36, 24, 0.18); }
+body.theme-wyrmspan .v26-hist-sheet {
+  --v26-bg: #F2ECE0; --v26-bg2: #E8DCC4; --v26-surface: #FBF6EC; --v26-surface2: #F7F3EA; --v26-text: #2A2118; --v26-muted: #6A5840;
+  --v26-border: rgba(42, 33, 24, 0.16); --v26-accent: #C88A2E; --v26-accent-ink: #FFF8EA; --v26-win: #C88A2E; --v26-win-soft: rgba(200, 138, 46, 0.16);
+  --v26-neg: #8a3030; --v26-bar: #2A2118; --v26-input: #FFFDF8; --v26-danger: #8a3030;
+}
+body.theme-wyrmspan .v26-hist-bar { color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
+body.theme-wyrmspan .v26-hist-body .v26-hist-foot { background: transparent; color: #2A2118; border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-body .v26-hist-owner { border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-foot .v26-hist-btn-ghost { color: #2A2118; border-color: rgba(42, 33, 24, 0.22); }
 body.theme-viticulture .v26-hist-sheet {
   --v26-bg: #f3e6cc; --v26-bg2: #ead9b4; --v26-surface: #fbf6ea; --v26-surface2: #f6efe0; --v26-text: #3a2414; --v26-muted: #6a4a30;
   --v26-border: rgba(90, 48, 28, 0.22); --v26-accent: #7a1f2b; --v26-accent-ink: #fff8ea; --v26-win: #7a1f2b; --v26-win-soft: rgba(122, 31, 43, 0.14);

@@ -1,0 +1,48 @@
+<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">
+  <header class="wy-hero">
+    <div class="wy-panorama" aria-hidden="true"></div>
+    <h1 class="wy-brand">TallyIt</h1>
+    <p class="wy-game-name">Wyrmspan</p>
+  </header>
+  <div class="wy-body">
+    <div class="wy-pills" id="wy-pills" role="tablist" aria-label="Players"></div>
+    <div class="wy-main">
+      <section class="wy-card" aria-labelledby="wy-pad-title">
+        <span class="wy-flourish wy-flourish-tl" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-tr" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-bl" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-br" aria-hidden="true"></span>
+        <h2 class="wy-pad-title" id="wy-pad-title">Scorepad</h2>
+        <p class="wy-hint" id="wy-obj-hint">Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.</p>
+        <div class="wy-rows" id="wy-rows"></div>
+        <div class="wy-total">
+          <span>Total</span>
+          <strong id="wy-total">0</strong>
+        </div>
+        <div class="wy-helper" id="wy-helper">
+          <button type="button" class="wy-helper-toggle" id="wy-helper-toggle" aria-expanded="false">Coins and items helper</button>
+          <div class="wy-helper-body" id="wy-helper-body" hidden>
+            <label class="wy-helper-field">Coins
+              <input id="wy-coins" type="number" inputmode="numeric" min="0" step="1" aria-label="Remaining coins">
+            </label>
+            <label class="wy-helper-field">Items
+              <input id="wy-items" type="number" inputmode="numeric" min="0" step="1" aria-label="Leftover items">
+            </label>
+            <p class="wy-helper-note">Each coin is 1 VP. Every 4 leftover items add 1 VP, rounded down.</p>
+          </div>
+        </div>
+        <div class="wy-tie" id="wy-tie" hidden>
+          <p class="wy-tie-h">Tied for first. Most visible dragons wins. Tucked cards do not count.</p>
+          <div class="wy-tie-rows" id="wy-tie-rows"></div>
+        </div>
+      </section>
+    </div>
+    <aside class="wy-side">
+      <section class="wy-standings" aria-labelledby="wy-standings-h">
+        <h2 class="wy-standings-h" id="wy-standings-h">Standings</h2>
+        <ol class="wy-standings-list" id="wy-standings"></ol>
+      </section>
+    </aside>
+  </div>
+  <p class="wy-msg" id="wy-msg" hidden></p>
+</div>

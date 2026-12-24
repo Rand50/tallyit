@@ -203,6 +203,8 @@ body.theme-catan .app-header { display: none; }
 #btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
+/* Wyrmspan Sunlit Crystal Grotto: only shown with body.theme-wyrmspan */
+#wy-shell { display: none; }
 /* Viticulture Sunlit Tuscan Hills: only shown with body.theme-viticulture */
 #vt-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
@@ -400,6 +402,11 @@ __BTC_CSS__
 <!-- ===================== BETWEEN TWO CITIES (Sunlit Master Planner; strictly scoped to body.theme-betweentwocities) ===================== -->
 <style id="betweentwocities-theme">
 __B2C_CSS__
+</style>
+
+<!-- ===================== WYRMSPAN (Sunlit Crystal Grotto; strictly scoped to body.theme-wyrmspan) ===================== -->
+<style id="wyrmspan-theme">
+__WY_CSS__
 </style>
 
 <!-- ===================== VITICULTURE (Sunlit Tuscan Hills; strictly scoped to body.theme-viticulture) ===================== -->
@@ -749,6 +756,8 @@ __LD_MARKUP__
 __BTC_MARKUP__
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
 __B2C_MARKUP__
+    <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
+__WY_MARKUP__
     <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
 __VT_MARKUP__
 
@@ -1105,6 +1114,13 @@ __B2C_LOGIC__
 </script>
 <script id="betweentwocities-ui">
 __B2C_JS__
+</script>
+<!-- Wyrmspan scoring (window.WyrmspanLogic) + UI (window.WyrmspanUI) -->
+<script id="wyrmspan-logic">
+__WY_LOGIC__
+</script>
+<script id="wyrmspan-ui">
+__WY_JS__
 </script>
 <!-- Viticulture scoring (window.ViticultureLogic) + UI (window.ViticultureUI) -->
 <script id="viticulture-logic">

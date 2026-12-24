@@ -117,6 +117,7 @@ require(path.join(ROOT, 'yahtzee_logic.js'));
 require(path.join(ROOT, 'liars_dice_logic.js'));
 require(path.join(ROOT, 'betweentwocities_logic.js'));
 require(path.join(ROOT, 'betweentwocastles_logic.js'));
+require(path.join(ROOT, 'wyrmspan_logic.js'));
 require(path.join(ROOT, 'viticulture_logic.js'));
 loadScript('spoons.js');
 loadScript('engine.js');
@@ -201,6 +202,13 @@ global.BetweenTwoCastlesSetup = {
   pending(chosen) {
     const list = Array.isArray(chosen) ? chosen : [];
     if (list.length < 2 || list.length > 8) return { ok: false, error: 'Between Two Castles needs 2 to 8 players.' };
+    return { ok: true, sides: list };
+  }
+};
+global.WyrmspanSetup = {
+  pending(chosen) {
+    const list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 5) return { ok: false, error: 'Wyrmspan needs 1 to 5 players.' };
     return { ok: true, sides: list };
   }
 };
@@ -622,6 +630,15 @@ t('betweentwocastles: one Food score undoes to the opening castle', () => {
   });
 });
 
+t('wyrmspan: one Dragon Guild point undoes to the opening pad', () => {
+  roundTrip('wyrmspan', () => {
+    const game = g();
+    const r = global.WyrmspanLogic.adjustScore(game.wy, 0, 'guild', 1);
+    assert.ok(r && r.ok, r && r.error);
+    global.WyrmspanEngineSync(r.state);
+  });
+});
+
 t('viticulture: one +5 VP undoes to the opening vineyard', () => {
   roundTrip('viticulture', () => {
     const game = g();
@@ -633,7 +650,7 @@ t('viticulture: one +5 VP undoes to the opening vineyard', () => {
 
 t('registered keys are the tracker type ids', () => {
   const keys = ST.GAMES.map((game) => game.id);
-  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'viticulture', 'other']);
+  assert.deepStrictEqual(keys, ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'other']);
   keys.forEach((k) => {
     begin(k);
     assert.strictEqual(g().type, k);

@@ -80,6 +80,7 @@
     'between_two_cities': 'betweentwocities',
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
+    'wyrmspan': 'wyrmspan',
     'viticulture': 'viticulture',
     'viticulture essential edition': 'viticulture',
     'phase10': 'phase10',
@@ -976,7 +977,23 @@
     ],
 
     // -----------------------------------------------------------------------
-    // 9l. VITICULTURE
+    // 9l. WYRMSPAN
+    // -----------------------------------------------------------------------
+    wyrmspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Guild, dragons, eggs, cache, tucked cards, objectives, and leftovers.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Wyrmspan'],
+        differences: ['1-5 players, including solo.', 'Eight official scorepad categories.', 'Highest total wins. Tied leaders break on most visible dragons.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: {}, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9m. VITICULTURE
     // -----------------------------------------------------------------------
     viticulture: [
       {
