@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v77-libertalia-2026-12-23">
+<meta name="score-tracker-build" content="v81-libertalia-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -203,6 +203,10 @@ body.theme-catan .app-header { display: none; }
 #btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
+/* Wyrmspan Sunlit Crystal Grotto: only shown with body.theme-wyrmspan */
+#wy-shell { display: none; }
+/* Viticulture Sunlit Tuscan Hills: only shown with body.theme-viticulture */
+#vt-shell { display: none; }
 /* Libertalia Golden-Hour Ocean: only shown with body.theme-libertalia */
 #lb-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
@@ -293,7 +297,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -397,11 +401,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -409,7 +413,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -420,13 +424,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -686,7 +690,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -700,7 +704,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -717,7 +721,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -725,16 +729,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-libertalia)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -15375,6 +15379,1147 @@ body.theme-betweentwocities #b2c-shell input:focus-visible { outline: 2px solid 
 
 </style>
 
+<!-- ===================== WYRMSPAN (Sunlit Crystal Grotto; strictly scoped to body.theme-wyrmspan) ===================== -->
+<style id="wyrmspan-theme">
+
+body.theme-wyrmspan {
+  --wy-parchment: #F7F3EA;
+  --wy-page: #F2ECE0;
+  --wy-card: #FBF6EC;
+  --wy-ink: #2A2118;
+  --wy-muted: #6A5840;
+  --wy-sand: #C4A574;
+  --wy-gold: #C88A2E;
+  --wy-gold-deep: #A56E1C;
+  --wy-amber: #D99B38;
+  --wy-line: rgba(42, 33, 24, 0.16);
+  --wy-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --wy-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--wy-page);
+  background-image: none;
+  color: var(--wy-ink);
+  font-family: var(--wy-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-wyrmspan.theme-wyrmspan.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-wyrmspan #generic-board,
+body.theme-wyrmspan #catan-board,
+body.theme-wyrmspan #flip7-board,
+body.theme-wyrmspan #carc-board,
+body.theme-wyrmspan #nz-shell,
+body.theme-wyrmspan #rk-shell,
+body.theme-wyrmspan #sw-shell,
+body.theme-wyrmspan #ht-shell,
+body.theme-wyrmspan #oh-shell,
+body.theme-wyrmspan #qw-shell,
+body.theme-wyrmspan #sp-shell,
+body.theme-wyrmspan #bg-shell,
+body.theme-wyrmspan #ae-board,
+body.theme-wyrmspan #ae-shell,
+body.theme-wyrmspan #ttr-shell,
+body.theme-wyrmspan #tm-shell,
+body.theme-wyrmspan #eu-shell,
+body.theme-wyrmspan #ws-shell,
+body.theme-wyrmspan #hm-shell,
+body.theme-wyrmspan #ca-shell,
+body.theme-wyrmspan #az-shell,
+body.theme-wyrmspan #yz-shell,
+body.theme-wyrmspan #ld-shell,
+body.theme-wyrmspan #btc-shell,
+body.theme-wyrmspan #b2c-shell,
+body.theme-wyrmspan #dice-open-btn { display: none !important; }
+body.theme-wyrmspan #wy-shell { display: flex; }
+body.theme-wyrmspan .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-wyrmspan .app-header .app-brand { display: none; }
+body.theme-wyrmspan .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn,
+body.theme-wyrmspan .app-header .v20-hmenu-btn,
+body.theme-wyrmspan .app-header .v20-inbox-btn,
+body.theme-wyrmspan .app-header button {
+  background: #FBF6EC;
+  border: 1px solid rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan .app-header .v20-fs-btn svg,
+body.theme-wyrmspan .app-header .v20-hmenu-btn svg,
+body.theme-wyrmspan .app-header button svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #btn-activity {
+  background: #FBF6EC;
+  border-color: rgba(42, 33, 24, 0.18);
+  color: #2A2118;
+}
+body.theme-wyrmspan #btn-activity svg {
+  color: #2A2118;
+  stroke: #2A2118;
+}
+body.theme-wyrmspan #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-wyrmspan.theme-wyrmspan #view-active.view.active {
+  max-height: none !important;
+  overflow-x: hidden !important;
+  overflow-y: visible !important;
+  box-sizing: border-box !important;
+}
+body.theme-wyrmspan #wy-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  margin: 0;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--tt-gt-h, 48px) + 72px);
+  box-sizing: border-box;
+  overflow: visible;
+  background: var(--wy-page);
+}
+body.theme-wyrmspan #wy-shell *,
+body.theme-wyrmspan #wy-shell *::before,
+body.theme-wyrmspan #wy-shell *::after { box-sizing: border-box; }
+
+body.theme-wyrmspan .wy-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 18px;
+  overflow: hidden;
+  background: #C9A066;
+}
+body.theme-wyrmspan .wy-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(42, 28, 12, 0.42) 0%, rgba(42, 28, 12, 0.12) 38%, rgba(242, 236, 224, 0.18) 78%, #F2ECE0 100%),
+    url("assets/wyrmspan/wyrmspan-header-a.webp"),
+    url("assets/wyrmspan/wyrmspan-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, center 42%, center 42%;
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-brand {
+  position: relative;
+  z-index: 1;
+  margin: 36px 0 0;
+  text-align: left;
+  font-family: var(--wy-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #FFF8EA;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.88), 0 2px 14px rgba(28, 18, 8, 0.7);
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  color: #FFF4DC;
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(28, 18, 8, 0.9), 0 2px 10px rgba(28, 18, 8, 0.72);
+}
+
+body.theme-wyrmspan .wy-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 12px 8px;
+}
+body.theme-wyrmspan .wy-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 7px;
+  overflow: visible;
+}
+body.theme-wyrmspan .wy-pill {
+  position: relative;
+  isolation: isolate;
+  flex: 1 1 72px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  overflow: visible;
+}
+body.theme-wyrmspan .wy-pill::before,
+body.theme-wyrmspan .wy-pill::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+}
+body.theme-wyrmspan .wy-pill::before {
+  inset: 0;
+  background: #C4A574;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+body.theme-wyrmspan .wy-pill::after {
+  inset: 1.5px;
+  background: linear-gradient(180deg, #FBF6EC 0%, #F3E6CC 100%);
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+body.theme-wyrmspan .wy-pill.is-pick {
+  color: #2A2118;
+}
+body.theme-wyrmspan .wy-pill.is-pick::before { background: #A56E1C; }
+body.theme-wyrmspan .wy-pill.is-pick::after {
+  background: linear-gradient(180deg, #F0D7A0 0%, #E0B86A 100%);
+}
+body.theme-wyrmspan .wy-pill-notch {
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 14px;
+  height: 9px;
+  z-index: 3;
+  background: #A56E1C;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+body.theme-wyrmspan .wy-pill-notch::after {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  right: 1.5px;
+  top: 0;
+  height: 7px;
+  background: #E0B86A;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+body.theme-wyrmspan .wy-card,
+body.theme-wyrmspan .wy-standings {
+  position: relative;
+  background: var(--wy-card);
+  border: 1px solid #C4A574;
+  border-radius: 16px;
+  padding: 12px 14px 10px;
+  box-shadow:
+    inset 0 0 0 3px #FBF6EC,
+    inset 0 0 0 4px rgba(196, 165, 116, 0.72),
+    0 8px 18px rgba(80, 56, 24, 0.06);
+}
+body.theme-wyrmspan .wy-flourish {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.72;
+}
+body.theme-wyrmspan .wy-flourish-tl { top: 6px; left: 6px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6A38' stroke-width='1.2'><path d='M4 20c2-8 6-12 14-14'/><path d='M6 14c2-2 4-3 7-3'/><path d='M8 18c1-3 3-5 6-6'/></svg>"); }
+body.theme-wyrmspan .wy-flourish-tr { top: 6px; right: 6px; transform: scaleX(-1); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6A38' stroke-width='1.2'><path d='M4 20c2-8 6-12 14-14'/><path d='M6 14c2-2 4-3 7-3'/><path d='M8 18c1-3 3-5 6-6'/></svg>"); }
+body.theme-wyrmspan .wy-flourish-bl { bottom: 6px; left: 6px; transform: scaleY(-1); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6A38' stroke-width='1.2'><path d='M4 20c2-8 6-12 14-14'/><path d='M6 14c2-2 4-3 7-3'/><path d='M8 18c1-3 3-5 6-6'/></svg>"); }
+body.theme-wyrmspan .wy-flourish-br { bottom: 6px; right: 6px; transform: scale(-1); background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A6A38' stroke-width='1.2'><path d='M4 20c2-8 6-12 14-14'/><path d='M6 14c2-2 4-3 7-3'/><path d='M8 18c1-3 3-5 6-6'/></svg>"); }
+body.theme-wyrmspan .wy-pad-title {
+  margin: 0 0 4px;
+  font-family: var(--wy-serif);
+  font-size: 18px;
+}
+body.theme-wyrmspan .wy-hint {
+  margin: 0 0 8px;
+  color: var(--wy-muted);
+  font-size: 13px;
+  line-height: 1.35;
+}
+body.theme-wyrmspan .wy-rows {
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+}
+body.theme-wyrmspan .wy-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 2px 0;
+  border-top: 1px solid rgba(42, 33, 24, 0.08);
+}
+body.theme-wyrmspan .wy-row:first-child { border-top: 0; }
+body.theme-wyrmspan .wy-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+}
+body.theme-wyrmspan .wy-ico svg { width: 28px; height: 28px; }
+body.theme-wyrmspan .wy-lab {
+  font-family: var(--wy-serif);
+  font-size: 16px;
+  font-weight: 700;
+  min-width: 0;
+}
+body.theme-wyrmspan .wy-step {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(42, 33, 24, 0.22);
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-wyrmspan .wy-val,
+body.theme-wyrmspan .wy-edit input {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--wy-ink);
+  font-family: var(--wy-serif);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+body.theme-wyrmspan .wy-val {
+  border-bottom: 1px dashed rgba(42, 33, 24, 0.28);
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-edit input {
+  width: 64px;
+  border: 1px solid var(--wy-line);
+  border-radius: 10px;
+  background: #FFFDF8;
+}
+body.theme-wyrmspan .wy-helper { margin-top: 8px; }
+body.theme-wyrmspan .wy-helper-toggle {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #F3E6CC;
+  color: var(--wy-ink);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+body.theme-wyrmspan .wy-helper-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+}
+body.theme-wyrmspan .wy-helper-body[hidden] { display: none; }
+body.theme-wyrmspan .wy-helper-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-helper-field input {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--wy-line);
+  border-radius: 12px;
+  background: #FFFDF8;
+  color: var(--wy-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-wyrmspan .wy-helper-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--wy-muted);
+  font-size: 13px;
+}
+body.theme-wyrmspan .wy-tie {
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(200, 138, 46, 0.4);
+  border-radius: 14px;
+  background: #F8E8C8;
+}
+body.theme-wyrmspan .wy-tie[hidden] { display: none; }
+body.theme-wyrmspan .wy-tie-h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--wy-ink);
+}
+body.theme-wyrmspan .wy-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px minmax(44px, auto) 44px;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+}
+body.theme-wyrmspan .wy-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 8px 22px;
+  border: 1px solid #A56E1C;
+  background: linear-gradient(180deg, #F0D48A 0%, #D99B38 100%);
+  color: #2A2118;
+  font-family: var(--wy-serif);
+  font-size: 20px;
+  font-weight: 700;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+}
+body.theme-wyrmspan .wy-total strong {
+  font-size: 32px;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-wyrmspan .wy-standings-h {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--wy-muted);
+}
+body.theme-wyrmspan .wy-standings-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+body.theme-wyrmspan .wy-standing {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 36px;
+  font-size: 15px;
+}
+body.theme-wyrmspan .wy-place { color: var(--wy-muted); font-weight: 700; }
+body.theme-wyrmspan .wy-who { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body.theme-wyrmspan .wy-pts { font-size: 18px; font-variant-numeric: tabular-nums; }
+body.theme-wyrmspan .wy-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-wyrmspan .wy-msg[hidden] { display: none; }
+
+body.theme-wyrmspan #v262-ctl {
+  --v262-surf: #FBF6EC;
+  --v262-fg: #2A2118;
+  --v262-frame: #E0D0B0;
+  --v262-acc: #C88A2E;
+  --v262-acc-ink: #FFF8EA;
+  --v262-acc-frame: #A56E1C;
+  --v262-danger: #8f241c;
+}
+body.theme-wyrmspan .bottom-nav {
+  --tt-nav-bg: #F2ECE0;
+  --tt-nav-fg: #2A2118;
+  --tt-nav-line: rgba(42, 33, 24, 0.14);
+  --tt-nav-dot: #C88A2E;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-wyrmspan .tt-dlg-card { --tt-dlg-acc: #C88A2E; --tt-dlg-acc-ink: #FFF8EA; }
+body.theme-wyrmspan {
+  --ls-surf: #FBF6EC;
+  --ls-ink: #2A2118;
+  --ls-muted: #6A5840;
+  --ls-line: rgba(42, 33, 24, 0.18);
+  --ls-field: #F3E6CC;
+  --ls-acc: #C88A2E;
+  --ls-acc-ink: #FFF8EA;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-wyrmspan #wy-shell button:focus-visible,
+body.theme-wyrmspan #wy-shell input:focus-visible {
+  outline: 2px solid var(--wy-gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(64px + var(--tt-sat, 0px));
+    padding-bottom: 2px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 10px; font-size: 24px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 17px; }
+  body.theme-wyrmspan .wy-body { gap: 4px; padding: 3px 10px 4px; }
+  body.theme-wyrmspan .wy-pills { order: 0; }
+  body.theme-wyrmspan .wy-side { order: 1; }
+  body.theme-wyrmspan .wy-main { order: 2; }
+  body.theme-wyrmspan .wy-standings { padding: 4px 10px; }
+  body.theme-wyrmspan .wy-standings-h { display: none; }
+  body.theme-wyrmspan .wy-standings-list {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  body.theme-wyrmspan .wy-standing {
+    display: flex;
+    grid-template-columns: none;
+    gap: 4px;
+    min-height: 24px;
+    font-size: 13px;
+  }
+  body.theme-wyrmspan .wy-pts { font-size: 14px; }
+  body.theme-wyrmspan .wy-card { padding: 6px 10px 4px; margin-bottom: 8px; }
+  body.theme-wyrmspan .wy-pad-title { display: none; }
+  body.theme-wyrmspan .wy-hint { display: none; }
+  body.theme-wyrmspan .wy-lab { font-size: 15px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; padding: 0; }
+  body.theme-wyrmspan .wy-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+  }
+  body.theme-wyrmspan .wy-flourish,
+  body.theme-wyrmspan .wy-pad-title,
+  body.theme-wyrmspan .wy-hint,
+  body.theme-wyrmspan .wy-rows,
+  body.theme-wyrmspan .wy-tie { grid-column: 1 / -1; }
+  body.theme-wyrmspan .wy-total { grid-column: 1; min-height: 44px; margin-top: 4px; }
+  body.theme-wyrmspan .wy-total strong { font-size: 26px; }
+  body.theme-wyrmspan .wy-helper { grid-column: 2; margin-top: 4px; }
+  body.theme-wyrmspan .wy-helper-toggle { min-height: 44px; padding: 0 10px; font-size: 12px; }
+  body.theme-wyrmspan #wy-shell { padding-bottom: calc(var(--v262-dock-h, 78px) + 64px); }
+}
+
+@media (min-width: 700px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(168px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-wyrmspan .wy-brand { font-size: 40px; margin-top: 48px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 24px; }
+  body.theme-wyrmspan .wy-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(260px, 0.8fr);
+    gap: 16px;
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 8px;
+    align-items: start;
+  }
+  body.theme-wyrmspan .wy-pills { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-wyrmspan .wy-hero {
+    min-height: calc(148px + var(--tt-sat, 0px));
+    padding-bottom: 8px;
+  }
+  body.theme-wyrmspan .wy-brand { margin-top: 22px; font-size: 32px; }
+  body.theme-wyrmspan .wy-game-name { font-size: 18px; }
+  body.theme-wyrmspan .wy-row { min-height: 44px; padding: 0; }
+  body.theme-wyrmspan .wy-panorama { background-position: center, center 68%, center 68%; }
+  body.theme-wyrmspan .wy-card { padding: 6px 12px 6px; margin-bottom: 48px; }
+  body.theme-wyrmspan .wy-pad-title { display: none; }
+  body.theme-wyrmspan .wy-hint { margin-bottom: 2px; font-size: 12px; }
+  body.theme-wyrmspan .wy-total { min-height: 44px; margin-top: 4px; }
+  body.theme-wyrmspan .wy-helper { margin-top: 4px; }
+  body.theme-wyrmspan .wy-body { padding-top: 6px; gap: 10px; }
+  body.theme-wyrmspan #wy-shell { padding-bottom: calc(var(--v262-dock-h, 78px) + 80px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-wyrmspan .wy-step { transition: none; }
+}
+
+</style>
+
+<!-- ===================== VITICULTURE (Sunlit Tuscan Hills; strictly scoped to body.theme-viticulture) ===================== -->
+<style id="viticulture-theme">
+
+body.theme-viticulture {
+  --vt-cream: #f6efe0;
+  --vt-page: #f3e6cc;
+  --vt-card: #fbf6ea;
+  --vt-ink: #3a2414;
+  --vt-muted: #6a4a30;
+  --vt-burgundy: #7a1f2b;
+  --vt-burgundy-deep: #5c1620;
+  --vt-olive: #5c6b32;
+  --vt-olive-deep: #445226;
+  --vt-line: rgba(90, 48, 28, 0.22);
+  --vt-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --vt-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--vt-page);
+  background-image: none;
+  color: var(--vt-ink);
+  font-family: var(--vt-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-viticulture.theme-viticulture.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-viticulture #generic-board,
+body.theme-viticulture #catan-board,
+body.theme-viticulture #flip7-board,
+body.theme-viticulture #carc-board,
+body.theme-viticulture #nz-shell,
+body.theme-viticulture #rk-shell,
+body.theme-viticulture #sw-shell,
+body.theme-viticulture #ht-shell,
+body.theme-viticulture #oh-shell,
+body.theme-viticulture #qw-shell,
+body.theme-viticulture #sp-shell,
+body.theme-viticulture #bg-shell,
+body.theme-viticulture #ae-board,
+body.theme-viticulture #ae-shell,
+body.theme-viticulture #ttr-shell,
+body.theme-viticulture #tm-shell,
+body.theme-viticulture #eu-shell,
+body.theme-viticulture #ws-shell,
+body.theme-viticulture #hm-shell,
+body.theme-viticulture #ca-shell,
+body.theme-viticulture #az-shell,
+body.theme-viticulture #yz-shell,
+body.theme-viticulture #ld-shell,
+body.theme-viticulture #btc-shell,
+body.theme-viticulture #b2c-shell,
+body.theme-viticulture #dice-open-btn { display: none !important; }
+body.theme-viticulture #vt-shell { display: flex; }
+body.theme-viticulture .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-viticulture .app-header .app-brand { display: none; }
+body.theme-viticulture .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-viticulture .app-header .v20-fs-btn,
+body.theme-viticulture .app-header .v20-hmenu-btn,
+body.theme-viticulture .app-header .v20-inbox-btn,
+body.theme-viticulture .app-header button {
+  background: #fbf6ea;
+  border: 1px solid rgba(90, 48, 28, 0.22);
+  color: #3a2414;
+}
+body.theme-viticulture .app-header .v20-fs-btn svg,
+body.theme-viticulture .app-header .v20-hmenu-btn svg,
+body.theme-viticulture .app-header button svg {
+  color: #3a2414;
+  stroke: #3a2414;
+}
+body.theme-viticulture #btn-activity {
+  background: #fbf6ea;
+  border-color: rgba(90, 48, 28, 0.22);
+  color: #3a2414;
+}
+body.theme-viticulture #btn-activity svg {
+  color: #3a2414;
+  stroke: #3a2414;
+}
+body.theme-viticulture #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-viticulture.theme-viticulture #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+body.theme-viticulture #vt-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--vt-page);
+}
+body.theme-viticulture #vt-shell > .vt-hero,
+body.theme-viticulture #vt-shell > .vt-msg { flex: 0 0 auto; }
+body.theme-viticulture #vt-shell *,
+body.theme-viticulture #vt-shell *::before,
+body.theme-viticulture #vt-shell *::after { box-sizing: border-box; }
+
+body.theme-viticulture .vt-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 12px;
+  overflow: hidden;
+  background: #e8b86a;
+}
+body.theme-viticulture .vt-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(90deg, rgba(255, 244, 220, 0.42) 0%, rgba(255, 244, 220, 0.12) 42%, transparent 68%),
+    linear-gradient(180deg, rgba(80, 40, 16, 0.06) 0%, rgba(80, 40, 16, 0.02) 52%, rgba(243, 230, 204, 0.55) 90%, #f3e6cc 100%),
+    url("assets/viticulture/viticulture-header-a.webp"),
+    url("assets/viticulture/viticulture-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 100% 100%, cover, cover;
+  background-position: center, center, center 38%, center 38%;
+  pointer-events: none;
+}
+body.theme-viticulture .vt-brand {
+  position: relative;
+  z-index: 1;
+  margin: 40px 0 0;
+  text-align: left;
+  font-family: var(--vt-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(40, 18, 8, 0.85), 0 2px 10px rgba(40, 18, 8, 0.55);
+  pointer-events: none;
+}
+body.theme-viticulture .vt-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  font-family: var(--vt-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: #3a2414;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.7);
+  pointer-events: none;
+}
+body.theme-viticulture .vt-edition {
+  position: relative;
+  z-index: 1;
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5c3a22;
+  pointer-events: none;
+}
+body.theme-viticulture .vt-goal-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+body.theme-viticulture .vt-goal {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a2414;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.65);
+}
+body.theme-viticulture .vt-tuscany,
+body.theme-viticulture .vt-final-year {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+body.theme-viticulture .vt-tuscany {
+  background: #7a1f2b;
+  color: #fff8ea;
+  box-shadow: inset 0 0 0 1px rgba(255, 248, 234, 0.18);
+}
+body.theme-viticulture .vt-tuscany.is-on {
+  background: #5c1620;
+}
+body.theme-viticulture .vt-final-year {
+  background: #5c6b32;
+  color: #fff8ea;
+}
+body.theme-viticulture .vt-final-year[hidden] { display: none; }
+
+body.theme-viticulture .vt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+}
+body.theme-viticulture .vt-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-viticulture .vt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 108px;
+  padding: 14px 16px 12px;
+  border: 1.5px solid #8a6232;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #fbf3de 0%, #f3e4c4 100%);
+  color: var(--vt-ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  align-items: stretch;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #a67c42;
+}
+body.theme-viticulture .vt-card.is-pick {
+  border-color: #7a1f2b;
+  box-shadow:
+    inset 0 0 0 3px #f7edd4,
+    inset 0 0 0 4.5px #7a1f2b;
+}
+body.theme-viticulture .vt-cluster {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  pointer-events: none;
+}
+body.theme-viticulture .vt-cluster svg { width: 42px; height: 42px; display: block; }
+body.theme-viticulture .vt-cluster-tl { top: 5px; left: 5px; }
+body.theme-viticulture .vt-cluster-tr { top: 5px; right: 5px; transform: scaleX(-1); }
+body.theme-viticulture .vt-cluster-bl { bottom: 4px; left: 5px; transform: scaleY(-1); }
+body.theme-viticulture .vt-cluster-br { bottom: 4px; right: 5px; transform: scale(-1); }
+body.theme-viticulture .vt-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 2px 28px 0;
+}
+body.theme-viticulture .vt-name {
+  font-family: var(--vt-serif);
+  font-size: 22px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-viticulture .vt-vp {
+  font-family: var(--vt-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--vt-burgundy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+body.theme-viticulture .vt-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 2px 0 0;
+  padding: 0 28px;
+}
+body.theme-viticulture .vt-bar {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 12px;
+  border-radius: 999px;
+  background: #ead9b0;
+  overflow: visible;
+  box-shadow: inset 0 0 0 1px rgba(90, 48, 28, 0.12);
+}
+body.theme-viticulture .vt-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #5c6b32;
+}
+body.theme-viticulture .vt-goal-tick {
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: #7a1f2b;
+}
+body.theme-viticulture .vt-mark {
+  flex: 0 0 auto;
+  min-width: 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vt-burgundy);
+  text-align: left;
+}
+body.theme-viticulture .vt-card-final {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  margin: 2px 0 0 28px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a6232;
+}
+body.theme-viticulture .vt-crest {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+body.theme-viticulture .vt-crest svg { width: 18px; height: 18px; }
+body.theme-viticulture .vt-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-viticulture .vt-pad-who {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+body.theme-viticulture .vt-step {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1.5px solid #c4a574;
+  border-radius: 12px;
+  background: #fbf6ea;
+  color: var(--vt-ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-viticulture .vt-step:disabled { opacity: 0.4; }
+body.theme-viticulture .vt-tie-cue {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vt-muted);
+  text-align: center;
+}
+body.theme-viticulture .vt-tie {
+  padding: 10px 12px;
+  border: 1px solid var(--vt-line);
+  border-radius: 12px;
+  background: #fbf6ea;
+}
+body.theme-viticulture .vt-tie[hidden] { display: none; }
+body.theme-viticulture .vt-tie-h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(64px, 80px));
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+body.theme-viticulture .vt-tie-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-viticulture .vt-tie-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-tie-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--vt-line);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--vt-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-viticulture .vt-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-viticulture .vt-msg[hidden] { display: none; }
+
+body.theme-viticulture #v262-ctl {
+  --v262-surf: #fbf6ea;
+  --v262-fg: #3a2414;
+  --v262-frame: #e0d2b4;
+  --v262-acc: #7a1f2b;
+  --v262-acc-ink: #fff8ea;
+  --v262-acc-frame: #5c1620;
+  --v262-danger: #8f241c;
+}
+body.theme-viticulture .bottom-nav {
+  --tt-nav-bg: #f3e6cc;
+  --tt-nav-fg: #3a2414;
+  --tt-nav-line: rgba(90, 48, 28, 0.18);
+  --tt-nav-dot: #7a1f2b;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-viticulture .tt-dlg-card { --tt-dlg-acc: #7a1f2b; --tt-dlg-acc-ink: #fff8ea; }
+body.theme-viticulture {
+  --ls-surf: #fbf6ea;
+  --ls-ink: #3a2414;
+  --ls-muted: #6a4a30;
+  --ls-line: rgba(90, 48, 28, 0.22);
+  --ls-field: #f3e6cc;
+  --ls-acc: #7a1f2b;
+  --ls-acc-ink: #fff8ea;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-viticulture #vt-shell button:focus-visible,
+body.theme-viticulture #vt-shell input:focus-visible {
+  outline: 2px solid var(--vt-burgundy);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-viticulture .vt-hero { min-height: calc(108px + var(--tt-sat, 0px)); padding-bottom: 6px; }
+  body.theme-viticulture .vt-brand { margin-top: 32px; font-size: 26px; }
+  body.theme-viticulture .vt-game-name { font-size: 22px; }
+  body.theme-viticulture .vt-body { gap: 6px; padding: 4px 12px 6px; }
+  body.theme-viticulture .vt-cards { gap: 5px; }
+  body.theme-viticulture .vt-card { min-height: 78px; padding: 8px 10px 6px; gap: 4px; }
+  body.theme-viticulture .vt-name { font-size: 18px; }
+  body.theme-viticulture .vt-vp { font-size: 26px; }
+  body.theme-viticulture .vt-cluster { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-cluster svg { width: 30px; height: 30px; }
+  body.theme-viticulture .vt-card-top,
+  body.theme-viticulture .vt-bar-row { padding-left: 24px; padding-right: 24px; }
+  body.theme-viticulture .vt-card-final { margin-left: 24px; }
+  body.theme-viticulture .vt-bar { height: 10px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-viticulture .vt-hero {
+    min-height: calc(156px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-viticulture .vt-brand { font-size: 40px; margin-top: 48px; }
+  body.theme-viticulture .vt-game-name { font-size: 32px; }
+  body.theme-viticulture .vt-body {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 10px;
+  }
+  body.theme-viticulture .vt-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  body.theme-viticulture .vt-card { min-height: 148px; padding: 20px 22px 16px; }
+  body.theme-viticulture .vt-pad {
+    width: 100%;
+    max-width: none;
+    align-items: stretch;
+  }
+  body.theme-viticulture .vt-pad-who { text-align: center; }
+  body.theme-viticulture .vt-steps { width: 100%; }
+  body.theme-viticulture .vt-tie-cue { width: 100%; text-align: center; }
+  body.theme-viticulture .vt-tie { width: 100%; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-viticulture .vt-hero {
+    min-height: calc(148px + var(--tt-sat, 0px));
+  }
+  body.theme-viticulture .vt-brand { margin-top: 36px; font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-viticulture .vt-step { transition: none; }
+}
+
+</style>
+
 <!-- ===================== LIBERTALIA (Golden-Hour Ocean; strictly scoped to body.theme-libertalia) ===================== -->
 <style id="libertalia-theme">
 
@@ -19795,6 +20940,37 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 }
 
 
+#setup-screen.setup-theme-wyrmspan #v23-hero-art,
+#setup-screen.setup-theme-wyrmspan .v23-hero-art { display: none !important; }
+#setup-screen.setup-theme-wyrmspan {
+  --st-bg: #F2ECE0;
+  --st-bg-image: linear-gradient(180deg, rgba(42, 28, 12, 0.18), rgba(247, 243, 234, 0.72)), url("assets/wyrmspan/wyrmspan-header-a.webp");
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #F7F3EA;
+  background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%);
+  --st-card: #FBF6EC;
+  --st-card-border: rgba(42, 33, 24, 0.18);
+  --st-surface: #F3E6CC;
+  --st-surface-border: rgba(42, 33, 24, 0.14);
+  --st-text: #2A2118;
+  --st-muted: #6A5840;
+  --st-accent: #C88A2E;
+  --st-accent-soft: rgba(200, 138, 46, 0.14);
+  --st-accent-border: rgba(200, 138, 46, 0.42);
+  --st-cta-bg: #C88A2E;
+  --st-cta-text: #FFF8EA;
+  --st-cta-shadow: 0 4px 0 #A56E1C;
+  --st-sticky-bg: #F7F3EA;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #2A2118;
+  --st-input-placeholder: #6A5840;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #2A2118;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
@@ -19850,6 +21026,78 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-text: #2a1a12;
   --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+
+#setup-screen.setup-theme-viticulture {
+  --st-bg: #f3e6cc;
+  --st-bg-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f6efe0;
+  background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%);
+  --st-card: #fbf6ea;
+  --st-card-border: rgba(90, 48, 28, 0.22);
+  --st-surface: #f3e6cc;
+  --st-surface-border: rgba(90, 48, 28, 0.16);
+  --st-text: #3a2414;
+  --st-muted: #6a4a30;
+  --st-accent: #7a1f2b;
+  --st-accent-soft: rgba(122, 31, 43, 0.12);
+  --st-accent-border: rgba(122, 31, 43, 0.4);
+  --st-cta-bg: #7a1f2b;
+  --st-cta-text: #fff8ea;
+  --st-cta-shadow: 0 4px 0 #5c1620;
+  --st-sticky-bg: #f6efe0;
+  --st-input-bg: #fffdf8;
+  --st-input-text: #3a2414;
+  --st-input-placeholder: #6a4a30;
+  --st-chip-bg: #fffdf8;
+  --st-chip-text: #3a2414;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen #vt-setup { display: none; }
+#setup-screen.setup-theme-viticulture #vt-setup { display: block; margin: 14px 0 2px; }
+#setup-screen.setup-theme-viticulture #vt-setup[hidden] { display: none; }
+#setup-screen.setup-theme-viticulture .vt-setup-tuscany {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 4px 2px;
+}
+#setup-screen.setup-theme-viticulture .vt-setup-copy { display: flex; flex-direction: column; min-width: 0; }
+#setup-screen.setup-theme-viticulture .vt-setup-name {
+  font-family: var(--st-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--st-text);
+}
+#setup-screen.setup-theme-viticulture .vt-setup-sub {
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--st-muted);
+}
+#setup-screen.setup-theme-viticulture .vt-tuscany-toggle {
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(122, 31, 43, 0.35);
+  background: #FFFDF8;
+  color: #3a2414;
+  font-size: 16px;
+  font-weight: 700;
+}
+#setup-screen.setup-theme-viticulture .vt-tuscany-toggle.is-on {
+  background: #7a1f2b;
+  color: #fff8ea;
+  border-color: #5c1620;
+}
+#setup-screen.setup-theme-viticulture .v23-hero-art {
+  object-fit: cover;
+  object-position: center 42%;
 }
 
 
@@ -20851,6 +22099,28 @@ body.theme-betweentwocities .v26-hist-foot .v26-hist-btn-ghost { color: #F7F1E4;
 body.theme-betweentwocities .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
 body.theme-betweentwocities .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(44, 36, 24, 0.18); }
 body.theme-betweentwocities .v26-hist-body .v26-hist-owner { border-top-color: rgba(44, 36, 24, 0.18); }
+body.theme-wyrmspan .v26-hist-sheet {
+  --v26-bg: #F2ECE0; --v26-bg2: #E8DCC4; --v26-surface: #FBF6EC; --v26-surface2: #F7F3EA; --v26-text: #2A2118; --v26-muted: #6A5840;
+  --v26-border: rgba(42, 33, 24, 0.16); --v26-accent: #C88A2E; --v26-accent-ink: #FFF8EA; --v26-win: #C88A2E; --v26-win-soft: rgba(200, 138, 46, 0.16);
+  --v26-neg: #8a3030; --v26-bar: #2A2118; --v26-input: #FFFDF8; --v26-danger: #8a3030;
+}
+body.theme-wyrmspan .v26-hist-bar { color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-wyrmspan .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
+body.theme-wyrmspan .v26-hist-body .v26-hist-foot { background: transparent; color: #2A2118; border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-body .v26-hist-owner { border-top-color: rgba(42, 33, 24, 0.16); }
+body.theme-wyrmspan .v26-hist-foot .v26-hist-btn-ghost { color: #2A2118; border-color: rgba(42, 33, 24, 0.22); }
+body.theme-viticulture .v26-hist-sheet {
+  --v26-bg: #f3e6cc; --v26-bg2: #ead9b4; --v26-surface: #fbf6ea; --v26-surface2: #f6efe0; --v26-text: #3a2414; --v26-muted: #6a4a30;
+  --v26-border: rgba(90, 48, 28, 0.22); --v26-accent: #7a1f2b; --v26-accent-ink: #fff8ea; --v26-win: #7a1f2b; --v26-win-soft: rgba(122, 31, 43, 0.14);
+  --v26-neg: #8a3030; --v26-bar: #3a2414; --v26-input: #fffdf8; --v26-danger: #8a3030;
+}
+body.theme-viticulture .v26-hist-bar, body.theme-viticulture .v26-hist-foot { color: #FFF8EA; }
+body.theme-viticulture .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 248, 234, 0.12); border-color: rgba(255, 248, 234, 0.28); color: #FFF8EA; }
+body.theme-viticulture .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; border-color: rgba(255, 248, 234, 0.35); }
+body.theme-viticulture .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
+body.theme-viticulture .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(90, 48, 28, 0.22); }
+body.theme-viticulture .v26-hist-body .v26-hist-owner { border-top-color: rgba(90, 48, 28, 0.22); }
 body.theme-libertalia .v26-hist-sheet {
   --v26-bg: #e8d3a4; --v26-bg2: #dcc48a; --v26-surface: #f6e7c4; --v26-surface2: #f3e4bf; --v26-text: #3a2a16; --v26-muted: #6b5330;
   --v26-border: rgba(58, 42, 22, 0.2); --v26-accent: #8a6414; --v26-accent-ink: #fffaf0; --v26-win: #8a6414; --v26-win-soft: rgba(196, 146, 42, 0.16);
@@ -20909,6 +22179,7 @@ body.theme-azul { --v25-bg: #faf2e1; }
 body.theme-yahtzee { --v25-bg: #fff6e8; }
 body.theme-liars-dice { --v25-bg: #efe4d0; }
 body.theme-betweentwocities { --v25-bg: #efe4cc; }
+body.theme-wyrmspan { --v25-bg: #F2ECE0; }
 body.theme-libertalia { --v25-bg: #dcc48a; }
 
 </style>
@@ -21359,6 +22630,8 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
@@ -21384,6 +22657,8 @@ body.theme-yahtzee .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #fff8ea; --
 body.theme-liars-dice .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f7efe1; --v27-link: #C99945; }
 body.theme-betweentwocastles .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #f6efe0; --v27-link: #9bb8e8; }
 body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }
+body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; --v27-link: #C88A2E; }
+body.theme-viticulture .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a4a30; --v27-link: #7a1f2b; }
 body.theme-libertalia .v26-hist-sheet { --v27-del: #8f241c; --v27-dice: #6b5330; --v27-link: #8a6414; }
 
 </style>
@@ -21641,6 +22916,44 @@ body:has(#view-new.view.active #setup-screen.setup-theme-euchre) .app-header .ap
 #setup-screen.setup-theme-azul { --st-sticky-bg: #faf2e1; }
 #setup-screen.setup-theme-liarsdice { --st-sticky-bg: #f7efe1; }
 #setup-screen.setup-theme-betweentwocastles { --st-sticky-bg: #f6efe0; }
+#setup-screen.setup-theme-wyrmspan { --st-sticky-bg: #F7F3EA; }
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) {
+  background-color: #F7F3EA !important;
+  background-image: linear-gradient(180deg, #E8C98A 0%, #F2ECE0 28%, #F7F3EA 52%, #F7F3EA 100%) !important;
+  --st-sticky-bg: #F7F3EA;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .app-brand-mark {
+  color: #2A2118 !important;
+}
+#game-grid .game-card[data-game="wyrmspan"] .game-art {
+  object-fit: cover;
+  object-position: center top;
+  background: #d7e6ef;
+}
+#setup-screen.setup-theme-viticulture { --st-sticky-bg: #f6efe0; }
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) {
+  background-color: #f6efe0 !important;
+  background-image: linear-gradient(180deg, #e8b86a 0%, #f3e6cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
+  --st-sticky-bg: #f6efe0;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .app-brand-mark {
+  color: #3a2414 !important;
+}
+#game-grid .game-card[data-game="viticulture"] .game-art {
+  object-fit: cover;
+  object-position: center;
+  background: #3f778f;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) {
   background-color: #f6efe0 !important;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%) !important;
@@ -21868,6 +23181,8 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="liarsdice"] .game-art { object-fit: cover; object-position: center 18%; background: #172A40; }
   #game-grid .game-card[data-game="betweentwocastles"] .game-art { object-fit: cover; object-position: center 28%; background: #7eb4d8; }
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
+  #game-grid .game-card[data-game="wyrmspan"] .game-art { object-fit: cover; object-position: center top; background: #d7e6ef; }
+  #game-grid .game-card[data-game="viticulture"] .game-art { object-fit: cover; object-position: center; background: #3f778f; }
   #game-grid .game-card[data-game="libertalia"] .game-art { object-fit: cover; object-position: center; background: #3aa0c8; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
@@ -23868,7 +25183,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v77-libertalia-2026-12-23 -->
+<!-- Build: v81-libertalia-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -23992,7 +25307,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v77-libertalia-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v81-libertalia-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -24198,6 +25513,15 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
                 <span class="hm-setup-sub">Adds a scoring row. Off unless you turn it on.</span>
               </div>
               <button type="button" id="hm-spirit-toggle" class="hm-spirit-toggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
+          <div id="vt-setup" hidden>
+            <div class="vt-setup-tuscany">
+              <div class="vt-setup-copy">
+                <span class="vt-setup-name">Tuscany: 25 VP</span>
+                <span class="vt-setup-sub">Off keeps the 20 VP goal.</span>
+              </div>
+              <button type="button" id="vt-tuscany-toggle" class="vt-tuscany-toggle" aria-pressed="false">Off</button>
             </div>
           </div>
 <div id="v20-variation-bar" class="v20-var-bar" hidden>
@@ -26168,6 +27492,88 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   </div>
   <p class="b2c-msg" id="b2c-msg" hidden></p>
 </div>
+    <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
+<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">
+  <header class="wy-hero">
+    <div class="wy-panorama" aria-hidden="true"></div>
+    <h1 class="wy-brand">TallyIt</h1>
+    <p class="wy-game-name">Wyrmspan</p>
+  </header>
+  <div class="wy-body">
+    <div class="wy-pills" id="wy-pills" role="tablist" aria-label="Players"></div>
+    <div class="wy-main">
+      <section class="wy-card" aria-labelledby="wy-pad-title">
+        <span class="wy-flourish wy-flourish-tl" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-tr" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-bl" aria-hidden="true"></span>
+        <span class="wy-flourish wy-flourish-br" aria-hidden="true"></span>
+        <h2 class="wy-pad-title" id="wy-pad-title">Scorepad</h2>
+        <p class="wy-hint" id="wy-obj-hint">Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.</p>
+        <div class="wy-rows" id="wy-rows"></div>
+        <div class="wy-total">
+          <span>Total</span>
+          <strong id="wy-total">0</strong>
+        </div>
+        <div class="wy-helper" id="wy-helper">
+          <button type="button" class="wy-helper-toggle" id="wy-helper-toggle" aria-expanded="false">Coins and items helper</button>
+          <div class="wy-helper-body" id="wy-helper-body" hidden>
+            <label class="wy-helper-field">Coins
+              <input id="wy-coins" type="number" inputmode="numeric" min="0" step="1" aria-label="Remaining coins">
+            </label>
+            <label class="wy-helper-field">Items
+              <input id="wy-items" type="number" inputmode="numeric" min="0" step="1" aria-label="Leftover items">
+            </label>
+            <p class="wy-helper-note">Each coin is 1 VP. Every 4 leftover items add 1 VP, rounded down.</p>
+          </div>
+        </div>
+        <div class="wy-tie" id="wy-tie" hidden>
+          <p class="wy-tie-h">Tied for first. Most visible dragons wins. Tucked cards do not count.</p>
+          <div class="wy-tie-rows" id="wy-tie-rows"></div>
+        </div>
+      </section>
+    </div>
+    <aside class="wy-side">
+      <section class="wy-standings" aria-labelledby="wy-standings-h">
+        <h2 class="wy-standings-h" id="wy-standings-h">Standings</h2>
+        <ol class="wy-standings-list" id="wy-standings"></ol>
+      </section>
+    </aside>
+  </div>
+  <p class="wy-msg" id="wy-msg" hidden></p>
+</div>
+    <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
+<div id="vt-shell" class="vt-shell" aria-label="Viticulture score tracker">
+  <header class="vt-hero">
+    <div class="vt-panorama" aria-hidden="true"></div>
+    <h1 class="vt-brand">TallyIt</h1>
+    <p class="vt-game-name">Viticulture</p>
+    <p class="vt-edition">Essential Edition</p>
+    <div class="vt-goal-row">
+      <p class="vt-goal" id="vt-goal">Goal: 20 VP — reaching 20 finishes the year</p>
+      <span class="vt-tuscany" id="vt-tuscany">Tuscany: 25</span>
+      <span class="vt-final-year" id="vt-final-year" hidden>Final year</span>
+    </div>
+  </header>
+  <div class="vt-body">
+    <div class="vt-cards" id="vt-cards" role="list" aria-label="Players"></div>
+    <div class="vt-pad" id="vt-pad">
+      <p class="vt-pad-who" id="vt-pad-who">Rand</p>
+      <div class="vt-steps" role="group" aria-label="Victory point steps">
+        <button type="button" class="vt-step" data-delta="-1" aria-label="Subtract 1 VP">-1</button>
+        <button type="button" class="vt-step" data-delta="1" aria-label="Add 1 VP">+1</button>
+        <button type="button" class="vt-step" data-delta="2" aria-label="Add 2 VP">+2</button>
+        <button type="button" class="vt-step" data-delta="3" aria-label="Add 3 VP">+3</button>
+        <button type="button" class="vt-step" data-delta="5" aria-label="Add 5 VP">+5</button>
+      </div>
+      <p class="vt-tie-cue">Tiebreaker: Lira → Cellar → Grapes</p>
+      <div class="vt-tie" id="vt-tie" hidden>
+        <p class="vt-tie-h">Tied at the top. Enter leftover Lira, wine in the cellar, then grapes.</p>
+        <div class="vt-tie-rows" id="vt-tie-rows"></div>
+      </div>
+    </div>
+  </div>
+  <p class="vt-msg" id="vt-msg" hidden></p>
+</div>
     <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
 <div id="lb-shell" class="lb-shell" aria-label="Libertalia score tracker">
   <header class="lb-hero">
@@ -27667,6 +29073,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     liarsdice:   { id: 'liarsdice',   name: "Liar's Dice",  low: false },
     betweentwocastles: { id: 'betweentwocastles', name: 'Between Two Castles', low: false },
     betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
+    wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
+    viticulture: { id: 'viticulture', name: 'Viticulture', low: false },
     libertalia:  { id: 'libertalia',  name: 'Libertalia',  low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
@@ -43951,6 +45359,1246 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Wyrmspan scoring (window.WyrmspanLogic) + UI (window.WyrmspanUI) -->
+<script id="wyrmspan-logic">
+/* ==========================================================================
+   TallyIt — Wyrmspan end-of-game scoring (window.WyrmspanLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Highest total wins. Tied leaders break on visible dragons.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'wyrmspan';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 5;
+  const DEFAULT_PLAYERS = 2;
+  const MAX_SCORE = 999;
+  const CATEGORIES = [
+    { key: 'guild', label: 'Dragon Guild' },
+    { key: 'dragons', label: 'Dragons' },
+    { key: 'abilities', label: 'End-Game Abilities' },
+    { key: 'eggs', label: 'Eggs' },
+    { key: 'cached', label: 'Cached Resources' },
+    { key: 'tucked', label: 'Tucked Cards' },
+    { key: 'objectives', label: 'Public Objectives' },
+    { key: 'leftovers', label: 'Coins & Items' }
+  ];
+  const ALL_KEYS = CATEGORIES.map((c) => c.key);
+  const CAT_BY_KEY = {};
+  CATEGORIES.forEach((c) => { CAT_BY_KEY[c.key] = c; });
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampScore(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_SCORE, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function leftoverVp(coins, items) {
+    const c = Math.max(0, int(coins) || 0);
+    const i = Math.max(0, int(items) || 0);
+    return c + Math.floor(i / 4);
+  }
+
+  function emptyPlayer(name) {
+    const row = { name: name, score: 0, visibleDragons: 0, coins: 0, items: 0 };
+    ALL_KEYS.forEach((k) => { row[k] = 0; });
+    return row;
+  }
+
+  function playerTotal(state, playerIndex) {
+    const p = state && state.players && state.players[playerIndex];
+    if (!p) return 0;
+    return ALL_KEYS.reduce((s, k) => s + clampScore(p[k]), 0);
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p, i) => { p.score = playerTotal(state, i); });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    state.winnerNames = names;
+    return state;
+  }
+
+  function seatIndex(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Wyrmspan needs 1 to 5 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Base Game',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      winnerNames: [],
+      selected: 0,
+      players: src.map((p, i) => {
+        const row = emptyPlayer(names[i]);
+        if (p && typeof p === 'object') {
+          if (p.userId) row.userId = p.userId;
+          if (p.isSelf) row.isSelf = true;
+        }
+        return row;
+      }),
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalizePlayer(src, fallbackName) {
+    const raw = src && typeof src === 'object' ? src : { name: src };
+    const row = emptyPlayer(String(nameOf(raw) || fallbackName || 'Player').trim() || 'Player');
+    ALL_KEYS.forEach((k) => { row[k] = clampScore(raw[k]); });
+    row.visibleDragons = clampScore(raw.visibleDragons);
+    row.coins = clampScore(raw.coins);
+    row.items = clampScore(raw.items);
+    if (raw.userId) row.userId = raw.userId;
+    if (raw.isSelf) row.isSelf = true;
+    return row;
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: raw.id, startTime: raw.startTime, version: raw.version
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    state.players = names.map((p, i) => normalizePlayer(p, 'Player ' + (i + 1)));
+    if (Number.isInteger(raw.selected) && raw.selected >= 0 && raw.selected < state.players.length) {
+      state.selected = raw.selected;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, playerIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: playerIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function setScore(state, playerIndex, key, value) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!CAT_BY_KEY[key]) return fail(state, 'Unknown Wyrmspan category');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Score must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx][key] = n;
+    next.selected = idx;
+    logAction(next, idx, 'category', { key: key, value: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function adjustScore(state, playerIndex, key, delta) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (!CAT_BY_KEY[key]) return fail(state, 'Unknown Wyrmspan category');
+    const cur = clampScore(state.players[idx][key]);
+    const d = int(delta);
+    if (!Number.isFinite(d)) return fail(state, 'Score change must be a number');
+    return setScore(state, idx, key, Math.max(0, cur + d));
+  }
+
+  function setLeftovers(state, playerIndex, coins, items) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const c = int(coins);
+    const i = int(items);
+    if (!Number.isFinite(c) || c < 0 || !Number.isFinite(i) || i < 0) {
+      return fail(state, 'Coins and items must be whole numbers 0 or higher');
+    }
+    if (c > MAX_SCORE || i > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx].coins = c;
+    next.players[idx].items = i;
+    next.players[idx].leftovers = leftoverVp(c, i);
+    next.selected = idx;
+    logAction(next, idx, 'leftovers', { coins: c, items: i, value: next.players[idx].leftovers, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function setVisibleDragons(state, playerIndex, value) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0) return fail(state, 'Visible dragons must be a whole number 0 or higher');
+    if (n > MAX_SCORE) return fail(state, 'Score is too high');
+    const next = pushUndo(state);
+    next.players[idx].visibleDragons = n;
+    logAction(next, idx, 'tiebreak', { visibleDragons: n, who: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Wyrmspan game');
+    const idx = seatIndex(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selected = idx;
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const next = clone(state);
+    const prev = next.undoStack.pop();
+    Object.keys(next).forEach((k) => { if (k !== 'undoStack') delete next[k]; });
+    Object.assign(next, prev);
+    next.undoStack = state.undoStack.slice(0, -1);
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function leaderScore(state) {
+    if (!state || !state.players || !state.players.length) return 0;
+    return state.players.reduce((m, p, i) => Math.max(m, playerTotal(state, i)), 0);
+  }
+
+  function needsTiebreak(state) {
+    if (!state || !Array.isArray(state.players) || state.players.length < 2) return false;
+    const best = leaderScore(state);
+    return state.players.filter((p, i) => playerTotal(state, i) === best).length > 1;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => ({
+      index: i,
+      name: p.name,
+      score: playerTotal(state, i),
+      visibleDragons: clampScore(p.visibleDragons),
+      userId: p.userId || null
+    }));
+    const best = rows.reduce((m, r) => Math.max(m, r.score), 0);
+    const leaders = rows.filter((r) => r.score === best);
+    const dragonBreak = leaders.length > 1;
+    const bestDragons = dragonBreak ? leaders.reduce((m, r) => Math.max(m, r.visibleDragons), 0) : 0;
+    rows.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (dragonBreak && a.score === best && b.score === best && b.visibleDragons !== a.visibleDragons) {
+        return b.visibleDragons - a.visibleDragons;
+      }
+      return a.index - b.index;
+    });
+    rows.forEach((r, k) => {
+      if (k === 0) r.place = 1;
+      else {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const sameDragons = !dragonBreak || r.score !== best || r.visibleDragons === prev.visibleDragons;
+        r.place = (sameScore && sameDragons) ? prev.place : k + 1;
+      }
+      r.isWinner = r.score === best && (!dragonBreak || r.visibleDragons === bestDragons);
+    });
+    return rows;
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Wyrmspan game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Base Game',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: playerTotal(state, i),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner),
+          visibleDragons: clampScore(p.visibleDragons),
+          coins: clampScore(p.coins),
+          items: clampScore(p.items)
+        };
+        ALL_KEYS.forEach((k) => { out[k] = clampScore(p[k]); });
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      meta: {
+        game_key: GAME_KEY,
+        wyrmspan: {
+          categories: ALL_KEYS.slice(),
+          tiebreak: 'visibleDragons'
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      players: names
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_PLAYERS, MAX_SCORE,
+    CATEGORIES, ALL_KEYS,
+    leftoverVp, createGame, init: createGame, normalize,
+    playerTotal, setScore, adjustScore, setLeftovers, setVisibleDragons,
+    selectPlayer, canUndo, undo, needsTiebreak, standings, finish, recordToState
+  };
+  global.WyrmspanLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="wyrmspan-ui">
+/* Wyrmspan UI (window.WyrmspanUI). Reads window.WyrmspanLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var selected = 0;
+  var editing = null;
+  var helperOpen = false;
+
+  function api() { return global.WyrmspanLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'wyrmspan' ? (g.wy || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That score change is not legal.');
+      return false;
+    }
+    if (global.WyrmspanEngineSync) global.WyrmspanEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('wy-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var GEMS = {
+    guild: { hi: '#F6D48A', mid: '#E0A84A', base: '#C88A2E', shade: '#A56E1C', deep: '#8A5A12' },
+    dragons: { hi: '#8EB6E8', mid: '#4A7FBF', base: '#2F5F9A', shade: '#1E4474', deep: '#16345A' },
+    abilities: { hi: '#D2B4F0', mid: '#9A6BC4', base: '#7A4EA3', shade: '#5A347C', deep: '#3F2458' },
+    eggs: { hi: '#F0A8A0', mid: '#D4655A', base: '#B83E36', shade: '#8A2A26', deep: '#641C1A' },
+    cached: { hi: '#F6E08A', mid: '#E0B84A', base: '#C9A227', shade: '#9A7818', deep: '#6E5410' },
+    tucked: { hi: '#8ED4CC', mid: '#4AADA4', base: '#2F8A84', shade: '#1F6662', deep: '#164844' },
+    objectives: { hi: '#9ED4A0', mid: '#4EAE62', base: '#2F8A45', shade: '#1F6632', deep: '#164824' },
+    leftovers: { hi: '#D4E08A', mid: '#A8BE4A', base: '#7A9430', shade: '#5A7020', deep: '#3E5016' }
+  };
+
+  function iconSvg(key) {
+    var g = GEMS[key] || GEMS.guild;
+    var cid = 'wy-gem-' + key;
+    return '<span class="wy-ico" aria-hidden="true">' +
+      '<svg viewBox="0 0 32 32">' +
+      '<defs><clipPath id="' + cid + '"><circle cx="16" cy="16" r="11.3"/></clipPath></defs>' +
+      '<circle cx="16" cy="16" r="14.7" fill="#8A6A28"/>' +
+      '<circle cx="16" cy="16" r="13.6" fill="#E4C57A"/>' +
+      '<circle cx="16" cy="16" r="12.3" fill="#F7E7B8"/>' +
+      '<g clip-path="url(#' + cid + ')">' +
+      '<circle cx="16" cy="16" r="11.3" fill="' + g.base + '"/>' +
+      '<polygon points="16,4.7 25.1,11.4 16,16.1 6.9,11.4" fill="' + g.hi + '"/>' +
+      '<polygon points="6.9,11.4 16,16.1 12.2,26.8 5.1,18.6" fill="' + g.shade + '"/>' +
+      '<polygon points="25.1,11.4 26.9,18.6 19.8,26.8 16,16.1" fill="' + g.deep + '"/>' +
+      '<polygon points="12.2,26.8 16,16.1 19.8,26.8" fill="' + g.mid + '"/>' +
+      '<polygon points="6.9,11.4 16,4.7 16,16.1" fill="' + g.mid + '" opacity="0.55"/>' +
+      '<polygon points="16,4.7 19.6,9.3 16,11.5 12.4,9.3" fill="#fff" opacity="0.58"/>' +
+      '</g>' +
+      '<circle cx="16" cy="16" r="11.3" fill="none" stroke="' + g.deep + '" stroke-width="0.7"/>' +
+      '</svg></span>';
+  }
+
+  function player() {
+    var s = state();
+    if (!s) return null;
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    return s.players[selected];
+  }
+
+  function pickSeat(i) {
+    var A = api(); var s = state();
+    selected = i;
+    editing = null;
+    if (A && s) apply(A.selectPlayer(s, i));
+    else render();
+  }
+
+  function renderPills(s, A) {
+    var box = $('wy-pills'); if (!box) return;
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wy-pill' + (selected === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'tab');
+      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
+      btn.textContent = p.name;
+      if (selected === i) {
+        var notch = doc.createElement('span');
+        notch.className = 'wy-pill-notch';
+        notch.setAttribute('aria-hidden', 'true');
+        btn.appendChild(notch);
+      }
+      btn.addEventListener('click', function () { pickSeat(i); });
+      box.appendChild(btn);
+    });
+  }
+
+  function commitEdit(key, raw) {
+    var A = api(); var s = state();
+    if (!A || !s) return;
+    var n = Math.trunc(Number(raw));
+    editing = null;
+    if (!Number.isFinite(n)) { render(); return; }
+    apply(A.setScore(s, selected, key, n));
+  }
+
+  function renderRows(s, A) {
+    var host = $('wy-rows'); if (!host) return;
+    host.textContent = '';
+    var p = player();
+    A.CATEGORIES.forEach(function (cat) {
+      var val = p ? (Number(p[cat.key]) || 0) : 0;
+      var row = doc.createElement('div');
+      row.className = 'wy-row';
+      row.dataset.cat = cat.key;
+      if (cat.key === 'objectives') row.title = 'Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.';
+      row.innerHTML = iconSvg(cat.key);
+      var lab = doc.createElement('span');
+      lab.className = 'wy-lab';
+      lab.textContent = cat.label;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'wy-step';
+      minus.setAttribute('aria-label', 'Decrease ' + cat.label);
+      minus.textContent = '\u2212';
+      minus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, -1)); });
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'wy-step';
+      plus.setAttribute('aria-label', 'Increase ' + cat.label);
+      plus.textContent = '+';
+      plus.addEventListener('click', function () { apply(A.adjustScore(s, selected, cat.key, 1)); });
+      row.appendChild(lab);
+      row.appendChild(minus);
+      if (editing === cat.key) {
+        var wrap = doc.createElement('label');
+        wrap.className = 'wy-edit';
+        var inp = doc.createElement('input');
+        inp.type = 'number';
+        inp.inputMode = 'numeric';
+        inp.min = '0';
+        inp.step = '1';
+        inp.value = String(val);
+        inp.setAttribute('aria-label', cat.label + ' score');
+        inp.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') commitEdit(cat.key, inp.value);
+          if (ev.key === 'Escape') { editing = null; render(); }
+        });
+        inp.addEventListener('blur', function () { commitEdit(cat.key, inp.value); });
+        wrap.appendChild(inp);
+        row.appendChild(wrap);
+        setTimeout(function () { try { inp.focus(); inp.select(); } catch (_) {} }, 0);
+      } else {
+        var num = doc.createElement('button');
+        num.type = 'button';
+        num.className = 'wy-val';
+        num.setAttribute('aria-label', cat.label + ' ' + val + ', tap to type a score');
+        num.textContent = String(val);
+        num.addEventListener('click', function () { editing = cat.key; render(); });
+        row.appendChild(num);
+      }
+      row.appendChild(plus);
+      host.appendChild(row);
+    });
+  }
+
+  function renderHelper(s) {
+    var p = player();
+    var toggle = $('wy-helper-toggle');
+    var body = $('wy-helper-body');
+    if (toggle) {
+      toggle.setAttribute('aria-expanded', helperOpen ? 'true' : 'false');
+    }
+    if (body) body.hidden = !helperOpen;
+    var coins = $('wy-coins');
+    var items = $('wy-items');
+    if (coins && doc.activeElement !== coins) coins.value = String((p && p.coins) || 0);
+    if (items && doc.activeElement !== items) items.value = String((p && p.items) || 0);
+  }
+
+  function renderTie(s, A) {
+    var box = $('wy-tie');
+    var rows = $('wy-tie-rows');
+    if (!box || !rows) return;
+    var need = A.needsTiebreak(s);
+    box.hidden = !need;
+    rows.textContent = '';
+    if (!need) return;
+    var best = A.standings(s)[0] ? A.standings(s)[0].score : 0;
+    s.players.forEach(function (p, i) {
+      if (A.playerTotal(s, i) !== best) return;
+      var row = doc.createElement('div');
+      row.className = 'wy-tie-row';
+      var name = doc.createElement('span');
+      name.className = 'wy-lab';
+      name.textContent = p.name;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'wy-step';
+      minus.setAttribute('aria-label', 'Decrease visible dragons for ' + p.name);
+      minus.textContent = '\u2212';
+      minus.addEventListener('click', function () {
+        apply(A.setVisibleDragons(s, i, Math.max(0, (Number(p.visibleDragons) || 0) - 1)));
+      });
+      var val = doc.createElement('span');
+      val.className = 'wy-val';
+      val.textContent = String(Number(p.visibleDragons) || 0);
+      var plus = doc.createElement('button');
+      plus.type = 'button';
+      plus.className = 'wy-step';
+      plus.setAttribute('aria-label', 'Increase visible dragons for ' + p.name);
+      plus.textContent = '+';
+      plus.addEventListener('click', function () {
+        apply(A.setVisibleDragons(s, i, (Number(p.visibleDragons) || 0) + 1));
+      });
+      row.appendChild(name);
+      row.appendChild(minus);
+      row.appendChild(val);
+      row.appendChild(plus);
+      rows.appendChild(row);
+    });
+  }
+
+  function renderStandings(s, A) {
+    var box = $('wy-standings'); if (!box) return;
+    box.textContent = '';
+    A.standings(s).forEach(function (r) {
+      var li = doc.createElement('li');
+      li.className = 'wy-standing' + (r.isWinner && r.score > 0 ? ' is-lead' : '');
+      li.innerHTML = '<span class="wy-place">' + r.place + '</span>' +
+        '<span class="wy-who">' + r.name + '</span>' +
+        '<strong class="wy-pts">' + r.score + '</strong>';
+      box.appendChild(li);
+    });
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    var toggle = $('wy-helper-toggle');
+    if (toggle) toggle.addEventListener('click', function () {
+      helperOpen = !helperOpen;
+      render();
+    });
+    function commitHelper() {
+      var A = api(); var s = state(); if (!A || !s) return;
+      var coins = $('wy-coins'); var items = $('wy-items');
+      apply(A.setLeftovers(s, selected, coins ? coins.value : 0, items ? items.value : 0));
+    }
+    var coins = $('wy-coins');
+    var items = $('wy-items');
+    if (coins) coins.addEventListener('change', commitHelper);
+    if (items) items.addEventListener('change', commitHelper);
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    bindOnce();
+    if (typeof s.selected === 'number') selected = s.selected;
+    if (selected < 0 || selected >= s.players.length) selected = 0;
+    showMsg('');
+    renderPills(s, A);
+    var title = $('wy-pad-title');
+    if (title) title.textContent = (s.players[selected] && s.players[selected].name) || 'Scorepad';
+    renderRows(s, A);
+    renderHelper(s);
+    renderTie(s, A);
+    var tot = $('wy-total');
+    if (tot) tot.textContent = String(A.playerTotal(s, selected));
+    renderStandings(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 5) return { ok: false, error: 'Wyrmspan needs 1 to 5 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.WyrmspanUI = { render: render };
+  global.WyrmspanSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<!-- Viticulture scoring (window.ViticultureLogic) + UI (window.ViticultureUI) -->
+<script id="viticulture-logic">
+/* ==========================================================================
+   TallyIt — Viticulture: Essential Edition
+   (window.ViticultureLogic + module.exports)
+   Fast VP tracking. Default target 20 VP; optional Tuscany target 25 VP.
+   Reaching the target starts the final year; scores may exceed the target.
+   Highest VP wins. Ties break on Lira, then Cellar, then Grapes.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'viticulture';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 6;
+  const DEFAULT_PLAYERS = 4;
+  const TARGET_ESSENTIAL = 20;
+  const TARGET_TUSCANY = 25;
+  const MAX_VP = 99;
+  const MAX_TIE = 99;
+  const VP_STEPS = [-1, 1, 2, 3, 5];
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampVp(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_VP, n));
+  }
+  function clampTie(v) {
+    if (v == null || v === '') return null;
+    const n = int(v);
+    if (!Number.isFinite(n)) return null;
+    return Math.max(0, Math.min(MAX_TIE, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function tuscanyOf(opts, houseRules) {
+    if (opts && typeof opts.tuscany === 'boolean') return opts.tuscany;
+    if (opts && Number(opts.target) === TARGET_TUSCANY) return true;
+    if (houseRules && typeof houseRules.tuscany === 'boolean') return houseRules.tuscany;
+    if (opts && /tuscany/i.test(String(opts.version || ''))) return true;
+    return false;
+  }
+  function targetOf(tuscany) { return tuscany ? TARGET_TUSCANY : TARGET_ESSENTIAL; }
+
+  function playerIndexOf(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+
+  function topScore(state) {
+    if (!state || !state.players || !state.players.length) return 0;
+    return state.players.reduce((m, p) => Math.max(m, clampVp(p.score)), 0);
+  }
+
+  function tiedLeaders(state) {
+    const best = topScore(state);
+    if (best <= 0) return [];
+    return (state.players || []).map((p, i) => ({ p: p, i: i })).filter((row) => clampVp(row.p.score) === best);
+  }
+
+  function tiebreakComplete(state) {
+    const leaders = tiedLeaders(state);
+    if (leaders.length < 2) return true;
+    return leaders.every((row) => {
+      const p = row.p;
+      return p.lira != null && p.cellar != null && p.grapes != null;
+    });
+  }
+
+  function comparePlayers(a, b, useTie) {
+    if (b.score !== a.score) return b.score - a.score;
+    if (useTie) {
+      if ((b.lira || 0) !== (a.lira || 0)) return (b.lira || 0) - (a.lira || 0);
+      if ((b.cellar || 0) !== (a.cellar || 0)) return (b.cellar || 0) - (a.cellar || 0);
+      if ((b.grapes || 0) !== (a.grapes || 0)) return (b.grapes || 0) - (a.grapes || 0);
+    }
+    return a.index - b.index;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const useTie = tiedLeaders(state).length > 1 && tiebreakComplete(state);
+    const rows = state.players.map((p, i) => ({
+      index: i,
+      name: p.name,
+      score: clampVp(p.score),
+      lira: p.lira == null ? null : clampTie(p.lira),
+      cellar: p.cellar == null ? null : clampTie(p.cellar),
+      grapes: p.grapes == null ? null : clampTie(p.grapes),
+      userId: p.userId || null
+    }));
+    rows.sort((a, b) => comparePlayers(a, b, useTie));
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        const sameVp = r.score === prev.score;
+        const sameTie = !useTie || (r.lira === prev.lira && r.cellar === prev.cellar && r.grapes === prev.grapes);
+        if (!(sameVp && sameTie)) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function finalYear(state) {
+    if (!state) return false;
+    const target = state.target || TARGET_ESSENTIAL;
+    return (state.players || []).some((p) => clampVp(p.score) >= target);
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p) => { p.score = clampVp(p.score); });
+    state.finalYear = finalYear(state);
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    state.winnerNames = names;
+    return state;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Viticulture needs 1 to 6 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const tuscany = tuscanyOf(opts, opts.houseRules);
+    const target = targetOf(tuscany);
+    const builtPlayers = src.map((p, i) => {
+      const row = { name: names[i], score: 0, lira: null, cellar: null, grapes: null };
+      if (p && typeof p === 'object') {
+        if (p.userId) row.userId = p.userId;
+        if (p.isSelf) row.isSelf = true;
+      }
+      return row;
+    });
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || (tuscany ? 'Tuscany' : 'Essential Edition'),
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      tuscany: tuscany,
+      target: target,
+      lowWins: false,
+      winner: null,
+      winnerNames: [],
+      houseRules: { tuscany: tuscany },
+      selectedPlayer: 0,
+      finalYear: false,
+      players: builtPlayers,
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2', 'Player 3', 'Player 4']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: raw.id,
+      startTime: raw.startTime,
+      version: raw.version,
+      tuscany: tuscanyOf(raw, raw.houseRules),
+      houseRules: raw.houseRules
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    (raw.players || []).forEach((p, i) => {
+      if (!state.players[i] || !p || typeof p !== 'object') return;
+      state.players[i].score = clampVp(p.score);
+      state.players[i].lira = clampTie(p.lira);
+      state.players[i].cellar = clampTie(p.cellar);
+      state.players[i].grapes = clampTie(p.grapes);
+    });
+    if (Number.isInteger(raw.selectedPlayer) && raw.selectedPlayer >= 0 && raw.selectedPlayer < state.players.length) {
+      state.selectedPlayer = raw.selectedPlayer;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, playerIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      playerIndex: playerIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function setScore(state, playerIndex, value) {
+    if (!state) return fail(state, 'No Viticulture game');
+    const idx = playerIndexOf(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > MAX_VP) return fail(state, 'VP must be 0 to ' + MAX_VP);
+    const next = pushUndo(state);
+    next.players[idx].score = n;
+    next.selectedPlayer = idx;
+    logAction(next, idx, 'vp', { value: n, name: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function bumpScore(state, playerIndex, delta) {
+    if (!state) return fail(state, 'No Viticulture game');
+    const idx = playerIndexOf(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const step = int(delta);
+    if (VP_STEPS.indexOf(step) < 0) return fail(state, 'VP step must be -1, +1, +2, +3, or +5');
+    const cur = clampVp(state.players[idx].score);
+    const nextVal = Math.max(0, Math.min(MAX_VP, cur + step));
+    if (nextVal === cur) return fail(state, nextVal === 0 ? 'VP is already 0' : 'VP is already ' + MAX_VP);
+    return setScore(state, idx, nextVal);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Viticulture game');
+    const idx = playerIndexOf(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selectedPlayer = idx;
+    return ok(next);
+  }
+
+  function setTiebreak(state, playerIndex, field, value) {
+    if (!state) return fail(state, 'No Viticulture game');
+    const idx = playerIndexOf(state, playerIndex);
+    if (idx < 0) return fail(state, 'Unknown player');
+    if (field !== 'lira' && field !== 'cellar' && field !== 'grapes') return fail(state, 'Unknown tiebreaker');
+    if (tiedLeaders(state).length < 2) return fail(state, 'Tiebreaker entry is only used when players share the top VP');
+    const leaders = tiedLeaders(state).map((row) => row.i);
+    if (leaders.indexOf(idx) < 0) return fail(state, 'Tiebreaker is only entered for players tied at the top');
+    const next = pushUndo(state);
+    next.players[idx][field] = clampTie(value);
+    next.selectedPlayer = idx;
+    logAction(next, idx, 'tiebreak', { field: field, value: next.players[idx][field], name: next.players[idx].name });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const stack = state.undoStack.slice();
+    const prev = stack.pop();
+    const next = clone(prev);
+    next.undoStack = stack;
+    return ok(refreshScores(next));
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Viticulture game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const tied = tiedLeaders(state).length > 1;
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || (state.tuscany ? 'Tuscany' : 'Essential Edition'),
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: state.target,
+      tuscany: !!state.tuscany,
+      finalYear: !!state.finalYear,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          score: clampVp(p.score),
+          lira: p.lira == null ? null : clampTie(p.lira),
+          cellar: p.cellar == null ? null : clampTie(p.cellar),
+          grapes: p.grapes == null ? null : clampTie(p.grapes),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner)
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      houseRules: { tuscany: !!state.tuscany },
+      meta: {
+        game_key: GAME_KEY,
+        viticulture: {
+          tuscany: !!state.tuscany,
+          target: state.target,
+          finalYear: !!state.finalYear,
+          tiebreakUsed: tied && tiebreakComplete(state),
+          tiebreakOrder: ['lira', 'cellar', 'grapes']
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      tuscany: tuscanyOf(rec, rec && rec.houseRules),
+      houseRules: rec && rec.houseRules
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      players: names,
+      tuscany: rec && rec.tuscany,
+      houseRules: rec && rec.houseRules
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_PLAYERS,
+    TARGET_ESSENTIAL, TARGET_TUSCANY, MAX_VP, VP_STEPS,
+    createGame, init: createGame, normalize,
+    setScore, bumpScore, selectPlayer, setTiebreak,
+    canUndo, undo, standings, finish, recordToState,
+    finalYear, tiedLeaders, tiebreakComplete, topScore, targetOf
+  };
+  global.ViticultureLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="viticulture-ui">
+/* Viticulture UI (window.ViticultureUI). Reads window.ViticultureLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+
+  function api() { return global.ViticultureLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'viticulture' ? (g.vt || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That VP change is not legal.');
+      return false;
+    }
+    if (global.ViticultureEngineSync) global.ViticultureEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('vt-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  var CLUSTER = '<svg viewBox="0 0 56 56" aria-hidden="true">' +
+    '<path d="M10 46c8-4 12-12 13-22" fill="none" stroke="#6a7a32" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M22 18c-8 1-13-5-12-12 8 1 13 6 12 12z" fill="#6f8a34"/>' +
+    '<path d="M24 20c8-1 13-7 12-14-8 1-13 7-12 14z" fill="#8aa344"/>' +
+    '<path d="M18 28c-7 2-12-2-13-8 7 0 12 3 13 8z" fill="#5c742c"/>' +
+    '<circle cx="30" cy="28" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="37" cy="25" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="33" cy="34" r="4.1" fill="#5a2454"/>' +
+    '<circle cx="40" cy="32" r="4.1" fill="#6b2d62"/>' +
+    '<circle cx="36" cy="40" r="4.1" fill="#7a356e"/>' +
+    '<circle cx="29" cy="39" r="3.6" fill="#5a2454"/>' +
+    '<circle cx="42" cy="38" r="3.4" fill="#6b2d62"/>' +
+    '</svg>';
+  var CREST = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.4l2.1 3.4 3.9.4-2.9 2.7.9 3.8L12 10.8 7.999 12.7l.9-3.8-2.9-2.7 3.9-.4z" fill="#f0d27a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/><path d="M6.2 13.2h11.6l-1.2 7.2H7.4z" fill="#d4a84a" stroke="#8a6232" stroke-width="1.1" stroke-linejoin="round"/></svg>';
+  var SETUP_ART = 'assets/viticulture/viticulture-header-a.webp';
+
+  function selectedIndex(s) {
+    var i = s && typeof s.selectedPlayer === 'number' ? s.selectedPlayer : 0;
+    if (!s || !s.players || i < 0 || i >= s.players.length) return 0;
+    return i;
+  }
+
+  function renderCards(s, A) {
+    var host = $('vt-cards'); if (!host) return;
+    host.textContent = '';
+    var pick = selectedIndex(s);
+    var target = s.target || 20;
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vt-card' + (pick === i ? ' is-pick' : '');
+      btn.setAttribute('role', 'listitem');
+      btn.setAttribute('aria-pressed', pick === i ? 'true' : 'false');
+      btn.dataset.index = String(i);
+      var pct = Math.max(0, Math.min(100, (Number(p.score) || 0) / target * 100));
+      var reached = (Number(p.score) || 0) >= target;
+      btn.innerHTML =
+        '<span class="vt-cluster vt-cluster-tl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-tr">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-bl">' + CLUSTER + '</span>' +
+        '<span class="vt-cluster vt-cluster-br">' + CLUSTER + '</span>' +
+        '<span class="vt-card-top"><span class="vt-name"></span><strong class="vt-vp"></strong></span>' +
+        '<span class="vt-bar-row" aria-hidden="true"><span class="vt-bar"><span class="vt-fill"></span><span class="vt-goal-tick"></span></span><span class="vt-mark"></span></span>' +
+        (reached ? '<span class="vt-card-final"><span class="vt-crest">' + CREST + '</span> Final year</span>' : '');
+      btn.querySelector('.vt-name').textContent = p.name;
+      btn.querySelector('.vt-vp').textContent = String(p.score || 0);
+      btn.querySelector('.vt-fill').style.width = pct + '%';
+      btn.querySelector('.vt-mark').textContent = '| ' + String(target);
+      btn.addEventListener('click', function () {
+        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+        apply(A2.selectPlayer(cur, i));
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderPad(s) {
+    var idx = selectedIndex(s);
+    var who = $('vt-pad-who');
+    if (who) who.textContent = (s.players[idx] && s.players[idx].name) || 'Player';
+    var minus = doc.querySelector('.vt-step[data-delta="-1"]');
+    if (minus) minus.disabled = (s.players[idx].score || 0) <= 0;
+  }
+
+  function renderMeta(s) {
+    var goal = $('vt-goal');
+    var tus = $('vt-tuscany');
+    var fin = $('vt-final-year');
+    var edition = doc.querySelector('.vt-edition');
+    var target = s.target || 20;
+    if (goal) goal.textContent = 'Goal: ' + target + ' VP — reaching ' + target + ' finishes the year';
+    if (tus) {
+      tus.hidden = false;
+      tus.classList.toggle('is-on', !!s.tuscany);
+      tus.textContent = 'Tuscany: 25';
+    }
+    if (fin) fin.hidden = !s.finalYear;
+    if (edition) edition.textContent = s.tuscany ? 'Tuscany' : 'Essential Edition';
+  }
+
+  function renderTie(s, A) {
+    var box = $('vt-tie');
+    var rows = $('vt-tie-rows');
+    if (!box || !rows) return;
+    var leaders = A.tiedLeaders(s);
+    var show = leaders.length > 1;
+    box.hidden = !show;
+    rows.textContent = '';
+    if (!show) return;
+    leaders.forEach(function (row) {
+      var wrap = doc.createElement('div');
+      wrap.className = 'vt-tie-row';
+      wrap.innerHTML = '<span class="vt-tie-name"></span>' +
+        '<label>Lira <input type="number" inputmode="numeric" min="0" max="99" data-field="lira"></label>' +
+        '<label>Cellar <input type="number" inputmode="numeric" min="0" max="99" data-field="cellar"></label>' +
+        '<label>Grapes <input type="number" inputmode="numeric" min="0" max="99" data-field="grapes"></label>';
+      wrap.querySelector('.vt-tie-name').textContent = row.p.name;
+      ['lira', 'cellar', 'grapes'].forEach(function (field) {
+        var input = wrap.querySelector('input[data-field="' + field + '"]');
+        if (row.p[field] != null) input.value = String(row.p[field]);
+        input.addEventListener('change', function () {
+          var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+          apply(A2.setTiebreak(cur, row.i, field, input.value));
+        });
+      });
+      rows.appendChild(wrap);
+    });
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    doc.querySelectorAll('.vt-step').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var A = api(); var s = state(); if (!A || !s) return;
+        apply(A.bumpScore(s, selectedIndex(s), Number(btn.getAttribute('data-delta'))));
+      });
+    });
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    bindOnce();
+    showMsg('');
+    renderMeta(s);
+    renderCards(s, A);
+    renderPad(s);
+    renderTie(s, A);
+  }
+
+  function tuscanyFromSetup() {
+    try {
+      var v22 = global.TallyItV22 && global.TallyItV22._state && global.TallyItV22._state();
+      if (v22 && v22.hr && v22.hr.gameKey === 'viticulture' && v22.hr.rules && typeof v22.hr.rules.tuscany === 'boolean') {
+        return v22.hr.rules.tuscany;
+      }
+    } catch (_) {}
+    try {
+      var setup = eng() && eng().getSetup && eng().getSetup();
+      if (setup && /tuscany/i.test(setup.version || '')) return true;
+    } catch (_) {}
+    var btn = $('vt-tuscany-toggle');
+    return !!(btn && btn.classList.contains('is-on'));
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Viticulture needs 1 to 6 players.' };
+    return { ok: true, tuscany: tuscanyFromSetup(), sides: list };
+  }
+
+  function swapSetupArt(on) {
+    var art = doc.getElementById('v23-hero-art');
+    if (!art) return;
+    if (on) {
+      if (art.getAttribute('src') !== SETUP_ART) art.setAttribute('src', SETUP_ART);
+      art.hidden = false;
+    }
+  }
+
+  function renderSetup() {
+    var scr = doc.getElementById('setup-screen');
+    var box = doc.getElementById('vt-setup');
+    if (!scr || !box) return;
+    var on = scr.classList.contains('setup-theme-viticulture');
+    box.hidden = !on;
+    swapSetupArt(on);
+    var btn = doc.getElementById('vt-tuscany-toggle');
+    if (!btn) return;
+    var tus = on && tuscanyFromSetup();
+    btn.classList.toggle('is-on', !!tus);
+    btn.setAttribute('aria-pressed', tus ? 'true' : 'false');
+    btn.textContent = tus ? 'On' : 'Off';
+  }
+
+  function bindSetup() {
+    var btn = $('vt-tuscany-toggle');
+    if (btn && !btn.dataset.bound) {
+      btn.dataset.bound = '1';
+      btn.addEventListener('click', function () {
+        var next = !tuscanyFromSetup();
+        var v22 = global.TallyItV22;
+        if (v22 && typeof v22.setRule === 'function') {
+          try { v22.setRule('tuscany', next, true); } catch (_) {}
+        }
+        btn.classList.toggle('is-on', next);
+        btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+        btn.textContent = next ? 'On' : 'Off';
+        renderSetup();
+      });
+    }
+  }
+
+  function watchSetup() {
+    var scr = doc.getElementById('setup-screen');
+    if (!scr) return;
+    var mo = new MutationObserver(function () { renderSetup(); });
+    mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+    renderSetup();
+  }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { bindSetup(); watchSetup(); }, { once: true });
+    else { bindSetup(); watchSetup(); }
+  }
+
+  global.ViticultureUI = { render: render };
+  global.ViticultureSetup = { pending: pending, render: renderSetup, tuscany: tuscanyFromSetup };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- Libertalia scoring (window.LibertaliaLogic) + UI (window.LibertaliaUI) -->
 <script id="libertalia-logic">
 /* ==========================================================================
@@ -46651,6 +49299,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice:   "Liar's Dice",
     betweentwocastles: 'Between Two Castles',
     betweentwocities: 'Between Two Cities',
+    wyrmspan:    'Wyrmspan',
+    viticulture: 'Viticulture',
     libertalia:  'Libertalia',
     other:       'Custom'
   };
@@ -47649,6 +50299,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
       versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+    { id: 'wyrmspan', name: 'Wyrmspan', img: 'assets/games/wyrmspan.jpg', art: 'assets/games/wyrmspan.jpg', icon: 'WY', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2, artPos: 'center top',
+      versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
+    { id: 'viticulture', name: 'Viticulture', img: 'assets/games/viticulture.jpg', art: 'assets/games/viticulture.jpg', icon: 'VT', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
+      versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
@@ -47717,6 +50371,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   const B2CL = () => global.BetweenTwoCitiesLogic || null;
   const isB2c = () => !!(currentGame && currentGame.type === 'betweentwocities' && B2CL());
+  const WYL = () => global.WyrmspanLogic || null;
+  const isWy = () => !!(currentGame && currentGame.type === 'wyrmspan' && WYL());
+  const VTL = () => global.ViticultureLogic || null;
+  const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
   const LBL = () => global.LibertaliaLogic || null;
   const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
@@ -47958,7 +50616,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -48018,6 +50676,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-betweentwocastles', btcon);
     const b2con = currentView === 'active' && isB2c();
     document.body.classList.toggle('theme-betweentwocities', b2con);
+    const wyon = currentView === 'active' && isWy();
+    document.body.classList.toggle('theme-wyrmspan', wyon);
+    const vton = currentView === 'active' && isVt();
+    document.body.classList.toggle('theme-viticulture', vton);
     const lbon = currentView === 'active' && isLb();
     document.body.classList.toggle('theme-libertalia', lbon);
     if (!qwon) qwMsg = '';
@@ -48030,7 +50692,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : lbon ? '#dcc48a' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : wyon ? '#F2ECE0' : vton ? '#f3e6cc' : lbon ? '#dcc48a' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -48206,7 +50868,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'libertalia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -48261,6 +50923,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const verLabel = document.querySelector('label[for="version-select"]');
     if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
     try { if (global.HarmoniesSetup && global.HarmoniesSetup.render) global.HarmoniesSetup.render(); } catch (_) {}
+    try { if (global.ViticultureSetup && global.ViticultureSetup.render) global.ViticultureSetup.render(); } catch (_) {}
     v21RenderSetupAlert();
     v21RenderSoloHint();
     v21FitSetupSpacer();
@@ -48451,6 +51114,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Cities needs 2 to 7 players.'); return null; }
     }
+    if (selectedGame === 'wyrmspan') {
+      const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wyrmspan needs 1 to 5 players.'); return null; }
+    }
+    if (selectedGame === 'viticulture') {
+      const pick = global.ViticultureSetup && global.ViticultureSetup.pending ? global.ViticultureSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Viticulture needs 1 to 6 players.'); return null; }
+    }
     if (selectedGame === 'libertalia') {
       const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Libertalia needs 1 to 6 players.'); return null; }
@@ -48526,6 +51197,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'liarsdice') ldStartGame();
     if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'betweentwocities') b2cStartGame();
+    if (g.id === 'wyrmspan') wyStartGame();
+    if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
@@ -48762,6 +51435,29 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const high = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === high).map((r) => r.name).join(', ');
     }
+    if (game.type === 'wyrmspan') {
+      if (game.wy && WYL()) {
+        return WYL().standings(game.wy).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+    }
+    if (game.type === 'viticulture') {
+      if (game.vt && VTL()) {
+        return VTL().standings(game.vt).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+      const rows = (game.players || []).map((p) => ({ name: p.name, score: Number(p.score) || 0, lira: p.lira, cellar: p.cellar, grapes: p.grapes }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      if (top.length === 1) return top[0].name;
+      const complete = top.every((r) => r.lira != null && r.cellar != null && r.grapes != null);
+      if (!complete) return top.map((r) => r.name).join(', ');
+      const byLira = Math.max(...top.map((r) => Number(r.lira) || 0));
+      const liraTop = top.filter((r) => (Number(r.lira) || 0) === byLira);
+      const byCellar = Math.max(...liraTop.map((r) => Number(r.cellar) || 0));
+      const cellarTop = liraTop.filter((r) => (Number(r.cellar) || 0) === byCellar);
+      const byGrapes = Math.max(...cellarTop.map((r) => Number(r.grapes) || 0));
+      return cellarTop.filter((r) => (Number(r.grapes) || 0) === byGrapes).map((r) => r.name).join(', ');
+    }
     if (game.type === 'betweentwocastles') {
       const rows = (game.players || []).map((p, i) => ({
         i: i,
@@ -48851,6 +51547,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isLd()) ldPrepareFinish(finished);
       if (isBtc()) btcPrepareFinish(finished);
       if (isB2c()) b2cPrepareFinish(finished);
+      if (isWy()) wyPrepareFinish(finished);
+      if (isVt()) vtPrepareFinish(finished);
       if (isLb()) lbPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
@@ -48898,7 +51596,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
     dockNotify();
   }
 
@@ -51734,6 +54432,74 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!currentGame.btc && BTCL()) btcStartGame();
     if (global.BetweenTwoCastlesUI) global.BetweenTwoCastlesUI.render();
   }
+  global.ViticultureEngineSync = vtApply;
+  function vtApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.vt = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        lira: p.lira,
+        cellar: p.cellar,
+        grapes: p.grapes
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    currentGame.target = next.target;
+    currentGame.tuscany = !!next.tuscany;
+    currentGame.finalYear = !!next.finalYear;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), tuscany: !!next.tuscany };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function vtStartGame() {
+    const L = VTL(); if (!L || !currentGame) return;
+    const pick = global.ViticultureSetup && global.ViticultureSetup.pending ? global.ViticultureSetup.pending(currentGame.players) : { ok: true, tuscany: false, sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.tuscany === 'boolean') hr.tuscany = pick.tuscany || !!hr.tuscany;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Essential Edition',
+      tuscany: !!hr.tuscany,
+      houseRules: hr
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Viticulture.'); return; }
+    vtApply(started.state);
+  }
+  function renderViticulture() {
+    if (!currentGame) return;
+    if (!currentGame.vt && VTL()) vtStartGame();
+    if (global.ViticultureUI) global.ViticultureUI.render();
+  }
+  function vtPrepareFinish(finished) {
+    const L = VTL(); if (!L || !currentGame || !currentGame.vt) return finished;
+    const rec = L.finish(currentGame.vt);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.target = rec.record.target;
+      finished.tuscany = rec.record.tuscany;
+      finished.finalYear = rec.record.finalYear;
+      finished.lowWins = false;
+    }
+    delete finished.vt;
+    return finished;
+  }
+
   function btcPrepareFinish(finished) {
     const L = BTCL(); if (!L || !currentGame || !currentGame.btc) return finished;
     const rec = L.finish(currentGame.btc);
@@ -51830,6 +54596,69 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       finished.lowWins = false;
     }
     delete finished.b2c;
+    return finished;
+  }
+
+  global.WyrmspanEngineSync = wyApply;
+  function wyApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.wy = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        guild: p.guild,
+        dragons: p.dragons,
+        abilities: p.abilities,
+        eggs: p.eggs,
+        cached: p.cached,
+        tucked: p.tucked,
+        objectives: p.objectives,
+        leftovers: p.leftovers,
+        visibleDragons: p.visibleDragons,
+        coins: p.coins,
+        items: p.items
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function wyStartGame() {
+    const L = WYL(); if (!L || !currentGame) return;
+    const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Base Game'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Wyrmspan.'); return; }
+    wyApply(started.state);
+  }
+  function renderWyrmspan() {
+    if (!currentGame) return;
+    if (!currentGame.wy && WYL()) wyStartGame();
+    if (global.WyrmspanUI) global.WyrmspanUI.render();
+  }
+  function wyPrepareFinish(finished) {
+    const L = WYL(); if (!L || !currentGame || !currentGame.wy) return finished;
+    const rec = L.finish(currentGame.wy);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.wy;
     return finished;
   }
 
@@ -53040,6 +55869,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       btcApply(r.state);
       return true;
     });
+    reg('wyrmspan', () => !!(WYL() && currentGame && currentGame.wy && WYL().canUndo(currentGame.wy)), () => {
+      if (!WYL() || !currentGame || !currentGame.wy) return false;
+      const r = WYL().undo(currentGame.wy);
+      if (!r || !r.ok) return false;
+      wyApply(r.state);
+      return true;
+    });
+    reg('viticulture', () => !!(VTL() && currentGame && currentGame.vt && VTL().canUndo(currentGame.vt)), () => {
+      if (!VTL() || !currentGame || !currentGame.vt) return false;
+      const r = VTL().undo(currentGame.vt);
+      if (!r || !r.ok) return false;
+      vtApply(r.state);
+      return true;
+    });
     reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {
       if (!LBL() || !currentGame || !currentGame.lb) return false;
       const r = LBL().undo(currentGame.lb);
@@ -53917,6 +56760,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'between_two_cities': 'betweentwocities',
     'between two cities': 'betweentwocities',
     'between two cities essential edition': 'betweentwocities',
+    'wyrmspan': 'wyrmspan',
+    'viticulture': 'viticulture',
+    'viticulture essential edition': 'viticulture',
     'libertalia': 'libertalia',
     'winds of galecrest': 'libertalia',
     'libertalia winds of galecrest': 'libertalia',
@@ -54815,7 +57661,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ],
 
     // -----------------------------------------------------------------------
-    // 9l. LIBERTALIA
+    // 9l. WYRMSPAN
+    // -----------------------------------------------------------------------
+    wyrmspan: [
+      {
+        key: 'base_game',
+        versionLabel: 'Base Game',
+        name: 'Base Game',
+        tagline: 'Guild, dragons, eggs, cache, tucked cards, objectives, and leftovers.',
+        isDefault: true,
+        aliases: ['Base Game', 'Standard', 'Wyrmspan'],
+        differences: ['1-5 players, including solo.', 'Eight official scorepad categories.', 'Highest total wins. Tied leaders break on most visible dragons.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 5, lowWins: false, houseRules: {}, notes: 'Highest total wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9m. VITICULTURE
+    // -----------------------------------------------------------------------
+    viticulture: [
+      {
+        key: 'essential',
+        versionLabel: 'Essential Edition',
+        name: 'Essential Edition',
+        tagline: 'Race to 20 VP. Reaching 20 finishes the year; leftover Lira, cellar wine, then grapes break a tie.',
+        isDefault: true,
+        aliases: ['Essential Edition', 'Essential', 'Viticulture'],
+        differences: ['1-6 players.', 'Default goal is 20 VP.', 'Optional Tuscany goal is 25 VP.', 'Highest VP wins; ties break on Lira, then Cellar, then Grapes.'],
+        scoringOverrides: { targetScore: 20, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { tuscany: false }, notes: 'Highest VP wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9n. LIBERTALIA
     // -----------------------------------------------------------------------
     libertalia: [
       {
@@ -55935,6 +58813,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       'between-two-cities': 'betweentwocities',
       'between_two_cities': 'betweentwocities',
       'between two cities': 'betweentwocities',
+      wyrmspan: 'wyrmspan',
+      viticulture: 'viticulture',
+      'viticulture essential edition': 'viticulture',
       libertalia: 'libertalia',
       'winds of galecrest': 'libertalia',
       'libertalia winds of galecrest': 'libertalia'
@@ -56324,6 +59205,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     ],
     libertalia: [],
+    wyrmspan: [
+      {
+        key: 'officialScorepad', label: 'Official scorepad', type: 'boolean',
+        defaultValue: true,
+        hint: 'Eight official categories. Tied leaders break on most visible dragons.',
+        diff: (v) => v ? 'Official Wyrmspan scoring is on.' : 'Official Wyrmspan scoring is on.'
+      }
+    ],
     betweentwocities: [
       {
         key: 'includeCapitals', label: 'Capitals (Civic)', type: 'boolean',
@@ -56336,6 +59225,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: false,
         hint: 'Adds a Districts row for Capitals District cards.',
         diff: (v) => v ? 'District card scores are counted.' : 'District card scores are left out.'
+      }
+    ],
+
+    viticulture: [
+      {
+        key: 'tuscany', label: 'Tuscany: 25 VP', type: 'boolean',
+        defaultValue: false,
+        hint: 'Essential Edition ends the year at 20 VP. Turn on for the Tuscany 25 VP goal.',
+        diff: (v) => v ? 'Tuscany goal is 25 VP.' : 'Essential Edition goal is 20 VP.'
       }
     ],
 
@@ -59204,7 +62102,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-libertalia');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -59899,6 +62797,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
+    wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
+    viticulture: { name: 'Viticulture', low: false, unit: null },
     libertalia:  { name: 'Libertalia',  low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
@@ -59917,6 +62817,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
     betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
+    wyrmspan: 'wyrmspan', viticulture: 'viticulture', 'viticulture essential edition': 'viticulture',
     libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
@@ -59945,6 +62846,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
+  const WY = () => lib('WyrmspanLogic', './wyrmspan_logic.js');
+  const VT = () => lib('ViticultureLogic', './viticulture_logic.js');
   const LB = () => lib('LibertaliaLogic', './libertalia_logic.js');
   function AZFloor(count) {
     const L = AZ();
@@ -60324,7 +63227,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'libertalia') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -60398,6 +63301,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'betweentwocastles') {
         const higher = extra.higherCastle || [];
         return (higher[b.index] || 0) - (higher[a.index] || 0);
+      }
+      if (gk === 'wyrmspan') {
+        const dragons = extra.visibleDragons || [];
+        if (a.score === extra.bestScore) return (dragons[b.index] || 0) - (dragons[a.index] || 0);
+      }
+      if (gk === 'viticulture') {
+        const group = rows.filter((r) => r.score === a.score);
+        if (group.length < 2 || a.score !== extra.bestScore) return 0;
+        const lira = extra.lira || [];
+        const cellar = extra.cellar || [];
+        const grapes = extra.grapes || [];
+        if (group.some((r) => lira[r.index] == null || cellar[r.index] == null || grapes[r.index] == null)) return 0;
+        if ((lira[b.index] || 0) !== (lira[a.index] || 0)) return (lira[b.index] || 0) - (lira[a.index] || 0);
+        if ((cellar[b.index] || 0) !== (cellar[a.index] || 0)) return (cellar[b.index] || 0) - (cellar[a.index] || 0);
+        return (grapes[b.index] || 0) - (grapes[a.index] || 0);
       }
       if (gk === 'libertalia') {
         const reps = extra.reputation || [];
@@ -60524,6 +63442,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (extra.eliminations.length) {
         mode = 'eliminations';
         rounds = extra.eliminations.map((e, k) => ({ number: k + 1, label: 'Round ' + e.round, eliminated: e.player, deltas: null, running: null }));
+      }
+    } else if (gk === 'wyrmspan') {
+      extra.visibleDragons = players.map((p) => num(p.visibleDragons));
+      extra.bestScore = players.reduce((m, p) => Math.max(m, num(p.score)), 0);
+      if (players.some((p) => p.guild != null || p.dragons != null || p.eggs != null)) {
+        mode = 'categories';
+        scores = players.map((p) => num(p.score));
+        categories = [
+          { key: 'guild', label: 'Dragon Guild', values: players.map((p) => num(p.guild)) },
+          { key: 'dragons', label: 'Dragons', values: players.map((p) => num(p.dragons)) },
+          { key: 'abilities', label: 'End-Game Abilities', values: players.map((p) => num(p.abilities)) },
+          { key: 'eggs', label: 'Eggs', values: players.map((p) => num(p.eggs)) },
+          { key: 'cached', label: 'Cached Resources', values: players.map((p) => num(p.cached)) },
+          { key: 'tucked', label: 'Tucked Cards', values: players.map((p) => num(p.tucked)) },
+          { key: 'objectives', label: 'Public Objectives', values: players.map((p) => num(p.objectives)) },
+          { key: 'leftovers', label: 'Coins & Items', values: players.map((p) => num(p.leftovers)) },
+          { key: 'visibleDragons', label: 'Visible Dragons', values: extra.visibleDragons }
+        ];
       }
     } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar) || players.some((p) => p.nectar != null);
@@ -60685,6 +63621,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         });
       });
       extra.cities = cities;
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'viticulture') {
+      scores = players.map((p) => num(p.score));
+      extra.target = rec.target || (rec.tuscany ? 25 : 20);
+      extra.tuscany = !!(rec.tuscany || (rec.houseRules && rec.houseRules.tuscany));
+      extra.finalYear = !!rec.finalYear || scores.some((n) => n >= extra.target);
+      extra.lira = players.map((p) => (p.lira == null || p.lira === '' ? null : num(p.lira)));
+      extra.cellar = players.map((p) => (p.cellar == null || p.cellar === '' ? null : num(p.cellar)));
+      extra.grapes = players.map((p) => (p.grapes == null || p.grapes === '' ? null : num(p.grapes)));
+      extra.tieRows = players.map((p, i) => ({ index: i, lira: extra.lira[i], cellar: extra.cellar[i], grapes: extra.grapes[i] }));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
@@ -60893,6 +63839,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
       }
       if (scoreEdits.length) errors.push('Spoons scores come from the elimination order; edit that instead');
+    } else if (gk === 'wyrmspan') {
+      const WY_KEYS = ['guild', 'dragons', 'abilities', 'eggs', 'cached', 'tucked', 'objectives', 'leftovers', 'visibleDragons'];
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (!WY_KEYS.includes(c.key)) { errors.push('Unknown Wyrmspan category ' + c.key); return; }
+        const v = num(c.value);
+        if (v < 0) { errors.push('Wyrmspan scores cannot be negative'); return; }
+        p[c.key] = v;
+        changes.push('cat:' + c.index + ':' + c.key);
+      });
+      if (scoreEdits.length && rec.players.some((p) => p.guild != null || p.dragons != null)) errors.push('Wyrmspan totals come from categories; edit those instead');
+      else scoreEdits.forEach((e) => { rec.players[e.index].score = num(e.score); changes.push('score:' + e.index); });
     } else if (gk === 'wingspan') {
       const WS_KEYS = ['birds', 'foodOnCards', 'eggs', 'roundGoals', 'tuckedCards', 'bonusCards', 'nectar'];
       (edits.categories || []).forEach((c) => {
@@ -61153,7 +64113,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let scores = rec.players.map((p) => num(p.score));
     const extra = {};
     if (gk === 'spoons') extra.eliminations = spoonsEliminations(rec);
-    else if (gk === 'wingspan') {
+    else if (gk === 'wyrmspan') {
+      rec.players.forEach((p) => {
+        p.score = num(p.guild) + num(p.dragons) + num(p.abilities) + num(p.eggs) + num(p.cached) + num(p.tucked) + num(p.objectives) + num(p.leftovers);
+        p.visibleDragons = num(p.visibleDragons);
+      });
+      scores = rec.players.map((p) => num(p.score));
+      extra.visibleDragons = rec.players.map((p) => num(p.visibleDragons));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'wingspan') {
       const nectarOn = !!(rec.houseRules && rec.houseRules.oceaniaNectar) || !!(rec.meta && rec.meta.wingspan && rec.meta.wingspan.oceaniaNectar);
       rec.players.forEach((p) => {
         p.score = num(p.birds) + num(p.foodOnCards) + num(p.eggs) + num(p.roundGoals) + num(p.tuckedCards) + num(p.bonusCards) + (nectarOn ? num(p.nectar) : 0);
@@ -61331,6 +64299,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       scores = rec.players.map((p) => num(p.score));
       extra.cities = rec.cities;
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'viticulture') {
+      rec.players.forEach((p) => { p.score = Math.max(0, Math.min(99, num(p.score))); });
+      rec.target = rec.target || ((rec.tuscany || (rec.houseRules && rec.houseRules.tuscany)) ? 25 : 20);
+      rec.tuscany = !!(rec.tuscany || (rec.houseRules && rec.houseRules.tuscany));
+      rec.finalYear = rec.players.some((p) => num(p.score) >= rec.target);
+      scores = rec.players.map((p) => num(p.score));
+      extra.target = rec.target;
+      extra.tuscany = rec.tuscany;
+      extra.finalYear = rec.finalYear;
+      extra.lira = rec.players.map((p) => (p.lira == null || p.lira === '' ? null : num(p.lira)));
+      extra.cellar = rec.players.map((p) => (p.cellar == null || p.cellar === '' ? null : num(p.cellar)));
+      extra.grapes = rec.players.map((p) => (p.grapes == null || p.grapes === '' ? null : num(p.grapes)));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();
@@ -62066,7 +65047,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', libertalia: 'theme-libertalia', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', wyrmspan: 'theme-wyrmspan', viticulture: 'theme-viticulture', libertalia: 'theme-libertalia', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -62664,6 +65645,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       <table class="v26-hist-table"><thead><tr><th scope="col">Player</th><th scope="col">Voyage 1</th><th scope="col">Voyage 2</th><th scope="col">Voyage 3</th><th scope="col">Total</th></tr></thead><tbody>${body}</tbody></table>
     </section>`;
   }
+  function viticultureBreakdown(model) {
+    const extra = model.extra || {};
+    const target = extra.target || 20;
+    const mode = extra.tuscany ? 'Tuscany · 25 VP' : 'Essential Edition · 20 VP';
+    const rows = (model.players || []).map((p) => {
+      const recP = ((model.extra && model.extra.tieRows) || []).find((r) => r.index === p.index) || p;
+      return `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.score)}</td><td>${esc(recP.lira == null ? '—' : recP.lira)}</td><td>${esc(recP.cellar == null ? '—' : recP.cellar)}</td><td>${esc(recP.grapes == null ? '—' : recP.grapes)}</td></tr>`;
+    }).join('');
+    return `<section class="v26-hist-sec" aria-label="Viticulture standings">
+      <div class="v26-hist-sec-h"><h3>Standings</h3><span class="v26-hist-hint">${esc(mode)}${extra.finalYear ? ' · Final year' : ''}</span></div>
+      <table class="v26-hist-table"><thead><tr><th scope="col">Player</th><th scope="col">VP</th><th scope="col">Lira</th><th scope="col">Cellar</th><th scope="col">Grapes</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="v26-hist-hint">Tiebreaker: Lira → Cellar → Grapes. Goal ${esc(target)} VP.</p>
+    </section>`;
+  }
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
@@ -62672,6 +65667,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
     if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);
+    if (model.gameKey === 'viticulture') main += viticultureBreakdown(model);
     const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
     return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')
@@ -67922,6 +70918,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
     betweentwocastles: ['Between Two Castles', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F3EAD6', '#1D4F9C', '#FFFFFF', SERIF],
     betweentwocities: ['Between Two Cities', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F6EFE0', '#2F5A38', '#F7F1E4', SERIF],
+    wyrmspan: ['Wyrmspan', '#FBF6EC', '#2A2118', '#6A5840', 'rgba(42,33,24,.18)', '#F3E6CC', '#8A5A12', '#FFF8EA', SERIF],
+    viticulture: ['Viticulture', '#FBF6EA', '#3A2414', '#6A4A30', 'rgba(90,48,28,.22)', '#F3E6CC', '#7A1F2B', '#FFF8EA', SERIF],
     libertalia: ['Libertalia', '#F6E7C4', '#3A2A16', '#6B5330', 'rgba(58,42,22,.2)', '#EFE0B8', '#8A6414', '#FFFAF0', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
@@ -70653,7 +73651,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', libertalia: 'Libertalia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -71473,12 +74471,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'libertalia', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', libertalia: 'Libertalia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -71788,7 +74786,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -72247,7 +75245,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', libertalia: 'Libertalia', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }

@@ -60,6 +60,10 @@
       versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
       versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+    { id: 'wyrmspan', name: 'Wyrmspan', img: 'assets/games/wyrmspan.jpg', art: 'assets/games/wyrmspan.jpg', icon: 'WY', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2, artPos: 'center top',
+      versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
+    { id: 'viticulture', name: 'Viticulture', img: 'assets/games/viticulture.jpg', art: 'assets/games/viticulture.jpg', icon: 'VT', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
+      versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
@@ -128,6 +132,10 @@
   const isBtc = () => !!(currentGame && currentGame.type === 'betweentwocastles' && BTCL());
   const B2CL = () => global.BetweenTwoCitiesLogic || null;
   const isB2c = () => !!(currentGame && currentGame.type === 'betweentwocities' && B2CL());
+  const WYL = () => global.WyrmspanLogic || null;
+  const isWy = () => !!(currentGame && currentGame.type === 'wyrmspan' && WYL());
+  const VTL = () => global.ViticultureLogic || null;
+  const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
   const LBL = () => global.LibertaliaLogic || null;
   const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
@@ -369,7 +377,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -429,6 +437,10 @@
     document.body.classList.toggle('theme-betweentwocastles', btcon);
     const b2con = currentView === 'active' && isB2c();
     document.body.classList.toggle('theme-betweentwocities', b2con);
+    const wyon = currentView === 'active' && isWy();
+    document.body.classList.toggle('theme-wyrmspan', wyon);
+    const vton = currentView === 'active' && isVt();
+    document.body.classList.toggle('theme-viticulture', vton);
     const lbon = currentView === 'active' && isLb();
     document.body.classList.toggle('theme-libertalia', lbon);
     if (!qwon) qwMsg = '';
@@ -441,7 +453,7 @@
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : lbon ? '#dcc48a' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : wyon ? '#F2ECE0' : vton ? '#f3e6cc' : lbon ? '#dcc48a' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -617,7 +629,7 @@
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'libertalia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -672,6 +684,7 @@
     const verLabel = document.querySelector('label[for="version-select"]');
     if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
     try { if (global.HarmoniesSetup && global.HarmoniesSetup.render) global.HarmoniesSetup.render(); } catch (_) {}
+    try { if (global.ViticultureSetup && global.ViticultureSetup.render) global.ViticultureSetup.render(); } catch (_) {}
     v21RenderSetupAlert();
     v21RenderSoloHint();
     v21FitSetupSpacer();
@@ -862,6 +875,14 @@
       const pick = global.BetweenTwoCitiesSetup && global.BetweenTwoCitiesSetup.pending ? global.BetweenTwoCitiesSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Between Two Cities needs 2 to 7 players.'); return null; }
     }
+    if (selectedGame === 'wyrmspan') {
+      const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Wyrmspan needs 1 to 5 players.'); return null; }
+    }
+    if (selectedGame === 'viticulture') {
+      const pick = global.ViticultureSetup && global.ViticultureSetup.pending ? global.ViticultureSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Viticulture needs 1 to 6 players.'); return null; }
+    }
     if (selectedGame === 'libertalia') {
       const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Libertalia needs 1 to 6 players.'); return null; }
@@ -937,6 +958,8 @@
     if (g.id === 'liarsdice') ldStartGame();
     if (g.id === 'betweentwocastles') btcStartGame();
     if (g.id === 'betweentwocities') b2cStartGame();
+    if (g.id === 'wyrmspan') wyStartGame();
+    if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
@@ -1173,6 +1196,29 @@
       const high = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === high).map((r) => r.name).join(', ');
     }
+    if (game.type === 'wyrmspan') {
+      if (game.wy && WYL()) {
+        return WYL().standings(game.wy).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+    }
+    if (game.type === 'viticulture') {
+      if (game.vt && VTL()) {
+        return VTL().standings(game.vt).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+      const rows = (game.players || []).map((p) => ({ name: p.name, score: Number(p.score) || 0, lira: p.lira, cellar: p.cellar, grapes: p.grapes }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      if (top.length === 1) return top[0].name;
+      const complete = top.every((r) => r.lira != null && r.cellar != null && r.grapes != null);
+      if (!complete) return top.map((r) => r.name).join(', ');
+      const byLira = Math.max(...top.map((r) => Number(r.lira) || 0));
+      const liraTop = top.filter((r) => (Number(r.lira) || 0) === byLira);
+      const byCellar = Math.max(...liraTop.map((r) => Number(r.cellar) || 0));
+      const cellarTop = liraTop.filter((r) => (Number(r.cellar) || 0) === byCellar);
+      const byGrapes = Math.max(...cellarTop.map((r) => Number(r.grapes) || 0));
+      return cellarTop.filter((r) => (Number(r.grapes) || 0) === byGrapes).map((r) => r.name).join(', ');
+    }
     if (game.type === 'betweentwocastles') {
       const rows = (game.players || []).map((p, i) => ({
         i: i,
@@ -1262,6 +1308,8 @@
       if (isLd()) ldPrepareFinish(finished);
       if (isBtc()) btcPrepareFinish(finished);
       if (isB2c()) b2cPrepareFinish(finished);
+      if (isWy()) wyPrepareFinish(finished);
+      if (isVt()) vtPrepareFinish(finished);
       if (isLb()) lbPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
@@ -1309,7 +1357,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
     dockNotify();
   }
 
@@ -4145,6 +4193,74 @@
     if (!currentGame.btc && BTCL()) btcStartGame();
     if (global.BetweenTwoCastlesUI) global.BetweenTwoCastlesUI.render();
   }
+  global.ViticultureEngineSync = vtApply;
+  function vtApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.vt = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        lira: p.lira,
+        cellar: p.cellar,
+        grapes: p.grapes
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    currentGame.target = next.target;
+    currentGame.tuscany = !!next.tuscany;
+    currentGame.finalYear = !!next.finalYear;
+    currentGame.houseRules = { ...(currentGame.houseRules || {}), tuscany: !!next.tuscany };
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function vtStartGame() {
+    const L = VTL(); if (!L || !currentGame) return;
+    const pick = global.ViticultureSetup && global.ViticultureSetup.pending ? global.ViticultureSetup.pending(currentGame.players) : { ok: true, tuscany: false, sides: currentGame.players };
+    const hr = { ...(currentGame.houseRules || {}) };
+    if (pick && typeof pick.tuscany === 'boolean') hr.tuscany = pick.tuscany || !!hr.tuscany;
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Essential Edition',
+      tuscany: !!hr.tuscany,
+      houseRules: hr
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Viticulture.'); return; }
+    vtApply(started.state);
+  }
+  function renderViticulture() {
+    if (!currentGame) return;
+    if (!currentGame.vt && VTL()) vtStartGame();
+    if (global.ViticultureUI) global.ViticultureUI.render();
+  }
+  function vtPrepareFinish(finished) {
+    const L = VTL(); if (!L || !currentGame || !currentGame.vt) return finished;
+    const rec = L.finish(currentGame.vt);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+      finished.target = rec.record.target;
+      finished.tuscany = rec.record.tuscany;
+      finished.finalYear = rec.record.finalYear;
+      finished.lowWins = false;
+    }
+    delete finished.vt;
+    return finished;
+  }
+
   function btcPrepareFinish(finished) {
     const L = BTCL(); if (!L || !currentGame || !currentGame.btc) return finished;
     const rec = L.finish(currentGame.btc);
@@ -4241,6 +4357,69 @@
       finished.lowWins = false;
     }
     delete finished.b2c;
+    return finished;
+  }
+
+  global.WyrmspanEngineSync = wyApply;
+  function wyApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.wy = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        guild: p.guild,
+        dragons: p.dragons,
+        abilities: p.abilities,
+        eggs: p.eggs,
+        cached: p.cached,
+        tucked: p.tucked,
+        objectives: p.objectives,
+        leftovers: p.leftovers,
+        visibleDragons: p.visibleDragons,
+        coins: p.coins,
+        items: p.items
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function wyStartGame() {
+    const L = WYL(); if (!L || !currentGame) return;
+    const pick = global.WyrmspanSetup && global.WyrmspanSetup.pending ? global.WyrmspanSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Base Game'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Wyrmspan.'); return; }
+    wyApply(started.state);
+  }
+  function renderWyrmspan() {
+    if (!currentGame) return;
+    if (!currentGame.wy && WYL()) wyStartGame();
+    if (global.WyrmspanUI) global.WyrmspanUI.render();
+  }
+  function wyPrepareFinish(finished) {
+    const L = WYL(); if (!L || !currentGame || !currentGame.wy) return finished;
+    const rec = L.finish(currentGame.wy);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.wy;
     return finished;
   }
 
@@ -5449,6 +5628,20 @@
       const r = BTCL().undo(currentGame.btc);
       if (!r || !r.ok) return false;
       btcApply(r.state);
+      return true;
+    });
+    reg('wyrmspan', () => !!(WYL() && currentGame && currentGame.wy && WYL().canUndo(currentGame.wy)), () => {
+      if (!WYL() || !currentGame || !currentGame.wy) return false;
+      const r = WYL().undo(currentGame.wy);
+      if (!r || !r.ok) return false;
+      wyApply(r.state);
+      return true;
+    });
+    reg('viticulture', () => !!(VTL() && currentGame && currentGame.vt && VTL().canUndo(currentGame.vt)), () => {
+      if (!VTL() || !currentGame || !currentGame.vt) return false;
+      const r = VTL().undo(currentGame.vt);
+      if (!r || !r.ok) return false;
+      vtApply(r.state);
       return true;
     });
     reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {

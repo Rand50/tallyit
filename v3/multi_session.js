@@ -57,6 +57,8 @@
     liarsdice:   "Liar's Dice",
     betweentwocastles: 'Between Two Castles',
     betweentwocities: 'Between Two Cities',
+    wyrmspan:    'Wyrmspan',
+    viticulture: 'Viticulture',
     libertalia:  'Libertalia',
     other:       'Custom'
   };
