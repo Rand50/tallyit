@@ -89,20 +89,105 @@
     return !!(input && doc.activeElement === input);
   }
 
+  function setText(el, text) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+  function setDisabled(btn, dis) {
+    if (btn && btn.disabled !== !!dis) btn.disabled = !!dis;
+  }
+
+  function normalizeDirectValue(raw) {
+    var text = String(raw == null ? '' : raw);
+    if (text === '') return '';
+    if (!/^0\d/.test(text)) return text;
+    var n = Math.trunc(Number(text));
+    return Number.isFinite(n) ? String(n) : text;
+  }
+
+  function typedScore(s, A) {
+    var stored = (s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0;
+    if (!typingDirect()) return stored;
+    var raw = normalizeDirectValue($('btc-direct').value);
+    if (raw === '') return stored;
+    var n = Math.trunc(Number(raw));
+    if (!Number.isFinite(n)) return stored;
+    return Math.max(0, n);
+  }
+
+  function minusDisabled(s, A) {
+    if (typingDirect() && normalizeDirectValue($('btc-direct').value) === '') return true;
+    return typedScore(s, A) <= 0;
+  }
+
+  function previewState(s, A) {
+    if (!typingDirect()) return s;
+    var idx = selectedCastle(s);
+    var key = selectedRow(s, A);
+    var next = Object.assign({}, s);
+    next.castles = s.castles.map(function (c, i) {
+      if (i !== idx) return c;
+      var scores = Object.assign({}, c.scores || {});
+      scores[key] = typedScore(s, A);
+      return Object.assign({}, c, { scores: scores });
+    });
+    return next;
+  }
+
   function paintRowValues(s, A) {
     var host = $('btc-rows'); if (!host) return;
     var idx = selectedCastle(s);
     var castle = s.castles[idx];
     var rowKey = selectedRow(s, A);
-    var live = typingDirect() ? $('btc-direct').value : null;
+    var live = typingDirect() ? normalizeDirectValue($('btc-direct').value) : null;
     A.activeRows(s).forEach(function (row) {
       var btn = host.querySelector('.btc-row[data-key="' + row.key + '"]');
       if (!btn) return;
-      btn.classList.toggle('is-pick', row.key === rowKey);
+      var pick = row.key === rowKey;
+      if (btn.classList.contains('is-pick') !== pick) btn.classList.toggle('is-pick', pick);
       var val = btn.querySelector('.btc-val');
       var shown = (live != null && row.key === rowKey && live !== '') ? live : String((castle.scores && castle.scores[row.key]) || 0);
-      if (val && val.textContent !== shown) val.textContent = shown;
+      setText(val, shown);
     });
+  }
+
+  function paintStandings(s, A) {
+    var box = $('btc-standings'); if (!box) return;
+    var rows = A.standings(previewState(s, A));
+    var items = box.querySelectorAll('.btc-standing');
+    if (items.length !== rows.length) {
+      renderStandings(s, A, true);
+      return;
+    }
+    rows.forEach(function (r) {
+      var li = box.querySelector('.btc-standing[data-player="' + r.index + '"]');
+      if (!li) return;
+      var lead = !!(r.isWinner && r.score > 0);
+      if (li.classList.contains('is-lead') !== lead) li.classList.toggle('is-lead', lead);
+      setText(li.querySelector('.btc-place'), String(r.place));
+      setText(li.querySelector('.btc-who'), r.name);
+      setText(li.querySelector('.btc-pair'), r.lowerCastle + ' / ' + r.higherCastle);
+      setText(li.querySelector('.btc-low'), String(r.lowerCastle));
+    });
+  }
+
+  function paintLiveEntry(s, A) {
+    var input = $('btc-direct');
+    if (input && typingDirect()) {
+      var normalized = normalizeDirectValue(input.value);
+      if (normalized !== '' && input.value !== normalized) {
+        input.value = normalized;
+        try { input.setSelectionRange(normalized.length, normalized.length); } catch (_) {}
+      }
+    }
+    var n = typedScore(s, A);
+    setDisabled($('btc-minus'), minusDisabled(s, A));
+    paintRowValues(s, A);
+    var idx = selectedCastle(s);
+    var key = selectedRow(s, A);
+    var preview = A.castleTotal(s, s.castles[idx]) - ((s.castles[idx].scores && s.castles[idx].scores[key]) || 0) + n;
+    setText($('btc-castle-score'), String(preview));
+    setText($('btc-castle-total'), String(preview));
+    paintStandings(s, A);
   }
 
   function renderRows(s, A) {
@@ -134,12 +219,17 @@
     });
   }
 
-  function renderStandings(s, A) {
+  function renderStandings(s, A, force) {
     var box = $('btc-standings'); if (!box) return;
+    if (!force && typingDirect() && box.querySelector('.btc-standing')) {
+      paintStandings(s, A);
+      return;
+    }
     box.textContent = '';
-    A.standings(s).forEach(function (r) {
+    A.standings(previewState(s, A)).forEach(function (r) {
       var li = doc.createElement('li');
       li.className = 'btc-standing' + (r.isWinner && r.score > 0 ? ' is-lead' : '');
+      li.dataset.player = String(r.index);
       li.innerHTML = '<span class="btc-place">' + r.place + '</span>' +
         '<span class="btc-who">' + r.name + '</span>' +
         '<span class="btc-pair">' + r.lowerCastle + ' / ' + r.higherCastle + '</span>' +
@@ -156,7 +246,7 @@
     var lab = $('btc-direct-lab'); if (lab) lab.textContent = row ? row.label : 'Score';
     var input = $('btc-direct');
     if (input && doc.activeElement !== input) input.value = String(val);
-    var minus = $('btc-minus'); if (minus) minus.disabled = val <= 0;
+    setDisabled($('btc-minus'), typingDirect() ? minusDisabled(s, A) : val <= 0);
   }
 
   function showAuthNote(html) {
@@ -442,21 +532,16 @@
     var plus5 = $('btc-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
     var input = $('btc-direct');
     if (input) {
+      input.addEventListener('focus', function () {
+        try { input.select(); } catch (_) {}
+      });
       input.addEventListener('input', function () {
         var A = api(); var s = state(); if (!A || !s) return;
-        paintRowValues(s, A);
-        var raw = String(input.value || '').trim();
-        var n = raw === '' ? ((s.castles[selectedCastle(s)].scores && s.castles[selectedCastle(s)].scores[selectedRow(s, A)]) || 0) : Math.trunc(Number(raw));
-        if (!Number.isFinite(n)) return;
-        var idx = selectedCastle(s);
-        var key = selectedRow(s, A);
-        var preview = A.castleTotal(s, s.castles[idx]) - ((s.castles[idx].scores && s.castles[idx].scores[key]) || 0) + Math.max(0, n);
-        var score = $('btc-castle-score'); if (score) score.textContent = String(preview);
-        var tot = $('btc-castle-total'); if (tot) tot.textContent = String(preview);
+        paintLiveEntry(s, A);
       });
       input.addEventListener('change', function () {
         var A = api(); var s = state(); if (!A || !s) return;
-        apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), input.value));
+        apply(A.setScore(s, selectedCastle(s), selectedRow(s, A), normalizeDirectValue(input.value)));
       });
     }
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
@@ -479,12 +564,16 @@
     var idx = selectedCastle(s);
     var title = $('btc-castle-title'); if (title) title.textContent = A.castleLabel(s, idx);
     var builders = $('btc-builders'); if (builders) builders.textContent = A.castleBuilders(s, idx);
-    var total = A.castleTotal(s, s.castles[idx]);
-    var score = $('btc-castle-score'); if (score) score.textContent = String(total);
-    var tot = $('btc-castle-total'); if (tot) tot.textContent = String(total);
+    if (typingDirect()) {
+      paintLiveEntry(s, A);
+    } else {
+      var total = A.castleTotal(s, s.castles[idx]);
+      setText($('btc-castle-score'), String(total));
+      setText($('btc-castle-total'), String(total));
+    }
     renderRows(s, A);
     renderEntry(s, A);
-    if (!typingDirect()) renderStandings(s, A);
+    renderStandings(s, A);
   }
 
   function pending(chosen) {

@@ -49,8 +49,38 @@ t('Between Two Castles typing keeps the score input and updates totals in place'
   assert.match(ui, /function paintRowValues\(/);
   assert.match(ui, /if \(typingDirect\(\) && host\.querySelector\('\.btc-row'\)\)/);
   assert.match(ui, /input\.addEventListener\('input'/);
-  assert.match(ui, /if \(!typingDirect\(\)\) renderStandings/);
+  assert.match(ui, /paintLiveEntry\(s, A\)/);
   assert.match(ui, /if \(input && doc\.activeElement !== input\) input\.value = String\(val\);/);
+});
+
+t('Between Two Castles live input syncs standings, the -1 button, and leading zeros', () => {
+  const ui = read('v3/betweentwocastles.js');
+  assert.match(ui, /function paintStandings\(/);
+  assert.match(ui, /function previewState\(/);
+  assert.match(ui, /setText\(li\.querySelector\('\.btc-pair'\), r\.lowerCastle \+ ' \/ ' \+ r\.higherCastle\)/);
+  assert.match(ui, /setText\(li\.querySelector\('\.btc-low'\), String\(r\.lowerCastle\)\)/);
+  assert.match(ui, /if \(li\.classList\.contains\('is-lead'\) !== lead\) li\.classList\.toggle\('is-lead', lead\);/);
+  assert.match(ui, /function setDisabled\(btn, dis\) \{\s*if \(btn && btn\.disabled !== !!dis\) btn\.disabled = !!dis;/);
+  assert.match(ui, /setDisabled\(\$\('btc-minus'\), minusDisabled\(s, A\)\)/);
+  assert.match(ui, /function normalizeDirectValue\(raw\)/);
+  assert.match(ui, /if \(!\/\^0\\d\/\.test\(text\)\) return text;/);
+  assert.match(ui, /input\.addEventListener\('focus'/);
+  assert.match(ui, /input\.select\(\)/);
+  assert.match(ui, /if \(normalized !== '' && input\.value !== normalized\)/);
+});
+
+t('normalizeDirectValue turns 08 into 8 and leaves an empty edit alone', () => {
+  const src = read('v3/betweentwocastles.js');
+  const start = src.indexOf('function normalizeDirectValue');
+  assert.ok(start >= 0);
+  const end = src.indexOf('function typedScore', start);
+  const fn = src.slice(start, end);
+  const normalizeDirectValue = new Function(fn + '; return normalizeDirectValue;')();
+  assert.strictEqual(normalizeDirectValue('08'), '8');
+  assert.strictEqual(normalizeDirectValue('0'), '0');
+  assert.strictEqual(normalizeDirectValue(''), '');
+  assert.strictEqual(normalizeDirectValue('12'), '12');
+  assert.strictEqual(normalizeDirectValue('00'), '0');
 });
 
 t('other score-input games keep a focused field instead of wiping its host', () => {
