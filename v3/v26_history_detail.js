@@ -25,7 +25,7 @@
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', viticulture: 'theme-viticulture', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -606,6 +606,20 @@
       </section>`;
     }).join('');
   }
+  function viticultureBreakdown(model) {
+    const extra = model.extra || {};
+    const target = extra.target || 20;
+    const mode = extra.tuscany ? 'Tuscany · 25 VP' : 'Essential Edition · 20 VP';
+    const rows = (model.players || []).map((p) => {
+      const recP = ((model.extra && model.extra.tieRows) || []).find((r) => r.index === p.index) || p;
+      return `<tr><th scope="row">${esc(p.name)}</th><td>${esc(p.score)}</td><td>${esc(recP.lira == null ? '—' : recP.lira)}</td><td>${esc(recP.cellar == null ? '—' : recP.cellar)}</td><td>${esc(recP.grapes == null ? '—' : recP.grapes)}</td></tr>`;
+    }).join('');
+    return `<section class="v26-hist-sec" aria-label="Viticulture standings">
+      <div class="v26-hist-sec-h"><h3>Standings</h3><span class="v26-hist-hint">${esc(mode)}${extra.finalYear ? ' · Final year' : ''}</span></div>
+      <table class="v26-hist-table"><thead><tr><th scope="col">Player</th><th scope="col">VP</th><th scope="col">Lira</th><th scope="col">Cellar</th><th scope="col">Grapes</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="v26-hist-hint">Tiebreaker: Lira → Cellar → Grapes. Goal ${esc(target)} VP.</p>
+    </section>`;
+  }
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
@@ -613,6 +627,7 @@
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
     if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);
+    if (model.gameKey === 'viticulture') main += viticultureBreakdown(model);
     const ae = model.gameKey === 'aeonsend' ? aeOutcome(d.record) : null; // v38: co-op Aeon's End reads as a team result, not a ranking
     return headerCard(model, d) + (ae ? aeBanner(ae) : winnerBanner(model))
       + (notes.length ? `<div class="v26-hist-note" role="note">${IC.info}<span>${notes.map(esc).join(' ')}</span></div>` : '')

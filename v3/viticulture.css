@@ -1,0 +1,497 @@
+/* Viticulture — Sunlit Tuscan Hills & Vintage Label. Every rule starts with body.theme-viticulture.
+   Setup lives in v23_setup_themes.css under #setup-screen.setup-theme-viticulture. */
+body.theme-viticulture {
+  --vt-cream: #f6efe0;
+  --vt-page: #f3e6cc;
+  --vt-card: #fbf6ea;
+  --vt-ink: #3a2414;
+  --vt-muted: #6a4a30;
+  --vt-burgundy: #7a1f2b;
+  --vt-burgundy-deep: #5c1620;
+  --vt-olive: #5c6b32;
+  --vt-olive-deep: #445226;
+  --vt-line: rgba(90, 48, 28, 0.22);
+  --vt-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --vt-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--vt-page);
+  background-image: none;
+  color: var(--vt-ink);
+  font-family: var(--vt-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-viticulture.theme-viticulture.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-viticulture #generic-board,
+body.theme-viticulture #catan-board,
+body.theme-viticulture #flip7-board,
+body.theme-viticulture #carc-board,
+body.theme-viticulture #nz-shell,
+body.theme-viticulture #rk-shell,
+body.theme-viticulture #sw-shell,
+body.theme-viticulture #ht-shell,
+body.theme-viticulture #oh-shell,
+body.theme-viticulture #qw-shell,
+body.theme-viticulture #sp-shell,
+body.theme-viticulture #bg-shell,
+body.theme-viticulture #ae-board,
+body.theme-viticulture #ae-shell,
+body.theme-viticulture #ttr-shell,
+body.theme-viticulture #tm-shell,
+body.theme-viticulture #eu-shell,
+body.theme-viticulture #ws-shell,
+body.theme-viticulture #hm-shell,
+body.theme-viticulture #ca-shell,
+body.theme-viticulture #az-shell,
+body.theme-viticulture #yz-shell,
+body.theme-viticulture #ld-shell,
+body.theme-viticulture #btc-shell,
+body.theme-viticulture #b2c-shell,
+body.theme-viticulture #dice-open-btn { display: none !important; }
+body.theme-viticulture #vt-shell { display: flex; }
+body.theme-viticulture .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-viticulture .app-header .app-brand { display: none; }
+body.theme-viticulture .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-viticulture .app-header .v20-fs-btn,
+body.theme-viticulture .app-header .v20-hmenu-btn,
+body.theme-viticulture .app-header .v20-inbox-btn,
+body.theme-viticulture .app-header button {
+  background: #fbf6ea;
+  border: 1px solid rgba(90, 48, 28, 0.22);
+  color: #3a2414;
+}
+body.theme-viticulture .app-header .v20-fs-btn svg,
+body.theme-viticulture .app-header .v20-hmenu-btn svg,
+body.theme-viticulture .app-header button svg {
+  color: #3a2414;
+  stroke: #3a2414;
+}
+body.theme-viticulture #btn-activity {
+  background: #fbf6ea;
+  border-color: rgba(90, 48, 28, 0.22);
+  color: #3a2414;
+}
+body.theme-viticulture #btn-activity svg {
+  color: #3a2414;
+  stroke: #3a2414;
+}
+body.theme-viticulture #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-viticulture.theme-viticulture #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  box-sizing: border-box !important;
+}
+body.theme-viticulture #vt-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  height: var(--tt-gt-view-max, calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px)));
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--vt-page);
+}
+body.theme-viticulture #vt-shell > .vt-hero,
+body.theme-viticulture #vt-shell > .vt-msg { flex: 0 0 auto; }
+body.theme-viticulture #vt-shell *,
+body.theme-viticulture #vt-shell *::before,
+body.theme-viticulture #vt-shell *::after { box-sizing: border-box; }
+
+body.theme-viticulture .vt-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(148px + var(--tt-sat, 0px));
+  padding: calc(8px + var(--tt-sat, 0px)) 16px 12px;
+  overflow: hidden;
+  background: #e8b86a;
+}
+body.theme-viticulture .vt-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(90deg, rgba(255, 244, 220, 0.42) 0%, rgba(255, 244, 220, 0.12) 42%, transparent 68%),
+    linear-gradient(180deg, rgba(80, 40, 16, 0.06) 0%, rgba(80, 40, 16, 0.02) 52%, rgba(243, 230, 204, 0.55) 90%, #f3e6cc 100%),
+    url("assets/viticulture/viticulture-header-a.webp"),
+    url("assets/viticulture/viticulture-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, 100% 100%, cover, cover;
+  background-position: center, center, center 38%, center 38%;
+  pointer-events: none;
+}
+body.theme-viticulture .vt-brand {
+  position: relative;
+  z-index: 1;
+  margin: 40px 0 0;
+  text-align: left;
+  font-family: var(--vt-serif);
+  font-size: 34px;
+  font-weight: 700;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(40, 18, 8, 0.85), 0 2px 10px rgba(40, 18, 8, 0.55);
+  pointer-events: none;
+}
+body.theme-viticulture .vt-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  font-family: var(--vt-serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: #3a2414;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.7);
+  pointer-events: none;
+}
+body.theme-viticulture .vt-edition {
+  position: relative;
+  z-index: 1;
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #5c3a22;
+  pointer-events: none;
+}
+body.theme-viticulture .vt-goal-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+body.theme-viticulture .vt-goal {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a2414;
+  text-shadow: 0 1px 0 rgba(255, 248, 230, 0.65);
+}
+body.theme-viticulture .vt-tuscany,
+body.theme-viticulture .vt-final-year {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+body.theme-viticulture .vt-tuscany {
+  background: #7a1f2b;
+  color: #fff8ea;
+}
+body.theme-viticulture .vt-final-year {
+  background: #5c6b32;
+  color: #fff8ea;
+}
+body.theme-viticulture .vt-tuscany[hidden],
+body.theme-viticulture .vt-final-year[hidden] { display: none; }
+
+body.theme-viticulture .vt-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 8px 12px 12px;
+}
+body.theme-viticulture .vt-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-viticulture .vt-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px 10px;
+  border: 1.5px solid #c4a574;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, #fffaf0 0%, #f6ead0 100%);
+  color: var(--vt-ink);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.08);
+}
+body.theme-viticulture .vt-card.is-pick {
+  border-color: #7a1f2b;
+  box-shadow: inset 0 0 0 1px rgba(122, 31, 43, 0.28);
+}
+body.theme-viticulture .vt-vine {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  color: #6b3a58;
+  pointer-events: none;
+  opacity: 0.9;
+}
+body.theme-viticulture .vt-vine svg { width: 36px; height: 36px; }
+body.theme-viticulture .vt-vine-tl { top: 4px; left: 4px; }
+body.theme-viticulture .vt-vine-tr { top: 4px; right: 4px; transform: scaleX(-1); }
+body.theme-viticulture .vt-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 10px;
+}
+body.theme-viticulture .vt-name {
+  font-family: var(--vt-serif);
+  font-size: 22px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-viticulture .vt-vp {
+  font-family: var(--vt-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--vt-burgundy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+body.theme-viticulture .vt-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px;
+}
+body.theme-viticulture .vt-bar {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  height: 10px;
+  border-radius: 999px;
+  background: #e0cc9e;
+  overflow: hidden;
+}
+body.theme-viticulture .vt-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--vt-olive);
+}
+body.theme-viticulture .vt-mark {
+  flex: 0 0 auto;
+  min-width: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vt-burgundy);
+  text-align: right;
+}
+body.theme-viticulture .vt-card-final {
+  align-self: flex-start;
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vt-olive-deep);
+}
+body.theme-viticulture .vt-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+body.theme-viticulture .vt-pad-who {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+body.theme-viticulture .vt-step {
+  min-height: 44px;
+  min-width: 44px;
+  border: 1.5px solid #c4a574;
+  border-radius: 12px;
+  background: #fbf6ea;
+  color: var(--vt-ink);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+body.theme-viticulture .vt-step:disabled { opacity: 0.4; }
+body.theme-viticulture .vt-tie-cue {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--vt-muted);
+  text-align: center;
+}
+body.theme-viticulture .vt-tie {
+  padding: 10px 12px;
+  border: 1px solid var(--vt-line);
+  border-radius: 12px;
+  background: #fbf6ea;
+}
+body.theme-viticulture .vt-tie[hidden] { display: none; }
+body.theme-viticulture .vt-tie-h {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) repeat(3, minmax(64px, 80px));
+  gap: 8px;
+  align-items: end;
+  margin-top: 8px;
+}
+body.theme-viticulture .vt-tie-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-viticulture .vt-tie-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--vt-muted);
+}
+body.theme-viticulture .vt-tie-row input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid var(--vt-line);
+  border-radius: 10px;
+  background: #fffdf8;
+  color: var(--vt-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+body.theme-viticulture .vt-msg {
+  margin: 8px 12px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-viticulture .vt-msg[hidden] { display: none; }
+
+body.theme-viticulture #v262-ctl {
+  --v262-surf: #fbf6ea;
+  --v262-fg: #3a2414;
+  --v262-frame: #e0d2b4;
+  --v262-acc: #7a1f2b;
+  --v262-acc-ink: #fff8ea;
+  --v262-acc-frame: #5c1620;
+  --v262-danger: #8f241c;
+}
+body.theme-viticulture .bottom-nav {
+  --tt-nav-bg: #f3e6cc;
+  --tt-nav-fg: #3a2414;
+  --tt-nav-line: rgba(90, 48, 28, 0.18);
+  --tt-nav-dot: #7a1f2b;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+body.theme-viticulture .tt-dlg-card { --tt-dlg-acc: #7a1f2b; --tt-dlg-acc-ink: #fff8ea; }
+body.theme-viticulture {
+  --ls-surf: #fbf6ea;
+  --ls-ink: #3a2414;
+  --ls-muted: #6a4a30;
+  --ls-line: rgba(90, 48, 28, 0.22);
+  --ls-field: #f3e6cc;
+  --ls-acc: #7a1f2b;
+  --ls-acc-ink: #fff8ea;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-viticulture #vt-shell button:focus-visible,
+body.theme-viticulture #vt-shell input:focus-visible {
+  outline: 2px solid var(--vt-burgundy);
+  outline-offset: 2px;
+}
+
+@media (max-width: 699px) {
+  body.theme-viticulture .vt-hero { min-height: calc(118px + var(--tt-sat, 0px)); padding-bottom: 8px; }
+  body.theme-viticulture .vt-brand { margin-top: 34px; font-size: 28px; }
+  body.theme-viticulture .vt-game-name { font-size: 24px; }
+  body.theme-viticulture .vt-body { gap: 8px; padding: 6px 12px 8px; }
+  body.theme-viticulture .vt-cards { gap: 6px; }
+  body.theme-viticulture .vt-card { min-height: 68px; padding: 8px 10px 6px; gap: 4px; }
+  body.theme-viticulture .vt-name { font-size: 18px; }
+  body.theme-viticulture .vt-vp { font-size: 26px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-viticulture .vt-hero {
+    min-height: calc(156px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-viticulture .vt-brand { font-size: 40px; margin-top: 48px; }
+  body.theme-viticulture .vt-game-name { font-size: 32px; }
+  body.theme-viticulture .vt-body {
+    width: min(1120px, calc(100% - 48px));
+    margin: 0 auto;
+    padding: 12px 0 10px;
+  }
+  body.theme-viticulture .vt-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  body.theme-viticulture .vt-pad { max-width: 560px; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-viticulture .vt-hero {
+    min-height: calc(148px + var(--tt-sat, 0px));
+  }
+  body.theme-viticulture .vt-brand { margin-top: 36px; font-size: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-viticulture .vt-step { transition: none; }
+}

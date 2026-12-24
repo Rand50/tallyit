@@ -43,6 +43,7 @@
     liarsdice:   { name: "Liar's Dice", low: false, unit: 'Round' },
     betweentwocastles: { name: 'Between Two Castles', low: false, unit: null },
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
+    viticulture: { name: 'Viticulture', low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -59,7 +60,8 @@
     yahtzee: 'yahtzee',
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
-    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles' };
+    betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
+    viticulture: 'viticulture', 'viticulture essential edition': 'viticulture' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -87,6 +89,7 @@
   const LD = () => lib('LiarsDiceLogic', './liars_dice_logic.js');
   const BTC = () => lib('BetweenTwoCastlesLogic', './betweentwocastles_logic.js');
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
+  const VT = () => lib('ViticultureLogic', './viticulture_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -465,7 +468,7 @@
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'viticulture') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -539,6 +542,17 @@
       if (gk === 'betweentwocastles') {
         const higher = extra.higherCastle || [];
         return (higher[b.index] || 0) - (higher[a.index] || 0);
+      }
+      if (gk === 'viticulture') {
+        const group = rows.filter((r) => r.score === a.score);
+        if (group.length < 2 || a.score !== extra.bestScore) return 0;
+        const lira = extra.lira || [];
+        const cellar = extra.cellar || [];
+        const grapes = extra.grapes || [];
+        if (group.some((r) => lira[r.index] == null || cellar[r.index] == null || grapes[r.index] == null)) return 0;
+        if ((lira[b.index] || 0) !== (lira[a.index] || 0)) return (lira[b.index] || 0) - (lira[a.index] || 0);
+        if ((cellar[b.index] || 0) !== (cellar[a.index] || 0)) return (cellar[b.index] || 0) - (cellar[a.index] || 0);
+        return (grapes[b.index] || 0) - (grapes[a.index] || 0);
       }
       return 0;
     });
@@ -800,6 +814,16 @@
         });
       });
       extra.cities = cities;
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'viticulture') {
+      scores = players.map((p) => num(p.score));
+      extra.target = rec.target || (rec.tuscany ? 25 : 20);
+      extra.tuscany = !!(rec.tuscany || (rec.houseRules && rec.houseRules.tuscany));
+      extra.finalYear = !!rec.finalYear || scores.some((n) => n >= extra.target);
+      extra.lira = players.map((p) => (p.lira == null || p.lira === '' ? null : num(p.lira)));
+      extra.cellar = players.map((p) => (p.cellar == null || p.cellar === '' ? null : num(p.cellar)));
+      extra.grapes = players.map((p) => (p.grapes == null || p.grapes === '' ? null : num(p.grapes)));
+      extra.tieRows = players.map((p, i) => ({ index: i, lira: extra.lira[i], cellar: extra.cellar[i], grapes: extra.grapes[i] }));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       if (players.some((p) => p.scores || p.aces != null || p.chance != null || p.upperSubtotal != null)) {
@@ -1397,6 +1421,19 @@
       }
       scores = rec.players.map((p) => num(p.score));
       extra.cities = rec.cities;
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'viticulture') {
+      rec.players.forEach((p) => { p.score = Math.max(0, Math.min(99, num(p.score))); });
+      rec.target = rec.target || ((rec.tuscany || (rec.houseRules && rec.houseRules.tuscany)) ? 25 : 20);
+      rec.tuscany = !!(rec.tuscany || (rec.houseRules && rec.houseRules.tuscany));
+      rec.finalYear = rec.players.some((p) => num(p.score) >= rec.target);
+      scores = rec.players.map((p) => num(p.score));
+      extra.target = rec.target;
+      extra.tuscany = rec.tuscany;
+      extra.finalYear = rec.finalYear;
+      extra.lira = rec.players.map((p) => (p.lira == null || p.lira === '' ? null : num(p.lira)));
+      extra.cellar = rec.players.map((p) => (p.cellar == null || p.cellar === '' ? null : num(p.cellar)));
+      extra.grapes = rec.players.map((p) => (p.grapes == null || p.grapes === '' ? null : num(p.grapes)));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'yahtzee') {
       const L = YZ();

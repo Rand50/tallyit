@@ -203,6 +203,8 @@ body.theme-catan .app-header { display: none; }
 #btc-shell { display: none; }
 /* Between Two Cities Sunlit Master Planner: only shown with body.theme-betweentwocities */
 #b2c-shell { display: none; }
+/* Viticulture Sunlit Tuscan Hills: only shown with body.theme-viticulture */
+#vt-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -400,6 +402,11 @@ __BTC_CSS__
 __B2C_CSS__
 </style>
 
+<!-- ===================== VITICULTURE (Sunlit Tuscan Hills; strictly scoped to body.theme-viticulture) ===================== -->
+<style id="viticulture-theme">
+__VT_CSS__
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 __V24_LINK_CSS__
@@ -583,6 +590,15 @@ __V21_SETUP_HEADER__
               <button type="button" id="hm-spirit-toggle" class="hm-spirit-toggle" aria-pressed="false">Off</button>
             </div>
           </div>
+          <div id="vt-setup" hidden>
+            <div class="vt-setup-tuscany">
+              <div class="vt-setup-copy">
+                <span class="vt-setup-name">Tuscany: 25 VP</span>
+                <span class="vt-setup-sub">Off keeps the 20 VP goal.</span>
+              </div>
+              <button type="button" id="vt-tuscany-toggle" class="vt-tuscany-toggle" aria-pressed="false">Off</button>
+            </div>
+          </div>
 __V20_VAR_BAR__
 __V22_HOUSE_RULES__
         </div>
@@ -733,6 +749,8 @@ __LD_MARKUP__
 __BTC_MARKUP__
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
 __B2C_MARKUP__
+    <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
+__VT_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1087,6 +1105,13 @@ __B2C_LOGIC__
 </script>
 <script id="betweentwocities-ui">
 __B2C_JS__
+</script>
+<!-- Viticulture scoring (window.ViticultureLogic) + UI (window.ViticultureUI) -->
+<script id="viticulture-logic">
+__VT_LOGIC__
+</script>
+<script id="viticulture-ui">
+__VT_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

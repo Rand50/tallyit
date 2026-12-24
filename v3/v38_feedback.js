@@ -46,6 +46,7 @@
     liarsdice: ["Liar's Dice", '#F7EFE1', '#172A40', '#5C4C3A', 'rgba(23,42,64,.22)', '#EFE4D0', '#B83227', '#FFF8F4', SERIF],
     betweentwocastles: ['Between Two Castles', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F3EAD6', '#1D4F9C', '#FFFFFF', SERIF],
     betweentwocities: ['Between Two Cities', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F6EFE0', '#2F5A38', '#F7F1E4', SERIF],
+    viticulture: ['Viticulture', '#FBF6EA', '#3A2414', '#6A4A30', 'rgba(90,48,28,.22)', '#F3E6CC', '#7A1F2B', '#FFF8EA', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
