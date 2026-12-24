@@ -625,11 +625,12 @@ body.theme-betweentwocastles .btc-scan-cancel {
 
 @media (min-width: 700px) {
   body.theme-betweentwocastles .btc-hero {
-    min-height: calc(132px + var(--tt-sat, 0px));
+    min-height: calc(104px + var(--tt-sat, 0px));
     padding-left: 28px;
     padding-right: 28px;
+    padding-bottom: 6px;
   }
-  body.theme-betweentwocastles .btc-brand { font-size: 40px; margin-top: 52px; }
+  body.theme-betweentwocastles .btc-brand { font-size: 36px; margin-top: 28px; }
   body.theme-betweentwocastles .btc-body {
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
