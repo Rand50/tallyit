@@ -57,9 +57,9 @@
     { id: 'liarsdice', name: "Liar's Dice", img: 'assets/games/liars-dice.jpg', art: 'assets/games/liars-dice.jpg', icon: 'LD', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['5 Dice', '3 Dice', '4 Dice', '6 Dice'], target: () => null, detailedLabel: 'Dice' },
     { id: 'betweentwocastles', name: 'Between Two Castles', img: 'assets/games/betweentwocastles.jpg', art: 'assets/games/betweentwocastles.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
-      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles' },
+      versions: ['Essential Edition'], target: () => null, detailedLabel: 'Castles', seatingOrderPairing: 'castle' },
     { id: 'betweentwocities', name: 'Between Two Cities', img: 'assets/games/betweentwocities.jpg', art: 'assets/games/betweentwocities.jpg', icon: 'BC', minPlayers: 2, maxPlayers: 7, defaultPlayers: 4, artPos: 'center top',
-      versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities' },
+      versions: ['Essential Edition', '2-Player'], target: () => null, detailedLabel: 'Cities', seatingOrderPairing: 'city' },
     { id: 'wyrmspan', name: 'Wyrmspan', img: 'assets/games/wyrmspan.jpg', art: 'assets/games/wyrmspan.jpg', icon: 'WY', minPlayers: 1, maxPlayers: 5, defaultPlayers: 2, artPos: 'center top',
       versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
     { id: 'viticulture', name: 'Viticulture', img: 'assets/games/viticulture.jpg', art: 'assets/games/viticulture.jpg', icon: 'VT', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
@@ -95,6 +95,7 @@
   let currentGame = null, currentView = 'new';
   let selectedGame = 'flip7', selectedVersion = null;
   let rematchRoster = null; // v57: exact player order for a rematch start
+  let setupSeatOrder = []; // seating-order pairing games: stable keys for the Players list
   // v23 Hearts / Oh Hell ledgers
   const HTL = () => global.TallyItHearts || null;
   const OHL = () => global.TallyItOhHell || null;
@@ -779,13 +780,13 @@
   function selectGame(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null;
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null; rematchRoster = null;
+    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = [];
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -4919,7 +4920,12 @@
     setupFriends.forEach((f) => set.add(lc(f.name)));
     return set;
   }
-  function setupParticipants() {
+  function seatingApi() { return global.TallyItSetupSeating || null; }
+  function seatingOn() {
+    const api = seatingApi();
+    return !!(api && api.usesSeating(gameById(selectedGame)));
+  }
+  function rawSetupParticipants() {
     if (rematchRoster && rematchRoster.length) {
       return rematchRoster.map((p) => {
         const o = { name: p.name };
@@ -4936,20 +4942,81 @@
     players.filter((p) => !deselected.has(p) && !hide.has(lc(p))).forEach((p) => push({ name: p }));
     return out;
   }
+  function setupParticipants() {
+    const raw = rawSetupParticipants();
+    const api = seatingApi();
+    if (!api || !seatingOn()) return raw;
+    setupSeatOrder = api.reconcileOrder(raw, setupSeatOrder);
+    return api.applyOrder(raw, setupSeatOrder);
+  }
+  function moveSetupPlayer(index, dir) {
+    const api = seatingApi();
+    if (!api || !seatingOn()) return;
+    const next = api.moveItem(setupParticipants(), index, dir);
+    setupSeatOrder = next.map((p) => api.participantKey(p));
+    if (rematchRoster && rematchRoster.length) {
+      rematchRoster = next.map((p) => {
+        const o = { name: p.name };
+        if (p.userId) o.userId = p.userId;
+        if (p.isSelf) o.isSelf = true;
+        return o;
+      });
+    }
+    renderSetupPlayers();
+  }
+  function seatingIdentityHtml(p) {
+    if (p && p.isSelf) return `<span>${esc(p.name)}</span> <span class="soc-you-badge">You</span>`;
+    if (p && p.userId) return `<span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(p.name)}</span>`;
+    return `<span>${esc(p && p.name)}</span>`;
+  }
+  function seatingRemoveHtml(p) {
+    if (p && p.isSelf) return `<button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button>`;
+    if (p && p.userId) return `<button type="button" class="chip-remove" aria-label="Remove ${esc(p.name)}" onclick="removeSetupFriend('${esc(p.userId)}')">×</button>`;
+    const i = players.findIndex((n) => lc(n) === lc(p && p.name));
+    return `<button type="button" class="chip-remove" aria-label="Remove ${esc(p && p.name)}" onclick="removePlayer(${i})">×</button>`;
+  }
+  function renderSetupSeatingChrome(ordered) {
+    const hint = byId('setup-seating-hint');
+    const preview = byId('setup-seating-preview');
+    const chipsEl = byId('player-chips');
+    const on = seatingOn();
+    if (chipsEl) chipsEl.classList.toggle('is-seating', on);
+    setHidden(hint, !on);
+    if (!preview) return;
+    const api = seatingApi();
+    const html = on && api ? api.renderPreviewHtml(selectedGame, (ordered || []).map((p) => p.name)) : '';
+    preview.innerHTML = html;
+    setHidden(preview, !html);
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
-    if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
+    const ordered = setupParticipants();
+    if (seatingOn()) {
+      const api = seatingApi();
+      ordered.forEach((p, i) => {
+        chips.push(api.renderSeatRowHtml({
+          player: p,
+          index: i,
+          total: ordered.length,
+          identityHtml: seatingIdentityHtml(p),
+          removeHtml: seatingRemoveHtml(p)
+        }));
+      });
+    } else {
+      if (selfPlayer && selfIncluded) chips.push(`<span class="player-chip is-self" id="chip-self"><span>${esc(selfPlayer.name)}</span> <span class="soc-you-badge">You</span>
         <button type="button" class="chip-remove" id="btn-remove-self" aria-label="Remove yourself" onclick="removeSelf()">×</button></span>`);
-    setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
+      setupFriends.forEach((f) => chips.push(`<span class="player-chip is-friend" data-friend="${esc(f.userId)}"><span class="soc-friend-dot" aria-hidden="true"></span><span>${esc(f.name)}</span>
         <button type="button" class="chip-remove" aria-label="Remove ${esc(f.name)}" onclick="removeSetupFriend('${esc(f.userId)}')">×</button></span>`));
-    players.forEach((p, i) => {
-      if (hide.has(lc(p)) || deselected.has(p)) return;
-      chips.push(`<span class="player-chip"><span>${esc(p)}</span>
+      players.forEach((p, i) => {
+        if (hide.has(lc(p)) || deselected.has(p)) return;
+        chips.push(`<span class="player-chip"><span>${esc(p)}</span>
           <button type="button" class="chip-remove" aria-label="Remove ${esc(p)}" onclick="removePlayer(${i})">×</button></span>`);
-    });
+      });
+    }
     if (selfPlayer && !selfIncluded) chips.push(`<button type="button" class="soc-friend-pick soc-add-self" id="btn-add-self" onclick="addSelf()"><span>+</span><span>Add me (${esc(selfPlayer.name)})</span></button>`);
     chipsEl.innerHTML = chips.length ? chips.join('') : '<span class="small">Add players below</span>';
+    renderSetupSeatingChrome(ordered);
     v21UpdateSetupMeta();
     const note = byId('setup-active-group-note');
     setHidden(note, !setupGroup);
@@ -5045,6 +5112,7 @@
     }).filter(Boolean);
     if (!roster.length) return false;
     rematchRoster = roster;
+    setupSeatOrder = [];
     selectedGame = g.id;
     selectedVersion = spec.version && g.versions.includes(spec.version) ? spec.version : (spec.version || g.versions[0]);
     setupGroup = null;
@@ -5710,7 +5778,7 @@
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
-    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
+    onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, moveSetupPlayer, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,

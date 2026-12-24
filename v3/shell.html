@@ -549,9 +549,11 @@ __V21_SETUP_HEADER__
       </div>
       <div id="setup-players-section">
         <h3 style="margin-top:1.1rem">Players</h3>
+        <p id="setup-seating-hint" class="setup-seating-hint" hidden>Match this order to seats around the table.</p>
 
         <!-- Signed-in user pre-selected as a (You) chip + selected friends/guests -->
         <div class="player-list" id="player-chips"></div>
+        <div id="setup-seating-preview" class="setup-seating-preview" hidden></div>
         <div id="setup-active-group-note" class="soc-active-group-note hidden" hidden>
           <span id="setup-active-group-label"></span>
           <button type="button" class="soc-setup-link" onclick="clearSetupGroup && clearSetupGroup()">Clear group</button>
@@ -1025,6 +1027,9 @@ __SOCIAL_UI__
 </script>
 <script id="setup-friend-search">
 __SETUP_FRIEND_SEARCH__
+</script>
+<script id="setup-seating">
+__SETUP_SEATING__
 </script>
 
 <!-- Nertz scoring logic (window.NertzLogic): signed round add/subtract + Got Nertz caller, Solo + Teams, undo, target, finish payloads -->
