@@ -424,6 +424,55 @@
     return { ok: true, record: record, error: null };
   }
 
+  function scanInt(v) {
+    const n = Math.trunc(Number(v));
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_ROW, n));
+  }
+
+  function sanitizeScan(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const conf = String(src.confidence || '').toLowerCase();
+    const confidence = conf === 'high' || conf === 'medium' || conf === 'low' ? conf : 'low';
+    const catsIn = src.categories && typeof src.categories === 'object' ? src.categories : {};
+    const categories = emptyScores();
+    ALL_KEYS.forEach((k) => { categories[k] = scanInt(catsIn[k]); });
+    const rooms = [];
+    (Array.isArray(src.rooms) ? src.rooms : []).forEach((room) => {
+      if (!room || typeof room !== 'object') return;
+      const category = ROW_BY_KEY[room.category] ? room.category : null;
+      if (!category) return;
+      rooms.push({
+        name: String(room.name || '').trim() || (ROW_BY_KEY[category].label + ' room'),
+        category: category,
+        points: scanInt(room.points),
+        note: String(room.note == null ? '' : room.note).trim()
+      });
+    });
+    const warnings = [];
+    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
+      if (typeof w !== 'string') return;
+      const text = w.trim();
+      if (text) warnings.push(text);
+    });
+    const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
+    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total };
+  }
+
+  function applyScan(state, castleIndex, categories) {
+    if (!state) return fail(state, 'No Between Two Castles game');
+    const idx = castleIndexOf(state, castleIndex);
+    if (idx < 0) return fail(state, 'Unknown castle');
+    const next = pushUndo(state);
+    const keys = activeKeys(next);
+    const src = categories && typeof categories === 'object' ? categories : {};
+    keys.forEach((k) => { next.castles[idx].scores[k] = clampScore(src[k]); });
+    next.selectedCastle = idx;
+    logAction(next, idx, 'scan', { castle: next.castles[idx].label, scores: clone(next.castles[idx].scores) });
+    refreshScores(next);
+    return ok(next);
+  }
+
   function recordToState(rec) {
     const names = (rec && rec.players) || [];
     const started = createGame(names.length >= 2 ? names : ['Player 1', 'Player 2'], {
@@ -451,7 +500,8 @@
     createGame, init: createGame, normalize, activeRows, activeKeys,
     castleTotal, playerCastles, playerSummary, castleLabel, castleBuilders,
     setScore, bumpScore, selectCastle, selectRow, setView,
-    canUndo, undo, standings, finish, recordToState
+    canUndo, undo, standings, finish, recordToState,
+    sanitizeScan, applyScan
   };
   global.BetweenTwoCastlesLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

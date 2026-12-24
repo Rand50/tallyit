@@ -233,6 +233,88 @@ t('catalog, house rules, and aliases register Between Two Castles', () => {
   assert.ok(vars.some((v) => v.isDefault));
 });
 
+t('sanitizeScan maps Gemini output onto the 15 scorepad keys and clamps junk', () => {
+  const raw = {
+    confidence: 'HIGH',
+    categories: {
+      food: 7.9,
+      living: -3,
+      utility: '4',
+      outdoor: 120,
+      activity: 2,
+      corridor: 1,
+      downstairs: 5,
+      sleeping: 8,
+      ballrooms: 3,
+      towers: 4,
+      fountains: 5,
+      grandFoyers: 6,
+      bonusCards: 2,
+      royalAttendants: 3,
+      throneRoom: 4,
+      alcove: 99,
+      Food: 1
+    },
+    rooms: [
+      { name: 'Wine Room', category: 'food', points: 4, note: 'sleeping rooms above and below' },
+      { name: 'Mystery', category: 'alcove', points: 9, note: 'unknown' },
+      { name: '', category: 'living', points: -1, note: 12 }
+    ],
+    warnings: ['Throne Room glare', '', 4, 'Check the fountain']
+  };
+  const scan = BTC.sanitizeScan(raw);
+  assert.strictEqual(scan.confidence, 'high');
+  assert.deepStrictEqual(Object.keys(scan.categories), BTC.ALL_KEYS);
+  assert.strictEqual(scan.categories.food, 7);
+  assert.strictEqual(scan.categories.living, 0);
+  assert.strictEqual(scan.categories.utility, 4);
+  assert.strictEqual(scan.categories.outdoor, 99);
+  assert.strictEqual(scan.categories.throneRoom, 4);
+  assert.ok(!('alcove' in scan.categories));
+  assert.strictEqual(scan.rooms.length, 2);
+  assert.strictEqual(scan.rooms[0].category, 'food');
+  assert.strictEqual(scan.rooms[0].points, 4);
+  assert.strictEqual(scan.rooms[1].category, 'living');
+  assert.strictEqual(scan.rooms[1].points, 0);
+  assert.deepStrictEqual(scan.warnings, ['Throne Room glare', 'Check the fountain']);
+  assert.strictEqual(scan.total, BTC.ALL_KEYS.reduce((s, k) => s + scan.categories[k], 0));
+  const empty = BTC.sanitizeScan(null);
+  assert.strictEqual(empty.confidence, 'low');
+  BTC.ALL_KEYS.forEach((k) => assert.strictEqual(empty.categories[k], 0));
+});
+
+t('applyScan writes the active castle once and Undo restores the previous scores', () => {
+  let s = game();
+  s = must(BTC.setScore(s, 0, 'food', 2));
+  s = must(BTC.setScore(s, 1, 'living', 5));
+  const before = JSON.parse(JSON.stringify(s.castles[0].scores));
+  const scan = BTC.sanitizeScan({
+    confidence: 'medium',
+    categories: { food: 7, living: 8, utility: 4, outdoor: 3, activity: 2, corridor: 1, downstairs: 5, sleeping: 8, ballrooms: 3, towers: 4, fountains: 5, grandFoyers: 6, bonusCards: 2, royalAttendants: 3, throneRoom: 4 }
+  });
+  s = must(BTC.applyScan(s, 0, scan.categories));
+  assert.strictEqual(s.castles[0].scores.food, 7);
+  assert.strictEqual(s.castles[0].scores.living, 8);
+  assert.strictEqual(s.castles[0].scores.throneRoom, 4);
+  assert.strictEqual(s.castles[1].scores.living, 5);
+  assert.strictEqual(s.selectedCastle, 0);
+  assert.ok(BTC.canUndo(s));
+  const undone = must(BTC.undo(s));
+  assert.deepStrictEqual(undone.castles[0].scores, before);
+  assert.strictEqual(undone.castles[1].scores.living, 5);
+  assert.ok(!BTC.applyScan(s, 9, scan.categories).ok);
+});
+
+t('applyScan skips Secrets rows when those rows are off the pad', () => {
+  let s = game(['Rand', 'Audrey', 'Sam', 'Mia'], { includeSecrets: false });
+  s = must(BTC.applyScan(s, 0, { food: 4, activity: 9, ballrooms: 8, grandFoyers: 7, throneRoom: 2 }));
+  assert.strictEqual(s.castles[0].scores.food, 4);
+  assert.strictEqual(s.castles[0].scores.throneRoom, 2);
+  assert.strictEqual(s.castles[0].scores.activity, 0);
+  assert.strictEqual(s.castles[0].scores.ballrooms, 0);
+  assert.strictEqual(s.castles[0].scores.grandFoyers, 0);
+});
+
 t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   const css = read('v3/betweentwocastles.css');
   const ui = read('v3/betweentwocastles.js');
@@ -247,6 +329,22 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.ok(!/id="btc-undo"/.test(markup) && !/id="btc-save"/.test(markup), 'scoring uses the shared dock, not a second Undo / Save Game bar');
   assert.ok(!/btc-modes/.test(markup), 'Players standings stay visible, so the Castles / Players toggle is omitted');
   assert.match(ui, /tt-44-exempt/);
+  assert.match(markup, /id="btc-scan-btn"/);
+  assert.match(markup, /Scan Castle/);
+  assert.match(markup, /id="btc-scan-file"/);
+  assert.match(markup, /accept="image\/\*"/);
+  assert.match(markup, /capture="environment"/);
+  assert.match(markup, /id="btc-scan-sheet"/);
+  assert.match(markup, /Review Scan/);
+  assert.match(markup, /Apply to Scorepad/);
+  assert.match(ui, /scan-castle/);
+  assert.match(ui, /Authorization/);
+  assert.match(ui, /0\.82/);
+  assert.match(ui, /1280/);
+  assert.match(css, /btc-scan-btn/);
+  assert.match(css, /\.btc-scan-row \{[\s\S]*?height:\s*auto;[\s\S]*?min-height:\s*52px;[\s\S]*?padding:\s*8px 0;/);
+  assert.match(css, /\.btc-scan-row-note \{[\s\S]*?line-height:\s*1\.3;/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 27px; height: 27px; \}/);
   assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);

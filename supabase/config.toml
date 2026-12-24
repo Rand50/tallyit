@@ -21,3 +21,9 @@ verify_jwt = true
 #   supabase functions deploy sweep-game-photos --no-verify-jwt --project-ref lezfdnqqfejqyxqwlcfg
 [functions.sweep-game-photos]
 verify_jwt = false
+
+# Scan Castle pilot (Between Two Castles). Deploy after GEMINI_API_KEY is saved:
+#   supabase functions deploy scan-castle --project-ref lezfdnqqfejqyxqwlcfg
+# The function also verifies the caller itself via auth.getUser() on the Bearer token.
+[functions.scan-castle]
+verify_jwt = true
