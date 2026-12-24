@@ -118,7 +118,10 @@
       'between two cities': 'betweentwocities',
       wyrmspan: 'wyrmspan',
       viticulture: 'viticulture',
-      'viticulture essential edition': 'viticulture'
+      'viticulture essential edition': 'viticulture',
+      libertalia: 'libertalia',
+      'winds of galecrest': 'libertalia',
+      'libertalia winds of galecrest': 'libertalia'
     };
     return aliases[k] || k;
   }
@@ -504,6 +507,7 @@
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
       }
     ],
+    libertalia: [],
     wyrmspan: [
       {
         key: 'officialScorepad', label: 'Official scorepad', type: 'boolean',

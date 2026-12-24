@@ -207,6 +207,8 @@ body.theme-catan .app-header { display: none; }
 #wy-shell { display: none; }
 /* Viticulture Sunlit Tuscan Hills: only shown with body.theme-viticulture */
 #vt-shell { display: none; }
+/* Libertalia Golden-Hour Ocean: only shown with body.theme-libertalia */
+#lb-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -412,6 +414,11 @@ __WY_CSS__
 <!-- ===================== VITICULTURE (Sunlit Tuscan Hills; strictly scoped to body.theme-viticulture) ===================== -->
 <style id="viticulture-theme">
 __VT_CSS__
+</style>
+
+<!-- ===================== LIBERTALIA (Golden-Hour Ocean; strictly scoped to body.theme-libertalia) ===================== -->
+<style id="libertalia-theme">
+__LB_CSS__
 </style>
 
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
@@ -760,6 +767,8 @@ __B2C_MARKUP__
 __WY_MARKUP__
     <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
 __VT_MARKUP__
+    <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
+__LB_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1128,6 +1137,13 @@ __VT_LOGIC__
 </script>
 <script id="viticulture-ui">
 __VT_JS__
+</script>
+<!-- Libertalia scoring (window.LibertaliaLogic) + UI (window.LibertaliaUI) -->
+<script id="libertalia-logic">
+__LB_LOGIC__
+</script>
+<script id="libertalia-ui">
+__LB_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

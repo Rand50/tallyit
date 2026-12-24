@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v80-viticulture-2026-12-23'
+BUILD = 'v81-libertalia-2026-12-23'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -80,10 +80,10 @@ assert (V/'assets/7wonders/7wonders-papyrus-texture.jpg').stat().st_size > 20000
 assert 'assets/7wonders/7wonders-banner-panorama.jpg' in sw_markup
 assert 'assets/7wonders/7wonders-papyrus-texture.jpg' in sw_css
 soc_css = re.sub(r'/\*.*?\*/', '', (V/'social.css').read_text(), flags=re.S)
-if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia|azul|yahtzee|liars-dice|betweentwocities|betweentwocastles|wyrmspan|viticulture)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
+if re.search(r'theme-(catan|flip7|carcassonne|nertz|rummikub|seven-wonders|hearts|ohhell|qwirkle|spoons|backgammon|tickettoride|terraformingmars|euchre|wingspan|harmonies|cascadia|azul|yahtzee|liars-dice|betweentwocities|betweentwocastles|wyrmspan|viticulture|libertalia)', soc_css): raise SystemExit('social.css must stay neutral (no theme selectors)')
 
 # ---- v14 Home & shell redesign: shared-element rules only apply on neutral (un-themed) screens ----
-NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)'
+NOT_THEMED = 'body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)'
 SHARED = ('.view', '.card', '.btn', '.bottom-nav', 'body')
 def scope_shared(css):
     out, depth, pos = [], 0, 0
@@ -123,8 +123,8 @@ auth_script = auth_script.replace(guard_old, """  if (!window.supabase || typeof
     return;
   }
   const sb = window.supabase.createClient(""", 1)
-auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture');\n", 1)
-assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture')" in auth_script
+auth_script = auth_script.replace("  function showSignedOutUI() {\n", "  function showSignedOutUI() {\n    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia');\n", 1)
+assert "classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia')" in auth_script
 # ---- v15 reusable 3D dice roller + roll tracker ----
 dice_css = re.sub(r'/\*.*?\*/', '', (V/'dice.css').read_text(), flags=re.S)
 if re.search(r'body\.theme-(flip7|carcassonne|nertz|rummikub)', dice_css): raise SystemExit('dice.css may only theme default + Catan')
@@ -830,6 +830,52 @@ assert (V/'assets/betweentwocastles/b2castles-header-a.jpg').is_file()
 assert (V/'assets/betweentwocastles/b2castles-header-a.webp').is_file()
 assert (V/'assets/games/betweentwocastles.jpg').is_file()
 assert 'b2castles-header-a' in btc_css
+# ---- Libertalia (Golden-Hour Ocean): libertalia.css + markup + logic + UI ----
+lb_css = re.sub(r'/\*.*?\*/', '', (V/'libertalia.css').read_text(), flags=re.S)
+def _lb_scope(css):
+    depth = 0
+    for m in re.finditer(r'([^{}]*)([{}])', css):
+        sel, br = m.group(1).strip(), m.group(2)
+        if br == '{':
+            if depth == 0 and sel.startswith('@media'):
+                if sel not in ('@media (max-width: 699px)', '@media (min-width: 700px)', '@media (min-width: 1024px)', '@media (prefers-reduced-motion: reduce)'):
+                    raise SystemExit('libertalia.css: unexpected @media ' + sel)
+            elif depth == 0 and not sel.startswith('@keyframes'):
+                for part in sel.split(','):
+                    if not part.strip().startswith('body.theme-libertalia'): raise SystemExit('unscoped: ' + part)
+            elif depth == 1 and sel and not sel.startswith('@'):
+                for part in sel.split(','):
+                    if part.strip() and not part.strip().startswith('body.theme-libertalia'): raise SystemExit('unscoped: ' + part)
+            depth += 1
+        else:
+            depth -= 1
+_lb_scope(lb_css)
+assert not _emoji.search(lb_css), 'emoji in libertalia.css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', lb_css): raise SystemExit('libertalia.css: no blur, no fixed background-attachment')
+if '--tt-sat-c' in lb_css: raise SystemExit('libertalia.css: use --tt-sat, never --tt-sat-c')
+lb_markup = re.sub(r'<!--.*?-->\s*', '', (V/'libertalia_markup.html').read_text(), flags=re.S).strip()
+assert lb_markup.startswith('<div id="lb-shell"') and lb_markup.count('id="lb-shell"') == 1
+lb_logic = (V/'libertalia_logic.js').read_text(); assert 'global.LibertaliaLogic' in lb_logic
+lb_js = (V/'libertalia.js').read_text(); assert 'global.LibertaliaUI' in lb_js
+for _n, _t in [('markup', lb_markup), ('js', lb_js), ('logic', lb_logic)]:
+    assert not _emoji.search(_t), 'emoji in libertalia ' + _n
+(D/'assets/libertalia').mkdir(parents=True, exist_ok=True)
+for _p in sorted((V/'assets/libertalia').glob('*')):
+    if _p.suffix.lower() in ('.webp', '.png', '.jpg', '.jpeg'):
+        (D/'assets/libertalia'/_p.name).write_bytes(_p.read_bytes())
+(D/'assets/games').mkdir(parents=True, exist_ok=True)
+for _name in ('libertalia.jpg', 'libertalia.webp'):
+    src = V/'assets/games'/_name
+    if src.is_file():
+        (D/'assets/games'/_name).write_bytes(src.read_bytes())
+assert (V/'assets/libertalia/libertalia-box-art.jpg').is_file() and (V/'assets/libertalia/libertalia-box-art.jpg').stat().st_size > 20000, 'missing libertalia box art'
+assert (V/'assets/libertalia/libertalia-header-a.jpg').is_file()
+assert (V/'assets/libertalia/libertalia-header-a.webp').is_file()
+assert (V/'assets/libertalia/libertalia-parchment.jpg').is_file()
+assert (V/'assets/games/libertalia.jpg').is_file()
+assert 'libertalia-header-a' in lb_css
+assert 'libertalia-parchment' in lb_css
+assert 'libertalia-box-art' not in lb_css and 'assets/games/libertalia' not in lb_css
 # ---- Wyrmspan (Sunlit Crystal Grotto): wyrmspan.css + markup + logic + UI ----
 wy_css = re.sub(r'/\*.*?\*/', '', (V/'wyrmspan.css').read_text(), flags=re.S)
 def _wy_scope(css):
@@ -941,6 +987,7 @@ html = html.replace('__B2C_CSS__', b2c_css).replace('__B2C_MARKUP__', b2c_markup
 html = html.replace('__BTC_CSS__', btc_css).replace('__BTC_MARKUP__', btc_markup).replace('__BTC_LOGIC__', btc_logic).replace('__BTC_JS__', btc_js)
 html = html.replace('__WY_CSS__', wy_css).replace('__WY_MARKUP__', wy_markup).replace('__WY_LOGIC__', wy_logic).replace('__WY_JS__', wy_js)
 html = html.replace('__VT_CSS__', vt_css).replace('__VT_MARKUP__', vt_markup).replace('__VT_LOGIC__', vt_logic).replace('__VT_JS__', vt_js)
+html = html.replace('__LB_CSS__', lb_css).replace('__LB_MARKUP__', lb_markup).replace('__LB_LOGIC__', lb_logic).replace('__LB_JS__', lb_js)
 html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).replace('__FLIP7_CSS__', flip7_css).replace('__CARC_CSS__', carc_css) \
            .replace('__NERTZ_CSS__', nertz_css).replace('__NERTZ_MARKUP__', nertz_markup).replace('__NERTZ_LOGIC__', nertz_logic) \
            .replace('__RK_CSS__', rk_css).replace('__RK_MARKUP__', rk_markup).replace('__RK_LOGIC__', rk_logic) \

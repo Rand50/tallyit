@@ -83,6 +83,10 @@
     'wyrmspan': 'wyrmspan',
     'viticulture': 'viticulture',
     'viticulture essential edition': 'viticulture',
+    'libertalia': 'libertalia',
+    'winds of galecrest': 'libertalia',
+    'libertalia winds of galecrest': 'libertalia',
+    'libertalia: winds of galecrest': 'libertalia',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -1005,6 +1009,22 @@
         aliases: ['Essential Edition', 'Essential', 'Viticulture'],
         differences: ['1-6 players.', 'Default goal is 20 VP.', 'Optional Tuscany goal is 25 VP.', 'Highest VP wins; ties break on Lira, then Cellar, then Grapes.'],
         scoringOverrides: { targetScore: 20, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { tuscany: false }, notes: 'Highest VP wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9n. LIBERTALIA
+    // -----------------------------------------------------------------------
+    libertalia: [
+      {
+        key: 'winds',
+        versionLabel: 'Winds of Galecrest',
+        name: 'Winds of Galecrest',
+        tagline: 'Three voyages. Highest doubloon total wins.',
+        isDefault: true,
+        aliases: ['Winds of Galecrest', 'Libertalia', 'Libertalia: Winds of Galecrest'],
+        differences: ['1-6 players.', 'Score Voyage 1, Voyage 2, and Voyage 3.', 'Highest total wins; Reputation breaks a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: {}, notes: 'Highest Reputation wins ties.' }
       }
     ],
 

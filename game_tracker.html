@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v80-viticulture-2026-12-23">
+<meta name="score-tracker-build" content="v81-libertalia-2026-12-23">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -207,6 +207,8 @@ body.theme-catan .app-header { display: none; }
 #wy-shell { display: none; }
 /* Viticulture Sunlit Tuscan Hills: only shown with body.theme-viticulture */
 #vt-shell { display: none; }
+/* Libertalia Golden-Hour Ocean: only shown with body.theme-libertalia */
+#lb-shell { display: none; }
 /* v24.2: Friends shows on every game screen too (Play / Tracker / Friends / History) */
 #soc-create-group-modal { z-index: 80; }
 
@@ -295,7 +297,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -399,11 +401,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -411,7 +413,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -422,13 +424,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -688,7 +690,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -702,7 +704,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -719,7 +721,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -727,16 +729,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -16518,6 +16520,490 @@ body.theme-viticulture #vt-shell input:focus-visible {
 
 </style>
 
+<!-- ===================== LIBERTALIA (Golden-Hour Ocean; strictly scoped to body.theme-libertalia) ===================== -->
+<style id="libertalia-theme">
+
+body.theme-libertalia {
+  --lb-parchment: #e8d3a4;
+  --lb-page: #dcc48a;
+  --lb-card: #f3e4bf;
+  --lb-ink: #3a2a16;
+  --lb-muted: #6b5330;
+  --lb-brass: #c4922a;
+  --lb-brass-deep: #8a6414;
+  --lb-ivory: #fbf6ea;
+  --lb-line: rgba(58, 42, 22, 0.28);
+  --lb-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: var(--lb-page);
+  background-image: url("assets/libertalia/libertalia-parchment.jpg");
+  background-repeat: repeat;
+  background-size: 420px auto;
+  color: var(--lb-ink);
+  font-family: var(--lb-sans);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+body.theme-libertalia.theme-libertalia.v262-ctl-body.v262-ctl-body {
+  padding-bottom: 0 !important;
+}
+body.theme-libertalia #generic-board,
+body.theme-libertalia #catan-board,
+body.theme-libertalia #flip7-board,
+body.theme-libertalia #carc-board,
+body.theme-libertalia #nz-shell,
+body.theme-libertalia #rk-shell,
+body.theme-libertalia #sw-shell,
+body.theme-libertalia #ht-shell,
+body.theme-libertalia #oh-shell,
+body.theme-libertalia #qw-shell,
+body.theme-libertalia #sp-shell,
+body.theme-libertalia #bg-shell,
+body.theme-libertalia #ae-board,
+body.theme-libertalia #ae-shell,
+body.theme-libertalia #ttr-shell,
+body.theme-libertalia #tm-shell,
+body.theme-libertalia #eu-shell,
+body.theme-libertalia #ws-shell,
+body.theme-libertalia #hm-shell,
+body.theme-libertalia #ca-shell,
+body.theme-libertalia #az-shell,
+body.theme-libertalia #yz-shell,
+body.theme-libertalia #ld-shell,
+body.theme-libertalia #b2c-shell,
+body.theme-libertalia #btc-shell,
+body.theme-libertalia #dice-open-btn { display: none !important; }
+body.theme-libertalia #lb-shell { display: flex; }
+body.theme-libertalia .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-libertalia .app-header .app-brand { display: none; }
+body.theme-libertalia .app-header .app-header-actions {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-libertalia .app-header .v20-fs-btn,
+body.theme-libertalia .app-header .v20-hmenu-btn,
+body.theme-libertalia .app-header .v20-inbox-btn,
+body.theme-libertalia .app-header button,
+body.theme-libertalia #btn-activity {
+  background: #fbf6ea;
+  border: 1px solid rgba(58, 42, 22, 0.22);
+  color: #3a2a16;
+}
+body.theme-libertalia .app-header .v20-fs-btn svg,
+body.theme-libertalia .app-header .v20-hmenu-btn svg,
+body.theme-libertalia .app-header button svg,
+body.theme-libertalia #btn-activity svg {
+  color: #3a2a16;
+  stroke: #3a2a16;
+}
+body.theme-libertalia #view-active {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+body.theme-libertalia.theme-libertalia #view-active.view.active {
+  max-height: var(--tt-gt-view-max, none) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+body.theme-libertalia #lb-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0 0 calc(20px + var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px));
+  box-sizing: border-box;
+  overflow: visible;
+  background-color: transparent;
+  background-image: url("assets/libertalia/libertalia-parchment.jpg");
+  background-repeat: repeat;
+  background-size: 420px auto;
+}
+body.theme-libertalia #lb-shell > * { flex: 0 0 auto; }
+body.theme-libertalia #lb-shell *,
+body.theme-libertalia #lb-shell *::before,
+body.theme-libertalia #lb-shell *::after { box-sizing: border-box; }
+
+body.theme-libertalia .lb-hero {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: calc(156px + var(--tt-sat, 0px));
+  padding: calc(10px + var(--tt-sat, 0px)) 16px 18px;
+  overflow: hidden;
+  background: #c9842a;
+}
+body.theme-libertalia .lb-panorama {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background-image:
+    linear-gradient(180deg, rgba(42, 24, 8, 0.28) 0%, rgba(42, 24, 8, 0.04) 46%, rgba(220, 196, 138, 0.18) 82%, #dcc48a 100%),
+    url("assets/libertalia/libertalia-header-a.webp"),
+    url("assets/libertalia/libertalia-header-a.jpg");
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 100%, cover, cover;
+  background-position: center, 62% 58%, 62% 58%;
+  pointer-events: none;
+}
+body.theme-libertalia .lb-brand {
+  position: relative;
+  z-index: 1;
+  margin: 8px 0 0;
+  text-align: left;
+  font-family: var(--lb-serif);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(28, 16, 6, 0.82), 0 6px 16px rgba(28, 16, 6, 0.46);
+}
+body.theme-libertalia .lb-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 4px 0 0;
+  font-family: var(--lb-serif);
+  font-size: 16px;
+  font-weight: 600;
+  color: #fff6e4;
+  text-shadow: 0 1px 2px rgba(28, 16, 6, 0.78);
+}
+
+body.theme-libertalia .lb-body {
+  position: relative;
+  z-index: 1;
+  width: min(560px, calc(100% - 20px));
+  margin: -8px auto 0;
+  padding: 8px 0 4px;
+}
+body.theme-libertalia .lb-chart {
+  position: absolute;
+  right: -8px;
+  bottom: 72px;
+  width: 148px;
+  height: 148px;
+  color: rgba(90, 64, 28, 0.16);
+  pointer-events: none;
+  z-index: 0;
+}
+body.theme-libertalia .lb-rose { width: 100%; height: 100%; }
+body.theme-libertalia .lb-ledger-wrap,
+body.theme-libertalia .lb-entry-lab,
+body.theme-libertalia .lb-entry,
+body.theme-libertalia .lb-tie,
+body.theme-libertalia .lb-tie-cue { position: relative; z-index: 1; }
+
+body.theme-libertalia .lb-ledger-wrap {
+  overflow: visible;
+  border: 1px solid rgba(90, 64, 28, 0.38);
+  border-radius: 12px;
+  background: rgba(243, 228, 191, 0.92);
+}
+body.theme-libertalia .lb-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+body.theme-libertalia .lb-ledger th,
+body.theme-libertalia .lb-ledger td {
+  border-right: 1px solid var(--lb-line);
+  border-bottom: 1px solid var(--lb-line);
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+body.theme-libertalia .lb-ledger th:last-child,
+body.theme-libertalia .lb-ledger td:last-child { border-right: 0; }
+body.theme-libertalia .lb-ledger thead th {
+  height: 44px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lb-muted);
+  background: rgba(232, 211, 164, 0.78);
+}
+body.theme-libertalia .lb-col {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--lb-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+body.theme-libertalia .lb-col.is-pick {
+  background: #c4922a;
+  color: #2a1c0c;
+}
+body.theme-libertalia .lb-ledger tbody tr:last-child th,
+body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
+body.theme-libertalia .lb-name { width: 26%; text-align: left; }
+body.theme-libertalia .lb-name-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: var(--lb-ink);
+  font-family: var(--lb-serif);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-libertalia .lb-cell {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: var(--lb-ink);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-libertalia .lb-cell.is-pick {
+  background: rgba(196, 146, 42, 0.18);
+}
+body.theme-libertalia .lb-total-cell { width: 18%; }
+body.theme-libertalia .lb-doubloon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #f0d27a 0%, #d4a43a 46%, #a87418 100%);
+  border: 1px solid #8a6414;
+  color: #3a2a16;
+  font-family: var(--lb-serif);
+  font-size: 16px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 236, 176, 0.55),
+    inset 0 0 0 4px rgba(138, 100, 20, 0.35),
+    inset 0 1px 0 rgba(255, 246, 214, 0.7);
+}
+
+body.theme-libertalia .lb-entry-lab {
+  margin: 12px 0 8px;
+  text-align: center;
+  font-family: var(--lb-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lb-ink);
+}
+body.theme-libertalia .lb-entry {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+body.theme-libertalia .lb-step {
+  min-height: 48px;
+  border: 1px solid rgba(90, 64, 28, 0.3);
+  border-radius: 12px;
+  background: #f6e7c4;
+  color: var(--lb-ink);
+  font-size: 20px;
+  font-weight: 700;
+}
+body.theme-libertalia .lb-step:disabled { opacity: 0.4; }
+body.theme-libertalia .lb-direct {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+body.theme-libertalia .lb-direct-lab {
+  flex: 0 0 auto;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lb-muted);
+}
+body.theme-libertalia .lb-direct input,
+body.theme-libertalia .lb-tie-input {
+  flex: 1 1 auto;
+  min-height: 44px;
+  width: 100%;
+  padding: 0 10px;
+  border: 1px solid rgba(90, 64, 28, 0.3);
+  border-radius: 12px;
+  background: #f3e4bf;
+  color: var(--lb-ink);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+body.theme-libertalia .lb-tie { margin-top: 8px; }
+body.theme-libertalia .lb-tie[hidden] { display: none; }
+body.theme-libertalia .lb-tie-cue {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--lb-muted);
+}
+body.theme-libertalia .lb-tie-rose { width: 16px; height: 16px; }
+body.theme-libertalia .lb-tie-rule {
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: rgba(90, 64, 28, 0.35);
+}
+body.theme-libertalia .lb-tie-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.theme-libertalia .lb-tie-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px;
+  gap: 8px;
+  align-items: center;
+}
+body.theme-libertalia .lb-tie-name {
+  font-size: 15px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.theme-libertalia .lb-msg {
+  margin: 8px 16px 0;
+  color: #8f241c;
+  font-size: 14px;
+}
+body.theme-libertalia .lb-msg[hidden] { display: none; }
+
+body.theme-libertalia #v262-ctl {
+  --v262-surf: #f6e7c4;
+  --v262-fg: #3a2a16;
+  --v262-frame: #d4bc86;
+  --v262-acc: #c4922a;
+  --v262-acc-ink: #2a1c0c;
+  --v262-acc-frame: #8a6414;
+  --v262-danger: #8f241c;
+}
+body.theme-libertalia .bottom-nav {
+  --tt-nav-bg: transparent;
+  --tt-nav-fg: #3a2a16;
+  --tt-nav-line: rgba(58, 42, 22, 0.18);
+  --tt-nav-dot: #c4922a;
+  --tt-nav-font: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  background-color: transparent;
+  background-image: url("assets/libertalia/libertalia-parchment.jpg");
+  background-repeat: repeat;
+  background-size: 420px auto;
+}
+body.theme-libertalia .tt-dlg-card { --tt-dlg-acc: #c4922a; --tt-dlg-acc-ink: #2a1c0c; }
+body.theme-libertalia {
+  --ls-surf: #f6e7c4;
+  --ls-ink: #3a2a16;
+  --ls-muted: #6b5330;
+  --ls-line: rgba(58, 42, 22, 0.2);
+  --ls-field: #efe0b8;
+  --ls-acc: #c4922a;
+  --ls-acc-ink: #2a1c0c;
+  --ls-head-font: Georgia, "Times New Roman", serif;
+}
+body.theme-libertalia #lb-shell button:focus-visible,
+body.theme-libertalia #lb-shell input:focus-visible {
+  outline: 2px solid var(--lb-brass-deep);
+  outline-offset: 2px;
+}
+body.theme-libertalia #gf-hist-players { display: none; }
+
+@media (max-width: 699px) {
+  body.theme-libertalia .lb-hero { min-height: calc(168px + var(--tt-sat, 0px)); }
+  body.theme-libertalia .lb-brand { margin-top: 36px; font-size: 30px; }
+  body.theme-libertalia .lb-game-name { margin-top: 2px; font-size: 15px; }
+  body.theme-libertalia .lb-panorama { background-position: center, 68% 72%, 68% 72%; }
+  body.theme-libertalia .lb-cell { font-size: 16px; }
+  body.theme-libertalia .lb-doubloon { width: 36px; height: 36px; font-size: 15px; }
+}
+
+@media (min-width: 700px) {
+  body.theme-libertalia .lb-hero {
+    min-height: calc(210px + var(--tt-sat, 0px));
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+  body.theme-libertalia .lb-brand { font-size: 42px; margin-top: 52px; }
+  body.theme-libertalia .lb-game-name { font-size: 18px; }
+  body.theme-libertalia .lb-panorama { background-position: center, 64% 62%, 64% 62%; }
+  body.theme-libertalia .lb-body {
+    width: min(1120px, calc(100% - 48px));
+    margin-top: 8px;
+    padding-top: 16px;
+    padding-bottom: 12px;
+  }
+  body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
+  body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-col { min-height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-name-btn { font-size: 22px; min-height: 64px; padding: 0 14px; }
+  body.theme-libertalia .lb-cell { min-height: 64px; font-size: 24px; }
+  body.theme-libertalia .lb-doubloon { width: 52px; height: 52px; font-size: 20px; }
+  body.theme-libertalia .lb-entry-lab { margin: 18px 0 12px; font-size: 18px; }
+  body.theme-libertalia .lb-step { min-height: 56px; font-size: 22px; }
+  body.theme-libertalia .lb-entry {
+    grid-template-columns: repeat(3, minmax(0, 180px)) minmax(200px, 1fr);
+    justify-content: center;
+    max-width: 860px;
+    margin: 0 auto;
+    gap: 12px;
+  }
+  body.theme-libertalia .lb-direct { grid-column: auto; }
+}
+
+@media (min-width: 1024px) {
+  body.theme-libertalia .lb-hero {
+    min-height: calc(248px + var(--tt-sat, 0px));
+  }
+  body.theme-libertalia .lb-brand { margin-top: 56px; font-size: 46px; }
+  body.theme-libertalia .lb-panorama { background-position: center, 62% 68%, 62% 68%; }
+  body.theme-libertalia .lb-body { padding-top: 20px; }
+  body.theme-libertalia .lb-name-btn { min-height: 68px; }
+  body.theme-libertalia .lb-cell { min-height: 68px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.theme-libertalia .lb-step { transition: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -20643,6 +21129,35 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
 
+
+#setup-screen.setup-theme-libertalia {
+  --st-bg: #e8d3a4;
+  --st-bg-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
+  min-height: calc(100dvh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #f3e4bf;
+  background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%);
+  --st-card: #f6e7c4;
+  --st-card-border: rgba(58, 42, 22, 0.2);
+  --st-surface: #efe0b8;
+  --st-surface-border: rgba(58, 42, 22, 0.16);
+  --st-text: #3a2a16;
+  --st-muted: #6b5330;
+  --st-accent: #8a6414;
+  --st-accent-soft: rgba(196, 146, 42, 0.16);
+  --st-accent-border: rgba(138, 100, 20, 0.4);
+  --st-cta-bg: #c4922a;
+  --st-cta-text: #2a1c0c;
+  --st-cta-shadow: 0 4px 0 #8a6414;
+  --st-sticky-bg: #f3e4bf;
+  --st-input-bg: #fffaf0;
+  --st-input-text: #3a2a16;
+  --st-input-placeholder: #6b5330;
+  --st-chip-bg: #fffaf0;
+  --st-chip-text: #3a2a16;
+  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -21606,6 +22121,17 @@ body.theme-viticulture .v26-hist-foot .v26-hist-btn-ghost { color: #FFF8EA; bord
 body.theme-viticulture .v26-hist-del { background: transparent; color: #8a3030; width: auto; }
 body.theme-viticulture .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(90, 48, 28, 0.22); }
 body.theme-viticulture .v26-hist-body .v26-hist-owner { border-top-color: rgba(90, 48, 28, 0.22); }
+body.theme-libertalia .v26-hist-sheet {
+  --v26-bg: #e8d3a4; --v26-bg2: #dcc48a; --v26-surface: #f6e7c4; --v26-surface2: #f3e4bf; --v26-text: #3a2a16; --v26-muted: #6b5330;
+  --v26-border: rgba(58, 42, 22, 0.2); --v26-accent: #8a6414; --v26-accent-ink: #fffaf0; --v26-win: #8a6414; --v26-win-soft: rgba(196, 146, 42, 0.16);
+  --v26-neg: #8f241c; --v26-bar: #3a2a16; --v26-input: #fffaf0; --v26-danger: #8f241c;
+}
+body.theme-libertalia .v26-hist-bar, body.theme-libertalia .v26-hist-foot { color: #fffaf0; }
+body.theme-libertalia .v26-hist-bar .v26-hist-iconbtn { background: rgba(255, 250, 240, 0.12); border-color: rgba(255, 250, 240, 0.28); color: #fffaf0; }
+body.theme-libertalia .v26-hist-foot .v26-hist-btn-ghost { color: #fffaf0; border-color: rgba(255, 250, 240, 0.35); }
+body.theme-libertalia .v26-hist-del { background: transparent; color: #8f241c; width: auto; }
+body.theme-libertalia .v26-hist-body .v26-hist-foot { background: transparent; border-top-color: rgba(58, 42, 22, 0.18); }
+body.theme-libertalia .v26-hist-body .v26-hist-owner { border-top-color: rgba(58, 42, 22, 0.18); }
 
 </style>
 <style id="v25-transitions-css">
@@ -21654,6 +22180,7 @@ body.theme-yahtzee { --v25-bg: #fff6e8; }
 body.theme-liars-dice { --v25-bg: #efe4d0; }
 body.theme-betweentwocities { --v25-bg: #efe4cc; }
 body.theme-wyrmspan { --v25-bg: #F2ECE0; }
+body.theme-libertalia { --v25-bg: #dcc48a; }
 
 </style>
 <style id="v25-request-kb-css">
@@ -22105,6 +22632,7 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -22131,6 +22659,7 @@ body.theme-betweentwocastles .v26-hist-sheet { --v27-del: #f0c9a0; --v27-dice: #
 body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a5840; --v27-link: #2f5a38; }
 body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; --v27-link: #C88A2E; }
 body.theme-viticulture .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a4a30; --v27-link: #7a1f2b; }
+body.theme-libertalia .v26-hist-sheet { --v27-del: #8f241c; --v27-dice: #6b5330; --v27-link: #8a6414; }
 
 </style>
 <style id="v27-catan-board-css">
@@ -22494,6 +23023,25 @@ body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-
   object-position: center top;
   background: #efe4cc;
 }
+#setup-screen.setup-theme-libertalia { --st-sticky-bg: #f3e4bf; }
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) {
+  background-color: #f3e4bf !important;
+  background-image: linear-gradient(180deg, #e0a84a 0%, #e8d3a4 28%, #f3e4bf 52%, #f3e4bf 100%) !important;
+  --st-sticky-bg: #f3e4bf;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) #view-new {
+  background: transparent !important;
+}
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header h1,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .app-brand,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .app-brand-mark {
+  color: #3a2a16 !important;
+}
+#game-grid .game-card[data-game="libertalia"] .game-art {
+  object-fit: cover;
+  object-position: center;
+  background: #3aa0c8;
+}
 body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) {
   background-color: #fff6e8 !important;
   background-image: linear-gradient(180deg, #ffe08a 0%, #fff1d6 28%, #fff6e8 52%, #fff6e8 100%) !important;
@@ -22635,6 +23183,7 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="betweentwocities"] .game-art { object-fit: cover; object-position: center top; background: #efe4cc; }
   #game-grid .game-card[data-game="wyrmspan"] .game-art { object-fit: cover; object-position: center top; background: #d7e6ef; }
   #game-grid .game-card[data-game="viticulture"] .game-art { object-fit: cover; object-position: center; background: #3f778f; }
+  #game-grid .game-card[data-game="libertalia"] .game-art { object-fit: cover; object-position: center; background: #3aa0c8; }
 }
 /* Favorite heart sits top-left at the same offset as the top-right chevron */
 #game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
@@ -24634,7 +25183,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 </style>
 </head>
 <body>
-<!-- Build: v80-viticulture-2026-12-23 -->
+<!-- Build: v81-libertalia-2026-12-23 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -24758,7 +25307,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v80-viticulture-2026-12-23</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v81-libertalia-2026-12-23</div>
         </div>
       </div>
     </div>
@@ -27025,6 +27574,58 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   </div>
   <p class="vt-msg" id="vt-msg" hidden></p>
 </div>
+    <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
+<div id="lb-shell" class="lb-shell" aria-label="Libertalia score tracker">
+  <header class="lb-hero">
+    <div class="lb-panorama" aria-hidden="true"></div>
+    <h1 class="lb-brand">TallyIt</h1>
+    <p class="lb-game-name">Libertalia</p>
+  </header>
+  <div class="lb-body">
+    <div class="lb-chart" aria-hidden="true">
+      <svg class="lb-rose" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="60" r="46"/>
+        <circle cx="60" cy="60" r="18"/>
+        <path d="M60 8v104M8 60h104M22 22l76 76M98 22L22 98"/>
+        <path d="M60 14l6 28-6-6-6 6z"/>
+      </svg>
+    </div>
+    <div class="lb-ledger-wrap">
+      <table class="lb-ledger" id="lb-ledger">
+        <thead>
+          <tr>
+            <th scope="col">Player</th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="0" role="tab">Voyage 1</button></th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="1" role="tab">Voyage 2</button></th>
+            <th scope="col"><button type="button" class="lb-col" data-voyage="2" role="tab">Voyage 3</button></th>
+            <th scope="col">Total</th>
+          </tr>
+        </thead>
+        <tbody id="lb-ledger-body"></tbody>
+      </table>
+    </div>
+    <p class="lb-entry-lab" id="lb-entry-lab">Voyage 1 doubloons</p>
+    <div class="lb-entry" id="lb-entry">
+      <button type="button" class="lb-step" id="lb-minus" aria-label="Subtract 1">-1</button>
+      <button type="button" class="lb-step" id="lb-plus" aria-label="Add 1">+1</button>
+      <button type="button" class="lb-step" id="lb-plus5" aria-label="Add 5">+5</button>
+      <label class="lb-direct">
+        <span class="lb-direct-lab" id="lb-direct-lab">Doubloons</span>
+        <input id="lb-direct" type="number" inputmode="numeric" min="0" max="99" step="1" aria-label="Direct doubloon entry">
+      </label>
+    </div>
+    <p class="lb-tie-cue" id="lb-tie-cue">
+      <span class="lb-tie-rule" aria-hidden="true"></span>
+      Tiebreaker: Reputation
+      <svg class="lb-tie-rose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M7 7l10 10M17 7L7 17"/></svg>
+      <span class="lb-tie-rule" aria-hidden="true"></span>
+    </p>
+    <div class="lb-tie" id="lb-tie" hidden>
+      <div class="lb-tie-rows" id="lb-tie-rows"></div>
+    </div>
+  </div>
+  <p class="lb-msg" id="lb-msg" hidden></p>
+</div>
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -28474,6 +29075,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     betweentwocities: { id: 'betweentwocities', name: 'Between Two Cities', low: false },
     wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
     viticulture: { id: 'viticulture', name: 'Viticulture', low: false },
+    libertalia:  { id: 'libertalia',  name: 'Libertalia',  low: false },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -45997,6 +46599,570 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Libertalia scoring (window.LibertaliaLogic) + UI (window.LibertaliaUI) -->
+<script id="libertalia-logic">
+/* ==========================================================================
+   TallyIt — Libertalia: Winds of Galecrest
+   (window.LibertaliaLogic + module.exports)
+   Pure functions: every mutator returns { ok, state, error } and leaves the
+   input untouched. Three voyage doubloon totals; highest total wins.
+   Tied totals break on highest Reputation.
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'libertalia';
+  const MIN_PLAYERS = 1;
+  const MAX_PLAYERS = 6;
+  const DEFAULT_PLAYERS = 4;
+  const VOYAGE_COUNT = 3;
+  const MAX_SCORE = 99;
+  const MAX_REPUTATION = 99;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function nameOf(p) { return typeof p === 'string' ? p : (p && (p.name || p.display_name)) || ''; }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : NaN; }
+  function clampScore(v) {
+    const n = int(v);
+    if (!Number.isFinite(n)) return 0;
+    return Math.max(0, Math.min(MAX_SCORE, n));
+  }
+  function clampRep(v) {
+    if (v == null || v === '') return null;
+    const n = int(v);
+    if (!Number.isFinite(n)) return null;
+    return Math.max(0, Math.min(MAX_REPUTATION, n));
+  }
+
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function emptyVoyages() { return [0, 0, 0]; }
+
+  function playerTotal(player) {
+    const v = player && Array.isArray(player.voyages) ? player.voyages : emptyVoyages();
+    return clampScore(v[0]) + clampScore(v[1]) + clampScore(v[2]);
+  }
+
+  function bestTotal(state) {
+    if (!state || !Array.isArray(state.players) || !state.players.length) return 0;
+    return state.players.reduce((m, p) => Math.max(m, playerTotal(p)), 0);
+  }
+
+  function tiedLeaders(state) {
+    const best = bestTotal(state);
+    return (state.players || []).map((p, i) => ({ p: p, i: i, total: playerTotal(p) }))
+      .filter((r) => r.total === best);
+  }
+
+  function isTied(state) {
+    return bestTotal(state) > 0 && tiedLeaders(state).length > 1;
+  }
+
+  function reputationValue(player) {
+    const n = clampRep(player && player.reputation);
+    return n == null ? null : n;
+  }
+
+  function comparePlayers(a, b) {
+    if (b.score !== a.score) return b.score - a.score;
+    const ar = a.reputation;
+    const br = b.reputation;
+    if (ar != null || br != null) {
+      const av = ar == null ? -1 : ar;
+      const bv = br == null ? -1 : br;
+      if (bv !== av) return bv - av;
+    }
+    return a.index - b.index;
+  }
+
+  function standings(state) {
+    if (!state || !Array.isArray(state.players)) return [];
+    const rows = state.players.map((p, i) => ({
+      index: i,
+      name: p.name,
+      voyages: (p.voyages || emptyVoyages()).map(clampScore),
+      score: playerTotal(p),
+      reputation: reputationValue(p),
+      userId: p.userId || null
+    }));
+    rows.sort(comparePlayers);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0) {
+        const prev = rows[k - 1];
+        const sameScore = r.score === prev.score;
+        const prevRep = prev.reputation == null ? -1 : prev.reputation;
+        const curRep = r.reputation == null ? -1 : r.reputation;
+        const usedRep = prev.reputation != null || r.reputation != null;
+        if (!sameScore || (sameScore && usedRep && prevRep !== curRep)) place = k + 1;
+      }
+      r.place = place;
+      r.isWinner = r.place === 1;
+    });
+    return rows;
+  }
+
+  function refreshScores(state) {
+    state.players.forEach((p) => {
+      p.voyages = (p.voyages || emptyVoyages()).map(clampScore);
+      p.score = playerTotal(p);
+      p.reputation = reputationValue(p);
+    });
+    const ranked = standings(state);
+    const names = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    state.winner = names.join(', ');
+    state.winnerNames = names;
+    state.tied = isTied(state);
+    state.tiebreaker = state.tied ? 'Reputation' : null;
+    return state;
+  }
+
+  function createGame(players, opts) {
+    opts = opts || {};
+    const src = Array.isArray(players) ? players : [];
+    if (src.length < MIN_PLAYERS || src.length > MAX_PLAYERS) {
+      return fail(null, 'Libertalia needs 1 to 6 players');
+    }
+    const names = src.map((p, i) => String(nameOf(p) || '').trim() || ('Player ' + (i + 1)));
+    if (new Set(names.map((n) => n.toLowerCase())).size !== names.length) return fail(null, 'Duplicate player name');
+    const builtPlayers = src.map((p, i) => {
+      const row = { name: names[i], voyages: emptyVoyages(), score: 0, reputation: null };
+      if (p && typeof p === 'object') {
+        if (p.userId) row.userId = p.userId;
+        if (p.isSelf) row.isSelf = true;
+      }
+      return row;
+    });
+    const state = {
+      id: opts.id || null,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: opts.version || 'Winds of Galecrest',
+      startTime: opts.startTime || new Date().toISOString(),
+      endTime: null,
+      target: null,
+      lowWins: false,
+      winner: null,
+      winnerNames: [],
+      tied: false,
+      tiebreaker: null,
+      selectedPlayer: 0,
+      selectedVoyage: 0,
+      players: builtPlayers,
+      rounds: [],
+      undoStack: []
+    };
+    return ok(refreshScores(state));
+  }
+
+  function normalizeVoyages(src) {
+    const raw = Array.isArray(src) ? src : emptyVoyages();
+    return [clampScore(raw[0]), clampScore(raw[1]), clampScore(raw[2])];
+  }
+
+  function normalize(raw) {
+    if (!raw || typeof raw !== 'object') return createGame(['Player 1', 'Player 2', 'Player 3', 'Player 4']);
+    const names = Array.isArray(raw.players) ? raw.players : [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1', 'Player 2', 'Player 3', 'Player 4'], {
+      id: raw.id,
+      startTime: raw.startTime,
+      version: raw.version
+    });
+    if (!started.ok) return started;
+    const state = started.state;
+    state.players.forEach((p, i) => {
+      const src = names[i] && typeof names[i] === 'object' ? names[i] : {};
+      p.voyages = normalizeVoyages(src.voyages);
+      p.reputation = clampRep(src.reputation);
+    });
+    if (Number.isInteger(raw.selectedPlayer) && raw.selectedPlayer >= 0 && raw.selectedPlayer < state.players.length) {
+      state.selectedPlayer = raw.selectedPlayer;
+    }
+    if (Number.isInteger(raw.selectedVoyage) && raw.selectedVoyage >= 0 && raw.selectedVoyage < VOYAGE_COUNT) {
+      state.selectedVoyage = raw.selectedVoyage;
+    }
+    return ok(refreshScores(state));
+  }
+
+  function logAction(state, playerIndex, voyageIndex, mode, detail) {
+    state.rounds = (state.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      playerIndex: playerIndex,
+      voyageIndex: voyageIndex,
+      mode: mode,
+      detail: detail
+    }]);
+  }
+
+  function playerIndexOf(state, playerIndex) {
+    const idx = Number(playerIndex);
+    if (!state || !Number.isInteger(idx) || idx < 0 || idx >= state.players.length) return -1;
+    return idx;
+  }
+  function voyageIndexOf(voyageIndex) {
+    const idx = Number(voyageIndex);
+    if (!Number.isInteger(idx) || idx < 0 || idx >= VOYAGE_COUNT) return -1;
+    return idx;
+  }
+
+  function setScore(state, playerIndex, voyageIndex, value) {
+    if (!state) return fail(state, 'No Libertalia game');
+    const pi = playerIndexOf(state, playerIndex);
+    if (pi < 0) return fail(state, 'Unknown player');
+    const vi = voyageIndexOf(voyageIndex);
+    if (vi < 0) return fail(state, 'Unknown voyage');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > MAX_SCORE) return fail(state, 'Voyage doubloons must be 0 to ' + MAX_SCORE);
+    const next = pushUndo(state);
+    next.players[pi].voyages[vi] = n;
+    next.selectedPlayer = pi;
+    next.selectedVoyage = vi;
+    logAction(next, pi, vi, 'score', { value: n, voyage: vi + 1 });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function bumpScore(state, playerIndex, voyageIndex, delta) {
+    if (!state) return fail(state, 'No Libertalia game');
+    const pi = playerIndexOf(state, playerIndex);
+    if (pi < 0) return fail(state, 'Unknown player');
+    const vi = voyageIndexOf(voyageIndex);
+    if (vi < 0) return fail(state, 'Unknown voyage');
+    const cur = clampScore(state.players[pi].voyages[vi]);
+    const nextVal = Math.max(0, Math.min(MAX_SCORE, cur + int(delta)));
+    if (nextVal === cur) return fail(state, nextVal === 0 ? 'Voyage total is already 0' : 'Voyage total is already ' + MAX_SCORE);
+    return setScore(state, pi, vi, nextVal);
+  }
+
+  function selectCell(state, playerIndex, voyageIndex) {
+    if (!state) return fail(state, 'No Libertalia game');
+    const pi = playerIndexOf(state, playerIndex);
+    if (pi < 0) return fail(state, 'Unknown player');
+    const vi = voyageIndexOf(voyageIndex);
+    if (vi < 0) return fail(state, 'Unknown voyage');
+    const next = clone(state);
+    next.selectedPlayer = pi;
+    next.selectedVoyage = vi;
+    return ok(next);
+  }
+
+  function selectPlayer(state, playerIndex) {
+    if (!state) return fail(state, 'No Libertalia game');
+    const pi = playerIndexOf(state, playerIndex);
+    if (pi < 0) return fail(state, 'Unknown player');
+    const next = clone(state);
+    next.selectedPlayer = pi;
+    return ok(next);
+  }
+
+  function selectVoyage(state, voyageIndex) {
+    if (!state) return fail(state, 'No Libertalia game');
+    const vi = voyageIndexOf(voyageIndex);
+    if (vi < 0) return fail(state, 'Unknown voyage');
+    const next = clone(state);
+    next.selectedVoyage = vi;
+    return ok(next);
+  }
+
+  function setReputation(state, playerIndex, value) {
+    if (!state) return fail(state, 'No Libertalia game');
+    if (!isTied(state)) return fail(state, 'Reputation is only used when doubloon totals are tied');
+    const pi = playerIndexOf(state, playerIndex);
+    if (pi < 0) return fail(state, 'Unknown player');
+    const n = int(value);
+    if (!Number.isFinite(n) || n < 0 || n > MAX_REPUTATION) return fail(state, 'Reputation must be 0 to ' + MAX_REPUTATION);
+    const next = pushUndo(state);
+    next.players[pi].reputation = n;
+    logAction(next, pi, next.selectedVoyage, 'reputation', { value: n });
+    refreshScores(next);
+    return ok(next);
+  }
+
+  function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo');
+    const stack = state.undoStack.slice();
+    const prev = stack.pop();
+    const next = clone(prev);
+    next.undoStack = stack;
+    return ok(refreshScores(next));
+  }
+
+  function finish(state) {
+    if (!state) return { ok: false, record: null, error: 'No Libertalia game' };
+    const ranked = standings(state);
+    const winners = ranked.filter((r) => r.isWinner).map((r) => r.name);
+    const record = {
+      id: state.id,
+      type: GAME_KEY,
+      game_key: GAME_KEY,
+      version: state.version || 'Winds of Galecrest',
+      startTime: state.startTime,
+      endTime: new Date().toISOString(),
+      target: null,
+      lowWins: false,
+      winner: winners.join(', '),
+      winnerNames: winners,
+      tied: isTied(state),
+      tiebreaker: isTied(state) ? 'Reputation' : null,
+      players: state.players.map((p, i) => {
+        const row = ranked.find((r) => r.index === i);
+        const out = {
+          name: p.name,
+          voyages: (p.voyages || emptyVoyages()).map(clampScore),
+          score: playerTotal(p),
+          reputation: reputationValue(p),
+          place: row ? row.place : i + 1,
+          isWinner: !!(row && row.isWinner)
+        };
+        if (p.userId) out.userId = p.userId;
+        if (p.isSelf) out.isSelf = true;
+        return out;
+      }),
+      rounds: clone(state.rounds || []),
+      meta: {
+        game_key: GAME_KEY,
+        libertalia: {
+          voyages: VOYAGE_COUNT,
+          tiebreaker: isTied(state) ? 'Reputation' : null
+        }
+      }
+    };
+    return { ok: true, record: record, error: null };
+  }
+
+  function recordToState(rec) {
+    const names = (rec && rec.players) || [];
+    const started = createGame(names.length >= 1 ? names : ['Player 1'], {
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version
+    });
+    if (!started.ok) return started;
+    return normalize({
+      id: rec && rec.id,
+      startTime: rec && rec.startTime,
+      version: rec && rec.version,
+      players: names
+    });
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_PLAYERS, VOYAGE_COUNT, MAX_SCORE, MAX_REPUTATION,
+    createGame, init: createGame, normalize, playerTotal, isTied, tiedLeaders,
+    setScore, bumpScore, selectCell, selectPlayer, selectVoyage, setReputation,
+    canUndo, undo, standings, finish, recordToState
+  };
+  global.LibertaliaLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="libertalia-ui">
+/* Libertalia UI (window.LibertaliaUI). Reads window.LibertaliaLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+
+  function api() { return global.LibertaliaLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function state() {
+    var st = eng() && eng().getState && eng().getState();
+    var g = st && st.currentGame;
+    return g && g.type === 'libertalia' ? (g.lb || g) : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That doubloon score is not legal.');
+      return false;
+    }
+    if (global.LibertaliaEngineSync) global.LibertaliaEngineSync(result.state);
+    render();
+    return true;
+  }
+  function showMsg(text) {
+    var m = $('lb-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+
+  function selectedPlayer(s) {
+    var i = s && typeof s.selectedPlayer === 'number' ? s.selectedPlayer : 0;
+    if (!s || !s.players || i < 0 || i >= s.players.length) return 0;
+    return i;
+  }
+  function selectedVoyage(s) {
+    var i = s && typeof s.selectedVoyage === 'number' ? s.selectedVoyage : 0;
+    if (i < 0 || i > 2) return 0;
+    return i;
+  }
+
+  function renderVoyages(s) {
+    var pick = selectedVoyage(s);
+    var cols = doc.querySelectorAll('#lb-ledger .lb-col');
+    for (var i = 0; i < cols.length; i++) {
+      var btn = cols[i];
+      var voyage = Number(btn.getAttribute('data-voyage'));
+      btn.classList.toggle('is-pick', pick === voyage);
+      btn.setAttribute('aria-selected', pick === voyage ? 'true' : 'false');
+    }
+  }
+
+  function renderLedger(s, A) {
+    var body = $('lb-ledger-body'); if (!body) return;
+    body.textContent = '';
+    var pickP = selectedPlayer(s);
+    var pickV = selectedVoyage(s);
+    s.players.forEach(function (p, pi) {
+      var tr = doc.createElement('tr');
+      tr.className = pi === pickP ? 'is-pick' : '';
+      var name = doc.createElement('th');
+      name.scope = 'row';
+      name.className = 'lb-name';
+      var nameBtn = doc.createElement('button');
+      nameBtn.type = 'button';
+      nameBtn.className = 'lb-name-btn';
+      nameBtn.textContent = p.name;
+      nameBtn.addEventListener('click', function () {
+        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+        apply(A2.selectPlayer(cur, pi));
+      });
+      name.appendChild(nameBtn);
+      tr.appendChild(name);
+      for (var v = 0; v < 3; v++) {
+        (function (voyage) {
+          var td = doc.createElement('td');
+          var btn = doc.createElement('button');
+          btn.type = 'button';
+          btn.className = 'lb-cell' + (pi === pickP && voyage === pickV ? ' is-pick' : '');
+          btn.dataset.player = String(pi);
+          btn.dataset.voyage = String(voyage);
+          btn.textContent = String((p.voyages && p.voyages[voyage]) || 0);
+          btn.setAttribute('aria-label', p.name + ' Voyage ' + (voyage + 1) + ' doubloons');
+          btn.addEventListener('click', function () {
+            var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+            apply(A2.selectCell(cur, pi, voyage));
+          });
+          td.appendChild(btn);
+          tr.appendChild(td);
+        })(v);
+      }
+      var tot = doc.createElement('td');
+      tot.className = 'lb-total-cell';
+      var badge = doc.createElement('span');
+      badge.className = 'lb-doubloon';
+      badge.textContent = String(A.playerTotal(p));
+      tot.appendChild(badge);
+      tr.appendChild(tot);
+      body.appendChild(tr);
+    });
+  }
+
+  function renderEntry(s) {
+    var pi = selectedPlayer(s);
+    var vi = selectedVoyage(s);
+    var val = (s.players[pi].voyages && s.players[pi].voyages[vi]) || 0;
+    var lab = $('lb-entry-lab');
+    if (lab) lab.textContent = 'Voyage ' + (vi + 1) + ' doubloons';
+    var input = $('lb-direct');
+    if (input && doc.activeElement !== input) input.value = String(val);
+    var minus = $('lb-minus'); if (minus) minus.disabled = val <= 0;
+  }
+
+  function renderTie(s, A) {
+    var box = $('lb-tie'); if (!box) return;
+    var tied = A.isTied(s);
+    box.hidden = !tied;
+    var rows = $('lb-tie-rows'); if (!rows) return;
+    rows.textContent = '';
+    if (!tied) return;
+    A.tiedLeaders(s).forEach(function (row) {
+      var wrap = doc.createElement('label');
+      wrap.className = 'lb-tie-row';
+      var name = doc.createElement('span');
+      name.className = 'lb-tie-name';
+      name.textContent = row.p.name;
+      var input = doc.createElement('input');
+      input.type = 'number';
+      input.inputMode = 'numeric';
+      input.min = '0';
+      input.max = '99';
+      input.step = '1';
+      input.className = 'lb-tie-input';
+      input.setAttribute('aria-label', row.p.name + ' Reputation');
+      if (row.p.reputation != null) input.value = String(row.p.reputation);
+      input.addEventListener('change', function () {
+        var A2 = api(); var cur = state(); if (!A2 || !cur) return;
+        apply(A2.setReputation(cur, row.i, input.value));
+      });
+      wrap.appendChild(name);
+      wrap.appendChild(input);
+      rows.appendChild(wrap);
+    });
+  }
+
+  function bindOnce() {
+    if (!doc || bindOnce.done) return;
+    bindOnce.done = true;
+    function bump(delta) {
+      var A = api(); var s = state(); if (!A || !s) return;
+      apply(A.bumpScore(s, selectedPlayer(s), selectedVoyage(s), delta));
+    }
+    var minus = $('lb-minus'); if (minus) minus.addEventListener('click', function () { bump(-1); });
+    var plus = $('lb-plus'); if (plus) plus.addEventListener('click', function () { bump(1); });
+    var plus5 = $('lb-plus5'); if (plus5) plus5.addEventListener('click', function () { bump(5); });
+    var input = $('lb-direct');
+    if (input) {
+      input.addEventListener('change', function () {
+        var A = api(); var s = state(); if (!A || !s) return;
+        apply(A.setScore(s, selectedPlayer(s), selectedVoyage(s), input.value));
+      });
+    }
+    var cols = doc.querySelectorAll('#lb-ledger .lb-col');
+    for (var i = 0; i < cols.length; i++) {
+      cols[i].addEventListener('click', function (ev) {
+        var A = api(); var cur = state(); if (!A || !cur) return;
+        apply(A.selectVoyage(cur, Number(ev.currentTarget.getAttribute('data-voyage'))));
+      });
+    }
+  }
+
+  function render() {
+    var A = api(); var s = state();
+    if (!A || !s || !doc || !s.players) return;
+    bindOnce();
+    showMsg('');
+    renderVoyages(s);
+    renderLedger(s, A);
+    renderEntry(s);
+    renderTie(s, A);
+  }
+
+  function pending(chosen) {
+    var list = Array.isArray(chosen) ? chosen : [];
+    if (list.length < 1 || list.length > 6) return { ok: false, error: 'Libertalia needs 1 to 6 players.' };
+    return { ok: true, sides: list };
+  }
+
+  global.LibertaliaUI = { render: render };
+  global.LibertaliaSetup = { pending: pending };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -48135,6 +49301,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     betweentwocities: 'Between Two Cities',
     wyrmspan:    'Wyrmspan',
     viticulture: 'Viticulture',
+    libertalia:  'Libertalia',
     other:       'Custom'
   };
 
@@ -49136,6 +50303,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Base Game'], target: () => null, detailedLabel: 'Scorepad' },
     { id: 'viticulture', name: 'Viticulture', img: 'assets/games/viticulture.jpg', art: 'assets/games/viticulture.jpg', icon: 'VT', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
+    { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
+      versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -49206,6 +50375,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isWy = () => !!(currentGame && currentGame.type === 'wyrmspan' && WYL());
   const VTL = () => global.ViticultureLogic || null;
   const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
+  const LBL = () => global.LibertaliaLogic || null;
+  const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -49445,7 +50616,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -49509,6 +50680,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-wyrmspan', wyon);
     const vton = currentView === 'active' && isVt();
     document.body.classList.toggle('theme-viticulture', vton);
+    const lbon = currentView === 'active' && isLb();
+    document.body.classList.toggle('theme-libertalia', lbon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -49519,7 +50692,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!f7on) { const s = byId('f7-sheet'); if (s && !s.hidden) { setHidden(s, true); s.innerHTML = ''; } }
     syncDiceTrigger();
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : wyon ? '#F2ECE0' : vton ? '#f3e6cc' : '#0c0d10');
+    if (meta) meta.setAttribute('content', on ? '#180f08' : f7on ? '#4bbdb8' : ccon ? '#6fa6d8' : nzon ? '#071222' : rkon ? '#0b2f69' : swon ? '#eadbc0' : (hton || ohon) ? '#f5f0e6' : qwon ? '#fbf7ee' : spon ? '#b57d43' : bgon ? '#2a1810' : ttron ? '#1a100c' : tmon ? '#120b08' : euon ? '#0e2418' : wson ? '#FAF8F3' : hmon ? '#FBF6EA' : caon ? '#f8f3e6' : azon ? '#faf2e1' : yzon ? '#fff6e8' : ldon ? '#1a120c' : b2con ? '#efe4cc' : btcon ? '#efe4cc' : wyon ? '#F2ECE0' : vton ? '#f3e6cc' : lbon ? '#dcc48a' : '#0c0d10');
   }
   // Sign-in guard presentation. #login-view is the only auth screen (magic link, OAuth, recovery).
   function presentSignIn() {
@@ -49695,7 +50868,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21UpdateSetupMeta();
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -49703,7 +50876,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = g.img || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {
@@ -49949,6 +51122,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pick = global.ViticultureSetup && global.ViticultureSetup.pending ? global.ViticultureSetup.pending(chosen) : null;
       if (!pick || !pick.ok) { alert((pick && pick.error) || 'Viticulture needs 1 to 6 players.'); return null; }
     }
+    if (selectedGame === 'libertalia') {
+      const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(chosen) : null;
+      if (!pick || !pick.ok) { alert((pick && pick.error) || 'Libertalia needs 1 to 6 players.'); return null; }
+    }
     if (selectedGame === 'aeonsend') {
       if (!AEL()) { alert('Aeon\'s End scoring is not loaded.'); return null; }
       if (!aeonsEndPicks(chosen, selectedVersion || 'Normal')) { alert('Pick a mage for each player and a nemesis before starting.'); return null; }
@@ -50022,6 +51199,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'betweentwocities') b2cStartGame();
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
+    if (g.id === 'libertalia') lbStartGame();
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -50293,6 +51471,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const bestHigh = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
     }
+    if (game.type === 'libertalia') {
+      if (game.lb && LBL()) {
+        return LBL().standings(game.lb).filter((r) => r.isWinner).map((r) => r.name).join(', ');
+      }
+      const rows = (game.players || []).map((p) => ({
+        name: p.name,
+        score: Number(p.score) || 0,
+        reputation: p.reputation == null || p.reputation === '' ? null : Number(p.reputation)
+      }));
+      if (!rows.length) return '';
+      const best = Math.max(...rows.map((r) => r.score));
+      const top = rows.filter((r) => r.score === best);
+      if (top.length === 1) return top[0].name;
+      const withRep = top.filter((r) => r.reputation != null);
+      if (!withRep.length) return top.map((r) => r.name).join(', ');
+      const bestRep = Math.max(...withRep.map((r) => r.reputation));
+      return withRep.filter((r) => r.reputation === bestRep).map((r) => r.name).join(', ');
+    }
     if (game.type === 'euchre') {
       if (game.eu && EUL()) {
         const w = game.eu.winnerTeam;
@@ -50353,6 +51549,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isB2c()) b2cPrepareFinish(finished);
       if (isWy()) wyPrepareFinish(finished);
       if (isVt()) vtPrepareFinish(finished);
+      if (isLb()) lbPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -50399,7 +51596,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
     dockNotify();
   }
 
@@ -53465,6 +54662,63 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  global.LibertaliaEngineSync = lbApply;
+  function lbApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.lb = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = {
+        ...prev,
+        name: p.name,
+        score: p.score,
+        voyages: (p.voyages || [0, 0, 0]).slice(),
+        reputation: p.reputation
+      };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.version = next.version || currentGame.version;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function lbStartGame() {
+    const L = LBL(); if (!L || !currentGame) return;
+    const pick = global.LibertaliaSetup && global.LibertaliaSetup.pending ? global.LibertaliaSetup.pending(currentGame.players) : { ok: true, sides: currentGame.players };
+    const started = L.createGame((pick && pick.sides) || currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Winds of Galecrest'
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Libertalia.'); return; }
+    lbApply(started.state);
+  }
+  function renderLibertalia() {
+    if (!currentGame) return;
+    if (!currentGame.lb && LBL()) lbStartGame();
+    if (global.LibertaliaUI) global.LibertaliaUI.render();
+  }
+  function lbPrepareFinish(finished) {
+    const L = LBL(); if (!L || !currentGame || !currentGame.lb) return finished;
+    const rec = L.finish(currentGame.lb);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.tied = rec.record.tied;
+      finished.tiebreaker = rec.record.tiebreaker;
+      finished.meta = { ...(finished.meta || {}), ...(rec.record.meta || {}) };
+      finished.version = rec.record.version;
+      finished.lowWins = false;
+    }
+    delete finished.lb;
+    return finished;
+  }
+
   function tmPrepareFinish(finished) {
     const L = TML(); if (!L || !currentGame || !currentGame.tm) return finished;
     const rec = L.finish(currentGame.tm);
@@ -54629,6 +55883,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       vtApply(r.state);
       return true;
     });
+    reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {
+      if (!LBL() || !currentGame || !currentGame.lb) return false;
+      const r = LBL().undo(currentGame.lb);
+      if (!r || !r.ok) return false;
+      lbApply(r.state);
+      return true;
+    });
     reg('aeonsend', () => !!(AEL() && AEL().canUndo(currentGame) === true), () => {
       const A = AEL();
       if (!A || !currentGame) return false;
@@ -55502,6 +56763,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'wyrmspan': 'wyrmspan',
     'viticulture': 'viticulture',
     'viticulture essential edition': 'viticulture',
+    'libertalia': 'libertalia',
+    'winds of galecrest': 'libertalia',
+    'libertalia winds of galecrest': 'libertalia',
+    'libertalia: winds of galecrest': 'libertalia',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -56424,6 +57689,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         aliases: ['Essential Edition', 'Essential', 'Viticulture'],
         differences: ['1-6 players.', 'Default goal is 20 VP.', 'Optional Tuscany goal is 25 VP.', 'Highest VP wins; ties break on Lira, then Cellar, then Grapes.'],
         scoringOverrides: { targetScore: 20, playersMin: 1, playersMax: 6, lowWins: false, houseRules: { tuscany: false }, notes: 'Highest VP wins.' }
+      }
+    ],
+
+    // -----------------------------------------------------------------------
+    // 9n. LIBERTALIA
+    // -----------------------------------------------------------------------
+    libertalia: [
+      {
+        key: 'winds',
+        versionLabel: 'Winds of Galecrest',
+        name: 'Winds of Galecrest',
+        tagline: 'Three voyages. Highest doubloon total wins.',
+        isDefault: true,
+        aliases: ['Winds of Galecrest', 'Libertalia', 'Libertalia: Winds of Galecrest'],
+        differences: ['1-6 players.', 'Score Voyage 1, Voyage 2, and Voyage 3.', 'Highest total wins; Reputation breaks a tie.'],
+        scoringOverrides: { targetScore: null, playersMin: 1, playersMax: 6, lowWins: false, houseRules: {}, notes: 'Highest Reputation wins ties.' }
       }
     ],
 
@@ -57534,7 +58815,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       'between two cities': 'betweentwocities',
       wyrmspan: 'wyrmspan',
       viticulture: 'viticulture',
-      'viticulture essential edition': 'viticulture'
+      'viticulture essential edition': 'viticulture',
+      libertalia: 'libertalia',
+      'winds of galecrest': 'libertalia',
+      'libertalia winds of galecrest': 'libertalia'
     };
     return aliases[k] || k;
   }
@@ -57920,6 +59204,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
       }
     ],
+    libertalia: [],
     wyrmspan: [
       {
         key: 'officialScorepad', label: 'Official scorepad', type: 'boolean',
@@ -60817,7 +62102,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia');
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -61514,6 +62799,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     betweentwocities: { name: 'Between Two Cities', low: false, unit: null },
     wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
     viticulture: { name: 'Viticulture', low: false, unit: null },
+    libertalia:  { name: 'Libertalia',  low: false, unit: null },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -61531,7 +62817,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     liarsdice: 'liarsdice', 'liars-dice': 'liarsdice', liars_dice: 'liarsdice', "liar's dice": 'liarsdice', 'liars dice': 'liarsdice',
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
     betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
-    wyrmspan: 'wyrmspan', viticulture: 'viticulture', 'viticulture essential edition': 'viticulture' };
+    wyrmspan: 'wyrmspan', viticulture: 'viticulture', 'viticulture essential edition': 'viticulture',
+    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -61561,6 +62848,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const B2C = () => lib('BetweenTwoCitiesLogic', './betweentwocities_logic.js');
   const WY = () => lib('WyrmspanLogic', './wyrmspan_logic.js');
   const VT = () => lib('ViticultureLogic', './viticulture_logic.js');
+  const LB = () => lib('LibertaliaLogic', './libertalia_logic.js');
   function AZFloor(count) {
     const L = AZ();
     if (L && typeof L.floorPenalty === 'function') return L.floorPenalty(count);
@@ -61939,7 +63227,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   function usableRounds(rec, gk) {
-    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture') return false;
+    if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
     return rs.length > 0 && rs.every(Boolean);
   }
@@ -62028,6 +63316,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         if ((lira[b.index] || 0) !== (lira[a.index] || 0)) return (lira[b.index] || 0) - (lira[a.index] || 0);
         if ((cellar[b.index] || 0) !== (cellar[a.index] || 0)) return (cellar[b.index] || 0) - (cellar[a.index] || 0);
         return (grapes[b.index] || 0) - (grapes[a.index] || 0);
+      }
+      if (gk === 'libertalia') {
+        const reps = extra.reputation || [];
+        if (a.score === extra.bestScore) {
+          const ar = reps[a.index];
+          const br = reps[b.index];
+          if (ar == null && br == null) return 0;
+          return (br == null ? -1 : br) - (ar == null ? -1 : ar);
+        }
       }
       return 0;
     });
@@ -62279,6 +63576,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         { key: 'lowerCastle', label: 'Lower Castle', values: scores, readOnly: true },
         { key: 'higherCastle', label: 'Higher Castle', values: extra.higherCastle, readOnly: true }
       ];
+    } else if (gk === 'libertalia') {
+      mode = 'categories';
+      scores = players.map((p) => {
+        const v = Array.isArray(p.voyages) ? p.voyages : [0, 0, 0];
+        return num(v[0]) + num(v[1]) + num(v[2]);
+      });
+      extra.reputation = players.map((p) => (p.reputation == null || p.reputation === '' ? null : num(p.reputation)));
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+      categories = [
+        { key: 'voyage1', label: 'Voyage 1', values: players.map((p) => num(p.voyages && p.voyages[0])) },
+        { key: 'voyage2', label: 'Voyage 2', values: players.map((p) => num(p.voyages && p.voyages[1])) },
+        { key: 'voyage3', label: 'Voyage 3', values: players.map((p) => num(p.voyages && p.voyages[2])) },
+        { key: 'total', label: 'Total', values: scores, readOnly: true }
+      ];
+      if (extra.reputation.some((n) => n != null)) {
+        categories.push({ key: 'reputation', label: 'Reputation', values: extra.reputation.map((n) => (n == null ? '—' : n)) });
+      }
     } else if (gk === 'betweentwocities') {
       mode = 'categories';
       scores = players.map((p) => num(p.lowerCity != null ? p.lowerCity : p.score));
@@ -62643,6 +63957,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         changes.push('cat:' + ci + ':' + row);
       });
       if (scoreEdits.length && rec.castles.length) errors.push('Between Two Castles totals come from castle rows; edit those instead');
+    } else if (gk === 'libertalia') {
+      (edits.categories || []).forEach((c) => {
+        const p = rec.players[c.index];
+        if (!p) { errors.push('Unknown player index ' + c.index); return; }
+        if (lockedIdx.has(c.index)) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
+        if (c.key === 'total') { errors.push('Libertalia totals come from the three voyages'); return; }
+        p.voyages = Array.isArray(p.voyages) ? p.voyages.slice(0, 3) : [0, 0, 0];
+        while (p.voyages.length < 3) p.voyages.push(0);
+        const v = num(c.value);
+        if (c.key === 'voyage1' || c.key === 'voyage2' || c.key === 'voyage3') {
+          if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Voyage doubloons must be whole numbers from 0 to 99'); return; }
+          p.voyages[Number(c.key.slice(-1)) - 1] = v;
+          changes.push('cat:' + c.index + ':' + c.key);
+          return;
+        }
+        if (c.key === 'reputation') {
+          if (v < 0 || v > 99 || Math.trunc(v) !== v) { errors.push('Reputation must be a whole number from 0 to 99'); return; }
+          p.reputation = v;
+          changes.push('cat:' + c.index + ':reputation');
+          return;
+        }
+        errors.push('Unknown Libertalia category ' + c.key);
+      });
+      if (scoreEdits.length) errors.push('Libertalia totals come from the three voyages; edit those instead');
     } else if (gk === 'betweentwocities') {
       rec.cities = Array.isArray(rec.cities) ? rec.cities : [];
       (edits.categories || []).forEach((c) => {
@@ -62900,6 +64238,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       scores = rec.players.map((p) => num(p.score));
       extra.higherCastle = rec.players.map((p) => num(p.higherCastle));
       extra.castles = rec.castles || [];
+      extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
+    } else if (gk === 'libertalia') {
+      const L = LB();
+      rec.players.forEach((p) => {
+        p.voyages = Array.isArray(p.voyages) ? [num(p.voyages[0]), num(p.voyages[1]), num(p.voyages[2])] : [0, 0, 0];
+        p.score = p.voyages[0] + p.voyages[1] + p.voyages[2];
+        if (p.reputation === '' || p.reputation == null) p.reputation = null;
+        else p.reputation = num(p.reputation);
+      });
+      if (L && typeof L.recordToState === 'function') {
+        const started = L.recordToState(rec);
+        if (started && started.ok) {
+          rec.players.forEach((p, i) => {
+            p.voyages = started.state.players[i].voyages.slice();
+            p.score = started.state.players[i].score;
+            p.reputation = started.state.players[i].reputation;
+          });
+          rec.winner = started.state.winner;
+          rec.winnerNames = started.state.winnerNames;
+          rec.tied = started.state.tied;
+          rec.tiebreaker = started.state.tiebreaker;
+        }
+      }
+      scores = rec.players.map((p) => num(p.score));
+      extra.reputation = rec.players.map((p) => (p.reputation == null ? null : num(p.reputation)));
       extra.bestScore = scores.reduce((m, n) => Math.max(m, n), 0);
     } else if (gk === 'betweentwocities') {
       const L = B2C();
@@ -63684,7 +65047,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const ENG = () => global.TallyItV26HistoryEngine || null;
   const BE = () => global.TallyItV26Backend || null;
   const THEMES = { flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
-    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', wyrmspan: 'theme-wyrmspan', viticulture: 'theme-viticulture', other: null };
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle', spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars', euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul', yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocities: 'theme-betweentwocities', betweentwocastles: 'theme-betweentwocastles', wyrmspan: 'theme-wyrmspan', viticulture: 'theme-viticulture', libertalia: 'theme-libertalia', other: null };
 
   // ---------------- small utils ----------------
   const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -64265,6 +65628,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       </section>`;
     }).join('');
   }
+  function voyageBreakdown(model) {
+    const players = model.players || [];
+    if (!players.length) return '';
+    const cats = {};
+    (model.categories || []).forEach((c) => { cats[c.key] = c; });
+    const body = players.map((p, i) => {
+      const v1 = cats.voyage1 ? cats.voyage1.values[i] : 0;
+      const v2 = cats.voyage2 ? cats.voyage2.values[i] : 0;
+      const v3 = cats.voyage3 ? cats.voyage3.values[i] : 0;
+      const total = cats.total ? cats.total.values[i] : p.score;
+      return `<tr><th scope="row">${esc(p.name)}</th><td>${esc(v1)}</td><td>${esc(v2)}</td><td>${esc(v3)}</td><td>${esc(total)}</td></tr>`;
+    }).join('');
+    return `<section class="v26-hist-sec" aria-label="Voyage ledger">
+      <div class="v26-hist-sec-h"><h3>Voyage ledger</h3><span class="v26-hist-hint">Doubloons by voyage</span></div>
+      <table class="v26-hist-table"><thead><tr><th scope="col">Player</th><th scope="col">Voyage 1</th><th scope="col">Voyage 2</th><th scope="col">Voyage 3</th><th scope="col">Total</th></tr></thead><tbody>${body}</tbody></table>
+    </section>`;
+  }
   function viticultureBreakdown(model) {
     const extra = model.extra || {};
     const target = extra.target || 20;
@@ -64282,7 +65662,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function viewBody(model, d) {
     const notes = (model.notes || []).concat(d.notice ? [d.notice] : []);
     let main = '';
-    if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
+    if (model.gameKey === 'libertalia') main = voyageBreakdown(model);
+    else if (model.mode === 'rounds') main = roundsTable(model) + (model.categories && model.categories.length ? categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Categories') : '');
     else if (model.mode === 'categories') main = categoriesTable(model, model.gameKey === 'catan' ? 'Victory points by category' : 'Score by category');
     else if (model.mode === 'eliminations') main = eliminationList(model);
     if (model.gameKey === 'betweentwocastles') main += castleBreakdown(model);
@@ -69539,6 +70920,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     betweentwocities: ['Between Two Cities', '#FBF6EA', '#2C2418', '#6A5840', 'rgba(44,36,24,.18)', '#F6EFE0', '#2F5A38', '#F7F1E4', SERIF],
     wyrmspan: ['Wyrmspan', '#FBF6EC', '#2A2118', '#6A5840', 'rgba(42,33,24,.18)', '#F3E6CC', '#8A5A12', '#FFF8EA', SERIF],
     viticulture: ['Viticulture', '#FBF6EA', '#3A2414', '#6A4A30', 'rgba(90,48,28,.22)', '#F3E6CC', '#7A1F2B', '#FFF8EA', SERIF],
+    libertalia: ['Libertalia', '#F6E7C4', '#3A2A16', '#6B5330', 'rgba(58,42,22,.2)', '#EFE0B8', '#8A6414', '#FFFAF0', SERIF],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -72269,7 +73651,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -73089,12 +74471,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
   };
 
   function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
@@ -73404,7 +74786,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
     aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', other: 'Custom', custom: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
   };
   const RX_LABEL = { like: 'Like', gg: 'GG', trophy: 'Trophy', fire: 'Fire', laugh: 'Laugh' };
 
@@ -73863,7 +75245,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }
