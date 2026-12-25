@@ -653,23 +653,27 @@
     const cx = 540, cy = 390;
     if (motif === 'cards') {
       const cards = [
-        { x: cx - 118, y: cy - 20, rot: -0.32, n: '3', fill: '#f97316' },
-        { x: cx - 18, y: cy - 48, rot: -0.04, n: '7', fill: '#faf7ef' },
-        { x: cx + 78, y: cy - 16, rot: 0.28, n: '5', fill: '#ec4899' }
+        { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
+        { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
+        { x: 734, y: 228, rot: 0.28, n: '5', fill: '#ec4899', num: '#ffffff' }
       ];
       cards.forEach((c) => {
         ctx.save();
         ctx.translate(c.x, c.y);
         ctx.rotate(c.rot);
-        roundRect(ctx, 0, 0, 118, 168, 14);
+        roundRect(ctx, 0, 0, 260, 340, 28);
         ctx.fillStyle = c.fill;
         ctx.fill();
         ctx.strokeStyle = ink;
-        ctx.lineWidth = 5;
+        ctx.lineWidth = 8;
         ctx.stroke();
-        ctx.fillStyle = ink;
-        ctx.font = '800 48px ' + FONT;
-        ctx.fillText(c.n, 59 - ctx.measureText(c.n).width / 2, 100);
+        roundRect(ctx, 14, 14, 232, 312, 20);
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 108px ' + FONT;
+        ctx.fillText(c.n, 130 - ctx.measureText(c.n).width / 2, 198);
         ctx.restore();
       });
     } else if (motif === 'hexes') {
@@ -895,13 +899,13 @@
     drawMotif(ctx, theme.motif, theme);
 
     ctx.fillStyle = theme.ink;
-    ctx.font = '800 64px ' + FONT;
+    ctx.font = '800 80px ' + FONT;
     const title = String(r.gameName || 'Game').toUpperCase();
-    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 92, 'left');
-    ctx.font = '600 26px ' + FONT;
+    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    ctx.font = '600 28px ' + FONT;
     ctx.fillStyle = theme.muted;
     const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');
-    if (meta) ctx.fillText(fitText(ctx, meta, 760), 56, 136);
+    if (meta) ctx.fillText(fitText(ctx, meta, 760), 56, 146);
 
     ctx.font = '700 22px ' + FONT;
     ctx.fillStyle = theme.ink;
@@ -927,23 +931,21 @@
     ctx.font = '700 22px ' + FONT;
     ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
     ctx.fillStyle = NAVY_INK;
-    ctx.font = '800 56px ' + FONT;
-    fillCondensed(ctx, fitCondensed(ctx, spot.name, 500), textX, medalY + 10, 'left');
+    ctx.font = '800 70px ' + FONT;
+    fillCondensed(ctx, fitCondensed(ctx, spot.name, 480), textX, medalY + 14, 'left');
     ctx.fillStyle = '#5c5346';
-    ctx.font = '600 24px ' + FONT;
-    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, medalY + 52);
+    ctx.font = '600 26px ' + FONT;
+    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, medalY + 58);
 
     if (spot.score !== '' && spot.score != null) {
       ctx.fillStyle = SCORE;
-      ctx.font = '800 84px ' + FONT;
+      ctx.font = '800 108px ' + FONT;
       const sc = String(spot.score);
-      const scW = measureCondensed(ctx, sc);
-      fillCondensed(ctx, sc, CARD_W - 64, medalY + 8, 'right');
+      fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
       ctx.fillStyle = '#5c5346';
-      ctx.font = '700 20px ' + FONT;
+      ctx.font = '700 22px ' + FONT;
       const unit = spot.unit || 'POINTS';
-      ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 42);
-      void scW;
+      ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
     }
 
     const standTop = bannerH + spotH;
@@ -977,17 +979,17 @@
         const win = !!row.isWinner;
         const mid = bodyTop + bodyH / 2;
         ctx.fillStyle = win ? SCORE : '#5c5346';
-        ctx.font = '700 22px ' + FONT;
+        ctx.font = '700 24px ' + FONT;
         const rank = row.placeLabel;
-        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 36);
+        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
         ctx.fillStyle = win ? SCORE : NAVY_INK;
-        ctx.font = '700 26px ' + FONT;
-        const nm = fitText(ctx, row.name, colW - 20);
+        ctx.font = '700 30px ' + FONT;
+        const nm = fitText(ctx, row.name, colW - 16);
         ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid + 4);
         if (row.score !== '' && row.score != null) {
-          ctx.font = '800 36px ' + FONT;
+          ctx.font = '800 46px ' + FONT;
           const sc = String(row.score);
-          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, mid + 52);
+          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, mid + 58);
         }
       });
     } else {
@@ -1015,15 +1017,15 @@
         }
         const win = !!row.isWinner;
         ctx.fillStyle = win ? SCORE : '#5c5346';
-        ctx.font = '700 20px ' + FONT;
-        ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 7);
+        ctx.font = '700 22px ' + FONT;
+        ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
         ctx.fillStyle = win ? SCORE : NAVY_INK;
-        ctx.font = '700 24px ' + FONT;
-        ctx.fillText(fitText(ctx, row.name, colW - 150), x + 68, ry + rowH / 2 + 8);
+        ctx.font = '700 28px ' + FONT;
+        ctx.fillText(fitText(ctx, row.name, colW - 160), x + 72, ry + rowH / 2 + 9);
         if (row.score !== '' && row.score != null) {
-          ctx.font = '800 26px ' + FONT;
+          ctx.font = '800 32px ' + FONT;
           const sc = String(row.score);
-          ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 8);
+          ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
         }
       });
     }

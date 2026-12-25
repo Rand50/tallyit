@@ -20,6 +20,7 @@ const check = (n, c, x) => {
 };
 
 const VPS = [
+  { n: 'iphone402-safari', file: 'v93_recap_iphone402_safari.png', w: 402, h: 874, s: 3, m: true, top: 0, bottom: 0, game: 'flip7', players: ['Audrey', 'Kit', 'Maya'] },
   { n: 'iphone402-4p', file: 'v93_recap_iphone402_4p.png', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34, game: 'flip7', players: ['Audrey', 'Kit', 'Maya'] },
   { n: 'iphone402-6p', file: 'v93_recap_iphone402_6p.png', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34, game: 'flip7', players: ['Audrey', 'Kit', 'Maya', 'Sam', 'Jules', 'Rio'] },
   { n: 'ipad768', file: 'v93_recap_ipad768.png', w: 768, h: 1024, s: 2, m: true, top: 24, bottom: 20, game: 'flip7', players: ['Audrey', 'Kit', 'Maya'] },
@@ -135,6 +136,7 @@ async function logCatan(P, extraNames) {
         done: !!done,
         stacked: !!(sr && sav && dn && sav.top >= sr.bottom - 1 && Math.abs(sav.top - dn.top) < 4 && sav.right <= dn.left + 2),
         check: !!(sh && sh.querySelector('.v58-recap-check')),
+        gap: img && sr ? Math.round((sr.top - img.getBoundingClientRect().bottom) * 10) / 10 : null,
         btns,
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         sat: getComputedStyle(document.documentElement).getPropertyValue('--tt-sat').trim()
@@ -146,7 +148,8 @@ async function logCatan(P, extraNames) {
     check(vp.n + ' Game logged header shows the check badge', logged.check && logged.title === 'Game logged', logged);
     check(vp.n + ' logged sheet tap targets are at least 44px', logged.btns.every((b) => b.h >= 44 && b.w >= 44), logged.btns);
     check(vp.n + ' logged sheet has no sideways scroll', logged.overflow <= 0, logged);
-    if (vp.n.indexOf('iphone402') === 0) check(vp.n + ' PWA safe-area top is 62px', logged.sat === '62px', logged);
+    if (vp.n === 'iphone402-4p' || vp.n === 'iphone402-6p') check(vp.n + ' PWA safe-area top is 62px', logged.sat === '62px', logged);
+    if (vp.n.indexOf('iphone402') === 0) check(vp.n + ' poster-to-Share Image gap is 20-24px', logged.gap >= 20 && logged.gap <= 24, logged);
     await P.screenshot({ path: path.join(OUT, vp.file), fullPage: false });
 
     if (!exported) {
