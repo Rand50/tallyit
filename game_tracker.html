@@ -25230,8 +25230,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 12px;
   align-items: end;
-  margin: 0 0 12px;
-  padding: 16px;
+  margin: 0 0 10px;
+  padding: 12px 16px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
@@ -25242,7 +25242,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   line-height: 1.2;
   color: #f4f4f6;
 }
-.ps-streak-now .ps-streak-v { font-size: 28px; }
+.ps-streak-now .ps-streak-v,
+.ps-streak-best .ps-streak-v { font-size: 28px; font-weight: 700; }
 .ps-streak-l {
   margin-top: 4px;
   font-size: 12px;
@@ -25255,7 +25256,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
@@ -25282,16 +25283,18 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   color: #c5c9d2;
 }
 
-.ps-stats-grid { display: grid; gap: 16px; min-width: 0; }
+.ps-stats-grid { display: grid; gap: 12px; min-width: 0; }
+.ps-block { min-width: 0; }
 .ps-card {
   min-width: 0;
-  padding: 14px 12px 8px;
+  padding: 8px 12px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
 }
 .ps-h {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
+  padding: 0 2px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
@@ -25310,8 +25313,8 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   grid-template-columns: 44px minmax(0, 1fr) auto auto;
   gap: 10px;
   align-items: center;
-  min-height: 56px;
-  padding: 8px 0;
+  min-height: 52px;
+  padding: 6px 0;
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
 .ps-best:first-child { border-top: 0; }
@@ -25334,24 +25337,33 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   font-size: 12px;
   color: #c5c9d2;
 }
-.ps-best-rate {
+.ps-best-rate { text-align: right; min-width: 56px; }
+.ps-best-rate-v {
+  display: block;
   font-size: 16px;
   font-weight: 700;
   color: #f4f4f6;
 }
-.ps-best-score { text-align: right; min-width: 64px; }
-.ps-best-k {
+.ps-best-rate-k {
   display: block;
+  margin-top: 2px;
   font-size: 12px;
   font-weight: 600;
   color: #c5c9d2;
 }
+.ps-best-score { text-align: right; min-width: 64px; }
 .ps-best-v {
   display: block;
-  margin-top: 2px;
   font-size: 16px;
   font-weight: 700;
   color: #f4f4f6;
+}
+.ps-best-k {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
 }
 
 .ps-hl-list { display: grid; }
@@ -25408,10 +25420,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-see-rivals {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
-  margin: 4px 0 4px;
+  margin: 4px 0 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -25420,6 +25433,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   font-weight: 600;
   cursor: pointer;
 }
+.ps-see-rivals .ps-chev { margin-left: auto; }
 
 .ps-rivals { display: grid; gap: 8px; }
 .ps-rival {
@@ -76241,9 +76255,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function bestMeta(gk, lowWins, coop) {
     if (coop) return { bestUnit: '', bestLabel: 'Co-op' };
-    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best Score' };
+    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best' };
     if (VP_GAMES[gk]) return { bestUnit: 'VP', bestLabel: 'Best VP' };
-    return { bestUnit: 'pts', bestLabel: 'Best pts' };
+    return { bestUnit: 'pts', bestLabel: 'Best' };
   }
 
   function streakLabel(n) {
@@ -76445,9 +76459,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       + '<img class="ps-best-art" src="' + esc(art) + '" alt="" width="44" height="44" decoding="async">'
       + '<div class="ps-best-main"><div class="ps-best-name">' + esc(r.gameName) + '</div>'
       + '<div class="ps-best-sub">' + r.played + ' played \u00b7 ' + r.wins + (r.wins === 1 ? ' win' : ' wins') + '</div></div>'
-      + '<div class="ps-best-rate">' + esc(wr) + '</div>'
-      + '<div class="ps-best-score"><span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span>'
-      + '<span class="ps-best-v">' + esc(best) + '</span></div></div>';
+      + '<div class="ps-best-rate"><span class="ps-best-rate-v">' + esc(wr) + '</span>'
+      + '<span class="ps-best-rate-k">Win rate</span></div>'
+      + '<div class="ps-best-score"><span class="ps-best-v">' + esc(best) + '</span>'
+      + '<span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span></div></div>';
   }
 
   function renderHighlightRow(r) {
@@ -76467,7 +76482,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let html = '<div class="ps-streak" role="group" aria-label="Win streak">'
       + '<div class="ps-streak-now"><div class="ps-streak-v">' + esc(streakLabel(o.currentWinStreak)) + '</div>'
       + '<div class="ps-streak-l">Current win streak</div></div>'
-      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(streakLabel(o.bestWinStreak)) + '</div>'
+      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(String(o.bestWinStreak)) + '</div>'
       + '<div class="ps-streak-l">Best streak</div></div></div>';
 
     html += '<div class="ps-strip" role="group" aria-label="Summary">'
@@ -76477,20 +76492,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       + '</div>';
 
     html += '<div class="ps-stats-grid">';
-    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3><div class="ps-bests">';
+    html += '<div class="ps-block"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><div class="ps-bests">';
     stats.byGame.forEach((r) => { html += renderBestRow(r); });
-    html += '</div></section>';
+    html += '</div></section></div>';
 
-    html += '<section class="ps-card" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<div class="ps-block"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-h2h-h">';
     if (!stats.headToHead.length) {
       html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
     } else {
       html += '<div class="ps-hl-list">';
       stats.headToHead.slice(0, 3).forEach((r) => { html += renderHighlightRow(r); });
       html += '</div>';
-      html += '<button type="button" class="ps-see-rivals" data-ps="rivals">See all rivals &gt;</button>';
+      html += '<button type="button" class="ps-see-rivals" data-ps="rivals"><span>See all rivals</span>' + chevronSvg() + '</button>';
     }
-    html += '</section></div>';
+    html += '</section></div></div>';
     return html;
   }
 
@@ -76814,11 +76831,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     btn.hidden = !signedIn();
   }
 
+  function scrollHistoryTop() {
+    try { global.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (_) { try { global.scrollTo(0, 0); } catch (__) {} }
+  }
+
   function openMyStats() {
     if (global.showView) global.showView('history');
     setHistMode('stats');
-    const panel = byId('ps-stats-panel');
-    if (panel) panel.scrollIntoView({ block: 'start' });
+    scrollHistoryTop();
   }
 
   function friendFromRow(row) {
@@ -76891,8 +76912,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     openRivalKey = row && row.key ? row.key : null;
     if (global.showView) global.showView('history');
     setHistMode('rivals');
-    const panel = byId('ps-rivals-panel');
-    if (panel) panel.scrollIntoView({ block: 'start' });
+    scrollHistoryTop();
   }
 
   function openH2h(friend, rec) {

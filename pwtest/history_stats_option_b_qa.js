@@ -58,7 +58,7 @@ function contrastScan() {
     const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
     return (hi + 0.05) / (lo + 0.05);
   };
-  const sels = ['.ps-streak-l', '.ps-strip-l', '.ps-best-sub', '.ps-best-k', '.ps-hl-sub', '.ps-rival-sub', '.ps-rival-pct', '.ps-empty-s', '.ps-seg-btn:not(.is-on)', '.ps-muted'];
+  const sels = ['.ps-streak-l', '.ps-strip-l', '.ps-best-sub', '.ps-best-k', '.ps-best-rate-k', '.ps-hl-sub', '.ps-rival-sub', '.ps-rival-pct', '.ps-empty-s', '.ps-seg-btn:not(.is-on)', '.ps-muted'];
   const out = [];
   sels.forEach((sel) => {
     [...document.querySelectorAll(sel)].forEach((el) => {
@@ -189,9 +189,25 @@ async function shot(P, name) {
         const after = await seeded.P.evaluate(() => {
           const on = document.querySelector('#ps-hist-seg .ps-seg-btn.is-on');
           const panel = document.getElementById('ps-stats-panel');
-          return { view: document.getElementById('view-history') && document.getElementById('view-history').classList.contains('active'), on: on && on.textContent.trim(), stats: panel && !panel.hidden };
+          const header = document.querySelector('.app-header');
+          const title = document.querySelector('#view-history h2');
+          const seg = document.getElementById('ps-hist-seg');
+          const y = (el) => el ? Math.round(el.getBoundingClientRect().top) : null;
+          return {
+            view: document.getElementById('view-history') && document.getElementById('view-history').classList.contains('active'),
+            on: on && on.textContent.trim(),
+            stats: panel && !panel.hidden,
+            headerY: y(header),
+            titleY: y(title),
+            segY: y(seg),
+            scrollY: Math.round(window.scrollY)
+          };
         });
         check(vp.n + ' View Stats opens History Stats', after.on === 'Stats' && after.stats, after);
+        check(vp.n + ' View Stats keeps History header and switcher at y >= 0',
+          after.headerY != null && after.headerY >= 0 && after.titleY != null && after.titleY >= 0 && after.segY != null && after.segY >= 0,
+          after);
+        if (vp.n === 'pwa' || vp.n === 'safari') await shot(seeded.P, 'history_stats_' + vp.n + '_from_friends.png');
       }
 
       const noise = seeded.errs.filter((e) => !/favicon|Download the React DevTools|net::ERR_/.test(e));

@@ -192,9 +192,22 @@ t('Option B Stats HTML shows streak banner, 3-stat strip, Personal Bests, and Se
   assert.match(html, /Personal Bests/);
   assert.match(html, /played/);
   assert.match(html, /Best VP/);
+  assert.match(html, /Win rate/);
   assert.match(html, /See all rivals/);
   assert.match(html, /Ned/);
   assert.ok(!/Games Played/.test(html));
+  assert.ok(!/See all rivals &gt;/.test(html), 'See all rivals must use the SVG chevron, not a literal >');
+  assert.match(html, /ps-see-rivals[\s\S]*ps-chev/);
+  const bestBlock = html.slice(html.indexOf('ps-best-score'), html.indexOf('ps-best-score') + 180);
+  assert.ok(bestBlock.indexOf('ps-best-v') < bestBlock.indexOf('ps-best-k'), 'best score sits above the Best caption');
+  assert.ok(html.indexOf('id="ps-bests-h"') < html.indexOf('class="ps-card"'), 'Personal Bests heading sits above its card');
+  assert.ok(html.indexOf('id="ps-h2h-h"') < html.lastIndexOf('class="ps-card"'), 'Head-to-Head heading sits above its card');
+});
+
+t('Friends View Stats scrolls to the top of History instead of the inner panel', () => {
+  const js = read('v3/player_stats.js');
+  assert.match(js, /function openMyStats\(\)[\s\S]*scrollHistoryTop/);
+  assert.ok(!/function openMyStats\(\)[\s\S]*scrollIntoView/.test(js));
 });
 
 t('Option B Rivals HTML lists every opponent with W-L-T and win rate', () => {

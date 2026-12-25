@@ -63,8 +63,8 @@
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: 12px;
   align-items: end;
-  margin: 0 0 12px;
-  padding: 16px;
+  margin: 0 0 10px;
+  padding: 12px 16px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
@@ -75,7 +75,8 @@
   line-height: 1.2;
   color: #f4f4f6;
 }
-.ps-streak-now .ps-streak-v { font-size: 28px; }
+.ps-streak-now .ps-streak-v,
+.ps-streak-best .ps-streak-v { font-size: 28px; font-weight: 700; }
 .ps-streak-l {
   margin-top: 4px;
   font-size: 12px;
@@ -88,7 +89,7 @@
 .ps-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0 0 16px;
+  margin: 0 0 12px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
@@ -115,16 +116,18 @@
   color: #c5c9d2;
 }
 
-.ps-stats-grid { display: grid; gap: 16px; min-width: 0; }
+.ps-stats-grid { display: grid; gap: 12px; min-width: 0; }
+.ps-block { min-width: 0; }
 .ps-card {
   min-width: 0;
-  padding: 14px 12px 8px;
+  padding: 8px 12px;
   background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
 }
 .ps-h {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
+  padding: 0 2px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
@@ -143,8 +146,8 @@
   grid-template-columns: 44px minmax(0, 1fr) auto auto;
   gap: 10px;
   align-items: center;
-  min-height: 56px;
-  padding: 8px 0;
+  min-height: 52px;
+  padding: 6px 0;
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
 .ps-best:first-child { border-top: 0; }
@@ -167,24 +170,33 @@
   font-size: 12px;
   color: #c5c9d2;
 }
-.ps-best-rate {
+.ps-best-rate { text-align: right; min-width: 56px; }
+.ps-best-rate-v {
+  display: block;
   font-size: 16px;
   font-weight: 700;
   color: #f4f4f6;
 }
-.ps-best-score { text-align: right; min-width: 64px; }
-.ps-best-k {
+.ps-best-rate-k {
   display: block;
+  margin-top: 2px;
   font-size: 12px;
   font-weight: 600;
   color: #c5c9d2;
 }
+.ps-best-score { text-align: right; min-width: 64px; }
 .ps-best-v {
   display: block;
-  margin-top: 2px;
   font-size: 16px;
   font-weight: 700;
   color: #f4f4f6;
+}
+.ps-best-k {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
 }
 
 .ps-hl-list { display: grid; }
@@ -241,10 +253,11 @@
 .ps-see-rivals {
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: space-between;
+  gap: 10px;
   width: 100%;
   min-height: 44px;
-  margin: 4px 0 4px;
+  margin: 4px 0 0;
   padding: 0;
   border: 0;
   background: transparent;
@@ -253,6 +266,7 @@
   font-weight: 600;
   cursor: pointer;
 }
+.ps-see-rivals .ps-chev { margin-left: auto; }
 
 .ps-rivals { display: grid; gap: 8px; }
 .ps-rival {

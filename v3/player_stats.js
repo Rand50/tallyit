@@ -266,9 +266,9 @@
 
   function bestMeta(gk, lowWins, coop) {
     if (coop) return { bestUnit: '', bestLabel: 'Co-op' };
-    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best Score' };
+    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best' };
     if (VP_GAMES[gk]) return { bestUnit: 'VP', bestLabel: 'Best VP' };
-    return { bestUnit: 'pts', bestLabel: 'Best pts' };
+    return { bestUnit: 'pts', bestLabel: 'Best' };
   }
 
   function streakLabel(n) {
@@ -470,9 +470,10 @@
       + '<img class="ps-best-art" src="' + esc(art) + '" alt="" width="44" height="44" decoding="async">'
       + '<div class="ps-best-main"><div class="ps-best-name">' + esc(r.gameName) + '</div>'
       + '<div class="ps-best-sub">' + r.played + ' played \u00b7 ' + r.wins + (r.wins === 1 ? ' win' : ' wins') + '</div></div>'
-      + '<div class="ps-best-rate">' + esc(wr) + '</div>'
-      + '<div class="ps-best-score"><span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span>'
-      + '<span class="ps-best-v">' + esc(best) + '</span></div></div>';
+      + '<div class="ps-best-rate"><span class="ps-best-rate-v">' + esc(wr) + '</span>'
+      + '<span class="ps-best-rate-k">Win rate</span></div>'
+      + '<div class="ps-best-score"><span class="ps-best-v">' + esc(best) + '</span>'
+      + '<span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span></div></div>';
   }
 
   function renderHighlightRow(r) {
@@ -492,7 +493,7 @@
     let html = '<div class="ps-streak" role="group" aria-label="Win streak">'
       + '<div class="ps-streak-now"><div class="ps-streak-v">' + esc(streakLabel(o.currentWinStreak)) + '</div>'
       + '<div class="ps-streak-l">Current win streak</div></div>'
-      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(streakLabel(o.bestWinStreak)) + '</div>'
+      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(String(o.bestWinStreak)) + '</div>'
       + '<div class="ps-streak-l">Best streak</div></div></div>';
 
     html += '<div class="ps-strip" role="group" aria-label="Summary">'
@@ -502,20 +503,22 @@
       + '</div>';
 
     html += '<div class="ps-stats-grid">';
-    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3><div class="ps-bests">';
+    html += '<div class="ps-block"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><div class="ps-bests">';
     stats.byGame.forEach((r) => { html += renderBestRow(r); });
-    html += '</div></section>';
+    html += '</div></section></div>';
 
-    html += '<section class="ps-card" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<div class="ps-block"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-h2h-h">';
     if (!stats.headToHead.length) {
       html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
     } else {
       html += '<div class="ps-hl-list">';
       stats.headToHead.slice(0, 3).forEach((r) => { html += renderHighlightRow(r); });
       html += '</div>';
-      html += '<button type="button" class="ps-see-rivals" data-ps="rivals">See all rivals &gt;</button>';
+      html += '<button type="button" class="ps-see-rivals" data-ps="rivals"><span>See all rivals</span>' + chevronSvg() + '</button>';
     }
-    html += '</section></div>';
+    html += '</section></div></div>';
     return html;
   }
 
@@ -839,11 +842,15 @@
     btn.hidden = !signedIn();
   }
 
+  function scrollHistoryTop() {
+    try { global.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (_) { try { global.scrollTo(0, 0); } catch (__) {} }
+  }
+
   function openMyStats() {
     if (global.showView) global.showView('history');
     setHistMode('stats');
-    const panel = byId('ps-stats-panel');
-    if (panel) panel.scrollIntoView({ block: 'start' });
+    scrollHistoryTop();
   }
 
   function friendFromRow(row) {
@@ -916,8 +923,7 @@
     openRivalKey = row && row.key ? row.key : null;
     if (global.showView) global.showView('history');
     setHistMode('rivals');
-    const panel = byId('ps-rivals-panel');
-    if (panel) panel.scrollIntoView({ block: 'start' });
+    scrollHistoryTop();
   }
 
   function openH2h(friend, rec) {
