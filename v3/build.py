@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v94-combined-release-2026-12-24'
+BUILD = 'v96-live-table-sync-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1664,6 +1664,22 @@ if 'id="extras-menu-css"' not in html:
 assert html.count('id="extras-menu"') == 1 and html.count('id="extras-menu-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('extras menu ok', len(html))
+# ---- v96 Live Table Scoreboard (Option A): Extras -> Live Table host sheet + ?join= guest view ----
+_lt_css = (V/'live_table.css').read_text()
+_lt_js = (V/'live_table.js').read_text(); assert 'global.TallyItLiveTable' in _lt_js and 'function buildSnapshot' in _lt_js
+for _n, _t in [('css', _lt_css), ('js', _lt_js)]:
+    assert not _emoji.search(_t), 'emoji in live table ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _lt_css, flags=re.S)): raise SystemExit('live_table.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="live-table-css"' not in html:
+    _lt_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _lt_css)
+    _lt_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _lt_css_out)
+    html = html.replace('</head>', '<style id="live-table-css">\n' + _lt_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="live-table">\n' + _lt_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="live-table"') == 1 and html.count('id="live-table-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('live table ok', len(html))
 
 
 

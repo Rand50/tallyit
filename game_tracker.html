@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v94-combined-release-2026-12-24">
+<meta name="score-tracker-build" content="v96-live-table-sync-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -26464,9 +26464,272 @@ body.tt-extras-header-overlay #view-active.view.active {
 html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-events: none !important; }
 
 </style>
+<style id="live-table-css">
+/* TallyIt v96 Live Table. High-contrast obsidian surfaces, 44px taps, no blur, no emoji. */
+
+.lt-sheet[hidden],
+.lt-guest[hidden],
+.lt-error[hidden],
+.lt-guest-actions[hidden] { display: none !important; }
+
+.lt-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(12, 13, 16, 0.72);
+  padding: calc(12px + var(--tt-sat, 0px)) 12px calc(12px + var(--tt-sab, 0px));
+  box-sizing: border-box;
+}
+.lt-sheet-card {
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: auto;
+  background: #14161b;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 16px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+.lt-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.lt-sheet-head h2 {
+  margin: 0;
+  font: 700 18px/1.2 -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  color: #f4f4f6;
+}
+.lt-icon-btn,
+.lt-btn {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: #1c1f27;
+  color: #f4f4f6;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 0 14px;
+  cursor: pointer;
+}
+.lt-btn-primary {
+  background: #f4f1ea;
+  color: #0c0d10;
+  border-color: #f4f1ea;
+}
+.lt-btn-danger {
+  width: 100%;
+  margin-top: 12px;
+  background: #3a1518;
+  color: #ffd6d6;
+  border-color: #8a3038;
+}
+.lt-status {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #d4a853;
+}
+.lt-qr {
+  display: flex;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  margin: 0 auto 12px;
+  width: min(100%, 240px);
+  box-sizing: border-box;
+}
+.lt-qr svg { width: 100%; height: auto; display: block; }
+.lt-code {
+  margin: 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #f4f4f6;
+}
+.lt-link {
+  margin: 8px 0 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #c5c9d3;
+  overflow-wrap: anywhere;
+}
+.lt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.lt-fine {
+  min-height: 20px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: #c5c9d3;
+}
+
+.lt-guest {
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: calc(16px + var(--tt-sat, 0px)) 16px calc(24px + var(--tt-sab, 0px));
+  background: #0c0d10;
+  color: #f4f4f6;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+}
+.lt-guest-head {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  grid-template-rows: auto auto;
+  gap: 8px 12px;
+  align-items: center;
+  max-width: 560px;
+  margin: 0 auto 16px;
+}
+.lt-mark {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #f4f1ea;
+  grid-row: 1 / span 2;
+  position: relative;
+}
+.lt-mark::before,
+.lt-mark::after {
+  content: '';
+  position: absolute;
+  background: #0c0d10;
+}
+.lt-mark::before { left: 12px; top: 10px; width: 3px; height: 24px; box-shadow: 8px 0 0 #0c0d10, 16px 0 0 #0c0d10; }
+.lt-mark::after { left: 10px; top: 26px; width: 24px; height: 3px; transform: rotate(-28deg); }
+.lt-brand {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #c5c9d3;
+  text-transform: uppercase;
+}
+.lt-guest-titles h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.lt-pill[hidden],
+.lt-round[hidden] { display: none !important; }
+.lt-pill {
+  justify-self: end;
+  min-height: 28px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #1c1f27;
+  color: #f4f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+.lt-pill.is-live { color: #0c0d10; background: #7dcea0; border-color: #7dcea0; }
+.lt-pill.is-live::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #0c0d10;
+  animation: lt-pulse 1.4s ease-in-out infinite;
+}
+.lt-pill.is-final { color: #0c0d10; background: #f4f1ea; border-color: #f4f1ea; }
+.lt-chip {
+  grid-column: 3;
+  justify-self: end;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #f4f4f6;
+}
+.lt-round {
+  max-width: 560px;
+  margin: 0 auto 12px;
+  font-size: 14px;
+  color: #c5c9d3;
+}
+.lt-board {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 560px;
+}
+.lt-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: #14161b;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f6;
+}
+.lt-row.is-lead {
+  border-color: #d4a853;
+  background: #1b1a14;
+}
+.lt-row.is-changed { animation: lt-flash 400ms ease; }
+.lt-place { font-weight: 700; color: #d4a853; }
+.lt-name { font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+.lt-score { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.lt-guest-actions {
+  max-width: 560px;
+  margin: 16px auto 0;
+}
+.lt-guest-actions .lt-btn { width: 100%; }
+.lt-error {
+  max-width: 420px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+.lt-error h1 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0 0 16px;
+}
+.lt-error .lt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+@keyframes lt-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+@keyframes lt-flash {
+  from { background: #2a2618; }
+  to { background: #14161b; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lt-pill.is-live::before,
+  .lt-row.is-changed { animation: none; }
+}
+@media (min-width: 700px) {
+  .lt-sheet { align-items: center; }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v94-combined-release-2026-12-24 -->
+<!-- Build: v96-live-table-sync-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26591,7 +26854,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v94-combined-release-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v96-live-table-sync-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -30362,15 +30625,34 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   }
   function cancelAsk() { if (pendingAsk) pendingAsk.resolve('cancel'); closeKeep(); }
 
+  // Narrow guest exception: ?join=<code> opens the read-only Live Table scoreboard with no sign-in.
+  // Every other route stays gated. Detection lives here so auth.html can skip the card.
+  function liveJoinCode(href) {
+    try {
+      const u = new URL(String(href || (global.location && global.location.href) || ''), 'https://tallyit.fun/');
+      if (!u.searchParams.has('join')) return null;
+      return String(u.searchParams.get('join') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    } catch (_) { return null; }
+  }
+  function hasLiveJoin(href) {
+    try {
+      const u = new URL(String(href || (global.location && global.location.href) || ''), 'https://tallyit.fun/');
+      return u.searchParams.has('join');
+    } catch (_) {
+      return /[?&]join=/i.test(String(href || ''));
+    }
+  }
+
   global.TallyItAuthGate = {
     ownerId: () => activeOwner,
     prepareOwner, keepLegacy, dismissLegacy, pendingLegacy, askKeep, cancelAsk,
     signedOut: () => { activeOwner = null; cancelAsk(); },
     markVerified, clearVerified, withinGrace, lastVerified,
+    liveJoinCode, hasLiveJoin,
     GRACE_MS, LIVE_KEYS: LIVE_KEYS.slice(), OWNER_KEY, STASH_PREFIX, VERIFIED_KEY,
     _counts: counts, _keepCopy: keepCopy
   };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -53583,6 +53865,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     catch (e) { console.warn('[tracker] persist failed', e); }
     dockNotify();
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onPersist === 'function') TallyItLiveTable.onPersist(currentGame);
+    } catch (_) {}
   }
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
@@ -54469,6 +54754,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
     ));
     if (S) S.finishSession(id, { record: false });
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameDeleted === 'function') TallyItLiveTable.onGameDeleted(id);
+    } catch (_) {}
     if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
       try { TallyItGameTimer.clearSession(id); } catch (_) {}
     }
@@ -54803,6 +55091,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     showView('history');
     saveData();
     shareFinishedGame(finished);
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameLogged === 'function') TallyItLiveTable.onGameLogged(finished);
+    } catch (_) {}
     dockNotify(endedType);
     return finished;
   }
@@ -65455,8 +65746,38 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function liveJoinActive() {
+    try { return !!(GATE() && typeof GATE().hasLiveJoin === 'function' && GATE().hasLiveJoin()); } catch (_) { return false; }
+  }
+  function showLiveJoinGuest() {
+    const { loginView, appShell } = getEls();
+    stopChecking();
+    shownUserId = null;
+    gateMode = null;
+    guardSet(false);
+    if (appShell) {
+      appShell.hidden = true;
+      appShell.classList.add('auth-hidden', 'hidden');
+      appShell.style.setProperty('display', 'none', 'important');
+    }
+    if (loginView) {
+      loginView.hidden = true;
+      loginView.classList.add('auth-hidden');
+      loginView.style.setProperty('display', 'none', 'important');
+    }
+    try {
+      if (window.TallyItLiveTable && typeof window.TallyItLiveTable.mountGuestIfNeeded === 'function') {
+        window.TallyItLiveTable.mountGuestIfNeeded();
+      }
+    } catch (_) {}
+  }
   function showSignedOutUI() {
     document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia');
+    const pendingSave = document.getElementById('login-view');
+    if (liveJoinActive() && !(pendingSave && pendingSave.dataset.ltSave === '1')) {
+      showLiveJoinGuest();
+      return;
+    }
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -65746,6 +66067,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     })().finally(() => { setTimeout(() => { unauthCheck = null; }, 3000); });
   }
   async function runGate() {
+    if (liveJoinActive()) {
+      showLiveJoinGuest();
+      return null;
+    }
     const deadline = Date.now() + VERIFY_BUDGET_MS;
     if (isOffline()) { // getSession() can hang offline (expired token refresh retries); decide from storage now
       const stored = readStoredSession();
@@ -65831,6 +66156,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sb.auth.onAuthStateChange((event, session) => {
       setTimeout(() => { // never call Supabase inside the callback (auth lock)
         if (event === 'SIGNED_OUT') { gen++; stopChecking(); applySession(null, 'SIGNED_OUT'); return; }
+        if (liveJoinActive() && event !== 'SIGNED_IN' && event !== 'TOKEN_REFRESHED') return;
         if (!session || !session.user || event === 'INITIAL_SESSION') return;
         const uid = session.user.id;
         if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
@@ -80628,6 +80954,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     let html =
       '<div class="tt-ex-sec">' +
+        '<div class="tt-ex-kicker">Live Table</div>' +
+        '<button type="button" class="tt-ex-tool" data-ex="live-table">' +
+          '<span class="tt-ex-tool-lbl">Live Table</span>' +
+          '<span class="tt-ex-tool-hint">Share a live scoreboard</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="tt-ex-sec">' +
         '<div class="tt-ex-kicker">Timer</div>' +
         '<div class="tt-ex-timer">' +
           '<span class="tt-ex-live" data-ex="timer-live">' + (snap.live || '0:00') + '</span>' +
@@ -80712,6 +81045,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (k === 'count-inc' && sid) { putCounter(sid, bumpCounter(getCounter(sid), 1)); paintCounter(); return; }
     if (k === 'count-dec' && sid) { putCounter(sid, bumpCounter(getCounter(sid), -1)); paintCounter(); return; }
     if (k === 'count-reset' && sid) { putCounter(sid, resetCounter()); paintCounter(); return; }
+    if (k === 'live-table') {
+      close();
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.openHost === 'function') TallyItLiveTable.openHost();
+      return;
+    }
     if (k === 'tool') {
       const id = t.getAttribute('data-tool');
       if (id === 'scan-castle') {
@@ -80785,6 +81123,744 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const api = Object.assign({}, PURE, { sync, open: () => setOpen(true), close, toggle, render: sync });
   global.TallyItExtras = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="live-table">
+/* TallyIt v96 Live Table Scoreboard (Option A).
+   Host: Extras -> Live Table. Guest: ?join=CODE, no sign-up.
+   Snapshot is a sanitized scoreboard only. Node tests: v3/tests/live_table_tests.js */
+(function (global) {
+  'use strict';
+
+  const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const CODE_RE = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
+  const STORE_KEY = 'tallyit_live_table_v1';
+  const PENDING_SAVE_KEY = 'tallyit_live_table_pending_save_v1';
+  const JOIN_ORIGIN = 'https://tallyit.fun/';
+  const DEBOUNCE_MS = 400;
+  const POLL_MS = 5000;
+  const PII_KEYS = [
+    'userId', 'user_id', 'email', 'note', 'notes', 'photo', 'photo_path', 'photoPath',
+    'thumb', 'thumb_path', 'undo', 'undoStack', 'undoHistory', 'customUndo', 'members',
+    'created_by', 'createdBy', 'ownerId', 'host_user_id'
+  ];
+
+  function normalizeCode(raw) {
+    return String(raw == null ? '' : raw).trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+  }
+
+  function isValidCode(code) {
+    return CODE_RE.test(String(code || ''));
+  }
+
+  function joinCodeFromUrl(href) {
+    try {
+      const u = new URL(String(href || ''), 'https://tallyit.fun/');
+      if (!u.searchParams.has('join')) return null;
+      return normalizeCode(u.searchParams.get('join'));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function hasJoinParam(href) {
+    try {
+      const u = new URL(String(href || ''), 'https://tallyit.fun/');
+      return u.searchParams.has('join');
+    } catch (_) {
+      return /[?&]join=/i.test(String(href || ''));
+    }
+  }
+
+  function joinUrl(code) {
+    return JOIN_ORIGIN + '?join=' + encodeURIComponent(normalizeCode(code));
+  }
+
+  function channelName(roomId) {
+    return 'live-table-' + String(roomId || '');
+  }
+
+  function stripPii(value) {
+    if (Array.isArray(value)) return value.map(stripPii);
+    if (!value || typeof value !== 'object') return value;
+    const out = {};
+    Object.keys(value).forEach((k) => {
+      if (PII_KEYS.indexOf(k) >= 0) return;
+      if (/email|userid|user_id|photo|note|undo/i.test(k)) return;
+      out[k] = stripPii(value[k]);
+    });
+    return out;
+  }
+
+  function playerStatus(p, gameKey) {
+    if (gameKey === 'spoons') {
+      if (p && p.eliminatedRound != null) return 'out';
+      if (p && p.isWinner) return 'winner';
+      return 'in';
+    }
+    if (p && p.isWinner) return 'winner';
+    return 'playing';
+  }
+
+  function roundLabelOf(desc, record) {
+    const rec = record || {};
+    if (rec.endTime || rec.ended_at) return 'Final';
+    const rounds = desc && Array.isArray(desc.rounds) ? desc.rounds : [];
+    if (rounds.length) {
+      const last = rounds[rounds.length - 1];
+      if (last && last.label) return String(last.label);
+      return 'Round ' + rounds.length;
+    }
+    if (Array.isArray(rec.rounds) && rec.rounds.length) return 'Round ' + rec.rounds.length;
+    if (desc && desc.mode === 'eliminations' && desc.extra && Array.isArray(desc.extra.eliminations)) {
+      return 'Round ' + desc.extra.eliminations.length;
+    }
+    return 'In progress';
+  }
+
+  function rankedPlayers(desc) {
+    const rows = (desc && Array.isArray(desc.players) ? desc.players : []).map((p) => ({
+      name: String((p && p.name) || 'Player').slice(0, 80),
+      score: Number(p && p.score) || 0,
+      place: Number(p && p.place) || 0,
+      isWinner: !!(p && p.isWinner),
+      status: playerStatus(p, desc && desc.gameKey)
+    }));
+    rows.sort((a, b) => (a.place - b.place) || (b.score - a.score) || a.name.localeCompare(b.name));
+    return rows;
+  }
+
+  function buildSnapshot(record, describeFn) {
+    const rec = record || {};
+    let desc = null;
+    try {
+      if (typeof describeFn === 'function') desc = describeFn(rec);
+    } catch (_) { desc = null; }
+    if (!desc) {
+      const players = Array.isArray(rec.players) ? rec.players : [];
+      desc = {
+        gameKey: rec.type || rec.game_type || 'other',
+        gameName: rec.gameName || rec.game_name || 'Game',
+        players: players.map((p, i) => ({
+          name: (p && p.name) || ('Player ' + (i + 1)),
+          score: Number(p && p.score) || 0,
+          place: i + 1,
+          isWinner: false
+        })),
+        rounds: Array.isArray(rec.rounds) ? rec.rounds.map((r, i) => ({ label: 'Round ' + (i + 1) })) : []
+      };
+    }
+    const ended = !!(rec.endTime || rec.ended_at);
+    const snap = {
+      gameTitle: String(desc.gameName || rec.gameName || 'Game').slice(0, 80),
+      gameType: String(desc.gameKey || rec.type || 'other').slice(0, 40),
+      roundLabel: roundLabelOf(desc, rec),
+      status: ended ? 'ended' : 'open',
+      updatedAt: new Date().toISOString(),
+      players: rankedPlayers(desc)
+    };
+    return sanitizeSnapshot(snap);
+  }
+
+  function sanitizeSnapshot(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const playersIn = Array.isArray(src.players) ? src.players : [];
+    const players = [];
+    playersIn.forEach((p) => {
+      if (!p || typeof p !== 'object') return;
+      const name = String(p.name || p.displayName || p.display_name || '').trim().slice(0, 80);
+      if (!name) return;
+      players.push({
+        name: name,
+        score: Number(p.score) || 0,
+        place: Number(p.place) || 0,
+        isWinner: !!(p.isWinner || p.winner),
+        status: String(p.status || (p.isWinner ? 'winner' : 'playing')).slice(0, 24)
+      });
+    });
+    const st = String(src.status || 'open').toLowerCase();
+    return {
+      gameTitle: String(src.gameTitle || src.game_title || src.gameName || '').slice(0, 80),
+      gameType: String(src.gameType || src.game_type || src.type || '').slice(0, 40),
+      roundLabel: String(src.roundLabel || src.round_label || '').slice(0, 80),
+      status: (st === 'ended' || st === 'final') ? 'ended' : 'open',
+      updatedAt: String(src.updatedAt || src.updated_at || ''),
+      players: players
+    };
+  }
+
+  function snapshotHasPii(snap) {
+    const json = JSON.stringify(snap || {});
+    if (/"userId"|"user_id"|"email"|"photo"|"notes"|"undo/i.test(json)) return true;
+    const walk = (v) => {
+      if (!v || typeof v !== 'object') return false;
+      if (Array.isArray(v)) return v.some(walk);
+      return Object.keys(v).some((k) => PII_KEYS.indexOf(k) >= 0 || /email|userid|user_id|photo|note|undo/i.test(k) || walk(v[k]));
+    };
+    return walk(snap);
+  }
+
+  function historyRecordFromSnapshot(snap, code) {
+    const s = sanitizeSnapshot(snap);
+    const winners = s.players.filter((p) => p.isWinner).map((p) => p.name);
+    return {
+      id: 'live-' + normalizeCode(code || 'table') + '-' + Date.now(),
+      type: s.gameType || 'other',
+      gameName: s.gameTitle || 'Game',
+      players: s.players.map((p) => ({ name: p.name, score: p.score })),
+      winner: winners.join(', '),
+      endTime: s.updatedAt || new Date().toISOString(),
+      liveTableImport: true,
+      liveTableCode: normalizeCode(code || '')
+    };
+  }
+
+  const PURE = {
+    ALPHABET, CODE_RE, STORE_KEY, PENDING_SAVE_KEY, JOIN_ORIGIN, DEBOUNCE_MS, POLL_MS, PII_KEYS,
+    normalizeCode, isValidCode, joinCodeFromUrl, hasJoinParam, joinUrl, channelName,
+    stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  function byId(id) { return doc.getElementById(id); }
+  function sb() { return global.sb || null; }
+  function currentGame() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState ? ScoreTracker.getState() : null;
+      return st && st.currentGame ? st.currentGame : null;
+    } catch (_) { return null; }
+  }
+  function sessionIdOf(g) { return g ? String(g.sessionId || g.id || '') : ''; }
+  function describeFn() {
+    return global.TallyItRecordTools && typeof TallyItRecordTools.describeRecord === 'function'
+      ? TallyItRecordTools.describeRecord
+      : null;
+  }
+
+  function readStore() {
+    try {
+      const raw = global.localStorage && localStorage.getItem(STORE_KEY);
+      const o = raw ? JSON.parse(raw) : null;
+      return o && typeof o === 'object' ? o : null;
+    } catch (_) { return null; }
+  }
+  function writeStore(v) {
+    try {
+      if (!global.localStorage) return;
+      if (!v) localStorage.removeItem(STORE_KEY);
+      else localStorage.setItem(STORE_KEY, JSON.stringify(v));
+    } catch (_) {}
+  }
+
+  let host = readStore();
+  let hostChannel = null;
+  let guestChannel = null;
+  let publishTimer = 0;
+  let pollTimer = 0;
+  let guestState = null;
+  let watchers = 0;
+  let presenceOn = false;
+  let lastScores = {};
+
+  async function rpc(name, args) {
+    const client = sb();
+    if (!client || typeof client.rpc !== 'function') return { data: null, error: { message: 'offline' } };
+    try { return await client.rpc(name, args || {}); }
+    catch (e) { return { data: null, error: { message: (e && e.message) || 'rpc_failed' } }; }
+  }
+
+  function ensureHostSheet() {
+    let el = byId('lt-host-sheet');
+    if (el) return el;
+    el = doc.createElement('section');
+    el.id = 'lt-host-sheet';
+    el.className = 'lt-sheet';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'lt-host-title');
+    el.innerHTML =
+      '<div class="lt-sheet-card">' +
+        '<header class="lt-sheet-head">' +
+          '<h2 id="lt-host-title">Live Table</h2>' +
+          '<button type="button" class="lt-icon-btn" data-lt="close" aria-label="Close">Close</button>' +
+        '</header>' +
+        '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
+        '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
+        '<p class="lt-code" id="lt-host-code"></p>' +
+        '<p class="lt-link" id="lt-host-link"></p>' +
+        '<div class="lt-actions">' +
+          '<button type="button" class="lt-btn" data-lt="copy">Copy</button>' +
+          '<button type="button" class="lt-btn" data-lt="share">Share Link</button>' +
+        '</div>' +
+        '<button type="button" class="lt-btn lt-btn-danger" data-lt="end">End Live Table</button>' +
+        '<p class="lt-fine" id="lt-host-fine"></p>' +
+      '</div>';
+    doc.body.appendChild(el);
+    el.addEventListener('click', onHostClick);
+    return el;
+  }
+
+  function paintHost() {
+    const sheet = ensureHostSheet();
+    if (!host) return;
+    const codeEl = byId('lt-host-code');
+    const linkEl = byId('lt-host-link');
+    const qr = byId('lt-host-qr');
+    const status = byId('lt-host-status');
+    const url = joinUrl(host.code);
+    if (codeEl) codeEl.textContent = host.code;
+    if (linkEl) linkEl.textContent = url;
+    if (qr) {
+      try { qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url) : ''; }
+      catch (_) { qr.innerHTML = ''; }
+    }
+    if (status) {
+      let label = host.status === 'ended' ? 'Final · Standings locked' : 'Live · Updating automatically';
+      if (presenceOn && watchers > 0) label += ' · ' + watchers + (watchers === 1 ? ' watcher' : ' watchers');
+      status.textContent = label;
+    }
+    sheet.hidden = false;
+    doc.documentElement.classList.add('tt-sheet-open');
+  }
+
+  function closeHostSheet() {
+    const sheet = byId('lt-host-sheet');
+    if (sheet) sheet.hidden = true;
+    if (!byId('lt-guest') || byId('lt-guest').hidden) doc.documentElement.classList.remove('tt-sheet-open');
+  }
+
+  async function copyText(text) {
+    try {
+      if (global.navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (_) {}
+    try {
+      const ta = doc.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      doc.body.appendChild(ta);
+      ta.select();
+      const ok = doc.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (_) { return false; }
+  }
+
+  async function shareLink(url, code) {
+    try {
+      if (global.navigator && typeof navigator.share === 'function') {
+        await navigator.share({ title: 'TallyIt Live Table', text: 'Join live table ' + code, url: url });
+        return;
+      }
+    } catch (_) {}
+    await copyText(url);
+  }
+
+  function onHostClick(e) {
+    const t = e.target.closest && e.target.closest('[data-lt]');
+    if (!t) {
+      if (e.target && e.target.id === 'lt-host-sheet') closeHostSheet();
+      return;
+    }
+    const k = t.getAttribute('data-lt');
+    if (k === 'close') { closeHostSheet(); return; }
+    if (!host) return;
+    const url = joinUrl(host.code);
+    if (k === 'copy') {
+      copyText(url).then((ok) => {
+        const fine = byId('lt-host-fine');
+        if (fine) fine.textContent = ok ? 'Link copied' : 'Could not copy';
+      });
+      return;
+    }
+    if (k === 'share') { shareLink(url, host.code); return; }
+    if (k === 'end') { endHost(true); }
+  }
+
+  function subscribeHost(roomId) {
+    const client = sb();
+    if (!client || typeof client.channel !== 'function' || !roomId) return;
+    try {
+      if (hostChannel && typeof client.removeChannel === 'function') client.removeChannel(hostChannel);
+    } catch (_) {}
+    try {
+      hostChannel = client.channel(channelName(roomId), { config: { presence: { key: 'host' }, broadcast: { self: false } } });
+      hostChannel.on('presence', { event: 'sync' }, () => {
+        try {
+          const state = hostChannel.presenceState ? hostChannel.presenceState() : {};
+          let n = 0;
+          Object.keys(state || {}).forEach((k) => { if (k !== 'host') n += (state[k] || []).length || 1; });
+          watchers = n;
+          presenceOn = true;
+          if (byId('lt-host-sheet') && !byId('lt-host-sheet').hidden) paintHost();
+        } catch (_) {}
+      });
+      hostChannel.subscribe((st) => {
+        presenceOn = st === 'SUBSCRIBED';
+        if (presenceOn && hostChannel.track) {
+          try { hostChannel.track({ role: 'host' }); } catch (_) {}
+        }
+      });
+    } catch (_) {
+      hostChannel = null;
+      presenceOn = false;
+    }
+  }
+
+  function broadcastSnap(snap) {
+    if (!hostChannel || !host) return;
+    try {
+      hostChannel.send({ type: 'broadcast', event: 'snapshot', payload: { snapshot: snap, status: host.status, version: host.version } });
+    } catch (_) {}
+  }
+
+  async function openHost() {
+    const g = currentGame();
+    if (!g) return;
+    const sid = sessionIdOf(g);
+    const snap = buildSnapshot(g, describeFn());
+    const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
+    if (res.error || !res.data) {
+      ensureHostSheet();
+      const fine = byId('lt-host-fine');
+      if (fine) fine.textContent = 'Could not start a live table. Try again.';
+      byId('lt-host-sheet').hidden = false;
+      return;
+    }
+    const data = res.data;
+    host = {
+      roomId: data.room_id,
+      code: data.code,
+      status: data.status || 'open',
+      version: data.version || 1,
+      sessionId: sid,
+      expiresAt: data.expires_at
+    };
+    writeStore(host);
+    subscribeHost(host.roomId);
+    paintHost();
+    schedulePublish();
+  }
+
+  function schedulePublish() {
+    if (!host || host.status === 'ended') return;
+    if (publishTimer) global.clearTimeout(publishTimer);
+    publishTimer = global.setTimeout(() => { publishTimer = 0; publishNow(); }, DEBOUNCE_MS);
+  }
+
+  async function publishNow() {
+    if (!host || host.status === 'ended') return;
+    const g = currentGame();
+    if (!g) return;
+    if (sessionIdOf(g) && host.sessionId && sessionIdOf(g) !== host.sessionId) return;
+    const snap = buildSnapshot(g, describeFn());
+    const res = await rpc('live_table_publish', { p_room_id: host.roomId, p_snapshot: snap, p_status: 'open' });
+    if (res.data && res.data.version) host.version = res.data.version;
+    writeStore(host);
+    broadcastSnap(snap);
+  }
+
+  async function endHost(fromButton) {
+    if (!host) { closeHostSheet(); return; }
+    const g = currentGame();
+    const snap = g ? buildSnapshot(g, describeFn()) : (host.lastSnap || sanitizeSnapshot({ status: 'ended' }));
+    snap.status = 'ended';
+    snap.roundLabel = snap.roundLabel || 'Final';
+    await rpc('live_table_end', { p_room_id: host.roomId, p_final_snapshot: snap });
+    host.status = 'ended';
+    host.lastSnap = snap;
+    writeStore(host);
+    broadcastSnap(snap);
+    if (fromButton) paintHost();
+    else {
+      closeHostSheet();
+      host = null;
+      writeStore(null);
+    }
+  }
+
+  function onPersist(game) {
+    if (!host || host.status === 'ended') return;
+    if (!game) return;
+    const sid = sessionIdOf(game);
+    if (host.sessionId && sid && sid !== host.sessionId) return;
+    schedulePublish();
+  }
+
+  function onGameLogged(record) {
+    if (!host) return;
+    const snap = buildSnapshot(record || currentGame() || {}, describeFn());
+    snap.status = 'ended';
+    snap.roundLabel = 'Final';
+    rpc('live_table_end', { p_room_id: host.roomId, p_final_snapshot: snap }).then(() => {
+      broadcastSnap(snap);
+      host = null;
+      writeStore(null);
+      closeHostSheet();
+    });
+  }
+
+  function onGameDeleted() {
+    if (!host) return;
+    endHost(false);
+  }
+
+  function ensureGuest() {
+    let el = byId('lt-guest');
+    if (el) return el;
+    el = doc.createElement('main');
+    el.id = 'lt-guest';
+    el.className = 'lt-guest';
+    el.hidden = true;
+    el.innerHTML =
+      '<header class="lt-guest-head">' +
+        '<div class="lt-mark" aria-hidden="true"></div>' +
+        '<div class="lt-guest-titles">' +
+          '<p class="lt-brand">TallyIt</p>' +
+          '<h1 id="lt-guest-game">Live Table</h1>' +
+        '</div>' +
+        '<span class="lt-pill" id="lt-guest-pill">LIVE</span>' +
+        '<span class="lt-chip" id="lt-guest-code"></span>' +
+      '</header>' +
+      '<p class="lt-round" id="lt-guest-round"></p>' +
+      '<ol class="lt-board" id="lt-guest-board"></ol>' +
+      '<div class="lt-guest-actions" id="lt-guest-actions" hidden>' +
+        '<button type="button" class="lt-btn lt-btn-primary" data-ltg="save">Save to my History</button>' +
+      '</div>' +
+      '<section class="lt-error" id="lt-guest-error" hidden>' +
+        '<h1>This live table has ended or wasn\'t found</h1>' +
+        '<a class="lt-btn lt-btn-primary" href="https://tallyit.fun/">Go to TallyIt</a>' +
+      '</section>';
+    doc.body.appendChild(el);
+    el.addEventListener('click', onGuestClick);
+    return el;
+  }
+
+  function showGuestShell() {
+    const login = byId('login-view');
+    const app = byId('app-shell');
+    if (login) {
+      login.hidden = true;
+      login.classList.add('auth-hidden');
+      login.style.setProperty('display', 'none', 'important');
+    }
+    if (app) {
+      app.hidden = true;
+      app.classList.add('auth-hidden', 'hidden');
+      app.style.setProperty('display', 'none', 'important');
+    }
+    const g = ensureGuest();
+    g.hidden = false;
+    doc.body.classList.add('lt-guest-on');
+  }
+
+  function paintGuest(payload) {
+    showGuestShell();
+    const err = byId('lt-guest-error');
+    const board = byId('lt-guest-board');
+    const actions = byId('lt-guest-actions');
+    if (!payload) {
+      if (err) err.hidden = false;
+      if (board) board.innerHTML = '';
+      if (actions) actions.hidden = true;
+      const game = byId('lt-guest-game');
+      const pill = byId('lt-guest-pill');
+      const round = byId('lt-guest-round');
+      if (game) game.textContent = 'Live Table';
+      if (pill) { pill.hidden = true; pill.classList.remove('is-live', 'is-final'); }
+      if (round) round.hidden = true;
+      return;
+    }
+    if (err) err.hidden = true;
+    const pillOn = byId('lt-guest-pill');
+    const roundOn = byId('lt-guest-round');
+    if (pillOn) pillOn.hidden = false;
+    if (roundOn) roundOn.hidden = false;
+    const snap = sanitizeSnapshot(payload.snapshot || payload);
+    const ended = (payload.status || snap.status) === 'ended';
+    const game = byId('lt-guest-game');
+    const pill = byId('lt-guest-pill');
+    const codeEl = byId('lt-guest-code');
+    const round = byId('lt-guest-round');
+    if (game) game.textContent = snap.gameTitle || 'Live Table';
+    if (pill) {
+      pill.textContent = ended ? 'FINAL' : 'LIVE';
+      pill.classList.toggle('is-live', !ended);
+      pill.classList.toggle('is-final', ended);
+    }
+    if (codeEl) codeEl.textContent = payload.code || '';
+    if (round) round.textContent = snap.roundLabel || (ended ? 'Final' : 'In progress');
+    if (board) {
+      board.innerHTML = snap.players.map((p) => {
+        const prev = lastScores[p.name];
+        const changed = prev != null && Number(prev) !== Number(p.score);
+        lastScores[p.name] = p.score;
+        const lead = p.place === 1 ? ' is-lead' : '';
+        const flash = changed ? ' is-changed' : '';
+        return '<li class="lt-row' + lead + flash + '">' +
+          '<span class="lt-place">' + (p.place || '') + '</span>' +
+          '<span class="lt-name"></span>' +
+          '<span class="lt-score">' + p.score + '</span>' +
+          '</li>';
+      }).join('');
+      const names = board.querySelectorAll('.lt-name');
+      snap.players.forEach((p, i) => { if (names[i]) names[i].textContent = p.name; });
+    }
+    if (actions) actions.hidden = !ended;
+    guestState = { payload: payload, snap: snap, ended: ended };
+  }
+
+  async function fetchJoin(code) {
+    const res = await rpc('live_table_join', { p_code: code });
+    if (res.error || !res.data || !res.data.room_id) return null;
+    return res.data;
+  }
+
+  function subscribeGuest(roomId) {
+    const client = sb();
+    if (!client || typeof client.channel !== 'function' || !roomId) return;
+    try {
+      if (guestChannel && typeof client.removeChannel === 'function') client.removeChannel(guestChannel);
+    } catch (_) {}
+    try {
+      guestChannel = client.channel(channelName(roomId), { config: { presence: { key: 'guest-' + Math.random().toString(36).slice(2, 8) } } });
+      guestChannel.on('broadcast', { event: 'snapshot' }, (msg) => {
+        const payload = msg && (msg.payload || msg);
+        if (!payload) return;
+        const next = Object.assign({}, guestState && guestState.payload, {
+          snapshot: payload.snapshot || payload,
+          status: payload.status || (payload.snapshot && payload.snapshot.status) || 'open',
+          version: payload.version
+        });
+        paintGuest(next);
+      });
+      guestChannel.subscribe((st) => {
+        if (st === 'SUBSCRIBED' && guestChannel.track) {
+          try { guestChannel.track({ role: 'guest' }); } catch (_) {}
+        }
+      });
+    } catch (_) { guestChannel = null; }
+  }
+
+  async function pollGuest(code) {
+    const data = await fetchJoin(code);
+    if (!data) { paintGuest(null); return; }
+    paintGuest(data);
+    if (data.room_id) subscribeGuest(data.room_id);
+  }
+
+  function startGuest(code) {
+    showGuestShell();
+    const norm = normalizeCode(code);
+    const codeEl = byId('lt-guest-code');
+    if (codeEl) codeEl.textContent = isValidCode(norm) ? norm : '';
+    if (!isValidCode(norm)) { paintGuest(null); return; }
+    pollGuest(norm);
+    if (pollTimer) global.clearInterval(pollTimer);
+    pollTimer = global.setInterval(() => { pollGuest(norm); }, POLL_MS);
+    doc.addEventListener('visibilitychange', () => {
+      if (doc.visibilityState === 'visible') pollGuest(norm);
+    });
+  }
+
+  function currentUserId() {
+    try {
+      if (global.ScoreAuth && ScoreAuth.getUser) return null;
+    } catch (_) {}
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^sb-[a-z0-9]+-auth-token$/.test(k)) {
+          const v = JSON.parse(localStorage.getItem(k) || 'null');
+          if (v && v.user && v.user.id) return v.user.id;
+        }
+      }
+    } catch (_) {}
+    return null;
+  }
+
+  function saveHistoryLocal(rec) {
+    try {
+      const raw = localStorage.getItem('gst_cache');
+      const cache = raw ? JSON.parse(raw) : { players: [], history: [] };
+      cache.history = Array.isArray(cache.history) ? cache.history : [];
+      cache.history.unshift(rec);
+      cache.pendingSync = true;
+      cache.updatedAt = new Date().toISOString();
+      localStorage.setItem('gst_cache', JSON.stringify(cache));
+      return true;
+    } catch (_) { return false; }
+  }
+
+  async function onGuestClick(e) {
+    const t = e.target.closest && e.target.closest('[data-ltg]');
+    if (!t) return;
+    if (t.getAttribute('data-ltg') !== 'save') return;
+    if (!guestState || !guestState.snap) return;
+    const rec = historyRecordFromSnapshot(guestState.snap, guestState.payload && guestState.payload.code);
+    const uid = currentUserId();
+    if (!uid) {
+      try { sessionStorage.setItem(PENDING_SAVE_KEY, JSON.stringify(rec)); } catch (_) {}
+      const login = byId('login-view');
+      const guest = byId('lt-guest');
+      if (guest) guest.hidden = true;
+      if (login) {
+        login.dataset.ltSave = '1';
+        login.hidden = false;
+        login.classList.remove('auth-hidden');
+        login.classList.add('active');
+        login.style.display = 'flex';
+      }
+      doc.body.classList.remove('lt-guest-on');
+      return;
+    }
+    saveHistoryLocal(rec);
+    t.textContent = 'Saved to History';
+    t.disabled = true;
+  }
+
+  function maybeFinishPendingSave() {
+    try {
+      const raw = sessionStorage.getItem(PENDING_SAVE_KEY);
+      if (!raw) return;
+      const rec = JSON.parse(raw);
+      if (rec && currentUserId()) {
+        saveHistoryLocal(rec);
+        sessionStorage.removeItem(PENDING_SAVE_KEY);
+      }
+    } catch (_) {}
+  }
+
+  function isLiveJoinVisit() {
+    return hasJoinParam(global.location && global.location.href);
+  }
+
+  function mountGuestIfNeeded() {
+    if (!isLiveJoinVisit()) return false;
+    const code = joinCodeFromUrl(global.location.href) || '';
+    startGuest(code);
+    return true;
+  }
+
+  const api = Object.assign({}, PURE, {
+    openHost, closeHostSheet, onPersist, onGameLogged, onGameDeleted,
+    mountGuestIfNeeded, isLiveJoinVisit, startGuest, paintGuest, maybeFinishPendingSave,
+    getHost: () => host
+  });
+  global.TallyItLiveTable = api;
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', maybeFinishPendingSave);
+  else maybeFinishPendingSave();
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

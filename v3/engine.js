@@ -185,6 +185,9 @@
     }
     catch (e) { console.warn('[tracker] persist failed', e); }
     dockNotify();
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onPersist === 'function') TallyItLiveTable.onPersist(currentGame);
+    } catch (_) {}
   }
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
@@ -1071,6 +1074,9 @@
       || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
     ));
     if (S) S.finishSession(id, { record: false });
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameDeleted === 'function') TallyItLiveTable.onGameDeleted(id);
+    } catch (_) {}
     if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
       try { TallyItGameTimer.clearSession(id); } catch (_) {}
     }
@@ -1405,6 +1411,9 @@
     showView('history');
     saveData();
     shareFinishedGame(finished);
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameLogged === 'function') TallyItLiveTable.onGameLogged(finished);
+    } catch (_) {}
     dockNotify(endedType);
     return finished;
   }
