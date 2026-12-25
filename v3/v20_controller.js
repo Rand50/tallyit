@@ -326,11 +326,16 @@
   function syncStatusMirror() {
     const el = $('sync-status'); if (!el) return;
     const txt = (el.textContent || '').trim(), err = el.dataset.state === 'error';
-    const label = txt || 'Signed in';
-    if (el.getAttribute('title') !== label) el.setAttribute('title', label);
-    if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
+    const pending = !err && !!txt && !/^synced$/i.test(txt);
+    const label = (err || pending) ? (txt || 'Sync issue') : 'Signed in';
+    if (el.getAttribute('title') !== (txt || 'Sync status')) el.setAttribute('title', txt || 'Sync status');
+    if (el.getAttribute('aria-label') !== (txt || 'Sync status')) el.setAttribute('aria-label', txt || 'Sync status');
     const ms = $('v20-hmenu-sync'); if (ms) ms.textContent = label;
-    const md = $('v20-hmenu-dot'); if (md) md.dataset.state = err ? 'error' : 'ok';
+    const md = $('v20-hmenu-dot');
+    if (md) {
+      md.dataset.state = err ? 'error' : (pending ? 'pending' : 'ok');
+      md.hidden = !(err || pending);
+    }
   }
   function headerMenuOpen() { const m = $('v20-header-menu'); return !!(m && !m.hidden); }
   function openHeaderMenu() {

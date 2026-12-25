@@ -1681,6 +1681,7 @@ print('v95 core ux ok', len(html))
 # ---- v96 Live Table Scoreboard (Option A): Extras -> Live Table host sheet + ?join= guest view ----
 _lt_css = (V/'live_table.css').read_text()
 _lt_js = (V/'live_table.js').read_text(); assert 'global.TallyItLiveTable' in _lt_js and 'function buildSnapshot' in _lt_js
+assert 'id="lt-host-live"' in _lt_js and 'id="lt-host-error"' in _lt_js and 'data-lt="retry"' in _lt_js
 for _n, _t in [('css', _lt_css), ('js', _lt_js)]:
     assert not _emoji.search(_t), 'emoji in live table ' + _n
 if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _lt_css, flags=re.S)): raise SystemExit('live_table.css: no blur')

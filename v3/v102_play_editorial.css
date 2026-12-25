@@ -1,6 +1,33 @@
 /* TallyIt v102 Play menu: Option A Warm Editorial Tabletop.
-   Every rule is scoped to body.v102-play / body.v20-tab-play so Setup, Scoring,
-   Friends, History, and Tracker stay untouched. */
+   Play layout rules are scoped to body.v102-play / body.v20-tab-play.
+   Rule #21 sync chrome is global: hide the normal-state Synced dot and label. */
+
+#sync-status[data-state="ok"],
+#sync-status:empty {
+  display: none !important;
+}
+#sync-status[data-state="pending"],
+#sync-status[data-state="error"] {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 170px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  color: #5E564B !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v20-hmenu-dot[data-state="ok"],
+.v20-hmenu-dot[hidden] {
+  display: none !important;
+}
 
 body.v102-play,
 body.v20-tab-play {
@@ -233,7 +260,15 @@ body.v20-tab-play .home-resume-left {
 
 body.v102-play .home-resume-cta,
 body.v20-tab-play .home-resume-cta {
-  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 44px;
+  margin-left: 0;
+  color: #5E564B;
+  flex: none;
+  cursor: pointer;
 }
 
 body.v102-play .home-live-dot,
@@ -353,14 +388,58 @@ body.v102-play .v21-active-card,
 body.v20-tab-play .v21-active-card {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   min-height: 66px;
   padding: 8px 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #D9D1C2;
-  box-shadow: none;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #D9D1C2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   cursor: pointer;
+}
+
+body.v102-play .v21-active-var,
+body.v20-tab-play .v21-active-var {
+  display: none !important;
+}
+
+body.v102-play .v21-active-info,
+body.v20-tab-play .v21-active-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.v102-play .v21-active-meta,
+body.v20-tab-play .v21-active-meta {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+  font-size: 14px;
+  line-height: 18px;
+  color: #5E564B;
+}
+
+body.v102-play .v21-active-actions,
+body.v20-tab-play .v21-active-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+}
+
+body.v102-play .v21-btn-resume,
+body.v20-tab-play .v21-btn-resume {
+  order: 2;
+  background: transparent !important;
+  color: #5E564B !important;
+  min-width: 28px;
+  padding: 0;
+}
+
+body.v102-play .v21-active-card .v21-btn-discard,
+body.v20-tab-play .v21-active-card .v21-btn-discard {
+  order: 1;
 }
 
 body.v102-play .v21-active-name,
@@ -467,6 +546,25 @@ body.v20-tab-play #v22-game-search {
   font-size: 16px;
 }
 
+body.v102-play #btn-v22-game-search-clear,
+body.v20-tab-play #btn-v22-game-search-clear {
+  background: transparent !important;
+  color: #6B6257 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+}
+
+body.v102-play #btn-v22-game-search-clear:hover,
+body.v102-play #btn-v22-game-search-clear:focus-visible,
+body.v20-tab-play #btn-v22-game-search-clear:hover,
+body.v20-tab-play #btn-v22-game-search-clear:focus-visible {
+  color: #1A1816 !important;
+  background: transparent !important;
+}
+
 body.v102-play #v22-game-search-empty,
 body.v20-tab-play #v22-game-search-empty {
   color: #1A1816;
@@ -540,6 +638,17 @@ body.v20-tab-play #v26-fav-grid .game-card {
   border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+}
+
+body.v102-play #game-grid .game-card.v22-filtered-out,
+body.v102-play #v26-all-grid .game-card.v22-filtered-out,
+body.v102-play #v26-fav-grid .game-card.v22-filtered-out,
+body.v20-tab-play #game-grid .game-card.v22-filtered-out,
+body.v20-tab-play #v26-all-grid .game-card.v22-filtered-out,
+body.v20-tab-play #v26-fav-grid .game-card.v22-filtered-out,
+body.v102-play #game-grid .game-card[style*="display: none"],
+body.v20-tab-play #game-grid .game-card[style*="display: none"] {
+  display: none !important;
 }
 
 body.v102-play .game-card .v102-cover,

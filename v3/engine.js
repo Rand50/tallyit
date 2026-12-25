@@ -296,7 +296,13 @@
     (local || []).forEach((g) => g && map.set(k(g), g));
     return [...map.values()].sort((a, b) => (Date.parse(b.endTime || b.startTime || 0) || 0) - (Date.parse(a.endTime || a.startTime || 0) || 0));
   }
-  function syncStatus(text, isErr) { const el = byId('sync-status'); if (el) { el.textContent = text || ''; el.dataset.state = isErr ? 'error' : 'ok'; } }
+  function syncStatus(text, isErr) {
+    const el = byId('sync-status'); if (!el) return;
+    const raw = String(text || '').trim();
+    const quiet = !isErr && (!raw || /^synced$/i.test(raw));
+    el.textContent = quiet ? '' : raw;
+    el.dataset.state = isErr ? 'error' : (quiet ? 'ok' : 'pending');
+  }
   function isNetworkFailure(err) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
     const msg = String((err && (err.message || err.details)) || err || '').toLowerCase();

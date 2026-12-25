@@ -26488,7 +26488,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 
 </style>
 <style id="live-table-css">
-/* TallyIt v96 Live Table Option A. Warm cream host sheet, teal guest board.
+/* TallyIt v101 Live Table Option A. Warm cream host sheet, teal guest board.
    Navy ink #12233d, gold CTA, 44px taps, no blur, no emoji. */
 
 .lt-sheet[hidden],
@@ -26497,7 +26497,10 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 .lt-guest-live[hidden],
 .lt-host-end[hidden],
 .lt-host-done[hidden],
-.lt-save-hint[hidden] { display: none !important; }
+.lt-save-hint[hidden],
+.lt-host-live[hidden],
+.lt-host-error[hidden],
+.lt-host-loading[hidden] { display: none !important; }
 
 .lt-sheet {
   position: fixed;
@@ -26685,6 +26688,41 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   text-align: center;
   font-size: 14px;
   color: #12233d;
+}
+.lt-host-loading,
+.lt-host-error {
+  margin: 16px 0 8px;
+  padding: 20px 16px;
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid #12233d;
+  border-radius: 16px;
+  color: #12233d;
+}
+.lt-host-loading-msg,
+.lt-host-error-msg {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #12233d;
+}
+.lt-host-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border: 2px solid #12233d;
+  border-radius: 14px;
+  background: #f5c542;
+  color: #12233d;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 body.lt-guest-on {
@@ -26972,8 +27010,35 @@ body.lt-guest-on {
 </style>
 <style id="v102-play-editorial-css">
 /* TallyIt v102 Play menu: Option A Warm Editorial Tabletop.
-   Every rule is scoped to body.v102-play / body.v20-tab-play so Setup, Scoring,
-   Friends, History, and Tracker stay untouched. */
+   Play layout rules are scoped to body.v102-play / body.v20-tab-play.
+   Rule #21 sync chrome is global: hide the normal-state Synced dot and label. */
+
+#sync-status[data-state="ok"],
+#sync-status:empty {
+  display: none !important;
+}
+#sync-status[data-state="pending"],
+#sync-status[data-state="error"] {
+  display: inline-flex !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: 170px !important;
+  height: auto !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+  color: #5E564B !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.v20-hmenu-dot[data-state="ok"],
+.v20-hmenu-dot[hidden] {
+  display: none !important;
+}
 
 body.v102-play,
 body.v20-tab-play {
@@ -27206,7 +27271,15 @@ body.v20-tab-play .home-resume-left {
 
 body.v102-play .home-resume-cta,
 body.v20-tab-play .home-resume-cta {
-  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 44px;
+  margin-left: 0;
+  color: #5E564B;
+  flex: none;
+  cursor: pointer;
 }
 
 body.v102-play .home-live-dot,
@@ -27326,14 +27399,58 @@ body.v102-play .v21-active-card,
 body.v20-tab-play .v21-active-card {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
   min-height: 66px;
   padding: 8px 0;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #D9D1C2;
-  box-shadow: none;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1px solid #D9D1C2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   cursor: pointer;
+}
+
+body.v102-play .v21-active-var,
+body.v20-tab-play .v21-active-var {
+  display: none !important;
+}
+
+body.v102-play .v21-active-info,
+body.v20-tab-play .v21-active-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+body.v102-play .v21-active-meta,
+body.v20-tab-play .v21-active-meta {
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: unset;
+  font-size: 14px;
+  line-height: 18px;
+  color: #5E564B;
+}
+
+body.v102-play .v21-active-actions,
+body.v20-tab-play .v21-active-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-left: auto;
+}
+
+body.v102-play .v21-btn-resume,
+body.v20-tab-play .v21-btn-resume {
+  order: 2;
+  background: transparent !important;
+  color: #5E564B !important;
+  min-width: 28px;
+  padding: 0;
+}
+
+body.v102-play .v21-active-card .v21-btn-discard,
+body.v20-tab-play .v21-active-card .v21-btn-discard {
+  order: 1;
 }
 
 body.v102-play .v21-active-name,
@@ -27440,6 +27557,25 @@ body.v20-tab-play #v22-game-search {
   font-size: 16px;
 }
 
+body.v102-play #btn-v22-game-search-clear,
+body.v20-tab-play #btn-v22-game-search-clear {
+  background: transparent !important;
+  color: #6B6257 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  width: 44px;
+  height: 44px;
+  border-radius: 0;
+}
+
+body.v102-play #btn-v22-game-search-clear:hover,
+body.v102-play #btn-v22-game-search-clear:focus-visible,
+body.v20-tab-play #btn-v22-game-search-clear:hover,
+body.v20-tab-play #btn-v22-game-search-clear:focus-visible {
+  color: #1A1816 !important;
+  background: transparent !important;
+}
+
 body.v102-play #v22-game-search-empty,
 body.v20-tab-play #v22-game-search-empty {
   color: #1A1816;
@@ -27513,6 +27649,17 @@ body.v20-tab-play #v26-fav-grid .game-card {
   border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+}
+
+body.v102-play #game-grid .game-card.v22-filtered-out,
+body.v102-play #v26-all-grid .game-card.v22-filtered-out,
+body.v102-play #v26-fav-grid .game-card.v22-filtered-out,
+body.v20-tab-play #game-grid .game-card.v22-filtered-out,
+body.v20-tab-play #v26-all-grid .game-card.v22-filtered-out,
+body.v20-tab-play #v26-fav-grid .game-card.v22-filtered-out,
+body.v102-play #game-grid .game-card[style*="display: none"],
+body.v20-tab-play #game-grid .game-card[style*="display: none"] {
+  display: none !important;
 }
 
 body.v102-play .game-card .v102-cover,
@@ -27970,16 +28117,15 @@ body.v20-tab-play .v24-suggest-banner {
             <span class="home-resume-title" id="home-resume-meta">Resume Active Game</span>
           </span>
         </span>
-        <span class="home-resume-cta">
-          Resume
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6"/>
-          </svg>
-        </span>
       </button>
   <button type="button" id="btn-resume-discard" class="v21-btn-discard" data-session-id="" aria-label="Delete most recent game without recording" title="Delete without recording" onclick="v21DiscardMostRecent(this)">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
   </button>
+  <span class="home-resume-cta" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="9 18 15 12 9 6"/>
+    </svg>
+  </span>
 </div>
   <div id="v21-active-games-list" class="v21-active-list"></div>
 </section>
@@ -55400,7 +55546,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     (local || []).forEach((g) => g && map.set(k(g), g));
     return [...map.values()].sort((a, b) => (Date.parse(b.endTime || b.startTime || 0) || 0) - (Date.parse(a.endTime || a.startTime || 0) || 0));
   }
-  function syncStatus(text, isErr) { const el = byId('sync-status'); if (el) { el.textContent = text || ''; el.dataset.state = isErr ? 'error' : 'ok'; } }
+  function syncStatus(text, isErr) {
+    const el = byId('sync-status'); if (!el) return;
+    const raw = String(text || '').trim();
+    const quiet = !isErr && (!raw || /^synced$/i.test(raw));
+    el.textContent = quiet ? '' : raw;
+    el.dataset.state = isErr ? 'error' : (quiet ? 'ok' : 'pending');
+  }
   function isNetworkFailure(err) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
     const msg = String((err && (err.message || err.details)) || err || '').toLowerCase();
@@ -63649,11 +63801,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function syncStatusMirror() {
     const el = $('sync-status'); if (!el) return;
     const txt = (el.textContent || '').trim(), err = el.dataset.state === 'error';
-    const label = txt || 'Signed in';
-    if (el.getAttribute('title') !== label) el.setAttribute('title', label);
-    if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
+    const pending = !err && !!txt && !/^synced$/i.test(txt);
+    const label = (err || pending) ? (txt || 'Sync issue') : 'Signed in';
+    if (el.getAttribute('title') !== (txt || 'Sync status')) el.setAttribute('title', txt || 'Sync status');
+    if (el.getAttribute('aria-label') !== (txt || 'Sync status')) el.setAttribute('aria-label', txt || 'Sync status');
     const ms = $('v20-hmenu-sync'); if (ms) ms.textContent = label;
-    const md = $('v20-hmenu-dot'); if (md) md.dataset.state = err ? 'error' : 'ok';
+    const md = $('v20-hmenu-dot');
+    if (md) {
+      md.dataset.state = err ? 'error' : (pending ? 'pending' : 'ok');
+      md.hidden = !(err || pending);
+    }
   }
   function headerMenuOpen() { const m = $('v20-header-menu'); return !!(m && !m.hidden); }
   function openHeaderMenu() {
@@ -82896,7 +83053,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
 </script>
 <script id="live-table">
-/* TallyIt v96 Live Table Scoreboard (Option A).
+/* TallyIt v101 Live Table Scoreboard (Option A).
    Host: Extras -> Live Table. Guest: ?join=CODE, no sign-up.
    Snapshot is a sanitized scoreboard only. Node tests: v3/tests/live_table_tests.js */
 (function (global) {
@@ -83169,18 +83326,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           '<p class="lt-help">Everyone scans this with their phone camera to follow the scores. No account needed.</p>' +
           '<button type="button" class="lt-icon-btn" data-lt="close" aria-label="Close">×</button>' +
         '</header>' +
-        '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
-        '<p class="lt-code" id="lt-host-code"></p>' +
-        '<p class="lt-code-cap">Or type this code at tallyit.fun</p>' +
-        '<div class="lt-linkbar">' +
-          '<p class="lt-link" id="lt-host-link"></p>' +
-          '<button type="button" class="lt-copy" data-lt="copy">Copy</button>' +
+        '<div class="lt-host-loading" id="lt-host-loading" hidden>' +
+          '<p class="lt-host-loading-msg">Starting Live Table…</p>' +
         '</div>' +
-        '<button type="button" class="lt-share" data-lt="share">Share Link</button>' +
-        '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
-        '<button type="button" class="lt-host-end" data-lt="end" id="lt-host-end">End Live Table</button>' +
-        '<button type="button" class="lt-host-done" data-lt="done" id="lt-host-done" hidden>Done</button>' +
-        '<p class="lt-fine" id="lt-host-fine"></p>' +
+        '<div class="lt-host-error" id="lt-host-error" hidden>' +
+          '<p class="lt-host-error-msg" id="lt-host-error-msg">Could not start a live table. Check your connection and try again.</p>' +
+          '<button type="button" class="lt-host-retry" data-lt="retry">Try Again</button>' +
+        '</div>' +
+        '<div class="lt-host-live" id="lt-host-live" hidden>' +
+          '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
+          '<p class="lt-code" id="lt-host-code"></p>' +
+          '<p class="lt-code-cap">Or type this code at tallyit.fun</p>' +
+          '<div class="lt-linkbar">' +
+            '<p class="lt-link" id="lt-host-link"></p>' +
+            '<button type="button" class="lt-copy" data-lt="copy">Copy</button>' +
+          '</div>' +
+          '<button type="button" class="lt-share" data-lt="share">Share Link</button>' +
+          '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
+          '<button type="button" class="lt-host-end" data-lt="end" id="lt-host-end">End Live Table</button>' +
+          '<button type="button" class="lt-host-done" data-lt="done" id="lt-host-done" hidden>Done</button>' +
+          '<p class="lt-fine" id="lt-host-fine"></p>' +
+        '</div>' +
       '</div>';
     doc.body.appendChild(el);
     el.addEventListener('click', onHostClick);
@@ -83192,9 +83358,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (fine) fine.textContent = '';
   }
 
-  function paintHost() {
+  function setHostMode(mode) {
+    const live = byId('lt-host-live');
+    const err = byId('lt-host-error');
+    const loading = byId('lt-host-loading');
+    if (live) live.hidden = mode !== 'live';
+    if (err) err.hidden = mode !== 'error';
+    if (loading) loading.hidden = mode !== 'loading';
+  }
+
+  function showHostSheet() {
     const sheet = ensureHostSheet();
+    sheet.hidden = false;
+    doc.documentElement.classList.add('tt-sheet-open');
+    return sheet;
+  }
+
+  function paintHost() {
     if (!host) return;
+    const sheet = showHostSheet();
+    setHostMode('live');
     const codeEl = byId('lt-host-code');
     const linkEl = byId('lt-host-link');
     const qr = byId('lt-host-qr');
@@ -83223,6 +83406,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function closeHostSheet() {
     const sheet = byId('lt-host-sheet');
     if (sheet) sheet.hidden = true;
+    setHostMode('');
     resetCopyState();
     if (!byId('lt-guest') || byId('lt-guest').hidden) doc.documentElement.classList.remove('tt-sheet-open');
   }
@@ -83266,6 +83450,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     const k = t.getAttribute('data-lt');
     if (k === 'close' || k === 'done') { closeHostSheet(); return; }
+    if (k === 'retry') { openHost(); return; }
     if (!host) return;
     const url = joinUrl(host.code);
     if (k === 'copy') {
@@ -83316,33 +83501,44 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     } catch (_) {}
   }
 
+  let hostOpening = false;
+
   async function openHost() {
     const g = currentGame();
     if (!g) return;
+    if (hostOpening) return;
+    hostOpening = true;
     resetCopyState();
+    ensureHostSheet();
+    setHostMode('loading');
+    showHostSheet();
     const sid = sessionIdOf(g);
     const snap = buildSnapshot(g, describeFn());
-    const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
-    if (res.error || !res.data) {
-      ensureHostSheet();
-      const fine = byId('lt-host-fine');
-      if (fine) fine.textContent = 'Could not start a live table. Try again.';
-      byId('lt-host-sheet').hidden = false;
-      return;
+    try {
+      const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
+      const sheet = byId('lt-host-sheet');
+      if (!sheet || sheet.hidden) return;
+      if (res.error || !res.data) {
+        setHostMode('error');
+        showHostSheet();
+        return;
+      }
+      const data = res.data;
+      host = {
+        roomId: data.room_id,
+        code: data.code,
+        status: data.status || 'open',
+        version: data.version || 1,
+        sessionId: sid,
+        expiresAt: data.expires_at
+      };
+      writeStore(host);
+      subscribeHost(host.roomId);
+      paintHost();
+      schedulePublish();
+    } finally {
+      hostOpening = false;
     }
-    const data = res.data;
-    host = {
-      roomId: data.room_id,
-      code: data.code,
-      status: data.status || 'open',
-      version: data.version || 1,
-      sessionId: sid,
-      expiresAt: data.expires_at
-    };
-    writeStore(host);
-    subscribeHost(host.roomId);
-    paintHost();
-    schedulePublish();
   }
 
   function schedulePublish() {
@@ -83886,9 +84082,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       if (art.getAttribute('src') !== src) art.setAttribute('src', src);
     }
-    const cta = btn.querySelector('.home-resume-cta');
-    if (cta) {
-      [...cta.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = ''; });
+    const cta = row.querySelector('.home-resume-cta');
+    if (cta && !cta._v102tap) {
+      cta._v102tap = true;
+      cta.addEventListener('click', () => {
+        const id = btn.dataset.sessionId;
+        if (id && global.resumeGame) resumeGame(id);
+      });
     }
   }
 
@@ -83906,10 +84106,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           card.insertBefore(img, card.firstChild);
         }
       }
+      const sess = sessionById(card.dataset.sessionId);
+      const snap = (sess && sess.snapshot) || {};
+      const n = ((snap.players || []).length) || 0;
+      const when = relTime(sess && sess.updatedAt);
+      const meta = card.querySelector('.v21-active-meta');
+      if (meta) meta.textContent = [n ? (n + (n === 1 ? ' player' : ' players')) : '', when].filter(Boolean).join(' · ');
+      const pill = card.querySelector('.v21-active-var');
+      if (pill) pill.hidden = true;
+      const actions = card.querySelector('.v21-active-actions');
+      const trash = card.querySelector('.v21-btn-discard');
+      const resume = card.querySelector('.v21-btn-resume');
+      if (actions && trash && resume && trash.nextSibling !== resume) actions.appendChild(resume);
       if (!card._v102tap) {
         card._v102tap = true;
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.v21-btn-discard, .v21-btn-resume')) return;
+          if (e.target.closest('.v21-btn-discard')) return;
           const id = card.dataset.sessionId;
           if (id && global.resumeGame) resumeGame(id);
         });

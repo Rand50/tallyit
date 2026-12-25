@@ -191,9 +191,13 @@
       }
       if (art.getAttribute('src') !== src) art.setAttribute('src', src);
     }
-    const cta = btn.querySelector('.home-resume-cta');
-    if (cta) {
-      [...cta.childNodes].forEach((n) => { if (n.nodeType === 3) n.textContent = ''; });
+    const cta = row.querySelector('.home-resume-cta');
+    if (cta && !cta._v102tap) {
+      cta._v102tap = true;
+      cta.addEventListener('click', () => {
+        const id = btn.dataset.sessionId;
+        if (id && global.resumeGame) resumeGame(id);
+      });
     }
   }
 
@@ -211,10 +215,22 @@
           card.insertBefore(img, card.firstChild);
         }
       }
+      const sess = sessionById(card.dataset.sessionId);
+      const snap = (sess && sess.snapshot) || {};
+      const n = ((snap.players || []).length) || 0;
+      const when = relTime(sess && sess.updatedAt);
+      const meta = card.querySelector('.v21-active-meta');
+      if (meta) meta.textContent = [n ? (n + (n === 1 ? ' player' : ' players')) : '', when].filter(Boolean).join(' · ');
+      const pill = card.querySelector('.v21-active-var');
+      if (pill) pill.hidden = true;
+      const actions = card.querySelector('.v21-active-actions');
+      const trash = card.querySelector('.v21-btn-discard');
+      const resume = card.querySelector('.v21-btn-resume');
+      if (actions && trash && resume && trash.nextSibling !== resume) actions.appendChild(resume);
       if (!card._v102tap) {
         card._v102tap = true;
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.v21-btn-discard, .v21-btn-resume')) return;
+          if (e.target.closest('.v21-btn-discard')) return;
           const id = card.dataset.sessionId;
           if (id && global.resumeGame) resumeGame(id);
         });

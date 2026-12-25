@@ -269,7 +269,29 @@ async function runViewport(engine, vp, shot) {
     check(tag + ' In Progress kicker', /Pick up where you left off/.test(probe.kicker), probe.kicker);
     check(tag + ' most-recent row has no Resume button text', probe.resumeVisible && !/\bResume\b/.test(probe.resumeText), probe.resumeText);
     check(tag + ' N more in progress expander', /2 more in progress/.test(probe.moreText), probe.moreText);
+    const iconOrder = await P.evaluate(() => {
+      const row = document.getElementById('home-resume-row');
+      const trash = document.getElementById('btn-resume-discard');
+      const chev = row && row.querySelector('.home-resume-cta');
+      if (!row || !trash || !chev) return null;
+      return { trashX: trash.getBoundingClientRect().left, chevX: chev.getBoundingClientRect().left };
+    });
+    check(tag + ' In Progress icons are trash then chevron', iconOrder && iconOrder.trashX < iconOrder.chevX, iconOrder);
     check(tag + ' no Synced status in normal state', !/Synced/i.test(probe.syncedVis), probe.syncedVis);
+    const menuSync = await P.evaluate(() => {
+      window.toggleHeaderMenu && toggleHeaderMenu();
+      const sync = document.getElementById('v20-hmenu-sync');
+      const dot = document.getElementById('v20-hmenu-dot');
+      const header = document.getElementById('sync-status');
+      const out = {
+        menuText: sync ? sync.textContent.trim() : '',
+        dotHidden: !dot || dot.hidden || getComputedStyle(dot).display === 'none',
+        headerHidden: !header || getComputedStyle(header).display === 'none' || !(header.textContent || '').trim()
+      };
+      window.closeHeaderMenu && closeHeaderMenu();
+      return out;
+    });
+    check(tag + ' Rule 21 hides Synced label and green dot in account menu', !/Synced/i.test(menuSync.menuText) && menuSync.dotHidden && menuSync.headerHidden, menuSync);
     check(tag + ' Request a game row has no filler copy', probe.reqSubHidden && /Request a game/i.test(probe.reqText), { req: probe.reqText, subHidden: probe.reqSubHidden });
     check(tag + ' tab labels Play Tracker Friends History', ['Play', 'Tracker', 'Friends', 'History'].every((x) => probe.navLabels.includes(x)), probe.navLabels);
     check(tag + ' Play tab bar uses cream editorial surface', near(parseRgb(probe.navBg), CREAM), probe.navBg);
@@ -293,6 +315,28 @@ async function runViewport(engine, vp, shot) {
       await P.screenshot({ path: path.join(OUT, shot), fullPage: false });
     }
 
+    await P.click('#v102-more-progress');
+    await L.sleep(200);
+    const expanded = await P.evaluate(() => {
+      const cards = [...document.querySelectorAll('#v21-active-games-list .v21-active-card')].filter((c) => getComputedStyle(c).display !== 'none');
+      return cards.map((c) => {
+        const pill = c.querySelector('.v21-active-var');
+        const meta = c.querySelector('.v21-active-meta');
+        const trash = c.querySelector('.v21-btn-discard');
+        const chev = c.querySelector('.v21-btn-resume');
+        const cs = getComputedStyle(c);
+        return {
+          pillHidden: !pill || pill.hidden || getComputedStyle(pill).display === 'none',
+          meta: meta ? meta.textContent.trim() : '',
+          truncated: meta ? meta.scrollWidth > meta.clientWidth + 1 : true,
+          border: cs.borderTopWidth + ' ' + cs.backgroundColor,
+          trashX: trash ? trash.getBoundingClientRect().left : 0,
+          chevX: chev ? chev.getBoundingClientRect().left : 0
+        };
+      });
+    });
+    check(tag + ' expanded in-progress rows are quiet hairline rows without Standard pills', expanded.length >= 2 && expanded.every((r) => r.pillHidden && /players/.test(r.meta) && !r.truncated && r.trashX < r.chevX), expanded);
+
     // Search expands, filters, clears
     await P.click('#v102-search-toggle');
     await L.sleep(200);
@@ -304,13 +348,28 @@ async function runViewport(engine, vp, shot) {
     check(tag + ' Search toggle expands the input', !searchOpen.hidden, searchOpen);
     await P.fill('#v22-game-search', 'wing');
     await L.sleep(200);
-    const filtered = await P.evaluate(() => [...document.querySelectorAll('#game-grid .game-card')].filter((c) => c.style.display !== 'none' && !c.classList.contains('v22-filtered-out') && getComputedStyle(c).display !== 'none').map((c) => c.dataset.game));
-    check(tag + ' search filters live to Wingspan', filtered.length === 1 && filtered[0] === 'wingspan', filtered);
+    const filtered = await P.evaluate(() => {
+      const cards = [...document.querySelectorAll('#game-grid .game-card')];
+      const visible = cards.filter((c) => {
+        const cs = getComputedStyle(c);
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && c.getClientRects().length > 0;
+      }).map((c) => c.dataset.game);
+      const hidden = cards.filter((c) => getComputedStyle(c).display === 'none').map((c) => c.dataset.game);
+      return { visible, hiddenN: hidden.length, total: cards.length };
+    });
+    check(tag + ' search hides non-matching tiles and shows only Wingspan', filtered.visible.length === 1 && filtered.visible[0] === 'wingspan' && filtered.hiddenN === filtered.total - 1, filtered);
+    const clearLook = await P.evaluate(() => {
+      const btn = document.getElementById('btn-v22-game-search-clear');
+      if (!btn) return null;
+      const cs = getComputedStyle(btn);
+      return { bg: cs.backgroundColor, color: cs.color, display: cs.display };
+    });
+    check(tag + ' search clear is a quiet editorial icon', clearLook && /rgba\(0, 0, 0, 0\)|transparent/.test(clearLook.bg) && clearLook.display !== 'none', clearLook);
     await P.click('#btn-v22-game-search-clear');
     await L.sleep(200);
     const cleared = await P.evaluate(() => {
       const i = document.getElementById('v22-game-search');
-      const n = [...document.querySelectorAll('#game-grid .game-card')].filter((c) => getComputedStyle(c).display !== 'none' && c.style.display !== 'none').length;
+      const n = [...document.querySelectorAll('#game-grid .game-card')].filter((c) => getComputedStyle(c).display !== 'none' && c.getClientRects().length > 0).length;
       return { val: i ? i.value : 'missing', n };
     });
     check(tag + ' search clears cleanly', cleared.val === '' && cleared.n >= 27, cleared);
