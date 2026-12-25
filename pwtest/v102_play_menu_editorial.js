@@ -336,6 +336,38 @@ async function runViewport(engine, vp, shot) {
       });
     });
     check(tag + ' expanded in-progress rows are quiet hairline rows without Standard pills', expanded.length >= 2 && expanded.every((r) => r.pillHidden && /players/.test(r.meta) && !r.truncated && r.trashX < r.chevX), expanded);
+    const expandedTrash = await P.$('#v21-active-games-list .v21-active-card .v21-btn-discard');
+    check(tag + ' expanded row has a trash control', !!expandedTrash, !!expandedTrash);
+    if (expandedTrash) {
+      const beforeLook = await P.evaluate(() => {
+        const btn = document.querySelector('#v21-active-games-list .v21-active-card .v21-btn-discard');
+        const cs = btn ? getComputedStyle(btn) : null;
+        return cs ? { bg: cs.backgroundColor, color: cs.color } : null;
+      });
+      await expandedTrash.click();
+      await L.sleep(250);
+      const confirmState = await P.evaluate(() => {
+        const modal = document.getElementById('v262-del-modal');
+        const title = document.getElementById('v262-del-title');
+        const btn = document.querySelector('#v21-active-games-list .v21-active-card .v21-btn-discard');
+        const cs = btn ? getComputedStyle(btn) : null;
+        return {
+          modal: !!(modal && !modal.hidden),
+          title: title ? title.textContent.trim() : '',
+          confirming: !!(btn && btn.classList.contains('is-confirming')),
+          bg: cs ? cs.backgroundColor : '',
+          color: cs ? cs.color : '',
+          view: window.ScoreTracker.getState().currentView
+        };
+      });
+      const modalClear = confirmState.modal && /^Delete .+\?$/.test(confirmState.title);
+      const dangerClear = confirmState.confirming && confirmState.bg !== (beforeLook && beforeLook.bg);
+      check(tag + ' expanded-row trash shows a clear delete confirmation', confirmState.view === 'new' && (modalClear || dangerClear), { beforeLook, confirmState });
+      if (confirmState.modal) {
+        await P.evaluate(() => window.TallyItV262 && TallyItV262.closeDelete && TallyItV262.closeDelete());
+        await L.sleep(150);
+      }
+    }
 
     // Search expands, filters, clears
     await P.click('#v102-search-toggle');
@@ -365,6 +397,13 @@ async function runViewport(engine, vp, shot) {
       return { bg: cs.backgroundColor, color: cs.color, display: cs.display };
     });
     check(tag + ' search clear is a quiet editorial icon', clearLook && /rgba\(0, 0, 0, 0\)|transparent/.test(clearLook.bg) && clearLook.display !== 'none', clearLook);
+    const cancelRule = await P.evaluate(() => {
+      const css = [...document.styleSheets].flatMap((sheet) => {
+        try { return [...sheet.cssRules].map((r) => r.cssText); } catch (_) { return []; }
+      }).join('\n');
+      return /#v22-game-search::-webkit-search-cancel-button/.test(css) && /display:\s*none/.test(css);
+    });
+    check(tag + ' WebKit search cancel button rule is present', cancelRule, cancelRule);
     await P.click('#btn-v22-game-search-clear');
     await L.sleep(200);
     const cleared = await P.evaluate(() => {
@@ -373,6 +412,44 @@ async function runViewport(engine, vp, shot) {
       return { val: i ? i.value : 'missing', n };
     });
     check(tag + ' search clears cleanly', cleared.val === '' && cleared.n >= 27, cleared);
+    await P.fill('#v22-game-search', 'zzzz');
+    await L.sleep(200);
+    const empty = await P.evaluate(() => {
+      const box = document.getElementById('v22-game-search-empty');
+      const title = box && box.querySelector('.v22-search-empty-title');
+      const sub = box && box.querySelector('.v22-search-empty-sub');
+      const vis = [...document.querySelectorAll('#game-grid .game-card')].filter((c) => getComputedStyle(c).display !== 'none' && c.getClientRects().length > 0).length;
+      const parse = (s) => {
+        const m = String(s || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+      };
+      const lum = (rgb) => {
+        const a = rgb.map((v) => { const x = v / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); });
+        return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+      };
+      const contrast = (fg, bg) => {
+        const A = parse(fg), B = parse(bg);
+        if (!A || !B) return 0;
+        const L1 = lum(A), L2 = lum(B);
+        return (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+      };
+      const bg = box ? getComputedStyle(box).backgroundColor : '';
+      return {
+        shown: !!(box && !box.hidden && getComputedStyle(box).display !== 'none'),
+        vis,
+        bg,
+        title: title ? title.textContent.trim() : '',
+        titleRatio: title ? contrast(getComputedStyle(title).color, bg) : 0,
+        subRatio: sub ? contrast(getComputedStyle(sub).color, bg) : 0
+      };
+    });
+    const emptyLight = empty.bg && !/rgba?\((\d+),\s*(\d+),\s*(\d+)/.test(empty.bg) ? false : (() => {
+      const m = String(empty.bg).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+      return m && Number(m[1]) > 220 && Number(m[2]) > 210 && Number(m[3]) > 200;
+    })();
+    check(tag + ' empty search uses light editorial surface and ≥ 4.5:1 text', empty.shown && empty.vis === 0 && /No games match/.test(empty.title) && emptyLight && empty.titleRatio >= 4.5 && empty.subRatio >= 4.5, empty);
+    await P.click('#btn-v22-game-search-clear');
+    await L.sleep(150);
 
     // Join sheet
     await P.click('#v102-join-live');

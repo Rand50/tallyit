@@ -607,6 +607,8 @@
   let v21DiscardTimer = null;
   function v21DiscardSession(id, btn) {
     if (!id) return false;
+    const V262 = global.TallyItV262;
+    if (V262 && typeof V262.askDeleteSession === 'function') return V262.askDeleteSession(id);
     if (btn && !btn.classList.contains('is-confirming')) {
       document.querySelectorAll('.v21-btn-discard.is-confirming').forEach((b) => { b.classList.remove('is-confirming'); b.setAttribute('aria-label', 'Discard without recording'); });
       btn.classList.add('is-confirming'); btn.setAttribute('aria-label', 'Tap again to discard without saving'); btn.title = 'Tap again to discard without saving';
