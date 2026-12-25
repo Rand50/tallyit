@@ -60,7 +60,7 @@ body { overflow-y: auto; }
   touch-action: pan-x pan-y;
 }
 body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
-body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
+body:not(:has(#app-shell[hidden])) { padding-bottom: calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 12px); }
 
 /* ---------- Login (neutral navy) ---------- */
 #login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
@@ -500,7 +500,7 @@ __V23_CSS__
         </svg>
       </span>
       <h1>TallyIt</h1>
-      <span id="sync-status" role="status" aria-live="polite" title="Sync status" aria-label="Sync status"></span>
+      <span id="sync-status" role="status" aria-live="polite" title="Sync status" aria-label="Sync status" hidden></span>
     </div>
     <div class="app-header-actions">
 __V20_FS_TRIGGER__

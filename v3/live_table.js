@@ -680,6 +680,8 @@
       }).join('');
       const names = board.querySelectorAll('.lt-name');
       snap.players.forEach((p, i) => { if (names[i]) names[i].textContent = p.name; });
+      board.removeAttribute('aria-busy');
+      board.removeAttribute('aria-label');
     }
     if (saveBtn) {
       saveBtn.disabled = !ended;
@@ -728,12 +730,26 @@
     if (data.room_id) subscribeGuest(data.room_id);
   }
 
+  function guestBoardSkeleton() {
+    const row = '<li class="lt-row lt-skel" aria-hidden="true"><span class="lt-place"></span><span class="lt-name"><span class="lt-skel-bar"></span></span><span class="lt-score"><span class="lt-skel-pill"></span></span><span class="lt-bar"><span></span></span></li>';
+    return row + row + row;
+  }
+
+  function paintGuestSkeletons() {
+    const board = byId('lt-guest-board');
+    if (!board || board.querySelector('.lt-row:not(.lt-skel)')) return;
+    board.innerHTML = guestBoardSkeleton();
+    board.setAttribute('aria-busy', 'true');
+    board.setAttribute('aria-label', 'Loading scores');
+  }
+
   function startGuest(code) {
     showGuestShell();
     const norm = normalizeCode(code);
     const codeEl = byId('lt-guest-code');
     if (codeEl) codeEl.textContent = isValidCode(norm) ? ('Table code ' + norm) : '';
     if (!isValidCode(norm)) { paintGuest(null); return; }
+    paintGuestSkeletons();
     pollGuest(norm);
     if (pollTimer) global.clearInterval(pollTimer);
     pollTimer = global.setInterval(() => { pollGuest(norm); }, POLL_MS);

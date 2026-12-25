@@ -702,6 +702,10 @@
     });
   }
   let FS = null; // { el, id, name, code, games[], cursor, total, busy, prev }
+  function friendGamesSkeleton() {
+    const card = '<div class="v30-fs-skel" aria-hidden="true"><span class="v30-fs-skel-art"></span><span class="v30-fs-skel-copy"><span class="v30-fs-skel-bar"></span><span class="v30-fs-skel-bar is-sub"></span></span></div>';
+    return '<div class="v30-fs-skel-list" role="status" aria-label="Loading games">' + card + card + card + '</div>';
+  }
   function openFriendSheet(btn) {
     const id = btn.getAttribute('data-v30-friend'); if (!id) return;
     const name = (($('.soc-row-name', btn) || {}).textContent || 'Friend').trim();
@@ -710,7 +714,7 @@
     const el = doc.createElement('div'); el.className = 'v30-fs'; el.id = 'v30-fs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'v30-fs-t');
     el.innerHTML = '<div class="v30-fs-col"><div class="v30-fs-head"><button type="button" class="v30-fs-back" data-v30-x="1" aria-label="Back to Friends"><svg class="v30-ic" ' + S + '>' + P.back + '</svg></button>' +
       '<div><h2 class="v30-fs-title" id="v30-fs-t" tabindex="-1">' + esc(name) + '</h2><p class="v30-fs-sub">Friend' + (code ? ' \u00b7 Code ' + esc(code) : '') + '</p></div></div>' +
-      '<div class="v30-fs-h"><span>Posted games</span><span class="v30-fs-count"></span></div><div class="v30-fs-body"><p class="v30-fs-quiet" role="status">Loading games\u2026</p></div></div>';
+      '<div class="v30-fs-h"><span>Posted games</span><span class="v30-fs-count"></span></div><div class="v30-fs-body">' + friendGamesSkeleton() + '</div></div>';
     doc.body.appendChild(el);
     FS = { el, id, name, code, games: [], cursor: null, total: 0, busy: false, prev: btn, err: false };
     el.addEventListener('click', onFsClick);
@@ -736,7 +740,7 @@
     const L = LIST();
     cnt.textContent = s.games.length && s.total ? s.games.length + ' of ' + s.total : '';
     if (!s.games.length) {
-      if (s.busy) { body.innerHTML = '<p class="v30-fs-quiet" role="status">Loading games\u2026</p>'; return; }
+      if (s.busy) { body.innerHTML = friendGamesSkeleton(); return; }
       if (s.err) { body.innerHTML = '<div class="v30-fs-empty" role="status"><b>Couldn\u2019t load ' + esc(s.name) + '\u2019s games.</b><span>Check your connection and try again.</span><button type="button" class="v30-fs-more" data-v30-more="1">Try again</button></div>'; return; }
       body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Share with friends.</span></div>'; return;
     }

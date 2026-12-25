@@ -96,7 +96,7 @@
     games: () => { const E = ENG(); return (E && E.games && E.games()) || (global.ScoreTracker && global.ScoreTracker.GAMES) || []; },
     // v27: owner-only Delete + Link players moved here from the History rows (engine's existing deleteHistoryEntry + confirm)
     canDelete: (e) => { const E = ENG(); try { return !!(E && E.canDelete && e && E.canDelete(e)); } catch (_) { return false; } },
-    remove: async (gid, sid) => { const E = ENG(); if (!E || !E.deleteEntry) return false; try { return !!(await E.deleteEntry(gid, sid)); } catch (_) { return false; } },
+    remove: async (gid, sid, opts) => { const E = ENG(); if (!E || !E.deleteEntry) return false; try { return !!(await E.deleteEntry(gid, sid, opts)); } catch (_) { return false; } },
     linkButton: (e) => { const E = ENG(); try { return (E && E.linkButton && e && E.linkButton(e)) || ''; } catch (_) { return ''; } }
   };
 
@@ -389,7 +389,7 @@
     ensureRoot();
     const prevFocus = (opts && opts.returnFocus) || doc.activeElement;
     if (S) clearTheme();
-    S = { id: String(id), data: null, mode: 'view', draft: null, result: null, msg: '', busy: true, theme: null, themeAdded: false, prevFocus };
+    S = { id: String(id), data: null, mode: 'view', draft: null, result: null, msg: '', busy: true, theme: null, themeAdded: false, prevFocus, confirmDelete: false };
     root.hidden = false;
     root.classList.toggle('v26-hist-reduced', !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches));
     root.classList.remove('v26-hist-enter'); void root.offsetWidth; root.classList.add('v26-hist-enter');
@@ -426,7 +426,7 @@
   // ---------------- rendering ----------------
   function render() {
     if (!root || !S) return;
-    if (S.busy) { root.innerHTML = frame('Game details', '', `<div class="v26-hist-quiet" role="status">Loading game...</div>`); return; }
+    if (S.busy) { root.innerHTML = frame('Game details', '', histDetailSkeleton()); return; }
     if (S.late && S.mode === 'view') { S.data = S.late; S.late = null; }
     const d = S.data;
     if (!d || !d.ok) {
@@ -448,6 +448,14 @@
     }
     else if (S.mode === 'edit') root.innerHTML = frame('Edit ' + model.gameName, '', editBody(model, d), editFoot());
     else root.innerHTML = frame('Review changes', '', reviewBody(model, d), reviewFoot());
+  }
+  function histDetailSkeleton() {
+    return `<div class="v26-hist-skel" role="status" aria-label="Loading game">
+      <div class="v26-hist-skel-head"><span class="v26-hist-skel-art"></span><span class="v26-hist-skel-copy"><span class="v26-hist-skel-bar v26-hist-skel-title"></span><span class="v26-hist-skel-bar v26-hist-skel-sub"></span></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+    </div>`;
   }
   function frame(title, right, body, foot) {
     return `<div class="v26-hist-panel">
@@ -701,6 +709,15 @@
     const e = entryFor(d);
     if (!e || !ADAPTER.canDelete(e) || readOnlyGame(d)) return '';
     const link = linkHtml(ADAPTER.linkButton(e), d);
+    if (S && S.confirmDelete) {
+      return `<div class="v26-hist-owner v26-hist-del-confirm" role="group" aria-label="Delete this game from history?">
+        <p class="v26-hist-del-msg">Delete this game from history?</p>
+        <div class="v26-hist-del-actions">
+          <button type="button" class="v26-hist-btn" data-act="delete-cancel">Cancel</button>
+          <button type="button" class="v26-hist-del" data-act="delete-confirm"${S.deleting ? ' disabled aria-busy="true"' : ''}>${IC.trash}<span>${S.deleting ? 'Deleting...' : 'Delete'}</span></button>
+        </div>
+      </div>`;
+    }
     return `<div class="v26-hist-owner">${link || ''}<button type="button" class="v26-hist-del" data-act="delete"${S && S.deleting ? ' disabled aria-busy="true"' : ''}>${IC.trash}<span>${S && S.deleting ? 'Deleting...' : 'Delete game'}</span></button></div>`;
   }
   // v29: a shared game whose creator deleted their account (created_by null), or one the server marks can_edit === false,
@@ -756,7 +773,7 @@
     const id = S.id; S.deleting = true;
     // engine's deleteHistoryEntry shows the existing "Delete this game from history?" confirm and drops the entry
     // synchronously when accepted (the cloud delete finishes in the background), so close as soon as it is gone
-    const p = ADAPTER.remove(String(e.id || ''), String(sid || ''));
+    const p = ADAPTER.remove(String(e.id || ''), String(sid || ''), { skipConfirm: true });
     if (S && S.id === id && !entryFor(S.data)) { S.deleting = false; close(); return; }
     const ok = await p;
     if (!S || S.id !== id) return;
@@ -1043,7 +1060,9 @@
     const a = b.getAttribute('data-act');
     if (a === 'close') close();
     else if (a === 'edit') { S.msg = ''; startEdit(); }
-    else if (a === 'delete') removeGame();
+    else if (a === 'delete') { S.confirmDelete = true; render(); }
+    else if (a === 'delete-cancel') { S.confirmDelete = false; render(); }
+    else if (a === 'delete-confirm') removeGame();
     else if (a === 'cancel') { S.mode = 'view'; S.result = null; S.draft = null; S.conflict = false; S.msg = ''; render(); }
     else if (a === 'review') review();
     else if (a === 'backedit') { S.mode = 'edit'; S.msg = ''; render(); }

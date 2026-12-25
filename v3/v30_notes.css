@@ -134,6 +134,17 @@
 .v30-fs-empty span { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; line-height: 1.4; font-family: inherit; color: #94a3b8; }
 .v30-fs-empty .v30-fs-more { margin-top: 12px; }
 .v30-fs-quiet { color: #94a3b8; font-weight: 400; font-size: 14px; line-height: 1.4; font-family: inherit; padding: 12px 2px; }
+.v30-fs-skel-list { display: grid; gap: 12px; }
+.v30-fs-skel { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); background: #151c2c; }
+.v30-fs-skel-art { width: 44px; height: 44px; border-radius: 11px; flex: 0 0 44px; }
+.v30-fs-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; }
+.v30-fs-skel-art, .v30-fs-skel-bar { display: block; background: linear-gradient(90deg, #151c2c 0%, #1e293b 50%, #151c2c 100%); background-size: 200% 100%; animation: v30-fs-skel 1.2s ease-in-out infinite; }
+.v30-fs-skel-bar { height: 12px; width: 52%; border-radius: 999px; }
+.v30-fs-skel-bar.is-sub { width: 34%; height: 9px; }
+@keyframes v30-fs-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .v30-fs-skel-art, .v30-fs-skel-bar { animation: none; background: #1e293b; }
+}
 .v30-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- theme tokens: colour, type, texture only (values = the game's History-detail palette) ---------- */

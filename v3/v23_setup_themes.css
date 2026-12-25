@@ -1234,7 +1234,6 @@
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -1311,9 +1310,6 @@
   color: #ffb4a8;
 }
 @media (max-width: 699px) {
-  #setup-screen.setup-theme-betweentwocastles {
-    padding-bottom: calc(148px + var(--tt-sab, 0px));
-  }
   #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
     margin-bottom: 28px;
     scroll-margin-bottom: 140px;
