@@ -106,7 +106,7 @@ let server;
     const { ctx, P, errs } = await open(b, vp, { v38: false });
     await start(P, 'catan');
     const off = await P.evaluate(() => ({ chip: !!document.getElementById('tt-fb-chip') && document.getElementById('tt-fb-chip').checkVisibility(), on: document.documentElement.classList.contains('tt-fb-on'), live: document.documentElement.classList.contains('tt-fb-live'), menu: !!document.getElementById('tt-fb-menu') && !document.getElementById('tt-fb-menu').hidden, spacer: document.getElementById('v21-setup-spacer').getBoundingClientRect().height }));
-    check('gate: RPCs missing (PGRST202): no button, no menu entry, no extra padding (Setup spacer stays 76px)', !off.chip && !off.on && !off.live && !off.menu && Math.round(off.spacer) === 76, off);
+    check('gate: RPCs missing (PGRST202): no button, no menu entry, no extra padding (Setup spacer stays 64px)', !off.chip && !off.on && !off.live && !off.menu && Math.round(off.spacer) === 64, off);
     await play(P); const padOff = await P.evaluate(() => getComputedStyle(document.body).paddingBottom);
     await ctx.close();
     const s2 = await open(b, vp, { signIn: false }); await start(s2.P, 'catan');

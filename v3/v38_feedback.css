@@ -31,7 +31,7 @@ html.tt-sheet-open .tt-fb-chip, html.tt-fb-kb .tt-fb-chip { visibility: hidden !
 /* ---------- room for the chip: the last row can always scroll clear of it ---------- */
 html.tt-fb-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-fb-pad)) !important; }
 html.tt-fb-on.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v262-dock-stack, 0px) + var(--tt-fb-pad)); }
-html.tt-fb-on #v21-setup-spacer { height: calc(76px + var(--tt-fb-pad)) !important; }
+html.tt-fb-on #v21-setup-spacer { height: calc(64px + var(--tt-fb-pad)) !important; }
 html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + var(--tt-fb-pad)); }
 
 /* ---------- feedback sheet: the Log sheet structure (.v30-ls + .v21-modal-sheet), coloured by the registry ---------- */

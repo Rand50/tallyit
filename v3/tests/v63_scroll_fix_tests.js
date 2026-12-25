@@ -34,11 +34,11 @@ function extractFunction(src, name) {
 
 const SHELL_RULE = 'html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #eu-shell)';
 
-t('service worker cache and BUILD are v101-live-table-fix-2026-12-25', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v101-live-table-fix-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v101-live-table-fix-2026-12-25'/m);
-  assert.match(read('game_tracker.html'), /content="v101-live-table-fix-2026-12-25"/);
-  assert.match(read('game_tracker.html'), /Build v101-live-table-fix-2026-12-25/);
+t('service worker cache and BUILD are v102-bottom-padding-fix-2026-12-25', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v102-bottom-padding-fix-2026-12-25'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v102-bottom-padding-fix-2026-12-25'/m);
+  assert.match(read('game_tracker.html'), /content="v102-bottom-padding-fix-2026-12-25"/);
+  assert.match(read('game_tracker.html'), /Build v102-bottom-padding-fix-2026-12-25/);
 });
 
 t('timer css caps the four shells only while the timer scrollport is on', () => {
