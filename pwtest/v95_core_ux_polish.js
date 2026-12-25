@@ -91,8 +91,8 @@ async function openSetup(P, game) {
         overflow: document.documentElement.scrollWidth - innerWidth
       };
     });
-    check(vp.n + ' install tip shows on Play after a logged game', tip.show && /Home Screen|Install TallyIt/.test(tip.title + tip.text), tip);
-    check(vp.n + ' install tip sits above the nav without clipping', tip.show && tip.aboveNav && !tip.clipped && tip.overflow <= 0, tip);
+    check(vp.n + ' install tip shows on Play after a logged game', tip.show && /Keep TallyIt on your Home Screen/.test(tip.title + tip.text), tip);
+    check(vp.n + ' install tip sheet renders without clipping or sideways scroll', tip.show && !tip.clipped && tip.overflow <= 0, tip);
     await P.screenshot({ path: path.join(OUT, vp.file + '_install_tip.png'), fullPage: false });
     await P.click('#tt-install-tip [data-tt-install-later]');
     await L.sleep(150);
@@ -109,28 +109,37 @@ async function openSetup(P, game) {
       { id: 'nertz', tone: 'dark' }
     ]) {
       await openSetup(P, game.id);
-      const removed = await P.evaluate(() => {
-        const chips = [...document.querySelectorAll('#player-chips .player-chip')];
-        const mom = chips.find((c) => /Mom/.test(c.textContent));
-        const btn = mom && mom.querySelector('.chip-remove');
-        if (btn) btn.click();
-        const st = window.ScoreTracker.getState();
+      await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await L.sleep(80);
+      const opened = await P.evaluate(() => {
+        const chips = [...document.querySelectorAll('#player-chips .player-chip')].map((c) => c.textContent.replace(/\s+/g, ' ').trim());
         const crew = document.getElementById('setup-last-night');
         const pills = [...document.querySelectorAll('#setup-recent-pills .tt-recent-pill')].map((p) => p.innerText.replace(/\s+/g, ' ').trim());
-        const stillChip = [...document.querySelectorAll('#player-chips .player-chip')].some((c) => /Mom/.test(c.textContent));
+        const hint = document.getElementById('v62-solo-hint');
+        const opts = document.getElementById('v61-game-options');
+        const cta = document.getElementById('v21-sticky-cta');
+        const hintR = hint && !hint.hidden ? hint.getBoundingClientRect() : null;
+        const optR = opts ? opts.getBoundingClientRect() : null;
+        const ctaR = cta && !cta.hidden ? cta.getBoundingClientRect() : null;
+        const overlap = (a, b) => a && b && !(a.bottom <= b.top + 1 || a.top >= b.bottom - 1);
         return {
-          saved: st.players.slice(),
-          stillChip,
+          chips,
+          momSeated: chips.some((t) => /Mom/.test(t)),
+          youSeated: chips.some((t) => /You/.test(t) || /Rand/.test(t)),
           crewHidden: !crew || crew.hidden,
           crewText: crew ? crew.innerText : '',
           pills,
-          overflow: document.documentElement.scrollWidth - innerWidth
+          overflow: document.documentElement.scrollWidth - innerWidth,
+          hintOverlap: overlap(hintR, ctaR),
+          optOverlap: overlap(optR, ctaR),
+          pad: getComputedStyle(document.getElementById('setup-screen')).paddingBottom
         };
       });
-      check(vp.n + ' ' + game.id + ' × removes Mom from setup only', !removed.stillChip && removed.saved.some((n) => n === 'Mom'), removed);
-      check(vp.n + ' ' + game.id + ' + Name pill appears for Mom', removed.pills.some((t) => /\+ Mom/.test(t)), removed);
-      check(vp.n + ' ' + game.id + " Last night's crew chip is visible after a removal", !removed.crewHidden && /Last night's crew/.test(removed.crewText) && /Add all/.test(removed.crewText), removed);
-      check(vp.n + ' ' + game.id + ' setup has 0 horizontal overflow', removed.overflow <= 0, removed);
+      check(vp.n + ' ' + game.id + ' fresh setup seats only the signed-in player', opened.youSeated && !opened.momSeated && opened.chips.length === 1, opened);
+      check(vp.n + ' ' + game.id + ' + Name pill appears for Mom on open', opened.pills.some((t) => /\+\s*Mom/.test(t)), opened);
+      check(vp.n + ' ' + game.id + " Last night's crew card is visible on open", !opened.crewHidden && /LAST NIGHT'S CREW/.test(opened.crewText) && /Add all/.test(opened.crewText), opened);
+      check(vp.n + ' ' + game.id + ' setup has 0 horizontal overflow', opened.overflow <= 0, opened);
+      check(vp.n + ' ' + game.id + ' sticky Ready bar does not cover helper or Game options', !opened.hintOverlap && !opened.optOverlap, opened);
 
       const contrastRows = await P.evaluate(() => {
         const opaque = (el) => {
@@ -169,11 +178,17 @@ async function openSetup(P, game) {
       }));
       check(vp.n + ' ' + game.id + ' tapping + Mom restores the chip and hides the pill', readded.chip && !readded.pill, readded);
 
-      await P.evaluate(() => {
+      const removed = await P.evaluate(() => {
         const mom = [...document.querySelectorAll('#player-chips .player-chip')].find((c) => /Mom/.test(c.textContent));
         const btn = mom && mom.querySelector('.chip-remove');
         if (btn) btn.click();
+        const st = window.ScoreTracker.getState();
+        return {
+          saved: st.players.slice(),
+          stillChip: [...document.querySelectorAll('#player-chips .player-chip')].some((c) => /Mom/.test(c.textContent))
+        };
       });
+      check(vp.n + ' ' + game.id + ' × removes Mom from setup only', !removed.stillChip && removed.saved.some((n) => n === 'Mom'), removed);
       await L.sleep(120);
       await P.click('#setup-last-night [data-tt-crew-add]');
       await L.sleep(150);

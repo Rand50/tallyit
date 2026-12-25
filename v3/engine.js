@@ -628,6 +628,7 @@
     const nm = byId('v21-setup-game-name'); if (nm) nm.textContent = gameById(selectedGame).name;
     v23ApplySetupTheme(setup);
     v21UpdateSetupMeta();
+    try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
   const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
@@ -820,10 +821,17 @@
     if (startNew) startNew.addEventListener('click', startNewFromPausedPrompt);
     if (cancel) cancel.addEventListener('click', closePausedGamePrompt);
   }
+  function unseatGuestsForFreshSetup() {
+    deselected.clear();
+    players.forEach((p) => deselected.add(p));
+    setupFriends = [];
+    setupGroup = null;
+    selfIncluded = true;
+  }
   function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; deselected.clear();
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function selectGame(id) {
@@ -837,7 +845,7 @@
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = []; deselected.clear();
+    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }

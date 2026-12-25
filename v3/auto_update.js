@@ -59,7 +59,8 @@
     g.r.push({ b: String(target), t: now });
     store.setItem(GUARD_KEY, JSON.stringify(g));
   }
-  function updatePillLabel() { return 'New version ready · Refresh'; }
+  function updatePillLabel() { return 'New version ready'; }
+  function updatePillRefreshLabel() { return 'Refresh'; }
   function shouldShowUpdatePill(state) {
     if (!state || !state.pending || state.dismissed) return false;
     const reason = String(state.reason || '');
@@ -194,14 +195,16 @@
     const s = doc.createElement('style');
     s.id = 'tt-update-pill-css';
     s.textContent = [
-      '#tt-update-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:65;display:flex;align-items:center;gap:6px;',
-      'max-width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:4px 4px 4px 14px;border-radius:999px;',
-      'background:#f4f1ea;color:#0c0d10;border:1px solid #0c0d10;box-shadow:0 8px 20px rgba(0,0,0,.28);',
+      '#tt-update-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:65;display:inline-flex;align-items:center;gap:10px;',
+      'max-width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:8px 12px 8px 14px;border-radius:999px;',
+      'background:#f6f1e7;color:#162235;border:1px solid rgba(22,34,53,.12);box-shadow:0 8px 24px rgba(0,0,0,.28);',
       'bottom:calc(var(--tt-nav-h,64px) + var(--tt-sab,0px) + 12px)}',
       'body.tt-update-pill-on #view-new[data-v21-step="setup"] #setup-screen{margin-bottom:76px}',
       '#tt-update-pill[hidden]{display:none!important}',
-      '#tt-update-pill .tt-update-refresh{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:#0c0d10;color:#f4f1ea;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}',
-      '#tt-update-pill .tt-update-x{min-height:44px;min-width:44px;border:0;background:transparent;color:#0c0d10;font-size:20px;cursor:pointer}'
+      '#tt-update-pill .tt-update-dot{width:8px;height:8px;border-radius:50%;background:#21a68e;flex:none}',
+      '#tt-update-pill .tt-update-label{font-size:14px;font-weight:700;color:#162235;white-space:nowrap}',
+      '#tt-update-pill .tt-update-refresh{min-height:44px;min-width:44px;padding:6px 14px;border:0;border-radius:999px;background:#1d6f67;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}',
+      '#tt-update-pill .tt-update-x{min-height:44px;min-width:44px;border:0;background:transparent;color:#4d5a68;font-size:20px;cursor:pointer}'
     ].join('');
     doc.head.appendChild(s);
   }
@@ -231,7 +234,9 @@
     doc.body.classList.toggle('tt-update-pill-on', !!show);
     if (!show) { el.hidden = true; return; }
     el.hidden = false;
-    el.innerHTML = '<button type="button" class="tt-update-refresh" data-tt-update-refresh="1">' + updatePillLabel() + '</button>'
+    el.innerHTML = '<span class="tt-update-dot" aria-hidden="true"></span>'
+      + '<span class="tt-update-label">' + updatePillLabel() + '</span>'
+      + '<button type="button" class="tt-update-refresh" data-tt-update-refresh="1">' + updatePillRefreshLabel() + '</button>'
       + '<button type="button" class="tt-update-x" data-tt-update-x="1" aria-label="Dismiss update notice">×</button>';
     let topLimit = w.innerHeight;
     const nav = doc.querySelector('.bottom-nav');
@@ -251,7 +256,7 @@
     const screen = doc.getElementById('setup-screen');
     if (screen) {
       if (doc.body.classList.contains('tt-update-pill-on') && doc.querySelector('#view-new.view.active[data-v21-step="setup"]')) {
-        const room = Math.max(240, Math.round(topLimit - 68 - screen.getBoundingClientRect().top));
+        const room = Math.max(240, Math.round(topLimit - 84 - screen.getBoundingClientRect().top));
         screen.style.maxHeight = room + 'px';
         screen.style.overflowY = 'auto';
       } else {
@@ -319,7 +324,7 @@
     return api;
   }
 
-  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, shouldShowUpdatePill, updatePillLabel, GUARD_KEY, PILL_DISMISS_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
+  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, shouldShowUpdatePill, updatePillLabel, updatePillRefreshLabel, GUARD_KEY, PILL_DISMISS_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
   if (typeof document !== 'undefined' && typeof module === 'undefined') { try { start(global); } catch (_) {} }
   return api;
 });

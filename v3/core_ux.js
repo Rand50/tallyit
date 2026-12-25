@@ -62,7 +62,7 @@
       show: show,
       names: names,
       missing: missing,
-      label: "Last night's crew · 1 tap",
+      label: "LAST NIGHT'S CREW · 1 TAP",
       subtitle: names.join(', '),
       action: 'Add all'
     };
@@ -119,6 +119,21 @@
     return out;
   }
 
+  function freshSetupGuests(opts) {
+    opts = opts || {};
+    const self = lc(opts.selfName);
+    const unseated = [];
+    const seen = new Set();
+    (opts.saved || []).forEach((n) => {
+      const name = clean(n);
+      const k = lc(name);
+      if (!name || seen.has(k) || (self && k === self)) return;
+      seen.add(k);
+      unseated.push(name);
+    });
+    return { seatedGuests: [], unseatedGuests: unseated };
+  }
+
   function addRecentName(opts) {
     opts = opts || {};
     const saved = (opts.saved || []).slice();
@@ -160,33 +175,23 @@
 
   function installTipCopy(opts) {
     opts = opts || {};
-    if (opts.ios) {
-      return {
-        title: 'Add TallyIt to your Home Screen',
-        steps: ['Tap Share', 'Tap Add to Home Screen', 'Tap Add'],
-        installLabel: '',
-        dismissLabel: 'Not now'
-      };
-    }
-    if (opts.canPrompt) {
-      return {
-        title: 'Install TallyIt',
-        steps: [],
-        installLabel: 'Install TallyIt',
-        dismissLabel: 'Not now'
-      };
-    }
     return {
-      title: 'Add TallyIt to your Home Screen',
-      steps: ['Tap the Chrome menu', 'Tap Install app or Add to Home screen', 'Tap Install'],
-      installLabel: '',
-      dismissLabel: 'Not now'
+      title: 'Keep TallyIt on your Home Screen',
+      subtitle: 'Opens full screen, like an app. Takes a few seconds.',
+      steps: [
+        'Tap Share at the bottom of Safari',
+        'Choose Add to Home Screen',
+        'Tap Add'
+      ],
+      installLabel: opts.canPrompt && !opts.ios ? 'Install TallyIt' : '',
+      dismissLabel: 'Not now',
+      footnote: 'On Android Chrome: menu ⋮ then Add to Home screen'
     };
   }
 
   const PURE = {
     INSTALL_KEY, lastNightCrew, lastNightCrewView, fillLastNightCrew,
-    removeFromSetup, forgetSavedName, recentNamePills, addRecentName,
+    removeFromSetup, forgetSavedName, recentNamePills, addRecentName, freshSetupGuests,
     shouldShowInstallTip, installTipCopy, isIosDevice, flattenPlayers
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -196,22 +201,32 @@
 
   const STYLE_ID = 'tt-core-ux-css';
   const CSS = [
-    '#setup-last-night{margin:0 0 12px}',
-    '#setup-last-night[hidden],#setup-recent-pills[hidden]{display:none!important}',
-    '.tt-crew-card{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;',
-    'border:1px solid var(--st-accent-border,rgba(212,168,83,.45));background:var(--st-accent-soft,rgba(212,168,83,.16));color:var(--st-text,#f4f1ea)}',
+    '#view-new[data-v21-step="setup"] #setup-screen{padding-bottom:calc(120px + var(--tt-sab,0px))}',
+    '#setup-last-night{margin:12px 0 0}',
+    '#setup-last-night[hidden],#setup-recent-wrap[hidden],#setup-recent-pills[hidden]{display:none!important}',
+    '.tt-crew-card{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px;border-radius:16px;',
+    'border:1.5px solid #2b7a73;background:#e6f3f0;color:#162235}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-crew-card{border-color:#3ca69c;background:rgba(29,122,114,.22);color:#f4f1ea}',
     '.tt-crew-copy{flex:1;min-width:0}',
-    '.tt-crew-label{display:block;font-size:14px;font-weight:700;line-height:1.3;color:var(--st-text,#f4f1ea)}',
-    '.tt-crew-sub{display:block;margin-top:2px;font-size:13px;font-weight:600;line-height:1.35;color:var(--st-text,#f4f1ea);overflow-wrap:anywhere}',
+    '.tt-crew-label{display:block;font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.06em;text-transform:uppercase;color:#1d6f67}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-crew-label{color:#7de0d5}',
+    '.tt-crew-sub{display:block;margin-top:4px;font-size:15px;font-weight:700;line-height:1.35;color:#162235;overflow-wrap:anywhere}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-crew-sub{color:#f4f1ea}',
     '.tt-crew-add{flex:none;min-width:44px;min-height:44px;padding:0 14px;border-radius:12px;border:0;cursor:pointer;',
-    'background:var(--st-text,#f4f1ea);color:var(--st-input-bg,#0c0d10);font-size:14px;font-weight:700;line-height:1}',
-    '#setup-recent-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}',
-    '.tt-recent-pill{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px 0 12px;border-radius:20px;',
-    'border:1px solid var(--st-surface-border,rgba(255,255,255,.18));background:var(--st-chip-bg,#1c1f26);color:var(--st-chip-text,#f4f1ea);',
-    'font-size:14px;font-weight:700;line-height:1}',
+    'background:#1d6f67;color:#ffffff;font-size:14px;font-weight:700;line-height:1}',
+    '#setup-recent-wrap{margin:14px 0 4px}',
+    '.tt-recent-label{margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#4d6066}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-recent-label{color:#b8ccd0}',
+    '#setup-recent-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0}',
+    '.tt-recent-pill{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px 0 12px;border-radius:999px;',
+    'border:1.5px dashed #8a9b9e;background:#fdfbf7;color:#162235;font-size:14px;font-weight:700;line-height:1}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-recent-pill{background:rgba(255,255,255,.06);color:#f4f1ea;border-color:#8a9b9e}',
     '.tt-recent-pill button{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit}',
     '.tt-recent-add{padding:0 8px 0 0}',
-    '.tt-recent-forget{opacity:.86;font-size:18px;font-weight:600}'
+    '.tt-recent-plus{color:#1d6f67;margin-right:4px}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-recent-plus{color:#7de0d5}',
+    '.tt-recent-forget{opacity:.86;font-size:18px;font-weight:600;color:#4d5a68}',
+    '#setup-screen[data-tt-setup-tone="dark"] .tt-recent-forget{color:#b8ccd0}'
   ].join('');
 
   function ensureCss() {
@@ -264,10 +279,26 @@
     } catch (_) { return { min: 0, max: 0 }; }
   }
 
+  function setupTone() {
+    const screen = doc.getElementById('setup-screen');
+    if (!screen) return 'light';
+    const raw = (getComputedStyle(screen).getPropertyValue('--st-card') || '').trim();
+    let r = 245, g = 241, b = 228;
+    const rgb = String(raw).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    const hex = String(raw).match(/#([0-9a-f]{6})/i);
+    if (rgb) { r = Number(rgb[1]); g = Number(rgb[2]); b = Number(rgb[3]); }
+    else if (hex) { r = parseInt(hex[1].slice(0, 2), 16); g = parseInt(hex[1].slice(2, 4), 16); b = parseInt(hex[1].slice(4, 6), 16); }
+    const y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return y < 0.45 ? 'dark' : 'light';
+  }
+
   function renderSetupExtras() {
     ensureCss();
+    const screen = doc.getElementById('setup-screen');
+    if (screen) screen.setAttribute('data-tt-setup-tone', setupTone());
     const crewHost = doc.getElementById('setup-last-night');
     const pillHost = doc.getElementById('setup-recent-pills');
+    const recentWrap = doc.getElementById('setup-recent-wrap');
     if (!crewHost && !pillHost) return;
     const current = currentSetupNames();
     const view = lastNightCrewView({ history: historyList(), currentNames: current });
@@ -291,10 +322,12 @@
       if (!pills.length) {
         pillHost.hidden = true;
         pillHost.innerHTML = '';
+        if (recentWrap) recentWrap.hidden = true;
       } else {
         pillHost.hidden = false;
+        if (recentWrap) recentWrap.hidden = false;
         pillHost.innerHTML = pills.map((n) => '<span class="tt-recent-pill">'
-          + '<button type="button" class="tt-recent-add" data-tt-recent-add="' + esc(n) + '">+ ' + esc(n) + '</button>'
+          + '<button type="button" class="tt-recent-add" data-tt-recent-add="' + esc(n) + '"><span class="tt-recent-plus">+</span>' + esc(n) + '</button>'
           + '<button type="button" class="tt-recent-forget" data-tt-recent-forget="' + esc(n) + '" aria-label="Forget ' + esc(n) + '">×</button>'
           + '</span>').join('');
       }

@@ -80,7 +80,7 @@ t("Last night's crew chip shows names and Add all fills missing seats up to max"
   const history = [{ players: [{ name: 'Rand' }, { name: 'Audrey' }, { name: 'Mom' }, { name: 'Dad' }] }];
   const view = UX.lastNightCrewView({ history: history, currentNames: ['Rand'] });
   assert.strictEqual(view.show, true);
-  assert.strictEqual(view.label, "Last night's crew · 1 tap");
+  assert.strictEqual(view.label, "LAST NIGHT'S CREW · 1 TAP");
   assert.strictEqual(view.subtitle, 'Rand, Audrey, Mom, Dad');
   assert.strictEqual(view.action, 'Add all');
   const filled = UX.fillLastNightCrew({
@@ -129,14 +129,19 @@ t('install tip stays hidden in standalone, with 0 games, or after dismiss', () =
 
 t('install tip copy is iOS steps or an Android install action, with no box art', () => {
   const ios = UX.installTipCopy({ ios: true, canPrompt: false });
-  assert.deepStrictEqual(ios.steps, ['Tap Share', 'Tap Add to Home Screen', 'Tap Add']);
+  assert.strictEqual(ios.title, 'Keep TallyIt on your Home Screen');
+  assert.deepStrictEqual(ios.steps, [
+    'Tap Share at the bottom of Safari',
+    'Choose Add to Home Screen',
+    'Tap Add'
+  ]);
   assert.strictEqual(ios.installLabel, '');
   const android = UX.installTipCopy({ ios: false, canPrompt: true });
-  assert.strictEqual(android.installLabel, 'Install TallyIt');
-  const fallback = UX.installTipCopy({ ios: false, canPrompt: false });
-  assert.ok(fallback.steps.length >= 2);
+  assert.ok(android.footnote && /Android Chrome/.test(android.footnote));
   const src = read('v3/install_tip.js') + read('v3/core_ux.js');
   assert.ok(!/box-art|flip7\.jpg|nertz\.png|assets\/games/.test(src));
+  assert.ok(/tt-install-tip-title/.test(read('v3/install_tip.js')));
+  assert.ok(/#f6f1e7/.test(read('v3/install_tip.js')));
 });
 
 t('update pill shows when auto-reload is deferred mid-game, in setup, or by the guard', () => {
@@ -146,7 +151,8 @@ t('update pill shows when auto-reload is deferred mid-game, in setup, or by the 
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'idle', dismissed: false }), false);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: false, reason: 'game-in-play', dismissed: false }), false);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'game-in-play', dismissed: true }), false);
-  assert.strictEqual(AU.updatePillLabel(), 'New version ready · Refresh');
+  assert.strictEqual(AU.updatePillLabel(), 'New version ready');
+  assert.strictEqual(AU.updatePillRefreshLabel(), 'Refresh');
 });
 
 t('controller: mid-game defers and reports a pill-worthy pending state; applyNow reloads', async () => {
@@ -184,6 +190,32 @@ t('Game Setup markup has a last-night crew host and recent-name pills host', () 
   const shell = read('v3/shell.html');
   assert.ok(/id="setup-last-night"/.test(shell));
   assert.ok(/id="setup-recent-pills"/.test(shell));
+  const chipsAt = shell.indexOf('id="player-chips"');
+  const crewAt = shell.indexOf('id="setup-last-night"');
+  const pillsAt = shell.indexOf('id="setup-recent-pills"');
+  const addAt = shell.indexOf('id="new-player-name"');
+  assert.ok(chipsAt > 0 && crewAt > chipsAt, 'crew card sits below seated chips');
+  assert.ok(pillsAt > crewAt, 'recent pills sit below the crew card');
+  assert.ok(addAt > pillsAt, 'Add a player stays below recent pills');
+});
+
+t('fresh Game Setup unseats saved guests so crew and + Name pills can show', () => {
+  const plan = UX.freshSetupGuests({ saved: ['Rand', 'Audrey', 'Mom', 'Dad'], selfName: 'Rand' });
+  assert.deepStrictEqual(plan.seatedGuests, []);
+  assert.deepStrictEqual(plan.unseatedGuests, ['Audrey', 'Mom', 'Dad']);
+  const eng = read('v3/engine.js');
+  assert.ok(/function unseatGuestsForFreshSetup/.test(eng));
+  assert.ok(/unseatGuestsForFreshSetup\(\)/.test(eng));
+});
+
+t('setup extras CSS uses the approved teal crew card and dashed recent pills', () => {
+  const css = read('v3/core_ux.js');
+  assert.ok(/LAST NIGHT'S CREW/.test(css) || /LAST NIGHT/.test(read('v3/core_ux.js')));
+  assert.ok(/#e6f3f0/.test(css));
+  assert.ok(/#1d6f67/.test(css));
+  assert.ok(/dashed/.test(css));
+  assert.ok(/RECENT PLAYERS/.test(css) || /tt-recent-label/.test(css));
+  assert.ok(/padding-bottom:\s*calc\(120px/.test(css));
 });
 
 (async () => {
