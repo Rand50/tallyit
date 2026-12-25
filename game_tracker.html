@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v90-header-scroll-overlap-2026-12-24">
+<meta name="score-tracker-build" content="v94-combined-release-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -773,6 +773,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .auth-btn-primary:hover:not(:disabled) { filter: none; background: #fff; }
 #login-view .auth-input { background: var(--bg); border-color: var(--border-strong); }
 #login-view .auth-input:focus { border-color: var(--accent-brass); box-shadow: 0 0 0 3px rgba(212,168,83,0.18); }
+#login-view .auth-helper { margin: 0.7rem 0 0; text-align: center; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 /* Quick-pick pills: balanced 3×2 grid so every game is visible on a 390px phone (no clipped / orphaned pill) */
 .home-quick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; overflow: visible; }
 .home-quick-chip { padding: 0.5rem 0.4rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -837,6 +838,19 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   color: var(--muted);
   margin: 0 0 0.45rem;
 }
+.setup-player-hint {
+  margin: -0.15rem 0 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #d5d8e0;
+}
+.setup-empty-name-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #ffb4a8;
+}
+.setup-empty-name-hint[hidden] { display: none !important; }
 .soc-setup-link {
   background: none;
   border: none;
@@ -2255,6 +2269,9 @@ body.theme-catan::before {
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8,4,1,.55) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(0,0,0,.35)); 
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
+body.theme-catan #dice-open-btn,
+body.theme-catan #v27-cb-board-btn,
+body.theme-catan #catan-dice-slot { display: none !important; }
 body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
 
 
@@ -15115,12 +15132,12 @@ body.theme-betweentwocastles .btc-rows {
 }
 body.theme-betweentwocastles .btc-row {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 32px;
-  height: 32px;
+  min-height: 44px;
+  height: auto;
   padding: 0 4px;
   border: 0;
   border-bottom: 1px solid rgba(44, 36, 24, 0.08);
@@ -15140,6 +15157,14 @@ body.theme-betweentwocastles .btc-ico {
 }
 body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
 body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
+body.theme-betweentwocastles .btc-tap-cue {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--btc-muted);
+  opacity: 0.8;
+}
 body.theme-betweentwocastles .btc-val,
 body.theme-betweentwocastles .btc-row input.btc-val,
 body.theme-betweentwocastles.theme-betweentwocastles #btc-rows input.btc-val {
@@ -15311,6 +15336,31 @@ body.theme-betweentwocastles .btc-scan-status {
   color: var(--btc-muted);
   font-size: 14px;
 }
+body.theme-betweentwocastles .btc-scan-counts {
+  margin: 0 0 8px;
+  color: var(--btc-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+body.theme-betweentwocastles .btc-scan-counts[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+body.theme-betweentwocastles .btc-scan-tiles[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-tile {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--btc-line);
+  border-radius: 12px;
+  background: #f3ead6;
+  color: var(--btc-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
 body.theme-betweentwocastles .btc-scan-rows {
   display: flex;
   flex-direction: column;
@@ -15434,7 +15484,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
     gap: 16px;
     width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 10px 0 8px;
+    padding: 10px 0 calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px));
     align-items: start;
     overflow-y: auto;
   }
@@ -15460,11 +15510,10 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
-  body.theme-betweentwocastles .btc-scan-btn { min-height: 44px; padding: 0 10px; }
   body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
-  body.theme-betweentwocastles .btc-row { min-height: 30px; height: 30px; }
+  body.theme-betweentwocastles .btc-row { min-height: 44px; height: auto; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
-  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19542,6 +19591,93 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
 .v61-game-options-body { padding: 4px 14px 14px; }
 .v61-game-options-body #version-select { width: 100%; }
 
+.v21-log-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.v21-log-scores[hidden] { display: none !important; }
+.v21-log-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+  font-size: 14px;
+}
+.v21-log-score-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v21-log-score-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.v21-log-zero-warn {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 168, 83, 0.12);
+  color: var(--v21-text);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.v21-log-zero-warn[hidden] { display: none !important; }
+
+.ftu-paused-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 270;
+  background: rgba(6, 7, 10, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.ftu-paused-modal[hidden],
+.ftu-paused-modal.hidden { display: none !important; }
+.ftu-paused-sheet {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface);
+  padding: 18px 16px calc(16px + var(--tt-sab));
+  box-sizing: border-box;
+}
+.ftu-paused-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--v21-text);
+}
+.ftu-paused-actions { display: flex; flex-direction: column; gap: 8px; }
+.ftu-paused-btn,
+.ftu-paused-cancel {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font: 600 15px/1.2 var(--v21-font);
+  cursor: pointer;
+}
+.ftu-paused-btn {
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+}
+.ftu-paused-btn.is-primary {
+  background: var(--v21-brass, #d4a853);
+  color: #1a1408;
+  border-color: transparent;
+}
+.ftu-paused-cancel {
+  border: 0;
+  background: transparent;
+  color: var(--v21-muted);
+}
+
 #view-new #v21-choose-header { margin: 0 0 12px; }
 #view-new #v21-setup-header { margin: 0 0 4px; }
 #view-new[data-v21-step="setup"] #version-select { margin-bottom: 2px; }
@@ -21579,6 +21715,67 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-text: #2c2418;
   --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+#setup-screen.setup-theme-betweentwocastles,
+#setup-screen.setup-theme-betweentwocastles .card,
+#setup-screen.setup-theme-betweentwocastles .v23-setup-card,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section,
+#setup-screen.setup-theme-betweentwocastles #v21-setup-step {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles {
+  overflow-x: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating,
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section .flex {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row {
+  overflow: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .seat-identity {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#setup-screen.setup-theme-betweentwocastles #new-player-name {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#setup-screen[class*="setup-theme-"] .setup-player-hint {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .setup-empty-name-hint {
+  color: #7a1a12;
+}
+#setup-screen.setup-theme-nertz .setup-empty-name-hint,
+#setup-screen.setup-theme-other .setup-empty-name-hint,
+#setup-screen.setup-theme-spoons .setup-empty-name-hint,
+#setup-screen.setup-theme-backgammon .setup-empty-name-hint,
+#setup-screen.setup-theme-terraformingmars .setup-empty-name-hint,
+#setup-screen.setup-theme-aeonsend .setup-empty-name-hint {
+  color: #ffb4a8;
+}
+@media (max-width: 699px) {
+  #setup-screen.setup-theme-betweentwocastles {
+    padding-bottom: calc(148px + var(--tt-sab, 0px));
+  }
+  #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
+    margin-bottom: 28px;
+    scroll-margin-bottom: 140px;
+  }
 }
 
 
@@ -25169,11 +25366,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 #ps-hist-seg[hidden] { display: none !important; }
 #ps-hist-seg {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   margin: 0 0 12px;
-  background: var(--surface, #14161b);
+  background: #0c0d10;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 12px;
 }
@@ -25183,11 +25380,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-seg-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 12px;
+  padding: 0 8px;
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
   font-size: 16px;
   font-weight: 600;
   line-height: 1;
@@ -25202,7 +25399,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-h2h-pill:focus-visible,
 .ps-empty-go:focus-visible,
 .ps-sheet-x:focus-visible,
-.ps-h2h-sum:focus-visible {
+.ps-h2h-sum:focus-visible,
+.ps-see-rivals:focus-visible,
+.ps-hl:focus-visible,
+.ps-rival-btn:focus-visible,
+.ps-shared-btn:focus-visible {
   outline: 2px solid var(--accent-brass, #d4a853);
   outline-offset: 2px;
 }
@@ -25221,126 +25422,289 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 .ps-panel[hidden] { display: none !important; }
 
-.ps-kpis {
+.ps-streak {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 16px;
-}
-.ps-kpi {
-  min-width: 0;
-  padding: 10px 12px;
-  background: var(--surface, #14161b);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 10px;
+  padding: 12px 16px;
+  background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
 }
-.ps-kpi-v {
+.ps-streak-v {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--text, #f4f4f6);
-  overflow-wrap: anywhere;
+  color: #f4f4f6;
 }
-.ps-kpi-l {
+.ps-streak-now .ps-streak-v,
+.ps-streak-best .ps-streak-v { font-size: 28px; font-weight: 700; }
+.ps-streak-l {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
+.ps-streak-best { text-align: right; }
 
-.ps-sec { margin: 0 0 16px; min-width: 0; }
-.ps-h {
-  margin: 0 0 8px;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--text, #f4f4f6);
-}
-.ps-muted {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--muted, #8b909c);
-}
-
-.ps-table {
-  min-width: 0;
-  background: var(--surface, #14161b);
+.ps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 12px;
+  background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
   overflow: hidden;
 }
-.ps-tr {
-  display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 0.7fr));
-  gap: 6px;
-  align-items: center;
-  padding: 8px 12px;
-  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--text, #f4f4f6);
+.ps-strip-c {
+  min-width: 0;
+  padding: 12px 10px;
+  text-align: center;
 }
-.ps-tr:first-child { border-top: 0; }
-.ps-th {
+.ps-strip-c + .ps-strip-c {
+  border-left: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+.ps-strip-v {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f4f4f6;
+}
+.ps-strip-l {
+  margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
-.ps-gname {
+
+.ps-stats-grid { display: grid; gap: 12px; min-width: 0; }
+.ps-block { min-width: 0; }
+.ps-card {
   min-width: 0;
+  padding: 8px 12px;
+  background: #14161b;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
+.ps-h {
+  margin: 0 0 6px;
+  padding: 0 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f4f4f6;
+}
+.ps-muted {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #c5c9d2;
+}
+
+.ps-bests { display: grid; }
+.ps-best {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 52px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+.ps-best:first-child { border-top: 0; }
+.ps-best-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #0c0d10;
+}
+.ps-best-main { min-width: 0; }
+.ps-best-name {
   font-size: 16px;
   font-weight: 600;
+  color: #f4f4f6;
   overflow-wrap: anywhere;
 }
-.ps-score-k {
+.ps-best-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #c5c9d2;
+}
+.ps-best-rate { text-align: right; min-width: 56px; }
+.ps-best-rate-v {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.ps-best-rate-k {
   display: block;
   margin-top: 2px;
   font-size: 12px;
-  font-weight: 400;
-  color: var(--muted, #8b909c);
-}
-
-.ps-h2h-list { display: grid; gap: 8px; }
-.ps-h2h {
-  background: var(--surface, #14161b);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  border-radius: 16px;
-  min-width: 0;
-}
-.ps-h2h-sum {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  gap: 2px 10px;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 12px;
-  cursor: pointer;
-  list-style: none;
-}
-.ps-h2h-sum::-webkit-details-marker { display: none; }
-.ps-h2h-name {
-  font-size: 16px;
   font-weight: 600;
-  color: var(--text, #f4f4f6);
-  overflow-wrap: anywhere;
+  color: #c5c9d2;
 }
-.ps-h2h-rec {
+.ps-best-score { text-align: right; min-width: 64px; }
+.ps-best-v {
+  display: block;
   font-size: 16px;
   font-weight: 700;
-  color: var(--text, #f4f4f6);
-  justify-self: end;
+  color: #f4f4f6;
 }
-.ps-h2h-meta {
-  grid-column: 1 / -1;
+.ps-best-k {
+  display: block;
+  margin-top: 2px;
   font-size: 12px;
-  color: var(--muted, #8b909c);
+  font-weight: 600;
+  color: #c5c9d2;
 }
-.ps-h2h-games {
+
+.ps-hl-list { display: grid; }
+.ps-hl {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-hl:first-child { border-top: 0; }
+.ps-av {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #1c1f26;
+  color: #f4f1ea;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ps-hl-main { min-width: 0; }
+.ps-hl-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f4f6;
+  overflow-wrap: anywhere;
+}
+.ps-hl-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #c5c9d2;
+  overflow-wrap: break-word;
+}
+.ps-hl-rec {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.ps-chev { width: 20px; height: 20px; display: block; color: #c5c9d2; }
+.ps-see-rivals {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f1ea;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ps-see-rivals .ps-chev { margin-left: auto; }
+
+.ps-rivals { display: grid; gap: 8px; }
+.ps-rival {
+  min-width: 0;
+  background: #14161b;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
+.ps-rival-btn {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-rival-main { min-width: 0; }
+.ps-rival-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f4f6;
+  overflow-wrap: anywhere;
+}
+.ps-rival-sub {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #c5c9d2;
+}
+.ps-bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #0c0d10;
+  overflow: hidden;
+}
+.ps-bar-fill {
+  display: block;
+  height: 100%;
+  background: #f4f1ea;
+}
+.ps-rival-side { text-align: right; }
+.ps-rival-rec {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.ps-rival-pct {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
+}
+.ps-rival-detail { padding: 0 12px 12px; }
+.ps-rival-h {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c5c9d2;
+}
+.ps-h2h-games,
+.ps-shared {
   margin: 0;
-  padding: 0 12px 12px;
+  padding: 0;
   list-style: none;
 }
 .ps-h2h-games li {
@@ -25350,9 +25714,27 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   min-height: 32px;
   align-items: center;
   font-size: 14px;
-  color: var(--text, #f4f4f6);
+  color: #f4f4f6;
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
+.ps-shared-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: transparent;
+  color: #f4f4f6;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-shared-g { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.ps-shared-r { font-size: 14px; font-weight: 600; }
+.ps-shared-d { font-size: 12px; color: #c5c9d2; }
 
 .ps-empty {
   padding: 28px 8px 12px;
@@ -25362,14 +25744,14 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--text, #f4f4f6);
+  color: #f4f4f6;
 }
 .ps-empty-s {
   margin: 8px 0 0;
   max-width: 36em;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
 .ps-empty-go {
   display: inline-flex;
@@ -25494,7 +25876,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-h2h-hero-sub {
   margin-top: 4px;
   font-size: 14px;
-  color: #8b909c;
+  color: #c5c9d2;
 }
 .ps-recent {
   margin: 0 0 8px;
@@ -25511,12 +25893,15 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   font-size: 14px;
 }
 .ps-recent-g { font-weight: 600; overflow-wrap: anywhere; }
-.ps-recent-d { color: #8b909c; font-size: 12px; }
+.ps-recent-d { color: #c5c9d2; font-size: 12px; }
 
 @media (min-width: 700px) {
-  .ps-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ps-sheet { align-items: center; }
   #view-history .ps-panel { max-width: min(1120px, 100%); }
+  .ps-best { grid-template-columns: 44px minmax(0, 1fr) 64px 88px; }
+}
+@media (min-width: 980px) {
+  .ps-stats-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
 }
 
 </style>
@@ -25687,7 +26072,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 
 </style>
 <style id="v58-share-recap-css">
-/* TallyIt v58 Share Recap. Neutral chrome, 44px taps, monochrome icons, no blur, no emoji. */
+/* TallyIt v93 Option B Share Recap. Game-tinted celebration chrome, 44px taps, no blur, no emoji. */
 .v58-share-btn {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -25701,65 +26086,77 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 
 .v58-recap-sheet {
   position: fixed; inset: 0; z-index: 520;
-  display: flex; align-items: stretch; justify-content: center;
-  padding: calc(var(--tt-sat-c, 0px) + 8px) 12px calc(12px + var(--tt-sab, 0px));
-  background: #0c0d10; color: #f1f5f9;
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--tt-sat-c, 0px) + 10px) 16px calc(14px + var(--tt-sab, 0px));
+  background: var(--v58-scrim, #113b3c); color: #faf6ee;
   font-family: inherit;
 }
 .v58-recap-sheet[hidden] { display: none !important; }
-.v58-recap-scrim { position: absolute; inset: 0; background: #0c0d10; }
+.v58-recap-scrim { position: absolute; inset: 0; background: var(--v58-scrim, #113b3c); }
 .v58-recap-panel {
   position: relative; z-index: 1;
   display: flex; flex-direction: column;
-  width: min(560px, 100%); max-height: 100%; min-width: 0; min-height: 0;
-  background: #14161b; border: 1px solid rgba(255,255,255,.18); border-radius: 16px;
-  overflow: hidden;
+  width: min(420px, 100%); max-height: 100%; min-width: 0; min-height: 0;
+  height: auto; background: transparent; border: 0; overflow: hidden;
 }
 .v58-recap-bar {
-  flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
-  min-height: 56px; padding: 6px 8px 6px 16px;
-  border-bottom: 1px solid rgba(255,255,255,.18); background: #14161b;
+  flex: 0 0 auto; display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 56px; padding: 4px 0 8px; background: transparent;
 }
-.v58-recap-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; outline: none; }
+.v58-recap-check {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #22a35a; color: #f4fff8; flex: none;
+}
+.v58-recap-check .v58-check { width: 20px; height: 20px; }
+.v58-recap-sheet:not(.is-logged) .v58-recap-check { display: none; }
+.v58-recap-title {
+  flex: 0 1 auto; min-width: 0; margin: 0;
+  font-size: 22px; font-weight: 700; line-height: 1.25; outline: none; color: #faf6ee;
+}
 .v58-recap-x {
+  position: absolute; top: 4px; right: 0;
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0;
-  border: 0; border-radius: 12px; background: transparent; color: #f1f5f9; cursor: pointer;
+  border: 0; border-radius: 12px; background: transparent; color: #faf6ee; cursor: pointer;
 }
 .v58-recap-x .v58-ic { width: 20px; height: 20px; }
 .v58-recap-body {
-  flex: 1 1 auto; min-height: 0; overflow: auto; padding: 12px;
-  background: #0c0d10;
+  flex: 0 1 auto; min-height: 0; overflow: auto; padding: 4px 0 0;
+  background: transparent;
 }
 .v58-recap-preview {
   display: block; width: auto; max-width: 100%; height: auto;
-  max-height: calc(100vh - 240px - var(--tt-sat-c, 0px) - var(--tt-sab, 0px));
+  max-height: calc(100vh - 230px - var(--tt-sat-c, 0px) - var(--tt-sab, 0px));
   margin: 0 auto; object-fit: contain;
-  border-radius: 12px; background: #12141a;
+  border-radius: 18px; background: #faf6ee;
+  box-shadow: 0 18px 40px rgba(8, 16, 20, 0.38);
 }
 .v58-recap-actions {
-  flex: 0 0 auto; display: grid; grid-template-columns: 1fr; gap: 8px;
-  padding: 12px; border-top: 1px solid rgba(255,255,255,.18); background: #14161b;
+  flex: 0 0 auto; display: flex; flex-direction: column; gap: 10px;
+  margin-top: 22px; padding: 0; background: transparent;
 }
+.v58-recap-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .v58-recap-btn {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  width: 100%; min-width: 44px; min-height: 44px; margin: 0; padding: 0 10px;
-  border-radius: 12px; border: 1px solid rgba(255,255,255,.18);
-  background: #1a1d24; color: #f1f5f9;
-  font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1; cursor: pointer;
+  width: 100%; min-width: 44px; min-height: 48px; margin: 0; padding: 0 10px;
+  border-radius: 14px; border: 1px solid rgba(250,246,238,.28);
+  background: transparent; color: #faf6ee;
+  font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1; cursor: pointer;
   white-space: nowrap;
 }
 .v58-recap-btn .v58-ic { width: 18px; height: 18px; flex: none; }
-.v58-recap-btn-primary { background: #d4a853; color: #0c0d10; border-color: transparent; }
-.v58-recap-btn:focus-visible, .v58-recap-x:focus-visible { outline: 2px solid #d4a853; outline-offset: 2px; }
+.v58-recap-btn-primary { background: #f5b800; color: #152238; border-color: transparent; }
+.v58-recap-btn-cream { background: #faf6ee; color: #152238; border-color: transparent; }
+.v58-recap-btn-outline { background: transparent; color: #faf6ee; border-color: rgba(250,246,238,.55); }
+.v58-recap-btn:focus-visible, .v58-recap-x:focus-visible { outline: 2px solid #f5b800; outline-offset: 2px; }
 
 @media (min-width: 700px) {
   .v58-recap-sheet { align-items: center; padding: 24px; }
-  .v58-recap-panel { width: min(640px, 100%); max-height: 100%; }
-  .v58-recap-preview { max-height: calc(100vh - 220px); }
-  .v58-recap-actions { grid-template-columns: 1fr 1fr 1fr; }
-  .v58-recap-btn { font-size: 14px; }
+  .v58-recap-panel { width: min(460px, 100%); max-height: 100%; }
+  .v58-recap-preview { max-height: calc(100vh - 230px); }
+  .v58-recap-actions { margin-top: 22px; }
 }
 
 </style>
@@ -26069,7 +26466,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 </style>
 </head>
 <body>
-<!-- Build: v90-header-scroll-overlap-2026-12-24 -->
+<!-- Build: v94-combined-release-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26094,6 +26491,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       <input id="email" class="auth-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
       <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-primary">Email me a sign-in link</button>
     </form>
+    <p class="auth-helper" id="auth-signin-helper">We'll email you a link — no password needed.</p>
     <p id="login-msg" role="status" aria-live="polite"></p>
     <p class="auth-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
   </div>
@@ -26193,7 +26591,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v90-header-scroll-overlap-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v94-combined-release-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -26385,13 +26783,15 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
           </div>
         </div>
 
-        <!-- Casual guest name input -->
+        <!-- Add a player by name -->
         <div class="soc-setup-block">
-          <div class="soc-setup-label"><span>Add Casual Guest</span></div>
+          <div class="soc-setup-label"><span>Add a player</span></div>
+          <p class="setup-player-hint" id="setup-player-hint">Type each player's name and tap +</p>
           <div class="flex" style="flex-wrap:nowrap">
-            <input type="text" id="new-player-name" placeholder="Type guest name..." autocomplete="off" style="flex:1">
-            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <input type="text" id="new-player-name" placeholder="Player name" autocomplete="off" style="flex:1">
+            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
+          <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
         </div>
         <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 
@@ -28363,10 +28763,6 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <p class="btc-builders" id="btc-builders"></p>
           </div>
           <div class="btc-head-actions">
-            <button type="button" class="btc-scan-btn" id="btc-scan-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h3l1.4-2.2h6.2L16.5 8.5h3A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.6" r="3.1"/></svg>
-              Scan Castle
-            </button>
             <strong class="btc-castle-score" id="btc-castle-score">0</strong>
           </div>
         </div>
@@ -28399,6 +28795,8 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
         </div>
       </div>
       <p class="btc-scan-status" id="btc-scan-status">Reading the castle photo…</p>
+      <p class="btc-scan-counts" id="btc-scan-counts" hidden></p>
+      <div class="btc-scan-tiles" id="btc-scan-tiles" hidden></div>
       <div class="btc-scan-rows" id="btc-scan-rows"></div>
       <p class="btc-scan-warn" id="btc-scan-warn" hidden></p>
       <div class="btc-scan-actions">
@@ -29170,6 +29568,9 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       </button>
     </header>
 
+    <div id="v21-log-scores" class="v21-log-scores" hidden></div>
+    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to log this game?</p>
+
     <div class="v21-sheet-actions">
       <button type="button" id="btn-v21-end-save" class="v21-sheet-btn is-primary" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.logGame() : (window.v21ConfirmSaveAndFinish && v21ConfirmSaveAndFinish())">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -29183,6 +29584,17 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       </button>
 
       <button type="button" id="btn-v21-end-cancel" class="v21-sheet-cancel" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.keepPlaying() : (window.closeEndGameModal && closeEndGameModal())">Keep playing</button>
+    </div>
+  </div>
+</div>
+
+<div id="ftu-paused-game-modal" class="ftu-paused-modal hidden" hidden role="dialog" aria-modal="true" aria-labelledby="ftu-paused-game-title" onclick="if(event.target===this && window.TallyItFtuUi) TallyItFtuUi.cancelPausedPrompt()">
+  <div class="ftu-paused-sheet">
+    <h3 id="ftu-paused-game-title" class="ftu-paused-title">You already have a game in progress</h3>
+    <div class="ftu-paused-actions">
+      <button type="button" id="btn-ftu-resume-game" class="ftu-paused-btn is-primary">Resume game</button>
+      <button type="button" id="btn-ftu-start-new" class="ftu-paused-btn">Start new game</button>
+      <button type="button" id="btn-ftu-paused-cancel" class="ftu-paused-cancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -45590,6 +46002,508 @@ window.SocialUI = (function () {
 
 </script>
 <!-- Between Two Castles scoring (window.BetweenTwoCastlesLogic) + UI (window.BetweenTwoCastlesUI) -->
+<script id="betweentwocastles-scorer">
+/* Between Two Castles deterministic scorer.
+   Vision supplies a structured grid. This module does all arithmetic. */
+(function (global) {
+  'use strict';
+
+  const ALL_KEYS = [
+    'food', 'living', 'utility', 'outdoor', 'activity', 'corridor', 'downstairs',
+    'sleeping', 'ballrooms', 'towers', 'fountains', 'grandFoyers', 'bonusCards',
+    'royalAttendants', 'throneRoom'
+  ];
+  const REGULAR = ['food', 'living', 'utility', 'outdoor', 'activity', 'corridor', 'downstairs', 'sleeping'];
+  const SLEEP_NEED = ['activity', 'corridor', 'downstairs', 'food', 'living', 'outdoor', 'utility'];
+  const SPECIALTY = { throneRoom: 1, towers: 1, fountains: 1, grandFoyers: 1, ballrooms: 1 };
+  const ORTHO = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+  const AROUND = [[-1, -1], [-1, 0], [-1, 1], [0, -1], [0, 1], [1, -1], [1, 0], [1, 1]];
+  const ATTENDANT_HANGING = {
+    painter: 'painting',
+    knight: 'sword',
+    'fire juggler': 'torch',
+    firejuggler: 'torch',
+    beautician: 'mirror'
+  };
+  const CATALOG = {
+    'wine room': { category: 'food', wants: 'sleeping', axis: 'vertical', pointsEach: 2 },
+    'chocolate room': { category: 'food', wants: 'downstairs', axis: 'below2', pointsEach: 2, hanging: 'painting' },
+    'spice room': { category: 'food', wants: 'downstairs', axis: 'below2', pointsEach: 2 },
+    'scullery': { category: 'food', wants: 'utility', axis: 'horizontal', pointsEach: 2 },
+    'map room': { category: 'living', wants: 'sleeping', pointsEach: 1 },
+    'drawing room': { category: 'living', wants: 'utility', pointsEach: 1 },
+    'salon': { category: 'living', wants: 'food', pointsEach: 1 },
+    'taxidermy showroom': { category: 'living', wants: 'utility', pointsEach: 2 },
+    'trophy hall': { category: 'living', wants: 'specialty', pointsEach: 1 },
+    'garden room': { category: 'living', wants: 'outdoor', pointsEach: 1 },
+    'game storage': { category: 'utility', wants: 'living' },
+    'schoolhouse': { category: 'utility', wants: 'living' },
+    'fireplace': { category: 'utility', wants: 'food' },
+    'firewood storage': { category: 'utility', wants: 'food' },
+    'grand balcony': { category: 'outdoor', wants: 'sleeping' },
+    'aviary': { category: 'outdoor', wants: 'living' },
+    'echo chamber': { category: 'corridor', wantsHanging: 'torch' },
+    'laboratory': { category: 'downstairs', wants: 'utility', pointsEach: 1 },
+    'wine cellar': { category: 'downstairs', wants: 'food', pointsEach: 1 },
+    'painting room': { category: 'activity', avoids: 'utility' },
+    "singer's chamber": { category: 'activity', avoids: 'sleeping' },
+    'tower': { category: 'towers' },
+    'fountain': { category: 'fountains' },
+    'grand foyer': { category: 'grandFoyers' },
+    'throne room': { category: 'throneRoom' }
+  };
+
+  function emptyScores() {
+    const scores = {};
+    ALL_KEYS.forEach((k) => { scores[k] = 0; });
+    return scores;
+  }
+  function lc(s) { return String(s == null ? '' : s).trim().toLowerCase(); }
+  function keyOf(row, col) { return row + ',' + col; }
+  function int(v) { const n = Math.trunc(Number(v)); return Number.isFinite(n) ? n : 0; }
+  function clamp(v) { return Math.max(0, Math.min(99, int(v))); }
+
+  function normCategory(v) {
+    const s = lc(v).replace(/[\s_-]+/g, '');
+    const map = {
+      food: 'food', living: 'living', utility: 'utility', outdoor: 'outdoor',
+      activity: 'activity', corridor: 'corridor', downstairs: 'downstairs',
+      sleeping: 'sleeping', ballroom: 'ballrooms', ballrooms: 'ballrooms',
+      tower: 'towers', towers: 'towers', fountain: 'fountains', fountains: 'fountains',
+      grandfoyer: 'grandFoyers', grandfoyers: 'grandFoyers',
+      throne: 'throneRoom', throneroom: 'throneRoom',
+      secret: 'secret', bonus: 'bonusCards', attendant: 'royalAttendants'
+    };
+    return map[s] || (ALL_KEYS.indexOf(v) >= 0 ? v : null);
+  }
+
+  function catalogFor(name) {
+    return CATALOG[lc(name)] || null;
+  }
+
+  function sanitizeTile(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const row = int(raw.row);
+    const col = int(raw.col);
+    const name = String(raw.name || '').trim();
+    const cat = catalogFor(name);
+    const category = normCategory(raw.category) || (cat && cat.category) || null;
+    if (!category) return null;
+    const wantsRaw = raw.wants != null ? raw.wants : (cat && cat.wants);
+    const wants = Array.isArray(wantsRaw)
+      ? wantsRaw.map(normCategory).filter(Boolean)
+      : (normCategory(wantsRaw) || (typeof wantsRaw === 'string' ? lc(wantsRaw) : null));
+    const tile = {
+      row: row,
+      col: col,
+      name: name || (cat && name) || category,
+      category: category,
+      wants: wants,
+      axis: lc(raw.axis || (cat && cat.axis) || ''),
+      pointsEach: raw.pointsEach != null ? Math.max(1, int(raw.pointsEach)) : ((cat && cat.pointsEach) || 1),
+      hanging: lc(raw.hanging || (cat && cat.hanging) || '') || null,
+      wantsHanging: lc(raw.wantsHanging || raw.hangingWanted || (cat && cat.wantsHanging) || '') || null,
+      avoids: normCategory(raw.avoids || (cat && cat.avoids)) || null,
+      confidence: lc(raw.confidence) === 'low' || lc(raw.confidence) === 'medium' ? lc(raw.confidence) : 'high',
+      thronePart: raw.thronePart || null,
+      spots: Array.isArray(raw.spots) ? raw.spots : null,
+      arrow: raw.arrow && typeof raw.arrow === 'object' ? { row: int(raw.arrow.row), col: int(raw.arrow.col) } : null
+    };
+    if (category === 'throneRoom' && !tile.wants) tile.wants = ['food', 'living'];
+    return tile;
+  }
+
+  function sanitizeGrid(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const tilesIn = Array.isArray(src.tiles) ? src.tiles : (Array.isArray(src.grid) ? src.grid : []);
+    const tiles = [];
+    tilesIn.forEach((t) => { const clean = sanitizeTile(t); if (clean) tiles.push(clean); });
+    const attendants = [];
+    (Array.isArray(src.attendants) ? src.attendants : []).forEach((a) => {
+      const name = lc(typeof a === 'string' ? a : (a && (a.name || a.kind)));
+      if (name) attendants.push(name);
+    });
+    return {
+      tiles: tiles,
+      attendants: attendants,
+      bonusCard: src.bonusCard && typeof src.bonusCard === 'object' ? src.bonusCard : (src.bonusCard ? { text: String(src.bonusCard) } : null),
+      adjacentCastles: Array.isArray(src.adjacentCastles) ? src.adjacentCastles : null,
+      includeSecrets: src.includeSecrets !== false,
+      confidence: lc(src.confidence) === 'high' || lc(src.confidence) === 'medium' ? lc(src.confidence) : (tiles.length ? 'medium' : 'low')
+    };
+  }
+
+  function buildIndex(tiles) {
+    const byPos = {};
+    tiles.forEach((t) => { byPos[keyOf(t.row, t.col)] = t; });
+    return byPos;
+  }
+
+  function at(byPos, row, col) { return byPos[keyOf(row, col)] || null; }
+
+  function effective(tile, byPos, seen) {
+    if (!tile) return null;
+    if (tile.category !== 'secret') return tile;
+    const mark = seen || {};
+    const id = keyOf(tile.row, tile.col);
+    if (mark[id]) return null;
+    mark[id] = 1;
+    if (!tile.arrow) return null;
+    const target = at(byPos, tile.arrow.row, tile.arrow.col);
+    const resolved = effective(target, byPos, mark);
+    if (!resolved || resolved.category === 'secret' || SPECIALTY[resolved.category]) return null;
+    return {
+      row: tile.row,
+      col: tile.col,
+      name: tile.name,
+      category: resolved.category,
+      wants: resolved.wants,
+      axis: resolved.axis,
+      pointsEach: resolved.pointsEach,
+      hanging: resolved.hanging,
+      wantsHanging: resolved.wantsHanging,
+      avoids: resolved.avoids,
+      confidence: tile.confidence === 'high' ? resolved.confidence : tile.confidence,
+      secret: true
+    };
+  }
+
+  function resolvedMap(tiles) {
+    const byPos = buildIndex(tiles);
+    const resolved = {};
+    tiles.forEach((t) => {
+      const eff = effective(t, byPos);
+      if (eff) resolved[keyOf(t.row, t.col)] = eff;
+      else if (t.category !== 'secret') resolved[keyOf(t.row, t.col)] = t;
+    });
+    return { byPos: byPos, resolved: resolved };
+  }
+
+  function typeAt(resolved, row, col) {
+    const t = resolved[keyOf(row, col)];
+    return t ? t.category : null;
+  }
+
+  function isSpecialty(cat) { return !!SPECIALTY[cat]; }
+
+  function matchesWant(cat, want) {
+    if (!cat || !want) return false;
+    if (want === 'specialty') return isSpecialty(cat);
+    return cat === want;
+  }
+
+  function surrounding(resolved, tile) {
+    return AROUND.map(([dr, dc]) => resolved[keyOf(tile.row + dr, tile.col + dc)]).filter(Boolean);
+  }
+
+  function uniqueRooms(list) {
+    const seen = {};
+    const out = [];
+    list.forEach((t) => {
+      const id = t.category === 'throneRoom' ? 'throne' : keyOf(t.row, t.col);
+      if (seen[id]) return;
+      seen[id] = 1;
+      out.push(t);
+    });
+    return out;
+  }
+
+  function scoreFood(tile, resolved) {
+    const want = tile.wants;
+    const each = tile.pointsEach || 2;
+    let n = 0;
+    if (tile.axis === 'below2') {
+      if (matchesWant(typeAt(resolved, tile.row - 1, tile.col), want || 'downstairs')) n++;
+      if (matchesWant(typeAt(resolved, tile.row - 2, tile.col), want || 'downstairs')) n++;
+    } else if (tile.axis === 'horizontal') {
+      if (matchesWant(typeAt(resolved, tile.row, tile.col - 1), want)) n++;
+      if (matchesWant(typeAt(resolved, tile.row, tile.col + 1), want)) n++;
+    } else {
+      if (matchesWant(typeAt(resolved, tile.row + 1, tile.col), want)) n++;
+      if (matchesWant(typeAt(resolved, tile.row - 1, tile.col), want)) n++;
+    }
+    return Math.min(4, n * each);
+  }
+
+  function scoreLiving(tile, resolved) {
+    const want = tile.wants;
+    const each = tile.pointsEach || 1;
+    const hits = uniqueRooms(surrounding(resolved, tile)).filter((n) => matchesWant(n.category, want)).length;
+    const cap = (want === 'outdoor' || want === 'downstairs') ? 6 : 8;
+    return Math.min(cap, hits * each);
+  }
+
+  function scoreUtility(tile, resolved) {
+    const want = tile.wants;
+    if (!want) return 0;
+    const seen = {};
+    const q = [[tile.row, tile.col]];
+    seen[keyOf(tile.row, tile.col)] = 1;
+    let n = 0;
+    while (q.length) {
+      const cur = q.shift();
+      ORTHO.forEach(([dr, dc]) => {
+        const r = cur[0] + dr, c = cur[1] + dc, id = keyOf(r, c);
+        if (seen[id]) return;
+        const other = resolved[id];
+        if (!other || !matchesWant(other.category, want)) return;
+        seen[id] = 1;
+        n++;
+        q.push([r, c]);
+      });
+    }
+    return n;
+  }
+
+  function scoreOutdoor(tile, resolved) {
+    const want = tile.wants;
+    let n = 0;
+    Object.keys(resolved).forEach((id) => {
+      if (matchesWant(resolved[id].category, want)) n++;
+    });
+    return n;
+  }
+
+  function sleepingReady(resolved) {
+    const have = {};
+    Object.keys(resolved).forEach((id) => {
+      const cat = resolved[id].category;
+      if (SLEEP_NEED.indexOf(cat) >= 0) have[cat] = 1;
+    });
+    return SLEEP_NEED.filter((k) => have[k]).length >= 6;
+  }
+
+  function scoreCorridor(tile, resolved) {
+    const want = tile.wantsHanging;
+    if (!want) return 0;
+    const hits = uniqueRooms(surrounding(resolved, tile)).filter((n) => n.hanging === want).length;
+    return Math.min(8, hits);
+  }
+
+  function scoreDownstairs(tile, resolved) {
+    const want = tile.wants;
+    const each = tile.pointsEach || 1;
+    let n = 0;
+    Object.keys(resolved).forEach((id) => {
+      const other = resolved[id];
+      if (other.col === tile.col && other.row > tile.row && matchesWant(other.category, want)) n++;
+    });
+    return n * each;
+  }
+
+  function scoreActivity(tile, resolved) {
+    let adj = 0;
+    ORTHO.forEach(([dr, dc]) => { if (resolved[keyOf(tile.row + dr, tile.col + dc)]) adj++; });
+    const spoiled = tile.avoids && uniqueRooms(surrounding(resolved, tile)).some((n) => n.category === tile.avoids);
+    if (spoiled) return adj ? 1 : 0;
+    return Math.min(4, adj);
+  }
+
+  function throneTiles(tiles) {
+    return tiles.filter((t) => t.category === 'throneRoom');
+  }
+
+  function scoreThrone(tiles, resolved) {
+    const thrones = throneTiles(tiles);
+    if (!thrones.length) return { points: 0, note: 'No throne room' };
+    const meta = thrones[0];
+    const wants = Array.isArray(meta.wants) ? meta.wants : [];
+    let spots = meta.spots;
+    if (!spots || !spots.length) {
+      const cols = thrones.map((t) => t.col).sort((a, b) => a - b);
+      const row = thrones[0].row;
+      spots = [{ row: row, col: cols[0] - 1 }, { row: row, col: cols[cols.length - 1] + 1 }];
+    }
+    let points = 0;
+    spots.slice(0, 2).forEach((spot) => {
+      const cat = typeAt(resolved, int(spot.row), int(spot.col));
+      if (wants.some((w) => matchesWant(cat, w))) points += 2;
+    });
+    return { points: Math.min(4, points), note: points + ' pts from marked adjacent spots' };
+  }
+
+  function scoreTower(tile, resolved) {
+    let n = 0;
+    Object.keys(resolved).forEach((id) => {
+      const other = resolved[id];
+      if (other.col === tile.col && other.row < tile.row) n++;
+    });
+    return n;
+  }
+
+  function scoreFoyer(tile, resolved) {
+    return Math.min(8, uniqueRooms(surrounding(resolved, tile)).length);
+  }
+
+  function hangingCount(resolved, hanging) {
+    const seenThrone = {};
+    let n = 0;
+    Object.keys(resolved).forEach((id) => {
+      const t = resolved[id];
+      if (t.hanging !== hanging) return;
+      if (t.category === 'throneRoom') {
+        if (seenThrone.throne) return;
+        seenThrone.throne = 1;
+      }
+      n++;
+    });
+    return n;
+  }
+
+  function scoreAttendants(attendants, resolved) {
+    let total = 0;
+    const notes = [];
+    attendants.forEach((name) => {
+      const hanging = ATTENDANT_HANGING[name] || ATTENDANT_HANGING[name.replace(/\s+/g, '')] || null;
+      if (!hanging) return;
+      const n = hangingCount(resolved, hanging);
+      total += n;
+      notes.push(name + ' × ' + hanging + ' (' + n + ')');
+    });
+    return { points: total, note: notes.join('; ') };
+  }
+
+  function typeCounts(resolved) {
+    const counts = emptyScores();
+    const seenThrone = {};
+    Object.keys(resolved).forEach((id) => {
+      const cat = resolved[id].category;
+      if (cat === 'throneRoom') {
+        if (seenThrone.throne) return;
+        seenThrone.throne = 1;
+      }
+      if (counts[cat] != null) counts[cat] += 1;
+    });
+    return counts;
+  }
+
+  function scoreBonus(card, resolved, attendants) {
+    if (!card) return { points: 0, note: '' };
+    const counts = typeCounts(resolved);
+    if (card.kind === 'perType' && card.type && counts[card.type] != null) {
+      const each = card.each != null ? int(card.each) : 1;
+      return { points: counts[card.type] * each, note: each + ' per ' + card.type };
+    }
+    if (card.kind === 'perAttendant') {
+      const each = card.each != null ? int(card.each) : 4;
+      return { points: attendants.length * each, note: each + ' per royal attendant' };
+    }
+    const text = lc(card.text || card.name || '');
+    const m = text.match(/(\d+)\s*points?\s*per\s*(food|living|utility|outdoor|sleeping|corridor|downstairs|activity|secret)/);
+    if (m) {
+      const each = int(m[1]);
+      const type = m[2] === 'secret' ? null : m[2];
+      if (type) return { points: counts[type] * each, note: each + ' per ' + type };
+    }
+    return { points: clamp(card.points), note: card.text || 'Bonus card' };
+  }
+
+  function scoreBallroom(tile, grid, warnings) {
+    const want = tile.wants;
+    const adj = grid.adjacentCastles;
+    if (!adj || !adj.length) {
+      warnings.push('Ballroom needs adjacent castle counts. Adjust Ballrooms by hand.');
+      return 0;
+    }
+    let n = 0;
+    adj.forEach((castle) => {
+      const counts = castle && castle.counts ? castle.counts : castle;
+      n += int(counts && counts[want]);
+    });
+    return n;
+  }
+
+  function scoreOne(tile, resolved, grid, warnings, sleepOk) {
+    switch (tile.category) {
+      case 'food': return { points: scoreFood(tile, resolved), note: 'Food adjacency' };
+      case 'living': return { points: scoreLiving(tile, resolved), note: 'Living surroundings' };
+      case 'utility': return { points: scoreUtility(tile, resolved), note: 'Connected ' + (tile.wants || 'rooms') };
+      case 'outdoor': return { points: scoreOutdoor(tile, resolved), note: 'Wanted rooms anywhere' };
+      case 'sleeping': return { points: sleepOk ? 4 : 1, note: sleepOk ? '6 other regular types present' : 'Missing regular types' };
+      case 'corridor': return { points: scoreCorridor(tile, resolved), note: 'Surrounding wall hangings' };
+      case 'downstairs': return { points: scoreDownstairs(tile, resolved), note: 'Wanted rooms in this column' };
+      case 'activity': return { points: scoreActivity(tile, resolved), note: 'Adjacent tiles' };
+      case 'towers': return { points: scoreTower(tile, resolved), note: 'Rooms below the tower' };
+      case 'fountains': return { points: 5, note: 'Fountain' };
+      case 'grandFoyers': return { points: scoreFoyer(tile, resolved), note: 'Surrounding rooms' };
+      case 'ballrooms': return { points: scoreBallroom(tile, grid, warnings), note: 'Adjacent castles' };
+      default: return { points: 0, note: '' };
+    }
+  }
+
+  function scoreCastle(raw) {
+    const grid = sanitizeGrid(raw);
+    const categories = emptyScores();
+    const rooms = [];
+    const warnings = [];
+    const counts = emptyScores();
+    if (!grid.tiles.length) {
+      return { confidence: 'low', categories: categories, rooms: rooms, warnings: ['No rooms detected'], total: 0, counts: counts, grid: grid };
+    }
+    const maps = resolvedMap(grid.tiles);
+    const resolved = maps.resolved;
+    const sleepOk = sleepingReady(resolved);
+    const seenThrone = {};
+    grid.tiles.forEach((tile) => {
+      if (tile.category === 'throneRoom') {
+        if (seenThrone.throne) return;
+        seenThrone.throne = 1;
+        const scored = scoreThrone(grid.tiles, resolved);
+        categories.throneRoom += scored.points;
+        counts.throneRoom = 1;
+        rooms.push({ row: tile.row, col: tile.col, name: tile.name || 'Throne Room', category: 'throneRoom', points: scored.points, note: scored.note });
+        return;
+      }
+      const eff = resolved[keyOf(tile.row, tile.col)];
+      if (!eff) {
+        rooms.push({ row: tile.row, col: tile.col, name: tile.name, category: tile.category, points: 0, note: 'Could not resolve this room' });
+        warnings.push((tile.name || 'A room') + ' could not be scored');
+        return;
+      }
+      const scored = scoreOne(eff, resolved, grid, warnings, sleepOk);
+      if (categories[eff.category] != null) categories[eff.category] += scored.points;
+      if (counts[eff.category] != null) counts[eff.category] += 1;
+      rooms.push({
+        row: tile.row,
+        col: tile.col,
+        name: tile.name,
+        category: eff.category,
+        points: scored.points,
+        note: scored.note,
+        detectedCategory: tile.category
+      });
+    });
+    const att = scoreAttendants(grid.attendants, resolved);
+    categories.royalAttendants = att.points;
+    if (att.note) rooms.push({ name: 'Royal Attendants', category: 'royalAttendants', points: att.points, note: att.note });
+    const bonus = scoreBonus(grid.bonusCard, resolved, grid.attendants);
+    categories.bonusCards = bonus.points;
+    if (bonus.note) rooms.push({ name: 'Bonus Card', category: 'bonusCards', points: bonus.points, note: bonus.note });
+    ALL_KEYS.forEach((k) => { categories[k] = clamp(categories[k]); });
+    const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
+    let confidence = grid.confidence;
+    if (grid.tiles.some((t) => t.confidence !== 'high')) confidence = confidence === 'high' ? 'medium' : confidence;
+    if (!grid.tiles.length || total === 0) confidence = 'low';
+    return {
+      confidence: confidence,
+      categories: categories,
+      rooms: rooms,
+      warnings: warnings,
+      total: total,
+      counts: typeCounts(resolved),
+      grid: grid
+    };
+  }
+
+  const api = {
+    ALL_KEYS, REGULAR, CATALOG,
+    sanitizeTile, sanitizeGrid, scoreCastle
+  };
+  global.BetweenTwoCastlesScorer = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <script id="betweentwocastles-logic">
 /* ==========================================================================
    TallyIt — Between Two Castles: Essential Edition
@@ -46023,10 +46937,43 @@ window.SocialUI = (function () {
     return Math.max(0, Math.min(MAX_ROW, n));
   }
 
+  function scorer() {
+    if (global.BetweenTwoCastlesScorer) return global.BetweenTwoCastlesScorer;
+    try { return require('./betweentwocastles_scorer.js'); } catch (_) { return null; }
+  }
+
   function sanitizeScan(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const conf = String(src.confidence || '').toLowerCase();
     const confidence = conf === 'high' || conf === 'medium' || conf === 'low' ? conf : 'low';
+    const warnings = [];
+    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
+      if (typeof w !== 'string') return;
+      const text = w.trim();
+      if (text) warnings.push(text);
+    });
+    const S = scorer();
+    const hasGrid = Array.isArray(src.tiles) || (src.grid && (Array.isArray(src.grid) || Array.isArray(src.grid.tiles)));
+    if (S && hasGrid) {
+      const scored = S.scoreCastle({
+        tiles: Array.isArray(src.tiles) ? src.tiles : ((src.grid && src.grid.tiles) || src.grid),
+        attendants: src.attendants || (src.grid && src.grid.attendants),
+        bonusCard: src.bonusCard || (src.grid && src.grid.bonusCard),
+        adjacentCastles: src.adjacentCastles || (src.grid && src.grid.adjacentCastles),
+        includeSecrets: src.includeSecrets,
+        confidence: confidence
+      });
+      (scored.warnings || []).forEach((w) => { if (warnings.indexOf(w) < 0) warnings.push(w); });
+      return {
+        confidence: scored.confidence || confidence,
+        categories: scored.categories,
+        rooms: scored.rooms,
+        warnings: warnings,
+        total: scored.total,
+        counts: scored.counts,
+        grid: scored.grid
+      };
+    }
     const catsIn = src.categories && typeof src.categories === 'object' ? src.categories : {};
     const categories = emptyScores();
     ALL_KEYS.forEach((k) => { categories[k] = scanInt(catsIn[k]); });
@@ -46042,14 +46989,14 @@ window.SocialUI = (function () {
         note: String(room.note == null ? '' : room.note).trim()
       });
     });
-    const warnings = [];
-    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
-      if (typeof w !== 'string') return;
-      const text = w.trim();
-      if (text) warnings.push(text);
-    });
     const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
-    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total };
+    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total, counts: null, grid: src.grid || null };
+  }
+
+  function rescoreGrid(grid) {
+    const S = scorer();
+    if (!S || !grid) return sanitizeScan(grid);
+    return sanitizeScan(grid);
   }
 
   function applyScan(state, castleIndex, categories) {
@@ -46094,7 +47041,7 @@ window.SocialUI = (function () {
     castleTotal, playerCastles, playerSummary, castleLabel, castleBuilders,
     setScore, bumpScore, selectCastle, selectRow, setView,
     canUndo, undo, standings, finish, recordToState,
-    sanitizeScan, applyScan
+    sanitizeScan, rescoreGrid, applyScan
   };
   global.BetweenTwoCastlesLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -46316,20 +47263,23 @@ window.SocialUI = (function () {
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
       var el = doc.createElement('div');
-      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
       el.dataset.key = row.key;
       el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
+      var cue = doc.createElement('span'); cue.className = 'btc-tap-cue'; cue.textContent = 'tap'; cue.setAttribute('aria-hidden', 'true');
       var input = doc.createElement('input');
       input.type = 'text';
       input.inputMode = 'numeric';
       input.setAttribute('pattern', '[0-9]*');
       input.className = 'btc-val';
       input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('placeholder', 'tap');
       input.setAttribute('aria-label', row.label + ' score');
       input.setAttribute('autocomplete', 'off');
       input.setAttribute('enterkeyhint', 'done');
       el.appendChild(lab);
+      el.appendChild(cue);
       el.appendChild(input);
       host.appendChild(el);
     });
@@ -46479,10 +47429,60 @@ window.SocialUI = (function () {
     return A.activeKeys(s).reduce(function (n, k) { return n + (scanDraft.categories[k] || 0); }, 0);
   }
 
+  var TILE_CYCLE = ['food', 'living', 'utility', 'outdoor', 'activity', 'corridor', 'downstairs', 'sleeping', 'ballrooms', 'towers', 'fountains', 'grandFoyers', 'throneRoom', 'secret'];
+
+  function renderScanCounts(A, s) {
+    var box = $('btc-scan-counts'); if (!box) return;
+    if (!scanDraft || !scanDraft.counts) { box.hidden = true; box.textContent = ''; return; }
+    var bits = A.activeRows(s).map(function (row) {
+      var n = scanDraft.counts[row.key] || 0;
+      return n ? (n + ' ' + row.label) : '';
+    }).filter(Boolean);
+    box.hidden = !bits.length;
+    box.textContent = bits.length ? ('Detected rooms: ' + bits.join(' · ')) : '';
+  }
+
+  function cycleTile(row, col) {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft || !scanDraft.grid || !Array.isArray(scanDraft.grid.tiles)) return;
+    var tile = scanDraft.grid.tiles.find(function (t) { return t.row === row && t.col === col; });
+    if (!tile) return;
+    var i = TILE_CYCLE.indexOf(tile.category);
+    tile.category = TILE_CYCLE[(i + 1) % TILE_CYCLE.length];
+    scanDraft = A.sanitizeScan({
+      confidence: scanDraft.confidence,
+      tiles: scanDraft.grid.tiles,
+      attendants: scanDraft.grid.attendants,
+      bonusCard: scanDraft.grid.bonusCard,
+      adjacentCastles: scanDraft.grid.adjacentCastles,
+      warnings: scanDraft.warnings
+    });
+    fillReview(s, A, false);
+  }
+
+  function renderScanTiles() {
+    var host = $('btc-scan-tiles'); if (!host) return;
+    host.textContent = '';
+    var tiles = scanDraft && scanDraft.grid && scanDraft.grid.tiles;
+    if (!tiles || !tiles.length) { host.hidden = true; return; }
+    host.hidden = false;
+    tiles.forEach(function (tile) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btc-scan-tile';
+      var chip = (global.TallyItFtu && TallyItFtu.scanTileChipText) ? TallyItFtu.scanTileChipText(tile) : (tile.name || tile.category);
+      btn.textContent = chip;
+      btn.setAttribute('aria-label', 'Adjust ' + chip);
+      btn.addEventListener('click', function () { cycleTile(tile.row, tile.col); });
+      host.appendChild(btn);
+    });
+  }
+
   function renderScanRows(s, A) {
     var host = $('btc-scan-rows'); if (!host) return;
     host.textContent = '';
     if (!scanDraft) return;
+    renderScanCounts(A, s);
+    renderScanTiles();
     A.activeRows(s).forEach(function (row) {
       var wrap = doc.createElement('div');
       wrap.className = 'btc-scan-row';
@@ -46536,6 +47536,8 @@ window.SocialUI = (function () {
       if (status) { status.hidden = false; status.textContent = 'Reading the castle photo…'; }
       if (warn) { warn.hidden = true; warn.textContent = ''; }
       var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+      var tiles = $('btc-scan-tiles'); if (tiles) { tiles.textContent = ''; tiles.hidden = true; }
+      var counts = $('btc-scan-counts'); if (counts) { counts.hidden = true; counts.textContent = ''; }
       if (applyBtn) applyBtn.disabled = true;
       return;
     }
@@ -46678,6 +47680,7 @@ window.SocialUI = (function () {
     bindOnce.done = true;
     bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    // Scan Castle lives in Extras; startScan stays available for that menu.
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
       var picked = file.files && file.files[0];
@@ -52265,6 +53268,134 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   root.TallyItV62 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* First-time user simplicity helpers (window.TallyItFtu).
+   Pure functions for paused-game resume, Log sheet scores, and Scan Castle labels. */
+(function (global) {
+  'use strict';
+
+  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to log this game?';
+  const SIGNIN_HELPER = "We'll email you a link — no password needed.";
+  const EMPTY_NAME_HINT = 'Type a name first';
+  const ADD_PLAYER_LABEL = 'Add a player';
+  const ADD_PLAYER_HINT = "Type each player's name and tap +";
+
+  const ROOM_LABELS = {
+    food: 'Food',
+    living: 'Living',
+    utility: 'Utility',
+    outdoor: 'Outdoor',
+    activity: 'Activity',
+    corridor: 'Corridor',
+    downstairs: 'Downstairs',
+    sleeping: 'Sleeping',
+    ballrooms: 'Ballrooms',
+    towers: 'Towers',
+    fountains: 'Fountains',
+    grandFoyers: 'Grand Foyers',
+    bonusCards: 'Bonus Cards',
+    royalAttendants: 'Royal Attendants',
+    throneRoom: 'Throne Room',
+    secret: 'Secret'
+  };
+
+  const NESTED_KEYS = ['btc', 'b2c', 'yz', 'ws', 'hm', 'ca', 'az', 'wy', 'vt', 'lb', 'tm', 'ttr', 'bg', 'eu'];
+
+  function cleanStr(v) { return String(v == null ? '' : v).trim(); }
+
+  function sessionGameKey(session) {
+    if (!session || typeof session !== 'object') return '';
+    const snap = session.snapshot && typeof session.snapshot === 'object' ? session.snapshot : null;
+    return cleanStr(session.gameKey || session.type || (snap && (snap.type || snap.gameKey || snap.game_type)));
+  }
+
+  function sessionStamp(session) {
+    const raw = session && (session.updatedAt || session.startedAt || (session.snapshot && session.snapshot.startTime));
+    const n = Date.parse(raw || 0);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function findOpenSessionForGame(sessions, gameType) {
+    const want = cleanStr(gameType);
+    if (!want || !Array.isArray(sessions) || !sessions.length) return null;
+    let best = null;
+    sessions.forEach((session) => {
+      if (sessionGameKey(session) !== want) return;
+      if (!best || sessionStamp(session) >= sessionStamp(best)) best = session;
+    });
+    return best;
+  }
+
+  function pausedGamePromptCopy(gameName) {
+    const name = cleanStr(gameName) || 'game';
+    return {
+      title: 'You already have a ' + name + ' game in progress',
+      resume: 'Resume game',
+      startNew: 'Start new game',
+      cancel: 'Cancel'
+    };
+  }
+
+  function nameOf(p) {
+    if (typeof p === 'string') return p;
+    return cleanStr(p && (p.name || p.display_name)) || 'Player';
+  }
+
+  function scoreOf(p) {
+    if (!p || typeof p !== 'object') return 0;
+    const n = Number(p.score);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function nestedPlayers(game) {
+    if (!game || typeof game !== 'object') return null;
+    for (let i = 0; i < NESTED_KEYS.length; i++) {
+      const nest = game[NESTED_KEYS[i]];
+      if (nest && Array.isArray(nest.players) && nest.players.length) return nest.players;
+    }
+    return null;
+  }
+
+  function playerScoreRows(game) {
+    if (!game || typeof game !== 'object') return [];
+    const nested = nestedPlayers(game);
+    const top = Array.isArray(game.players) ? game.players : [];
+    const source = nested && nested.length ? nested : top;
+    return source.map((p, i) => {
+      const fallback = top[i];
+      const nestedScore = scoreOf(p);
+      const topScore = scoreOf(fallback);
+      const score = nested && nestedScore === 0 && topScore !== 0 ? topScore : nestedScore;
+      return { name: nameOf(p) || nameOf(fallback), score: nested ? score : topScore };
+    });
+  }
+
+  function allPlayerScoresZero(rows) {
+    if (!Array.isArray(rows) || !rows.length) return false;
+    return rows.every((r) => Number(r && r.score) === 0);
+  }
+
+  function roomDisplayLabel(category, name) {
+    const key = cleanStr(category);
+    const given = cleanStr(name);
+    if (given && given !== key && ROOM_LABELS[given] == null) return given;
+    return ROOM_LABELS[key] || given || key;
+  }
+
+  function scanTileChipText(tile) {
+    const t = tile || {};
+    return roomDisplayLabel(t.category, t.name);
+  }
+
+  const api = {
+    ZERO_SCORE_WARN, SIGNIN_HELPER, EMPTY_NAME_HINT, ADD_PLAYER_LABEL, ADD_PLAYER_HINT, ROOM_LABELS,
+    sessionGameKey, findOpenSessionForGame, pausedGamePromptCopy,
+    playerScoreRows, allPlayerScoresZero, roomDisplayLabel, scanTileChipText
+  };
+
+  global.TallyItFtu = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* Score Tracker engine — 7 Wonders Illuminated Papyrus Ledger (3–7p, category-by-category, auto Science, coin tiebreaker), Rummikub Classic Blue & Ivory Rack (2–6p, Points Up / Classic +/−, tile calculator), social layer (you, friends, groups, shared history), game-agnostic shell, per-game scoring, Catan wood/parchment theme, Flip 7 coastal card theme, Carcassonne sunlit meadow tally, Nertz Midnight Parlor & Gold Foil (Solo + unlimited Partners/Teams). */
 (function (global) {
   'use strict';
@@ -53008,7 +54139,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
     if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
     const ctaH = Math.ceil(cta.getBoundingClientRect().height);
-    spacer.style.height = (ctaH > 76 ? ctaH + 16 : 76) + 'px';
+    let h = ctaH > 76 ? ctaH + 16 : 76;
+    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 132);
+    spacer.style.height = h + 'px';
   }
   function v21BackToGames() {
     v21ClearSetupAlerts(null);
@@ -53044,11 +54177,60 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21ApplyStep();
   }
   // v21: tapping a tile selects it AND jumps straight to Guided Setup
-  function selectGame(id) {
+  let ftuPausedPrompt = null;
+  function ftuApi() { return global.TallyItFtu || null; }
+  function ftuSetHidden(el, hide) { if (!el) return; el.hidden = !!hide; el.classList.toggle('hidden', !!hide); }
+  function closePausedGamePrompt() {
+    ftuPausedPrompt = null;
+    ftuSetHidden(byId('ftu-paused-game-modal'), true);
+  }
+  function openPausedGamePrompt(gameId, session) {
+    const modal = byId('ftu-paused-game-modal');
+    const F = ftuApi();
+    if (!modal || !F || !session) return false;
+    const copy = F.pausedGamePromptCopy(gameById(gameId).name);
+    const title = byId('ftu-paused-game-title');
+    if (title) title.textContent = copy.title;
+    ftuPausedPrompt = { gameId: gameId, sessionId: session.id };
+    ftuSetHidden(modal, false);
+    const resume = byId('btn-ftu-resume-game');
+    if (resume && resume.focus) { try { resume.focus({ preventScroll: true }); } catch (_) {} }
+    return true;
+  }
+  function resumePausedPromptGame() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.sessionId) resumeGame(pending.sessionId);
+  }
+  function startNewFromPausedPrompt() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.gameId) selectGameNow(pending.gameId);
+  }
+  function bindPausedGamePrompt() {
+    const modal = byId('ftu-paused-game-modal');
+    if (!modal || modal.dataset.ftuBound) return;
+    modal.dataset.ftuBound = '1';
+    const resume = byId('btn-ftu-resume-game');
+    const startNew = byId('btn-ftu-start-new');
+    const cancel = byId('btn-ftu-paused-cancel');
+    if (resume) resume.addEventListener('click', resumePausedPromptGame);
+    if (startNew) startNew.addEventListener('click', startNewFromPausedPrompt);
+    if (cancel) cancel.addEventListener('click', closePausedGamePrompt);
+  }
+  function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
+  }
+  function selectGame(id) {
+    if (gameById(id).id !== id) return;
+    bindPausedGamePrompt();
+    const F = ftuApi();
+    const open = F ? F.findOpenSessionForGame(listOpenGames(), id) : null;
+    if (open && openPausedGamePrompt(id, open)) return;
+    selectGameNow(id);
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
@@ -53057,11 +54239,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
+  function setEmptyNameHint(show) {
+    const hint = byId('setup-empty-name-hint');
+    if (!hint) return;
+    hint.hidden = !show;
+    hint.classList.toggle('hidden', !show);
+  }
   function addPlayer() {
     const input = byId('new-player-name');
-    const name = (input.value || '').trim();
+    const name = (input && input.value || '').trim();
+    if (!name) {
+      setEmptyNameHint(true);
+      if (input && input.focus) { try { input.focus(); } catch (_) {} }
+      return;
+    }
+    setEmptyNameHint(false);
     input.value = '';
-    if (!name || players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
     players.push(name); renderSetupPlayers(); saveData();
   }
   function removePlayer(i) {
@@ -57865,7 +59059,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // Enter key on the add-player input + auto-refresh friends/groups when returning to the app
   document.addEventListener('DOMContentLoaded', () => {
     const input = byId('new-player-name');
-    if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+    if (input) {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+      input.addEventListener('input', () => { if ((input.value || '').trim()) setEmptyNameHint(false); });
+    }
+    bindPausedGamePrompt();
   });
   const maybeRefreshOnResume = () => {
     if (!currentUser || document.hidden) return;
@@ -58039,6 +59237,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
+    ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
@@ -58060,6 +59259,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
+  global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
     global.TallyAuthGuard.bind(function (view) { showView(view); });
@@ -60757,6 +61957,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function isOpen() { const m = byId('v21-end-game-modal'); return !!(m && !m.hidden); }
 
+  function paintLogScores(g) {
+    const box = byId('v21-log-scores'), warn = byId('v21-log-zero-warn');
+    const F = global.TallyItFtu;
+    const rows = F && typeof F.playerScoreRows === 'function' ? F.playerScoreRows(g) : ((g && g.players) || []).map((p) => ({ name: (p && p.name) || 'Player', score: Number(p && p.score) || 0 }));
+    if (box) {
+      box.textContent = '';
+      rows.forEach((row) => {
+        const el = document.createElement('div');
+        el.className = 'v21-log-score-row';
+        const name = document.createElement('span'); name.className = 'v21-log-score-name'; name.textContent = row.name;
+        const score = document.createElement('strong'); score.className = 'v21-log-score-val'; score.textContent = String(row.score);
+        el.appendChild(name); el.appendChild(score);
+        box.appendChild(el);
+      });
+      setHidden(box, !rows.length);
+    }
+    if (warn) {
+      const zero = F && typeof F.allPlayerScoresZero === 'function' ? F.allPlayerScoresZero(rows) : (rows.length > 0 && rows.every((r) => Number(r.score) === 0));
+      if (F && F.ZERO_SCORE_WARN) warn.textContent = F.ZERO_SCORE_WARN;
+      setHidden(warn, !zero);
+    }
+  }
   function openEndGameModal() {
     const s = state(), g = s && s.currentGame;
     const m = byId('v21-end-game-modal');
@@ -60764,6 +61986,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const t = byId('v21-end-game-title'), sub = byId('v21-end-game-sub');
     if (t) t.textContent = 'Finish or Leave ' + gameName(g) + '?';
     if (sub) sub.textContent = summary(g);
+    paintLogScores(g);
     resetDiscard();
     lastFocus = document.activeElement;
     setHidden(m, false);
@@ -69569,7 +70792,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.2"/><path d="M4 4.5v3.8h3.8"/><path d="M4 13a8 8 0 0 0 14.5 4.2"/><path d="M20 19.5v-3.8h-3.8"/></svg>
           <span>Regenerate</span>
         </button>
-        <p class="v27-cb-fact" id="v27-cb-fact">Lay out the same tiles and numbers on the table, then close this. The Board button on the tracker brings the same island back.</p>
+        <p class="v27-cb-fact" id="v27-cb-fact">Lay out the same tiles and numbers on the table, then close this. Extras → Board brings the same island back.</p>
       </div>
     </div>
   </div>
@@ -75801,8 +77024,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 <script id="player-stats">
 /* TallyIt player stats + head-to-head (window.TallyItPlayerStats).
    Pure functions compute from logged games already in History (local + synced).
-   No SQL. UI: History Games | Stats, Friends profile View Stats, friend W-L pill + sheet.
-   Node tests: v3/tests/v56_player_stats_tests.js */
+   No SQL. UI: History Matches | Stats | Rivals, Friends profile View Stats, friend W-L pill.
+   Node tests: v3/tests/v56_player_stats_tests.js, v3/tests/v92_history_stats_tests.js */
 (function (global) {
   'use strict';
 
@@ -75814,6 +77037,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
+  const VP_GAMES = { catan: true, '7wonders': true, terraformingmars: true, viticulture: true };
+  const GAME_ART = {
+    flip7: 'assets/games/flip7.svg', '7wonders': 'assets/games/7wonders.svg', carcassonne: 'assets/games/carcassonne.svg',
+    catan: 'assets/games/catan.svg', ohhell: 'assets/games/ohhell.svg', hearts: 'assets/games/hearts.svg',
+    nertz: 'assets/games/nertz.svg', rummikub: 'assets/games/rummikub.svg', qwirkle: 'assets/games/qwirkle.svg',
+    spoons: 'assets/games/spoons.svg', aeonsend: 'assets/games/aeonsend.svg', backgammon: 'assets/games/backgammon.svg',
+    tickettoride: 'assets/games/tickettoride.svg', terraformingmars: 'assets/games/terraformingmars.svg',
+    euchre: 'assets/euchre/euchre_tile.webp', wingspan: 'assets/games/wingspan.svg',
+    harmonies: 'assets/harmonies/harmonies-box-flat.webp', cascadia: 'assets/games/cascadia.svg',
+    azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
+    betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
+    wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
+    libertalia: 'assets/games/libertalia.jpg', other: 'assets/games/custom.svg'
+  };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
   function cleanName(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
@@ -76047,6 +77284,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return Math.round((wins / played) * 100);
   }
 
+  function gameArtOf(gk) {
+    return GAME_ART[gk] || GAME_ART.other;
+  }
+
+  function bestMeta(gk, lowWins, coop) {
+    if (coop) return { bestUnit: '', bestLabel: 'Co-op' };
+    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best' };
+    if (VP_GAMES[gk]) return { bestUnit: 'VP', bestLabel: 'Best VP' };
+    return { bestUnit: 'pts', bestLabel: 'Best' };
+  }
+
+  function streakLabel(n) {
+    const v = Math.max(0, Number(n) || 0);
+    return v === 1 ? '1 win' : v + ' wins';
+  }
+
+  function initialOf(name) {
+    const s = cleanName(name);
+    return s ? s.charAt(0).toUpperCase() : '?';
+  }
+
+  function formatWL(w, l, t) {
+    const parts = [String(w), String(l)];
+    if (t) parts.push(String(t));
+    return parts.join('\u2013');
+  }
+
+  function togetherLabel(played, ties) {
+    const games = played + (played === 1 ? ' game together' : ' games together');
+    if (!ties) return games;
+    return games + ' \u00b7 ' + ties + (ties === 1 ? ' tie' : ' ties');
+  }
+
   function betterScore(low, a, b) {
     if (a == null) return b;
     if (b == null) return a;
@@ -76097,7 +77367,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     mine.forEach((g) => {
       let row = byGameMap.get(g.gk);
       if (!row) {
-        row = { gameKey: g.gk, gameName: g.gameName, played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score') };
+        const meta = bestMeta(g.gk, g.lowWins, g.coop);
+        row = { gameKey: g.gk, gameName: g.gameName, art: gameArtOf(g.gk), played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score'), bestUnit: meta.bestUnit, bestLabel: meta.bestLabel };
         byGameMap.set(g.gk, row);
       }
       row.played++;
@@ -76107,10 +77378,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       row.lowWins = row.lowWins || g.lowWins;
       row.coop = row.coop || g.coop;
       row.scoreLabel = row.coop ? 'Co-op' : (row.lowWins ? 'Best Score' : 'High Score');
+      const meta = bestMeta(g.gk, row.lowWins, row.coop);
+      row.bestUnit = meta.bestUnit;
+      row.bestLabel = meta.bestLabel;
       if (!row.coop) row.bestScore = betterScore(row.lowWins, row.bestScore, g.me.score);
     });
     const byGame = [...byGameMap.values()].map((r) => Object.assign(r, { winRate: winRatePct(r.wins, r.played) }))
-      .sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+      .sort((a, b) => b.played - a.played || b.wins - a.wins || a.gameName.localeCompare(b.gameName));
 
     const h2hMap = new Map();
     mine.forEach((g) => {
@@ -76203,63 +77477,136 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function renderEmptyHtml() {
     return '<div class="ps-empty" role="status">'
       + '<p class="ps-empty-t">No logged games yet</p>'
-      + '<p class="ps-empty-s">Finish a game and log it to History. Your wins, streaks, and head-to-head records will show up here.</p>'
-      + '<button type="button" class="ps-empty-go" data-ps="play">Log your first game</button>'
+      + '<p class="ps-empty-s">Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
+      + '<button type="button" class="ps-empty-go" data-ps="play">Play</button>'
       + '</div>';
   }
 
-  function kpi(label, value) {
-    return '<div class="ps-kpi"><div class="ps-kpi-v">' + esc(value) + '</div><div class="ps-kpi-l">' + esc(label) + '</div></div>';
+  function chevronSvg() {
+    return '<svg class="ps-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  }
+
+  function renderBestRow(r) {
+    const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
+    const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
+    const art = r.art || gameArtOf(r.gameKey);
+    return '<div class="ps-best">'
+      + '<img class="ps-best-art" src="' + esc(art) + '" alt="" width="44" height="44" decoding="async">'
+      + '<div class="ps-best-main"><div class="ps-best-name">' + esc(r.gameName) + '</div>'
+      + '<div class="ps-best-sub">' + r.played + ' played \u00b7 ' + r.wins + (r.wins === 1 ? ' win' : ' wins') + '</div></div>'
+      + '<div class="ps-best-rate"><span class="ps-best-rate-v">' + esc(wr) + '</span>'
+      + '<span class="ps-best-rate-k">Win rate</span></div>'
+      + '<div class="ps-best-score"><span class="ps-best-v">' + esc(best) + '</span>'
+      + '<span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span></div></div>';
+  }
+
+  function renderHighlightRow(r) {
+    return '<button type="button" class="ps-hl" data-ps-rival="' + esc(r.key) + '">'
+      + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+      + '<span class="ps-hl-main"><span class="ps-hl-name">' + esc(r.name) + '</span>'
+      + '<span class="ps-hl-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span></span>'
+      + '<span class="ps-hl-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+      + chevronSvg()
+      + '</button>';
   }
 
   function renderStatsHtml(stats) {
     if (!stats || stats.empty) return renderEmptyHtml();
     const o = stats.overview;
     const rate = o.winRate == null ? '\u2014' : String(o.winRate) + '%';
-    const time = o.playTimeLabel || '\u2014';
-    let html = '<div class="ps-kpis" role="group" aria-label="Overview">'
-      + kpi('Games Played', o.gamesPlayed)
-      + kpi('Wins', o.wins)
-      + kpi('Win Rate', rate)
-      + kpi('Current Streak', o.currentWinStreak)
-      + kpi('Best Streak', o.bestWinStreak)
-      + kpi('Play Time', time)
+    let html = '<div class="ps-streak" role="group" aria-label="Win streak">'
+      + '<div class="ps-streak-now"><div class="ps-streak-v">' + esc(streakLabel(o.currentWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Current win streak</div></div>'
+      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(String(o.bestWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Best streak</div></div></div>';
+
+    html += '<div class="ps-strip" role="group" aria-label="Summary">'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.gamesPlayed) + '</div><div class="ps-strip-l">Games</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.wins) + '</div><div class="ps-strip-l">Wins</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(rate) + '</div><div class="ps-strip-l">Win %</div></div>'
       + '</div>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-bygame-h"><h3 id="ps-bygame-h" class="ps-h">By Game</h3>';
-    html += '<div class="ps-table" role="table">';
-    html += '<div class="ps-tr ps-th" role="row"><span role="columnheader">Game</span><span role="columnheader">Played</span><span role="columnheader">Wins</span><span role="columnheader">Win Rate</span><span role="columnheader">Best</span></div>';
-    stats.byGame.forEach((r) => {
-      const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
-      const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
-      html += '<div class="ps-tr" role="row">'
-        + '<span class="ps-gname" role="cell">' + esc(r.gameName) + '<span class="ps-score-k">' + esc(r.scoreLabel) + '</span></span>'
-        + '<span role="cell">' + r.played + '</span>'
-        + '<span role="cell">' + r.wins + '</span>'
-        + '<span role="cell">' + wr + '</span>'
-        + '<span role="cell" title="' + esc(r.scoreLabel) + '">' + esc(best) + '</span>'
-        + '</div>';
-    });
-    html += '</div></section>';
+    html += '<div class="ps-stats-grid">';
+    html += '<div class="ps-block"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><div class="ps-bests">';
+    stats.byGame.forEach((r) => { html += renderBestRow(r); });
+    html += '</div></section></div>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<div class="ps-block"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-h2h-h">';
     if (!stats.headToHead.length) {
       html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
     } else {
-      html += '<div class="ps-h2h-list">';
-      stats.headToHead.forEach((r) => {
-        html += '<details class="ps-h2h"><summary class="ps-h2h-sum"><span class="ps-h2h-name">' + esc(r.name) + '</span>'
-          + '<span class="ps-h2h-rec">' + esc(r.recordLabel) + '</span>'
-          + '<span class="ps-h2h-meta">' + r.played + (r.played === 1 ? ' game' : ' games') + (r.winRate == null ? '' : ' \u00b7 ' + r.winRate + '%') + '</span></summary>'
-          + '<ul class="ps-h2h-games">';
-        r.byGame.forEach((g) => {
-          html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
-        });
-        html += '</ul></details>';
-      });
+      html += '<div class="ps-hl-list">';
+      stats.headToHead.slice(0, 3).forEach((r) => { html += renderHighlightRow(r); });
       html += '</div>';
+      html += '<button type="button" class="ps-see-rivals" data-ps="rivals"><span>See all rivals</span>' + chevronSvg() + '</button>';
     }
-    html += '</section>';
+    html += '</section></div></div>';
+    return html;
+  }
+
+  function sharedGamesFor(stats, rival) {
+    if (!stats || !Array.isArray(stats.games) || !rival) return [];
+    return stats.games.filter((g) => {
+      if (!g || g.coop) return false;
+      return (g.seats || []).some((opp) => {
+        if (!opp || opp === g.me) return false;
+        if (g.me && opp.userId && g.me.userId && opp.userId === g.me.userId) return false;
+        if (rival.userId && opp.userId) return String(opp.userId) === String(rival.userId);
+        return normName(opp.name) === normName(rival.name);
+      });
+    }).slice().sort((a, b) => b.when - a.when);
+  }
+
+  function renderRivalDetail(stats, r) {
+    let html = '<div class="ps-rival-detail">';
+    html += '<ul class="ps-h2h-games">';
+    r.byGame.forEach((g) => {
+      html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatWL(g.wins, g.losses, g.ties)) + '</span></li>';
+    });
+    html += '</ul>';
+    const shared = sharedGamesFor(stats, r);
+    if (shared.length) {
+      html += '<p class="ps-rival-h">Shared matches</p><ul class="ps-shared">';
+      shared.forEach((g) => {
+        const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        const tag = g.outcome === 'win' ? 'Win' : g.outcome === 'loss' ? 'Loss' : 'Tie';
+        html += '<li><button type="button" class="ps-shared-btn" data-ps-game="' + esc(g.id || '') + '">'
+          + '<span class="ps-shared-g">' + esc(g.gameName) + '</span>'
+          + '<span class="ps-shared-r">' + esc(tag) + '</span>'
+          + '<span class="ps-shared-d">' + esc(when) + '</span></button></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderRivalsHtml(stats, openKey) {
+    if (!stats || stats.empty) return renderEmptyHtml();
+    if (!stats.headToHead.length) {
+      return '<div class="ps-empty" role="status"><p class="ps-empty-t">No rivals yet</p>'
+        + '<p class="ps-empty-s">Log a competitive game with another player to start a Head-to-Head record.</p></div>';
+    }
+    let html = '<div class="ps-rivals" role="list">';
+    stats.headToHead.forEach((r) => {
+      const open = !!(openKey && r.key === openKey);
+      const wr = r.winRate == null ? 0 : r.winRate;
+      html += '<div class="ps-rival' + (open ? ' is-open' : '') + '" role="listitem">';
+      html += '<button type="button" class="ps-rival-btn" data-ps-rival="' + esc(r.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+        + '<span class="ps-rival-main"><span class="ps-rival-name">' + esc(r.name) + '</span>'
+        + '<span class="ps-rival-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span>'
+        + '<span class="ps-bar" aria-hidden="true"><span class="ps-bar-fill" style="width:' + wr + '%"></span></span></span>'
+        + '<span class="ps-rival-side"><span class="ps-rival-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+        + '<span class="ps-rival-pct">' + (r.winRate == null ? '\u2014' : r.winRate + '%') + '</span></span>'
+        + chevronSvg()
+        + '</button>';
+      if (open) html += renderRivalDetail(stats, r);
+      html += '</div>';
+    });
+    html += '</div>';
     return html;
   }
 
@@ -76289,7 +77636,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const PURE = {
     normName, isIncomplete, durationMsOf, formatPlayTime, formatRecord, winRatePct,
-    computePlayerStats, findHeadToHead, renderStatsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf
+    computePlayerStats, findHeadToHead, renderStatsHtml, renderRivalsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf,
+    streakLabel, formatWL, bestMeta
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -76304,10 +77652,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     close: '<svg class="ps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
-  let histMode = 'games';
+  let histMode = 'matches';
+  let openRivalKey = null;
   let sheetFriend = null;
   let lastFocus = null;
   let refreshing = false;
+
+  function normMode(mode) {
+    if (mode === 'stats' || mode === 'rivals') return mode;
+    return 'matches';
+  }
 
   function byId(id) { return doc.getElementById(id); }
   function state() {
@@ -76351,23 +77705,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const view = byId('view-history');
     if (!view) return null;
     let seg = byId('ps-hist-seg');
-    if (seg) return seg;
     const card = view.querySelector('.card') || view;
     const h2 = card.querySelector('h2');
-    seg = doc.createElement('div');
-    seg.id = 'ps-hist-seg';
-    seg.className = 'ps-seg';
-    seg.setAttribute('role', 'tablist');
-    seg.setAttribute('aria-label', 'History sections');
-    seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="games" aria-selected="true">Games</button>'
-      + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>';
-    if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
-    else card.insertBefore(seg, card.firstChild);
-    seg.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ps-mode]');
-      if (!b) return;
-      setHistMode(b.getAttribute('data-ps-mode'));
-    });
+    if (!seg) {
+      seg = doc.createElement('div');
+      seg.id = 'ps-hist-seg';
+      seg.className = 'ps-seg';
+      seg.setAttribute('role', 'tablist');
+      seg.setAttribute('aria-label', 'History sections');
+      if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
+      else card.insertBefore(seg, card.firstChild);
+      seg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ps-mode]');
+        if (!b) return;
+        setHistMode(b.getAttribute('data-ps-mode'));
+      });
+    }
+    if (!seg.querySelector('[data-ps-mode="rivals"]')) {
+      seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="matches" aria-selected="true">Matches</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="rivals" aria-selected="false">Rivals</button>';
+    }
     return seg;
   }
 
@@ -76385,17 +77743,56 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     panel.setAttribute('aria-label', 'My Stats');
     if (list && list.parentNode) list.parentNode.appendChild(panel);
     else (view.querySelector('.card') || view).appendChild(panel);
-    panel.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-ps="play"]');
-      if (go && global.showView) global.showView('new');
-    });
+    panel.addEventListener('click', onPanelClick);
     return panel;
   }
 
-  function setHistMode(mode) {
-    histMode = mode === 'stats' ? 'stats' : 'games';
+  function ensureRivalsPanel() {
     const view = byId('view-history');
-    if (view) view.classList.toggle('ps-stats-on', histMode === 'stats');
+    if (!view) return null;
+    let panel = byId('ps-rivals-panel');
+    if (panel) return panel;
+    const list = byId('history-list');
+    panel = doc.createElement('div');
+    panel.id = 'ps-rivals-panel';
+    panel.className = 'ps-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-label', 'Rivals');
+    if (list && list.parentNode) list.parentNode.appendChild(panel);
+    else (view.querySelector('.card') || view).appendChild(panel);
+    panel.addEventListener('click', onPanelClick);
+    return panel;
+  }
+
+  function onPanelClick(e) {
+    const go = e.target.closest('[data-ps="play"]');
+    if (go && global.showView) { global.showView('new'); return; }
+    const rivals = e.target.closest('[data-ps="rivals"]');
+    if (rivals) { setHistMode('rivals'); return; }
+    const gameBtn = e.target.closest('[data-ps-game]');
+    if (gameBtn) {
+      const id = gameBtn.getAttribute('data-ps-game');
+      if (id && global.TallyItV26History && global.TallyItV26History.open) global.TallyItV26History.open(id);
+      return;
+    }
+    const rivalBtn = e.target.closest('[data-ps-rival]');
+    if (rivalBtn) {
+      const key = rivalBtn.getAttribute('data-ps-rival');
+      if (histMode !== 'rivals') {
+        openRivalKey = key;
+        setHistMode('rivals');
+      } else {
+        openRivalKey = openRivalKey === key ? null : key;
+        paintRivals();
+      }
+    }
+  }
+
+  function setHistMode(mode) {
+    histMode = normMode(mode);
+    const view = byId('view-history');
+    if (view) view.classList.toggle('ps-stats-on', histMode !== 'matches');
     const seg = ensureHistSeg();
     if (seg) {
       seg.hidden = !signedIn();
@@ -76405,15 +77802,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
-    const panel = ensureStatsPanel();
+    const statsPanel = ensureStatsPanel();
+    const rivalsPanel = ensureRivalsPanel();
     const tools = byId('v27-hl-tools');
     const list = byId('history-list');
-    if (histMode === 'stats') {
+    if (histMode === 'stats' || histMode === 'rivals') {
       if (tools) tools.hidden = true;
       if (list) list.hidden = true;
-      if (panel) { panel.hidden = false; paintStats(); }
+      if (statsPanel) statsPanel.hidden = histMode !== 'stats';
+      if (rivalsPanel) rivalsPanel.hidden = histMode !== 'rivals';
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     } else {
-      if (panel) panel.hidden = true;
+      if (statsPanel) statsPanel.hidden = true;
+      if (rivalsPanel) rivalsPanel.hidden = true;
       if (list) list.hidden = false;
       if (tools && list && list.getAttribute('data-v27-count') !== '0') tools.hidden = false;
     }
@@ -76436,6 +77838,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setHtml(panel, renderStatsHtml(statsNow()));
   }
 
+  function paintRivals() {
+    const panel = ensureRivalsPanel();
+    if (!panel) return;
+    if (!signedIn()) {
+      setHtml(panel, '<div class="ps-empty" role="status"><p class="ps-empty-t">Sign in to see your rivals</p><p class="ps-empty-s">Head-to-Head records are counted from games logged to your account.</p></div>');
+      return;
+    }
+    setHtml(panel, renderRivalsHtml(statsNow(), openRivalKey));
+  }
+
   function ensureProfileBtn() {
     const card = doc.querySelector('#view-social .soc-profile-card');
     if (!card) return;
@@ -76454,11 +77866,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     btn.hidden = !signedIn();
   }
 
+  function scrollHistoryTop() {
+    try { global.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }
+    catch (_) { try { global.scrollTo(0, 0); } catch (__) {} }
+  }
+
   function openMyStats() {
     if (global.showView) global.showView('history');
     setHistMode('stats');
-    const panel = byId('ps-stats-panel');
-    if (panel) panel.scrollIntoView({ block: 'start' });
+    scrollHistoryTop();
   }
 
   function friendFromRow(row) {
@@ -76496,7 +77912,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (pill.textContent !== rec.recordLabel) pill.textContent = rec.recordLabel;
       const aria = 'Head-to-head vs ' + (friend.displayName || friend.name || rec.name) + ', ' + rec.recordLabel;
       if (pill.getAttribute('aria-label') !== aria) pill.setAttribute('aria-label', aria);
-      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openH2h(friend, rec); };
+      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openRivalFromFriend(friend, rec); };
     });
   }
 
@@ -76524,6 +77940,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.body.appendChild(scrim);
     doc.body.appendChild(sheet);
     return sheet;
+  }
+
+  function openRivalFromFriend(friend, rec) {
+    const row = rec || findHeadToHead(statsNow(), friend);
+    openRivalKey = row && row.key ? row.key : null;
+    if (global.showView) global.showView('history');
+    setHistMode('rivals');
+    scrollHistoryTop();
   }
 
   function openH2h(friend, rec) {
@@ -76573,17 +77997,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (btn) btn.hidden = true;
       const seg = byId('ps-hist-seg');
       if (seg) seg.hidden = true;
-      if (histMode === 'stats') setHistMode('games');
+      if (histMode !== 'matches') setHistMode('matches');
     }
     ensureHistSeg();
     ensureStatsPanel();
+    ensureRivalsPanel();
     ensureProfileBtn();
-    if (histMode === 'stats') {
+    if (histMode === 'matches') setHistMode('matches');
+    if (histMode === 'stats' || histMode === 'rivals') {
       const tools = byId('v27-hl-tools');
       const list = byId('history-list');
       if (tools && !tools.hidden) tools.hidden = true;
       if (list && !list.hidden) list.hidden = true;
-      paintStats();
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     }
     paintFriendPills();
     if (sheetFriend && byId('ps-h2h-sheet') && !byId('ps-h2h-sheet').hidden) {
@@ -76612,7 +78039,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   const api = Object.assign({}, PURE, {
-    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow
+    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow, openRivalFromFriend
   });
   global.TallyItPlayerStats = api;
 
@@ -77370,9 +78797,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
 </script>
 <script id="v58-share-recap">
-/* TallyIt v58 - Shareable Game Recap Card (window.TallyItShareRecap)
-   Client-side 1080x1350 PNG from History detail and Feed detail.
-   No backend or SQL. Pure helpers export for Node tests. */
+/* TallyIt v93 - Option B Game-Themed Poster Recap (window.TallyItShareRecap)
+   Client-side 1080x1350 PNG from the post-log celebration, History detail, and Feed detail.
+   Original palettes and vector motifs only. No backend or SQL. Pure helpers export for Node tests. */
 (function (global) {
   'use strict';
 
@@ -77670,6 +79097,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     const dateRaw = dateOf(rec);
     const note = noteSnippet(noteOf(rec));
+    const lowWins = lowWinsOf(rec, gk);
     return {
       gameKey: gk,
       gameName: gameNameOf(rec, gk),
@@ -77679,7 +79107,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       dateIso: isoDate(dateRaw),
       durationSeconds: durationSeconds(rec),
       durationLabel: formatDuration(durationSeconds(rec)),
-      lowWins: lowWinsOf(rec, gk),
+      lowWins: lowWins,
       standings: standings,
       players: standings,
       winnerNames: winnerNames,
@@ -77687,6 +79115,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       winnerDetail: winnerDetail,
       winnerScore: winnerScore,
       tied: tied,
+      margin: winningMargin(standings, lowWins, tied, coop),
       coop: coop,
       dice: diceSummary(diceStatsOf(rec)),
       note: note,
@@ -77694,9 +79123,124 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     };
   }
 
+  const VP_KEYS = {
+    catan: 1, '7wonders': 1, wingspan: 1, wyrmspan: 1, viticulture: 1,
+    terraformingmars: 1, harmonies: 1, cascadia: 1, betweentwocastles: 1,
+    betweentwocities: 1, libertalia: 1
+  };
+
+  function scoreUnit(gk) {
+    return VP_KEYS[gk] ? 'VP' : 'POINTS';
+  }
+
+  function winningMargin(standings, lowWins, tied, coop) {
+    if (coop || tied || !standings || standings.length < 2) return null;
+    const win = standings.find((r) => r.isWinner);
+    const next = standings.find((r) => !r.isWinner);
+    if (!win || !next) return null;
+    const a = Number(win.score), b = Number(next.score);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+    const gap = lowWins ? b - a : a - b;
+    return gap >= 0 ? gap : null;
+  }
+
+  function spotlightOf(recap) {
+    const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const unit = scoreUnit(r.gameKey);
+    if (r.coop) {
+      return {
+        eyebrow: r.winnerLabel || 'Result',
+        name: String(r.winnerDetail || '').toUpperCase(),
+        marginLabel: r.coop.win ? 'The table held' : 'The nemesis won',
+        score: '',
+        unit: '',
+        tied: false
+      };
+    }
+    const names = (r.winnerNames || []).map((n) => String(n || '').toUpperCase()).filter(Boolean);
+    let marginLabel = '';
+    if (r.tied) marginLabel = 'Tied for 1st';
+    else if (r.margin != null) {
+      marginLabel = unit === 'VP'
+        ? 'Won by ' + r.margin + ' VP'
+        : 'Won by ' + r.margin + (r.margin === 1 ? ' point' : ' points');
+    }
+    return {
+      eyebrow: names.length ? 'Winner' : 'Result',
+      name: names.join(' & ') || 'NO WINNER RECORDED',
+      marginLabel: marginLabel,
+      score: r.winnerScore,
+      unit: unit,
+      tied: !!r.tied
+    };
+  }
+
   function ordinal(n) {
     const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function standingsLayout(recap) {
+    const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const rows = (r.standings || []).map((row) => ({
+      place: row.place,
+      placeLabel: ordinal(row.place),
+      name: row.name,
+      score: row.score,
+      isWinner: !!row.isWinner
+    }));
+    const mode = rows.length >= 5 ? 'grid' : 'columns';
+    return { mode: mode, columns: mode === 'grid' ? 2 : Math.max(rows.length, 1), rows: rows };
+  }
+
+  function hexLum(hex) {
+    const n = parseInt(String(hex || '').replace('#', ''), 16);
+    if (!Number.isFinite(n)) return 0;
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+
+  function contrastRatio(a, b) {
+    const l1 = hexLum(a), l2 = hexLum(b);
+    const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  }
+
+  const THEMES = {
+    flip7: { banner: '#2fb3ac', wave: '#1f8f8a', ink: '#152238', muted: '#1c3a48', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#113b3c', motif: 'cards' },
+    '7wonders': { banner: '#e08a3c', wave: '#c46e28', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2414', motif: 'columns' },
+    carcassonne: { banner: '#6fbf4a', wave: '#4e9a32', ink: '#152238', muted: '#1e3a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1c3320', motif: 'meeples' },
+    catan: { banner: '#e08a42', wave: '#c46a28', ink: '#152238', muted: '#3a2414', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3d2416', motif: 'hexes' },
+    ohhell: { banner: '#2f9a68', wave: '#1f7a50', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#143328', motif: 'tricks' },
+    hearts: { banner: '#bf3f4b', wave: '#9a303a', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a141c', motif: 'hearts' },
+    nertz: { banner: '#163056', wave: '#0c1d36', ink: '#faf6ee', muted: '#d8cba8', accent: '#e6c677', score: '#f5b800', scrim: '#0c1d36', motif: 'piles' },
+    rummikub: { banner: '#3268be', wave: '#2458b0', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#142848', motif: 'tiles' },
+    qwirkle: { banner: '#765abe', wave: '#5a4298', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#241848', motif: 'tiles' },
+    spoons: { banner: '#c4783a', wave: '#9a5424', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'spoons' },
+    aeonsend: { banner: '#3a2e24', wave: '#241e18', ink: '#faf6ee', muted: '#d8c4a8', accent: '#ffc45c', score: '#f5b800', scrim: '#1b1713', motif: 'rift' },
+    backgammon: { banner: '#c4a15a', wave: '#9a7840', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'points' },
+    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#143328', motif: 'rails' },
+    terraformingmars: { banner: '#e07a3c', wave: '#c45a24', ink: '#152238', muted: '#3a2014', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'hexes' },
+    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#143322', motif: 'tricks' },
+    wingspan: { banner: '#4aa3b0', wave: '#2f7d8a', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3338', motif: 'wings' },
+    harmonies: { banner: '#3aa0ae', wave: '#247888', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#163840', motif: 'habitats' },
+    cascadia: { banner: '#4caf6a', wave: '#2f8a4c', ink: '#152238', muted: '#1a3320', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3320', motif: 'habitats' },
+    azul: { banner: '#e06a32', wave: '#c44e1c', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2014', motif: 'tiles' },
+    yahtzee: { banner: '#ca3f45', wave: '#a33238', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1418', motif: 'dice' },
+    liarsdice: { banner: '#2a4a6e', wave: '#172a40', ink: '#faf6ee', muted: '#d8cbb4', accent: '#d4a05a', score: '#f5b800', scrim: '#172a40', motif: 'dice' },
+    betweentwocastles: { banner: '#31425c', wave: '#243044', ink: '#faf6ee', muted: '#d8cba8', accent: '#d4b06a', score: '#f5b800', scrim: '#1c2838', motif: 'arches' },
+    betweentwocities: { banner: '#40754b', wave: '#2f5a38', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#1a3320', motif: 'blocks' },
+    wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
+    viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
+    libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
+    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#f5b800', scrim: '#1a2744', motif: 'marks' }
+  };
+
+  function themeOf(gk) {
+    return THEMES[gk] || THEMES.other;
   }
 
   function formatSummary(recap) {
@@ -77752,7 +79296,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const PURE = {
     CARD_W, CARD_H, SITE,
     normalizeRecap, rankedStandings, diceSummary, formatSummary,
-    sanitizeFilename, filenameFor, noteSnippet, formatDuration, formatDate, gameKeyOf
+    sanitizeFilename, filenameFor, noteSnippet, formatDuration, formatDate, gameKeyOf,
+    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
 
@@ -77853,183 +79398,468 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return lines;
   }
 
+  function hexPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 6 + i * Math.PI / 3;
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function fillCondensed(ctx, text, x, y, align) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(0.86, 1);
+    ctx.textAlign = align || 'left';
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  }
+
+  function measureCondensed(ctx, text) {
+    return ctx.measureText(text).width * 0.86;
+  }
+
+  function fitCondensed(ctx, text, maxW) {
+    let t = String(text || '');
+    if (measureCondensed(ctx, t) <= maxW) return t;
+    while (t.length > 1 && measureCondensed(ctx, t + '...') > maxW) t = t.slice(0, -1);
+    return t + '...';
+  }
+
+  function drawTallyMark(ctx, x, y, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(x + i * 8, y);
+      ctx.lineTo(x + i * 8, y + 26);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + 22);
+    ctx.lineTo(x + 30, y + 4);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMotif(ctx, motif, theme) {
+    ctx.save();
+    const ink = '#152238', acc = theme.accent;
+    const cx = 540, cy = 390;
+    if (motif === 'cards') {
+      const cards = [
+        { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
+        { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
+        { x: 734, y: 228, rot: 0.28, n: '5', fill: '#ec4899', num: '#ffffff' }
+      ];
+      cards.forEach((c) => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        roundRect(ctx, 0, 0, 260, 340, 28);
+        ctx.fillStyle = c.fill;
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        roundRect(ctx, 14, 14, 232, 312, 20);
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 108px ' + FONT;
+        ctx.fillText(c.n, 130 - ctx.measureText(c.n).width / 2, 198);
+        ctx.restore();
+      });
+    } else if (motif === 'hexes') {
+      [[cx - 70, cy + 10, 78], [cx + 50, cy - 40, 64], [cx + 70, cy + 70, 56], [cx - 130, cy + 70, 50], [cx + 10, cy + 90, 42]].forEach((h, i) => {
+        hexPath(ctx, h[0], h[1], h[2]);
+        ctx.fillStyle = i % 2 ? '#f5e6b8' : '#c45c26';
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      });
+    } else if (motif === 'arches') {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      [cx - 150, cx - 40, cx + 70].forEach((x, i) => {
+        ctx.beginPath();
+        ctx.moveTo(x, cy + 110);
+        ctx.lineTo(x, cy - 10 - i * 8);
+        ctx.quadraticCurveTo(x + 50, cy - 90 - i * 6, x + 100, cy - 10 - i * 8);
+        ctx.lineTo(x + 100, cy + 110);
+        ctx.stroke();
+      });
+      ctx.fillStyle = acc;
+      ctx.fillRect(cx - 168, cy + 104, 356, 14);
+    } else if (motif === 'columns') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [cx - 90, cx - 10, cx + 70].forEach((x) => {
+        ctx.fillRect(x, cy - 70, 28, 170);
+        ctx.strokeRect(x, cy - 70, 28, 170);
+        ctx.fillRect(x - 14, cy - 88, 56, 18);
+        ctx.fillRect(x - 14, cy + 98, 56, 18);
+      });
+    } else if (motif === 'hearts') {
+      ctx.fillStyle = '#fff4f2';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 70, cy], [cx + 40, cy + 30], [cx - 10, cy + 70]].forEach((p) => {
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1] + 28);
+        ctx.bezierCurveTo(p[0] - 42, p[1] - 8, p[0] - 24, p[1] - 42, p[0], p[1] - 16);
+        ctx.bezierCurveTo(p[0] + 24, p[1] - 42, p[0] + 42, p[1] - 8, p[0], p[1] + 28);
+        ctx.fill();
+        ctx.stroke();
+      });
+    } else if (motif === 'dice') {
+      [[cx - 90, cy - 40], [cx + 20, cy + 10]].forEach((p) => {
+        roundRect(ctx, p[0], p[1], 108, 108, 16);
+        ctx.fillStyle = '#faf7ef';
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.fillStyle = ink;
+        [[28, 28], [80, 28], [54, 54], [28, 80], [80, 80]].forEach((d) => {
+          ctx.beginPath(); ctx.arc(p[0] + d[0], p[1] + d[1], 8, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+    } else if (motif === 'wings') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 150, cy + 40);
+      ctx.quadraticCurveTo(cx - 40, cy - 120, cx + 40, cy - 10);
+      ctx.quadraticCurveTo(cx - 20, cy + 20, cx - 70, cy + 80);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + 20, cy - 10);
+      ctx.quadraticCurveTo(cx + 130, cy - 90, cx + 170, cy + 20);
+      ctx.quadraticCurveTo(cx + 90, cy + 10, cx + 40, cy + 50);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (motif === 'rails') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(cx - 180, cy + 70); ctx.lineTo(cx + 180, cy - 50); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 180, cy + 110); ctx.lineTo(cx + 180, cy - 10); ctx.stroke();
+      ctx.fillStyle = acc;
+      [cx - 90, cx - 10, cx + 70].forEach((x) => { ctx.fillRect(x, cy - 10, 14, 46); });
+    } else if (motif === 'tiles') {
+      const cols = ['#f97316', '#1d4ed8', '#faf7ef', '#ec4899'];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        roundRect(ctx, cx - 120 + c * 84, cy - 90 + r * 68, 72, 56, 10);
+        ctx.fillStyle = cols[(r + c) % 4];
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    } else if (motif === 'sails') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(cx - 20, cy + 110); ctx.lineTo(cx - 20, cy - 110); ctx.lineTo(cx + 140, cy + 40); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.fillRect(cx - 30, cy - 114, 12, 230);
+    } else if (motif === 'vines') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 140, cy + 110);
+      ctx.bezierCurveTo(cx - 60, cy - 20, cx + 20, cy + 80, cx + 80, cy - 60);
+      ctx.bezierCurveTo(cx + 130, cy - 120, cx + 170, cy - 20, cx + 190, cy - 70);
+      ctx.stroke();
+      ctx.fillStyle = acc;
+      [[cx - 20, cy + 20], [cx + 70, cy - 50], [cx + 140, cy - 20]].forEach((p) => { ctx.beginPath(); ctx.arc(p[0], p[1], 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    } else if (motif === 'blocks') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 140, cy + 10, 100, 90], [cx - 20, cy - 40, 110, 140], [cx + 110, cy + 20, 80, 80]].forEach((b) => {
+        ctx.fillRect(b[0], b[1], b[2], b[3]);
+        ctx.strokeRect(b[0], b[1], b[2], b[3]);
+      });
+    } else if (motif === 'piles') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 80, cy + 40], [cx - 56, cy], [cx - 32, cy - 40]].forEach((p) => {
+        roundRect(ctx, p[0], p[1], 130, 78, 10);
+        ctx.fill();
+        ctx.stroke();
+      });
+    } else if (motif === 'points') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 150 + i * 52, cy + 110);
+        ctx.lineTo(cx - 124 + i * 52, cy - 70 + (i % 2) * 24);
+        ctx.lineTo(cx - 98 + i * 52, cy + 110);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (motif === 'tricks') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(cx - 30, cy + 10, 88, 0.2, Math.PI * 1.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 40, cy + 10, 88, Math.PI * 1.1, Math.PI * 0.5); ctx.stroke();
+    } else if (motif === 'habitats') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx - 50, cy + 10, 90, 56, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx + 70, cy - 20, 74, 46, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (motif === 'meeples') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 110, cy - 20], [cx, cy - 40], [cx + 110, cy - 10]].forEach((p) => {
+        ctx.beginPath(); ctx.arc(p[0], p[1], 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        roundRect(ctx, p[0] - 26, p[1] + 24, 52, 74, 12); ctx.fill(); ctx.stroke();
+      });
+    } else if (motif === 'spoons') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      [[cx - 90, cy - 70], [cx, cy - 58], [cx + 90, cy - 74]].forEach((p) => {
+        ctx.beginPath(); ctx.ellipse(p[0], p[1], 24, 34, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p[0], p[1] + 34); ctx.lineTo(p[0], p[1] + 170); ctx.stroke();
+      });
+    } else if (motif === 'rift') {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(cx - 160, cy + 80);
+      ctx.lineTo(cx - 60, cy - 80);
+      ctx.lineTo(cx + 10, cy + 40);
+      ctx.lineTo(cx + 90, cy - 100);
+      ctx.lineTo(cx + 170, cy + 20);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 8;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath(); ctx.moveTo(cx - 40 + i * 22, cy - 50); ctx.lineTo(cx - 40 + i * 22, cy + 50); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(cx - 52, cy + 40); ctx.lineTo(cx + 56, cy - 40); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function renderCard(recap, canvas) {
     const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const theme = themeOf(r.gameKey);
+    const spot = spotlightOf(r);
+    const layout = standingsLayout(r);
     const c = canvas || doc.createElement('canvas');
     c.width = CARD_W;
     c.height = CARD_H;
     const ctx = c.getContext('2d');
     ctx.imageSmoothingEnabled = true;
-    ctx.fillStyle = CHARCOAL;
+
+    const CREAM = '#faf6ee';
+    const NAVY_INK = '#152238';
+    const SCORE = theme.score || '#1d4ed8';
+    const bannerH = Math.round(CARD_H * 0.48);
+    const spotH = Math.round(CARD_H * 0.28);
+    const standH = CARD_H - bannerH - spotH;
+
+    ctx.fillStyle = CREAM;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    roundRect(ctx, 36, 36, CARD_W - 72, CARD_H - 72, 28);
-    ctx.fillStyle = PARCHMENT;
+    ctx.fillStyle = theme.banner;
+    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillStyle = theme.wave || theme.banner;
+    ctx.beginPath();
+    ctx.moveTo(0, bannerH - 54);
+    ctx.quadraticCurveTo(CARD_W * 0.28, bannerH - 92, CARD_W * 0.55, bannerH - 48);
+    ctx.quadraticCurveTo(CARD_W * 0.8, bannerH - 8, CARD_W, bannerH - 42);
+    ctx.lineTo(CARD_W, bannerH);
+    ctx.lineTo(0, bannerH);
+    ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = GOLD_SOFT;
-    ctx.lineWidth = 3;
+    drawMotif(ctx, theme.motif, theme);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = '800 80px ' + FONT;
+    const title = String(r.gameName || 'Game').toUpperCase();
+    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    ctx.font = '600 28px ' + FONT;
+    ctx.fillStyle = theme.muted;
+    const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');
+    if (meta) ctx.fillText(fitText(ctx, meta, 760), 56, 146);
+
+    ctx.font = '700 22px ' + FONT;
+    ctx.fillStyle = theme.ink;
+    const stamp = SITE;
+    const stampW = ctx.measureText(stamp).width;
+    const stampX = CARD_W - 56 - stampW;
+    drawTallyMark(ctx, stampX - 44, 48, theme.ink);
+    ctx.fillText(stamp, stampX, 70);
+
+    const spotTop = bannerH;
+    const medalX = 118, medalY = spotTop + Math.round(spotH / 2);
+    ctx.beginPath();
+    ctx.arc(medalX, medalY, 52, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5e6b8';
+    ctx.fill();
+    ctx.strokeStyle = '#d9b54a';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    drawCrown(ctx, medalX - 22, medalY - 22, 44, '#b8860b');
+
+    const textX = 196;
+    ctx.fillStyle = '#8a5a12';
+    ctx.font = '700 22px ' + FONT;
+    ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
+    ctx.fillStyle = NAVY_INK;
+    ctx.font = '800 70px ' + FONT;
+    fillCondensed(ctx, fitCondensed(ctx, spot.name, 480), textX, medalY + 14, 'left');
+    ctx.fillStyle = '#5c5346';
+    ctx.font = '600 26px ' + FONT;
+    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, medalY + 58);
+
+    if (spot.score !== '' && spot.score != null) {
+      ctx.fillStyle = SCORE;
+      ctx.font = '800 108px ' + FONT;
+      const sc = String(spot.score);
+      fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
+      ctx.fillStyle = '#5c5346';
+      ctx.font = '700 22px ' + FONT;
+      const unit = spot.unit || 'POINTS';
+      ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
+    }
+
+    const standTop = bannerH + spotH;
+    ctx.strokeStyle = 'rgba(21,34,56,0.12)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(48, standTop);
+    ctx.lineTo(CARD_W - 48, standTop);
     ctx.stroke();
 
-    ctx.fillStyle = GOLD;
-    ctx.font = '700 22px ' + FONT;
-    ctx.fillText('TALLYIT', 80, 96);
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 18px ' + FONT;
-    ctx.fillText('GAME RECAP', 80, 124);
+    const diceH = r.dice ? 118 : 0;
+    const rows = layout.rows;
+    const padX = 48;
+    const innerW = CARD_W - padX * 2;
+    const bodyTop = standTop + 16;
+    const bodyH = standH - 28 - diceH;
 
-    ctx.fillStyle = INK;
-    ctx.font = '700 56px ' + FONT;
-    ctx.fillText(fitText(ctx, r.gameName, 900), 80, 196);
-
-    let y = 228;
-    if (r.variation) {
-      ctx.font = '600 22px ' + FONT;
-      const label = r.variation;
-      const tw = Math.min(520, ctx.measureText(label).width + 28);
-      const pillTop = y - 24;
-      const pillH = 36;
-      roundRect(ctx, 80, pillTop, tw, pillH, 10);
-      ctx.fillStyle = PARCHMENT2;
-      ctx.fill();
-      ctx.strokeStyle = GOLD;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = NAVY;
-      ctx.fillText(fitText(ctx, label, tw - 24), 94, y);
-      // 16px gap between the pill bottom and the date/duration line.
-      y = pillTop + pillH + 16 + 20;
-    }
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 24px ' + FONT;
-    let metaX = 80;
-    if (r.dateLabel) {
-      ctx.fillText(r.dateLabel, metaX, y);
-      metaX += ctx.measureText(r.dateLabel).width + 22;
-    }
-    if (r.durationLabel) {
-      drawClock(ctx, metaX, y - 20, 22, MUTED);
-      ctx.fillText(r.durationLabel, metaX + 28, y);
-    }
-    y += 36;
-
-    const winH = 168;
-    roundRect(ctx, 72, y, CARD_W - 144, winH, 18);
-    ctx.fillStyle = NAVY;
-    ctx.fill();
-    drawCrown(ctx, 100, y + 28, 36, GOLD_SOFT);
-    ctx.fillStyle = GOLD_SOFT;
-    ctx.font = '700 20px ' + FONT;
-    ctx.fillText(String(r.winnerLabel || 'Winner').toUpperCase(), 150, y + 52);
-    ctx.fillStyle = '#f8f1de';
-    ctx.font = '700 40px ' + FONT;
-    const winName = r.coop ? r.winnerDetail : (r.winnerNames.join(', ') || 'No winner recorded');
-    ctx.fillText(fitText(ctx, winName, r.coop ? 860 : 640), 100, y + 112);
-    if (!r.coop && r.winnerScore !== '' && r.winnerScore != null) {
-      ctx.font = '700 48px ' + FONT;
-      ctx.fillStyle = GOLD_SOFT;
-      const sc = String(r.winnerScore);
-      ctx.fillText(sc, CARD_W - 100 - ctx.measureText(sc).width, y + 112);
-    }
-    y += winH + 36;
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '700 18px ' + FONT;
-    ctx.fillText(r.coop ? 'RESULT' : 'FINAL STANDINGS', 80, y);
-    if (r.lowWins && !r.coop) {
-      ctx.font = '600 16px ' + FONT;
-      ctx.fillText('Lowest score wins', 780, y);
-    }
-    y += 16;
-
-    const rows = r.standings.slice(0, 8);
-    const diceH = r.dice ? 210 : 0;
-    let noteLines = [];
-    if (r.note) {
-      ctx.font = 'italic 22px ' + FONT;
-      noteLines = wrapLines(ctx, '"' + r.note + '"', 880, 2);
-    }
-    const noteBoxH = noteLines.length ? (noteLines.length === 1 ? 56 : 84) : 0;
-    const noteH = noteBoxH ? noteBoxH + 16 : 0;
-    const footerH = 64;
-    const avail = CARD_H - 72 - y - diceH - noteH - footerH;
-    const rowH = Math.max(48, Math.min(72, Math.floor(avail / Math.max(rows.length, 1))));
-
-    rows.forEach((row, i) => {
-      const ry = y + i * rowH;
-      roundRect(ctx, 72, ry, CARD_W - 144, rowH - 8, 12);
-      ctx.fillStyle = row.isWinner ? '#e7d7a8' : ROW;
-      ctx.fill();
-      ctx.fillStyle = row.isWinner ? GOLD : MUTED;
-      ctx.font = '700 22px ' + FONT;
-      ctx.fillText(String(row.place), 96, ry + rowH / 2 + 4);
-      ctx.fillStyle = INK;
-      ctx.font = (row.isWinner ? '700 ' : '600 ') + '26px ' + FONT;
-      ctx.fillText(fitText(ctx, row.name, 620), 140, ry + rowH / 2 + 6);
-      if (row.score !== '' && row.score != null) {
+    if (layout.mode === 'columns') {
+      const cols = Math.max(layout.columns, 1);
+      const colW = innerW / cols;
+      rows.forEach((row, i) => {
+        const x = padX + i * colW;
+        if (i > 0) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, bodyTop + 8);
+          ctx.lineTo(x, bodyTop + bodyH - 8);
+          ctx.stroke();
+        }
+        const win = !!row.isWinner;
+        const mid = bodyTop + bodyH / 2;
+        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.font = '700 24px ' + FONT;
+        const rank = row.placeLabel;
+        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
+        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.font = '700 30px ' + FONT;
+        const nm = fitText(ctx, row.name, colW - 16);
+        ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid + 4);
+        if (row.score !== '' && row.score != null) {
+          ctx.font = '800 46px ' + FONT;
+          const sc = String(row.score);
+          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, mid + 58);
+        }
+      });
+    } else {
+      const colW = innerW / 2;
+      const lineCount = Math.ceil(rows.length / 2);
+      const rowH = Math.max(44, Math.floor(bodyH / Math.max(lineCount, 1)));
+      rows.forEach((row, i) => {
+        const col = i % 2, line = Math.floor(i / 2);
+        const x = padX + col * colW;
+        const ry = bodyTop + line * rowH;
+        if (col === 1) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, ry + 6);
+          ctx.lineTo(x, ry + rowH - 6);
+          ctx.stroke();
+        }
+        if (line > 0 && col === 0) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.beginPath();
+          ctx.moveTo(padX, ry);
+          ctx.lineTo(CARD_W - padX, ry);
+          ctx.stroke();
+        }
+        const win = !!row.isWinner;
+        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.font = '700 22px ' + FONT;
+        ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
+        ctx.fillStyle = win ? SCORE : NAVY_INK;
         ctx.font = '700 28px ' + FONT;
-        const sc = String(row.score);
-        ctx.fillText(sc, CARD_W - 104 - ctx.measureText(sc).width, ry + rowH / 2 + 6);
-      }
-    });
-    y += rows.length * rowH + 12;
+        ctx.fillText(fitText(ctx, row.name, colW - 160), x + 72, ry + rowH / 2 + 9);
+        if (row.score !== '' && row.score != null) {
+          ctx.font = '800 32px ' + FONT;
+          const sc = String(row.score);
+          ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
+        }
+      });
+    }
 
     if (r.dice) {
-      drawDice(ctx, 80, y - 4, 22, NAVY);
-      ctx.fillStyle = MUTED;
-      ctx.font = '700 18px ' + FONT;
-      ctx.fillText('ROLL STATS', 110, y + 14);
-      ctx.font = '600 16px ' + FONT;
+      const y = CARD_H - diceH + 8;
+      drawDice(ctx, 56, y, 20, NAVY_INK);
+      ctx.fillStyle = '#5c5346';
+      ctx.font = '700 16px ' + FONT;
+      ctx.fillText('ROLL STATS', 84, y + 16);
+      ctx.font = '600 15px ' + FONT;
       const most = r.dice.mostRolled.length ? 'Most rolled: ' + r.dice.mostRolled.join(', ') : '';
-      ctx.fillText(r.dice.totalRolls + ' rolls' + (most ? '   ' + most : ''), 280, y + 14);
-      const base = y + 168;
-      const slot = 80;
-      const startX = 78;
-      ctx.strokeStyle = '#d4c6a6';
+      ctx.fillText(r.dice.totalRolls + ' rolls' + (most ? '   ' + most : ''), 210, y + 16);
+      const base = CARD_H - 28;
+      const slot = 84;
+      const startX = 70;
+      ctx.strokeStyle = 'rgba(21,34,56,0.12)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(76, base + 1);
-      ctx.lineTo(CARD_W - 76, base + 1);
+      ctx.moveTo(56, base + 1);
+      ctx.lineTo(CARD_W - 56, base + 1);
       ctx.stroke();
       r.dice.bars.forEach((b, i) => {
         const x = startX + i * slot;
-        const bh = b.count > 0 ? Math.max(10, Math.round((b.count / b.max) * 108)) : 0;
+        const bh = b.count > 0 ? Math.max(8, Math.round((b.count / b.max) * 52)) : 0;
         if (bh) {
-          ctx.fillStyle = b.hot ? HOT : '#6b6256';
-          ctx.fillRect(x + 22, base - bh, 36, bh);
+          ctx.fillStyle = b.hot ? '#9a3412' : '#5c5346';
+          ctx.fillRect(x + 22, base - bh, 32, bh);
         }
-        ctx.fillStyle = b.hot ? HOT : MUTED;
-        ctx.font = '700 18px ' + FONT;
+        ctx.fillStyle = b.hot ? '#9a3412' : '#5c5346';
+        ctx.font = '700 15px ' + FONT;
         const pip = String(b.pip);
-        ctx.fillText(pip, x + 40 - ctx.measureText(pip).width / 2, base + 26);
-        if (b.count > 0) {
-          ctx.font = '600 16px ' + FONT;
-          const ct = String(b.count);
-          ctx.fillText(ct, x + 40 - ctx.measureText(ct).width / 2, base - bh - 8);
-        }
+        ctx.fillText(pip, x + 38 - ctx.measureText(pip).width / 2, base + 18);
       });
-      y += diceH;
     }
-
-    if (noteLines.length) {
-      ctx.fillStyle = PARCHMENT2;
-      roundRect(ctx, 72, y, CARD_W - 144, noteBoxH, 12);
-      ctx.fill();
-      ctx.fillStyle = INK;
-      ctx.font = 'italic 22px ' + FONT;
-      const lineH = 26;
-      const textH = noteLines.length * lineH;
-      const firstBaseline = y + Math.round((noteBoxH - textH) / 2) + 20;
-      noteLines.forEach((ln, i) => ctx.fillText(ln, 96, firstBaseline + i * lineH));
-      y += noteBoxH + 16;
-    }
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 18px ' + FONT;
-    ctx.fillText(SITE, 80, CARD_H - 64);
-    ctx.font = '600 16px ' + FONT;
-    const mark = 'TallyIt';
-    ctx.fillText(mark, CARD_W - 80 - ctx.measureText(mark).width, CARD_H - 64);
     return c;
   }
 
@@ -78062,11 +79892,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const S_ICON = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   const IC_SHARE = '<svg class="v58-ic" ' + S_ICON + '><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   const IC_SAVE = '<svg class="v58-ic" ' + S_ICON + '><path d="M12 4v12"/><path d="M8 12l4 4 4-4"/><path d="M5 20h14"/></svg>';
-  const IC_COPY = '<svg class="v58-ic" ' + S_ICON + '><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
   const IC_CLOSE = '<svg class="v58-ic" ' + S_ICON + '><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const IC_CHECK = '<svg class="v58-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 
   let sheet = null;
   let current = null;
+  let pendingRecord = null;
 
   function recordFromSheet() {
     try {
@@ -78085,7 +79916,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function recapFromOpenSheet() {
-    const rec = clone(recordFromSheet()) || {};
+    const rec = clone(pendingRecord || recordFromSheet()) || {};
     const note = liveNote(rec);
     if (note) {
       rec.meta = Object.assign({}, rec.meta && typeof rec.meta === 'object' ? rec.meta : {}, { note: note });
@@ -78105,17 +79936,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.innerHTML = '<div class="v58-recap-scrim" data-v58="close"></div>'
       + '<div class="v58-recap-panel">'
       + '<div class="v58-recap-bar">'
+      + '<span class="v58-recap-check" aria-hidden="true">' + IC_CHECK + '</span>'
       + '<h2 id="v58-recap-title" class="v58-recap-title" tabindex="-1">Share Recap</h2>'
-      + '<button type="button" class="v58-recap-x" data-v58="close" aria-label="Close Share Recap">' + IC_CLOSE + '</button>'
+      + '<button type="button" class="v58-recap-x" data-v58="close" aria-label="Close recap">' + IC_CLOSE + '</button>'
       + '</div>'
       + '<div class="v58-recap-body">'
       + '<img class="v58-recap-preview" alt="Game recap card preview" width="1080" height="1350">'
       + '</div>'
       + '<div class="v58-recap-actions">'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-primary" data-v58="share">' + IC_SHARE + '<span>Share Image</span></button>'
-      + '<button type="button" class="v58-recap-btn" data-v58="save">' + IC_SAVE + '<span>Save Image</span></button>'
-      + '<button type="button" class="v58-recap-btn" data-v58="copy">' + IC_COPY + '<span class="v58-copy-label">Copy Summary</span></button>'
-      + '</div></div>';
+      + '<div class="v58-recap-row">'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-cream" data-v58="save">' + IC_SAVE + '<span>Save Photo</span></button>'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-outline" data-v58="done"><span>Done</span></button>'
+      + '</div></div></div>';
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', onSheetClick);
     sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } });
@@ -78126,10 +79959,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!sheet) return;
     sheet.hidden = true;
     current = null;
+    pendingRecord = null;
   }
 
-  async function openSheet() {
-    const recap = recapFromOpenSheet();
+  async function presentSheet(recap, titleText) {
     const canvas = renderCard(recap);
     const blob = await canvasToBlob(canvas);
     const url = URL.createObjectURL(blob);
@@ -78139,11 +79972,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (img._url) URL.revokeObjectURL(img._url);
     img._url = url;
     img.src = url;
-    const copy = root.querySelector('.v58-copy-label');
-    if (copy) copy.textContent = 'Copy Summary';
-    root.hidden = false;
     const title = root.querySelector('#v58-recap-title');
+    if (title) title.textContent = titleText || 'Share Recap';
+    const theme = themeOf(recap.gameKey);
+    root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
+    root.classList.toggle('is-logged', titleText === 'Game logged');
+    root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
+  }
+
+  async function openSheet() {
+    pendingRecord = null;
+    await presentSheet(recapFromOpenSheet(), 'Share Recap');
+  }
+
+  async function openLoggedSheet(rec) {
+    pendingRecord = clone(rec) || rec || null;
+    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game logged');
   }
 
   async function shareImage() {
@@ -78166,31 +80011,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     downloadBlob(current.blob, current.name);
   }
 
-  async function copySummary() {
-    if (!current) return;
-    const text = formatSummary(current.recap);
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
-      else {
-        const ta = doc.createElement('textarea');
-        ta.value = text; doc.body.appendChild(ta); ta.select(); doc.execCommand('copy'); ta.remove();
-      }
-      const lab = sheet && sheet.querySelector('.v58-copy-label');
-      if (lab) {
-        lab.textContent = 'Copied';
-        setTimeout(() => { if (lab.textContent === 'Copied') lab.textContent = 'Copy Summary'; }, 1600);
-      }
-    } catch (_) {}
-  }
-
   function onSheetClick(e) {
     const btn = e.target.closest('[data-v58]');
     if (!btn) return;
     const k = btn.getAttribute('data-v58');
-    if (k === 'close') closeSheet();
+    if (k === 'close' || k === 'done') closeSheet();
     else if (k === 'share') shareImage();
     else if (k === 'save') saveImage();
-    else if (k === 'copy') copySummary();
+  }
+
+  function hookLoggedGames() {
+    if (typeof global.endGame === 'function' && !global.endGame.__v93recap) {
+      const orig = global.endGame;
+      const wrapped = function () {
+        const rec = orig.apply(this, arguments);
+        if (rec) {
+          try { openLoggedSheet(rec); } catch (_) {}
+        }
+        return rec;
+      };
+      wrapped.__v93recap = true;
+      global.endGame = wrapped;
+    }
   }
 
   function buttonHtml() {
@@ -78210,7 +80052,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function init() {
-    const kick = () => { try { decorateDetail(); } catch (_) {} };
+    const kick = () => { try { decorateDetail(); hookLoggedGames(); } catch (_) {} };
     if (global.MutationObserver) {
       const obs = new MutationObserver(kick);
       obs.observe(doc.body, { childList: true, subtree: true });
@@ -78222,7 +80064,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   global.TallyItShareRecap = {
     normalizeRecap, rankedStandings, diceSummary, formatSummary, sanitizeFilename, filenameFor,
-    renderCard, openSheet, closeSheet, decorateDetail, CARD_W, CARD_H
+    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio,
+    renderCard, openSheet, openLoggedSheet, closeSheet, decorateDetail, CARD_W, CARD_H
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -78406,6 +80249,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const GAME_EXTRAS = {
     betweentwocastles: [
       { id: 'scan-castle', label: 'Scan Castle', hint: 'Photo → scores' }
+    ],
+    catan: [
+      { id: 'catan-board', label: 'Board', hint: 'Generate the island' }
     ]
   };
 
@@ -78870,9 +80716,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const id = t.getAttribute('data-tool');
       if (id === 'scan-castle') {
         close();
-        const scan = byId('btc-scan-btn');
-        if (scan) scan.click();
-        else if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        else {
+          const scan = byId('btc-scan-btn');
+          if (scan) scan.click();
+        }
+      }
+      if (id === 'catan-board') {
+        close();
+        if (global.TallyItV27CatanBoard && typeof TallyItV27CatanBoard.open === 'function') TallyItV27CatanBoard.open('tracker');
       }
     }
   }

@@ -460,6 +460,7 @@ __V23_CSS__
       <input id="email" class="auth-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
       <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-primary">Email me a sign-in link</button>
     </form>
+    <p class="auth-helper" id="auth-signin-helper">We'll email you a link — no password needed.</p>
     <p id="login-msg" role="status" aria-live="polite"></p>
     <p class="auth-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
   </div>
@@ -588,13 +589,15 @@ __V21_SETUP_HEADER__
           </div>
         </div>
 
-        <!-- Casual guest name input -->
+        <!-- Add a player by name -->
         <div class="soc-setup-block">
-          <div class="soc-setup-label"><span>Add Casual Guest</span></div>
+          <div class="soc-setup-label"><span>Add a player</span></div>
+          <p class="setup-player-hint" id="setup-player-hint">Type each player's name and tap +</p>
           <div class="flex" style="flex-wrap:nowrap">
-            <input type="text" id="new-player-name" placeholder="Type guest name..." autocomplete="off" style="flex:1">
-            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <input type="text" id="new-player-name" placeholder="Player name" autocomplete="off" style="flex:1">
+            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
+          <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
         </div>
         <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 
@@ -916,6 +919,17 @@ __V20_VAR_MODAL__
 __V20_IOS_POPOVER__
 __V21_END_GAME_MODAL__
 
+<div id="ftu-paused-game-modal" class="ftu-paused-modal hidden" hidden role="dialog" aria-modal="true" aria-labelledby="ftu-paused-game-title" onclick="if(event.target===this && window.TallyItFtuUi) TallyItFtuUi.cancelPausedPrompt()">
+  <div class="ftu-paused-sheet">
+    <h3 id="ftu-paused-game-title" class="ftu-paused-title">You already have a game in progress</h3>
+    <div class="ftu-paused-actions">
+      <button type="button" id="btn-ftu-resume-game" class="ftu-paused-btn is-primary">Resume game</button>
+      <button type="button" id="btn-ftu-start-new" class="ftu-paused-btn">Start new game</button>
+      <button type="button" id="btn-ftu-paused-cancel" class="ftu-paused-cancel">Cancel</button>
+    </div>
+  </div>
+</div>
+
   <!-- v24 Link players (creator) + claim sheet (claimer) -->
 __V24_LINK_SHEET__
 __V24_CLAIM_SHEET__
@@ -1150,6 +1164,9 @@ __LD_LOGIC__
 __LD_JS__
 </script>
 <!-- Between Two Castles scoring (window.BetweenTwoCastlesLogic) + UI (window.BetweenTwoCastlesUI) -->
+<script id="betweentwocastles-scorer">
+__BTC_SCORER__
+</script>
 <script id="betweentwocastles-logic">
 __BTC_LOGIC__
 </script>

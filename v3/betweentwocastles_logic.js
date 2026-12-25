@@ -430,10 +430,43 @@
     return Math.max(0, Math.min(MAX_ROW, n));
   }
 
+  function scorer() {
+    if (global.BetweenTwoCastlesScorer) return global.BetweenTwoCastlesScorer;
+    try { return require('./betweentwocastles_scorer.js'); } catch (_) { return null; }
+  }
+
   function sanitizeScan(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const conf = String(src.confidence || '').toLowerCase();
     const confidence = conf === 'high' || conf === 'medium' || conf === 'low' ? conf : 'low';
+    const warnings = [];
+    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
+      if (typeof w !== 'string') return;
+      const text = w.trim();
+      if (text) warnings.push(text);
+    });
+    const S = scorer();
+    const hasGrid = Array.isArray(src.tiles) || (src.grid && (Array.isArray(src.grid) || Array.isArray(src.grid.tiles)));
+    if (S && hasGrid) {
+      const scored = S.scoreCastle({
+        tiles: Array.isArray(src.tiles) ? src.tiles : ((src.grid && src.grid.tiles) || src.grid),
+        attendants: src.attendants || (src.grid && src.grid.attendants),
+        bonusCard: src.bonusCard || (src.grid && src.grid.bonusCard),
+        adjacentCastles: src.adjacentCastles || (src.grid && src.grid.adjacentCastles),
+        includeSecrets: src.includeSecrets,
+        confidence: confidence
+      });
+      (scored.warnings || []).forEach((w) => { if (warnings.indexOf(w) < 0) warnings.push(w); });
+      return {
+        confidence: scored.confidence || confidence,
+        categories: scored.categories,
+        rooms: scored.rooms,
+        warnings: warnings,
+        total: scored.total,
+        counts: scored.counts,
+        grid: scored.grid
+      };
+    }
     const catsIn = src.categories && typeof src.categories === 'object' ? src.categories : {};
     const categories = emptyScores();
     ALL_KEYS.forEach((k) => { categories[k] = scanInt(catsIn[k]); });
@@ -449,14 +482,14 @@
         note: String(room.note == null ? '' : room.note).trim()
       });
     });
-    const warnings = [];
-    (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
-      if (typeof w !== 'string') return;
-      const text = w.trim();
-      if (text) warnings.push(text);
-    });
     const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
-    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total };
+    return { confidence: confidence, categories: categories, rooms: rooms, warnings: warnings, total: total, counts: null, grid: src.grid || null };
+  }
+
+  function rescoreGrid(grid) {
+    const S = scorer();
+    if (!S || !grid) return sanitizeScan(grid);
+    return sanitizeScan(grid);
   }
 
   function applyScan(state, castleIndex, categories) {
@@ -501,7 +534,7 @@
     castleTotal, playerCastles, playerSummary, castleLabel, castleBuilders,
     setScore, bumpScore, selectCastle, selectRow, setView,
     canUndo, undo, standings, finish, recordToState,
-    sanitizeScan, applyScan
+    sanitizeScan, rescoreGrid, applyScan
   };
   global.BetweenTwoCastlesLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

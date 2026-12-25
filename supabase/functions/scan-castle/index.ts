@@ -16,35 +16,37 @@ const GEMINI_API_KEY = Deno.env.get('GEMINI_API_KEY') ?? '';
 const misconfigured = !SUPABASE_URL || !ANON_KEY;
 const RATE_STORE = new Map<string, number>();
 
-const PROMPT = `You score one finished castle from the board game Between Two Castles: Essential Edition (including Secrets rows: Activity, Ballrooms, Grand Foyers).
+const PROMPT = `You are looking at one finished castle from Between Two Castles: Essential Edition.
+Your ONLY job is visual perception. Do NOT calculate points, totals, or category scores.
 Return ONLY JSON with this shape:
 {
   "confidence": "high" | "medium" | "low",
-  "categories": {
-    "food": 0, "living": 0, "utility": 0, "outdoor": 0, "activity": 0,
-    "corridor": 0, "downstairs": 0, "sleeping": 0, "ballrooms": 0, "towers": 0,
-    "fountains": 0, "grandFoyers": 0, "bonusCards": 0, "royalAttendants": 0, "throneRoom": 0
-  },
-  "rooms": [{ "name": "Wine Room", "category": "food", "points": 4, "note": "short reason" }],
-  "warnings": ["short note about a blurry, glared, or uncertain tile"]
+  "tiles": [{
+    "row": 0, "col": 0,
+    "category": "food" | "living" | "utility" | "outdoor" | "activity" | "corridor" | "downstairs" | "sleeping" | "ballrooms" | "towers" | "fountains" | "grandFoyers" | "throneRoom" | "secret",
+    "name": "Wine Room",
+    "wants": "sleeping",
+    "axis": "vertical" | "horizontal" | "below2",
+    "pointsEach": 2,
+    "hanging": "painting" | "sword" | "torch" | "mirror" | null,
+    "wantsHanging": "torch" | null,
+    "avoids": "sleeping" | null,
+    "spots": [{ "row": 0, "col": -1 }],
+    "arrow": { "row": 0, "col": 1 },
+    "confidence": "high" | "medium" | "low"
+  }],
+  "attendants": ["painter" | "knight" | "fire juggler" | "beautician"],
+  "bonusCard": { "kind": "perType", "type": "food", "each": 2, "text": "visible card text" },
+  "warnings": ["short note about a blurry, glared, cropped, or uncertain tile"]
 }
-Rules:
-- categories values are the POINT totals for that scorepad row, not tile counts. Use the exact keys above. Integers 0-99.
-- Score every visible room. If a Secrets row is not in the photo, use 0.
-- Food: 2 pts per wanted room directly above/below OR left/right (max 4). Chocolate/Spice: 2 pts per downstairs room in the two spaces below.
-- Living: 1 or 2 pts per surrounding wanted type (max 8; outdoor/downstairs wants max 6). Throne counts as a specialty room.
-- Utility: 1 pt per connected room of the wanted type (path of that type only). No max.
-- Outdoor: 1 pt per wanted type anywhere in the castle. No max. Nothing sits above outdoor rooms.
-- Sleeping: 4 pts each if the castle has all 6 other regular types, else 1 pt each.
-- Corridor: 1 pt per surrounding wanted wall hanging (max 8).
-- Downstairs: 1 or 2 pts per wanted type in the same vertical column above. No max.
-- Activity: score as printed on the tile.
-- Throne Room: 2 pts for each of two marked adjacent spots that hold either wanted type (max 4).
-- Towers: 1 pt per room below the tower, including below the throne. Fountains: 5 pts each. Grand Foyers: 1 pt per surrounding room (max 8).
-- Royal Attendants: 1 pt per matching wall hanging in the castle, per attendant.
-- Ballrooms: score as printed. Bonus Cards: points from the kept bonus card.
-- rooms[].category must be one of the category keys. notes are short plain English.
-- If the photo is blurry, cropped, or glared, lower confidence and add warnings. Never invent rooms you cannot see.`;
+Grid rules:
+- row 0 is the throne-room / ground floor. Positive rows go up. Negative rows go downstairs.
+- The throne room is two tiles wide. Emit both halves with category throneRoom, the printed wanted types in wants, the two marked adjacent spots, and the throne wall hanging.
+- Identify every visible tile: (row, col), category, printed room name, scoring condition icons, wall hanging, royal attendants in the throne, and any kept bonus card.
+- Food axis is vertical when the tile wants rooms above and below, horizontal when it wants left and right, below2 for Chocolate/Spice rooms that want downstairs rooms in the two spaces below.
+- Secret rooms include arrow pointing at the adjacent tile they copy.
+- If the photo is blurry, cropped, or glared, lower confidence and add warnings. Never invent rooms you cannot see.
+- Never include point totals, arithmetic, or a categories object.`;
 
 function asUser(token: string) {
   return createClient(SUPABASE_URL, ANON_KEY, {

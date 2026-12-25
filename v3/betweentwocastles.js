@@ -212,20 +212,23 @@
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
       var el = doc.createElement('div');
-      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
       el.dataset.key = row.key;
       el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
+      var cue = doc.createElement('span'); cue.className = 'btc-tap-cue'; cue.textContent = 'tap'; cue.setAttribute('aria-hidden', 'true');
       var input = doc.createElement('input');
       input.type = 'text';
       input.inputMode = 'numeric';
       input.setAttribute('pattern', '[0-9]*');
       input.className = 'btc-val';
       input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('placeholder', 'tap');
       input.setAttribute('aria-label', row.label + ' score');
       input.setAttribute('autocomplete', 'off');
       input.setAttribute('enterkeyhint', 'done');
       el.appendChild(lab);
+      el.appendChild(cue);
       el.appendChild(input);
       host.appendChild(el);
     });
@@ -375,10 +378,60 @@
     return A.activeKeys(s).reduce(function (n, k) { return n + (scanDraft.categories[k] || 0); }, 0);
   }
 
+  var TILE_CYCLE = ['food', 'living', 'utility', 'outdoor', 'activity', 'corridor', 'downstairs', 'sleeping', 'ballrooms', 'towers', 'fountains', 'grandFoyers', 'throneRoom', 'secret'];
+
+  function renderScanCounts(A, s) {
+    var box = $('btc-scan-counts'); if (!box) return;
+    if (!scanDraft || !scanDraft.counts) { box.hidden = true; box.textContent = ''; return; }
+    var bits = A.activeRows(s).map(function (row) {
+      var n = scanDraft.counts[row.key] || 0;
+      return n ? (n + ' ' + row.label) : '';
+    }).filter(Boolean);
+    box.hidden = !bits.length;
+    box.textContent = bits.length ? ('Detected rooms: ' + bits.join(' · ')) : '';
+  }
+
+  function cycleTile(row, col) {
+    var A = api(); var s = state(); if (!A || !s || !scanDraft || !scanDraft.grid || !Array.isArray(scanDraft.grid.tiles)) return;
+    var tile = scanDraft.grid.tiles.find(function (t) { return t.row === row && t.col === col; });
+    if (!tile) return;
+    var i = TILE_CYCLE.indexOf(tile.category);
+    tile.category = TILE_CYCLE[(i + 1) % TILE_CYCLE.length];
+    scanDraft = A.sanitizeScan({
+      confidence: scanDraft.confidence,
+      tiles: scanDraft.grid.tiles,
+      attendants: scanDraft.grid.attendants,
+      bonusCard: scanDraft.grid.bonusCard,
+      adjacentCastles: scanDraft.grid.adjacentCastles,
+      warnings: scanDraft.warnings
+    });
+    fillReview(s, A, false);
+  }
+
+  function renderScanTiles() {
+    var host = $('btc-scan-tiles'); if (!host) return;
+    host.textContent = '';
+    var tiles = scanDraft && scanDraft.grid && scanDraft.grid.tiles;
+    if (!tiles || !tiles.length) { host.hidden = true; return; }
+    host.hidden = false;
+    tiles.forEach(function (tile) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btc-scan-tile';
+      var chip = (global.TallyItFtu && TallyItFtu.scanTileChipText) ? TallyItFtu.scanTileChipText(tile) : (tile.name || tile.category);
+      btn.textContent = chip;
+      btn.setAttribute('aria-label', 'Adjust ' + chip);
+      btn.addEventListener('click', function () { cycleTile(tile.row, tile.col); });
+      host.appendChild(btn);
+    });
+  }
+
   function renderScanRows(s, A) {
     var host = $('btc-scan-rows'); if (!host) return;
     host.textContent = '';
     if (!scanDraft) return;
+    renderScanCounts(A, s);
+    renderScanTiles();
     A.activeRows(s).forEach(function (row) {
       var wrap = doc.createElement('div');
       wrap.className = 'btc-scan-row';
@@ -432,6 +485,8 @@
       if (status) { status.hidden = false; status.textContent = 'Reading the castle photo…'; }
       if (warn) { warn.hidden = true; warn.textContent = ''; }
       var rows = $('btc-scan-rows'); if (rows) rows.textContent = '';
+      var tiles = $('btc-scan-tiles'); if (tiles) { tiles.textContent = ''; tiles.hidden = true; }
+      var counts = $('btc-scan-counts'); if (counts) { counts.hidden = true; counts.textContent = ''; }
       if (applyBtn) applyBtn.disabled = true;
       return;
     }
@@ -574,6 +629,7 @@
     bindOnce.done = true;
     bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    // Scan Castle lives in Extras; startScan stays available for that menu.
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
       var picked = file.files && file.files[0];

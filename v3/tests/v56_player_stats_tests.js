@@ -32,7 +32,7 @@ t('empty history yields empty stats with no NaN win rate', () => {
   assert.ok(!/NaN/.test(html));
   assert.ok(!/0\/0/.test(html));
   assert.match(html, /No logged games yet/);
-  assert.match(html, /Log your first game/);
+  assert.match(html, /Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records/);
 });
 
 t('incomplete drafts and in-progress games are ignored', () => {
@@ -299,8 +299,9 @@ t('rendered stats HTML never contains NaN', () => {
   ], ME);
   const html = S.renderStatsHtml(s);
   assert.ok(!/NaN/.test(html));
-  assert.match(html, /Games Played/);
+  assert.match(html, /Personal Bests/);
   assert.match(html, /Head-to-Head/);
+  assert.match(html, /Current win streak/);
   const sheet = S.renderH2hHtml(s.headToHead[0]);
   assert.match(sheet, /1W/);
   assert.match(sheet, /Recent games/);

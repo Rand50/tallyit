@@ -29,8 +29,13 @@ const KEYS = [
           ok: true,
           data: {
             confidence: 'high',
-            categories: { food: 7, living: 8, throneRoom: 4, alcove: 12 },
-            rooms: [{ name: 'Wine Room', category: 'food', points: 4, note: '2 Food rooms (4 + 3 pts)' }],
+            tiles: [
+              { row: 0, col: 0, category: 'throneRoom', name: 'Throne Room', wants: ['food', 'living'], spots: [{ row: 0, col: -1 }, { row: 0, col: 2 }], hanging: 'painting' },
+              { row: 0, col: 1, category: 'throneRoom', name: 'Throne Room', wants: ['food', 'living'], spots: [{ row: 0, col: -1 }, { row: 0, col: 2 }], hanging: 'painting' },
+              { row: 0, col: -1, category: 'food', name: 'Wine Room', wants: 'sleeping', axis: 'vertical', pointsEach: 2 },
+              { row: 1, col: -1, category: 'sleeping', name: 'Solar' },
+              { row: 0, col: 2, category: 'living', name: 'Map Room', wants: 'sleeping', pointsEach: 1 }
+            ],
             warnings: ['Check the fountain']
           }
         };
@@ -121,19 +126,31 @@ const KEYS = [
     assert.strictEqual(r.body.error, 'unavailable');
   });
 
-  t('happy path sanitizes Gemini JSON and returns ok', async () => {
+  t('happy path scores the vision grid deterministically and ignores LLM arithmetic', async () => {
     const h = make();
     const r = await h.handle(post({ image: 'data:image/jpeg;base64,abc123', mimeType: 'image/jpeg', castleName: 'Castle 1' }));
     assert.strictEqual(r.status, 200);
     assert.strictEqual(r.body.ok, true);
-    assert.strictEqual(r.body.confidence, 'high');
-    assert.strictEqual(r.body.categories.food, 4);
-    assert.strictEqual(r.body.categories.throneRoom, 0);
+    assert.strictEqual(r.body.categories.food, 2);
+    assert.strictEqual(r.body.categories.throneRoom, 4);
+    assert.strictEqual(r.body.categories.sleeping, 1);
     assert.ok(!('alcove' in r.body.categories));
-    assert.strictEqual(r.body.rooms[0].category, 'food');
+    assert.ok(r.body.rooms.some((room) => room.name === 'Wine Room' && room.points === 2));
+    assert.ok(r.body.grid && Array.isArray(r.body.grid.tiles));
     assert.strictEqual(h.calls[1][0], 'scanImage');
     assert.strictEqual(h.calls[1][1].castleName, 'Castle 1');
     assert.strictEqual(r.headers['Access-Control-Allow-Origin'], 'https://tallyit.fun');
+  });
+
+  t('sanitizeScan still accepts a legacy category payload', () => {
+    const scan = sanitizeScan({
+      confidence: 'high',
+      categories: { food: 7, living: 8, throneRoom: 4 },
+      rooms: [{ name: 'Wine Room', category: 'food', points: 4, note: 'sleeping rooms above and below' }],
+      warnings: []
+    });
+    assert.strictEqual(scan.categories.food, 4);
+    assert.strictEqual(scan.rooms[0].name, 'Wine Room');
   });
 
   t('16th scan in a UTC day -> 429, Gemini is not called again', async () => {
@@ -168,6 +185,9 @@ const KEYS = [
     assert.ok(/status === 429/.test(src) && /status === 503/.test(src));
     assert.ok(/Scan Castle is busy/.test(src));
     assert.ok(/responseMimeType/.test(src));
+    assert.ok(/Do NOT calculate points/.test(src));
+    assert.ok(/"tiles"/.test(src));
+    assert.ok(!/categories values are the POINT totals/.test(src));
     assert.ok(!/gemini-2\.5-flash/.test(src));
     assert.ok(!/eyJ[A-Za-z0-9_-]{10,}/.test(src), 'no hard-coded JWT-looking keys');
     const cfg = fs.readFileSync(path.join(__dirname, '../supabase/config.toml'), 'utf8');

@@ -78,7 +78,7 @@ t('per-game extras registry exposes Scan Castle only for Between Two Castles', (
   assert.strictEqual(btc[0].id, 'scan-castle');
   assert.match(btc[0].label, /Scan Castle/);
   assert.match(String(btc[0].hint || ''), /Photo/);
-  const none = ['flip7', 'wingspan', 'catan', 'terraformingmars', 'aeonsend', 'other', ''];
+  const none = ['flip7', 'wingspan', 'terraformingmars', 'aeonsend', 'other', ''];
   none.forEach((id) => {
     const tools = X.getGameExtras(id);
     assert.ok(Array.isArray(tools), id);
@@ -95,7 +95,7 @@ const ALL_GAMES = [
 ];
 
 const EXPECTED = {
-  catan: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
+  catan: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: ['catan-board'] },
   backgammon: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
   yahtzee: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
   liarsdice: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },

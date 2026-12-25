@@ -3,7 +3,7 @@
 //
 // POST  Authorization: Bearer <user access token>
 //   body { image, mimeType?, castleName? }
-//   200 {ok:true, confidence, categories, rooms, warnings, total}
+//   200 {ok:true, confidence, categories, rooms, warnings, total, counts, grid}
 //   400 {ok:false, error:'bad_request'}
 //   401 {ok:false, error:'not_signed_in'}
 //   405 {ok:false, error:'method_not_allowed'}
@@ -11,6 +11,8 @@
 //   500 {ok:false, error:'misconfigured'}
 //   502 {ok:false, error:'scan_failed'}
 //   503 {ok:false, error:'unavailable'}
+
+import { scoreCastle, sanitizeGrid } from './scorer.mjs';
 
 export const DAILY_LIMIT = 15;
 export const MAX_ROW = 99;
@@ -65,6 +67,34 @@ export function sanitizeScan(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const conf = String(src.confidence || '').toLowerCase();
   const confidence = conf === 'high' || conf === 'medium' || conf === 'low' ? conf : 'low';
+  const warnings = [];
+  (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
+    if (typeof w !== 'string') return;
+    const text = w.trim();
+    if (text) warnings.push(text);
+  });
+  const hasGrid = Array.isArray(src.tiles) || (src.grid && (Array.isArray(src.grid) || Array.isArray(src.grid.tiles)));
+  if (hasGrid) {
+    const scored = scoreCastle({
+      tiles: Array.isArray(src.tiles) ? src.tiles : (src.grid && src.grid.tiles) || src.grid,
+      attendants: src.attendants || (src.grid && src.grid.attendants),
+      bonusCard: src.bonusCard || (src.grid && src.grid.bonusCard),
+      adjacentCastles: src.adjacentCastles || (src.grid && src.grid.adjacentCastles),
+      includeSecrets: src.includeSecrets,
+      confidence: confidence
+    });
+    scored.warnings.forEach((w) => { if (warnings.indexOf(w) < 0) warnings.push(w); });
+    const guarded = scored.total === 0 && scored.rooms.length === 0 ? 'low' : (scored.confidence || confidence);
+    return {
+      confidence: guarded,
+      categories: scored.categories,
+      rooms: scored.rooms,
+      warnings: warnings,
+      total: scored.total,
+      counts: scored.counts,
+      grid: scored.grid
+    };
+  }
   const catsIn = src.categories && typeof src.categories === 'object' ? src.categories : {};
   const categories = {};
   ALL_KEYS.forEach((k) => { categories[k] = scanInt(catsIn[k]); });
@@ -80,12 +110,6 @@ export function sanitizeScan(raw) {
       note: String(room.note == null ? '' : room.note).trim()
     });
   });
-  const warnings = [];
-  (Array.isArray(src.warnings) ? src.warnings : []).forEach((w) => {
-    if (typeof w !== 'string') return;
-    const text = w.trim();
-    if (text) warnings.push(text);
-  });
   if (rooms.length > 0) {
     const roomSums = {};
     ALL_KEYS.forEach((k) => { roomSums[k] = 0; });
@@ -98,7 +122,7 @@ export function sanitizeScan(raw) {
   }
   const total = ALL_KEYS.reduce((s, k) => s + categories[k], 0);
   const guarded = total === 0 && rooms.length === 0 ? 'low' : confidence;
-  return { confidence: guarded, categories, rooms, warnings, total };
+  return { confidence: guarded, categories, rooms, warnings, total, counts: null, grid: sanitizeGrid(src) };
 }
 
 export function parseGeminiJson(text) {

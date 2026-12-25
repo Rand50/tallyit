@@ -667,3 +667,90 @@
 .v61-game-options-mode { color: var(--v21-muted); font-weight: 600; }
 .v61-game-options-body { padding: 4px 14px 14px; }
 .v61-game-options-body #version-select { width: 100%; }
+
+.v21-log-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.v21-log-scores[hidden] { display: none !important; }
+.v21-log-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+  font-size: 14px;
+}
+.v21-log-score-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v21-log-score-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.v21-log-zero-warn {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 168, 83, 0.12);
+  color: var(--v21-text);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.v21-log-zero-warn[hidden] { display: none !important; }
+
+.ftu-paused-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 270;
+  background: rgba(6, 7, 10, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.ftu-paused-modal[hidden],
+.ftu-paused-modal.hidden { display: none !important; }
+.ftu-paused-sheet {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface);
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  box-sizing: border-box;
+}
+.ftu-paused-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--v21-text);
+}
+.ftu-paused-actions { display: flex; flex-direction: column; gap: 8px; }
+.ftu-paused-btn,
+.ftu-paused-cancel {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font: 600 15px/1.2 var(--v21-font);
+  cursor: pointer;
+}
+.ftu-paused-btn {
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+}
+.ftu-paused-btn.is-primary {
+  background: var(--v21-brass, #d4a853);
+  color: #1a1408;
+  border-color: transparent;
+}
+.ftu-paused-cancel {
+  border: 0;
+  background: transparent;
+  color: var(--v21-muted);
+}

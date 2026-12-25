@@ -1258,6 +1258,67 @@
   --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
+#setup-screen.setup-theme-betweentwocastles,
+#setup-screen.setup-theme-betweentwocastles .card,
+#setup-screen.setup-theme-betweentwocastles .v23-setup-card,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section,
+#setup-screen.setup-theme-betweentwocastles #v21-setup-step {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles {
+  overflow-x: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating,
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section .flex {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row {
+  overflow: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .seat-identity {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#setup-screen.setup-theme-betweentwocastles #new-player-name {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+#setup-screen[class*="setup-theme-"] .setup-player-hint {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .setup-empty-name-hint {
+  color: #7a1a12;
+}
+#setup-screen.setup-theme-nertz .setup-empty-name-hint,
+#setup-screen.setup-theme-other .setup-empty-name-hint,
+#setup-screen.setup-theme-spoons .setup-empty-name-hint,
+#setup-screen.setup-theme-backgammon .setup-empty-name-hint,
+#setup-screen.setup-theme-terraformingmars .setup-empty-name-hint,
+#setup-screen.setup-theme-aeonsend .setup-empty-name-hint {
+  color: #ffb4a8;
+}
+@media (max-width: 699px) {
+  #setup-screen.setup-theme-betweentwocastles {
+    padding-bottom: calc(148px + var(--tt-sab, 0px));
+  }
+  #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
+    margin-bottom: 28px;
+    scroll-margin-bottom: 140px;
+  }
+}
 
 /* 19. YAHTZEE — Bright Pop Family Tabletop */
 #setup-screen.setup-theme-yahtzee {

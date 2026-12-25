@@ -53,6 +53,19 @@
   color: var(--muted);
   margin: 0 0 0.45rem;
 }
+.setup-player-hint {
+  margin: -0.15rem 0 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #d5d8e0;
+}
+.setup-empty-name-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #ffb4a8;
+}
+.setup-empty-name-hint[hidden] { display: none !important; }
 .soc-setup-link {
   background: none;
   border: none;
