@@ -147,6 +147,20 @@ t('team games keep display names only', () => {
   });
 });
 
+t('host sheet source wraps live controls and exposes a retry error state', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'live_table.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'live_table.css'), 'utf8');
+  assert.match(src, /id="lt-host-live"/);
+  assert.match(src, /id="lt-host-error"/);
+  assert.match(src, /id="lt-host-loading"/);
+  assert.match(src, /data-lt="retry"/);
+  assert.match(src, /Try Again/);
+  assert.match(src, /setHostMode\('loading'\)/);
+  assert.match(src, /setHostMode\('error'\)/);
+  assert.match(css, /\.lt-host-live\[hidden\]/);
+  assert.match(css, /\.lt-host-error\[hidden\]/);
+});
+
 t('historyRecordFromSnapshot writes a local History row without PII', () => {
   const snap = LT.buildSnapshot(rec('catan'), RT.describeRecord);
   const row = LT.historyRecordFromSnapshot(snap, 'K7MP2Q');

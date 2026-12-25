@@ -248,9 +248,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v100-bottom-padding-fix-2026-12-25', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v100-bottom-padding-fix-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v100-bottom-padding-fix-2026-12-25'/m);
+t('BUILD and CACHE_NAME are v102-bottom-padding-fix-2026-12-25', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v102-bottom-padding-fix-2026-12-25'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v102-bottom-padding-fix-2026-12-25'/m);
 });
 
 if (fail) {
