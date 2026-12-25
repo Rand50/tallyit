@@ -346,6 +346,59 @@ async function runEngine(engine) {
   await sleep(80);
   await page.evaluate(() => window.TallyItV26History && TallyItV26History.close());
 
+  const THEME_GAMES = [
+    'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
+    'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
+    'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+  ];
+  await page.evaluate(() => window.TallyItV26History && TallyItV26History.open('hs-v99-1'));
+  await sleep(350);
+  await page.evaluate(() => { const del = document.querySelector('#v26-hist-sheet [data-act="delete"]'); if (del) del.click(); });
+  await sleep(80);
+  const contrastFails = [];
+  const THEME_CLASS = {
+    flip7: 'theme-flip7', '7wonders': 'theme-seven-wonders', carcassonne: 'theme-carcassonne', catan: 'theme-catan',
+    ohhell: 'theme-ohhell', hearts: 'theme-hearts', nertz: 'theme-nertz', rummikub: 'theme-rummikub', qwirkle: 'theme-qwirkle',
+    spoons: 'theme-spoons', backgammon: 'theme-backgammon', tickettoride: 'theme-tickettoride', terraformingmars: 'theme-terraformingmars',
+    euchre: 'theme-euchre', wingspan: 'theme-wingspan', harmonies: 'theme-harmonies', cascadia: 'theme-cascadia', azul: 'theme-azul',
+    yahtzee: 'theme-yahtzee', liarsdice: 'theme-liars-dice', betweentwocastles: 'theme-betweentwocastles',
+    betweentwocities: 'theme-betweentwocities', wyrmspan: 'theme-wyrmspan', viticulture: 'theme-viticulture', libertalia: 'theme-libertalia'
+  };
+  for (const type of THEME_GAMES) {
+    const row = await page.evaluate(({ gameType, themeClass }) => {
+      const lin = (c) => { c = c / 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+      const lum = ([r, g, b]) => 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      const parse = (s) => {
+        const m = String(s).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?\)/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3]), m[4] == null ? 1 : Number(m[4])] : null;
+      };
+      const bgOf = (el) => {
+        for (let n = el; n; n = n.parentElement) {
+          const c = parse(getComputedStyle(n).backgroundColor);
+          if (c && c[3] > 0.9) return c;
+        }
+        return [12, 13, 16, 1];
+      };
+      const ratio = (a, b) => {
+        const L1 = lum(a), L2 = lum(b);
+        const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      [...document.body.classList].filter((c) => c.indexOf('theme-') === 0).forEach((c) => document.body.classList.remove(c));
+      if (themeClass) document.body.classList.add(themeClass);
+      const msg = document.querySelector('#v26-hist-sheet .v26-hist-del-msg');
+      if (!msg) return { type: gameType, missing: true, ratio: 0 };
+      const fg = parse(getComputedStyle(msg).color);
+      const bg = bgOf(msg);
+      const r = fg && bg ? ratio(fg, bg) : 0;
+      return { type: gameType, missing: false, ratio: Math.round(r * 100) / 100, fg: fg && fg.slice(0, 3), bg: bg && bg.slice(0, 3) };
+    }, { gameType: type, themeClass: THEME_CLASS[type] || '' });
+    if (row.missing || row.ratio < 4.5) contrastFails.push(row);
+  }
+  check(tag + ' History Delete prompt contrast is >= 4.5:1 on all 27 game themes', contrastFails.length === 0, contrastFails);
+  await page.evaluate(() => { const c = document.querySelector('#v26-hist-sheet [data-act="delete-cancel"]'); if (c) c.click(); window.TallyItV26History && TallyItV26History.close(); });
+  await sleep(80);
+
   // Rule 24: In Progress full-row tap
   await startAndPark(page, 'flip7');
   await startAndPark(page, 'catan');
