@@ -37,6 +37,28 @@
   }
   function isOpen() { const m = byId('v21-end-game-modal'); return !!(m && !m.hidden); }
 
+  function paintLogScores(g) {
+    const box = byId('v21-log-scores'), warn = byId('v21-log-zero-warn');
+    const F = global.TallyItFtu;
+    const rows = F && typeof F.playerScoreRows === 'function' ? F.playerScoreRows(g) : ((g && g.players) || []).map((p) => ({ name: (p && p.name) || 'Player', score: Number(p && p.score) || 0 }));
+    if (box) {
+      box.textContent = '';
+      rows.forEach((row) => {
+        const el = document.createElement('div');
+        el.className = 'v21-log-score-row';
+        const name = document.createElement('span'); name.className = 'v21-log-score-name'; name.textContent = row.name;
+        const score = document.createElement('strong'); score.className = 'v21-log-score-val'; score.textContent = String(row.score);
+        el.appendChild(name); el.appendChild(score);
+        box.appendChild(el);
+      });
+      setHidden(box, !rows.length);
+    }
+    if (warn) {
+      const zero = F && typeof F.allPlayerScoresZero === 'function' ? F.allPlayerScoresZero(rows) : (rows.length > 0 && rows.every((r) => Number(r.score) === 0));
+      if (F && F.ZERO_SCORE_WARN) warn.textContent = F.ZERO_SCORE_WARN;
+      setHidden(warn, !zero);
+    }
+  }
   function openEndGameModal() {
     const s = state(), g = s && s.currentGame;
     const m = byId('v21-end-game-modal');
@@ -44,6 +66,7 @@
     const t = byId('v21-end-game-title'), sub = byId('v21-end-game-sub');
     if (t) t.textContent = 'Finish or Leave ' + gameName(g) + '?';
     if (sub) sub.textContent = summary(g);
+    paintLogScores(g);
     resetDiscard();
     lastFocus = document.activeElement;
     setHidden(m, false);

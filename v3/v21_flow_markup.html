@@ -82,6 +82,9 @@
       </button>
     </header>
 
+    <div id="v21-log-scores" class="v21-log-scores" hidden></div>
+    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to log this game?</p>
+
     <div class="v21-sheet-actions">
       <button type="button" id="btn-v21-end-save" class="v21-sheet-btn is-primary" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.logGame() : (window.v21ConfirmSaveAndFinish && v21ConfirmSaveAndFinish())">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

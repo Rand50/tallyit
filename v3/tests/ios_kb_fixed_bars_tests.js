@@ -47,10 +47,10 @@ function makeDoc() {
   return doc;
 }
 
-t('cache version is v91-btc-polish-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v91-btc-polish-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v91-btc-polish-2026-12-24'/m);
-  assert.match(read('game_tracker.html'), /content="v91-btc-polish-2026-12-24"/);
+t('cache version is v94-ftu-simplicity-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-ftu-simplicity-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v94-ftu-simplicity-2026-12-24'/m);
+  assert.match(read('game_tracker.html'), /content="v94-ftu-simplicity-2026-12-24"/);
 });
 
 t('keyboard module treats text, search, and number fields as keyboard fields', () => {

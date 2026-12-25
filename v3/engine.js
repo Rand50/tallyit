@@ -741,7 +741,9 @@
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
     if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
     const ctaH = Math.ceil(cta.getBoundingClientRect().height);
-    spacer.style.height = (ctaH > 76 ? ctaH + 16 : 76) + 'px';
+    let h = ctaH > 76 ? ctaH + 16 : 76;
+    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 132);
+    spacer.style.height = h + 'px';
   }
   function v21BackToGames() {
     v21ClearSetupAlerts(null);
@@ -777,11 +779,60 @@
     v21ApplyStep();
   }
   // v21: tapping a tile selects it AND jumps straight to Guided Setup
-  function selectGame(id) {
+  let ftuPausedPrompt = null;
+  function ftuApi() { return global.TallyItFtu || null; }
+  function ftuSetHidden(el, hide) { if (!el) return; el.hidden = !!hide; el.classList.toggle('hidden', !!hide); }
+  function closePausedGamePrompt() {
+    ftuPausedPrompt = null;
+    ftuSetHidden(byId('ftu-paused-game-modal'), true);
+  }
+  function openPausedGamePrompt(gameId, session) {
+    const modal = byId('ftu-paused-game-modal');
+    const F = ftuApi();
+    if (!modal || !F || !session) return false;
+    const copy = F.pausedGamePromptCopy(gameById(gameId).name);
+    const title = byId('ftu-paused-game-title');
+    if (title) title.textContent = copy.title;
+    ftuPausedPrompt = { gameId: gameId, sessionId: session.id };
+    ftuSetHidden(modal, false);
+    const resume = byId('btn-ftu-resume-game');
+    if (resume && resume.focus) { try { resume.focus({ preventScroll: true }); } catch (_) {} }
+    return true;
+  }
+  function resumePausedPromptGame() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.sessionId) resumeGame(pending.sessionId);
+  }
+  function startNewFromPausedPrompt() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.gameId) selectGameNow(pending.gameId);
+  }
+  function bindPausedGamePrompt() {
+    const modal = byId('ftu-paused-game-modal');
+    if (!modal || modal.dataset.ftuBound) return;
+    modal.dataset.ftuBound = '1';
+    const resume = byId('btn-ftu-resume-game');
+    const startNew = byId('btn-ftu-start-new');
+    const cancel = byId('btn-ftu-paused-cancel');
+    if (resume) resume.addEventListener('click', resumePausedPromptGame);
+    if (startNew) startNew.addEventListener('click', startNewFromPausedPrompt);
+    if (cancel) cancel.addEventListener('click', closePausedGamePrompt);
+  }
+  function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
+  }
+  function selectGame(id) {
+    if (gameById(id).id !== id) return;
+    bindPausedGamePrompt();
+    const F = ftuApi();
+    const open = F ? F.findOpenSessionForGame(listOpenGames(), id) : null;
+    if (open && openPausedGamePrompt(id, open)) return;
+    selectGameNow(id);
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
@@ -790,11 +841,23 @@
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
+  function setEmptyNameHint(show) {
+    const hint = byId('setup-empty-name-hint');
+    if (!hint) return;
+    hint.hidden = !show;
+    hint.classList.toggle('hidden', !show);
+  }
   function addPlayer() {
     const input = byId('new-player-name');
-    const name = (input.value || '').trim();
+    const name = (input && input.value || '').trim();
+    if (!name) {
+      setEmptyNameHint(true);
+      if (input && input.focus) { try { input.focus(); } catch (_) {} }
+      return;
+    }
+    setEmptyNameHint(false);
     input.value = '';
-    if (!name || players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
     players.push(name); renderSetupPlayers(); saveData();
   }
   function removePlayer(i) {
@@ -5598,7 +5661,11 @@
   // Enter key on the add-player input + auto-refresh friends/groups when returning to the app
   document.addEventListener('DOMContentLoaded', () => {
     const input = byId('new-player-name');
-    if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+    if (input) {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+      input.addEventListener('input', () => { if ((input.value || '').trim()) setEmptyNameHint(false); });
+    }
+    bindPausedGamePrompt();
   });
   const maybeRefreshOnResume = () => {
     if (!currentUser || document.hidden) return;
@@ -5772,6 +5839,7 @@
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
+    ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
@@ -5793,6 +5861,7 @@
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
+  global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
     global.TallyAuthGuard.bind(function (view) { showView(view); });

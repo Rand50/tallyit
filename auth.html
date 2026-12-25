@@ -195,6 +195,14 @@
     box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.18);
   }
 
+  .auth-helper {
+    margin: 0.7rem 0 0;
+    text-align: center;
+    font-size: 0.84rem;
+    line-height: 1.4;
+    color: var(--auth-ink-muted);
+  }
+
   #login-msg {
     min-height: 1.25rem;
     margin: 0.85rem 0 0;
@@ -247,6 +255,7 @@
         Email me a sign-in link
       </button>
     </form>
+    <p class="auth-helper" id="auth-signin-helper">We'll email you a link — no password needed.</p>
 
     <p id="login-msg" role="status" aria-live="polite"></p>
   </div>

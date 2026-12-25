@@ -24,6 +24,9 @@
   const GAME_EXTRAS = {
     betweentwocastles: [
       { id: 'scan-castle', label: 'Scan Castle', hint: 'Photo → scores' }
+    ],
+    catan: [
+      { id: 'catan-board', label: 'Board', hint: 'Generate the island' }
     ]
   };
 
@@ -488,9 +491,15 @@
       const id = t.getAttribute('data-tool');
       if (id === 'scan-castle') {
         close();
-        const scan = byId('btc-scan-btn');
-        if (scan) scan.click();
-        else if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        else {
+          const scan = byId('btc-scan-btn');
+          if (scan) scan.click();
+        }
+      }
+      if (id === 'catan-board') {
+        close();
+        if (global.TallyItV27CatanBoard && typeof TallyItV27CatanBoard.open === 'function') TallyItV27CatanBoard.open('tracker');
       }
     }
   }

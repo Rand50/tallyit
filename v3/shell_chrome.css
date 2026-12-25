@@ -13,6 +13,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .auth-btn-primary:hover:not(:disabled) { filter: none; background: #fff; }
 #login-view .auth-input { background: var(--bg); border-color: var(--border-strong); }
 #login-view .auth-input:focus { border-color: var(--accent-brass); box-shadow: 0 0 0 3px rgba(212,168,83,0.18); }
+#login-view .auth-helper { margin: 0.7rem 0 0; text-align: center; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 /* Quick-pick pills: balanced 3×2 grid so every game is visible on a 390px phone (no clipped / orphaned pill) */
 .home-quick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; overflow: visible; }
 .home-quick-chip { padding: 0.5rem 0.4rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

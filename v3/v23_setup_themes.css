@@ -1295,6 +1295,15 @@
   min-width: 0;
   flex: 1 1 auto;
 }
+@media (max-width: 699px) {
+  #setup-screen.setup-theme-betweentwocastles {
+    padding-bottom: calc(148px + var(--tt-sab, 0px));
+  }
+  #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
+    margin-bottom: 28px;
+    scroll-margin-bottom: 140px;
+  }
+}
 
 /* 19. YAHTZEE — Bright Pop Family Tabletop */
 #setup-screen.setup-theme-yahtzee {

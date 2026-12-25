@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v91-btc-polish-2026-12-24">
+<meta name="score-tracker-build" content="v94-ftu-simplicity-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -773,6 +773,7 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 .auth-btn-primary:hover:not(:disabled) { filter: none; background: #fff; }
 #login-view .auth-input { background: var(--bg); border-color: var(--border-strong); }
 #login-view .auth-input:focus { border-color: var(--accent-brass); box-shadow: 0 0 0 3px rgba(212,168,83,0.18); }
+#login-view .auth-helper { margin: 0.7rem 0 0; text-align: center; font-size: 0.84rem; line-height: 1.4; color: var(--muted); }
 /* Quick-pick pills: balanced 3×2 grid so every game is visible on a 390px phone (no clipped / orphaned pill) */
 .home-quick-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.45rem; overflow: visible; }
 .home-quick-chip { padding: 0.5rem 0.4rem; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -837,6 +838,19 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   color: var(--muted);
   margin: 0 0 0.45rem;
 }
+.setup-player-hint {
+  margin: -0.15rem 0 0.45rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+.setup-empty-name-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--accent-brass, var(--accent));
+}
+.setup-empty-name-hint[hidden] { display: none !important; }
 .soc-setup-link {
   background: none;
   border: none;
@@ -2255,6 +2269,9 @@ body.theme-catan::before {
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8,4,1,.55) 100%), linear-gradient(180deg, transparent 0, transparent 88%, rgba(0,0,0,.35)); 
 }
 body.theme-catan #view-active { padding: 0 9px 8px; }
+body.theme-catan #dice-open-btn,
+body.theme-catan #v27-cb-board-btn,
+body.theme-catan #catan-dice-slot { display: none !important; }
 body.theme-catan #catan-board { position: relative; z-index: 1; max-width: 460px; margin: 0 auto; padding: calc(12px + var(--tt-sat-c)) 0 28px; font-family: var(--cg-body); -webkit-user-select: none; user-select: none; }
 
 
@@ -15115,12 +15132,12 @@ body.theme-betweentwocastles .btc-rows {
 }
 body.theme-betweentwocastles .btc-row {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 24px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 8px;
   width: 100%;
-  min-height: 32px;
-  height: 32px;
+  min-height: 44px;
+  height: auto;
   padding: 0 4px;
   border: 0;
   border-bottom: 1px solid rgba(44, 36, 24, 0.08);
@@ -15140,6 +15157,14 @@ body.theme-betweentwocastles .btc-ico {
 }
 body.theme-betweentwocastles .btc-ico svg { width: 13px; height: 13px; }
 body.theme-betweentwocastles .btc-lab { font-size: 15px; font-weight: 600; }
+body.theme-betweentwocastles .btc-tap-cue {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  color: var(--btc-muted);
+  opacity: 0.8;
+}
 body.theme-betweentwocastles .btc-val,
 body.theme-betweentwocastles .btc-row input.btc-val,
 body.theme-betweentwocastles.theme-betweentwocastles #btc-rows input.btc-val {
@@ -15485,9 +15510,8 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-card-head { margin-bottom: 0; }
   body.theme-betweentwocastles .btc-castle-title { font-size: 18px; }
   body.theme-betweentwocastles .btc-castle-score { font-size: 22px; }
-  body.theme-betweentwocastles .btc-scan-btn { min-height: 44px; padding: 0 10px; }
   body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
-  body.theme-betweentwocastles .btc-row { min-height: 30px; height: 30px; }
+  body.theme-betweentwocastles .btc-row { min-height: 44px; height: auto; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
   body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
 }
@@ -19567,6 +19591,93 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
 .v61-game-options-body { padding: 4px 14px 14px; }
 .v61-game-options-body #version-select { width: 100%; }
 
+.v21-log-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 12px;
+}
+.v21-log-scores[hidden] { display: none !important; }
+.v21-log-score-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+  font-size: 14px;
+}
+.v21-log-score-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v21-log-score-val { font-weight: 700; font-variant-numeric: tabular-nums; }
+.v21-log-zero-warn {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  background: rgba(212, 168, 83, 0.12);
+  color: var(--v21-text);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.v21-log-zero-warn[hidden] { display: none !important; }
+
+.ftu-paused-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 270;
+  background: rgba(6, 7, 10, 0.8);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12px;
+  box-sizing: border-box;
+}
+.ftu-paused-modal[hidden],
+.ftu-paused-modal.hidden { display: none !important; }
+.ftu-paused-sheet {
+  width: 100%;
+  max-width: 440px;
+  border-radius: 20px;
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface);
+  padding: 18px 16px calc(16px + var(--tt-sab));
+  box-sizing: border-box;
+}
+.ftu-paused-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--v21-text);
+}
+.ftu-paused-actions { display: flex; flex-direction: column; gap: 8px; }
+.ftu-paused-btn,
+.ftu-paused-cancel {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 12px;
+  font: 600 15px/1.2 var(--v21-font);
+  cursor: pointer;
+}
+.ftu-paused-btn {
+  border: 1px solid var(--v21-border-hi);
+  background: var(--v21-surface-2);
+  color: var(--v21-text);
+}
+.ftu-paused-btn.is-primary {
+  background: var(--v21-brass, #d4a853);
+  color: #1a1408;
+  border-color: transparent;
+}
+.ftu-paused-cancel {
+  border: 0;
+  background: transparent;
+  color: var(--v21-muted);
+}
+
 #view-new #v21-choose-header { margin: 0 0 12px; }
 #view-new #v21-setup-header { margin: 0 0 4px; }
 #view-new[data-v21-step="setup"] #version-select { margin-bottom: 2px; }
@@ -21641,6 +21752,15 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocastles #new-player-name {
   min-width: 0;
   flex: 1 1 auto;
+}
+@media (max-width: 699px) {
+  #setup-screen.setup-theme-betweentwocastles {
+    padding-bottom: calc(148px + var(--tt-sab, 0px));
+  }
+  #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
+    margin-bottom: 28px;
+    scroll-margin-bottom: 140px;
+  }
 }
 
 
@@ -26131,7 +26251,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 </style>
 </head>
 <body>
-<!-- Build: v91-btc-polish-2026-12-24 -->
+<!-- Build: v94-ftu-simplicity-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26156,6 +26276,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       <input id="email" class="auth-input" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
       <button id="btn-email-signin" type="submit" class="auth-btn auth-btn-primary">Email me a sign-in link</button>
     </form>
+    <p class="auth-helper" id="auth-signin-helper">We'll email you a link — no password needed.</p>
     <p id="login-msg" role="status" aria-live="polite"></p>
     <p class="auth-legal"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></p>
   </div>
@@ -26255,7 +26376,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v91-btc-polish-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v94-ftu-simplicity-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -26447,13 +26568,15 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
           </div>
         </div>
 
-        <!-- Casual guest name input -->
+        <!-- Add a player by name -->
         <div class="soc-setup-block">
-          <div class="soc-setup-label"><span>Add Casual Guest</span></div>
+          <div class="soc-setup-label"><span>Add a player</span></div>
+          <p class="setup-player-hint" id="setup-player-hint">Type each player's name and tap +</p>
           <div class="flex" style="flex-wrap:nowrap">
-            <input type="text" id="new-player-name" placeholder="Type guest name..." autocomplete="off" style="flex:1">
-            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add guest player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
+            <input type="text" id="new-player-name" placeholder="Type each player's name and tap +" autocomplete="off" style="flex:1">
+            <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
+          <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
         </div>
         <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 
@@ -28425,10 +28548,6 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <p class="btc-builders" id="btc-builders"></p>
           </div>
           <div class="btc-head-actions">
-            <button type="button" class="btc-scan-btn" id="btc-scan-btn">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8.5h3l1.4-2.2h6.2L16.5 8.5h3A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18v-8a1.5 1.5 0 0 1 1.5-1.5z"/><circle cx="12" cy="13.6" r="3.1"/></svg>
-              Scan Castle
-            </button>
             <strong class="btc-castle-score" id="btc-castle-score">0</strong>
           </div>
         </div>
@@ -29234,6 +29353,9 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       </button>
     </header>
 
+    <div id="v21-log-scores" class="v21-log-scores" hidden></div>
+    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to log this game?</p>
+
     <div class="v21-sheet-actions">
       <button type="button" id="btn-v21-end-save" class="v21-sheet-btn is-primary" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.logGame() : (window.v21ConfirmSaveAndFinish && v21ConfirmSaveAndFinish())">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -29247,6 +29369,17 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       </button>
 
       <button type="button" id="btn-v21-end-cancel" class="v21-sheet-cancel" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.keepPlaying() : (window.closeEndGameModal && closeEndGameModal())">Keep playing</button>
+    </div>
+  </div>
+</div>
+
+<div id="ftu-paused-game-modal" class="ftu-paused-modal hidden" hidden role="dialog" aria-modal="true" aria-labelledby="ftu-paused-game-title" onclick="if(event.target===this && window.TallyItFtuUi) TallyItFtuUi.cancelPausedPrompt()">
+  <div class="ftu-paused-sheet">
+    <h3 id="ftu-paused-game-title" class="ftu-paused-title">You already have a game in progress</h3>
+    <div class="ftu-paused-actions">
+      <button type="button" id="btn-ftu-resume-game" class="ftu-paused-btn is-primary">Resume game</button>
+      <button type="button" id="btn-ftu-start-new" class="ftu-paused-btn">Start new game</button>
+      <button type="button" id="btn-ftu-paused-cancel" class="ftu-paused-cancel">Cancel</button>
     </div>
   </div>
 </div>
@@ -46915,20 +47048,23 @@ window.SocialUI = (function () {
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
       var el = doc.createElement('div');
-      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
       el.dataset.key = row.key;
       el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
+      var cue = doc.createElement('span'); cue.className = 'btc-tap-cue'; cue.textContent = 'tap'; cue.setAttribute('aria-hidden', 'true');
       var input = doc.createElement('input');
       input.type = 'text';
       input.inputMode = 'numeric';
       input.setAttribute('pattern', '[0-9]*');
       input.className = 'btc-val';
       input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('placeholder', 'tap');
       input.setAttribute('aria-label', row.label + ' score');
       input.setAttribute('autocomplete', 'off');
       input.setAttribute('enterkeyhint', 'done');
       el.appendChild(lab);
+      el.appendChild(cue);
       el.appendChild(input);
       host.appendChild(el);
     });
@@ -47118,8 +47254,9 @@ window.SocialUI = (function () {
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'btc-scan-tile';
-      btn.textContent = (tile.name || tile.category) + ' · ' + tile.category;
-      btn.setAttribute('aria-label', 'Adjust ' + (tile.name || tile.category));
+      var chip = (global.TallyItFtu && TallyItFtu.scanTileChipText) ? TallyItFtu.scanTileChipText(tile) : (tile.name || tile.category);
+      btn.textContent = chip;
+      btn.setAttribute('aria-label', 'Adjust ' + chip);
       btn.addEventListener('click', function () { cycleTile(tile.row, tile.col); });
       host.appendChild(btn);
     });
@@ -47328,6 +47465,7 @@ window.SocialUI = (function () {
     bindOnce.done = true;
     bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    // Scan Castle lives in Extras; startScan stays available for that menu.
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
       var picked = file.files && file.files[0];
@@ -52915,6 +53053,134 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   root.TallyItV62 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* First-time user simplicity helpers (window.TallyItFtu).
+   Pure functions for paused-game resume, Log sheet scores, and Scan Castle labels. */
+(function (global) {
+  'use strict';
+
+  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to log this game?';
+  const SIGNIN_HELPER = "We'll email you a link — no password needed.";
+  const EMPTY_NAME_HINT = 'Type a name first';
+  const ADD_PLAYER_LABEL = 'Add a player';
+  const ADD_PLAYER_HINT = "Type each player's name and tap +";
+
+  const ROOM_LABELS = {
+    food: 'Food',
+    living: 'Living',
+    utility: 'Utility',
+    outdoor: 'Outdoor',
+    activity: 'Activity',
+    corridor: 'Corridor',
+    downstairs: 'Downstairs',
+    sleeping: 'Sleeping',
+    ballrooms: 'Ballrooms',
+    towers: 'Towers',
+    fountains: 'Fountains',
+    grandFoyers: 'Grand Foyers',
+    bonusCards: 'Bonus Cards',
+    royalAttendants: 'Royal Attendants',
+    throneRoom: 'Throne Room',
+    secret: 'Secret'
+  };
+
+  const NESTED_KEYS = ['btc', 'b2c', 'yz', 'ws', 'hm', 'ca', 'az', 'wy', 'vt', 'lb', 'tm', 'ttr', 'bg', 'eu'];
+
+  function cleanStr(v) { return String(v == null ? '' : v).trim(); }
+
+  function sessionGameKey(session) {
+    if (!session || typeof session !== 'object') return '';
+    const snap = session.snapshot && typeof session.snapshot === 'object' ? session.snapshot : null;
+    return cleanStr(session.gameKey || session.type || (snap && (snap.type || snap.gameKey || snap.game_type)));
+  }
+
+  function sessionStamp(session) {
+    const raw = session && (session.updatedAt || session.startedAt || (session.snapshot && session.snapshot.startTime));
+    const n = Date.parse(raw || 0);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function findOpenSessionForGame(sessions, gameType) {
+    const want = cleanStr(gameType);
+    if (!want || !Array.isArray(sessions) || !sessions.length) return null;
+    let best = null;
+    sessions.forEach((session) => {
+      if (sessionGameKey(session) !== want) return;
+      if (!best || sessionStamp(session) >= sessionStamp(best)) best = session;
+    });
+    return best;
+  }
+
+  function pausedGamePromptCopy(gameName) {
+    const name = cleanStr(gameName) || 'game';
+    return {
+      title: 'You already have a ' + name + ' game in progress',
+      resume: 'Resume game',
+      startNew: 'Start new game',
+      cancel: 'Cancel'
+    };
+  }
+
+  function nameOf(p) {
+    if (typeof p === 'string') return p;
+    return cleanStr(p && (p.name || p.display_name)) || 'Player';
+  }
+
+  function scoreOf(p) {
+    if (!p || typeof p !== 'object') return 0;
+    const n = Number(p.score);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function nestedPlayers(game) {
+    if (!game || typeof game !== 'object') return null;
+    for (let i = 0; i < NESTED_KEYS.length; i++) {
+      const nest = game[NESTED_KEYS[i]];
+      if (nest && Array.isArray(nest.players) && nest.players.length) return nest.players;
+    }
+    return null;
+  }
+
+  function playerScoreRows(game) {
+    if (!game || typeof game !== 'object') return [];
+    const nested = nestedPlayers(game);
+    const top = Array.isArray(game.players) ? game.players : [];
+    const source = nested && nested.length ? nested : top;
+    return source.map((p, i) => {
+      const fallback = top[i];
+      const nestedScore = scoreOf(p);
+      const topScore = scoreOf(fallback);
+      const score = nested && nestedScore === 0 && topScore !== 0 ? topScore : nestedScore;
+      return { name: nameOf(p) || nameOf(fallback), score: nested ? score : topScore };
+    });
+  }
+
+  function allPlayerScoresZero(rows) {
+    if (!Array.isArray(rows) || !rows.length) return false;
+    return rows.every((r) => Number(r && r.score) === 0);
+  }
+
+  function roomDisplayLabel(category, name) {
+    const key = cleanStr(category);
+    const given = cleanStr(name);
+    if (given && given !== key && ROOM_LABELS[given] == null) return given;
+    return ROOM_LABELS[key] || given || key;
+  }
+
+  function scanTileChipText(tile) {
+    const t = tile || {};
+    return roomDisplayLabel(t.category, t.name);
+  }
+
+  const api = {
+    ZERO_SCORE_WARN, SIGNIN_HELPER, EMPTY_NAME_HINT, ADD_PLAYER_LABEL, ADD_PLAYER_HINT, ROOM_LABELS,
+    sessionGameKey, findOpenSessionForGame, pausedGamePromptCopy,
+    playerScoreRows, allPlayerScoresZero, roomDisplayLabel, scanTileChipText
+  };
+
+  global.TallyItFtu = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* Score Tracker engine — 7 Wonders Illuminated Papyrus Ledger (3–7p, category-by-category, auto Science, coin tiebreaker), Rummikub Classic Blue & Ivory Rack (2–6p, Points Up / Classic +/−, tile calculator), social layer (you, friends, groups, shared history), game-agnostic shell, per-game scoring, Catan wood/parchment theme, Flip 7 coastal card theme, Carcassonne sunlit meadow tally, Nertz Midnight Parlor & Gold Foil (Solo + unlimited Partners/Teams). */
 (function (global) {
   'use strict';
@@ -53658,7 +53924,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
     if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
     const ctaH = Math.ceil(cta.getBoundingClientRect().height);
-    spacer.style.height = (ctaH > 76 ? ctaH + 16 : 76) + 'px';
+    let h = ctaH > 76 ? ctaH + 16 : 76;
+    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 132);
+    spacer.style.height = h + 'px';
   }
   function v21BackToGames() {
     v21ClearSetupAlerts(null);
@@ -53694,11 +53962,60 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21ApplyStep();
   }
   // v21: tapping a tile selects it AND jumps straight to Guided Setup
-  function selectGame(id) {
+  let ftuPausedPrompt = null;
+  function ftuApi() { return global.TallyItFtu || null; }
+  function ftuSetHidden(el, hide) { if (!el) return; el.hidden = !!hide; el.classList.toggle('hidden', !!hide); }
+  function closePausedGamePrompt() {
+    ftuPausedPrompt = null;
+    ftuSetHidden(byId('ftu-paused-game-modal'), true);
+  }
+  function openPausedGamePrompt(gameId, session) {
+    const modal = byId('ftu-paused-game-modal');
+    const F = ftuApi();
+    if (!modal || !F || !session) return false;
+    const copy = F.pausedGamePromptCopy(gameById(gameId).name);
+    const title = byId('ftu-paused-game-title');
+    if (title) title.textContent = copy.title;
+    ftuPausedPrompt = { gameId: gameId, sessionId: session.id };
+    ftuSetHidden(modal, false);
+    const resume = byId('btn-ftu-resume-game');
+    if (resume && resume.focus) { try { resume.focus({ preventScroll: true }); } catch (_) {} }
+    return true;
+  }
+  function resumePausedPromptGame() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.sessionId) resumeGame(pending.sessionId);
+  }
+  function startNewFromPausedPrompt() {
+    const pending = ftuPausedPrompt;
+    closePausedGamePrompt();
+    if (pending && pending.gameId) selectGameNow(pending.gameId);
+  }
+  function bindPausedGamePrompt() {
+    const modal = byId('ftu-paused-game-modal');
+    if (!modal || modal.dataset.ftuBound) return;
+    modal.dataset.ftuBound = '1';
+    const resume = byId('btn-ftu-resume-game');
+    const startNew = byId('btn-ftu-start-new');
+    const cancel = byId('btn-ftu-paused-cancel');
+    if (resume) resume.addEventListener('click', resumePausedPromptGame);
+    if (startNew) startNew.addEventListener('click', startNewFromPausedPrompt);
+    if (cancel) cancel.addEventListener('click', closePausedGamePrompt);
+  }
+  function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
+  }
+  function selectGame(id) {
+    if (gameById(id).id !== id) return;
+    bindPausedGamePrompt();
+    const F = ftuApi();
+    const open = F ? F.findOpenSessionForGame(listOpenGames(), id) : null;
+    if (open && openPausedGamePrompt(id, open)) return;
+    selectGameNow(id);
   }
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
@@ -53707,11 +54024,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
+  function setEmptyNameHint(show) {
+    const hint = byId('setup-empty-name-hint');
+    if (!hint) return;
+    hint.hidden = !show;
+    hint.classList.toggle('hidden', !show);
+  }
   function addPlayer() {
     const input = byId('new-player-name');
-    const name = (input.value || '').trim();
+    const name = (input && input.value || '').trim();
+    if (!name) {
+      setEmptyNameHint(true);
+      if (input && input.focus) { try { input.focus(); } catch (_) {} }
+      return;
+    }
+    setEmptyNameHint(false);
     input.value = '';
-    if (!name || players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
     players.push(name); renderSetupPlayers(); saveData();
   }
   function removePlayer(i) {
@@ -58515,7 +58844,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // Enter key on the add-player input + auto-refresh friends/groups when returning to the app
   document.addEventListener('DOMContentLoaded', () => {
     const input = byId('new-player-name');
-    if (input) input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+    if (input) {
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
+      input.addEventListener('input', () => { if ((input.value || '').trim()) setEmptyNameHint(false); });
+    }
+    bindPausedGamePrompt();
   });
   const maybeRefreshOnResume = () => {
     if (!currentUser || document.hidden) return;
@@ -58689,6 +59022,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   Object.assign(global, {
     onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
+    ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
@@ -58710,6 +59044,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
   });
+  global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
     global.TallyAuthGuard.bind(function (view) { showView(view); });
@@ -61407,6 +61742,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function isOpen() { const m = byId('v21-end-game-modal'); return !!(m && !m.hidden); }
 
+  function paintLogScores(g) {
+    const box = byId('v21-log-scores'), warn = byId('v21-log-zero-warn');
+    const F = global.TallyItFtu;
+    const rows = F && typeof F.playerScoreRows === 'function' ? F.playerScoreRows(g) : ((g && g.players) || []).map((p) => ({ name: (p && p.name) || 'Player', score: Number(p && p.score) || 0 }));
+    if (box) {
+      box.textContent = '';
+      rows.forEach((row) => {
+        const el = document.createElement('div');
+        el.className = 'v21-log-score-row';
+        const name = document.createElement('span'); name.className = 'v21-log-score-name'; name.textContent = row.name;
+        const score = document.createElement('strong'); score.className = 'v21-log-score-val'; score.textContent = String(row.score);
+        el.appendChild(name); el.appendChild(score);
+        box.appendChild(el);
+      });
+      setHidden(box, !rows.length);
+    }
+    if (warn) {
+      const zero = F && typeof F.allPlayerScoresZero === 'function' ? F.allPlayerScoresZero(rows) : (rows.length > 0 && rows.every((r) => Number(r.score) === 0));
+      if (F && F.ZERO_SCORE_WARN) warn.textContent = F.ZERO_SCORE_WARN;
+      setHidden(warn, !zero);
+    }
+  }
   function openEndGameModal() {
     const s = state(), g = s && s.currentGame;
     const m = byId('v21-end-game-modal');
@@ -61414,6 +61771,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const t = byId('v21-end-game-title'), sub = byId('v21-end-game-sub');
     if (t) t.textContent = 'Finish or Leave ' + gameName(g) + '?';
     if (sub) sub.textContent = summary(g);
+    paintLogScores(g);
     resetDiscard();
     lastFocus = document.activeElement;
     setHidden(m, false);
@@ -79056,6 +79414,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const GAME_EXTRAS = {
     betweentwocastles: [
       { id: 'scan-castle', label: 'Scan Castle', hint: 'Photo → scores' }
+    ],
+    catan: [
+      { id: 'catan-board', label: 'Board', hint: 'Generate the island' }
     ]
   };
 
@@ -79520,9 +79881,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const id = t.getAttribute('data-tool');
       if (id === 'scan-castle') {
         close();
-        const scan = byId('btc-scan-btn');
-        if (scan) scan.click();
-        else if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        if (global.BetweenTwoCastlesUI && typeof BetweenTwoCastlesUI.startScan === 'function') BetweenTwoCastlesUI.startScan();
+        else {
+          const scan = byId('btc-scan-btn');
+          if (scan) scan.click();
+        }
+      }
+      if (id === 'catan-board') {
+        close();
+        if (global.TallyItV27CatanBoard && typeof TallyItV27CatanBoard.open === 'function') TallyItV27CatanBoard.open('tracker');
       }
     }
   }

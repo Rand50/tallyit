@@ -212,20 +212,23 @@
     var rowKey = selectedRow(s, A);
     A.activeRows(s).forEach(function (row) {
       var el = doc.createElement('div');
-      el.className = 'btc-row tt-44-exempt' + (row.key === rowKey ? ' is-pick' : '');
+      el.className = 'btc-row' + (row.key === rowKey ? ' is-pick' : '');
       el.dataset.key = row.key;
       el.innerHTML = iconSvg(row.key);
       var lab = doc.createElement('span'); lab.className = 'btc-lab'; lab.textContent = row.label;
+      var cue = doc.createElement('span'); cue.className = 'btc-tap-cue'; cue.textContent = 'tap'; cue.setAttribute('aria-hidden', 'true');
       var input = doc.createElement('input');
       input.type = 'text';
       input.inputMode = 'numeric';
       input.setAttribute('pattern', '[0-9]*');
       input.className = 'btc-val';
       input.value = String((castle.scores && castle.scores[row.key]) || 0);
+      input.setAttribute('placeholder', 'tap');
       input.setAttribute('aria-label', row.label + ' score');
       input.setAttribute('autocomplete', 'off');
       input.setAttribute('enterkeyhint', 'done');
       el.appendChild(lab);
+      el.appendChild(cue);
       el.appendChild(input);
       host.appendChild(el);
     });
@@ -415,8 +418,9 @@
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'btc-scan-tile';
-      btn.textContent = (tile.name || tile.category) + ' · ' + tile.category;
-      btn.setAttribute('aria-label', 'Adjust ' + (tile.name || tile.category));
+      var chip = (global.TallyItFtu && TallyItFtu.scanTileChipText) ? TallyItFtu.scanTileChipText(tile) : (tile.name || tile.category);
+      btn.textContent = chip;
+      btn.setAttribute('aria-label', 'Adjust ' + chip);
       btn.addEventListener('click', function () { cycleTile(tile.row, tile.col); });
       host.appendChild(btn);
     });
@@ -625,6 +629,7 @@
     bindOnce.done = true;
     bindRows();
     var scanBtn = $('btc-scan-btn'); if (scanBtn) scanBtn.addEventListener('click', function () { startScan(); });
+    // Scan Castle lives in Extras; startScan stays available for that menu.
     var file = $('btc-scan-file');
     if (file) file.addEventListener('change', function () {
       var picked = file.files && file.files[0];

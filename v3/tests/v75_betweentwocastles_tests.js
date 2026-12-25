@@ -345,9 +345,8 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.match(markup, /id="btc-shell"/);
   assert.ok(!/id="btc-undo"/.test(markup) && !/id="btc-save"/.test(markup), 'scoring uses the shared dock, not a second Undo / Save Game bar');
   assert.ok(!/btc-modes/.test(markup), 'Players standings stay visible, so the Castles / Players toggle is omitted');
-  assert.match(ui, /tt-44-exempt/);
-  assert.match(markup, /id="btc-scan-btn"/);
-  assert.match(markup, /Scan Castle/);
+  assert.ok(!/tt-44-exempt/.test(ui), 'score rows are 44px tap targets, not exempt');
+  assert.ok(!/id="btc-scan-btn"/.test(markup), 'Scan Castle lives in Extras, not on the castle card');
   assert.match(markup, /id="btc-scan-file"/);
   assert.match(markup, /accept="image\/\*"/);
   assert.match(markup, /capture="environment"/);
@@ -360,19 +359,19 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.match(ui, /Authorization/);
   assert.match(ui, /0\.82/);
   assert.match(ui, /1280/);
-  assert.match(css, /btc-scan-btn/);
+  assert.match(css, /\.btc-row \{[\s\S]*?min-height:\s*44px/);
   assert.match(css, /\.btc-scan-row \{[\s\S]*?height:\s*auto;[\s\S]*?min-height:\s*52px;[\s\S]*?padding:\s*8px 0;/);
   assert.match(css, /\.btc-scan-row-note \{[\s\S]*?line-height:\s*1\.3;/);
   assert.match(css, /@media \(min-width: 700px\) \{[\s\S]*?\.btc-hero \{[\s\S]*?min-height:\s*calc\(104px \+ var\(--tt-sat, 0px\)\)/);
-  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 30px; height: 30px; \}/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-row \{ min-height: 44px; height: auto; \}/);
   assert.ok(css.indexOf('body.theme-betweentwocastles') === css.indexOf('body.theme-'));
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);
   assert.match(read('sw.js'), /b2castles-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v91-btc-polish-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v91-btc-polish-2026-12-24'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v91-btc-polish-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v91-btc-polish-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-ftu-simplicity-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v94-ftu-simplicity-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-ftu-simplicity-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v94-ftu-simplicity-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
