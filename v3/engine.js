@@ -185,6 +185,9 @@
     }
     catch (e) { console.warn('[tracker] persist failed', e); }
     dockNotify();
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onPersist === 'function') TallyItLiveTable.onPersist(currentGame);
+    } catch (_) {}
   }
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
@@ -628,6 +631,7 @@
     const nm = byId('v21-setup-game-name'); if (nm) nm.textContent = gameById(selectedGame).name;
     v23ApplySetupTheme(setup);
     v21UpdateSetupMeta();
+    try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
   const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
@@ -820,10 +824,17 @@
     if (startNew) startNew.addEventListener('click', startNewFromPausedPrompt);
     if (cancel) cancel.addEventListener('click', closePausedGamePrompt);
   }
+  function unseatGuestsForFreshSetup() {
+    deselected.clear();
+    players.forEach((p) => deselected.add(p));
+    setupFriends = [];
+    setupGroup = null;
+    selfIncluded = true;
+  }
   function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function selectGame(id) {
@@ -837,7 +848,7 @@
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = [];
+    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -857,12 +868,64 @@
     }
     setEmptyNameHint(false);
     input.value = '';
-    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    const existing = players.find((p) => p.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      deselected.delete(existing);
+      renderSetupPlayers();
+      return;
+    }
     players.push(name); renderSetupPlayers(); saveData();
   }
   function removePlayer(i) {
     if (players[i] === undefined) return;
-    deselected.delete(players[i]); players.splice(i, 1); renderSetupPlayers(); saveData();
+    deselected.add(players[i]);
+    renderSetupPlayers();
+  }
+  function forgetSavedPlayer(name) {
+    const want = String(name || '').trim().toLowerCase();
+    const i = players.findIndex((p) => p.toLowerCase() === want);
+    if (i < 0) return;
+    deselected.delete(players[i]);
+    players.splice(i, 1);
+    renderSetupPlayers();
+    saveData();
+  }
+  function addRecentSavedPlayer(name) {
+    const n = String(name || '').trim();
+    if (!n) return false;
+    const g = gameById(selectedGame);
+    const max = g && g.maxPlayers ? g.maxPlayers : 0;
+    if (max && setupParticipants().length >= max) return false;
+    const existing = players.find((p) => p.toLowerCase() === n.toLowerCase());
+    if (existing) deselected.delete(existing);
+    else { players.push(n); saveData(); }
+    renderSetupPlayers();
+    return true;
+  }
+  function applyLastNightCrew() {
+    const ux = global.TallyItCoreUx;
+    if (!ux || typeof ux.lastNightCrew !== 'function') return false;
+    const crew = ux.lastNightCrew(history);
+    if (!crew.length) return false;
+    const g = gameById(selectedGame);
+    const max = g && g.maxPlayers ? g.maxPlayers : 0;
+    const current = setupParticipants().map((p) => p.name);
+    const next = ux.fillLastNightCrew({ crew: crew, currentNames: current, maxPlayers: max || 99 });
+    const uid = currentUser ? String(currentUser.id) : null;
+    next.forEach((name) => {
+      if (selfPlayer && lc(selfPlayer.name) === lc(name)) { selfIncluded = true; return; }
+      const friend = (social.friends.accepted || []).find((f) => lc(memberName(f)) === lc(name));
+      if (friend && uid && String(friend.userId) !== uid) {
+        if (!setupFriends.some((f) => String(f.userId) === String(friend.userId))) setupFriends.push({ name: memberName(friend), userId: friend.userId });
+        return;
+      }
+      const existing = players.find((p) => lc(p) === lc(name));
+      if (existing) deselected.delete(existing);
+      else players.push(name);
+    });
+    saveData();
+    renderSetupPlayers();
+    return true;
   }
   // AeonsEndUI.pending() is { mages: { [playerName]: mageId } or mageId[], nemesis, difficulty }.
   // Missing mage or nemesis is a hard stop: Start does not invent a default table.
@@ -1071,6 +1134,9 @@
       || (focusedId && (focusedId === id || currentIds.indexOf(focusedId) >= 0))
     ));
     if (S) S.finishSession(id, { record: false });
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameDeleted === 'function') TallyItLiveTable.onGameDeleted(id);
+    } catch (_) {}
     if (global.TallyItGameTimer && typeof TallyItGameTimer.clearSession === 'function') {
       try { TallyItGameTimer.clearSession(id); } catch (_) {}
     }
@@ -1405,6 +1471,9 @@
     showView('history');
     saveData();
     shareFinishedGame(finished);
+    try {
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.onGameLogged === 'function') TallyItLiveTable.onGameLogged(finished);
+    } catch (_) {}
     dockNotify(endedType);
     return finished;
   }
@@ -5099,6 +5168,7 @@
       const fp = byId('setup-friend-picks'); if (fp) fp.innerHTML = acc.map((f) => ui.renderFriendPickPill(f, setupFriends.some((s) => s.userId === f.userId))).join('');
     }
     syncSetupFriendSearch();
+    try { if (global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   function setupFriendSearchContext() {
     const acc = social.friends.accepted || [];
@@ -5838,7 +5908,7 @@
   registerDockGames();
 
   Object.assign(global, {
-    onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
+    onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, forgetSavedPlayer, addRecentSavedPlayer, applyLastNightCrew, startGame, discardGame,
     ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
