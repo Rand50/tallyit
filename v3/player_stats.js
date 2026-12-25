@@ -1,7 +1,7 @@
 /* TallyIt player stats + head-to-head (window.TallyItPlayerStats).
    Pure functions compute from logged games already in History (local + synced).
-   No SQL. UI: History Games | Stats, Friends profile View Stats, friend W-L pill + sheet.
-   Node tests: v3/tests/v56_player_stats_tests.js */
+   No SQL. UI: History Matches | Stats | Rivals, Friends profile View Stats, friend W-L pill.
+   Node tests: v3/tests/v56_player_stats_tests.js, v3/tests/v92_history_stats_tests.js */
 (function (global) {
   'use strict';
 
@@ -13,6 +13,20 @@
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
+  const VP_GAMES = { catan: true, '7wonders': true, terraformingmars: true, viticulture: true };
+  const GAME_ART = {
+    flip7: 'assets/games/flip7.svg', '7wonders': 'assets/games/7wonders.svg', carcassonne: 'assets/games/carcassonne.svg',
+    catan: 'assets/games/catan.svg', ohhell: 'assets/games/ohhell.svg', hearts: 'assets/games/hearts.svg',
+    nertz: 'assets/games/nertz.svg', rummikub: 'assets/games/rummikub.svg', qwirkle: 'assets/games/qwirkle.svg',
+    spoons: 'assets/games/spoons.svg', aeonsend: 'assets/games/aeonsend.svg', backgammon: 'assets/games/backgammon.svg',
+    tickettoride: 'assets/games/tickettoride.svg', terraformingmars: 'assets/games/terraformingmars.svg',
+    euchre: 'assets/euchre/euchre_tile.webp', wingspan: 'assets/games/wingspan.svg',
+    harmonies: 'assets/harmonies/harmonies-box-flat.webp', cascadia: 'assets/games/cascadia.svg',
+    azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
+    betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
+    wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
+    libertalia: 'assets/games/libertalia.jpg', other: 'assets/games/custom.svg'
+  };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
   function cleanName(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
@@ -246,6 +260,39 @@
     return Math.round((wins / played) * 100);
   }
 
+  function gameArtOf(gk) {
+    return GAME_ART[gk] || GAME_ART.other;
+  }
+
+  function bestMeta(gk, lowWins, coop) {
+    if (coop) return { bestUnit: '', bestLabel: 'Co-op' };
+    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best Score' };
+    if (VP_GAMES[gk]) return { bestUnit: 'VP', bestLabel: 'Best VP' };
+    return { bestUnit: 'pts', bestLabel: 'Best pts' };
+  }
+
+  function streakLabel(n) {
+    const v = Math.max(0, Number(n) || 0);
+    return v === 1 ? '1 win' : v + ' wins';
+  }
+
+  function initialOf(name) {
+    const s = cleanName(name);
+    return s ? s.charAt(0).toUpperCase() : '?';
+  }
+
+  function formatWL(w, l, t) {
+    const parts = [String(w), String(l)];
+    if (t) parts.push(String(t));
+    return parts.join('\u2013');
+  }
+
+  function togetherLabel(played, ties) {
+    const games = played + (played === 1 ? ' game together' : ' games together');
+    if (!ties) return games;
+    return games + ' \u00b7 ' + ties + (ties === 1 ? ' tie' : ' ties');
+  }
+
   function betterScore(low, a, b) {
     if (a == null) return b;
     if (b == null) return a;
@@ -296,7 +343,8 @@
     mine.forEach((g) => {
       let row = byGameMap.get(g.gk);
       if (!row) {
-        row = { gameKey: g.gk, gameName: g.gameName, played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score') };
+        const meta = bestMeta(g.gk, g.lowWins, g.coop);
+        row = { gameKey: g.gk, gameName: g.gameName, art: gameArtOf(g.gk), played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score'), bestUnit: meta.bestUnit, bestLabel: meta.bestLabel };
         byGameMap.set(g.gk, row);
       }
       row.played++;
@@ -306,10 +354,13 @@
       row.lowWins = row.lowWins || g.lowWins;
       row.coop = row.coop || g.coop;
       row.scoreLabel = row.coop ? 'Co-op' : (row.lowWins ? 'Best Score' : 'High Score');
+      const meta = bestMeta(g.gk, row.lowWins, row.coop);
+      row.bestUnit = meta.bestUnit;
+      row.bestLabel = meta.bestLabel;
       if (!row.coop) row.bestScore = betterScore(row.lowWins, row.bestScore, g.me.score);
     });
     const byGame = [...byGameMap.values()].map((r) => Object.assign(r, { winRate: winRatePct(r.wins, r.played) }))
-      .sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+      .sort((a, b) => b.played - a.played || b.wins - a.wins || a.gameName.localeCompare(b.gameName));
 
     const h2hMap = new Map();
     mine.forEach((g) => {
@@ -402,63 +453,133 @@
   function renderEmptyHtml() {
     return '<div class="ps-empty" role="status">'
       + '<p class="ps-empty-t">No logged games yet</p>'
-      + '<p class="ps-empty-s">Finish a game and log it to History. Your wins, streaks, and head-to-head records will show up here.</p>'
-      + '<button type="button" class="ps-empty-go" data-ps="play">Log your first game</button>'
+      + '<p class="ps-empty-s">Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
+      + '<button type="button" class="ps-empty-go" data-ps="play">Play</button>'
       + '</div>';
   }
 
-  function kpi(label, value) {
-    return '<div class="ps-kpi"><div class="ps-kpi-v">' + esc(value) + '</div><div class="ps-kpi-l">' + esc(label) + '</div></div>';
+  function chevronSvg() {
+    return '<svg class="ps-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  }
+
+  function renderBestRow(r) {
+    const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
+    const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
+    const art = r.art || gameArtOf(r.gameKey);
+    return '<div class="ps-best">'
+      + '<img class="ps-best-art" src="' + esc(art) + '" alt="" width="44" height="44" decoding="async">'
+      + '<div class="ps-best-main"><div class="ps-best-name">' + esc(r.gameName) + '</div>'
+      + '<div class="ps-best-sub">' + r.played + ' played \u00b7 ' + r.wins + (r.wins === 1 ? ' win' : ' wins') + '</div></div>'
+      + '<div class="ps-best-rate">' + esc(wr) + '</div>'
+      + '<div class="ps-best-score"><span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span>'
+      + '<span class="ps-best-v">' + esc(best) + '</span></div></div>';
+  }
+
+  function renderHighlightRow(r) {
+    return '<button type="button" class="ps-hl" data-ps-rival="' + esc(r.key) + '">'
+      + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+      + '<span class="ps-hl-main"><span class="ps-hl-name">' + esc(r.name) + '</span>'
+      + '<span class="ps-hl-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span></span>'
+      + '<span class="ps-hl-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+      + chevronSvg()
+      + '</button>';
   }
 
   function renderStatsHtml(stats) {
     if (!stats || stats.empty) return renderEmptyHtml();
     const o = stats.overview;
     const rate = o.winRate == null ? '\u2014' : String(o.winRate) + '%';
-    const time = o.playTimeLabel || '\u2014';
-    let html = '<div class="ps-kpis" role="group" aria-label="Overview">'
-      + kpi('Games Played', o.gamesPlayed)
-      + kpi('Wins', o.wins)
-      + kpi('Win Rate', rate)
-      + kpi('Current Streak', o.currentWinStreak)
-      + kpi('Best Streak', o.bestWinStreak)
-      + kpi('Play Time', time)
+    let html = '<div class="ps-streak" role="group" aria-label="Win streak">'
+      + '<div class="ps-streak-now"><div class="ps-streak-v">' + esc(streakLabel(o.currentWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Current win streak</div></div>'
+      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(streakLabel(o.bestWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Best streak</div></div></div>';
+
+    html += '<div class="ps-strip" role="group" aria-label="Summary">'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.gamesPlayed) + '</div><div class="ps-strip-l">Games</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.wins) + '</div><div class="ps-strip-l">Wins</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(rate) + '</div><div class="ps-strip-l">Win %</div></div>'
       + '</div>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-bygame-h"><h3 id="ps-bygame-h" class="ps-h">By Game</h3>';
-    html += '<div class="ps-table" role="table">';
-    html += '<div class="ps-tr ps-th" role="row"><span role="columnheader">Game</span><span role="columnheader">Played</span><span role="columnheader">Wins</span><span role="columnheader">Win Rate</span><span role="columnheader">Best</span></div>';
-    stats.byGame.forEach((r) => {
-      const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
-      const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
-      html += '<div class="ps-tr" role="row">'
-        + '<span class="ps-gname" role="cell">' + esc(r.gameName) + '<span class="ps-score-k">' + esc(r.scoreLabel) + '</span></span>'
-        + '<span role="cell">' + r.played + '</span>'
-        + '<span role="cell">' + r.wins + '</span>'
-        + '<span role="cell">' + wr + '</span>'
-        + '<span role="cell" title="' + esc(r.scoreLabel) + '">' + esc(best) + '</span>'
-        + '</div>';
-    });
+    html += '<div class="ps-stats-grid">';
+    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3><div class="ps-bests">';
+    stats.byGame.forEach((r) => { html += renderBestRow(r); });
     html += '</div></section>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
     if (!stats.headToHead.length) {
       html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
     } else {
-      html += '<div class="ps-h2h-list">';
-      stats.headToHead.forEach((r) => {
-        html += '<details class="ps-h2h"><summary class="ps-h2h-sum"><span class="ps-h2h-name">' + esc(r.name) + '</span>'
-          + '<span class="ps-h2h-rec">' + esc(r.recordLabel) + '</span>'
-          + '<span class="ps-h2h-meta">' + r.played + (r.played === 1 ? ' game' : ' games') + (r.winRate == null ? '' : ' \u00b7 ' + r.winRate + '%') + '</span></summary>'
-          + '<ul class="ps-h2h-games">';
-        r.byGame.forEach((g) => {
-          html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
-        });
-        html += '</ul></details>';
-      });
+      html += '<div class="ps-hl-list">';
+      stats.headToHead.slice(0, 3).forEach((r) => { html += renderHighlightRow(r); });
       html += '</div>';
+      html += '<button type="button" class="ps-see-rivals" data-ps="rivals">See all rivals &gt;</button>';
     }
-    html += '</section>';
+    html += '</section></div>';
+    return html;
+  }
+
+  function sharedGamesFor(stats, rival) {
+    if (!stats || !Array.isArray(stats.games) || !rival) return [];
+    return stats.games.filter((g) => {
+      if (!g || g.coop) return false;
+      return (g.seats || []).some((opp) => {
+        if (!opp || opp === g.me) return false;
+        if (g.me && opp.userId && g.me.userId && opp.userId === g.me.userId) return false;
+        if (rival.userId && opp.userId) return String(opp.userId) === String(rival.userId);
+        return normName(opp.name) === normName(rival.name);
+      });
+    }).slice().sort((a, b) => b.when - a.when);
+  }
+
+  function renderRivalDetail(stats, r) {
+    let html = '<div class="ps-rival-detail">';
+    html += '<ul class="ps-h2h-games">';
+    r.byGame.forEach((g) => {
+      html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatWL(g.wins, g.losses, g.ties)) + '</span></li>';
+    });
+    html += '</ul>';
+    const shared = sharedGamesFor(stats, r);
+    if (shared.length) {
+      html += '<p class="ps-rival-h">Shared matches</p><ul class="ps-shared">';
+      shared.forEach((g) => {
+        const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        const tag = g.outcome === 'win' ? 'Win' : g.outcome === 'loss' ? 'Loss' : 'Tie';
+        html += '<li><button type="button" class="ps-shared-btn" data-ps-game="' + esc(g.id || '') + '">'
+          + '<span class="ps-shared-g">' + esc(g.gameName) + '</span>'
+          + '<span class="ps-shared-r">' + esc(tag) + '</span>'
+          + '<span class="ps-shared-d">' + esc(when) + '</span></button></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderRivalsHtml(stats, openKey) {
+    if (!stats || stats.empty) return renderEmptyHtml();
+    if (!stats.headToHead.length) {
+      return '<div class="ps-empty" role="status"><p class="ps-empty-t">No rivals yet</p>'
+        + '<p class="ps-empty-s">Log a competitive game with another player to start a Head-to-Head record.</p></div>';
+    }
+    let html = '<div class="ps-rivals" role="list">';
+    stats.headToHead.forEach((r) => {
+      const open = !!(openKey && r.key === openKey);
+      const wr = r.winRate == null ? 0 : r.winRate;
+      html += '<div class="ps-rival' + (open ? ' is-open' : '') + '" role="listitem">';
+      html += '<button type="button" class="ps-rival-btn" data-ps-rival="' + esc(r.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+        + '<span class="ps-rival-main"><span class="ps-rival-name">' + esc(r.name) + '</span>'
+        + '<span class="ps-rival-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span>'
+        + '<span class="ps-bar" aria-hidden="true"><span class="ps-bar-fill" style="width:' + wr + '%"></span></span></span>'
+        + '<span class="ps-rival-side"><span class="ps-rival-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+        + '<span class="ps-rival-pct">' + (r.winRate == null ? '\u2014' : r.winRate + '%') + '</span></span>'
+        + chevronSvg()
+        + '</button>';
+      if (open) html += renderRivalDetail(stats, r);
+      html += '</div>';
+    });
+    html += '</div>';
     return html;
   }
 
@@ -488,7 +609,8 @@
 
   const PURE = {
     normName, isIncomplete, durationMsOf, formatPlayTime, formatRecord, winRatePct,
-    computePlayerStats, findHeadToHead, renderStatsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf
+    computePlayerStats, findHeadToHead, renderStatsHtml, renderRivalsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf,
+    streakLabel, formatWL, bestMeta
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -503,10 +625,16 @@
     close: '<svg class="ps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
-  let histMode = 'games';
+  let histMode = 'matches';
+  let openRivalKey = null;
   let sheetFriend = null;
   let lastFocus = null;
   let refreshing = false;
+
+  function normMode(mode) {
+    if (mode === 'stats' || mode === 'rivals') return mode;
+    return 'matches';
+  }
 
   function byId(id) { return doc.getElementById(id); }
   function state() {
@@ -550,23 +678,27 @@
     const view = byId('view-history');
     if (!view) return null;
     let seg = byId('ps-hist-seg');
-    if (seg) return seg;
     const card = view.querySelector('.card') || view;
     const h2 = card.querySelector('h2');
-    seg = doc.createElement('div');
-    seg.id = 'ps-hist-seg';
-    seg.className = 'ps-seg';
-    seg.setAttribute('role', 'tablist');
-    seg.setAttribute('aria-label', 'History sections');
-    seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="games" aria-selected="true">Games</button>'
-      + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>';
-    if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
-    else card.insertBefore(seg, card.firstChild);
-    seg.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ps-mode]');
-      if (!b) return;
-      setHistMode(b.getAttribute('data-ps-mode'));
-    });
+    if (!seg) {
+      seg = doc.createElement('div');
+      seg.id = 'ps-hist-seg';
+      seg.className = 'ps-seg';
+      seg.setAttribute('role', 'tablist');
+      seg.setAttribute('aria-label', 'History sections');
+      if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
+      else card.insertBefore(seg, card.firstChild);
+      seg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ps-mode]');
+        if (!b) return;
+        setHistMode(b.getAttribute('data-ps-mode'));
+      });
+    }
+    if (!seg.querySelector('[data-ps-mode="rivals"]')) {
+      seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="matches" aria-selected="true">Matches</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="rivals" aria-selected="false">Rivals</button>';
+    }
     return seg;
   }
 
@@ -584,17 +716,56 @@
     panel.setAttribute('aria-label', 'My Stats');
     if (list && list.parentNode) list.parentNode.appendChild(panel);
     else (view.querySelector('.card') || view).appendChild(panel);
-    panel.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-ps="play"]');
-      if (go && global.showView) global.showView('new');
-    });
+    panel.addEventListener('click', onPanelClick);
     return panel;
   }
 
-  function setHistMode(mode) {
-    histMode = mode === 'stats' ? 'stats' : 'games';
+  function ensureRivalsPanel() {
     const view = byId('view-history');
-    if (view) view.classList.toggle('ps-stats-on', histMode === 'stats');
+    if (!view) return null;
+    let panel = byId('ps-rivals-panel');
+    if (panel) return panel;
+    const list = byId('history-list');
+    panel = doc.createElement('div');
+    panel.id = 'ps-rivals-panel';
+    panel.className = 'ps-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-label', 'Rivals');
+    if (list && list.parentNode) list.parentNode.appendChild(panel);
+    else (view.querySelector('.card') || view).appendChild(panel);
+    panel.addEventListener('click', onPanelClick);
+    return panel;
+  }
+
+  function onPanelClick(e) {
+    const go = e.target.closest('[data-ps="play"]');
+    if (go && global.showView) { global.showView('new'); return; }
+    const rivals = e.target.closest('[data-ps="rivals"]');
+    if (rivals) { setHistMode('rivals'); return; }
+    const gameBtn = e.target.closest('[data-ps-game]');
+    if (gameBtn) {
+      const id = gameBtn.getAttribute('data-ps-game');
+      if (id && global.TallyItV26History && global.TallyItV26History.open) global.TallyItV26History.open(id);
+      return;
+    }
+    const rivalBtn = e.target.closest('[data-ps-rival]');
+    if (rivalBtn) {
+      const key = rivalBtn.getAttribute('data-ps-rival');
+      if (histMode !== 'rivals') {
+        openRivalKey = key;
+        setHistMode('rivals');
+      } else {
+        openRivalKey = openRivalKey === key ? null : key;
+        paintRivals();
+      }
+    }
+  }
+
+  function setHistMode(mode) {
+    histMode = normMode(mode);
+    const view = byId('view-history');
+    if (view) view.classList.toggle('ps-stats-on', histMode !== 'matches');
     const seg = ensureHistSeg();
     if (seg) {
       seg.hidden = !signedIn();
@@ -604,15 +775,20 @@
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
-    const panel = ensureStatsPanel();
+    const statsPanel = ensureStatsPanel();
+    const rivalsPanel = ensureRivalsPanel();
     const tools = byId('v27-hl-tools');
     const list = byId('history-list');
-    if (histMode === 'stats') {
+    if (histMode === 'stats' || histMode === 'rivals') {
       if (tools) tools.hidden = true;
       if (list) list.hidden = true;
-      if (panel) { panel.hidden = false; paintStats(); }
+      if (statsPanel) statsPanel.hidden = histMode !== 'stats';
+      if (rivalsPanel) rivalsPanel.hidden = histMode !== 'rivals';
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     } else {
-      if (panel) panel.hidden = true;
+      if (statsPanel) statsPanel.hidden = true;
+      if (rivalsPanel) rivalsPanel.hidden = true;
       if (list) list.hidden = false;
       if (tools && list && list.getAttribute('data-v27-count') !== '0') tools.hidden = false;
     }
@@ -633,6 +809,16 @@
       return;
     }
     setHtml(panel, renderStatsHtml(statsNow()));
+  }
+
+  function paintRivals() {
+    const panel = ensureRivalsPanel();
+    if (!panel) return;
+    if (!signedIn()) {
+      setHtml(panel, '<div class="ps-empty" role="status"><p class="ps-empty-t">Sign in to see your rivals</p><p class="ps-empty-s">Head-to-Head records are counted from games logged to your account.</p></div>');
+      return;
+    }
+    setHtml(panel, renderRivalsHtml(statsNow(), openRivalKey));
   }
 
   function ensureProfileBtn() {
@@ -695,7 +881,7 @@
       if (pill.textContent !== rec.recordLabel) pill.textContent = rec.recordLabel;
       const aria = 'Head-to-head vs ' + (friend.displayName || friend.name || rec.name) + ', ' + rec.recordLabel;
       if (pill.getAttribute('aria-label') !== aria) pill.setAttribute('aria-label', aria);
-      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openH2h(friend, rec); };
+      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openRivalFromFriend(friend, rec); };
     });
   }
 
@@ -723,6 +909,15 @@
     doc.body.appendChild(scrim);
     doc.body.appendChild(sheet);
     return sheet;
+  }
+
+  function openRivalFromFriend(friend, rec) {
+    const row = rec || findHeadToHead(statsNow(), friend);
+    openRivalKey = row && row.key ? row.key : null;
+    if (global.showView) global.showView('history');
+    setHistMode('rivals');
+    const panel = byId('ps-rivals-panel');
+    if (panel) panel.scrollIntoView({ block: 'start' });
   }
 
   function openH2h(friend, rec) {
@@ -772,17 +967,20 @@
       if (btn) btn.hidden = true;
       const seg = byId('ps-hist-seg');
       if (seg) seg.hidden = true;
-      if (histMode === 'stats') setHistMode('games');
+      if (histMode !== 'matches') setHistMode('matches');
     }
     ensureHistSeg();
     ensureStatsPanel();
+    ensureRivalsPanel();
     ensureProfileBtn();
-    if (histMode === 'stats') {
+    if (histMode === 'matches') setHistMode('matches');
+    if (histMode === 'stats' || histMode === 'rivals') {
       const tools = byId('v27-hl-tools');
       const list = byId('history-list');
       if (tools && !tools.hidden) tools.hidden = true;
       if (list && !list.hidden) list.hidden = true;
-      paintStats();
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     }
     paintFriendPills();
     if (sheetFriend && byId('ps-h2h-sheet') && !byId('ps-h2h-sheet').hidden) {
@@ -811,7 +1009,7 @@
   }
 
   const api = Object.assign({}, PURE, {
-    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow
+    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow, openRivalFromFriend
   });
   global.TallyItPlayerStats = api;
 

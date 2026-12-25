@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v90-header-scroll-overlap-2026-12-24">
+<meta name="score-tracker-build" content="v92-history-stats-2026-12-24">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -25169,11 +25169,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 #ps-hist-seg[hidden] { display: none !important; }
 #ps-hist-seg {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   padding: 4px;
   margin: 0 0 12px;
-  background: var(--surface, #14161b);
+  background: #0c0d10;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 12px;
 }
@@ -25183,11 +25183,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-seg-btn {
   min-height: 44px;
   min-width: 44px;
-  padding: 0 12px;
+  padding: 0 8px;
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
   font-size: 16px;
   font-weight: 600;
   line-height: 1;
@@ -25202,7 +25202,11 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-h2h-pill:focus-visible,
 .ps-empty-go:focus-visible,
 .ps-sheet-x:focus-visible,
-.ps-h2h-sum:focus-visible {
+.ps-h2h-sum:focus-visible,
+.ps-see-rivals:focus-visible,
+.ps-hl:focus-visible,
+.ps-rival-btn:focus-visible,
+.ps-shared-btn:focus-visible {
   outline: 2px solid var(--accent-brass, #d4a853);
   outline-offset: 2px;
 }
@@ -25221,126 +25225,275 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 .ps-panel[hidden] { display: none !important; }
 
-.ps-kpis {
+.ps-streak {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin: 0 0 16px;
-}
-.ps-kpi {
-  min-width: 0;
-  padding: 10px 12px;
-  background: var(--surface, #14161b);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 12px;
+  align-items: end;
+  margin: 0 0 12px;
+  padding: 16px;
+  background: #14161b;
   border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
   border-radius: 16px;
 }
-.ps-kpi-v {
+.ps-streak-v {
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
-  color: var(--text, #f4f4f6);
-  overflow-wrap: anywhere;
+  color: #f4f4f6;
 }
-.ps-kpi-l {
+.ps-streak-now .ps-streak-v { font-size: 28px; }
+.ps-streak-l {
   margin-top: 4px;
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
+}
+.ps-streak-best { text-align: right; }
+
+.ps-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0 0 16px;
+  background: #14161b;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+  overflow: hidden;
+}
+.ps-strip-c {
+  min-width: 0;
+  padding: 12px 10px;
+  text-align: center;
+}
+.ps-strip-c + .ps-strip-c {
+  border-left: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+}
+.ps-strip-v {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f4f4f6;
+}
+.ps-strip-l {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
 }
 
-.ps-sec { margin: 0 0 16px; min-width: 0; }
+.ps-stats-grid { display: grid; gap: 16px; min-width: 0; }
+.ps-card {
+  min-width: 0;
+  padding: 14px 12px 8px;
+  background: #14161b;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
 .ps-h {
   margin: 0 0 8px;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.25;
-  color: var(--text, #f4f4f6);
+  color: #f4f4f6;
 }
 .ps-muted {
-  margin: 0;
+  margin: 0 0 8px;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
 
-.ps-table {
-  min-width: 0;
-  background: var(--surface, #14161b);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  border-radius: 16px;
-  overflow: hidden;
-}
-.ps-tr {
+.ps-bests { display: grid; }
+.ps-best {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 0.7fr));
-  gap: 6px;
+  grid-template-columns: 44px minmax(0, 1fr) auto auto;
+  gap: 10px;
   align-items: center;
-  padding: 8px 12px;
+  min-height: 56px;
+  padding: 8px 0;
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  font-size: 14px;
-  line-height: 1.3;
-  color: var(--text, #f4f4f6);
 }
-.ps-tr:first-child { border-top: 0; }
-.ps-th {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted, #8b909c);
+.ps-best:first-child { border-top: 0; }
+.ps-best-art {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #0c0d10;
 }
-.ps-gname {
-  min-width: 0;
+.ps-best-main { min-width: 0; }
+.ps-best-name {
   font-size: 16px;
   font-weight: 600;
+  color: #f4f4f6;
   overflow-wrap: anywhere;
 }
-.ps-score-k {
+.ps-best-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: #c5c9d2;
+}
+.ps-best-rate {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.ps-best-score { text-align: right; min-width: 64px; }
+.ps-best-k {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
+}
+.ps-best-v {
+  display: block;
+  margin-top: 2px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+
+.ps-hl-list { display: grid; }
+.ps-hl {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-hl:first-child { border-top: 0; }
+.ps-av {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #1c1f26;
+  color: #f4f1ea;
+  font-size: 16px;
+  font-weight: 700;
+}
+.ps-hl-main { min-width: 0; }
+.ps-hl-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f4f6;
+  overflow-wrap: anywhere;
+}
+.ps-hl-sub {
   display: block;
   margin-top: 2px;
   font-size: 12px;
-  font-weight: 400;
-  color: var(--muted, #8b909c);
+  line-height: 1.35;
+  color: #c5c9d2;
+  overflow-wrap: break-word;
 }
-
-.ps-h2h-list { display: grid; gap: 8px; }
-.ps-h2h {
-  background: var(--surface, #14161b);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
-  border-radius: 16px;
-  min-width: 0;
-}
-.ps-h2h-sum {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: auto auto;
-  gap: 2px 10px;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 12px;
-  cursor: pointer;
-  list-style: none;
-}
-.ps-h2h-sum::-webkit-details-marker { display: none; }
-.ps-h2h-name {
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--text, #f4f4f6);
-  overflow-wrap: anywhere;
-}
-.ps-h2h-rec {
+.ps-hl-rec {
   font-size: 16px;
   font-weight: 700;
-  color: var(--text, #f4f4f6);
-  justify-self: end;
+  color: #f4f4f6;
 }
-.ps-h2h-meta {
-  grid-column: 1 / -1;
+.ps-chev { width: 20px; height: 20px; display: block; color: #c5c9d2; }
+.ps-see-rivals {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  margin: 4px 0 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #f4f1ea;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ps-rivals { display: grid; gap: 8px; }
+.ps-rival {
+  min-width: 0;
+  background: #14161b;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: 16px;
+}
+.ps-rival-btn {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) auto 20px;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-rival-main { min-width: 0; }
+.ps-rival-name {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #f4f4f6;
+  overflow-wrap: anywhere;
+}
+.ps-rival-sub {
+  display: block;
+  margin-top: 2px;
   font-size: 12px;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
-.ps-h2h-games {
+.ps-bar {
+  display: block;
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: #0c0d10;
+  overflow: hidden;
+}
+.ps-bar-fill {
+  display: block;
+  height: 100%;
+  background: #f4f1ea;
+}
+.ps-rival-side { text-align: right; }
+.ps-rival-rec {
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f4f4f6;
+}
+.ps-rival-pct {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #c5c9d2;
+}
+.ps-rival-detail { padding: 0 12px 12px; }
+.ps-rival-h {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #c5c9d2;
+}
+.ps-h2h-games,
+.ps-shared {
   margin: 0;
-  padding: 0 12px 12px;
+  padding: 0;
   list-style: none;
 }
 .ps-h2h-games li {
@@ -25350,9 +25503,27 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   min-height: 32px;
   align-items: center;
   font-size: 14px;
-  color: var(--text, #f4f4f6);
+  color: #f4f4f6;
   border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
 }
+.ps-shared-btn {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: transparent;
+  color: #f4f4f6;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-shared-g { font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+.ps-shared-r { font-size: 14px; font-weight: 600; }
+.ps-shared-d { font-size: 12px; color: #c5c9d2; }
 
 .ps-empty {
   padding: 28px 8px 12px;
@@ -25362,14 +25533,14 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--text, #f4f4f6);
+  color: #f4f4f6;
 }
 .ps-empty-s {
   margin: 8px 0 0;
   max-width: 36em;
   font-size: 14px;
   line-height: 1.45;
-  color: var(--muted, #8b909c);
+  color: #c5c9d2;
 }
 .ps-empty-go {
   display: inline-flex;
@@ -25494,7 +25665,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 .ps-h2h-hero-sub {
   margin-top: 4px;
   font-size: 14px;
-  color: #8b909c;
+  color: #c5c9d2;
 }
 .ps-recent {
   margin: 0 0 8px;
@@ -25511,12 +25682,15 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   font-size: 14px;
 }
 .ps-recent-g { font-weight: 600; overflow-wrap: anywhere; }
-.ps-recent-d { color: #8b909c; font-size: 12px; }
+.ps-recent-d { color: #c5c9d2; font-size: 12px; }
 
 @media (min-width: 700px) {
-  .ps-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ps-sheet { align-items: center; }
   #view-history .ps-panel { max-width: min(1120px, 100%); }
+  .ps-best { grid-template-columns: 44px minmax(0, 1fr) 64px 88px; }
+}
+@media (min-width: 980px) {
+  .ps-stats-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); align-items: start; }
 }
 
 </style>
@@ -26069,7 +26243,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 </style>
 </head>
 <body>
-<!-- Build: v90-header-scroll-overlap-2026-12-24 -->
+<!-- Build: v92-history-stats-2026-12-24 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26193,7 +26367,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v90-header-scroll-overlap-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v92-history-stats-2026-12-24</div>
         </div>
       </div>
     </div>
@@ -75801,8 +75975,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 <script id="player-stats">
 /* TallyIt player stats + head-to-head (window.TallyItPlayerStats).
    Pure functions compute from logged games already in History (local + synced).
-   No SQL. UI: History Games | Stats, Friends profile View Stats, friend W-L pill + sheet.
-   Node tests: v3/tests/v56_player_stats_tests.js */
+   No SQL. UI: History Matches | Stats | Rivals, Friends profile View Stats, friend W-L pill.
+   Node tests: v3/tests/v56_player_stats_tests.js, v3/tests/v92_history_stats_tests.js */
 (function (global) {
   'use strict';
 
@@ -75814,6 +75988,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
+  const VP_GAMES = { catan: true, '7wonders': true, terraformingmars: true, viticulture: true };
+  const GAME_ART = {
+    flip7: 'assets/games/flip7.svg', '7wonders': 'assets/games/7wonders.svg', carcassonne: 'assets/games/carcassonne.svg',
+    catan: 'assets/games/catan.svg', ohhell: 'assets/games/ohhell.svg', hearts: 'assets/games/hearts.svg',
+    nertz: 'assets/games/nertz.svg', rummikub: 'assets/games/rummikub.svg', qwirkle: 'assets/games/qwirkle.svg',
+    spoons: 'assets/games/spoons.svg', aeonsend: 'assets/games/aeonsend.svg', backgammon: 'assets/games/backgammon.svg',
+    tickettoride: 'assets/games/tickettoride.svg', terraformingmars: 'assets/games/terraformingmars.svg',
+    euchre: 'assets/euchre/euchre_tile.webp', wingspan: 'assets/games/wingspan.svg',
+    harmonies: 'assets/harmonies/harmonies-box-flat.webp', cascadia: 'assets/games/cascadia.svg',
+    azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
+    betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
+    wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
+    libertalia: 'assets/games/libertalia.jpg', other: 'assets/games/custom.svg'
+  };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
   function cleanName(v) { return String(v == null ? '' : v).trim().replace(/\s+/g, ' '); }
@@ -76047,6 +76235,39 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return Math.round((wins / played) * 100);
   }
 
+  function gameArtOf(gk) {
+    return GAME_ART[gk] || GAME_ART.other;
+  }
+
+  function bestMeta(gk, lowWins, coop) {
+    if (coop) return { bestUnit: '', bestLabel: 'Co-op' };
+    if (lowWins) return { bestUnit: 'pts', bestLabel: 'Best Score' };
+    if (VP_GAMES[gk]) return { bestUnit: 'VP', bestLabel: 'Best VP' };
+    return { bestUnit: 'pts', bestLabel: 'Best pts' };
+  }
+
+  function streakLabel(n) {
+    const v = Math.max(0, Number(n) || 0);
+    return v === 1 ? '1 win' : v + ' wins';
+  }
+
+  function initialOf(name) {
+    const s = cleanName(name);
+    return s ? s.charAt(0).toUpperCase() : '?';
+  }
+
+  function formatWL(w, l, t) {
+    const parts = [String(w), String(l)];
+    if (t) parts.push(String(t));
+    return parts.join('\u2013');
+  }
+
+  function togetherLabel(played, ties) {
+    const games = played + (played === 1 ? ' game together' : ' games together');
+    if (!ties) return games;
+    return games + ' \u00b7 ' + ties + (ties === 1 ? ' tie' : ' ties');
+  }
+
   function betterScore(low, a, b) {
     if (a == null) return b;
     if (b == null) return a;
@@ -76097,7 +76318,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     mine.forEach((g) => {
       let row = byGameMap.get(g.gk);
       if (!row) {
-        row = { gameKey: g.gk, gameName: g.gameName, played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score') };
+        const meta = bestMeta(g.gk, g.lowWins, g.coop);
+        row = { gameKey: g.gk, gameName: g.gameName, art: gameArtOf(g.gk), played: 0, wins: 0, losses: 0, ties: 0, bestScore: null, lowWins: g.lowWins, coop: g.coop, scoreLabel: g.coop ? 'Co-op' : (g.lowWins ? 'Best Score' : 'High Score'), bestUnit: meta.bestUnit, bestLabel: meta.bestLabel };
         byGameMap.set(g.gk, row);
       }
       row.played++;
@@ -76107,10 +76329,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       row.lowWins = row.lowWins || g.lowWins;
       row.coop = row.coop || g.coop;
       row.scoreLabel = row.coop ? 'Co-op' : (row.lowWins ? 'Best Score' : 'High Score');
+      const meta = bestMeta(g.gk, row.lowWins, row.coop);
+      row.bestUnit = meta.bestUnit;
+      row.bestLabel = meta.bestLabel;
       if (!row.coop) row.bestScore = betterScore(row.lowWins, row.bestScore, g.me.score);
     });
     const byGame = [...byGameMap.values()].map((r) => Object.assign(r, { winRate: winRatePct(r.wins, r.played) }))
-      .sort((a, b) => b.played - a.played || a.gameName.localeCompare(b.gameName));
+      .sort((a, b) => b.played - a.played || b.wins - a.wins || a.gameName.localeCompare(b.gameName));
 
     const h2hMap = new Map();
     mine.forEach((g) => {
@@ -76203,63 +76428,133 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function renderEmptyHtml() {
     return '<div class="ps-empty" role="status">'
       + '<p class="ps-empty-t">No logged games yet</p>'
-      + '<p class="ps-empty-s">Finish a game and log it to History. Your wins, streaks, and head-to-head records will show up here.</p>'
-      + '<button type="button" class="ps-empty-go" data-ps="play">Log your first game</button>'
+      + '<p class="ps-empty-s">Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
+      + '<button type="button" class="ps-empty-go" data-ps="play">Play</button>'
       + '</div>';
   }
 
-  function kpi(label, value) {
-    return '<div class="ps-kpi"><div class="ps-kpi-v">' + esc(value) + '</div><div class="ps-kpi-l">' + esc(label) + '</div></div>';
+  function chevronSvg() {
+    return '<svg class="ps-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+  }
+
+  function renderBestRow(r) {
+    const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
+    const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
+    const art = r.art || gameArtOf(r.gameKey);
+    return '<div class="ps-best">'
+      + '<img class="ps-best-art" src="' + esc(art) + '" alt="" width="44" height="44" decoding="async">'
+      + '<div class="ps-best-main"><div class="ps-best-name">' + esc(r.gameName) + '</div>'
+      + '<div class="ps-best-sub">' + r.played + ' played \u00b7 ' + r.wins + (r.wins === 1 ? ' win' : ' wins') + '</div></div>'
+      + '<div class="ps-best-rate">' + esc(wr) + '</div>'
+      + '<div class="ps-best-score"><span class="ps-best-k">' + esc(r.bestLabel || r.scoreLabel || 'Best') + '</span>'
+      + '<span class="ps-best-v">' + esc(best) + '</span></div></div>';
+  }
+
+  function renderHighlightRow(r) {
+    return '<button type="button" class="ps-hl" data-ps-rival="' + esc(r.key) + '">'
+      + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+      + '<span class="ps-hl-main"><span class="ps-hl-name">' + esc(r.name) + '</span>'
+      + '<span class="ps-hl-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span></span>'
+      + '<span class="ps-hl-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+      + chevronSvg()
+      + '</button>';
   }
 
   function renderStatsHtml(stats) {
     if (!stats || stats.empty) return renderEmptyHtml();
     const o = stats.overview;
     const rate = o.winRate == null ? '\u2014' : String(o.winRate) + '%';
-    const time = o.playTimeLabel || '\u2014';
-    let html = '<div class="ps-kpis" role="group" aria-label="Overview">'
-      + kpi('Games Played', o.gamesPlayed)
-      + kpi('Wins', o.wins)
-      + kpi('Win Rate', rate)
-      + kpi('Current Streak', o.currentWinStreak)
-      + kpi('Best Streak', o.bestWinStreak)
-      + kpi('Play Time', time)
+    let html = '<div class="ps-streak" role="group" aria-label="Win streak">'
+      + '<div class="ps-streak-now"><div class="ps-streak-v">' + esc(streakLabel(o.currentWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Current win streak</div></div>'
+      + '<div class="ps-streak-best"><div class="ps-streak-v">' + esc(streakLabel(o.bestWinStreak)) + '</div>'
+      + '<div class="ps-streak-l">Best streak</div></div></div>';
+
+    html += '<div class="ps-strip" role="group" aria-label="Summary">'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.gamesPlayed) + '</div><div class="ps-strip-l">Games</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(o.wins) + '</div><div class="ps-strip-l">Wins</div></div>'
+      + '<div class="ps-strip-c"><div class="ps-strip-v">' + esc(rate) + '</div><div class="ps-strip-l">Win %</div></div>'
       + '</div>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-bygame-h"><h3 id="ps-bygame-h" class="ps-h">By Game</h3>';
-    html += '<div class="ps-table" role="table">';
-    html += '<div class="ps-tr ps-th" role="row"><span role="columnheader">Game</span><span role="columnheader">Played</span><span role="columnheader">Wins</span><span role="columnheader">Win Rate</span><span role="columnheader">Best</span></div>';
-    stats.byGame.forEach((r) => {
-      const best = r.bestScore == null ? '\u2014' : String(r.bestScore);
-      const wr = r.winRate == null ? '\u2014' : String(r.winRate) + '%';
-      html += '<div class="ps-tr" role="row">'
-        + '<span class="ps-gname" role="cell">' + esc(r.gameName) + '<span class="ps-score-k">' + esc(r.scoreLabel) + '</span></span>'
-        + '<span role="cell">' + r.played + '</span>'
-        + '<span role="cell">' + r.wins + '</span>'
-        + '<span role="cell">' + wr + '</span>'
-        + '<span role="cell" title="' + esc(r.scoreLabel) + '">' + esc(best) + '</span>'
-        + '</div>';
-    });
+    html += '<div class="ps-stats-grid">';
+    html += '<section class="ps-card" aria-labelledby="ps-bests-h"><h3 id="ps-bests-h" class="ps-h">Personal Bests</h3><div class="ps-bests">';
+    stats.byGame.forEach((r) => { html += renderBestRow(r); });
     html += '</div></section>';
 
-    html += '<section class="ps-sec" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
+    html += '<section class="ps-card" aria-labelledby="ps-h2h-h"><h3 id="ps-h2h-h" class="ps-h">Head-to-Head</h3>';
     if (!stats.headToHead.length) {
       html += '<p class="ps-muted">No opponents in your logged games yet. Cooperative games count toward your wins, and they do not create a head-to-head record.</p>';
     } else {
-      html += '<div class="ps-h2h-list">';
-      stats.headToHead.forEach((r) => {
-        html += '<details class="ps-h2h"><summary class="ps-h2h-sum"><span class="ps-h2h-name">' + esc(r.name) + '</span>'
-          + '<span class="ps-h2h-rec">' + esc(r.recordLabel) + '</span>'
-          + '<span class="ps-h2h-meta">' + r.played + (r.played === 1 ? ' game' : ' games') + (r.winRate == null ? '' : ' \u00b7 ' + r.winRate + '%') + '</span></summary>'
-          + '<ul class="ps-h2h-games">';
-        r.byGame.forEach((g) => {
-          html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatRecord(g.wins, g.losses, g.ties)) + '</span></li>';
-        });
-        html += '</ul></details>';
-      });
+      html += '<div class="ps-hl-list">';
+      stats.headToHead.slice(0, 3).forEach((r) => { html += renderHighlightRow(r); });
       html += '</div>';
+      html += '<button type="button" class="ps-see-rivals" data-ps="rivals">See all rivals &gt;</button>';
     }
-    html += '</section>';
+    html += '</section></div>';
+    return html;
+  }
+
+  function sharedGamesFor(stats, rival) {
+    if (!stats || !Array.isArray(stats.games) || !rival) return [];
+    return stats.games.filter((g) => {
+      if (!g || g.coop) return false;
+      return (g.seats || []).some((opp) => {
+        if (!opp || opp === g.me) return false;
+        if (g.me && opp.userId && g.me.userId && opp.userId === g.me.userId) return false;
+        if (rival.userId && opp.userId) return String(opp.userId) === String(rival.userId);
+        return normName(opp.name) === normName(rival.name);
+      });
+    }).slice().sort((a, b) => b.when - a.when);
+  }
+
+  function renderRivalDetail(stats, r) {
+    let html = '<div class="ps-rival-detail">';
+    html += '<ul class="ps-h2h-games">';
+    r.byGame.forEach((g) => {
+      html += '<li><span>' + esc(g.gameName) + '</span><span>' + esc(formatWL(g.wins, g.losses, g.ties)) + '</span></li>';
+    });
+    html += '</ul>';
+    const shared = sharedGamesFor(stats, r);
+    if (shared.length) {
+      html += '<p class="ps-rival-h">Shared matches</p><ul class="ps-shared">';
+      shared.forEach((g) => {
+        const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+        const tag = g.outcome === 'win' ? 'Win' : g.outcome === 'loss' ? 'Loss' : 'Tie';
+        html += '<li><button type="button" class="ps-shared-btn" data-ps-game="' + esc(g.id || '') + '">'
+          + '<span class="ps-shared-g">' + esc(g.gameName) + '</span>'
+          + '<span class="ps-shared-r">' + esc(tag) + '</span>'
+          + '<span class="ps-shared-d">' + esc(when) + '</span></button></li>';
+      });
+      html += '</ul>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderRivalsHtml(stats, openKey) {
+    if (!stats || stats.empty) return renderEmptyHtml();
+    if (!stats.headToHead.length) {
+      return '<div class="ps-empty" role="status"><p class="ps-empty-t">No rivals yet</p>'
+        + '<p class="ps-empty-s">Log a competitive game with another player to start a Head-to-Head record.</p></div>';
+    }
+    let html = '<div class="ps-rivals" role="list">';
+    stats.headToHead.forEach((r) => {
+      const open = !!(openKey && r.key === openKey);
+      const wr = r.winRate == null ? 0 : r.winRate;
+      html += '<div class="ps-rival' + (open ? ' is-open' : '') + '" role="listitem">';
+      html += '<button type="button" class="ps-rival-btn" data-ps-rival="' + esc(r.key) + '" aria-expanded="' + (open ? 'true' : 'false') + '">'
+        + '<span class="ps-av" aria-hidden="true">' + esc(initialOf(r.name)) + '</span>'
+        + '<span class="ps-rival-main"><span class="ps-rival-name">' + esc(r.name) + '</span>'
+        + '<span class="ps-rival-sub">' + esc(togetherLabel(r.played, r.ties)) + '</span>'
+        + '<span class="ps-bar" aria-hidden="true"><span class="ps-bar-fill" style="width:' + wr + '%"></span></span></span>'
+        + '<span class="ps-rival-side"><span class="ps-rival-rec">' + esc(formatWL(r.wins, r.losses, r.ties)) + '</span>'
+        + '<span class="ps-rival-pct">' + (r.winRate == null ? '\u2014' : r.winRate + '%') + '</span></span>'
+        + chevronSvg()
+        + '</button>';
+      if (open) html += renderRivalDetail(stats, r);
+      html += '</div>';
+    });
+    html += '</div>';
     return html;
   }
 
@@ -76289,7 +76584,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const PURE = {
     normName, isIncomplete, durationMsOf, formatPlayTime, formatRecord, winRatePct,
-    computePlayerStats, findHeadToHead, renderStatsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf
+    computePlayerStats, findHeadToHead, renderStatsHtml, renderRivalsHtml, renderH2hHtml, renderEmptyHtml, gameKeyOf,
+    streakLabel, formatWL, bestMeta
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -76304,10 +76600,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     close: '<svg class="ps-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
 
-  let histMode = 'games';
+  let histMode = 'matches';
+  let openRivalKey = null;
   let sheetFriend = null;
   let lastFocus = null;
   let refreshing = false;
+
+  function normMode(mode) {
+    if (mode === 'stats' || mode === 'rivals') return mode;
+    return 'matches';
+  }
 
   function byId(id) { return doc.getElementById(id); }
   function state() {
@@ -76351,23 +76653,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const view = byId('view-history');
     if (!view) return null;
     let seg = byId('ps-hist-seg');
-    if (seg) return seg;
     const card = view.querySelector('.card') || view;
     const h2 = card.querySelector('h2');
-    seg = doc.createElement('div');
-    seg.id = 'ps-hist-seg';
-    seg.className = 'ps-seg';
-    seg.setAttribute('role', 'tablist');
-    seg.setAttribute('aria-label', 'History sections');
-    seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="games" aria-selected="true">Games</button>'
-      + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>';
-    if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
-    else card.insertBefore(seg, card.firstChild);
-    seg.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-ps-mode]');
-      if (!b) return;
-      setHistMode(b.getAttribute('data-ps-mode'));
-    });
+    if (!seg) {
+      seg = doc.createElement('div');
+      seg.id = 'ps-hist-seg';
+      seg.className = 'ps-seg';
+      seg.setAttribute('role', 'tablist');
+      seg.setAttribute('aria-label', 'History sections');
+      if (h2 && h2.nextSibling) card.insertBefore(seg, h2.nextSibling);
+      else card.insertBefore(seg, card.firstChild);
+      seg.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ps-mode]');
+        if (!b) return;
+        setHistMode(b.getAttribute('data-ps-mode'));
+      });
+    }
+    if (!seg.querySelector('[data-ps-mode="rivals"]')) {
+      seg.innerHTML = '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="matches" aria-selected="true">Matches</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="stats" aria-selected="false">Stats</button>'
+        + '<button type="button" class="ps-seg-btn" role="tab" data-ps-mode="rivals" aria-selected="false">Rivals</button>';
+    }
     return seg;
   }
 
@@ -76385,17 +76691,56 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     panel.setAttribute('aria-label', 'My Stats');
     if (list && list.parentNode) list.parentNode.appendChild(panel);
     else (view.querySelector('.card') || view).appendChild(panel);
-    panel.addEventListener('click', (e) => {
-      const go = e.target.closest('[data-ps="play"]');
-      if (go && global.showView) global.showView('new');
-    });
+    panel.addEventListener('click', onPanelClick);
     return panel;
   }
 
-  function setHistMode(mode) {
-    histMode = mode === 'stats' ? 'stats' : 'games';
+  function ensureRivalsPanel() {
     const view = byId('view-history');
-    if (view) view.classList.toggle('ps-stats-on', histMode === 'stats');
+    if (!view) return null;
+    let panel = byId('ps-rivals-panel');
+    if (panel) return panel;
+    const list = byId('history-list');
+    panel = doc.createElement('div');
+    panel.id = 'ps-rivals-panel';
+    panel.className = 'ps-panel';
+    panel.hidden = true;
+    panel.setAttribute('role', 'tabpanel');
+    panel.setAttribute('aria-label', 'Rivals');
+    if (list && list.parentNode) list.parentNode.appendChild(panel);
+    else (view.querySelector('.card') || view).appendChild(panel);
+    panel.addEventListener('click', onPanelClick);
+    return panel;
+  }
+
+  function onPanelClick(e) {
+    const go = e.target.closest('[data-ps="play"]');
+    if (go && global.showView) { global.showView('new'); return; }
+    const rivals = e.target.closest('[data-ps="rivals"]');
+    if (rivals) { setHistMode('rivals'); return; }
+    const gameBtn = e.target.closest('[data-ps-game]');
+    if (gameBtn) {
+      const id = gameBtn.getAttribute('data-ps-game');
+      if (id && global.TallyItV26History && global.TallyItV26History.open) global.TallyItV26History.open(id);
+      return;
+    }
+    const rivalBtn = e.target.closest('[data-ps-rival]');
+    if (rivalBtn) {
+      const key = rivalBtn.getAttribute('data-ps-rival');
+      if (histMode !== 'rivals') {
+        openRivalKey = key;
+        setHistMode('rivals');
+      } else {
+        openRivalKey = openRivalKey === key ? null : key;
+        paintRivals();
+      }
+    }
+  }
+
+  function setHistMode(mode) {
+    histMode = normMode(mode);
+    const view = byId('view-history');
+    if (view) view.classList.toggle('ps-stats-on', histMode !== 'matches');
     const seg = ensureHistSeg();
     if (seg) {
       seg.hidden = !signedIn();
@@ -76405,15 +76750,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         b.setAttribute('aria-selected', on ? 'true' : 'false');
       });
     }
-    const panel = ensureStatsPanel();
+    const statsPanel = ensureStatsPanel();
+    const rivalsPanel = ensureRivalsPanel();
     const tools = byId('v27-hl-tools');
     const list = byId('history-list');
-    if (histMode === 'stats') {
+    if (histMode === 'stats' || histMode === 'rivals') {
       if (tools) tools.hidden = true;
       if (list) list.hidden = true;
-      if (panel) { panel.hidden = false; paintStats(); }
+      if (statsPanel) statsPanel.hidden = histMode !== 'stats';
+      if (rivalsPanel) rivalsPanel.hidden = histMode !== 'rivals';
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     } else {
-      if (panel) panel.hidden = true;
+      if (statsPanel) statsPanel.hidden = true;
+      if (rivalsPanel) rivalsPanel.hidden = true;
       if (list) list.hidden = false;
       if (tools && list && list.getAttribute('data-v27-count') !== '0') tools.hidden = false;
     }
@@ -76434,6 +76784,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     setHtml(panel, renderStatsHtml(statsNow()));
+  }
+
+  function paintRivals() {
+    const panel = ensureRivalsPanel();
+    if (!panel) return;
+    if (!signedIn()) {
+      setHtml(panel, '<div class="ps-empty" role="status"><p class="ps-empty-t">Sign in to see your rivals</p><p class="ps-empty-s">Head-to-Head records are counted from games logged to your account.</p></div>');
+      return;
+    }
+    setHtml(panel, renderRivalsHtml(statsNow(), openRivalKey));
   }
 
   function ensureProfileBtn() {
@@ -76496,7 +76856,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (pill.textContent !== rec.recordLabel) pill.textContent = rec.recordLabel;
       const aria = 'Head-to-head vs ' + (friend.displayName || friend.name || rec.name) + ', ' + rec.recordLabel;
       if (pill.getAttribute('aria-label') !== aria) pill.setAttribute('aria-label', aria);
-      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openH2h(friend, rec); };
+      pill.onclick = (e) => { e.preventDefault(); e.stopPropagation(); openRivalFromFriend(friend, rec); };
     });
   }
 
@@ -76524,6 +76884,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.body.appendChild(scrim);
     doc.body.appendChild(sheet);
     return sheet;
+  }
+
+  function openRivalFromFriend(friend, rec) {
+    const row = rec || findHeadToHead(statsNow(), friend);
+    openRivalKey = row && row.key ? row.key : null;
+    if (global.showView) global.showView('history');
+    setHistMode('rivals');
+    const panel = byId('ps-rivals-panel');
+    if (panel) panel.scrollIntoView({ block: 'start' });
   }
 
   function openH2h(friend, rec) {
@@ -76573,17 +76942,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (btn) btn.hidden = true;
       const seg = byId('ps-hist-seg');
       if (seg) seg.hidden = true;
-      if (histMode === 'stats') setHistMode('games');
+      if (histMode !== 'matches') setHistMode('matches');
     }
     ensureHistSeg();
     ensureStatsPanel();
+    ensureRivalsPanel();
     ensureProfileBtn();
-    if (histMode === 'stats') {
+    if (histMode === 'matches') setHistMode('matches');
+    if (histMode === 'stats' || histMode === 'rivals') {
       const tools = byId('v27-hl-tools');
       const list = byId('history-list');
       if (tools && !tools.hidden) tools.hidden = true;
       if (list && !list.hidden) list.hidden = true;
-      paintStats();
+      if (histMode === 'stats') paintStats();
+      else paintRivals();
     }
     paintFriendPills();
     if (sheetFriend && byId('ps-h2h-sheet') && !byId('ps-h2h-sheet').hidden) {
@@ -76612,7 +76984,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   const api = Object.assign({}, PURE, {
-    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow
+    refresh, openMyStats, openH2h, closeH2h, setHistMode, statsNow, openRivalFromFriend
   });
   global.TallyItPlayerStats = api;
 

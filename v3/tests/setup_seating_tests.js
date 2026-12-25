@@ -176,9 +176,9 @@ t('markup keeps friend search input outside the player list so reorder can prese
   assert.ok(searchAt > previewAt, 'friend search stays below the seating preview');
 });
 
-t('cache version is v90-header-scroll-overlap-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v90-header-scroll-overlap-2026-12-24'/m);
+t('cache version is v92-history-stats-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v92-history-stats-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v92-history-stats-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
