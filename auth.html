@@ -403,7 +403,37 @@
     }
   }
 
+  function liveJoinActive() {
+    try { return !!(GATE() && typeof GATE().hasLiveJoin === 'function' && GATE().hasLiveJoin()); } catch (_) { return false; }
+  }
+  function showLiveJoinGuest() {
+    const { loginView, appShell } = getEls();
+    stopChecking();
+    shownUserId = null;
+    gateMode = null;
+    guardSet(false);
+    if (appShell) {
+      appShell.hidden = true;
+      appShell.classList.add('auth-hidden', 'hidden');
+      appShell.style.setProperty('display', 'none', 'important');
+    }
+    if (loginView) {
+      loginView.hidden = true;
+      loginView.classList.add('auth-hidden');
+      loginView.style.setProperty('display', 'none', 'important');
+    }
+    try {
+      if (window.TallyItLiveTable && typeof window.TallyItLiveTable.mountGuestIfNeeded === 'function') {
+        window.TallyItLiveTable.mountGuestIfNeeded();
+      }
+    } catch (_) {}
+  }
   function showSignedOutUI() {
+    const pendingSave = document.getElementById('login-view');
+    if (liveJoinActive() && !(pendingSave && pendingSave.dataset.ltSave === '1')) {
+      showLiveJoinGuest();
+      return;
+    }
     const { loginView, appShell } = getEls();
     if (appShell) {
       appShell.hidden = true;
@@ -693,6 +723,10 @@
     })().finally(() => { setTimeout(() => { unauthCheck = null; }, 3000); });
   }
   async function runGate() {
+    if (liveJoinActive()) {
+      showLiveJoinGuest();
+      return null;
+    }
     const deadline = Date.now() + VERIFY_BUDGET_MS;
     if (isOffline()) { // getSession() can hang offline (expired token refresh retries); decide from storage now
       const stored = readStoredSession();
@@ -778,6 +812,7 @@
     sb.auth.onAuthStateChange((event, session) => {
       setTimeout(() => { // never call Supabase inside the callback (auth lock)
         if (event === 'SIGNED_OUT') { gen++; stopChecking(); applySession(null, 'SIGNED_OUT'); return; }
+        if (liveJoinActive() && event !== 'SIGNED_IN' && event !== 'TOKEN_REFRESHED') return;
         if (!session || !session.user || event === 'INITIAL_SESSION') return;
         const uid = session.user.id;
         if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {

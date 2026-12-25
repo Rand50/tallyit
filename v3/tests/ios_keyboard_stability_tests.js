@@ -15,9 +15,9 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v94-combined-release-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-combined-release-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v94-combined-release-2026-12-24'/m);
+t('cache version is v96-combined-release-2026-12-25', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v96-combined-release-2026-12-25'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v96-combined-release-2026-12-25'/m);
 });
 
 t('game timer keeps the floating pill hidden and skips unchanged hidden writes', () => {

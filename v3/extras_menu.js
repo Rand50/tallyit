@@ -403,6 +403,13 @@
     }
     let html =
       '<div class="tt-ex-sec">' +
+        '<div class="tt-ex-kicker">Live Table</div>' +
+        '<button type="button" class="tt-ex-tool" data-ex="live-table">' +
+          '<span class="tt-ex-tool-lbl">Live Table</span>' +
+          '<span class="tt-ex-tool-hint">Share a live scoreboard</span>' +
+        '</button>' +
+      '</div>' +
+      '<div class="tt-ex-sec">' +
         '<div class="tt-ex-kicker">Timer</div>' +
         '<div class="tt-ex-timer">' +
           '<span class="tt-ex-live" data-ex="timer-live">' + (snap.live || '0:00') + '</span>' +
@@ -487,6 +494,11 @@
     if (k === 'count-inc' && sid) { putCounter(sid, bumpCounter(getCounter(sid), 1)); paintCounter(); return; }
     if (k === 'count-dec' && sid) { putCounter(sid, bumpCounter(getCounter(sid), -1)); paintCounter(); return; }
     if (k === 'count-reset' && sid) { putCounter(sid, resetCounter()); paintCounter(); return; }
+    if (k === 'live-table') {
+      close();
+      if (global.TallyItLiveTable && typeof TallyItLiveTable.openHost === 'function') TallyItLiveTable.openHost();
+      return;
+    }
     if (k === 'tool') {
       const id = t.getAttribute('data-tool');
       if (id === 'scan-castle') {

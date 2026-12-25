@@ -1149,6 +1149,8 @@
       + '<div class="v58-recap-row">'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-cream" data-v58="save">' + IC_SAVE + '<span>Save Photo</span></button>'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-outline" data-v58="done"><span>Done</span></button>'
+      + '</div>'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-outline v58-recap-again" data-v58="play-again"><span>Play again with this crew</span></button>'
       + '</div></div></div>';
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', onSheetClick);
@@ -1219,6 +1221,16 @@
     if (k === 'close' || k === 'done') closeSheet();
     else if (k === 'share') shareImage();
     else if (k === 'save') saveImage();
+    else if (k === 'play-again') playAgainWithCrew();
+  }
+
+  function playAgainWithCrew() {
+    const rec = clone(pendingRecord || current && current.recap) || null;
+    closeSheet();
+    if (!rec) return;
+    try {
+      if (global.TallyItRematch && typeof TallyItRematch.start === 'function') TallyItRematch.start(rec);
+    } catch (_) {}
   }
 
   function hookLoggedGames() {

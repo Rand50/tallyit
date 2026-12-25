@@ -14,6 +14,7 @@
   const IDLE_MS = 4000;                      // no touch/key for this long before an automatic reload
   const SW_ASK_MS = 1500;                    // how long to wait for the worker to name its build
   const GUARD_KEY = 'tt_au_guard';
+  const PILL_DISMISS_KEY = 'tt_au_pill_dismissed';
   const GUARD_TTL_MS = 30 * 60 * 1000;       // forget old reload records
   const GUARD_MAX = 2;                       // automatic reloads per session window, any target
   // Policy: a game parked on Home (saved in "In Progress") does not block the reload, because the app already lands on Home with
@@ -57,6 +58,14 @@
     const g = readGuard(store, now);
     g.r.push({ b: String(target), t: now });
     store.setItem(GUARD_KEY, JSON.stringify(g));
+  }
+  function updatePillLabel() { return 'New version ready'; }
+  function updatePillRefreshLabel() { return 'Refresh'; }
+  function shouldShowUpdatePill(state) {
+    if (!state || !state.pending || state.dismissed) return false;
+    const reason = String(state.reason || '');
+    if (!reason || reason === 'idle') return false;
+    return true;
   }
 
   /* ---------- controller (all side effects injected, so Node can test it) ---------- */
@@ -111,7 +120,12 @@
       st.reloaded = true; stopPoll(); d.reload();
       return 'reloaded';
     }
-    return { state: st, check, onControllerChange, tryApply, mark, verify, activate };
+    function applyNow() {
+      if (!st.pending || st.reloaded) return 'none';
+      st.reloaded = true; stopPoll(); d.reload();
+      return 'reloaded';
+    }
+    return { state: st, check, onControllerChange, tryApply, applyNow, mark, verify, activate };
   }
 
   /* ---------- browser wiring ---------- */
@@ -170,6 +184,87 @@
     const el = doc.getElementById('tt-build-stamp');
     if (el) { el.textContent = stampText(state.build, state.pending); el.setAttribute('data-update', state.pending ? 'ready' : 'none'); }
   }
+  function pillDismissed(w, target) {
+    try { return w.sessionStorage.getItem(PILL_DISMISS_KEY) === String(target || '1'); } catch (_) { return false; }
+  }
+  function dismissPill(w, target) {
+    try { w.sessionStorage.setItem(PILL_DISMISS_KEY, String(target || '1')); } catch (_) {}
+  }
+  function ensurePillCss(doc) {
+    if (doc.getElementById('tt-update-pill-css')) return;
+    const s = doc.createElement('style');
+    s.id = 'tt-update-pill-css';
+    s.textContent = [
+      '#tt-update-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:65;display:inline-flex;align-items:center;gap:10px;',
+      'max-width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:8px 12px 8px 14px;border-radius:999px;',
+      'background:#f6f1e7;color:#162235;border:1px solid rgba(22,34,53,.12);box-shadow:0 8px 24px rgba(0,0,0,.28);',
+      'bottom:calc(var(--tt-nav-h,64px) + var(--tt-sab,0px) + 12px)}',
+      'body.tt-update-pill-on #view-new[data-v21-step="setup"] #setup-screen{margin-bottom:76px}',
+      '#tt-update-pill[hidden]{display:none!important}',
+      '#tt-update-pill .tt-update-dot{width:8px;height:8px;border-radius:50%;background:#21a68e;flex:none}',
+      '#tt-update-pill .tt-update-label{font-size:14px;font-weight:700;color:#162235;white-space:nowrap}',
+      '#tt-update-pill .tt-update-refresh{min-height:44px;min-width:44px;padding:6px 14px;border:0;border-radius:999px;background:#1d6f67;color:#ffffff;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}',
+      '#tt-update-pill .tt-update-x{min-height:44px;min-width:44px;border:0;background:transparent;color:#4d5a68;font-size:20px;cursor:pointer}'
+    ].join('');
+    doc.head.appendChild(s);
+  }
+  function renderPill(w, state, ctl) {
+    const doc = w.document;
+    ensurePillCss(doc);
+    let el = doc.getElementById('tt-update-pill');
+    if (!el) {
+      el = doc.createElement('div');
+      el.id = 'tt-update-pill';
+      el.hidden = true;
+      el.setAttribute('role', 'status');
+      doc.body.appendChild(el);
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-tt-update-x]')) {
+          dismissPill(w, (ctl && ctl.state && ctl.state.target) || '1');
+          el.hidden = true;
+          doc.body.classList.remove('tt-update-pill-on');
+          const screen = doc.getElementById('setup-screen');
+          if (screen) { screen.style.maxHeight = ''; screen.style.overflowY = ''; }
+        } else if (e.target.closest('[data-tt-update-refresh]')) {
+          try { ctl.applyNow(); } catch (_) { w.location.reload(); }
+        }
+      });
+    }
+    const show = shouldShowUpdatePill({ pending: state.pending, reason: state.reason, dismissed: pillDismissed(w, state.target) });
+    doc.body.classList.toggle('tt-update-pill-on', !!show);
+    if (!show) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<span class="tt-update-dot" aria-hidden="true"></span>'
+      + '<span class="tt-update-label">' + updatePillLabel() + '</span>'
+      + '<button type="button" class="tt-update-refresh" data-tt-update-refresh="1">' + updatePillRefreshLabel() + '</button>'
+      + '<button type="button" class="tt-update-x" data-tt-update-x="1" aria-label="Dismiss update notice">×</button>';
+    let topLimit = w.innerHeight;
+    const nav = doc.querySelector('.bottom-nav');
+    if (nav) topLimit = Math.min(topLimit, nav.getBoundingClientRect().top);
+    const cta = doc.getElementById('v21-sticky-cta');
+    if (cta && !cta.hidden) {
+      const r = cta.getBoundingClientRect();
+      if (r.height > 8) topLimit = Math.min(topLimit, r.top);
+    }
+    const dock = doc.getElementById('v262-ctl');
+    if (dock && w.getComputedStyle(dock).visibility !== 'hidden') {
+      const r = dock.getBoundingClientRect();
+      if (r.height > 8 && r.top < w.innerHeight) topLimit = Math.min(topLimit, r.top);
+    }
+    el.style.top = 'auto';
+    el.style.bottom = Math.max(12, Math.round(w.innerHeight - topLimit + 8)) + 'px';
+    const screen = doc.getElementById('setup-screen');
+    if (screen) {
+      if (doc.body.classList.contains('tt-update-pill-on') && doc.querySelector('#view-new.view.active[data-v21-step="setup"]')) {
+        const room = Math.max(240, Math.round(topLimit - 84 - screen.getBoundingClientRect().top));
+        screen.style.maxHeight = room + 'px';
+        screen.style.overflowY = 'auto';
+      } else {
+        screen.style.maxHeight = '';
+        screen.style.overflowY = '';
+      }
+    }
+  }
 
   function start(w) {
     w = w || global;
@@ -198,7 +293,7 @@
       updateRegistration: () => (reg ? reg.update() : Promise.resolve()),
       activateWaiting: () => { if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); },
       setInterval: (f, ms) => w.setInterval(f, ms), clearInterval: (id) => w.clearInterval(id),
-      onChange: (s) => renderStamp(doc, s)
+      onChange: (s) => { renderStamp(doc, s); renderPill(w, Object.assign({ reason: ctl.state.reason, target: ctl.state.target }, s), ctl); }
     });
     sw.addEventListener('controllerchange', () => { ctl.onControllerChange(); });
     // After any check, keep nudging for 30s: a worker that finishes installing but sits in "waiting" is told to take over (the update job can start before this page is listening).
@@ -229,7 +324,7 @@
     return api;
   }
 
-  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, GUARD_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
+  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, shouldShowUpdatePill, updatePillLabel, updatePillRefreshLabel, GUARD_KEY, PILL_DISMISS_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
   if (typeof document !== 'undefined' && typeof module === 'undefined') { try { start(global); } catch (_) {} }
   return api;
 });

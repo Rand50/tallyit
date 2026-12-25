@@ -187,12 +187,31 @@
   }
   function cancelAsk() { if (pendingAsk) pendingAsk.resolve('cancel'); closeKeep(); }
 
+  // Narrow guest exception: ?join=<code> opens the read-only Live Table scoreboard with no sign-in.
+  // Every other route stays gated. Detection lives here so auth.html can skip the card.
+  function liveJoinCode(href) {
+    try {
+      const u = new URL(String(href || (global.location && global.location.href) || ''), 'https://tallyit.fun/');
+      if (!u.searchParams.has('join')) return null;
+      return String(u.searchParams.get('join') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    } catch (_) { return null; }
+  }
+  function hasLiveJoin(href) {
+    try {
+      const u = new URL(String(href || (global.location && global.location.href) || ''), 'https://tallyit.fun/');
+      return u.searchParams.has('join');
+    } catch (_) {
+      return /[?&]join=/i.test(String(href || ''));
+    }
+  }
+
   global.TallyItAuthGate = {
     ownerId: () => activeOwner,
     prepareOwner, keepLegacy, dismissLegacy, pendingLegacy, askKeep, cancelAsk,
     signedOut: () => { activeOwner = null; cancelAsk(); },
     markVerified, clearVerified, withinGrace, lastVerified,
+    liveJoinCode, hasLiveJoin,
     GRACE_MS, LIVE_KEYS: LIVE_KEYS.slice(), OWNER_KEY, STASH_PREFIX, VERIFIED_KEY,
     _counts: counts, _keepCopy: keepCopy
   };
-})(window);
+})(typeof window !== 'undefined' ? window : globalThis);
