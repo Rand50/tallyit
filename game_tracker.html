@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v94-combined-release-2026-12-24">
+<meta name="score-tracker-build" content="v95-core-ux-polish-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -26110,6 +26110,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 .v58-recap-check .v58-check { width: 20px; height: 20px; }
 .v58-recap-sheet:not(.is-logged) .v58-recap-check { display: none; }
+.v58-recap-sheet:not(.is-logged) .v58-recap-again { display: none; }
 .v58-recap-title {
   flex: 0 1 auto; min-width: 0; margin: 0;
   font-size: 22px; font-weight: 700; line-height: 1.25; outline: none; color: #faf6ee;
@@ -26127,7 +26128,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 }
 .v58-recap-preview {
   display: block; width: auto; max-width: 100%; height: auto;
-  max-height: calc(100vh - 230px - var(--tt-sat-c, 0px) - var(--tt-sab, 0px));
+  max-height: calc(100vh - 286px - var(--tt-sat-c, 0px) - var(--tt-sab, 0px));
   margin: 0 auto; object-fit: contain;
   border-radius: 18px; background: #faf6ee;
   box-shadow: 0 18px 40px rgba(8, 16, 20, 0.38);
@@ -26155,7 +26156,7 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
 @media (min-width: 700px) {
   .v58-recap-sheet { align-items: center; padding: 24px; }
   .v58-recap-panel { width: min(460px, 100%); max-height: 100%; }
-  .v58-recap-preview { max-height: calc(100vh - 230px); }
+  .v58-recap-preview { max-height: calc(100vh - 286px); }
   .v58-recap-actions { margin-top: 22px; }
 }
 
@@ -26466,7 +26467,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 </style>
 </head>
 <body>
-<!-- Build: v94-combined-release-2026-12-24 -->
+<!-- Build: v95-core-ux-polish-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -26591,7 +26592,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v94-combined-release-2026-12-24</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v95-core-ux-polish-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -26745,9 +26746,11 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
       <div id="setup-players-section">
         <h3 style="margin-top:1.1rem">Players</h3>
         <p id="setup-seating-hint" class="setup-seating-hint" hidden>Match this order to seats around the table.</p>
+        <div id="setup-last-night" hidden></div>
 
         <!-- Signed-in user pre-selected as a (You) chip + selected friends/guests -->
         <div class="player-list" id="player-chips"></div>
+        <div id="setup-recent-pills" hidden></div>
         <div id="setup-seating-preview" class="setup-seating-preview" hidden></div>
         <div id="setup-active-group-note" class="soc-active-group-note hidden" hidden>
           <span id="setup-active-group-label"></span>
@@ -53396,6 +53399,342 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* TallyIt v95 core usage polish: last night's crew, saved recent names,
+   non-destructive setup removal, and + Name pills. Pure helpers export for Node. */
+(function (global) {
+  'use strict';
+
+  const INSTALL_KEY = 'tt_install_tip_dismissed';
+
+  function lc(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+  function clean(v) { return String(v == null ? '' : v).trim(); }
+
+  function nameOf(p) {
+    if (p == null) return '';
+    if (typeof p === 'string') return clean(p);
+    return clean(p.name || p.display_name || p.displayName);
+  }
+
+  function flattenPlayers(list) {
+    const out = [];
+    const seen = new Set();
+    (Array.isArray(list) ? list : []).forEach((p) => {
+      if (p && typeof p === 'object') {
+        const team = p.partners || p.members;
+        if (Array.isArray(team) && team.length) {
+          team.forEach((m) => {
+            const n = nameOf(m);
+            const k = lc(n);
+            if (n && !seen.has(k)) { seen.add(k); out.push(n); }
+          });
+          return;
+        }
+      }
+      const n = nameOf(p);
+      const k = lc(n);
+      if (n && !seen.has(k)) { seen.add(k); out.push(n); }
+    });
+    return out;
+  }
+
+  function stampOf(rec) {
+    const n = Date.parse((rec && (rec.endTime || rec.startTime || rec.created_at)) || 0);
+    return Number.isFinite(n) ? n : 0;
+  }
+
+  function lastNightCrew(history) {
+    if (!Array.isArray(history) || !history.length) return [];
+    let rec = history[0];
+    let best = stampOf(rec);
+    history.forEach((g) => {
+      const t = stampOf(g);
+      if (t > best) { best = t; rec = g; }
+    });
+    return flattenPlayers(rec && (rec.players || rec.participants || rec.game_participants));
+  }
+
+  function lastNightCrewView(opts) {
+    opts = opts || {};
+    const names = lastNightCrew(opts.history);
+    const current = new Set((opts.currentNames || []).map(lc).filter(Boolean));
+    const missing = names.filter((n) => !current.has(lc(n)));
+    const show = names.length > 0 && missing.length > 0;
+    return {
+      show: show,
+      names: names,
+      missing: missing,
+      label: "Last night's crew · 1 tap",
+      subtitle: names.join(', '),
+      action: 'Add all'
+    };
+  }
+
+  function fillLastNightCrew(opts) {
+    opts = opts || {};
+    const max = opts.maxPlayers > 0 ? opts.maxPlayers : Infinity;
+    const out = [];
+    const seen = new Set();
+    (opts.currentNames || []).forEach((n) => {
+      const name = clean(n);
+      const k = lc(name);
+      if (name && !seen.has(k) && out.length < max) { seen.add(k); out.push(name); }
+    });
+    (opts.crew || []).forEach((n) => {
+      const name = clean(n);
+      const k = lc(name);
+      if (name && !seen.has(k) && out.length < max) { seen.add(k); out.push(name); }
+    });
+    return out;
+  }
+
+  function removeFromSetup(opts) {
+    opts = opts || {};
+    const name = lc(opts.name);
+    return {
+      saved: (opts.saved || []).slice(),
+      setup: (opts.setup || []).filter((n) => lc(n) !== name)
+    };
+  }
+
+  function forgetSavedName(opts) {
+    opts = opts || {};
+    const name = lc(opts.name);
+    return {
+      saved: (opts.saved || []).filter((n) => lc(n) !== name),
+      setup: (opts.setup || []).filter((n) => lc(n) !== name)
+    };
+  }
+
+  function recentNamePills(opts) {
+    opts = opts || {};
+    const current = new Set((opts.currentNames || []).map(lc).filter(Boolean));
+    const out = [];
+    const seen = new Set();
+    (opts.saved || []).forEach((n) => {
+      const name = clean(n);
+      const k = lc(name);
+      if (!name || seen.has(k) || current.has(k)) return;
+      seen.add(k);
+      out.push(name);
+    });
+    return out;
+  }
+
+  function addRecentName(opts) {
+    opts = opts || {};
+    const saved = (opts.saved || []).slice();
+    const setup = (opts.setup || []).slice();
+    const name = clean(opts.name);
+    const max = opts.maxPlayers > 0 ? opts.maxPlayers : Infinity;
+    if (!name) return { saved: saved, setup: setup, blocked: false };
+    if (setup.length >= max && !setup.some((n) => lc(n) === lc(name))) {
+      return { saved: saved, setup: setup, blocked: true };
+    }
+    if (!saved.some((n) => lc(n) === lc(name))) saved.push(name);
+    if (!setup.some((n) => lc(n) === lc(name))) setup.push(name);
+    return { saved: saved, setup: setup, blocked: false };
+  }
+
+  function isStandalone(opts) {
+    opts = opts || {};
+    if (opts.standalone === true || opts.displayModeStandalone === true) return true;
+    if (opts.navigatorStandalone === true) return true;
+    return false;
+  }
+
+  function shouldShowInstallTip(opts) {
+    opts = opts || {};
+    if (isStandalone(opts)) return false;
+    if (!(opts.gamesLogged >= 1)) return false;
+    if (opts.dismissed) return false;
+    if (opts.view && opts.view !== 'view-new') return false;
+    if (opts.setupStep && opts.setupStep !== 'choose') return false;
+    return true;
+  }
+
+  function isIosDevice(ua, nav) {
+    const s = String(ua || '');
+    if (/iPhone|iPad|iPod/i.test(s)) return true;
+    if (nav && /Macintosh/i.test(s) && Number(nav.maxTouchPoints) > 1) return true;
+    return false;
+  }
+
+  function installTipCopy(opts) {
+    opts = opts || {};
+    if (opts.ios) {
+      return {
+        title: 'Add TallyIt to your Home Screen',
+        steps: ['Tap Share', 'Tap Add to Home Screen', 'Tap Add'],
+        installLabel: '',
+        dismissLabel: 'Not now'
+      };
+    }
+    if (opts.canPrompt) {
+      return {
+        title: 'Install TallyIt',
+        steps: [],
+        installLabel: 'Install TallyIt',
+        dismissLabel: 'Not now'
+      };
+    }
+    return {
+      title: 'Add TallyIt to your Home Screen',
+      steps: ['Tap the Chrome menu', 'Tap Install app or Add to Home screen', 'Tap Install'],
+      installLabel: '',
+      dismissLabel: 'Not now'
+    };
+  }
+
+  const PURE = {
+    INSTALL_KEY, lastNightCrew, lastNightCrewView, fillLastNightCrew,
+    removeFromSetup, forgetSavedName, recentNamePills, addRecentName,
+    shouldShowInstallTip, installTipCopy, isIosDevice, flattenPlayers
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) return;
+
+  const STYLE_ID = 'tt-core-ux-css';
+  const CSS = [
+    '#setup-last-night{margin:0 0 12px}',
+    '#setup-last-night[hidden],#setup-recent-pills[hidden]{display:none!important}',
+    '.tt-crew-card{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border-radius:14px;',
+    'border:1px solid var(--st-accent-border,rgba(212,168,83,.45));background:var(--st-accent-soft,rgba(212,168,83,.16));color:var(--st-text,#f4f1ea)}',
+    '.tt-crew-copy{flex:1;min-width:0}',
+    '.tt-crew-label{display:block;font-size:14px;font-weight:700;line-height:1.3;color:var(--st-text,#f4f1ea)}',
+    '.tt-crew-sub{display:block;margin-top:2px;font-size:13px;font-weight:600;line-height:1.35;color:var(--st-text,#f4f1ea);overflow-wrap:anywhere}',
+    '.tt-crew-add{flex:none;min-width:44px;min-height:44px;padding:0 14px;border-radius:12px;border:0;cursor:pointer;',
+    'background:var(--st-text,#f4f1ea);color:var(--st-input-bg,#0c0d10);font-size:14px;font-weight:700;line-height:1}',
+    '#setup-recent-pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}',
+    '.tt-recent-pill{display:inline-flex;align-items:center;gap:2px;min-height:44px;padding:0 4px 0 12px;border-radius:20px;',
+    'border:1px solid var(--st-surface-border,rgba(255,255,255,.18));background:var(--st-chip-bg,#1c1f26);color:var(--st-chip-text,#f4f1ea);',
+    'font-size:14px;font-weight:700;line-height:1}',
+    '.tt-recent-pill button{min-width:44px;min-height:44px;border:0;background:transparent;color:inherit;cursor:pointer;font:inherit}',
+    '.tt-recent-add{padding:0 8px 0 0}',
+    '.tt-recent-forget{opacity:.86;font-size:18px;font-weight:600}'
+  ].join('');
+
+  function ensureCss() {
+    if (doc.getElementById(STYLE_ID)) return;
+    const s = doc.createElement('style');
+    s.id = STYLE_ID;
+    s.textContent = CSS;
+    doc.head.appendChild(s);
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function currentSetupNames() {
+    try {
+      const chips = doc.querySelectorAll('#player-chips .player-chip');
+      const names = [];
+      chips.forEach((c) => {
+        const ident = c.querySelector('.seat-identity');
+        const clone = (ident || c).cloneNode(true);
+        clone.querySelectorAll('button').forEach((b) => b.remove());
+        const t = clean(clone.textContent).replace(/\bYou\b/g, '').trim();
+        if (t) names.push(t);
+      });
+      return names;
+    } catch (_) { return []; }
+  }
+
+  function savedNames() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      return (st && st.players) || [];
+    } catch (_) { return []; }
+  }
+
+  function historyList() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      return (st && st.history) || [];
+    } catch (_) { return []; }
+  }
+
+  function gameLimits() {
+    try {
+      const setup = global.ScoreTracker && ScoreTracker.getSetup && ScoreTracker.getSetup();
+      const games = (global.ScoreTracker && ScoreTracker.GAMES) || [];
+      const g = games.find((x) => x.id === (setup && setup.game)) || {};
+      return { min: g.minPlayers || 0, max: g.maxPlayers || 0 };
+    } catch (_) { return { min: 0, max: 0 }; }
+  }
+
+  function renderSetupExtras() {
+    ensureCss();
+    const crewHost = doc.getElementById('setup-last-night');
+    const pillHost = doc.getElementById('setup-recent-pills');
+    if (!crewHost && !pillHost) return;
+    const current = currentSetupNames();
+    const view = lastNightCrewView({ history: historyList(), currentNames: current });
+    if (crewHost) {
+      if (!view.show) {
+        crewHost.hidden = true;
+        crewHost.innerHTML = '';
+      } else {
+        crewHost.hidden = false;
+        crewHost.innerHTML = '<div class="tt-crew-card" role="group" aria-label="' + esc(view.label) + '">'
+          + '<div class="tt-crew-copy"><span class="tt-crew-label">' + esc(view.label) + '</span>'
+          + '<span class="tt-crew-sub">' + esc(view.subtitle) + '</span></div>'
+          + '<button type="button" class="tt-crew-add" data-tt-crew-add="1">' + esc(view.action) + '</button></div>';
+      }
+    }
+    if (pillHost) {
+      const self = (() => { try { return ScoreTracker.getState().selfPlayer; } catch (_) { return null; } })();
+      const hide = new Set(current.map(lc));
+      if (self && self.name) hide.add(lc(self.name));
+      const pills = recentNamePills({ saved: savedNames(), currentNames: Array.from(hide) });
+      if (!pills.length) {
+        pillHost.hidden = true;
+        pillHost.innerHTML = '';
+      } else {
+        pillHost.hidden = false;
+        pillHost.innerHTML = pills.map((n) => '<span class="tt-recent-pill">'
+          + '<button type="button" class="tt-recent-add" data-tt-recent-add="' + esc(n) + '">+ ' + esc(n) + '</button>'
+          + '<button type="button" class="tt-recent-forget" data-tt-recent-forget="' + esc(n) + '" aria-label="Forget ' + esc(n) + '">×</button>'
+          + '</span>').join('');
+      }
+    }
+  }
+
+  function onClick(e) {
+    const addCrew = e.target && e.target.closest && e.target.closest('[data-tt-crew-add]');
+    if (addCrew) {
+      e.preventDefault();
+      if (typeof global.applyLastNightCrew === 'function') global.applyLastNightCrew();
+      return;
+    }
+    const add = e.target && e.target.closest && e.target.closest('[data-tt-recent-add]');
+    if (add) {
+      e.preventDefault();
+      const name = add.getAttribute('data-tt-recent-add');
+      if (typeof global.addRecentSavedPlayer === 'function') global.addRecentSavedPlayer(name);
+      return;
+    }
+    const forget = e.target && e.target.closest && e.target.closest('[data-tt-recent-forget]');
+    if (forget) {
+      e.preventDefault();
+      const name = forget.getAttribute('data-tt-recent-forget');
+      if (typeof global.forgetSavedPlayer === 'function') global.forgetSavedPlayer(name);
+    }
+  }
+
+  function init() {
+    ensureCss();
+    doc.addEventListener('click', onClick);
+    renderSetupExtras();
+  }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+  else init();
+
+  global.TallyItCoreUx = Object.assign({ renderSetupExtras: renderSetupExtras, gameLimits: gameLimits }, PURE);
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* Score Tracker engine — 7 Wonders Illuminated Papyrus Ledger (3–7p, category-by-category, auto Science, coin tiebreaker), Rummikub Classic Blue & Ivory Rack (2–6p, Points Up / Classic +/−, tile calculator), social layer (you, friends, groups, shared history), game-agnostic shell, per-game scoring, Catan wood/parchment theme, Flip 7 coastal card theme, Carcassonne sunlit meadow tally, Nertz Midnight Parlor & Gold Foil (Solo + unlimited Partners/Teams). */
 (function (global) {
   'use strict';
@@ -54221,7 +54560,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function selectGameNow(id) {
     if (gameById(id).id !== id) return;
     v21ClearSetupAlerts(id);
-    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = [];
+    selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; deselected.clear();
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
   }
   function selectGame(id) {
@@ -54235,7 +54574,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function v21OpenSetup() { v21Step = 'setup'; v21HoldStep = true; try { showView('new'); } finally { v21HoldStep = false; } }
   function quickStart(id) {
     if (!gameById(id) || gameById(id).id !== id) id = selectedGame;
-    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = [];
+    selectedGame = id; selectedVersion = null; rematchRoster = null; setupSeatOrder = []; deselected.clear();
     v21OpenSetup();
   }
   function togglePlayer(i, on) { const n = players[i]; if (n === undefined) return; on ? deselected.delete(n) : deselected.add(n); v21UpdateSetupMeta(); }
@@ -54255,12 +54594,64 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     setEmptyNameHint(false);
     input.value = '';
-    if (players.some((p) => p.toLowerCase() === name.toLowerCase())) return;
+    const existing = players.find((p) => p.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      deselected.delete(existing);
+      renderSetupPlayers();
+      return;
+    }
     players.push(name); renderSetupPlayers(); saveData();
   }
   function removePlayer(i) {
     if (players[i] === undefined) return;
-    deselected.delete(players[i]); players.splice(i, 1); renderSetupPlayers(); saveData();
+    deselected.add(players[i]);
+    renderSetupPlayers();
+  }
+  function forgetSavedPlayer(name) {
+    const want = String(name || '').trim().toLowerCase();
+    const i = players.findIndex((p) => p.toLowerCase() === want);
+    if (i < 0) return;
+    deselected.delete(players[i]);
+    players.splice(i, 1);
+    renderSetupPlayers();
+    saveData();
+  }
+  function addRecentSavedPlayer(name) {
+    const n = String(name || '').trim();
+    if (!n) return false;
+    const g = gameById(selectedGame);
+    const max = g && g.maxPlayers ? g.maxPlayers : 0;
+    if (max && setupParticipants().length >= max) return false;
+    const existing = players.find((p) => p.toLowerCase() === n.toLowerCase());
+    if (existing) deselected.delete(existing);
+    else { players.push(n); saveData(); }
+    renderSetupPlayers();
+    return true;
+  }
+  function applyLastNightCrew() {
+    const ux = global.TallyItCoreUx;
+    if (!ux || typeof ux.lastNightCrew !== 'function') return false;
+    const crew = ux.lastNightCrew(history);
+    if (!crew.length) return false;
+    const g = gameById(selectedGame);
+    const max = g && g.maxPlayers ? g.maxPlayers : 0;
+    const current = setupParticipants().map((p) => p.name);
+    const next = ux.fillLastNightCrew({ crew: crew, currentNames: current, maxPlayers: max || 99 });
+    const uid = currentUser ? String(currentUser.id) : null;
+    next.forEach((name) => {
+      if (selfPlayer && lc(selfPlayer.name) === lc(name)) { selfIncluded = true; return; }
+      const friend = (social.friends.accepted || []).find((f) => lc(memberName(f)) === lc(name));
+      if (friend && uid && String(friend.userId) !== uid) {
+        if (!setupFriends.some((f) => String(f.userId) === String(friend.userId))) setupFriends.push({ name: memberName(friend), userId: friend.userId });
+        return;
+      }
+      const existing = players.find((p) => lc(p) === lc(name));
+      if (existing) deselected.delete(existing);
+      else players.push(name);
+    });
+    saveData();
+    renderSetupPlayers();
+    return true;
   }
   // AeonsEndUI.pending() is { mages: { [playerName]: mageId } or mageId[], nemesis, difficulty }.
   // Missing mage or nemesis is a hard stop: Start does not invent a default table.
@@ -58497,6 +58888,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const fp = byId('setup-friend-picks'); if (fp) fp.innerHTML = acc.map((f) => ui.renderFriendPickPill(f, setupFriends.some((s) => s.userId === f.userId))).join('');
     }
     syncSetupFriendSearch();
+    try { if (global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   function setupFriendSearchContext() {
     const acc = social.friends.accepted || [];
@@ -59236,7 +59628,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   registerDockGames();
 
   Object.assign(global, {
-    onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, startGame, discardGame,
+    onAuthReady, onAuthSignedOut, showView, selectGame, quickStart, togglePlayer, addPlayer, removePlayer, forgetSavedPlayer, addRecentSavedPlayer, applyLastNightCrew, startGame, discardGame,
     ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
@@ -65884,6 +66276,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const IDLE_MS = 4000;                      // no touch/key for this long before an automatic reload
   const SW_ASK_MS = 1500;                    // how long to wait for the worker to name its build
   const GUARD_KEY = 'tt_au_guard';
+  const PILL_DISMISS_KEY = 'tt_au_pill_dismissed';
   const GUARD_TTL_MS = 30 * 60 * 1000;       // forget old reload records
   const GUARD_MAX = 2;                       // automatic reloads per session window, any target
   // Policy: a game parked on Home (saved in "In Progress") does not block the reload, because the app already lands on Home with
@@ -65927,6 +66320,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = readGuard(store, now);
     g.r.push({ b: String(target), t: now });
     store.setItem(GUARD_KEY, JSON.stringify(g));
+  }
+  function updatePillLabel() { return 'New version ready · Refresh'; }
+  function shouldShowUpdatePill(state) {
+    if (!state || !state.pending || state.dismissed) return false;
+    const reason = String(state.reason || '');
+    if (!reason || reason === 'idle') return false;
+    return true;
   }
 
   /* ---------- controller (all side effects injected, so Node can test it) ---------- */
@@ -65981,7 +66381,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       st.reloaded = true; stopPoll(); d.reload();
       return 'reloaded';
     }
-    return { state: st, check, onControllerChange, tryApply, mark, verify, activate };
+    function applyNow() {
+      if (!st.pending || st.reloaded) return 'none';
+      st.reloaded = true; stopPoll(); d.reload();
+      return 'reloaded';
+    }
+    return { state: st, check, onControllerChange, tryApply, applyNow, mark, verify, activate };
   }
 
   /* ---------- browser wiring ---------- */
@@ -66040,6 +66445,83 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const el = doc.getElementById('tt-build-stamp');
     if (el) { el.textContent = stampText(state.build, state.pending); el.setAttribute('data-update', state.pending ? 'ready' : 'none'); }
   }
+  function pillDismissed(w, target) {
+    try { return w.sessionStorage.getItem(PILL_DISMISS_KEY) === String(target || '1'); } catch (_) { return false; }
+  }
+  function dismissPill(w, target) {
+    try { w.sessionStorage.setItem(PILL_DISMISS_KEY, String(target || '1')); } catch (_) {}
+  }
+  function ensurePillCss(doc) {
+    if (doc.getElementById('tt-update-pill-css')) return;
+    const s = doc.createElement('style');
+    s.id = 'tt-update-pill-css';
+    s.textContent = [
+      '#tt-update-pill{position:fixed;left:50%;transform:translateX(-50%);z-index:65;display:flex;align-items:center;gap:6px;',
+      'max-width:min(420px,calc(100% - 24px));box-sizing:border-box;padding:4px 4px 4px 14px;border-radius:999px;',
+      'background:#f4f1ea;color:#0c0d10;border:1px solid #0c0d10;box-shadow:0 8px 20px rgba(0,0,0,.28);',
+      'bottom:calc(var(--tt-nav-h,64px) + var(--tt-sab,0px) + 12px)}',
+      'body.tt-update-pill-on #view-new[data-v21-step="setup"] #setup-screen{margin-bottom:76px}',
+      '#tt-update-pill[hidden]{display:none!important}',
+      '#tt-update-pill .tt-update-refresh{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:999px;background:#0c0d10;color:#f4f1ea;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}',
+      '#tt-update-pill .tt-update-x{min-height:44px;min-width:44px;border:0;background:transparent;color:#0c0d10;font-size:20px;cursor:pointer}'
+    ].join('');
+    doc.head.appendChild(s);
+  }
+  function renderPill(w, state, ctl) {
+    const doc = w.document;
+    ensurePillCss(doc);
+    let el = doc.getElementById('tt-update-pill');
+    if (!el) {
+      el = doc.createElement('div');
+      el.id = 'tt-update-pill';
+      el.hidden = true;
+      el.setAttribute('role', 'status');
+      doc.body.appendChild(el);
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('[data-tt-update-x]')) {
+          dismissPill(w, (ctl && ctl.state && ctl.state.target) || '1');
+          el.hidden = true;
+          doc.body.classList.remove('tt-update-pill-on');
+          const screen = doc.getElementById('setup-screen');
+          if (screen) { screen.style.maxHeight = ''; screen.style.overflowY = ''; }
+        } else if (e.target.closest('[data-tt-update-refresh]')) {
+          try { ctl.applyNow(); } catch (_) { w.location.reload(); }
+        }
+      });
+    }
+    const show = shouldShowUpdatePill({ pending: state.pending, reason: state.reason, dismissed: pillDismissed(w, state.target) });
+    doc.body.classList.toggle('tt-update-pill-on', !!show);
+    if (!show) { el.hidden = true; return; }
+    el.hidden = false;
+    el.innerHTML = '<button type="button" class="tt-update-refresh" data-tt-update-refresh="1">' + updatePillLabel() + '</button>'
+      + '<button type="button" class="tt-update-x" data-tt-update-x="1" aria-label="Dismiss update notice">×</button>';
+    let topLimit = w.innerHeight;
+    const nav = doc.querySelector('.bottom-nav');
+    if (nav) topLimit = Math.min(topLimit, nav.getBoundingClientRect().top);
+    const cta = doc.getElementById('v21-sticky-cta');
+    if (cta && !cta.hidden) {
+      const r = cta.getBoundingClientRect();
+      if (r.height > 8) topLimit = Math.min(topLimit, r.top);
+    }
+    const dock = doc.getElementById('v262-ctl');
+    if (dock && w.getComputedStyle(dock).visibility !== 'hidden') {
+      const r = dock.getBoundingClientRect();
+      if (r.height > 8 && r.top < w.innerHeight) topLimit = Math.min(topLimit, r.top);
+    }
+    el.style.top = 'auto';
+    el.style.bottom = Math.max(12, Math.round(w.innerHeight - topLimit + 8)) + 'px';
+    const screen = doc.getElementById('setup-screen');
+    if (screen) {
+      if (doc.body.classList.contains('tt-update-pill-on') && doc.querySelector('#view-new.view.active[data-v21-step="setup"]')) {
+        const room = Math.max(240, Math.round(topLimit - 68 - screen.getBoundingClientRect().top));
+        screen.style.maxHeight = room + 'px';
+        screen.style.overflowY = 'auto';
+      } else {
+        screen.style.maxHeight = '';
+        screen.style.overflowY = '';
+      }
+    }
+  }
 
   function start(w) {
     w = w || global;
@@ -66068,7 +66550,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       updateRegistration: () => (reg ? reg.update() : Promise.resolve()),
       activateWaiting: () => { if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' }); },
       setInterval: (f, ms) => w.setInterval(f, ms), clearInterval: (id) => w.clearInterval(id),
-      onChange: (s) => renderStamp(doc, s)
+      onChange: (s) => { renderStamp(doc, s); renderPill(w, Object.assign({ reason: ctl.state.reason, target: ctl.state.target }, s), ctl); }
     });
     sw.addEventListener('controllerchange', () => { ctl.onControllerChange(); });
     // After any check, keep nudging for 30s: a worker that finishes installing but sits in "waiting" is told to take over (the update job can start before this page is listening).
@@ -66099,7 +66581,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return api;
   }
 
-  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, GUARD_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
+  const api = { isSafe, guardAllows, guardRecord, createController, takeSnapshot, start, stampText, shouldShowUpdatePill, updatePillLabel, GUARD_KEY, PILL_DISMISS_KEY, GUARD_MAX, IDLE_MS, MIN_CHECK_GAP_MS, BLOCK_ON_PARKED_GAMES };
   if (typeof document !== 'undefined' && typeof module === 'undefined') { try { start(global); } catch (_) {} }
   return api;
 });
@@ -79948,6 +80430,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       + '<div class="v58-recap-row">'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-cream" data-v58="save">' + IC_SAVE + '<span>Save Photo</span></button>'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-outline" data-v58="done"><span>Done</span></button>'
+      + '</div>'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-outline v58-recap-again" data-v58="play-again"><span>Play again with this crew</span></button>'
       + '</div></div></div>';
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', onSheetClick);
@@ -80018,6 +80502,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (k === 'close' || k === 'done') closeSheet();
     else if (k === 'share') shareImage();
     else if (k === 'save') saveImage();
+    else if (k === 'play-again') playAgainWithCrew();
+  }
+
+  function playAgainWithCrew() {
+    const rec = clone(pendingRecord || current && current.recap) || null;
+    closeSheet();
+    if (!rec) return;
+    try {
+      if (global.TallyItRematch && typeof TallyItRematch.start === 'function') TallyItRematch.start(rec);
+    } catch (_) {}
   }
 
   function hookLoggedGames() {
@@ -80785,6 +81279,145 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const api = Object.assign({}, PURE, { sync, open: () => setOpen(true), close, toggle, render: sync });
   global.TallyItExtras = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init); else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="install-tip">
+/* TallyIt v95 dismissible Add to Home Screen tip. Play screen only.
+   Never shown in standalone / installed display mode. No game art. */
+(function (global) {
+  'use strict';
+
+  const UX = global.TallyItCoreUx || (typeof require === 'function' ? require('./core_ux.js') : null);
+  if (typeof module !== 'undefined' && module.exports && (!global.document || !global.document.createElement)) {
+    module.exports = UX;
+    return;
+  }
+
+  const doc = global.document;
+  if (!doc || !doc.createElement || !UX) return;
+
+  const KEY = UX.INSTALL_KEY || 'tt_install_tip_dismissed';
+  let deferredPrompt = null;
+  let sheet = null;
+
+  const CSS = [
+    '#tt-install-tip{position:fixed;left:50%;transform:translateX(-50%);z-index:70;width:min(420px,calc(100% - 24px));',
+    'bottom:calc(var(--tt-nav-h,64px) + var(--tt-sab,0px) + 12px);box-sizing:border-box;padding:14px 14px 12px;border-radius:16px;',
+    'background:#14161b;color:#f4f1ea;border:1px solid rgba(244,241,234,.22);box-shadow:0 12px 28px rgba(0,0,0,.35)}',
+    '#tt-install-tip[hidden]{display:none!important}',
+    '#tt-install-tip h2{margin:0 36px 8px 0;font-size:16px;font-weight:700;line-height:1.3;color:#f4f1ea}',
+    '#tt-install-tip ol{margin:0 0 12px;padding:0 0 0 22px;color:#f4f1ea;font-size:14px;font-weight:600;line-height:1.45}',
+    '#tt-install-tip .tt-install-actions{display:flex;gap:8px}',
+    '#tt-install-tip button{min-height:44px;min-width:44px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer}',
+    '#tt-install-tip .tt-install-go{flex:1;border:0;background:#d4a853;color:#0c0d10}',
+    '#tt-install-tip .tt-install-later{flex:1;border:1px solid rgba(244,241,234,.4);background:transparent;color:#f4f1ea}',
+    '#tt-install-tip .tt-install-x{position:absolute;top:6px;right:6px;border:0;background:transparent;color:#f4f1ea;font-size:20px}'
+  ].join('');
+
+  function ensureCss() {
+    if (doc.getElementById('tt-install-tip-css')) return;
+    const s = doc.createElement('style');
+    s.id = 'tt-install-tip-css';
+    s.textContent = CSS;
+    doc.head.appendChild(s);
+  }
+
+  function dismissed() {
+    try { return localStorage.getItem(KEY) === '1'; } catch (_) { return false; }
+  }
+  function setDismissed() {
+    try { localStorage.setItem(KEY, '1'); } catch (_) {}
+  }
+
+  function standaloneNow() {
+    try {
+      if (global.navigator && global.navigator.standalone === true) return true;
+      if (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (_) {}
+    return false;
+  }
+
+  function gamesLogged() {
+    try {
+      const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+      return ((st && st.history) || []).length;
+    } catch (_) { return 0; }
+  }
+
+  function playScreen() {
+    const v = doc.querySelector('#app-shell .view.active');
+    const view = v ? v.id : '';
+    let step = '';
+    try { step = ScoreTracker.getSetup().step; } catch (_) { step = ''; }
+    return { view: view, setupStep: step };
+  }
+
+  function ensureSheet() {
+    if (sheet && doc.body.contains(sheet)) return sheet;
+    sheet = doc.createElement('div');
+    sheet.id = 'tt-install-tip';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-labelledby', 'tt-install-tip-title');
+    doc.body.appendChild(sheet);
+    sheet.addEventListener('click', (e) => {
+      const t = e.target;
+      if (t.closest('[data-tt-install-x]') || t.closest('[data-tt-install-later]')) {
+        setDismissed();
+        sheet.hidden = true;
+      } else if (t.closest('[data-tt-install-go]') && deferredPrompt) {
+        const ev = deferredPrompt;
+        deferredPrompt = null;
+        Promise.resolve(ev.prompt()).then(() => ev.userChoice).then(() => {
+          setDismissed();
+          sheet.hidden = true;
+        }).catch(() => {});
+      }
+    });
+    return sheet;
+  }
+
+  function render() {
+    ensureCss();
+    const root = ensureSheet();
+    const screen = playScreen();
+    const show = UX.shouldShowInstallTip({
+      standalone: standaloneNow(),
+      navigatorStandalone: !!(global.navigator && global.navigator.standalone),
+      gamesLogged: gamesLogged(),
+      dismissed: dismissed(),
+      view: screen.view,
+      setupStep: screen.setupStep
+    });
+    if (!show) { root.hidden = true; return; }
+    const ios = UX.isIosDevice(global.navigator && navigator.userAgent, global.navigator);
+    const copy = UX.installTipCopy({ ios: ios, canPrompt: !!deferredPrompt });
+    const steps = (copy.steps || []).map((s) => '<li>' + s + '</li>').join('');
+    root.innerHTML = '<button type="button" class="tt-install-x" data-tt-install-x="1" aria-label="Close">×</button>'
+      + '<h2 id="tt-install-tip-title">' + copy.title + '</h2>'
+      + (steps ? '<ol>' + steps + '</ol>' : '')
+      + '<div class="tt-install-actions">'
+      + (copy.installLabel ? '<button type="button" class="tt-install-go" data-tt-install-go="1">' + copy.installLabel + '</button>' : '')
+      + '<button type="button" class="tt-install-later" data-tt-install-later="1">' + copy.dismissLabel + '</button>'
+      + '</div>';
+    root.hidden = false;
+  }
+
+  global.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    render();
+  });
+  global.addEventListener('appinstalled', () => { setDismissed(); if (sheet) sheet.hidden = true; });
+
+  function kick() { try { render(); } catch (_) {} }
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', kick);
+  else kick();
+  doc.addEventListener('click', () => { setTimeout(kick, 0); }, true);
+  global.addEventListener('pageshow', kick);
+
+  global.TallyItInstallTip = { render: render, dismissed: dismissed };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

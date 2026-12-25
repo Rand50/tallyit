@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v94-combined-release-2026-12-24'
+BUILD = 'v95-core-ux-polish-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1001,7 +1001,7 @@ html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).repl
            .replace('__SETUP_FRIEND_SEARCH__', (V/'setup_friend_search.js').read_text()) \
            .replace('__SETUP_SEATING__', (V/'setup_seating.js').read_text()) \
            .replace('__DICE_CSS__', dice_css).replace('__DICE_TRIGGER__', dice_trigger).replace('__DICE_MODAL__', dice_modal) \
-           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'ftu_simplicity.js').read_text() + '\n' + (V/'engine.js').read_text()) \
+           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'ftu_simplicity.js').read_text() + '\n' + (V/'core_ux.js').read_text() + '\n' + (V/'engine.js').read_text()) \
            .replace('__V20_CSS__', v20_css).replace('__V20_REQ_TRIGGER__', v20['REQUEST_GAME_TRIGGER']).replace('__V20_VAR_BAR__', v20['VARIATION_BAR']) \
            .replace('__V20_ADMIN_TRIGGER__', v20['ADMIN_TRIGGER']).replace('__V20_FS_TRIGGER__', v20['FULLSCREEN_TRIGGER']).replace('__V20_ADMIN_SCREEN__', v20['ADMIN_SCREEN']) \
            .replace('__V20_REQ_MODAL__', v20['REQUEST_GAME_MODAL']).replace('__V20_VAR_MODAL__', v20['VARIATIONS_MODAL']).replace('__V20_IOS_POPOVER__', v20['IOS_FULLSCREEN_POPOVER']) \
@@ -1664,6 +1664,20 @@ if 'id="extras-menu-css"' not in html:
 assert html.count('id="extras-menu"') == 1 and html.count('id="extras-menu-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('extras menu ok', len(html))
+# ---- v95 core usage polish: install tip (core_ux.js is inlined with the engine) ----
+_ux_js = (V/'core_ux.js').read_text(); assert 'global.TallyItCoreUx' in _ux_js
+_tip_js = (V/'install_tip.js').read_text(); assert 'TallyItInstallTip' in _tip_js
+for _n, _t in [('core ux', _ux_js), ('install tip', _tip_js)]:
+    assert not _emoji.search(_t), 'emoji in v95 ' + _n
+html = (D/'game_tracker.html').read_text()
+if 'id="install-tip"' not in html:
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="install-tip">\n' + _tip_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="install-tip"') == 1
+assert 'TallyItCoreUx' in html
+(D/'game_tracker.html').write_text(html)
+print('v95 core ux ok', len(html))
+
 
 
 
