@@ -41,7 +41,11 @@ t('Aeon\'s End Setup mage cards cannot widen the page', () => {
   assert.match(css, /\.ae-mgrid \{[^}]*min-width:\s*0/);
   assert.match(css, /\.ae-mcard \{[^}]*min-width:\s*0/);
   assert.match(css, /\.ae-mcard \{[^}]*overflow:\s*hidden/);
+  assert.match(css, /\.ae-mcard b \{[^}]*white-space:\s*nowrap/);
+  assert.match(css, /\.ae-mcard b \{[^}]*text-overflow:\s*ellipsis/);
+  assert.ok(!/\.ae-mcard b \{[^}]*overflow-wrap:\s*anywhere/.test(css), 'mage names must not wrap mid-word');
   assert.match(read('game_tracker.html'), /\.ae-mcard \{[^}]*overflow:\s*hidden/);
+  assert.match(read('game_tracker.html'), /\.ae-mcard b \{[^}]*white-space:\s*nowrap/);
 });
 
 t('intentional horizontal strips keep pan-x pan-y', () => {

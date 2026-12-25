@@ -316,6 +316,24 @@ async function assertLocked(page, label) {
         }, game);
         await sleep(200);
         await assertLocked(page, tag + ' setup ' + game.id);
+        if (game.id === 'aeonsend' && (vp.w === 390 || vp.w === 402)) {
+          const mage = await page.evaluate(() => {
+            const cards = [...document.querySelectorAll('#ae-setup .ae-mcard')];
+            const names = cards.map((c) => {
+              const b = c.querySelector('b');
+              const br = b.getBoundingClientRect();
+              return { name: b.textContent.trim(), h: br.height, truncated: b.scrollWidth > b.clientWidth + 0.5, cardH: c.getBoundingClientRect().height };
+            });
+            const heights = names.map((n) => n.cardH);
+            return {
+              names,
+              oneLine: names.length === 8 && names.every((n) => n.h < 20 && !n.truncated),
+              equalRows: heights.length === 8 && heights.every((h) => Math.abs(h - heights[0]) < 0.6),
+              scrollOk: document.documentElement.scrollWidth === innerWidth && document.body.scrollWidth === innerWidth
+            };
+          });
+          check(tag + ' Aeon\'s End Setup mage names stay one line', mage.oneLine && mage.equalRows && mage.scrollOk, mage);
+        }
       }
 
       await page.evaluate(() => window.showView('friends'));
