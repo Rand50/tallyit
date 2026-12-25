@@ -16,7 +16,7 @@ const SCORES = [
   { id: 'catan', n: 3 }, { id: 'flip7', n: 2 }, { id: 'carcassonne', n: 2 }, { id: 'rummikub', n: 2 },
   { id: 'nertz', n: 2 }, { id: 'aeonsend', n: 2, ae: true }, { id: 'betweentwocastles', n: 4 },
   { id: 'hearts', n: 2 }, { id: 'ohhell', n: 2 }, { id: 'terraformingmars', n: 2 }, { id: 'harmonies', n: 2 },
-  { id: 'backgammon', n: 2 }
+  { id: 'backgammon', n: 2 }, { id: 'wingspan', n: 2 }
 ];
 
 const VPS = [
@@ -95,18 +95,15 @@ function scanBottom() {
   const body = document.body;
   const desc = (e) => (e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : '')).slice(0, 80);
 
+  window.scrollTo(0, 0);
+  html.scrollTop = 0;
+  body.scrollTop = 0;
+
   const scrollers = [html, body, ...document.querySelectorAll('body *')].filter((e) => {
     if (e === html || e === body) return true;
     const cs = getComputedStyle(e);
     return (cs.overflowY === 'auto' || cs.overflowY === 'scroll') && e.scrollHeight > e.clientHeight + 2;
   });
-  html.scrollTop = html.scrollHeight;
-  body.scrollTop = body.scrollHeight;
-  window.scrollTo(0, Math.max(html.scrollHeight, body.scrollHeight));
-  for (const el of scrollers) {
-    if (el === html || el === body) continue;
-    el.scrollTop = el.scrollHeight;
-  }
 
   const vis = (e) => {
     if (!e || e.hidden) return false;
@@ -135,6 +132,41 @@ function scanBottom() {
   const chromeTop = chromeEls.reduce((m, p) => Math.min(m, p.top), vh);
 
   const active = document.querySelector('#app-shell .view.active') || document.querySelector('.lt-guest') || document.body;
+  const contentBottomNow = () => {
+    let bottom = -1;
+    const CTL0 = 'button,input:not([type=hidden]),select,textarea,a[href],[role=button],[role=option],[role=tab],summary,[tabindex]:not([tabindex="-1"])';
+    for (const e of active.querySelectorAll('*')) {
+      if (!e.checkVisibility || !e.getBoundingClientRect) continue;
+      const cs = getComputedStyle(e);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+      if (e.closest('#v21-setup-spacer, .bottom-nav, #v21-sticky-cta, #v262-ctl, .tt-fb-chip, #tt-fb-chip, .app-header, header')) continue;
+      let pinnedEl = false;
+      for (let n = e; n && n !== html; n = n.parentElement) {
+        const p = getComputedStyle(n).position;
+        if (p === 'fixed' || p === 'sticky') { pinnedEl = true; break; }
+      }
+      if (pinnedEl) continue;
+      const ownText = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+      const isCtl = e.matches(CTL0);
+      if (!ownText && !isCtl && e.tagName !== 'IMG') continue;
+      const r = e.getBoundingClientRect();
+      if (r.height < 4 || r.width < 8) continue;
+      if (r.bottom > bottom) bottom = r.bottom;
+    }
+    return bottom;
+  };
+  const lastAtTop = contentBottomNow();
+  const fitsAboveDockAtTop = lastAtTop > 0 && lastAtTop <= chromeTop - 8;
+  const smaxAtTop = Math.max(0, html.scrollHeight - vh, body.scrollHeight - vh);
+
+  html.scrollTop = html.scrollHeight;
+  body.scrollTop = body.scrollHeight;
+  window.scrollTo(0, Math.max(html.scrollHeight, body.scrollHeight));
+  for (const el of scrollers) {
+    if (el === html || el === body) continue;
+    el.scrollTop = el.scrollHeight;
+  }
+
   const skipEl = (e) => {
     if (!vis(e) || pinned(e)) return true;
     if (e.id === 'v21-setup-spacer' || e.closest('#v21-setup-spacer, .bottom-nav, #v21-sticky-cta, #v262-ctl, .tt-fb-chip, #tt-fb-chip, .app-header, header')) return true;
@@ -182,7 +214,9 @@ function scanBottom() {
   }
 
   return {
-    vh, smax: Math.round(smax * 10) / 10, scrollable, chromeTop: Math.round(chromeTop * 10) / 10,
+    vh, smax: Math.round(smax * 10) / 10, smaxAtTop: Math.round(smaxAtTop * 10) / 10,
+    fitsAboveDockAtTop, lastAtTop: Math.round(lastAtTop * 10) / 10,
+    scrollable, chromeTop: Math.round(chromeTop * 10) / 10,
     lastBlockWho, lastBlockBottom: Math.round(lastBlockBottom * 10) / 10, gap: Math.round(gap * 10) / 10,
     lastCtlWho, lastCtlBottom: Math.round(lastCtlBottom * 10) / 10, ctlGap: ctlGap == null ? null : Math.round(ctlGap * 10) / 10,
     occluded: occluded.slice(0, 8), chromeEls,
@@ -292,6 +326,14 @@ async function audit(page, vp, label) {
   if (m.scrollable) {
     check(label + ' scrollable gap <= 48px', m.gap <= 48, m);
     check(label + ' no 150px+ dead void', m.gap < 150, m);
+  }
+  if (label.includes(' score wingspan')) {
+    const needed = Math.max(0, (m.lastAtTop || 0) - (m.chromeTop - 16));
+    const bogus = m.smaxAtTop - needed;
+    check(label + ' no bogus scroll past the last scoring row', bogus <= 24, { ...m, needed, bogus });
+    if (m.fitsAboveDockAtTop) {
+      check(label + ' no bogus scroll when content already fits above the dock', m.smaxAtTop <= 8, m);
+    }
   }
   return m;
 }
