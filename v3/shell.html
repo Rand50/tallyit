@@ -38,6 +38,22 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .hidden, [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-x: none;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+@supports not (overflow: clip) {
+  html { overflow-x: hidden; overflow-y: auto; }
+}
 body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
 body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
 
