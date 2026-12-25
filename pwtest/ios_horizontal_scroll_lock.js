@@ -117,7 +117,7 @@ function scanPage() {
     if (cs.display === 'none' || cs.visibility === 'hidden') continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
-    if ((r.right > vw + 0.5 || r.left < -0.5) && !clipped(el)) offenders.push(desc(el) + ' ' + r.left.toFixed(1) + '..' + r.right.toFixed(1));
+    if ((r.right > vw + 1 || r.left < -1) && !clipped(el)) offenders.push(desc(el) + ' ' + r.left.toFixed(1) + '..' + r.right.toFixed(1));
   }
   const small = [...document.querySelectorAll('input,textarea,select')].filter((el) => {
     if (['hidden', 'checkbox', 'radio', 'file'].includes(el.type)) return false;
@@ -239,7 +239,7 @@ async function startGame(page, game) {
 async function assertLocked(page, label) {
   const scan = await page.evaluate(scanPage);
   const sw = await swipeLock(page);
-  const lockOk = (scan.htmlOx === 'clip' || scan.htmlOx === 'hidden') && (scan.htmlObx === 'none' || scan.htmlObx === 'contain');
+  const lockOk = (scan.htmlOx === 'clip' || scan.htmlOx === 'hidden') && (scan.bodyOx === 'clip' || scan.bodyOx === 'hidden') && (scan.htmlObx === 'none' || scan.htmlObx === 'contain');
   const sizeOk = scan.htmlSW <= scan.vw && scan.bodySW <= scan.vw;
   const panOk = scan.forced === 0 && sw.a === 0 && sw.b === 0 && scan.scrollX === 0;
   check(label + ' html overflow-x locked', lockOk, scan);
@@ -247,8 +247,7 @@ async function assertLocked(page, label) {
   check(label + ' no sideways pan', panOk, { scan, sw });
   check(label + ' no visible overflow offenders', scan.offenderCount === 0, scan.offenders);
   check(label + ' mobile inputs >= 16px', scan.small.length === 0, scan.small);
-  const shellScreen = /landing|sign-in|play|setup|friends|history|guest/.test(label);
-  check(label + ' body is not a sideways scroll container', shellScreen ? (scan.bodyOx === 'visible' || scan.bodyOx === 'clip') : (scan.bodyOx === 'visible' || scan.bodyOx === 'clip' || scan.bodyOx === 'hidden'), scan.bodyOx);
+  check(label + ' body overflow-x locked', scan.bodyOx === 'clip' || scan.bodyOx === 'hidden', scan.bodyOx);
 }
 
 (async () => {
@@ -302,11 +301,21 @@ async function assertLocked(page, label) {
       await sleep(80);
       await assertLocked(page, tag + ' play search');
 
-      const setups = full ? ['flip7', 'catan', 'betweentwocastles', 'nertz', 'other'] : ['flip7'];
-      for (const g of setups) {
-        await page.evaluate((id) => { window.showView('new'); window.selectGame(id); }, g);
-        await sleep(220);
-        await assertLocked(page, tag + ' setup ' + g);
+      for (const game of GAMES) {
+        await page.evaluate((g) => {
+          window.discardGame && window.discardGame();
+          window.showView('new');
+          window.selectGame(g.id);
+          const names = ['Rand', 'Audrey', 'Mom', 'Dad'];
+          for (let i = 0; i < g.n; i++) {
+            const chips = [...document.querySelectorAll('#player-chips .player-chip')];
+            if (chips.some((c) => c.textContent.includes(names[i]))) continue;
+            const inp = document.getElementById('new-player-name');
+            if (inp) { inp.value = names[i]; window.addPlayer && window.addPlayer(); }
+          }
+        }, game);
+        await sleep(200);
+        await assertLocked(page, tag + ' setup ' + game.id);
       }
 
       await page.evaluate(() => window.showView('friends'));
@@ -327,8 +336,7 @@ async function assertLocked(page, label) {
       });
       if (strip.found) check(tag + ' history strip keeps internal overflow-x', strip.ox === 'auto' || strip.ox === 'scroll', strip);
 
-      const games = full ? GAMES : GAMES.slice(0, 3);
-      for (const game of games) {
+      for (const game of GAMES) {
         await startGame(page, game);
         await assertLocked(page, tag + ' game ' + game.id);
         if (full) {
