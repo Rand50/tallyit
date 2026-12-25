@@ -21,10 +21,10 @@ function mediaBlock(css) {
   return css.slice(start);
 }
 
-t('cache version is v94-ftu-simplicity-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-ftu-simplicity-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v94-ftu-simplicity-2026-12-24'/m);
-  assert.match(read('game_tracker.html'), /content="v94-ftu-simplicity-2026-12-24"/);
+t('cache version is v94-combined-release-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v94-combined-release-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v94-combined-release-2026-12-24'/m);
+  assert.match(read('game_tracker.html'), /content="v94-combined-release-2026-12-24"/);
 });
 
 t('phone keyboard-open CSS lets #view-active fill the viewport instead of --tt-gt-view-max', () => {
