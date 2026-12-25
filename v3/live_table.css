@@ -1,4 +1,4 @@
-/* TallyIt v96 Live Table Option A. Warm cream host sheet, teal guest board.
+/* TallyIt v101 Live Table Option A. Warm cream host sheet, teal guest board.
    Navy ink #12233d, gold CTA, 44px taps, no blur, no emoji. */
 
 .lt-sheet[hidden],
@@ -7,7 +7,10 @@
 .lt-guest-live[hidden],
 .lt-host-end[hidden],
 .lt-host-done[hidden],
-.lt-save-hint[hidden] { display: none !important; }
+.lt-save-hint[hidden],
+.lt-host-live[hidden],
+.lt-host-error[hidden],
+.lt-host-loading[hidden] { display: none !important; }
 
 .lt-sheet {
   position: fixed;
@@ -195,6 +198,41 @@
   text-align: center;
   font-size: 14px;
   color: #12233d;
+}
+.lt-host-loading,
+.lt-host-error {
+  margin: 16px 0 8px;
+  padding: 20px 16px;
+  text-align: center;
+  background: #ffffff;
+  border: 2px solid #12233d;
+  border-radius: 16px;
+  color: #12233d;
+}
+.lt-host-loading-msg,
+.lt-host-error-msg {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #12233d;
+}
+.lt-host-retry {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 16px;
+  border: 2px solid #12233d;
+  border-radius: 14px;
+  background: #f5c542;
+  color: #12233d;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 body.lt-guest-on {

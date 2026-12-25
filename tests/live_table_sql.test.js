@@ -13,6 +13,7 @@ function t(name, fn) {
 }
 
 const sql = fs.readFileSync(path.join(ROOT, 'supabase_v43_live_tables.sql'), 'utf8');
+const sqlFix = fs.readFileSync(path.join(ROOT, 'supabase_v44_live_tables_fix.sql'), 'utf8');
 const authGate = fs.readFileSync(path.join(ROOT, 'v3/auth_gate.js'), 'utf8');
 const authHtml = fs.readFileSync(path.join(ROOT, 'auth.html'), 'utf8');
 const extras = fs.readFileSync(path.join(ROOT, 'v3/extras_menu.js'), 'utf8');
@@ -104,9 +105,25 @@ t('Extras menu and persistActive publish path are wired without per-game modules
   assert.match(engine, /TallyItLiveTable\.onGameDeleted/);
 });
 
-t('BUILD and CACHE_NAME are v99-antislop-polish-2026-12-25', () => {
-  assert.match(build, /^BUILD = 'v99-antislop-polish-2026-12-25'/m);
-  assert.match(sw, /const CACHE_NAME = 'v99-antislop-polish-2026-12-25'/);
+t('v44 fix calls extensions.gen_random_bytes and renames colliding locals to v_code', () => {
+  assert.ok(fs.existsSync(path.join(ROOT, 'supabase_v44_live_tables_fix.sql')));
+  assert.match(sqlFix, /create or replace function public\._live_table_new_code\(\)/);
+  assert.match(sqlFix, /extensions\.gen_random_bytes\(6\)/);
+  assert.doesNotMatch(sqlFix, /(?<!extensions\.)gen_random_bytes\(6\)/);
+  assert.match(sqlFix, /v_code text;/);
+  assert.match(sqlFix, /where t\.code = v_code/);
+  assert.match(sqlFix, /create or replace function public\.live_table_join\(p_code text\)/);
+  assert.match(sqlFix, /v_code text := public\._live_table_normalize_code\(p_code\)/);
+  assert.match(sqlFix, /where live_tables\.code = v_code/);
+  assert.match(sqlFix, /security definer/);
+  assert.match(sqlFix, /set search_path = public/);
+  assert.match(sqlFix, /grant execute on function public\.live_table_join\(text\) to authenticated, anon/);
+  assert.doesNotMatch(sqlFix, /declare[\s\S]*\n\s+code text/);
+});
+
+t('BUILD and CACHE_NAME are v103-antislop-polish-2026-12-25', () => {
+  assert.match(build, /^BUILD = 'v103-antislop-polish-2026-12-25'/m);
+  assert.match(sw, /const CACHE_NAME = 'v103-antislop-polish-2026-12-25'/);
 });
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');

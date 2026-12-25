@@ -201,7 +201,7 @@
 
   const STYLE_ID = 'tt-core-ux-css';
   const CSS = [
-    '#view-new[data-v21-step="setup"] #setup-screen{padding-bottom:calc(120px + var(--tt-sab,0px))}',
+    '#view-new[data-v21-step="setup"] #setup-screen{padding-bottom:8px}',
     '#setup-last-night{margin:12px 0 0}',
     '#setup-last-night[hidden],#setup-recent-wrap[hidden],#setup-recent-pills[hidden]{display:none!important}',
     '.tt-crew-card{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px;border-radius:16px;',

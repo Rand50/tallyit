@@ -752,8 +752,8 @@
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
     if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
     const ctaH = Math.ceil(cta.getBoundingClientRect().height);
-    let h = ctaH > 76 ? ctaH + 16 : 76;
-    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 132);
+    let h = Math.max(64, ctaH);
+    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 64);
     spacer.style.height = h + 'px';
   }
   function v21BackToGames() {

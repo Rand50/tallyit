@@ -1,4 +1,4 @@
-/* TallyIt v96 Live Table Scoreboard (Option A).
+/* TallyIt v101 Live Table Scoreboard (Option A).
    Host: Extras -> Live Table. Guest: ?join=CODE, no sign-up.
    Snapshot is a sanitized scoreboard only. Node tests: v3/tests/live_table_tests.js */
 (function (global) {
@@ -271,18 +271,27 @@
           '<p class="lt-help">Everyone scans this with their phone camera to follow the scores. No account needed.</p>' +
           '<button type="button" class="lt-icon-btn" data-lt="close" aria-label="Close">×</button>' +
         '</header>' +
-        '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
-        '<p class="lt-code" id="lt-host-code"></p>' +
-        '<p class="lt-code-cap">Or type this code at tallyit.fun</p>' +
-        '<div class="lt-linkbar">' +
-          '<p class="lt-link" id="lt-host-link"></p>' +
-          '<button type="button" class="lt-copy" data-lt="copy">Copy</button>' +
+        '<div class="lt-host-loading" id="lt-host-loading" hidden>' +
+          '<p class="lt-host-loading-msg">Starting Live Table…</p>' +
         '</div>' +
-        '<button type="button" class="lt-share" data-lt="share">Share Link</button>' +
-        '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
-        '<button type="button" class="lt-host-end" data-lt="end" id="lt-host-end">End Live Table</button>' +
-        '<button type="button" class="lt-host-done" data-lt="done" id="lt-host-done" hidden>Done</button>' +
-        '<p class="lt-fine" id="lt-host-fine"></p>' +
+        '<div class="lt-host-error" id="lt-host-error" hidden>' +
+          '<p class="lt-host-error-msg" id="lt-host-error-msg">Could not start a live table. Check your connection and try again.</p>' +
+          '<button type="button" class="lt-host-retry" data-lt="retry">Try Again</button>' +
+        '</div>' +
+        '<div class="lt-host-live" id="lt-host-live" hidden>' +
+          '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
+          '<p class="lt-code" id="lt-host-code"></p>' +
+          '<p class="lt-code-cap">Or type this code at tallyit.fun</p>' +
+          '<div class="lt-linkbar">' +
+            '<p class="lt-link" id="lt-host-link"></p>' +
+            '<button type="button" class="lt-copy" data-lt="copy">Copy</button>' +
+          '</div>' +
+          '<button type="button" class="lt-share" data-lt="share">Share Link</button>' +
+          '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
+          '<button type="button" class="lt-host-end" data-lt="end" id="lt-host-end">End Live Table</button>' +
+          '<button type="button" class="lt-host-done" data-lt="done" id="lt-host-done" hidden>Done</button>' +
+          '<p class="lt-fine" id="lt-host-fine"></p>' +
+        '</div>' +
       '</div>';
     doc.body.appendChild(el);
     el.addEventListener('click', onHostClick);
@@ -294,9 +303,26 @@
     if (fine) fine.textContent = '';
   }
 
-  function paintHost() {
+  function setHostMode(mode) {
+    const live = byId('lt-host-live');
+    const err = byId('lt-host-error');
+    const loading = byId('lt-host-loading');
+    if (live) live.hidden = mode !== 'live';
+    if (err) err.hidden = mode !== 'error';
+    if (loading) loading.hidden = mode !== 'loading';
+  }
+
+  function showHostSheet() {
     const sheet = ensureHostSheet();
+    sheet.hidden = false;
+    doc.documentElement.classList.add('tt-sheet-open');
+    return sheet;
+  }
+
+  function paintHost() {
     if (!host) return;
+    const sheet = showHostSheet();
+    setHostMode('live');
     const codeEl = byId('lt-host-code');
     const linkEl = byId('lt-host-link');
     const qr = byId('lt-host-qr');
@@ -325,6 +351,7 @@
   function closeHostSheet() {
     const sheet = byId('lt-host-sheet');
     if (sheet) sheet.hidden = true;
+    setHostMode('');
     resetCopyState();
     if (!byId('lt-guest') || byId('lt-guest').hidden) doc.documentElement.classList.remove('tt-sheet-open');
   }
@@ -368,6 +395,7 @@
     }
     const k = t.getAttribute('data-lt');
     if (k === 'close' || k === 'done') { closeHostSheet(); return; }
+    if (k === 'retry') { openHost(); return; }
     if (!host) return;
     const url = joinUrl(host.code);
     if (k === 'copy') {
@@ -418,33 +446,44 @@
     } catch (_) {}
   }
 
+  let hostOpening = false;
+
   async function openHost() {
     const g = currentGame();
     if (!g) return;
+    if (hostOpening) return;
+    hostOpening = true;
     resetCopyState();
+    ensureHostSheet();
+    setHostMode('loading');
+    showHostSheet();
     const sid = sessionIdOf(g);
     const snap = buildSnapshot(g, describeFn());
-    const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
-    if (res.error || !res.data) {
-      ensureHostSheet();
-      const fine = byId('lt-host-fine');
-      if (fine) fine.textContent = 'Could not start a live table. Try again.';
-      byId('lt-host-sheet').hidden = false;
-      return;
+    try {
+      const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
+      const sheet = byId('lt-host-sheet');
+      if (!sheet || sheet.hidden) return;
+      if (res.error || !res.data) {
+        setHostMode('error');
+        showHostSheet();
+        return;
+      }
+      const data = res.data;
+      host = {
+        roomId: data.room_id,
+        code: data.code,
+        status: data.status || 'open',
+        version: data.version || 1,
+        sessionId: sid,
+        expiresAt: data.expires_at
+      };
+      writeStore(host);
+      subscribeHost(host.roomId);
+      paintHost();
+      schedulePublish();
+    } finally {
+      hostOpening = false;
     }
-    const data = res.data;
-    host = {
-      roomId: data.room_id,
-      code: data.code,
-      status: data.status || 'open',
-      version: data.version || 1,
-      sessionId: sid,
-      expiresAt: data.expires_at
-    };
-    writeStore(host);
-    subscribeHost(host.roomId);
-    paintHost();
-    schedulePublish();
   }
 
   function schedulePublish() {

@@ -50,9 +50,9 @@ body.theme-terraformingmars #tm-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: 0;
   margin: 0 auto;
-  padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 8px);
+  padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(8px + var(--tt-fb-pad, 0px));
   box-sizing: border-box;
   overflow-x: hidden;
 }

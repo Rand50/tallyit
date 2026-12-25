@@ -53,7 +53,7 @@ body.theme-backgammon #bg-shell {
   flex-direction: column;
   width: 100%;
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 116px) + 10px);
+  padding: 0 0 16px;
   box-sizing: border-box;
 }
 body.theme-backgammon #bg-shell *,
