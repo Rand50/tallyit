@@ -273,10 +273,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="b2c-shell"|__B2C_MARKUP__/);
   assert.match(read('sw.js'), /betweentwocities|b2c-header/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v90-header-scroll-overlap-2026-12-24'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v90-header-scroll-overlap-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v91-btc-polish-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v91-btc-polish-2026-12-24'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v91-btc-polish-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v91-btc-polish-2026-12-24'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

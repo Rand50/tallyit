@@ -10,16 +10,12 @@ L.fs.mkdirSync(OUT, { recursive: true });
 
 const MOCK = {
   confidence: 'high',
-  categories: {
-    food: 7, living: 8, utility: 5, outdoor: 4, activity: 3,
-    corridor: 2, downstairs: 6, sleeping: 8, ballrooms: 4, towers: 5,
-    fountains: 5, grandFoyers: 3, bonusCards: 2, royalAttendants: 3, throneRoom: 4
-  },
-  rooms: [
-    { name: 'Wine Room', category: 'food', points: 4, note: '2 Food rooms (4 + 3 pts)' },
-    { name: 'Kitchen', category: 'food', points: 3, note: 'utility rooms left and right' },
-    { name: 'Map Room', category: 'living', points: 8, note: 'surrounded by sleeping rooms' },
-    { name: 'Throne Room', category: 'throneRoom', points: 4, note: 'both marked spots match' }
+  tiles: [
+    { row: 0, col: 0, category: 'throneRoom', name: 'Throne Room', wants: ['food', 'living'], spots: [{ row: 0, col: -1 }, { row: 0, col: 2 }], hanging: 'painting' },
+    { row: 0, col: 1, category: 'throneRoom', name: 'Throne Room', wants: ['food', 'living'], spots: [{ row: 0, col: -1 }, { row: 0, col: 2 }], hanging: 'painting' },
+    { row: 0, col: -1, category: 'food', name: 'Wine Room', wants: 'sleeping', axis: 'vertical', pointsEach: 2 },
+    { row: 1, col: -1, category: 'sleeping', name: 'Solar' },
+    { row: 0, col: 2, category: 'living', name: 'Map Room', wants: 'sleeping', pointsEach: 1 }
   ],
   warnings: ['Fountain tile is slightly glared on the right edge.']
 };
@@ -122,6 +118,8 @@ async function shot(P, name) {
       return {
         open: sheet && !sheet.hidden,
         apply: apply && apply.textContent.trim(),
+        tiles: document.querySelectorAll('#btc-scan-tiles .btc-scan-tile').length,
+        counts: (document.getElementById('btc-scan-counts') || {}).textContent || '',
         rows: rows.length,
         labels: rows.map((r) => r.querySelector('.btc-scan-row-lab') && r.querySelector('.btc-scan-row-lab').textContent),
         conf: conf && conf.textContent,
@@ -145,7 +143,7 @@ async function shot(P, name) {
         })()
       };
     });
-    check('Review Scan sheet shows 15 rows, confidence, total, and Apply', review.open && review.rows === 15 && review.labels[0] === 'Food' && review.labels[14] === 'Throne Room' && /High/.test(review.conf) && review.apply === 'Apply to Scorepad' && review.warn && review.applyVisible && review.foodNoteClear && review.overflow, review);
+    check('Review Scan sheet shows 15 rows, confidence, total, and Apply', review.open && review.rows === 15 && review.labels[0] === 'Food' && review.labels[14] === 'Throne Room' && /High/.test(review.conf) && review.apply === 'Apply to Scorepad' && review.warn && review.applyVisible && review.foodNoteClear && review.overflow && review.tiles >= 4 && /Wine Room|Food|Detected rooms/.test(review.counts + ' ' + review.tiles), review);
     await shot(P, '03-b2castles-review-sheet-phone.png');
     await P.click('#btc-scan-apply');
     await L.sleep(300);
@@ -153,7 +151,7 @@ async function shot(P, name) {
       const g = window.ScoreTracker.getState().currentGame.btc;
       return { food: g.castles[0].scores.food, living: g.castles[0].scores.living, total: document.getElementById('btc-castle-total').textContent, sheetHidden: document.getElementById('btc-scan-sheet').hidden };
     });
-    check('Apply to Scorepad writes the scanned castle scores', applied.food === 7 && applied.living === 8 && applied.sheetHidden && Number(applied.total) === 69, applied);
+    check('Apply to Scorepad writes the scanned castle scores', applied.food === 2 && applied.living === 0 && applied.sheetHidden && Number(applied.total) === 7, applied);
     await P.click('#v262-undo');
     await L.sleep(300);
     const undone = await P.evaluate(() => window.ScoreTracker.getState().currentGame.btc.castles[0].scores.food);
@@ -182,10 +180,11 @@ async function shot(P, name) {
       const btn = document.getElementById('btc-scan-btn');
       const card = document.getElementById('btc-card');
       const total = document.getElementById('btc-castle-total');
-      const timer = [...document.querySelectorAll('button, [role=button]')].find((el) => /Timer/.test(el.textContent || ''));
+      const dock = document.getElementById('v262-ctl') || document.querySelector('.v262-ctl');
+      const extras = document.getElementById('btn-extras');
       const cr = card && card.getBoundingClientRect();
       const tr = total && total.getBoundingClientRect();
-      const timerTop = timer ? timer.getBoundingClientRect().top : innerHeight;
+      const timerTop = dock && dock.getBoundingClientRect().height > 0 ? dock.getBoundingClientRect().top : (extras ? innerHeight : innerHeight);
       return {
         btn: !!(btn && /Scan Castle/.test(btn.textContent) && btn.getBoundingClientRect().height >= 40),
         overflow: document.documentElement.scrollWidth === innerWidth,

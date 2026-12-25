@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v90-header-scroll-overlap-2026-12-24'
+BUILD = 'v91-btc-polish-2026-12-24'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -812,9 +812,10 @@ if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed'
 if '--tt-sat-c' in btc_css: raise SystemExit('betweentwocastles.css: use --tt-sat, never --tt-sat-c')
 btc_markup = re.sub(r'<!--.*?-->\s*', '', (V/'betweentwocastles_markup.html').read_text(), flags=re.S).strip()
 assert btc_markup.startswith('<div id="btc-shell"') and btc_markup.count('id="btc-shell"') == 1
+btc_scorer = (V/'betweentwocastles_scorer.js').read_text(); assert 'global.BetweenTwoCastlesScorer' in btc_scorer
 btc_logic = (V/'betweentwocastles_logic.js').read_text(); assert 'global.BetweenTwoCastlesLogic' in btc_logic
 btc_js = (V/'betweentwocastles.js').read_text(); assert 'global.BetweenTwoCastlesUI' in btc_js
-for _n, _t in [('markup', btc_markup), ('js', btc_js), ('logic', btc_logic)]:
+for _n, _t in [('markup', btc_markup), ('js', btc_js), ('logic', btc_logic), ('scorer', btc_scorer)]:
     assert not _emoji.search(_t), 'emoji in between two castles ' + _n
 (D/'assets/betweentwocastles').mkdir(parents=True, exist_ok=True)
 for _p in sorted((V/'assets/betweentwocastles').glob('*')):
@@ -984,7 +985,7 @@ html = html.replace('__AZ_CSS__', az_css).replace('__AZ_MARKUP__', az_markup).re
 html = html.replace('__YZ_CSS__', yz_css).replace('__YZ_MARKUP__', yz_markup).replace('__YZ_LOGIC__', yz_logic).replace('__YZ_JS__', yz_js)
 html = html.replace('__LD_CSS__', ld_css).replace('__LD_MARKUP__', ld_markup).replace('__LD_LOGIC__', ld_logic).replace('__LD_JS__', ld_js)
 html = html.replace('__B2C_CSS__', b2c_css).replace('__B2C_MARKUP__', b2c_markup).replace('__B2C_LOGIC__', b2c_logic).replace('__B2C_JS__', b2c_js)
-html = html.replace('__BTC_CSS__', btc_css).replace('__BTC_MARKUP__', btc_markup).replace('__BTC_LOGIC__', btc_logic).replace('__BTC_JS__', btc_js)
+html = html.replace('__BTC_CSS__', btc_css).replace('__BTC_MARKUP__', btc_markup).replace('__BTC_SCORER__', btc_scorer).replace('__BTC_LOGIC__', btc_logic).replace('__BTC_JS__', btc_js)
 html = html.replace('__WY_CSS__', wy_css).replace('__WY_MARKUP__', wy_markup).replace('__WY_LOGIC__', wy_logic).replace('__WY_JS__', wy_js)
 html = html.replace('__VT_CSS__', vt_css).replace('__VT_MARKUP__', vt_markup).replace('__VT_LOGIC__', vt_logic).replace('__VT_JS__', vt_js)
 html = html.replace('__LB_CSS__', lb_css).replace('__LB_MARKUP__', lb_markup).replace('__LB_LOGIC__', lb_logic).replace('__LB_JS__', lb_js)

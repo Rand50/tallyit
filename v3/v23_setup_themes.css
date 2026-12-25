@@ -1258,6 +1258,43 @@
   --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
 }
+#setup-screen.setup-theme-betweentwocastles,
+#setup-screen.setup-theme-betweentwocastles .card,
+#setup-screen.setup-theme-betweentwocastles .v23-setup-card,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section,
+#setup-screen.setup-theme-betweentwocastles #v21-setup-step {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles {
+  overflow-x: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating,
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview,
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list,
+#setup-screen.setup-theme-betweentwocastles #setup-players-section .flex {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+#setup-screen.setup-theme-betweentwocastles .player-list.is-seating .player-chip.seat-row {
+  overflow: hidden;
+}
+#setup-screen.setup-theme-betweentwocastles .seat-identity {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+#setup-screen.setup-theme-betweentwocastles .setup-seating-preview-list li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+#setup-screen.setup-theme-betweentwocastles #new-player-name {
+  min-width: 0;
+  flex: 1 1 auto;
+}
 
 /* 19. YAHTZEE — Bright Pop Family Tabletop */
 #setup-screen.setup-theme-yahtzee {

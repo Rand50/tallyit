@@ -514,6 +514,31 @@ body.theme-betweentwocastles .btc-scan-status {
   color: var(--btc-muted);
   font-size: 14px;
 }
+body.theme-betweentwocastles .btc-scan-counts {
+  margin: 0 0 8px;
+  color: var(--btc-muted);
+  font-size: 12px;
+  line-height: 1.35;
+}
+body.theme-betweentwocastles .btc-scan-counts[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 8px;
+}
+body.theme-betweentwocastles .btc-scan-tiles[hidden] { display: none; }
+body.theme-betweentwocastles .btc-scan-tile {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--btc-line);
+  border-radius: 12px;
+  background: #f3ead6;
+  color: var(--btc-ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
 body.theme-betweentwocastles .btc-scan-rows {
   display: flex;
   flex-direction: column;
