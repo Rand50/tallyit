@@ -1099,6 +1099,7 @@
   let sheet = null;
   let current = null;
   let pendingRecord = null;
+  let recapReturn = null;
 
   function recordFromSheet() {
     try {
@@ -1158,11 +1159,36 @@
     return sheet;
   }
 
+  function histSheetOpen() {
+    const hist = doc.getElementById('v26-hist-sheet');
+    return !!(hist && !hist.hidden);
+  }
+
+  function closeHistoryForRecap() {
+    const H = global.TallyItV26History;
+    if (!histSheetOpen() || !H || typeof H.close !== 'function') return null;
+    let id = null;
+    try { const st = H._state && H._state(); id = st && st.id ? String(st.id) : null; } catch (_) {}
+    try { H.close(); } catch (_) {}
+    return id;
+  }
+
+  function restoreHistoryAfterRecap() {
+    const back = recapReturn;
+    recapReturn = null;
+    if (!back || !back.id) return;
+    const H = global.TallyItV26History;
+    if (H && typeof H.open === 'function') {
+      try { H.open(back.id); } catch (_) {}
+    }
+  }
+
   function closeSheet() {
     if (!sheet) return;
     sheet.hidden = true;
     current = null;
     pendingRecord = null;
+    restoreHistoryAfterRecap();
   }
 
   async function presentSheet(recap, titleText) {
@@ -1185,8 +1211,10 @@
   }
 
   async function openSheet() {
-    pendingRecord = null;
-    await presentSheet(recapFromOpenSheet(), 'Share Recap');
+    pendingRecord = recapFromOpenSheet();
+    const histId = closeHistoryForRecap();
+    recapReturn = histId ? { id: histId } : null;
+    await presentSheet(pendingRecord || recapFromOpenSheet(), 'Share Recap');
   }
 
   async function openLoggedSheet(rec) {
@@ -1226,6 +1254,7 @@
 
   function playAgainWithCrew() {
     const rec = clone(pendingRecord || current && current.recap) || null;
+    recapReturn = null;
     closeSheet();
     if (!rec) return;
     try {

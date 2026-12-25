@@ -120,6 +120,7 @@ body.theme-flip7 .f7-sbtn { width: 100%; height: 46px; margin-top: .5rem; border
 body.theme-flip7 .f7-sbtn.primary { background: var(--f7-ink2); color: #fff; }
 body.theme-flip7 .f7-sbtn.danger { color: var(--f7-terra); }
 body.theme-flip7 .f7-sheet input { background: #fffdf6; color: var(--f7-ink); border: 2px solid var(--f7-ink); border-radius: 12px; font-family: var(--f7-caps); font-weight: 700; }
+body.theme-flip7 .f7-reset-msg { margin: 0 0 .7rem; font: 700 1.02rem/1.35 var(--f7-caps); color: var(--f7-ink); }
 
 /* ---- bottom nav: floating frosted-aqua pill ---- */
 body.theme-flip7 .bottom-nav { left: 50%; right: auto; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: calc(100% - 28px); max-width: 340px;

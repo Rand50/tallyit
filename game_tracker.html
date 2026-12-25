@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v98-ios-scroll-lock-2026-12-25">
+<meta name="score-tracker-build" content="v99-antislop-polish-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -2269,6 +2269,22 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
 
 .soc-scan-upload-label svg { width: 16px; height: 16px; color: #d4a853; }
 
+
+.soc-skel-av, .soc-skel-bar, .soc-skel-act {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.14) 50%, rgba(255,255,255,.06) 100%);
+  background-size: 200% 100%;
+  animation: socSkel 1.2s ease-in-out infinite;
+}
+.soc-skel-av { background-color: #1a1d24; border-color: transparent; }
+.soc-skel-bar { height: 10px; border-radius: 999px; }
+.soc-skel-name { width: 42%; margin: 4px 0 7px; }
+.soc-skel-sub { width: 28%; height: 8px; }
+.soc-skel-act { width: 72px; height: 32px; border-radius: 10px; }
+@keyframes socSkel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .soc-skel-av, .soc-skel-bar, .soc-skel-act { animation: none; background: rgba(255,255,255,.08); }
+}
+
 </style>
 
 <!-- ===================== CATAN THEME (scoped to body.theme-catan) ===================== -->
@@ -2584,6 +2600,7 @@ body.theme-flip7 .f7-sbtn { width: 100%; height: 46px; margin-top: .5rem; border
 body.theme-flip7 .f7-sbtn.primary { background: var(--f7-ink2); color: #fff; }
 body.theme-flip7 .f7-sbtn.danger { color: var(--f7-terra); }
 body.theme-flip7 .f7-sheet input { background: #fffdf6; color: var(--f7-ink); border: 2px solid var(--f7-ink); border-radius: 12px; font-family: var(--f7-caps); font-weight: 700; }
+body.theme-flip7 .f7-reset-msg { margin: 0 0 .7rem; font: 700 1.02rem/1.35 var(--f7-caps); color: var(--f7-ink); }
 
 
 body.theme-flip7 .bottom-nav { left: 50%; right: auto; bottom: calc(10px + var(--tt-sab)); transform: translateX(-50%); width: calc(100% - 28px); max-width: 340px;
@@ -18923,7 +18940,8 @@ body.theme-libertalia #gf-hist-players { display: none; }
   background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13); font-size: 0; line-height: 0; color: transparent; overflow: hidden; gap: 0; }
 #sync-status::before { display: none; content: none; }
 #sync-status[data-state="error"] { background: #d4a853; border: 0; box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.16); }
-#sync-status:empty { display: none; }
+#sync-status:empty, #sync-status[hidden] { display: none; }
+.v20-hmenu-sync[hidden], .v20-hmenu-dot[hidden] { display: none !important; }
 .app-header .v20-fs-btn, .v20-hmenu-btn { width: 36px; height: 36px; border-radius: 11px; }
 .v20-hmenu-wrap { position: relative; display: inline-flex; align-items: center; }
 .v20-hmenu-btn { padding: 0; border: 1px solid var(--v20-border-hi); background: rgba(20, 22, 27, 0.85); color: var(--v20-muted); display: inline-flex; align-items: center; justify-content: center;
@@ -19249,6 +19267,23 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   background: linear-gradient(180deg, rgba(212, 168, 83, 0.08) 0%, var(--v21-surface) 100%);
   box-sizing: border-box;
   max-width: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.v21-active-card:hover,
+.v21-active-card:focus-visible {
+  border-color: var(--v21-brass);
+  background: linear-gradient(180deg, rgba(212, 168, 83, 0.14) 0%, var(--v21-surface) 100%);
+}
+
+.v21-active-card:active {
+  filter: brightness(0.96);
+}
+
+.v21-active-card:focus-visible {
+  outline: 2px solid var(--v21-brass);
+  outline-offset: 2px;
 }
 
 .v21-active-info {
@@ -19306,33 +19341,21 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   flex-shrink: 0;
 }
 
-.v21-btn-resume {
+.v21-btn-resume,
+.v21-active-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: none;
-  background: var(--v21-brass);
-  color: var(--v21-bg);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
+  width: 28px;
+  height: 36px;
+  color: var(--v21-muted);
+  flex-shrink: 0;
 }
 
-.v21-btn-resume:active {
-  filter: brightness(0.92);
-}
-
-.v21-btn-resume svg {
-  width: 13px;
-  height: 13px;
+.v21-btn-resume svg,
+.v21-active-chevron svg {
+  width: 18px;
+  height: 18px;
 }
 
 .v21-btn-discard {
@@ -22583,6 +22606,23 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 .v26-hist-note .v26-hist-ic { margin-top: 2px; }
 .v26-hist-err { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v26-danger); color: var(--v26-text); background: rgba(244, 63, 94, 0.1); font-size: 0.88rem; line-height: 1.4; }
 .v26-hist-quiet { padding: 40px 12px; text-align: center; color: var(--v26-muted); font-size: 0.95rem; }
+.v26-hist-skel { display: grid; gap: 14px; padding: 8px 0 20px; }
+.v26-hist-skel-head { display: flex; align-items: center; gap: 12px; }
+.v26-hist-skel-art { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 56px; }
+.v26-hist-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; }
+.v26-hist-skel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--v26-border); }
+.v26-hist-skel-bar, .v26-hist-skel-art, .v26-hist-skel-pill {
+  display: block; background: linear-gradient(90deg, var(--v26-surface) 0%, var(--v26-surface2) 50%, var(--v26-surface) 100%);
+  background-size: 200% 100%; animation: v26-hist-skel 1.2s ease-in-out infinite;
+}
+.v26-hist-skel-bar { height: 12px; border-radius: 999px; width: 58%; }
+.v26-hist-skel-title { width: 46%; height: 16px; }
+.v26-hist-skel-sub { width: 32%; height: 10px; }
+.v26-hist-skel-pill { width: 42px; height: 22px; border-radius: 999px; flex: 0 0 42px; }
+@keyframes v26-hist-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-bar,
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-art,
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-pill { animation: none; background: var(--v26-surface2); }
 .v26-hist-ro { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px 0 0; color: var(--v26-muted); font-size: 0.82rem; text-align: center; }
 .v26-hist-legend { margin: 8px 2px 0; color: var(--v26-muted); font-size: 0.8rem; line-height: 1.4; }
 
@@ -23404,6 +23444,10 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v26-hist-del:disabled { opacity: 0.55; cursor: default; }
 .v26-hist-del .v26-hist-ic { width: 18px; height: 18px; }
 .v26-hist-del:focus-visible { outline: 2px solid var(--v26-accent); outline-offset: 2px; border-radius: 8px; }
+.v26-hist-del-confirm { flex-direction: column; align-items: stretch; gap: 10px; }
+.v26-hist-del-msg { margin: 0; color: var(--v26-text, #f1f5f9); font: 600 0.95rem/1.35 var(--v26-font, system-ui, sans-serif); }
+.v26-hist-del-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.v26-hist-del-actions .v26-hist-btn { min-height: 44px; }
 .v26-hist-owner .v24-link-slot { margin: 0; }
 .v26-hist-owner .v24-link-trigger { margin: 0; min-height: 44px; padding: 0 4px; border: 0; border-radius: 8px; background: transparent; color: var(--v27-link, var(--v26-accent)); font-weight: 700; font-size: 0.92rem; }
 .v26-hist-owner .v24-link-trigger .v24-link-count { background: var(--v26-surface2); color: var(--v26-text); }
@@ -24282,6 +24326,17 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-fs-empty span { display: block; margin-top: 4px; font-weight: 400; font-size: 14px; line-height: 1.4; font-family: inherit; color: #94a3b8; }
 .v30-fs-empty .v30-fs-more { margin-top: 12px; }
 .v30-fs-quiet { color: #94a3b8; font-weight: 400; font-size: 14px; line-height: 1.4; font-family: inherit; padding: 12px 2px; }
+.v30-fs-skel-list { display: grid; gap: 12px; }
+.v30-fs-skel { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.08); background: #151c2c; }
+.v30-fs-skel-art { width: 44px; height: 44px; border-radius: 11px; flex: 0 0 44px; }
+.v30-fs-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; }
+.v30-fs-skel-art, .v30-fs-skel-bar { display: block; background: linear-gradient(90deg, #151c2c 0%, #1e293b 50%, #151c2c 100%); background-size: 200% 100%; animation: v30-fs-skel 1.2s ease-in-out infinite; }
+.v30-fs-skel-bar { height: 12px; width: 52%; border-radius: 999px; }
+.v30-fs-skel-bar.is-sub { width: 34%; height: 9px; }
+@keyframes v30-fs-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .v30-fs-skel-art, .v30-fs-skel-bar { animation: none; background: #1e293b; }
+}
 .v30-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- theme tokens: colour, type, texture only (values = the game's History-detail palette) ---------- */
@@ -26032,6 +26087,17 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   line-height: 1.4;
   color: #c4c0b6;
 }
+.tt-act-skel-list { display: grid; }
+.tt-act-skel { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tt-act-skel-ic { width: 44px; height: 44px; border-radius: 12px; flex: 0 0 44px; }
+.tt-act-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; padding-top: 6px; }
+.tt-act-skel-ic, .tt-act-skel-bar { display: block; background: linear-gradient(90deg, #14161b 0%, #1c1f26 50%, #14161b 100%); background-size: 200% 100%; animation: tt-act-skel 1.2s ease-in-out infinite; }
+.tt-act-skel-bar { height: 12px; width: 72%; border-radius: 999px; }
+.tt-act-skel-bar.is-sub { width: 38%; height: 9px; }
+@keyframes tt-act-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tt-act-skel-ic, .tt-act-skel-bar { animation: none; background: #1c1f26; }
+}
 .tt-act-list { list-style: none; margin: 0; padding: 0; }
 .tt-act-item {
   display: flex;
@@ -26952,9 +27018,25 @@ body.lt-guest-on {
   from { background: #fff3c4; }
   to { background: #fdf8ec; }
 }
+.lt-row.lt-skel .lt-place,
+.lt-skel-bar,
+.lt-skel-pill,
+.lt-row.lt-skel .lt-bar > span {
+  background: linear-gradient(90deg, #efe6d2 0%, #f7f0de 50%, #efe6d2 100%);
+  background-size: 200% 100%;
+  animation: lt-skel 1.2s ease-in-out infinite;
+}
+.lt-skel-bar { display: block; width: 46%; height: 14px; border-radius: 999px; }
+.lt-skel-pill { display: block; width: 36px; height: 22px; border-radius: 999px; }
+.lt-row.lt-skel .lt-bar > span { width: 42% !important; }
+@keyframes lt-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .lt-pill.is-live::before,
-  .lt-row.is-changed { animation: none; }
+  .lt-row.is-changed,
+  .lt-row.lt-skel .lt-place,
+  .lt-skel-bar,
+  .lt-skel-pill,
+  .lt-row.lt-skel .lt-bar > span { animation: none; }
 }
 @media (min-width: 700px) {
   .lt-sheet {
@@ -26972,7 +27054,7 @@ body.lt-guest-on {
 </style>
 </head>
 <body>
-<!-- Build: v98-ios-scroll-lock-2026-12-25 -->
+<!-- Build: v99-antislop-polish-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -27036,7 +27118,7 @@ body.lt-guest-on {
         </svg>
       </span>
       <h1>TallyIt</h1>
-      <span id="sync-status" role="status" aria-live="polite" title="Sync status" aria-label="Sync status"></span>
+      <span id="sync-status" role="status" aria-live="polite" title="Sync status" aria-label="Sync status" hidden></span>
     </div>
     <div class="app-header-actions">
 <span class="v20-fs-wrap">
@@ -27097,7 +27179,7 @@ body.lt-guest-on {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v98-ios-scroll-lock-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v99-antislop-polish-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -29812,7 +29894,11 @@ body.lt-guest-on {
   </button>
 </div>
       <div id="soc-friends-list">
-        <p class="soc-empty-note">No friends yet. Show your QR code, scan a friend, or add them by code above.</p>
+        <div class="soc-skel-list" role="status" aria-label="Loading friends">
+          <div class="soc-row soc-skel" aria-hidden="true"><div class="soc-row-main"><div class="soc-avatar sm soc-skel-av"></div><div class="soc-row-info"><div class="soc-skel-bar soc-skel-name"></div><div class="soc-skel-bar soc-skel-sub"></div></div></div><div class="soc-row-actions"><div class="soc-skel-act"></div></div></div>
+          <div class="soc-row soc-skel" aria-hidden="true"><div class="soc-row-main"><div class="soc-avatar sm soc-skel-av"></div><div class="soc-row-info"><div class="soc-skel-bar soc-skel-name"></div><div class="soc-skel-bar soc-skel-sub"></div></div></div><div class="soc-row-actions"><div class="soc-skel-act"></div></div></div>
+          <div class="soc-row soc-skel" aria-hidden="true"><div class="soc-row-main"><div class="soc-avatar sm soc-skel-av"></div><div class="soc-row-info"><div class="soc-skel-bar soc-skel-name"></div><div class="soc-skel-bar soc-skel-sub"></div></div></div><div class="soc-row-actions"><div class="soc-skel-act"></div></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -54593,7 +54679,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     (local || []).forEach((g) => g && map.set(k(g), g));
     return [...map.values()].sort((a, b) => (Date.parse(b.endTime || b.startTime || 0) || 0) - (Date.parse(a.endTime || a.startTime || 0) || 0));
   }
-  function syncStatus(text, isErr) { const el = byId('sync-status'); if (el) { el.textContent = text || ''; el.dataset.state = isErr ? 'error' : 'ok'; } }
+  function syncStatus(text, isErr) {
+    const el = byId('sync-status'); if (!el) return;
+    const raw = String(text || '').trim();
+    const normal = !isErr && (!raw || /^synced$/i.test(raw));
+    el.textContent = normal ? '' : raw;
+    el.dataset.state = isErr ? 'error' : 'ok';
+    el.hidden = normal;
+  }
   function isNetworkFailure(err) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
     const msg = String((err && (err.message || err.details)) || err || '').toLowerCase();
@@ -54617,7 +54710,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const rp = data && Array.isArray(data.players) ? data.players : [];
       const rh = data && Array.isArray(data.history) ? data.history : [];
       if (pendingSync) { players = mergePlayers(players, rp); history = mergeHistory(history, rh); saveCache(true); await saveData(); }
-      else if (data) { players = rp; history = rh; saveCache(false); syncStatus('Synced', false); }
+      else if (data) { players = rp; history = rh; saveCache(false); syncStatus('', false); }
       else { saveCache(false); syncStatus('', false); if (players.length || history.length) await saveData(); }
     } catch (e) {
       if (isNetworkFailure(e)) syncStatus('Offline — using local data', true);
@@ -54634,10 +54727,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const { error } = await client.from('score_history').upsert({ user_id: currentUser.id, players, history, updated_at: new Date().toISOString() });
       if (error) {
         if (isNetworkFailure(error)) syncStatus('Saved locally (sync pending)', true);
-        else { console.warn('[sync] legacy score_history save skipped:', error.code, error.message); const api = SAPI(); syncStatus(api && api.isMigrationReady() === true ? 'Synced' : '', false); }
+        else { console.warn('[sync] legacy score_history save skipped:', error.code, error.message); syncStatus('', false); }
         return;
       }
-      saveCache(false); syncStatus('Synced', false);
+      saveCache(false); syncStatus('', false);
     } catch (e) {
       if (isNetworkFailure(e)) syncStatus('Saved locally (sync pending)', true);
       else console.warn('[sync] saveData error:', e);
@@ -54882,14 +54975,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const ver = v21ShortVersion(s.versionLabel || g.version);
       const meta = [s.playersSummary, s.leaderText, s.roundLabel].filter(Boolean).join(' · ');
       const sid = esc(s.id);
-      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}">
+      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
           <div class="v21-active-info">
             <div class="v21-active-title-row"><span class="v21-active-name">${esc(name)}</span>${ver ? `<span class="v21-active-var">${esc(ver)}</span>` : ''}</div>
             <div class="v21-active-meta">${esc(meta)}</div>
           </div>
           <div class="v21-active-actions">
-            <button type="button" class="v21-btn-resume" onclick="resumeGame('${sid}')" aria-label="Resume ${esc(name)}"><span>Resume</span>${V21_ICO_PLAY}</button>
-            <button type="button" class="v21-btn-discard" onclick="v21DiscardSession('${sid}', this)" aria-label="Discard ${esc(name)} without recording" title="Discard without recording">${V21_ICO_TRASH}</button>
+            <span class="v21-btn-resume v21-active-chevron" aria-hidden="true">${V21_ICO_PLAY}</span>
+            <button type="button" class="v21-btn-discard" onclick="event.stopPropagation();v21DiscardSession('${sid}', this)" aria-label="Discard ${esc(name)} without recording" title="Discard without recording">${V21_ICO_TRASH}</button>
           </div>
         </div>`;
     }).join('');
@@ -56184,7 +56277,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function f7ResetScores() {
     if (!isFlip7()) return;
     if (!currentGame.players.some((p) => p.score || p.flip7Count)) { f7CloseSheet(); return; }
-    if (!confirm('Reset every player to 0? (You can Undo this.)')) return;
+    const s = byId('f7-sheet'); if (!s) return;
+    s.innerHTML = `<div class="f7-sheet-card" role="dialog" aria-label="Game options">
+          <h3>Game Options</h3>
+          <p class="f7-reset-msg" id="f7-reset-msg">Reset every player to 0? (You can Undo this.)</p>
+          <button type="button" class="f7-sbtn" id="f7-reset-cancel" onclick="f7OpenSheet('opts')">Cancel</button>
+          <button type="button" class="f7-sbtn danger" id="f7-reset-confirm" onclick="f7ConfirmReset()">Reset to 0</button>
+        </div>`;
+    setHidden(s, false);
+  }
+  function f7ConfirmReset() {
+    if (!isFlip7()) return;
+    if (!currentGame.players.some((p) => p.score || p.flip7Count)) { f7CloseSheet(); return; }
     const prev = currentGame.players.map((p) => p.score), prevF7 = f7Snapshot();
     currentGame.players.forEach((p) => { p.score = 0; p.flip7Count = 0; });
     currentGame.rounds.push({ ts: new Date().toISOString(), by: null, mode: 'reset', prev, prevF7, deltas: prev.map((s) => -s), detail: { reset: true } });
@@ -59101,7 +59205,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }).join('');
   }
   // v23: delete any game you own from History — local entries AND cloud-synced public.games rows (never resurrects on reload)
-  async function deleteHistoryEntry(gameId, sharedId) {
+  async function deleteHistoryEntry(gameId, sharedId, opts) {
     const gid = String(gameId || '').trim();
     const sid = String(sharedId || '').trim();
     const localIdx = gid ? history.findIndex((h) => h && String(h.id || '') === gid) : -1;
@@ -59110,7 +59214,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const ownsShared = !!(sharedRow && uid && String(sharedRow.created_by || '') === uid);
     const resolvedSharedId = sid || (sharedRow ? String(sharedRow.id) : '');
     if (localIdx < 0 && !ownsShared && !resolvedSharedId) return false;
-    if (!confirm('Delete this game from history?')) return false;
+    if (!(opts && opts.skipConfirm) && !confirm('Delete this game from history?')) return false;
     if (localIdx >= 0) history.splice(localIdx, 1);
     const matchesEntry = (s) => s && (
       (resolvedSharedId && String(s.id) === resolvedSharedId) ||
@@ -59160,7 +59264,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (by) return !!(uid && String(by) === uid);
       return history.some((h) => h && String(h.id || '') === String(e.id || ''));
     },
-    deleteEntry: (gameId, sharedId) => deleteHistoryEntry(gameId, sharedId),
+    deleteEntry: (gameId, sharedId, opts) => deleteHistoryEntry(gameId, sharedId, opts),
     linkButton: (e) => (global.V24Link && e ? v24LinkButton(e) : '')
   };
 
@@ -59223,7 +59327,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       btn.setAttribute('aria-busy', on ? 'true' : 'false');
       btn.disabled = !!on;
     }
-    setHidden(byId('soc-loading-banner'), !on);
+    setHidden(byId('soc-loading-banner'), true);
   }
   let socToastTimer = null;
   function showSocialToast(msg) {
@@ -59293,7 +59397,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
       if (stale()) return;
       social.groupShared = groupShared;
-      if (api.isMigrationReady() === true) syncStatus('Synced', false);
+      if (api.isMigrationReady() === true) syncStatus('', false);
       if (selfPlayer && social.profile && social.profile.display_name) selfPlayer.name = social.profile.display_name;
       if (gr && setupGroup && !social.groups.some((g) => String(g.id) === String(setupGroup.id))) setupGroup = null;
       pruneSetupFriends();
@@ -59598,6 +59702,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       filterHtml
     };
   }
+  function friendsSkeletonHtml() {
+    const row = '<div class="soc-row soc-skel" aria-hidden="true"><div class="soc-row-main"><div class="soc-avatar sm soc-skel-av"></div><div class="soc-row-info"><div class="soc-skel-bar soc-skel-name"></div><div class="soc-skel-bar soc-skel-sub"></div></div></div><div class="soc-row-actions"><div class="soc-skel-act"></div></div></div>';
+    return '<div class="soc-skel-list" role="status" aria-label="Loading friends">' + row + row + row + '</div>';
+  }
   function renderSocial() {
     const view = byId('view-social'); if (!view) return;
     const api = SAPI(), ui = SUI();
@@ -59620,11 +59728,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (sent) sent.innerHTML = outgoing.map((r) => (typeof ui.renderSentRequestRow === 'function'
         ? ui.renderSentRequestRow({ friendshipId: r.friendshipId, id: r.friendshipId, displayName: r.displayName, friendCode: r.friendCode })
         : `<div class="soc-sent-row"><div class="soc-row-main"><div class="soc-row-info"><div class="soc-row-name">${esc(r.displayName || 'Player')}</div></div></div></div>`)).join('');
-      byId('soc-friends-list').innerHTML = accepted.length
+      const friendsList = byId('soc-friends-list');
+      const friendsLoading = !social.ready && !accepted.length && !lastFriendsError;
+      if (friendsList) friendsList.setAttribute('aria-busy', friendsLoading ? 'true' : 'false');
+      if (friendsList) friendsList.innerHTML = accepted.length
         ? accepted.map((f) => ui.renderFriendRow(f, setupFriends.some((s) => sameId(s.userId, f.userId)))).join('')
-        : (lastFriendsError
+        : (friendsLoading
+            ? friendsSkeletonHtml()
+            : (lastFriendsError
             ? '<p class="soc-empty-note">Your friends list could not be synced right now. Tap Retry above.</p>'
-            : '<p class="soc-empty-note">No friends yet. Show your QR code, scan a friend, or add them by code above.</p>');
+            : '<p class="soc-empty-note">No friends yet. Show your QR code, scan a friend, or add them by code above.</p>'));
       const groups = social.groups || [];
       byId('soc-groups-list').innerHTML = groups.length
         ? groups.map((g) => ui.renderGroupCard(groupForUi(g))).join('')
@@ -60210,7 +60323,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
-    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,
+    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
@@ -62839,14 +62952,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   // ---------------------------------------------------------------- Header menu + sync dot (v20.1)
+  function syncIsException(txt, err) {
+    const t = String(txt || '').trim();
+    if (err) return true;
+    if (!t || /^synced$/i.test(t) || /^signed in$/i.test(t)) return false;
+    return /offline|syncing|sync error|saved locally|pending/i.test(t);
+  }
   function syncStatusMirror() {
     const el = $('sync-status'); if (!el) return;
     const txt = (el.textContent || '').trim(), err = el.dataset.state === 'error';
-    const label = txt || 'Signed in';
-    if (el.getAttribute('title') !== label) el.setAttribute('title', label);
-    if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
-    const ms = $('v20-hmenu-sync'); if (ms) ms.textContent = label;
-    const md = $('v20-hmenu-dot'); if (md) md.dataset.state = err ? 'error' : 'ok';
+    const exception = syncIsException(txt, err);
+    const label = exception ? (txt || 'Sync error') : '';
+    if (el.getAttribute('title') !== (label || 'Sync status')) el.setAttribute('title', label || 'Sync status');
+    if (el.getAttribute('aria-label') !== (label || 'Sync status')) el.setAttribute('aria-label', label || 'Sync status');
+    el.hidden = !exception;
+    const ms = $('v20-hmenu-sync'); if (ms) { ms.textContent = label; ms.hidden = !exception; }
+    const md = $('v20-hmenu-dot'); if (md) { md.dataset.state = err ? 'error' : 'ok'; md.hidden = !exception; }
   }
   function headerMenuOpen() { const m = $('v20-header-menu'); return !!(m && !m.hidden); }
   function openHeaderMenu() {
@@ -69571,7 +69692,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     games: () => { const E = ENG(); return (E && E.games && E.games()) || (global.ScoreTracker && global.ScoreTracker.GAMES) || []; },
     // v27: owner-only Delete + Link players moved here from the History rows (engine's existing deleteHistoryEntry + confirm)
     canDelete: (e) => { const E = ENG(); try { return !!(E && E.canDelete && e && E.canDelete(e)); } catch (_) { return false; } },
-    remove: async (gid, sid) => { const E = ENG(); if (!E || !E.deleteEntry) return false; try { return !!(await E.deleteEntry(gid, sid)); } catch (_) { return false; } },
+    remove: async (gid, sid, opts) => { const E = ENG(); if (!E || !E.deleteEntry) return false; try { return !!(await E.deleteEntry(gid, sid, opts)); } catch (_) { return false; } },
     linkButton: (e) => { const E = ENG(); try { return (E && E.linkButton && e && E.linkButton(e)) || ''; } catch (_) { return ''; } }
   };
 
@@ -69864,7 +69985,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ensureRoot();
     const prevFocus = (opts && opts.returnFocus) || doc.activeElement;
     if (S) clearTheme();
-    S = { id: String(id), data: null, mode: 'view', draft: null, result: null, msg: '', busy: true, theme: null, themeAdded: false, prevFocus };
+    S = { id: String(id), data: null, mode: 'view', draft: null, result: null, msg: '', busy: true, theme: null, themeAdded: false, prevFocus, confirmDelete: false };
     root.hidden = false;
     root.classList.toggle('v26-hist-reduced', !!(global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches));
     root.classList.remove('v26-hist-enter'); void root.offsetWidth; root.classList.add('v26-hist-enter');
@@ -69901,7 +70022,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // ---------------- rendering ----------------
   function render() {
     if (!root || !S) return;
-    if (S.busy) { root.innerHTML = frame('Game details', '', `<div class="v26-hist-quiet" role="status">Loading game...</div>`); return; }
+    if (S.busy) { root.innerHTML = frame('Game details', '', histDetailSkeleton()); return; }
     if (S.late && S.mode === 'view') { S.data = S.late; S.late = null; }
     const d = S.data;
     if (!d || !d.ok) {
@@ -69923,6 +70044,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     else if (S.mode === 'edit') root.innerHTML = frame('Edit ' + model.gameName, '', editBody(model, d), editFoot());
     else root.innerHTML = frame('Review changes', '', reviewBody(model, d), reviewFoot());
+  }
+  function histDetailSkeleton() {
+    return `<div class="v26-hist-skel" role="status" aria-label="Loading game">
+      <div class="v26-hist-skel-head"><span class="v26-hist-skel-art"></span><span class="v26-hist-skel-copy"><span class="v26-hist-skel-bar v26-hist-skel-title"></span><span class="v26-hist-skel-bar v26-hist-skel-sub"></span></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+      <div class="v26-hist-skel-row"><span class="v26-hist-skel-bar"></span><span class="v26-hist-skel-pill"></span></div>
+    </div>`;
   }
   function frame(title, right, body, foot) {
     return `<div class="v26-hist-panel">
@@ -70176,6 +70305,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const e = entryFor(d);
     if (!e || !ADAPTER.canDelete(e) || readOnlyGame(d)) return '';
     const link = linkHtml(ADAPTER.linkButton(e), d);
+    if (S && S.confirmDelete) {
+      return `<div class="v26-hist-owner v26-hist-del-confirm" role="group" aria-label="Delete this game from history?">
+        <p class="v26-hist-del-msg">Delete this game from history?</p>
+        <div class="v26-hist-del-actions">
+          <button type="button" class="v26-hist-btn" data-act="delete-cancel">Cancel</button>
+          <button type="button" class="v26-hist-del" data-act="delete-confirm"${S.deleting ? ' disabled aria-busy="true"' : ''}>${IC.trash}<span>${S.deleting ? 'Deleting...' : 'Delete'}</span></button>
+        </div>
+      </div>`;
+    }
     return `<div class="v26-hist-owner">${link || ''}<button type="button" class="v26-hist-del" data-act="delete"${S && S.deleting ? ' disabled aria-busy="true"' : ''}>${IC.trash}<span>${S && S.deleting ? 'Deleting...' : 'Delete game'}</span></button></div>`;
   }
   // v29: a shared game whose creator deleted their account (created_by null), or one the server marks can_edit === false,
@@ -70231,7 +70369,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const id = S.id; S.deleting = true;
     // engine's deleteHistoryEntry shows the existing "Delete this game from history?" confirm and drops the entry
     // synchronously when accepted (the cloud delete finishes in the background), so close as soon as it is gone
-    const p = ADAPTER.remove(String(e.id || ''), String(sid || ''));
+    const p = ADAPTER.remove(String(e.id || ''), String(sid || ''), { skipConfirm: true });
     if (S && S.id === id && !entryFor(S.data)) { S.deleting = false; close(); return; }
     const ok = await p;
     if (!S || S.id !== id) return;
@@ -70518,7 +70656,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const a = b.getAttribute('data-act');
     if (a === 'close') close();
     else if (a === 'edit') { S.msg = ''; startEdit(); }
-    else if (a === 'delete') removeGame();
+    else if (a === 'delete') { S.confirmDelete = true; render(); }
+    else if (a === 'delete-cancel') { S.confirmDelete = false; render(); }
+    else if (a === 'delete-confirm') removeGame();
     else if (a === 'cancel') { S.mode = 'view'; S.result = null; S.draft = null; S.conflict = false; S.msg = ''; render(); }
     else if (a === 'review') review();
     else if (a === 'backedit') { S.mode = 'edit'; S.msg = ''; render(); }
@@ -74268,6 +74408,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     });
   }
   let FS = null; // { el, id, name, code, games[], cursor, total, busy, prev }
+  function friendGamesSkeleton() {
+    const card = '<div class="v30-fs-skel" aria-hidden="true"><span class="v30-fs-skel-art"></span><span class="v30-fs-skel-copy"><span class="v30-fs-skel-bar"></span><span class="v30-fs-skel-bar is-sub"></span></span></div>';
+    return '<div class="v30-fs-skel-list" role="status" aria-label="Loading games">' + card + card + card + '</div>';
+  }
   function openFriendSheet(btn) {
     const id = btn.getAttribute('data-v30-friend'); if (!id) return;
     const name = (($('.soc-row-name', btn) || {}).textContent || 'Friend').trim();
@@ -74276,7 +74420,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const el = doc.createElement('div'); el.className = 'v30-fs'; el.id = 'v30-fs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'v30-fs-t');
     el.innerHTML = '<div class="v30-fs-col"><div class="v30-fs-head"><button type="button" class="v30-fs-back" data-v30-x="1" aria-label="Back to Friends"><svg class="v30-ic" ' + S + '>' + P.back + '</svg></button>' +
       '<div><h2 class="v30-fs-title" id="v30-fs-t" tabindex="-1">' + esc(name) + '</h2><p class="v30-fs-sub">Friend' + (code ? ' \u00b7 Code ' + esc(code) : '') + '</p></div></div>' +
-      '<div class="v30-fs-h"><span>Posted games</span><span class="v30-fs-count"></span></div><div class="v30-fs-body"><p class="v30-fs-quiet" role="status">Loading games\u2026</p></div></div>';
+      '<div class="v30-fs-h"><span>Posted games</span><span class="v30-fs-count"></span></div><div class="v30-fs-body">' + friendGamesSkeleton() + '</div></div>';
     doc.body.appendChild(el);
     FS = { el, id, name, code, games: [], cursor: null, total: 0, busy: false, prev: btn, err: false };
     el.addEventListener('click', onFsClick);
@@ -74302,7 +74446,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const L = LIST();
     cnt.textContent = s.games.length && s.total ? s.games.length + ' of ' + s.total : '';
     if (!s.games.length) {
-      if (s.busy) { body.innerHTML = '<p class="v30-fs-quiet" role="status">Loading games\u2026</p>'; return; }
+      if (s.busy) { body.innerHTML = friendGamesSkeleton(); return; }
       if (s.err) { body.innerHTML = '<div class="v30-fs-empty" role="status"><b>Couldn\u2019t load ' + esc(s.name) + '\u2019s games.</b><span>Check your connection and try again.</span><button type="button" class="v30-fs-more" data-v30-more="1">Try again</button></div>'; return; }
       body.innerHTML = '<div class="v30-fs-empty" role="status"><b>' + esc(s.name) + ' hasn\u2019t posted a game yet.</b><span>Games show here when ' + esc(s.name) + ' picks Share with friends.</span></div>'; return;
     }
@@ -79700,10 +79844,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return IC.logged;
   }
 
+  function activitySkeleton() {
+    const row = '<div class="tt-act-skel" aria-hidden="true"><span class="tt-act-skel-ic"></span><span class="tt-act-skel-copy"><span class="tt-act-skel-bar"></span><span class="tt-act-skel-bar is-sub"></span></span></div>';
+    return '<div class="tt-act-skel-list" role="status" aria-label="Loading activity">' + row + row + row + '</div>';
+  }
+
   function renderBody() {
     const body = doc.getElementById('tt-act-body');
     if (!body) return;
-    if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
+    if (loading) { body.innerHTML = activitySkeleton(); return; }
     if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">' + EMPTY + '</p>'; return; }
     body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
       return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
@@ -80997,6 +81146,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   let sheet = null;
   let current = null;
   let pendingRecord = null;
+  let recapReturn = null;
 
   function recordFromSheet() {
     try {
@@ -81056,11 +81206,36 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return sheet;
   }
 
+  function histSheetOpen() {
+    const hist = doc.getElementById('v26-hist-sheet');
+    return !!(hist && !hist.hidden);
+  }
+
+  function closeHistoryForRecap() {
+    const H = global.TallyItV26History;
+    if (!histSheetOpen() || !H || typeof H.close !== 'function') return null;
+    let id = null;
+    try { const st = H._state && H._state(); id = st && st.id ? String(st.id) : null; } catch (_) {}
+    try { H.close(); } catch (_) {}
+    return id;
+  }
+
+  function restoreHistoryAfterRecap() {
+    const back = recapReturn;
+    recapReturn = null;
+    if (!back || !back.id) return;
+    const H = global.TallyItV26History;
+    if (H && typeof H.open === 'function') {
+      try { H.open(back.id); } catch (_) {}
+    }
+  }
+
   function closeSheet() {
     if (!sheet) return;
     sheet.hidden = true;
     current = null;
     pendingRecord = null;
+    restoreHistoryAfterRecap();
   }
 
   async function presentSheet(recap, titleText) {
@@ -81083,8 +81258,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   async function openSheet() {
-    pendingRecord = null;
-    await presentSheet(recapFromOpenSheet(), 'Share Recap');
+    pendingRecord = recapFromOpenSheet();
+    const histId = closeHistoryForRecap();
+    recapReturn = histId ? { id: histId } : null;
+    await presentSheet(pendingRecord || recapFromOpenSheet(), 'Share Recap');
   }
 
   async function openLoggedSheet(rec) {
@@ -81124,6 +81301,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function playAgainWithCrew() {
     const rec = clone(pendingRecord || current && current.recap) || null;
+    recapReturn = null;
     closeSheet();
     if (!rec) return;
     try {
@@ -82732,6 +82910,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }).join('');
       const names = board.querySelectorAll('.lt-name');
       snap.players.forEach((p, i) => { if (names[i]) names[i].textContent = p.name; });
+      board.removeAttribute('aria-busy');
+      board.removeAttribute('aria-label');
     }
     if (saveBtn) {
       saveBtn.disabled = !ended;
@@ -82780,12 +82960,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (data.room_id) subscribeGuest(data.room_id);
   }
 
+  function guestBoardSkeleton() {
+    const row = '<li class="lt-row lt-skel" aria-hidden="true"><span class="lt-place"></span><span class="lt-name"><span class="lt-skel-bar"></span></span><span class="lt-score"><span class="lt-skel-pill"></span></span><span class="lt-bar"><span></span></span></li>';
+    return row + row + row;
+  }
+
+  function paintGuestSkeletons() {
+    const board = byId('lt-guest-board');
+    if (!board || board.querySelector('.lt-row:not(.lt-skel)')) return;
+    board.innerHTML = guestBoardSkeleton();
+    board.setAttribute('aria-busy', 'true');
+    board.setAttribute('aria-label', 'Loading scores');
+  }
+
   function startGuest(code) {
     showGuestShell();
     const norm = normalizeCode(code);
     const codeEl = byId('lt-guest-code');
     if (codeEl) codeEl.textContent = isValidCode(norm) ? ('Table code ' + norm) : '';
     if (!isValidCode(norm)) { paintGuest(null); return; }
+    paintGuestSkeletons();
     pollGuest(norm);
     if (pollTimer) global.clearInterval(pollTimer);
     pollTimer = global.setInterval(() => { pollGuest(norm); }, POLL_MS);

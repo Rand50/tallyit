@@ -532,3 +532,19 @@
 }
 
 .soc-scan-upload-label svg { width: 16px; height: 16px; color: #d4a853; }
+
+/* v99: friend-row skeletons match the real row while the first friends load is in flight */
+.soc-skel-av, .soc-skel-bar, .soc-skel-act {
+  background: linear-gradient(90deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.14) 50%, rgba(255,255,255,.06) 100%);
+  background-size: 200% 100%;
+  animation: socSkel 1.2s ease-in-out infinite;
+}
+.soc-skel-av { background-color: #1a1d24; border-color: transparent; }
+.soc-skel-bar { height: 10px; border-radius: 999px; }
+.soc-skel-name { width: 42%; margin: 4px 0 7px; }
+.soc-skel-sub { width: 28%; height: 8px; }
+.soc-skel-act { width: 72px; height: 32px; border-radius: 10px; }
+@keyframes socSkel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .soc-skel-av, .soc-skel-bar, .soc-skel-act { animation: none; background: rgba(255,255,255,.08); }
+}

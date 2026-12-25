@@ -240,10 +240,15 @@
     return IC.logged;
   }
 
+  function activitySkeleton() {
+    const row = '<div class="tt-act-skel" aria-hidden="true"><span class="tt-act-skel-ic"></span><span class="tt-act-skel-copy"><span class="tt-act-skel-bar"></span><span class="tt-act-skel-bar is-sub"></span></span></div>';
+    return '<div class="tt-act-skel-list" role="status" aria-label="Loading activity">' + row + row + row + '</div>';
+  }
+
   function renderBody() {
     const body = doc.getElementById('tt-act-body');
     if (!body) return;
-    if (loading) { body.innerHTML = '<p class="tt-act-status" role="status">Loading activity...</p>'; return; }
+    if (loading) { body.innerHTML = activitySkeleton(); return; }
     if (!items.length) { body.innerHTML = '<p class="tt-act-empty" role="status">' + EMPTY + '</p>'; return; }
     body.innerHTML = '<ul class="tt-act-list">' + items.map((it, i) => {
       return '<li><button type="button" class="tt-act-item" data-tt-act="open" data-i="' + i + '">' +
