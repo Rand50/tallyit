@@ -134,7 +134,7 @@
   bottom: calc(64px + env(safe-area-inset-bottom, 0px));
   z-index: 90;
   /* v24.2 device pass: match the setup card column (760px view minus its 18.4px gutters) */
-  width: min(calc(760px - 2.3rem), 100vw);
+  width: min(calc(760px - 2.3rem), 100%);
   padding: 10px 14px;
   background: #0c0d10;
   border-top: 1px solid var(--v21-border-hi);

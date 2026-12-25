@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v96-combined-release-2026-12-25'
+BUILD = 'v97-ios-scroll-lock-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -187,7 +187,7 @@ v20_css += """
   cursor: pointer; user-select: none; touch-action: manipulation; transition: color .15s ease, border-color .15s ease, background .15s ease; }
 .v20-hmenu-btn svg { width: 18px; height: 18px; }
 .v20-hmenu-btn:hover, .v20-hmenu-btn:active, .v20-hmenu-btn[aria-expanded="true"] { color: var(--v20-brass); border-color: var(--v20-brass-border); background: var(--v20-brass-soft); }
-.v20-hmenu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 140; width: min(264px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px; border-radius: 14px;
+.v20-hmenu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 140; width: min(264px, calc(100dvw - 24px)); box-sizing: border-box; padding: 6px; border-radius: 14px;
   border: 1px solid var(--v20-brass-border); background: var(--v20-surface); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); white-space: normal; display: flex; flex-direction: column; gap: 2px; }
 .v20-hmenu[hidden], .v20-hmenu.hidden { display: none !important; }
 .v20-hmenu-status { display: flex; align-items: center; gap: 10px; padding: 10px 10px 11px; margin-bottom: 4px; border-bottom: 1px solid var(--v20-border); min-width: 0; }

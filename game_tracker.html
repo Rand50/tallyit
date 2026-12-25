@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v96-combined-release-2026-12-25">
+<meta name="score-tracker-build" content="v97-ios-scroll-lock-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -38,6 +38,22 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .hidden, [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-x: none;
+}
+body {
+  width: 100%;
+  max-width: 100%;
+  overscroll-behavior-x: none;
+}
+@supports not (overflow: clip) {
+  html { overflow-x: hidden; overflow-y: auto; }
+}
 body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
 body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
 
@@ -18815,7 +18831,7 @@ body.theme-libertalia #gf-hist-players { display: none; }
   top: 58px;
   right: 12px;
   z-index: 130;
-  width: min(310px, calc(100vw - 24px));
+  width: min(310px, calc(100% - 24px));
   padding: 12px 13px;
   border-radius: 14px;
   border: 1px solid var(--v20-brass-border);
@@ -18908,7 +18924,7 @@ body.theme-libertalia #gf-hist-players { display: none; }
   cursor: pointer; user-select: none; touch-action: manipulation; transition: color .15s ease, border-color .15s ease, background .15s ease; }
 .v20-hmenu-btn svg { width: 18px; height: 18px; }
 .v20-hmenu-btn:hover, .v20-hmenu-btn:active, .v20-hmenu-btn[aria-expanded="true"] { color: var(--v20-brass); border-color: var(--v20-brass-border); background: var(--v20-brass-soft); }
-.v20-hmenu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 140; width: min(264px, calc(100vw - 24px)); box-sizing: border-box; padding: 6px; border-radius: 14px;
+.v20-hmenu { position: absolute; top: calc(100% + 8px); right: 0; z-index: 140; width: min(264px, calc(100dvw - 24px)); box-sizing: border-box; padding: 6px; border-radius: 14px;
   border: 1px solid var(--v20-brass-border); background: var(--v20-surface); box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6); white-space: normal; display: flex; flex-direction: column; gap: 2px; }
 .v20-hmenu[hidden], .v20-hmenu.hidden { display: none !important; }
 .v20-hmenu-status { display: flex; align-items: center; gap: 10px; padding: 10px 10px 11px; margin-bottom: 4px; border-bottom: 1px solid var(--v20-border); min-width: 0; }
@@ -19057,7 +19073,7 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   bottom: calc(64px + var(--tt-sab));
   z-index: 90;
   
-  width: min(calc(760px - 2.3rem), 100vw);
+  width: min(calc(760px - 2.3rem), 100%);
   padding: 10px 14px;
   background: #0c0d10;
   border-top: 1px solid var(--v21-border-hi);
@@ -23529,7 +23545,7 @@ body.theme-catan #catan-dice-slot .v27-cb-board-btn svg { color: #f0c66c; }
    Column A (560px), Ready bar A, Play grid A (6 cols; v43.1 uses 5 square columns so box-art titles stay uncropped). Loaded last in <head>. Per-game rules start with body.theme-<game>
    (score screens) or #setup-screen.setup-theme-<game> (Setup). Tokens: 44px minimum target, 12px control radius, 1.75px icon stroke. */
 
-:root { --tt-col: 560px; --tt-col-wide: min(1120px, calc(100vw - 48px)); --tt-nav-h: 64px; }
+:root { --tt-col: 560px; --tt-col-wide: min(1120px, calc(100% - 48px)); --tt-nav-h: 64px; }
 @media (min-width: 700px) { :root { --tt-col: var(--tt-col-wide); } }
 
 /* ===== UI-026: controls use the screen's typeface, not the browser's Arial ===== */
@@ -26321,8 +26337,8 @@ body .app-header .tt-extras-btn[aria-expanded="true"],
   right: 12px;
   left: auto;
   z-index: 160;
-  width: min(312px, calc(100vw - 24px));
-  max-width: calc(100vw - 24px);
+  width: min(312px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
   box-sizing: border-box;
   padding: 10px;
   border-radius: 14px;
@@ -26950,7 +26966,7 @@ body.lt-guest-on {
 </style>
 </head>
 <body>
-<!-- Build: v96-combined-release-2026-12-25 -->
+<!-- Build: v97-ios-scroll-lock-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -27075,7 +27091,7 @@ body.lt-guest-on {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v96-combined-release-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v97-ios-scroll-lock-2026-12-25</div>
         </div>
       </div>
     </div>
