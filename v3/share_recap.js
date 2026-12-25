@@ -1,6 +1,6 @@
-/* TallyIt v58 - Shareable Game Recap Card (window.TallyItShareRecap)
-   Client-side 1080x1350 PNG from History detail and Feed detail.
-   No backend or SQL. Pure helpers export for Node tests. */
+/* TallyIt v93 - Option B Game-Themed Poster Recap (window.TallyItShareRecap)
+   Client-side 1080x1350 PNG from the post-log celebration, History detail, and Feed detail.
+   Original palettes and vector motifs only. No backend or SQL. Pure helpers export for Node tests. */
 (function (global) {
   'use strict';
 
@@ -298,6 +298,7 @@
     }
     const dateRaw = dateOf(rec);
     const note = noteSnippet(noteOf(rec));
+    const lowWins = lowWinsOf(rec, gk);
     return {
       gameKey: gk,
       gameName: gameNameOf(rec, gk),
@@ -307,7 +308,7 @@
       dateIso: isoDate(dateRaw),
       durationSeconds: durationSeconds(rec),
       durationLabel: formatDuration(durationSeconds(rec)),
-      lowWins: lowWinsOf(rec, gk),
+      lowWins: lowWins,
       standings: standings,
       players: standings,
       winnerNames: winnerNames,
@@ -315,6 +316,7 @@
       winnerDetail: winnerDetail,
       winnerScore: winnerScore,
       tied: tied,
+      margin: winningMargin(standings, lowWins, tied, coop),
       coop: coop,
       dice: diceSummary(diceStatsOf(rec)),
       note: note,
@@ -322,9 +324,124 @@
     };
   }
 
+  const VP_KEYS = {
+    catan: 1, '7wonders': 1, wingspan: 1, wyrmspan: 1, viticulture: 1,
+    terraformingmars: 1, harmonies: 1, cascadia: 1, betweentwocastles: 1,
+    betweentwocities: 1, libertalia: 1
+  };
+
+  function scoreUnit(gk) {
+    return VP_KEYS[gk] ? 'VP' : 'POINTS';
+  }
+
+  function winningMargin(standings, lowWins, tied, coop) {
+    if (coop || tied || !standings || standings.length < 2) return null;
+    const win = standings.find((r) => r.isWinner);
+    const next = standings.find((r) => !r.isWinner);
+    if (!win || !next) return null;
+    const a = Number(win.score), b = Number(next.score);
+    if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+    const gap = lowWins ? b - a : a - b;
+    return gap >= 0 ? gap : null;
+  }
+
+  function spotlightOf(recap) {
+    const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const unit = scoreUnit(r.gameKey);
+    if (r.coop) {
+      return {
+        eyebrow: r.winnerLabel || 'Result',
+        name: String(r.winnerDetail || '').toUpperCase(),
+        marginLabel: r.coop.win ? 'The table held' : 'The nemesis won',
+        score: '',
+        unit: '',
+        tied: false
+      };
+    }
+    const names = (r.winnerNames || []).map((n) => String(n || '').toUpperCase()).filter(Boolean);
+    let marginLabel = '';
+    if (r.tied) marginLabel = 'Tied for 1st';
+    else if (r.margin != null) {
+      marginLabel = unit === 'VP'
+        ? 'Won by ' + r.margin + ' VP'
+        : 'Won by ' + r.margin + (r.margin === 1 ? ' point' : ' points');
+    }
+    return {
+      eyebrow: names.length ? 'Winner' : 'Result',
+      name: names.join(' & ') || 'NO WINNER RECORDED',
+      marginLabel: marginLabel,
+      score: r.winnerScore,
+      unit: unit,
+      tied: !!r.tied
+    };
+  }
+
   function ordinal(n) {
     const s = ['th', 'st', 'nd', 'rd'], v = n % 100;
     return n + (s[(v - 20) % 10] || s[v] || s[0]);
+  }
+
+  function standingsLayout(recap) {
+    const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const rows = (r.standings || []).map((row) => ({
+      place: row.place,
+      placeLabel: ordinal(row.place),
+      name: row.name,
+      score: row.score,
+      isWinner: !!row.isWinner
+    }));
+    const mode = rows.length >= 5 ? 'grid' : 'columns';
+    return { mode: mode, columns: mode === 'grid' ? 2 : Math.max(rows.length, 1), rows: rows };
+  }
+
+  function hexLum(hex) {
+    const n = parseInt(String(hex || '').replace('#', ''), 16);
+    if (!Number.isFinite(n)) return 0;
+    const ch = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((c) => {
+      const s = c / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2];
+  }
+
+  function contrastRatio(a, b) {
+    const l1 = hexLum(a), l2 = hexLum(b);
+    const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+    return Math.round(((hi + 0.05) / (lo + 0.05)) * 100) / 100;
+  }
+
+  const THEMES = {
+    flip7: { banner: '#2fb3ac', wave: '#1f8f8a', ink: '#152238', muted: '#1c3a48', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#113b3c', motif: 'cards' },
+    '7wonders': { banner: '#e08a3c', wave: '#c46e28', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2414', motif: 'columns' },
+    carcassonne: { banner: '#6fbf4a', wave: '#4e9a32', ink: '#152238', muted: '#1e3a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1c3320', motif: 'meeples' },
+    catan: { banner: '#e08a42', wave: '#c46a28', ink: '#152238', muted: '#3a2414', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3d2416', motif: 'hexes' },
+    ohhell: { banner: '#2f9a68', wave: '#1f7a50', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#143328', motif: 'tricks' },
+    hearts: { banner: '#bf3f4b', wave: '#9a303a', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a141c', motif: 'hearts' },
+    nertz: { banner: '#163056', wave: '#0c1d36', ink: '#faf6ee', muted: '#d8cba8', accent: '#e6c677', score: '#f5b800', scrim: '#0c1d36', motif: 'piles' },
+    rummikub: { banner: '#3268be', wave: '#2458b0', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#142848', motif: 'tiles' },
+    qwirkle: { banner: '#765abe', wave: '#5a4298', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#241848', motif: 'tiles' },
+    spoons: { banner: '#c4783a', wave: '#9a5424', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'spoons' },
+    aeonsend: { banner: '#3a2e24', wave: '#241e18', ink: '#faf6ee', muted: '#d8c4a8', accent: '#ffc45c', score: '#f5b800', scrim: '#1b1713', motif: 'rift' },
+    backgammon: { banner: '#c4a15a', wave: '#9a7840', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'points' },
+    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#143328', motif: 'rails' },
+    terraformingmars: { banner: '#e07a3c', wave: '#c45a24', ink: '#152238', muted: '#3a2014', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'hexes' },
+    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#143322', motif: 'tricks' },
+    wingspan: { banner: '#4aa3b0', wave: '#2f7d8a', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3338', motif: 'wings' },
+    harmonies: { banner: '#3aa0ae', wave: '#247888', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#163840', motif: 'habitats' },
+    cascadia: { banner: '#4caf6a', wave: '#2f8a4c', ink: '#152238', muted: '#1a3320', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3320', motif: 'habitats' },
+    azul: { banner: '#e06a32', wave: '#c44e1c', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2014', motif: 'tiles' },
+    yahtzee: { banner: '#ca3f45', wave: '#a33238', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1418', motif: 'dice' },
+    liarsdice: { banner: '#2a4a6e', wave: '#172a40', ink: '#faf6ee', muted: '#d8cbb4', accent: '#d4a05a', score: '#f5b800', scrim: '#172a40', motif: 'dice' },
+    betweentwocastles: { banner: '#31425c', wave: '#243044', ink: '#faf6ee', muted: '#d8cba8', accent: '#d4b06a', score: '#f5b800', scrim: '#1c2838', motif: 'arches' },
+    betweentwocities: { banner: '#40754b', wave: '#2f5a38', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#1a3320', motif: 'blocks' },
+    wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
+    viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
+    libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
+    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#f5b800', scrim: '#1a2744', motif: 'marks' }
+  };
+
+  function themeOf(gk) {
+    return THEMES[gk] || THEMES.other;
   }
 
   function formatSummary(recap) {
@@ -380,7 +497,8 @@
   const PURE = {
     CARD_W, CARD_H, SITE,
     normalizeRecap, rankedStandings, diceSummary, formatSummary,
-    sanitizeFilename, filenameFor, noteSnippet, formatDuration, formatDate, gameKeyOf
+    sanitizeFilename, filenameFor, noteSnippet, formatDuration, formatDate, gameKeyOf,
+    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
 
@@ -481,183 +599,468 @@
     return lines;
   }
 
+  function hexPath(ctx, cx, cy, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = Math.PI / 6 + i * Math.PI / 3;
+      const x = cx + r * Math.cos(a), y = cy + r * Math.sin(a);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function fillCondensed(ctx, text, x, y, align) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(0.86, 1);
+    ctx.textAlign = align || 'left';
+    ctx.fillText(text, 0, 0);
+    ctx.restore();
+  }
+
+  function measureCondensed(ctx, text) {
+    return ctx.measureText(text).width * 0.86;
+  }
+
+  function fitCondensed(ctx, text, maxW) {
+    let t = String(text || '');
+    if (measureCondensed(ctx, t) <= maxW) return t;
+    while (t.length > 1 && measureCondensed(ctx, t + '...') > maxW) t = t.slice(0, -1);
+    return t + '...';
+  }
+
+  function drawTallyMark(ctx, x, y, color) {
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 3.2;
+    ctx.lineCap = 'round';
+    for (let i = 0; i < 4; i++) {
+      ctx.beginPath();
+      ctx.moveTo(x + i * 8, y);
+      ctx.lineTo(x + i * 8, y + 26);
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(x - 4, y + 22);
+    ctx.lineTo(x + 30, y + 4);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawMotif(ctx, motif, theme) {
+    ctx.save();
+    const ink = '#152238', acc = theme.accent;
+    const cx = 540, cy = 390;
+    if (motif === 'cards') {
+      const cards = [
+        { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
+        { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
+        { x: 734, y: 228, rot: 0.28, n: '5', fill: '#ec4899', num: '#ffffff' }
+      ];
+      cards.forEach((c) => {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.rot);
+        roundRect(ctx, 0, 0, 260, 340, 28);
+        ctx.fillStyle = c.fill;
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 8;
+        ctx.stroke();
+        roundRect(ctx, 14, 14, 232, 312, 20);
+        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 108px ' + FONT;
+        ctx.fillText(c.n, 130 - ctx.measureText(c.n).width / 2, 198);
+        ctx.restore();
+      });
+    } else if (motif === 'hexes') {
+      [[cx - 70, cy + 10, 78], [cx + 50, cy - 40, 64], [cx + 70, cy + 70, 56], [cx - 130, cy + 70, 50], [cx + 10, cy + 90, 42]].forEach((h, i) => {
+        hexPath(ctx, h[0], h[1], h[2]);
+        ctx.fillStyle = i % 2 ? '#f5e6b8' : '#c45c26';
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      });
+    } else if (motif === 'arches') {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 12;
+      ctx.lineCap = 'round';
+      [cx - 150, cx - 40, cx + 70].forEach((x, i) => {
+        ctx.beginPath();
+        ctx.moveTo(x, cy + 110);
+        ctx.lineTo(x, cy - 10 - i * 8);
+        ctx.quadraticCurveTo(x + 50, cy - 90 - i * 6, x + 100, cy - 10 - i * 8);
+        ctx.lineTo(x + 100, cy + 110);
+        ctx.stroke();
+      });
+      ctx.fillStyle = acc;
+      ctx.fillRect(cx - 168, cy + 104, 356, 14);
+    } else if (motif === 'columns') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [cx - 90, cx - 10, cx + 70].forEach((x) => {
+        ctx.fillRect(x, cy - 70, 28, 170);
+        ctx.strokeRect(x, cy - 70, 28, 170);
+        ctx.fillRect(x - 14, cy - 88, 56, 18);
+        ctx.fillRect(x - 14, cy + 98, 56, 18);
+      });
+    } else if (motif === 'hearts') {
+      ctx.fillStyle = '#fff4f2';
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 70, cy], [cx + 40, cy + 30], [cx - 10, cy + 70]].forEach((p) => {
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1] + 28);
+        ctx.bezierCurveTo(p[0] - 42, p[1] - 8, p[0] - 24, p[1] - 42, p[0], p[1] - 16);
+        ctx.bezierCurveTo(p[0] + 24, p[1] - 42, p[0] + 42, p[1] - 8, p[0], p[1] + 28);
+        ctx.fill();
+        ctx.stroke();
+      });
+    } else if (motif === 'dice') {
+      [[cx - 90, cy - 40], [cx + 20, cy + 10]].forEach((p) => {
+        roundRect(ctx, p[0], p[1], 108, 108, 16);
+        ctx.fillStyle = '#faf7ef';
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.fillStyle = ink;
+        [[28, 28], [80, 28], [54, 54], [28, 80], [80, 80]].forEach((d) => {
+          ctx.beginPath(); ctx.arc(p[0] + d[0], p[1] + d[1], 8, 0, Math.PI * 2); ctx.fill();
+        });
+      });
+    } else if (motif === 'wings') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(cx - 150, cy + 40);
+      ctx.quadraticCurveTo(cx - 40, cy - 120, cx + 40, cy - 10);
+      ctx.quadraticCurveTo(cx - 20, cy + 20, cx - 70, cy + 80);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx + 20, cy - 10);
+      ctx.quadraticCurveTo(cx + 130, cy - 90, cx + 170, cy + 20);
+      ctx.quadraticCurveTo(cx + 90, cy + 10, cx + 40, cy + 50);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+    } else if (motif === 'rails') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.moveTo(cx - 180, cy + 70); ctx.lineTo(cx + 180, cy - 50); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx - 180, cy + 110); ctx.lineTo(cx + 180, cy - 10); ctx.stroke();
+      ctx.fillStyle = acc;
+      [cx - 90, cx - 10, cx + 70].forEach((x) => { ctx.fillRect(x, cy - 10, 14, 46); });
+    } else if (motif === 'tiles') {
+      const cols = ['#f97316', '#1d4ed8', '#faf7ef', '#ec4899'];
+      for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+        roundRect(ctx, cx - 120 + c * 84, cy - 90 + r * 68, 72, 56, 10);
+        ctx.fillStyle = cols[(r + c) % 4];
+        ctx.fill();
+        ctx.strokeStyle = ink;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    } else if (motif === 'sails') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 5;
+      ctx.beginPath(); ctx.moveTo(cx - 20, cy + 110); ctx.lineTo(cx - 20, cy - 110); ctx.lineTo(cx + 140, cy + 40); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.fillRect(cx - 30, cy - 114, 12, 230);
+    } else if (motif === 'vines') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - 140, cy + 110);
+      ctx.bezierCurveTo(cx - 60, cy - 20, cx + 20, cy + 80, cx + 80, cy - 60);
+      ctx.bezierCurveTo(cx + 130, cy - 120, cx + 170, cy - 20, cx + 190, cy - 70);
+      ctx.stroke();
+      ctx.fillStyle = acc;
+      [[cx - 20, cy + 20], [cx + 70, cy - 50], [cx + 140, cy - 20]].forEach((p) => { ctx.beginPath(); ctx.arc(p[0], p[1], 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); });
+    } else if (motif === 'blocks') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 140, cy + 10, 100, 90], [cx - 20, cy - 40, 110, 140], [cx + 110, cy + 20, 80, 80]].forEach((b) => {
+        ctx.fillRect(b[0], b[1], b[2], b[3]);
+        ctx.strokeRect(b[0], b[1], b[2], b[3]);
+      });
+    } else if (motif === 'piles') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 80, cy + 40], [cx - 56, cy], [cx - 32, cy - 40]].forEach((p) => {
+        roundRect(ctx, p[0], p[1], 130, 78, 10);
+        ctx.fill();
+        ctx.stroke();
+      });
+    } else if (motif === 'points') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 3;
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.moveTo(cx - 150 + i * 52, cy + 110);
+        ctx.lineTo(cx - 124 + i * 52, cy - 70 + (i % 2) * 24);
+        ctx.lineTo(cx - 98 + i * 52, cy + 110);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+    } else if (motif === 'tricks') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.beginPath(); ctx.arc(cx - 30, cy + 10, 88, 0.2, Math.PI * 1.6); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + 40, cy + 10, 88, Math.PI * 1.1, Math.PI * 0.5); ctx.stroke();
+    } else if (motif === 'habitats') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.ellipse(cx - 50, cy + 10, 90, 56, -0.3, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(cx + 70, cy - 20, 74, 46, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    } else if (motif === 'meeples') {
+      ctx.fillStyle = acc;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 4;
+      [[cx - 110, cy - 20], [cx, cy - 40], [cx + 110, cy - 10]].forEach((p) => {
+        ctx.beginPath(); ctx.arc(p[0], p[1], 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        roundRect(ctx, p[0] - 26, p[1] + 24, 52, 74, 12); ctx.fill(); ctx.stroke();
+      });
+    } else if (motif === 'spoons') {
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      [[cx - 90, cy - 70], [cx, cy - 58], [cx + 90, cy - 74]].forEach((p) => {
+        ctx.beginPath(); ctx.ellipse(p[0], p[1], 24, 34, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(p[0], p[1] + 34); ctx.lineTo(p[0], p[1] + 170); ctx.stroke();
+      });
+    } else if (motif === 'rift') {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 12;
+      ctx.beginPath();
+      ctx.moveTo(cx - 160, cy + 80);
+      ctx.lineTo(cx - 60, cy - 80);
+      ctx.lineTo(cx + 10, cy + 40);
+      ctx.lineTo(cx + 90, cy - 100);
+      ctx.lineTo(cx + 170, cy + 20);
+      ctx.stroke();
+    } else {
+      ctx.strokeStyle = acc;
+      ctx.lineWidth = 8;
+      for (let i = 0; i < 4; i++) {
+        ctx.beginPath(); ctx.moveTo(cx - 40 + i * 22, cy - 50); ctx.lineTo(cx - 40 + i * 22, cy + 50); ctx.stroke();
+      }
+      ctx.beginPath(); ctx.moveTo(cx - 52, cy + 40); ctx.lineTo(cx + 56, cy - 40); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   function renderCard(recap, canvas) {
     const r = recap && recap.standings ? recap : normalizeRecap(recap);
+    const theme = themeOf(r.gameKey);
+    const spot = spotlightOf(r);
+    const layout = standingsLayout(r);
     const c = canvas || doc.createElement('canvas');
     c.width = CARD_W;
     c.height = CARD_H;
     const ctx = c.getContext('2d');
     ctx.imageSmoothingEnabled = true;
-    ctx.fillStyle = CHARCOAL;
+
+    const CREAM = '#faf6ee';
+    const NAVY_INK = '#152238';
+    const SCORE = theme.score || '#1d4ed8';
+    const bannerH = Math.round(CARD_H * 0.48);
+    const spotH = Math.round(CARD_H * 0.28);
+    const standH = CARD_H - bannerH - spotH;
+
+    ctx.fillStyle = CREAM;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    roundRect(ctx, 36, 36, CARD_W - 72, CARD_H - 72, 28);
-    ctx.fillStyle = PARCHMENT;
+    ctx.fillStyle = theme.banner;
+    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillStyle = theme.wave || theme.banner;
+    ctx.beginPath();
+    ctx.moveTo(0, bannerH - 54);
+    ctx.quadraticCurveTo(CARD_W * 0.28, bannerH - 92, CARD_W * 0.55, bannerH - 48);
+    ctx.quadraticCurveTo(CARD_W * 0.8, bannerH - 8, CARD_W, bannerH - 42);
+    ctx.lineTo(CARD_W, bannerH);
+    ctx.lineTo(0, bannerH);
+    ctx.closePath();
     ctx.fill();
-    ctx.strokeStyle = GOLD_SOFT;
-    ctx.lineWidth = 3;
+    drawMotif(ctx, theme.motif, theme);
+
+    ctx.fillStyle = theme.ink;
+    ctx.font = '800 80px ' + FONT;
+    const title = String(r.gameName || 'Game').toUpperCase();
+    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    ctx.font = '600 28px ' + FONT;
+    ctx.fillStyle = theme.muted;
+    const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');
+    if (meta) ctx.fillText(fitText(ctx, meta, 760), 56, 146);
+
+    ctx.font = '700 22px ' + FONT;
+    ctx.fillStyle = theme.ink;
+    const stamp = SITE;
+    const stampW = ctx.measureText(stamp).width;
+    const stampX = CARD_W - 56 - stampW;
+    drawTallyMark(ctx, stampX - 44, 48, theme.ink);
+    ctx.fillText(stamp, stampX, 70);
+
+    const spotTop = bannerH;
+    const medalX = 118, medalY = spotTop + Math.round(spotH / 2);
+    ctx.beginPath();
+    ctx.arc(medalX, medalY, 52, 0, Math.PI * 2);
+    ctx.fillStyle = '#f5e6b8';
+    ctx.fill();
+    ctx.strokeStyle = '#d9b54a';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    drawCrown(ctx, medalX - 22, medalY - 22, 44, '#b8860b');
+
+    const textX = 196;
+    ctx.fillStyle = '#8a5a12';
+    ctx.font = '700 22px ' + FONT;
+    ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
+    ctx.fillStyle = NAVY_INK;
+    ctx.font = '800 70px ' + FONT;
+    fillCondensed(ctx, fitCondensed(ctx, spot.name, 480), textX, medalY + 14, 'left');
+    ctx.fillStyle = '#5c5346';
+    ctx.font = '600 26px ' + FONT;
+    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, medalY + 58);
+
+    if (spot.score !== '' && spot.score != null) {
+      ctx.fillStyle = SCORE;
+      ctx.font = '800 108px ' + FONT;
+      const sc = String(spot.score);
+      fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
+      ctx.fillStyle = '#5c5346';
+      ctx.font = '700 22px ' + FONT;
+      const unit = spot.unit || 'POINTS';
+      ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
+    }
+
+    const standTop = bannerH + spotH;
+    ctx.strokeStyle = 'rgba(21,34,56,0.12)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(48, standTop);
+    ctx.lineTo(CARD_W - 48, standTop);
     ctx.stroke();
 
-    ctx.fillStyle = GOLD;
-    ctx.font = '700 22px ' + FONT;
-    ctx.fillText('TALLYIT', 80, 96);
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 18px ' + FONT;
-    ctx.fillText('GAME RECAP', 80, 124);
+    const diceH = r.dice ? 118 : 0;
+    const rows = layout.rows;
+    const padX = 48;
+    const innerW = CARD_W - padX * 2;
+    const bodyTop = standTop + 16;
+    const bodyH = standH - 28 - diceH;
 
-    ctx.fillStyle = INK;
-    ctx.font = '700 56px ' + FONT;
-    ctx.fillText(fitText(ctx, r.gameName, 900), 80, 196);
-
-    let y = 228;
-    if (r.variation) {
-      ctx.font = '600 22px ' + FONT;
-      const label = r.variation;
-      const tw = Math.min(520, ctx.measureText(label).width + 28);
-      const pillTop = y - 24;
-      const pillH = 36;
-      roundRect(ctx, 80, pillTop, tw, pillH, 10);
-      ctx.fillStyle = PARCHMENT2;
-      ctx.fill();
-      ctx.strokeStyle = GOLD;
-      ctx.lineWidth = 1.5;
-      ctx.stroke();
-      ctx.fillStyle = NAVY;
-      ctx.fillText(fitText(ctx, label, tw - 24), 94, y);
-      // 16px gap between the pill bottom and the date/duration line.
-      y = pillTop + pillH + 16 + 20;
-    }
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 24px ' + FONT;
-    let metaX = 80;
-    if (r.dateLabel) {
-      ctx.fillText(r.dateLabel, metaX, y);
-      metaX += ctx.measureText(r.dateLabel).width + 22;
-    }
-    if (r.durationLabel) {
-      drawClock(ctx, metaX, y - 20, 22, MUTED);
-      ctx.fillText(r.durationLabel, metaX + 28, y);
-    }
-    y += 36;
-
-    const winH = 168;
-    roundRect(ctx, 72, y, CARD_W - 144, winH, 18);
-    ctx.fillStyle = NAVY;
-    ctx.fill();
-    drawCrown(ctx, 100, y + 28, 36, GOLD_SOFT);
-    ctx.fillStyle = GOLD_SOFT;
-    ctx.font = '700 20px ' + FONT;
-    ctx.fillText(String(r.winnerLabel || 'Winner').toUpperCase(), 150, y + 52);
-    ctx.fillStyle = '#f8f1de';
-    ctx.font = '700 40px ' + FONT;
-    const winName = r.coop ? r.winnerDetail : (r.winnerNames.join(', ') || 'No winner recorded');
-    ctx.fillText(fitText(ctx, winName, r.coop ? 860 : 640), 100, y + 112);
-    if (!r.coop && r.winnerScore !== '' && r.winnerScore != null) {
-      ctx.font = '700 48px ' + FONT;
-      ctx.fillStyle = GOLD_SOFT;
-      const sc = String(r.winnerScore);
-      ctx.fillText(sc, CARD_W - 100 - ctx.measureText(sc).width, y + 112);
-    }
-    y += winH + 36;
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '700 18px ' + FONT;
-    ctx.fillText(r.coop ? 'RESULT' : 'FINAL STANDINGS', 80, y);
-    if (r.lowWins && !r.coop) {
-      ctx.font = '600 16px ' + FONT;
-      ctx.fillText('Lowest score wins', 780, y);
-    }
-    y += 16;
-
-    const rows = r.standings.slice(0, 8);
-    const diceH = r.dice ? 210 : 0;
-    let noteLines = [];
-    if (r.note) {
-      ctx.font = 'italic 22px ' + FONT;
-      noteLines = wrapLines(ctx, '"' + r.note + '"', 880, 2);
-    }
-    const noteBoxH = noteLines.length ? (noteLines.length === 1 ? 56 : 84) : 0;
-    const noteH = noteBoxH ? noteBoxH + 16 : 0;
-    const footerH = 64;
-    const avail = CARD_H - 72 - y - diceH - noteH - footerH;
-    const rowH = Math.max(48, Math.min(72, Math.floor(avail / Math.max(rows.length, 1))));
-
-    rows.forEach((row, i) => {
-      const ry = y + i * rowH;
-      roundRect(ctx, 72, ry, CARD_W - 144, rowH - 8, 12);
-      ctx.fillStyle = row.isWinner ? '#e7d7a8' : ROW;
-      ctx.fill();
-      ctx.fillStyle = row.isWinner ? GOLD : MUTED;
-      ctx.font = '700 22px ' + FONT;
-      ctx.fillText(String(row.place), 96, ry + rowH / 2 + 4);
-      ctx.fillStyle = INK;
-      ctx.font = (row.isWinner ? '700 ' : '600 ') + '26px ' + FONT;
-      ctx.fillText(fitText(ctx, row.name, 620), 140, ry + rowH / 2 + 6);
-      if (row.score !== '' && row.score != null) {
+    if (layout.mode === 'columns') {
+      const cols = Math.max(layout.columns, 1);
+      const colW = innerW / cols;
+      rows.forEach((row, i) => {
+        const x = padX + i * colW;
+        if (i > 0) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, bodyTop + 8);
+          ctx.lineTo(x, bodyTop + bodyH - 8);
+          ctx.stroke();
+        }
+        const win = !!row.isWinner;
+        const mid = bodyTop + bodyH / 2;
+        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.font = '700 24px ' + FONT;
+        const rank = row.placeLabel;
+        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
+        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.font = '700 30px ' + FONT;
+        const nm = fitText(ctx, row.name, colW - 16);
+        ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid + 4);
+        if (row.score !== '' && row.score != null) {
+          ctx.font = '800 46px ' + FONT;
+          const sc = String(row.score);
+          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, mid + 58);
+        }
+      });
+    } else {
+      const colW = innerW / 2;
+      const lineCount = Math.ceil(rows.length / 2);
+      const rowH = Math.max(44, Math.floor(bodyH / Math.max(lineCount, 1)));
+      rows.forEach((row, i) => {
+        const col = i % 2, line = Math.floor(i / 2);
+        const x = padX + col * colW;
+        const ry = bodyTop + line * rowH;
+        if (col === 1) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(x, ry + 6);
+          ctx.lineTo(x, ry + rowH - 6);
+          ctx.stroke();
+        }
+        if (line > 0 && col === 0) {
+          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.beginPath();
+          ctx.moveTo(padX, ry);
+          ctx.lineTo(CARD_W - padX, ry);
+          ctx.stroke();
+        }
+        const win = !!row.isWinner;
+        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.font = '700 22px ' + FONT;
+        ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
+        ctx.fillStyle = win ? SCORE : NAVY_INK;
         ctx.font = '700 28px ' + FONT;
-        const sc = String(row.score);
-        ctx.fillText(sc, CARD_W - 104 - ctx.measureText(sc).width, ry + rowH / 2 + 6);
-      }
-    });
-    y += rows.length * rowH + 12;
+        ctx.fillText(fitText(ctx, row.name, colW - 160), x + 72, ry + rowH / 2 + 9);
+        if (row.score !== '' && row.score != null) {
+          ctx.font = '800 32px ' + FONT;
+          const sc = String(row.score);
+          ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
+        }
+      });
+    }
 
     if (r.dice) {
-      drawDice(ctx, 80, y - 4, 22, NAVY);
-      ctx.fillStyle = MUTED;
-      ctx.font = '700 18px ' + FONT;
-      ctx.fillText('ROLL STATS', 110, y + 14);
-      ctx.font = '600 16px ' + FONT;
+      const y = CARD_H - diceH + 8;
+      drawDice(ctx, 56, y, 20, NAVY_INK);
+      ctx.fillStyle = '#5c5346';
+      ctx.font = '700 16px ' + FONT;
+      ctx.fillText('ROLL STATS', 84, y + 16);
+      ctx.font = '600 15px ' + FONT;
       const most = r.dice.mostRolled.length ? 'Most rolled: ' + r.dice.mostRolled.join(', ') : '';
-      ctx.fillText(r.dice.totalRolls + ' rolls' + (most ? '   ' + most : ''), 280, y + 14);
-      const base = y + 168;
-      const slot = 80;
-      const startX = 78;
-      ctx.strokeStyle = '#d4c6a6';
+      ctx.fillText(r.dice.totalRolls + ' rolls' + (most ? '   ' + most : ''), 210, y + 16);
+      const base = CARD_H - 28;
+      const slot = 84;
+      const startX = 70;
+      ctx.strokeStyle = 'rgba(21,34,56,0.12)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(76, base + 1);
-      ctx.lineTo(CARD_W - 76, base + 1);
+      ctx.moveTo(56, base + 1);
+      ctx.lineTo(CARD_W - 56, base + 1);
       ctx.stroke();
       r.dice.bars.forEach((b, i) => {
         const x = startX + i * slot;
-        const bh = b.count > 0 ? Math.max(10, Math.round((b.count / b.max) * 108)) : 0;
+        const bh = b.count > 0 ? Math.max(8, Math.round((b.count / b.max) * 52)) : 0;
         if (bh) {
-          ctx.fillStyle = b.hot ? HOT : '#6b6256';
-          ctx.fillRect(x + 22, base - bh, 36, bh);
+          ctx.fillStyle = b.hot ? '#9a3412' : '#5c5346';
+          ctx.fillRect(x + 22, base - bh, 32, bh);
         }
-        ctx.fillStyle = b.hot ? HOT : MUTED;
-        ctx.font = '700 18px ' + FONT;
+        ctx.fillStyle = b.hot ? '#9a3412' : '#5c5346';
+        ctx.font = '700 15px ' + FONT;
         const pip = String(b.pip);
-        ctx.fillText(pip, x + 40 - ctx.measureText(pip).width / 2, base + 26);
-        if (b.count > 0) {
-          ctx.font = '600 16px ' + FONT;
-          const ct = String(b.count);
-          ctx.fillText(ct, x + 40 - ctx.measureText(ct).width / 2, base - bh - 8);
-        }
+        ctx.fillText(pip, x + 38 - ctx.measureText(pip).width / 2, base + 18);
       });
-      y += diceH;
     }
-
-    if (noteLines.length) {
-      ctx.fillStyle = PARCHMENT2;
-      roundRect(ctx, 72, y, CARD_W - 144, noteBoxH, 12);
-      ctx.fill();
-      ctx.fillStyle = INK;
-      ctx.font = 'italic 22px ' + FONT;
-      const lineH = 26;
-      const textH = noteLines.length * lineH;
-      const firstBaseline = y + Math.round((noteBoxH - textH) / 2) + 20;
-      noteLines.forEach((ln, i) => ctx.fillText(ln, 96, firstBaseline + i * lineH));
-      y += noteBoxH + 16;
-    }
-
-    ctx.fillStyle = MUTED;
-    ctx.font = '600 18px ' + FONT;
-    ctx.fillText(SITE, 80, CARD_H - 64);
-    ctx.font = '600 16px ' + FONT;
-    const mark = 'TallyIt';
-    ctx.fillText(mark, CARD_W - 80 - ctx.measureText(mark).width, CARD_H - 64);
     return c;
   }
 
@@ -690,11 +1093,12 @@
   const S_ICON = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"';
   const IC_SHARE = '<svg class="v58-ic" ' + S_ICON + '><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
   const IC_SAVE = '<svg class="v58-ic" ' + S_ICON + '><path d="M12 4v12"/><path d="M8 12l4 4 4-4"/><path d="M5 20h14"/></svg>';
-  const IC_COPY = '<svg class="v58-ic" ' + S_ICON + '><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>';
   const IC_CLOSE = '<svg class="v58-ic" ' + S_ICON + '><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const IC_CHECK = '<svg class="v58-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.2 4.2L19 7"/></svg>';
 
   let sheet = null;
   let current = null;
+  let pendingRecord = null;
 
   function recordFromSheet() {
     try {
@@ -713,7 +1117,7 @@
   }
 
   function recapFromOpenSheet() {
-    const rec = clone(recordFromSheet()) || {};
+    const rec = clone(pendingRecord || recordFromSheet()) || {};
     const note = liveNote(rec);
     if (note) {
       rec.meta = Object.assign({}, rec.meta && typeof rec.meta === 'object' ? rec.meta : {}, { note: note });
@@ -733,17 +1137,19 @@
     sheet.innerHTML = '<div class="v58-recap-scrim" data-v58="close"></div>'
       + '<div class="v58-recap-panel">'
       + '<div class="v58-recap-bar">'
+      + '<span class="v58-recap-check" aria-hidden="true">' + IC_CHECK + '</span>'
       + '<h2 id="v58-recap-title" class="v58-recap-title" tabindex="-1">Share Recap</h2>'
-      + '<button type="button" class="v58-recap-x" data-v58="close" aria-label="Close Share Recap">' + IC_CLOSE + '</button>'
+      + '<button type="button" class="v58-recap-x" data-v58="close" aria-label="Close recap">' + IC_CLOSE + '</button>'
       + '</div>'
       + '<div class="v58-recap-body">'
       + '<img class="v58-recap-preview" alt="Game recap card preview" width="1080" height="1350">'
       + '</div>'
       + '<div class="v58-recap-actions">'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-primary" data-v58="share">' + IC_SHARE + '<span>Share Image</span></button>'
-      + '<button type="button" class="v58-recap-btn" data-v58="save">' + IC_SAVE + '<span>Save Image</span></button>'
-      + '<button type="button" class="v58-recap-btn" data-v58="copy">' + IC_COPY + '<span class="v58-copy-label">Copy Summary</span></button>'
-      + '</div></div>';
+      + '<div class="v58-recap-row">'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-cream" data-v58="save">' + IC_SAVE + '<span>Save Photo</span></button>'
+      + '<button type="button" class="v58-recap-btn v58-recap-btn-outline" data-v58="done"><span>Done</span></button>'
+      + '</div></div></div>';
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', onSheetClick);
     sheet.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); closeSheet(); } });
@@ -754,10 +1160,10 @@
     if (!sheet) return;
     sheet.hidden = true;
     current = null;
+    pendingRecord = null;
   }
 
-  async function openSheet() {
-    const recap = recapFromOpenSheet();
+  async function presentSheet(recap, titleText) {
     const canvas = renderCard(recap);
     const blob = await canvasToBlob(canvas);
     const url = URL.createObjectURL(blob);
@@ -767,11 +1173,23 @@
     if (img._url) URL.revokeObjectURL(img._url);
     img._url = url;
     img.src = url;
-    const copy = root.querySelector('.v58-copy-label');
-    if (copy) copy.textContent = 'Copy Summary';
-    root.hidden = false;
     const title = root.querySelector('#v58-recap-title');
+    if (title) title.textContent = titleText || 'Share Recap';
+    const theme = themeOf(recap.gameKey);
+    root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
+    root.classList.toggle('is-logged', titleText === 'Game logged');
+    root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
+  }
+
+  async function openSheet() {
+    pendingRecord = null;
+    await presentSheet(recapFromOpenSheet(), 'Share Recap');
+  }
+
+  async function openLoggedSheet(rec) {
+    pendingRecord = clone(rec) || rec || null;
+    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game logged');
   }
 
   async function shareImage() {
@@ -794,31 +1212,28 @@
     downloadBlob(current.blob, current.name);
   }
 
-  async function copySummary() {
-    if (!current) return;
-    const text = formatSummary(current.recap);
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(text);
-      else {
-        const ta = doc.createElement('textarea');
-        ta.value = text; doc.body.appendChild(ta); ta.select(); doc.execCommand('copy'); ta.remove();
-      }
-      const lab = sheet && sheet.querySelector('.v58-copy-label');
-      if (lab) {
-        lab.textContent = 'Copied';
-        setTimeout(() => { if (lab.textContent === 'Copied') lab.textContent = 'Copy Summary'; }, 1600);
-      }
-    } catch (_) {}
-  }
-
   function onSheetClick(e) {
     const btn = e.target.closest('[data-v58]');
     if (!btn) return;
     const k = btn.getAttribute('data-v58');
-    if (k === 'close') closeSheet();
+    if (k === 'close' || k === 'done') closeSheet();
     else if (k === 'share') shareImage();
     else if (k === 'save') saveImage();
-    else if (k === 'copy') copySummary();
+  }
+
+  function hookLoggedGames() {
+    if (typeof global.endGame === 'function' && !global.endGame.__v93recap) {
+      const orig = global.endGame;
+      const wrapped = function () {
+        const rec = orig.apply(this, arguments);
+        if (rec) {
+          try { openLoggedSheet(rec); } catch (_) {}
+        }
+        return rec;
+      };
+      wrapped.__v93recap = true;
+      global.endGame = wrapped;
+    }
   }
 
   function buttonHtml() {
@@ -838,7 +1253,7 @@
   }
 
   function init() {
-    const kick = () => { try { decorateDetail(); } catch (_) {} };
+    const kick = () => { try { decorateDetail(); hookLoggedGames(); } catch (_) {} };
     if (global.MutationObserver) {
       const obs = new MutationObserver(kick);
       obs.observe(doc.body, { childList: true, subtree: true });
@@ -850,6 +1265,7 @@
 
   global.TallyItShareRecap = {
     normalizeRecap, rankedStandings, diceSummary, formatSummary, sanitizeFilename, filenameFor,
-    renderCard, openSheet, closeSheet, decorateDetail, CARD_W, CARD_H
+    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio,
+    renderCard, openSheet, openLoggedSheet, closeSheet, decorateDetail, CARD_W, CARD_H
   };
 })(typeof window !== 'undefined' ? window : globalThis);
