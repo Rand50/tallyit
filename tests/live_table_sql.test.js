@@ -104,9 +104,9 @@ t('Extras menu and persistActive publish path are wired without per-game modules
   assert.match(engine, /TallyItLiveTable\.onGameDeleted/);
 });
 
-t('BUILD and CACHE_NAME are v98-ios-scroll-lock-2026-12-25', () => {
-  assert.match(build, /^BUILD = 'v98-ios-scroll-lock-2026-12-25'/m);
-  assert.match(sw, /const CACHE_NAME = 'v98-ios-scroll-lock-2026-12-25'/);
+t('BUILD and CACHE_NAME are v102-play-menu-editorial-2026-12-25', () => {
+  assert.match(build, /^BUILD = 'v102-play-menu-editorial-2026-12-25'/m);
+  assert.match(sw, /const CACHE_NAME = 'v102-play-menu-editorial-2026-12-25'/);
 });
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');
