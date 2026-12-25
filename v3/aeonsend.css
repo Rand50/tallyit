@@ -188,7 +188,7 @@ body.theme-aeonsend #ae-board.is-lose .ae-gh { animation: ae-shake 520ms ease-ou
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-help { font-size: 14px; color: var(--ae-mut); margin: 6px 0 10px; line-height: 1.35; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3 { font-size: 14px; font-weight: 700; color: var(--ae-ink); margin: 12px 0 8px; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg { display: flex; margin-top: 10px; border: 1.5px solid var(--ae-line); border-radius: 12px; overflow: hidden; background: var(--ae-btn); }
-#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b { flex: 1 1 0; min-height: 44px; border: 0; background: transparent; color: var(--ae-ink); font-size: 16px; font-weight: 600; padding: 0 4px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b { flex: 1 1 0; min-width: 0; min-height: 44px; border: 0; background: transparent; color: var(--ae-ink); font-size: 16px; font-weight: 600; padding: 0 4px; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-4 .ae-seg-b { font-size: 14px; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b + .ae-seg-b { border-left: 1.5px solid var(--ae-line); }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-seg-b.is-on { background: var(--ae-acc); color: var(--ae-acc-ink); font-weight: 700; }
@@ -203,15 +203,15 @@ body.theme-aeonsend #ae-board.is-lose .ae-gh { animation: ae-shake 520ms ease-ou
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .ae-br { width: 22px; height: 22px; display: inline-block; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mini .br-n { display: none; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-b-txt { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); font-size: 14px; font-weight: 700; }
-#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 4px 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); min-height: 44px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; max-width: 100%; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 4px 1px 6px; border-radius: 12px; border: 1.5px solid var(--ae-line); background: var(--ae-btn); color: var(--ae-ink); min-height: 44px; min-width: 0; max-width: 100%; overflow: hidden; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 18%; border-radius: 8px; display: block; }
-#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard b { font-size: 12px; font-weight: 700; text-align: center; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard b { display: block; width: 100%; max-width: 100%; font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini { justify-content: center; margin: 0; gap: 0; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard .ae-mini .ae-br { width: 18px; height: 18px; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard.is-taken { opacity: .5; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-mcard em { position: absolute; top: 8px; left: 8px; font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 6px; border-radius: 12px; background: var(--ae-surf); color: var(--ae-ink); }
-#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ngrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+#setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ngrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 10px; min-width: 0; max-width: 100%; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard { position: relative; padding: 0; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--ae-line); background: var(--ae-surf); color: var(--ae-ink); text-align: left; height: 104px; isolation: isolate; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) .ae-ncard::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(8,6,4,.88) 78%); }

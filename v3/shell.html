@@ -38,21 +38,26 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 .hidden, [hidden] { display: none !important; }
 html, body { margin: 0; padding: 0; }
-html {
+html, body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
   overflow-x: clip;
-  overflow-y: auto;
   overscroll-behavior-x: none;
+  touch-action: pan-y;
 }
-body {
-  width: 100%;
-  max-width: 100%;
-  overscroll-behavior-x: none;
-}
+html { overflow-y: auto; }
+body { overflow-y: auto; }
 @supports not (overflow: clip) {
-  html { overflow-x: hidden; overflow-y: auto; }
+  html, body { overflow-x: hidden; }
+}
+#app-shell, #login-view, .view, #setup-screen, #view-new, #view-active {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.v27-hl-strip, .v26-hist-scroll, .v27-hl-scroll, .home-quick-row, .v20-req-filters,
+.sw-cat-tabs, .bg-chips, .btc-strip, .b2c-strip, .ws-tabs, .yz-strip {
+  touch-action: pan-x pan-y;
 }
 body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
 body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
@@ -166,7 +171,8 @@ label.small, .field-label { display: block; margin: 0.7rem 0 0.3rem; color: var(
 .bottom-nav button.active { color: var(--accent); }
 
 /* ---------- No tap-zoom / no tap-select (all themes) ---------- */
-html, body, button, a, input, select, textarea, label, [role="button"], [role="option"], [onclick] { touch-action: manipulation; }
+html, body { touch-action: pan-y; }
+button, a, input, select, textarea, label, [role="button"], [role="option"], [onclick] { touch-action: manipulation; }
 button, a, [role="button"], [role="option"], [onclick], .btn, .key, .game-card, .player-row, .player-chip, .bottom-nav button,
 .cg-row, .cg-act, .cg-wood-btn, .cg-wood-bar, .cg-reset, .auth-btn, #catan-minus, #catan-plus, .cc-meeple, .cc-finish, .cc-pill {
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
