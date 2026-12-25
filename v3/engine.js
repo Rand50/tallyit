@@ -296,7 +296,14 @@
     (local || []).forEach((g) => g && map.set(k(g), g));
     return [...map.values()].sort((a, b) => (Date.parse(b.endTime || b.startTime || 0) || 0) - (Date.parse(a.endTime || a.startTime || 0) || 0));
   }
-  function syncStatus(text, isErr) { const el = byId('sync-status'); if (el) { el.textContent = text || ''; el.dataset.state = isErr ? 'error' : 'ok'; } }
+  function syncStatus(text, isErr) {
+    const el = byId('sync-status'); if (!el) return;
+    const raw = String(text || '').trim();
+    const normal = !isErr && (!raw || /^synced$/i.test(raw));
+    el.textContent = normal ? '' : raw;
+    el.dataset.state = isErr ? 'error' : 'ok';
+    el.hidden = normal;
+  }
   function isNetworkFailure(err) {
     if (typeof navigator !== 'undefined' && navigator.onLine === false) return true;
     const msg = String((err && (err.message || err.details)) || err || '').toLowerCase();
@@ -320,7 +327,7 @@
       const rp = data && Array.isArray(data.players) ? data.players : [];
       const rh = data && Array.isArray(data.history) ? data.history : [];
       if (pendingSync) { players = mergePlayers(players, rp); history = mergeHistory(history, rh); saveCache(true); await saveData(); }
-      else if (data) { players = rp; history = rh; saveCache(false); syncStatus('Synced', false); }
+      else if (data) { players = rp; history = rh; saveCache(false); syncStatus('', false); }
       else { saveCache(false); syncStatus('', false); if (players.length || history.length) await saveData(); }
     } catch (e) {
       if (isNetworkFailure(e)) syncStatus('Offline — using local data', true);
@@ -337,10 +344,10 @@
       const { error } = await client.from('score_history').upsert({ user_id: currentUser.id, players, history, updated_at: new Date().toISOString() });
       if (error) {
         if (isNetworkFailure(error)) syncStatus('Saved locally (sync pending)', true);
-        else { console.warn('[sync] legacy score_history save skipped:', error.code, error.message); const api = SAPI(); syncStatus(api && api.isMigrationReady() === true ? 'Synced' : '', false); }
+        else { console.warn('[sync] legacy score_history save skipped:', error.code, error.message); syncStatus('', false); }
         return;
       }
-      saveCache(false); syncStatus('Synced', false);
+      saveCache(false); syncStatus('', false);
     } catch (e) {
       if (isNetworkFailure(e)) syncStatus('Saved locally (sync pending)', true);
       else console.warn('[sync] saveData error:', e);
@@ -585,14 +592,14 @@
       const ver = v21ShortVersion(s.versionLabel || g.version);
       const meta = [s.playersSummary, s.leaderText, s.roundLabel].filter(Boolean).join(' · ');
       const sid = esc(s.id);
-      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}">
+      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
           <div class="v21-active-info">
             <div class="v21-active-title-row"><span class="v21-active-name">${esc(name)}</span>${ver ? `<span class="v21-active-var">${esc(ver)}</span>` : ''}</div>
             <div class="v21-active-meta">${esc(meta)}</div>
           </div>
           <div class="v21-active-actions">
-            <button type="button" class="v21-btn-resume" onclick="resumeGame('${sid}')" aria-label="Resume ${esc(name)}"><span>Resume</span>${V21_ICO_PLAY}</button>
-            <button type="button" class="v21-btn-discard" onclick="v21DiscardSession('${sid}', this)" aria-label="Discard ${esc(name)} without recording" title="Discard without recording">${V21_ICO_TRASH}</button>
+            <span class="v21-btn-resume v21-active-chevron" aria-hidden="true">${V21_ICO_PLAY}</span>
+            <button type="button" class="v21-btn-discard" onclick="event.stopPropagation();v21DiscardSession('${sid}', this)" aria-label="Discard ${esc(name)} without recording" title="Discard without recording">${V21_ICO_TRASH}</button>
           </div>
         </div>`;
     }).join('');
@@ -1887,7 +1894,18 @@
   function f7ResetScores() {
     if (!isFlip7()) return;
     if (!currentGame.players.some((p) => p.score || p.flip7Count)) { f7CloseSheet(); return; }
-    if (!confirm('Reset every player to 0? (You can Undo this.)')) return;
+    const s = byId('f7-sheet'); if (!s) return;
+    s.innerHTML = `<div class="f7-sheet-card" role="dialog" aria-label="Game options">
+          <h3>Game Options</h3>
+          <p class="f7-reset-msg" id="f7-reset-msg">Reset every player to 0? (You can Undo this.)</p>
+          <button type="button" class="f7-sbtn" id="f7-reset-cancel" onclick="f7OpenSheet('opts')">Cancel</button>
+          <button type="button" class="f7-sbtn danger" id="f7-reset-confirm" onclick="f7ConfirmReset()">Reset to 0</button>
+        </div>`;
+    setHidden(s, false);
+  }
+  function f7ConfirmReset() {
+    if (!isFlip7()) return;
+    if (!currentGame.players.some((p) => p.score || p.flip7Count)) { f7CloseSheet(); return; }
     const prev = currentGame.players.map((p) => p.score), prevF7 = f7Snapshot();
     currentGame.players.forEach((p) => { p.score = 0; p.flip7Count = 0; });
     currentGame.rounds.push({ ts: new Date().toISOString(), by: null, mode: 'reset', prev, prevF7, deltas: prev.map((s) => -s), detail: { reset: true } });
@@ -4804,7 +4822,7 @@
     }).join('');
   }
   // v23: delete any game you own from History — local entries AND cloud-synced public.games rows (never resurrects on reload)
-  async function deleteHistoryEntry(gameId, sharedId) {
+  async function deleteHistoryEntry(gameId, sharedId, opts) {
     const gid = String(gameId || '').trim();
     const sid = String(sharedId || '').trim();
     const localIdx = gid ? history.findIndex((h) => h && String(h.id || '') === gid) : -1;
@@ -4813,7 +4831,7 @@
     const ownsShared = !!(sharedRow && uid && String(sharedRow.created_by || '') === uid);
     const resolvedSharedId = sid || (sharedRow ? String(sharedRow.id) : '');
     if (localIdx < 0 && !ownsShared && !resolvedSharedId) return false;
-    if (!confirm('Delete this game from history?')) return false;
+    if (!(opts && opts.skipConfirm) && !confirm('Delete this game from history?')) return false;
     if (localIdx >= 0) history.splice(localIdx, 1);
     const matchesEntry = (s) => s && (
       (resolvedSharedId && String(s.id) === resolvedSharedId) ||
@@ -4863,7 +4881,7 @@
       if (by) return !!(uid && String(by) === uid);
       return history.some((h) => h && String(h.id || '') === String(e.id || ''));
     },
-    deleteEntry: (gameId, sharedId) => deleteHistoryEntry(gameId, sharedId),
+    deleteEntry: (gameId, sharedId, opts) => deleteHistoryEntry(gameId, sharedId, opts),
     linkButton: (e) => (global.V24Link && e ? v24LinkButton(e) : '')
   };
 
@@ -4926,7 +4944,7 @@
       btn.setAttribute('aria-busy', on ? 'true' : 'false');
       btn.disabled = !!on;
     }
-    setHidden(byId('soc-loading-banner'), !on);
+    setHidden(byId('soc-loading-banner'), true);
   }
   let socToastTimer = null;
   function showSocialToast(msg) {
@@ -4996,7 +5014,7 @@
       }
       if (stale()) return;
       social.groupShared = groupShared;
-      if (api.isMigrationReady() === true) syncStatus('Synced', false);
+      if (api.isMigrationReady() === true) syncStatus('', false);
       if (selfPlayer && social.profile && social.profile.display_name) selfPlayer.name = social.profile.display_name;
       if (gr && setupGroup && !social.groups.some((g) => String(g.id) === String(setupGroup.id))) setupGroup = null;
       pruneSetupFriends();
@@ -5301,6 +5319,10 @@
       filterHtml
     };
   }
+  function friendsSkeletonHtml() {
+    const row = '<div class="soc-row soc-skel" aria-hidden="true"><div class="soc-row-main"><div class="soc-avatar sm soc-skel-av"></div><div class="soc-row-info"><div class="soc-skel-bar soc-skel-name"></div><div class="soc-skel-bar soc-skel-sub"></div></div></div><div class="soc-row-actions"><div class="soc-skel-act"></div></div></div>';
+    return '<div class="soc-skel-list" role="status" aria-label="Loading friends">' + row + row + row + '</div>';
+  }
   function renderSocial() {
     const view = byId('view-social'); if (!view) return;
     const api = SAPI(), ui = SUI();
@@ -5323,11 +5345,16 @@
       if (sent) sent.innerHTML = outgoing.map((r) => (typeof ui.renderSentRequestRow === 'function'
         ? ui.renderSentRequestRow({ friendshipId: r.friendshipId, id: r.friendshipId, displayName: r.displayName, friendCode: r.friendCode })
         : `<div class="soc-sent-row"><div class="soc-row-main"><div class="soc-row-info"><div class="soc-row-name">${esc(r.displayName || 'Player')}</div></div></div></div>`)).join('');
-      byId('soc-friends-list').innerHTML = accepted.length
+      const friendsList = byId('soc-friends-list');
+      const friendsLoading = !social.ready && !accepted.length && !lastFriendsError;
+      if (friendsList) friendsList.setAttribute('aria-busy', friendsLoading ? 'true' : 'false');
+      if (friendsList) friendsList.innerHTML = accepted.length
         ? accepted.map((f) => ui.renderFriendRow(f, setupFriends.some((s) => sameId(s.userId, f.userId)))).join('')
-        : (lastFriendsError
+        : (friendsLoading
+            ? friendsSkeletonHtml()
+            : (lastFriendsError
             ? '<p class="soc-empty-note">Your friends list could not be synced right now. Tap Retry above.</p>'
-            : '<p class="soc-empty-note">No friends yet. Show your QR code, scan a friend, or add them by code above.</p>');
+            : '<p class="soc-empty-note">No friends yet. Show your QR code, scan a friend, or add them by code above.</p>'));
       const groups = social.groups || [];
       byId('soc-groups-list').innerHTML = groups.length
         ? groups.map((g) => ui.renderGroupCard(groupForUi(g))).join('')
@@ -5913,7 +5940,7 @@
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
-    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores,
+    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,

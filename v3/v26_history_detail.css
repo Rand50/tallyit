@@ -106,6 +106,23 @@
 .v26-hist-note .v26-hist-ic { margin-top: 2px; }
 .v26-hist-err { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--v26-danger); color: var(--v26-text); background: rgba(244, 63, 94, 0.1); font-size: 0.88rem; line-height: 1.4; }
 .v26-hist-quiet { padding: 40px 12px; text-align: center; color: var(--v26-muted); font-size: 0.95rem; }
+.v26-hist-skel { display: grid; gap: 14px; padding: 8px 0 20px; }
+.v26-hist-skel-head { display: flex; align-items: center; gap: 12px; }
+.v26-hist-skel-art { width: 56px; height: 56px; border-radius: 14px; flex: 0 0 56px; }
+.v26-hist-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; }
+.v26-hist-skel-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--v26-border); }
+.v26-hist-skel-bar, .v26-hist-skel-art, .v26-hist-skel-pill {
+  display: block; background: linear-gradient(90deg, var(--v26-surface) 0%, var(--v26-surface2) 50%, var(--v26-surface) 100%);
+  background-size: 200% 100%; animation: v26-hist-skel 1.2s ease-in-out infinite;
+}
+.v26-hist-skel-bar { height: 12px; border-radius: 999px; width: 58%; }
+.v26-hist-skel-title { width: 46%; height: 16px; }
+.v26-hist-skel-sub { width: 32%; height: 10px; }
+.v26-hist-skel-pill { width: 42px; height: 22px; border-radius: 999px; flex: 0 0 42px; }
+@keyframes v26-hist-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-bar,
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-art,
+.v26-hist-sheet.v26-hist-reduced .v26-hist-skel-pill { animation: none; background: var(--v26-surface2); }
 .v26-hist-ro { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 18px 0 0; color: var(--v26-muted); font-size: 0.82rem; text-align: center; }
 .v26-hist-legend { margin: 8px 2px 0; color: var(--v26-muted); font-size: 0.8rem; line-height: 1.4; }
 

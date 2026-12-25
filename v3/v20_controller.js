@@ -323,14 +323,22 @@
   }
 
   // ---------------------------------------------------------------- Header menu + sync dot (v20.1)
+  function syncIsException(txt, err) {
+    const t = String(txt || '').trim();
+    if (err) return true;
+    if (!t || /^synced$/i.test(t) || /^signed in$/i.test(t)) return false;
+    return /offline|syncing|sync error|saved locally|pending/i.test(t);
+  }
   function syncStatusMirror() {
     const el = $('sync-status'); if (!el) return;
     const txt = (el.textContent || '').trim(), err = el.dataset.state === 'error';
-    const label = txt || 'Signed in';
-    if (el.getAttribute('title') !== label) el.setAttribute('title', label);
-    if (el.getAttribute('aria-label') !== label) el.setAttribute('aria-label', label);
-    const ms = $('v20-hmenu-sync'); if (ms) ms.textContent = label;
-    const md = $('v20-hmenu-dot'); if (md) md.dataset.state = err ? 'error' : 'ok';
+    const exception = syncIsException(txt, err);
+    const label = exception ? (txt || 'Sync error') : '';
+    if (el.getAttribute('title') !== (label || 'Sync status')) el.setAttribute('title', label || 'Sync status');
+    if (el.getAttribute('aria-label') !== (label || 'Sync status')) el.setAttribute('aria-label', label || 'Sync status');
+    el.hidden = !exception;
+    const ms = $('v20-hmenu-sync'); if (ms) { ms.textContent = label; ms.hidden = !exception; }
+    const md = $('v20-hmenu-dot'); if (md) { md.dataset.state = err ? 'error' : 'ok'; md.hidden = !exception; }
   }
   function headerMenuOpen() { const m = $('v20-header-menu'); return !!(m && !m.hidden); }
   function openHeaderMenu() {

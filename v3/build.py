@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v102-bottom-padding-fix-2026-12-25'
+BUILD = 'v103-antislop-polish-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -180,7 +180,8 @@ v20_css += """
   background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.13); font-size: 0; line-height: 0; color: transparent; overflow: hidden; gap: 0; }
 #sync-status::before { display: none; content: none; }
 #sync-status[data-state="error"] { background: #d4a853; border: 0; box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.16); }
-#sync-status:empty { display: none; }
+#sync-status:empty, #sync-status[hidden] { display: none; }
+.v20-hmenu-sync[hidden], .v20-hmenu-dot[hidden] { display: none !important; }
 .app-header .v20-fs-btn, .v20-hmenu-btn { width: 36px; height: 36px; border-radius: 11px; }
 .v20-hmenu-wrap { position: relative; display: inline-flex; align-items: center; }
 .v20-hmenu-btn { padding: 0; border: 1px solid var(--v20-border-hi); background: rgba(20, 22, 27, 0.85); color: var(--v20-muted); display: inline-flex; align-items: center; justify-content: center;

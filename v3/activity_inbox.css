@@ -102,6 +102,17 @@
   line-height: 1.4;
   color: #c4c0b6;
 }
+.tt-act-skel-list { display: grid; }
+.tt-act-skel { display: flex; align-items: flex-start; gap: 12px; min-height: 44px; padding: 12px 8px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.tt-act-skel-ic { width: 44px; height: 44px; border-radius: 12px; flex: 0 0 44px; }
+.tt-act-skel-copy { display: grid; gap: 8px; flex: 1; min-width: 0; padding-top: 6px; }
+.tt-act-skel-ic, .tt-act-skel-bar { display: block; background: linear-gradient(90deg, #14161b 0%, #1c1f26 50%, #14161b 100%); background-size: 200% 100%; animation: tt-act-skel 1.2s ease-in-out infinite; }
+.tt-act-skel-bar { height: 12px; width: 72%; border-radius: 999px; }
+.tt-act-skel-bar.is-sub { width: 38%; height: 9px; }
+@keyframes tt-act-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .tt-act-skel-ic, .tt-act-skel-bar { animation: none; background: #1c1f26; }
+}
 .tt-act-list { list-style: none; margin: 0; padding: 0; }
 .tt-act-item {
   display: flex;

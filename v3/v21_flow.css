@@ -304,6 +304,23 @@
   background: linear-gradient(180deg, rgba(212, 168, 83, 0.08) 0%, var(--v21-surface) 100%);
   box-sizing: border-box;
   max-width: 100%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.v21-active-card:hover,
+.v21-active-card:focus-visible {
+  border-color: var(--v21-brass);
+  background: linear-gradient(180deg, rgba(212, 168, 83, 0.14) 0%, var(--v21-surface) 100%);
+}
+
+.v21-active-card:active {
+  filter: brightness(0.96);
+}
+
+.v21-active-card:focus-visible {
+  outline: 2px solid var(--v21-brass);
+  outline-offset: 2px;
 }
 
 .v21-active-info {
@@ -361,33 +378,21 @@
   flex-shrink: 0;
 }
 
-.v21-btn-resume {
+.v21-btn-resume,
+.v21-active-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  min-height: 36px;
-  padding: 7px 12px;
-  border-radius: 10px;
-  border: none;
-  background: var(--v21-brass);
-  color: var(--v21-bg);
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
+  width: 28px;
+  height: 36px;
+  color: var(--v21-muted);
+  flex-shrink: 0;
 }
 
-.v21-btn-resume:active {
-  filter: brightness(0.92);
-}
-
-.v21-btn-resume svg {
-  width: 13px;
-  height: 13px;
+.v21-btn-resume svg,
+.v21-active-chevron svg {
+  width: 18px;
+  height: 18px;
 }
 
 .v21-btn-discard {
