@@ -70,6 +70,8 @@ async function logCatan(P) {
   if (note) await note.fill('Longest Road swung twice on the last two rolls.');
   await P.click('#btn-v21-end-save');
   await L.sleep(700);
+  const logged = await P.$('#v58-recap-sheet:not([hidden]) [data-v58="done"]');
+  if (logged) { await logged.click(); await L.sleep(200); }
   await P.evaluate(() => {
     const st = window.ScoreTracker.getState();
     const h = st.history && st.history[0];
@@ -117,17 +119,15 @@ async function logCatan(P) {
         overflow: document.documentElement.scrollWidth - window.innerWidth,
         share: !!sh.querySelector('[data-v58="share"]'),
         save: !!sh.querySelector('[data-v58="save"]'),
-        copy: !!sh.querySelector('[data-v58="copy"]'),
+        done: !!sh.querySelector('[data-v58="done"]'),
         previewBottom: img.getBoundingClientRect().bottom,
-        actionsTop: sh.querySelector('.v58-recap-actions').getBoundingClientRect().top,
-        copyWrap: (() => { const b = sh.querySelector('[data-v58="copy"]'); return b.getBoundingClientRect().height; })()
+        actionsTop: sh.querySelector('.v58-recap-actions').getBoundingClientRect().top
       };
     });
-    check(vp.n + ' Share Recap modal shows 1080x1350 preview and three actions', modal.open && modal.preview && modal.share && modal.save && modal.copy, modal);
+    check(vp.n + ' Share Recap modal shows 1080x1350 preview and three actions', modal.open && modal.preview && modal.share && modal.save && modal.done, modal);
     check(vp.n + ' modal tap targets are at least 44px', modal.btns.every((b) => b.h >= 44 && b.w >= 44), modal.btns);
     check(vp.n + ' modal has no sideways scroll', modal.overflow <= 0, modal);
     check(vp.n + ' preview sits above the action row', modal.previewBottom <= modal.actionsTop + 1, modal);
-    check(vp.n + ' Copy Summary stays one line', modal.copyWrap <= 52, modal);
     await P.screenshot({ path: path.join(OUT, vp.file), fullPage: false });
 
     if (!exported) {

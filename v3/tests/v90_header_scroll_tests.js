@@ -15,10 +15,10 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v90-header-scroll-overlap-2026-12-24', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v90-header-scroll-overlap-2026-12-24'/m);
-  assert.match(read('game_tracker.html'), /content="v90-header-scroll-overlap-2026-12-24"/);
+t('cache version is v93-share-recap-2026-12-24', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v93-share-recap-2026-12-24'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v93-share-recap-2026-12-24'/m);
+  assert.match(read('game_tracker.html'), /content="v93-share-recap-2026-12-24"/);
 });
 
 t('Azul locks the view and scrolls .az-body below the hero', () => {

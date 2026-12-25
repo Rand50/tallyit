@@ -283,7 +283,7 @@ t('tracker markup, icons, and iPhone scroll lock stay scoped to Harmonies', () =
   assert.match(shell, /id="hm-setup"/);
   assert.match(shell, /id="hm-spirit-toggle"/);
   assert.match(read('sw.js'), /harmonies-box-flat\.webp/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v90-header-scroll-overlap-2026-12-24'/);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v93-share-recap-2026-12-24'/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

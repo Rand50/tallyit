@@ -1,4 +1,4 @@
-/* TallyIt v58 Share Recap. Neutral chrome, 44px taps, monochrome icons, no blur, no emoji. */
+/* TallyIt v93 Option B Share Recap. Darkened backdrop, 44px taps, monochrome icons, no blur, no emoji. */
 .v58-share-btn {
   -webkit-appearance: none; appearance: none; box-sizing: border-box;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -14,11 +14,11 @@
   position: fixed; inset: 0; z-index: 520;
   display: flex; align-items: stretch; justify-content: center;
   padding: calc(var(--tt-sat-c, 0px) + 8px) 12px calc(12px + var(--tt-sab, 0px));
-  background: #0c0d10; color: #f1f5f9;
+  background: transparent; color: #f1f5f9;
   font-family: inherit;
 }
 .v58-recap-sheet[hidden] { display: none !important; }
-.v58-recap-scrim { position: absolute; inset: 0; background: #0c0d10; }
+.v58-recap-scrim { position: absolute; inset: 0; background: rgba(12, 13, 16, 0.78); }
 .v58-recap-panel {
   position: relative; z-index: 1;
   display: flex; flex-direction: column;
@@ -46,7 +46,7 @@
   display: block; width: auto; max-width: 100%; height: auto;
   max-height: calc(100vh - 240px - var(--tt-sat-c, 0px) - var(--tt-sab, 0px));
   margin: 0 auto; object-fit: contain;
-  border-radius: 12px; background: #12141a;
+  border-radius: 12px; background: #f6efe0;
 }
 .v58-recap-actions {
   flex: 0 0 auto; display: grid; grid-template-columns: 1fr; gap: 8px;
