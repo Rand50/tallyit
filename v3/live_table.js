@@ -48,6 +48,14 @@
     return JOIN_ORIGIN + '?join=' + encodeURIComponent(normalizeCode(code));
   }
 
+  function displayCode(code) {
+    return normalizeCode(code).split('').join(' ');
+  }
+
+  function displayLink(code) {
+    return 'tallyit.fun/?join=' + normalizeCode(code);
+  }
+
   function channelName(roomId) {
     return 'live-table-' + String(roomId || '');
   }
@@ -189,7 +197,7 @@
 
   const PURE = {
     ALPHABET, CODE_RE, STORE_KEY, PENDING_SAVE_KEY, JOIN_ORIGIN, DEBOUNCE_MS, POLL_MS, PII_KEYS,
-    normalizeCode, isValidCode, joinCodeFromUrl, hasJoinParam, joinUrl, channelName,
+    normalizeCode, isValidCode, joinCodeFromUrl, hasJoinParam, joinUrl, displayCode, displayLink, channelName,
     stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers
   };
 
@@ -257,24 +265,33 @@
     el.setAttribute('aria-labelledby', 'lt-host-title');
     el.innerHTML =
       '<div class="lt-sheet-card">' +
+        '<div class="lt-grab" aria-hidden="true"></div>' +
         '<header class="lt-sheet-head">' +
           '<h2 id="lt-host-title">Live Table</h2>' +
-          '<button type="button" class="lt-icon-btn" data-lt="close" aria-label="Close">Close</button>' +
+          '<p class="lt-help">Everyone scans this with their phone camera to follow the scores. No account needed.</p>' +
+          '<button type="button" class="lt-icon-btn" data-lt="close" aria-label="Close">×</button>' +
         '</header>' +
-        '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
         '<div class="lt-qr" id="lt-host-qr" aria-hidden="true"></div>' +
         '<p class="lt-code" id="lt-host-code"></p>' +
-        '<p class="lt-link" id="lt-host-link"></p>' +
-        '<div class="lt-actions">' +
-          '<button type="button" class="lt-btn" data-lt="copy">Copy</button>' +
-          '<button type="button" class="lt-btn" data-lt="share">Share Link</button>' +
+        '<p class="lt-code-cap">Or type this code at tallyit.fun</p>' +
+        '<div class="lt-linkbar">' +
+          '<p class="lt-link" id="lt-host-link"></p>' +
+          '<button type="button" class="lt-copy" data-lt="copy">Copy</button>' +
         '</div>' +
-        '<button type="button" class="lt-btn lt-btn-danger" data-lt="end">End Live Table</button>' +
+        '<button type="button" class="lt-share" data-lt="share">Share Link</button>' +
+        '<p class="lt-status" id="lt-host-status">Live · Updating automatically</p>' +
+        '<button type="button" class="lt-host-end" data-lt="end" id="lt-host-end">End Live Table</button>' +
+        '<button type="button" class="lt-host-done" data-lt="done" id="lt-host-done" hidden>Done</button>' +
         '<p class="lt-fine" id="lt-host-fine"></p>' +
       '</div>';
     doc.body.appendChild(el);
     el.addEventListener('click', onHostClick);
     return el;
+  }
+
+  function resetCopyState() {
+    const fine = byId('lt-host-fine');
+    if (fine) fine.textContent = '';
   }
 
   function paintHost() {
@@ -284,18 +301,23 @@
     const linkEl = byId('lt-host-link');
     const qr = byId('lt-host-qr');
     const status = byId('lt-host-status');
+    const endBtn = byId('lt-host-end');
+    const doneBtn = byId('lt-host-done');
     const url = joinUrl(host.code);
-    if (codeEl) codeEl.textContent = host.code;
-    if (linkEl) linkEl.textContent = url;
+    const ended = host.status === 'ended';
+    if (codeEl) codeEl.textContent = displayCode(host.code);
+    if (linkEl) linkEl.textContent = displayLink(host.code);
     if (qr) {
-      try { qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url) : ''; }
+      try { qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url, { fg: '#12233d', bg: '#ffffff', ariaLabel: 'Live table QR code' }) : ''; }
       catch (_) { qr.innerHTML = ''; }
     }
     if (status) {
-      let label = host.status === 'ended' ? 'Final · Standings locked' : 'Live · Updating automatically';
-      if (presenceOn && watchers > 0) label += ' · ' + watchers + (watchers === 1 ? ' watcher' : ' watchers');
-      status.textContent = label;
+      if (ended) status.textContent = 'Final · Standings locked';
+      else if (presenceOn && watchers > 0) status.textContent = watchers + (watchers === 1 ? ' phone watching' : ' phones watching');
+      else status.textContent = 'Live · Updating automatically';
     }
+    if (endBtn) endBtn.hidden = ended;
+    if (doneBtn) doneBtn.hidden = !ended;
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
   }
@@ -303,6 +325,7 @@
   function closeHostSheet() {
     const sheet = byId('lt-host-sheet');
     if (sheet) sheet.hidden = true;
+    resetCopyState();
     if (!byId('lt-guest') || byId('lt-guest').hidden) doc.documentElement.classList.remove('tt-sheet-open');
   }
 
@@ -344,7 +367,7 @@
       return;
     }
     const k = t.getAttribute('data-lt');
-    if (k === 'close') { closeHostSheet(); return; }
+    if (k === 'close' || k === 'done') { closeHostSheet(); return; }
     if (!host) return;
     const url = joinUrl(host.code);
     if (k === 'copy') {
@@ -398,6 +421,7 @@
   async function openHost() {
     const g = currentGame();
     if (!g) return;
+    resetCopyState();
     const sid = sessionIdOf(g);
     const snap = buildSnapshot(g, describeFn());
     const res = await rpc('live_table_create', { p_session_id: sid, p_game_type: String(g.type || 'other'), p_snapshot: snap });
@@ -494,24 +518,36 @@
     el.className = 'lt-guest';
     el.hidden = true;
     el.innerHTML =
-      '<header class="lt-guest-head">' +
-        '<div class="lt-mark" aria-hidden="true"></div>' +
-        '<div class="lt-guest-titles">' +
-          '<p class="lt-brand">TallyIt</p>' +
-          '<h1 id="lt-guest-game">Live Table</h1>' +
+      '<div class="lt-guest-wrap">' +
+        '<header class="lt-guest-head">' +
+          '<div class="lt-brand-row">' +
+            '<div class="lt-mark" aria-hidden="true"></div>' +
+            '<p class="lt-brand">TallyIt</p>' +
+          '</div>' +
+          '<span class="lt-pill is-live" id="lt-guest-pill">LIVE</span>' +
+        '</header>' +
+        '<div class="lt-guest-live" id="lt-guest-live">' +
+          '<p class="lt-kicker" id="lt-guest-kicker">Live Table</p>' +
+          '<h1 class="lt-hero" id="lt-guest-hero">Live Scores</h1>' +
+          '<p class="lt-round" id="lt-guest-round"></p>' +
+          '<div class="lt-frost">' +
+            '<span id="lt-guest-watch">Updating live</span>' +
+            '<span id="lt-guest-code"></span>' +
+          '</div>' +
+          '<ol class="lt-board" id="lt-guest-board"></ol>' +
+          '<section class="lt-info" id="lt-guest-actions">' +
+            '<h2>Scores update on their own</h2>' +
+            '<p>Keep this page open or check back anytime — scores sync live from the host.</p>' +
+            '<button type="button" class="lt-save" data-ltg="save">Save to my History</button>' +
+            '<p class="lt-save-hint" id="lt-save-hint">Available when the game ends</p>' +
+          '</section>' +
         '</div>' +
-        '<span class="lt-pill" id="lt-guest-pill">LIVE</span>' +
-        '<span class="lt-chip" id="lt-guest-code"></span>' +
-      '</header>' +
-      '<p class="lt-round" id="lt-guest-round"></p>' +
-      '<ol class="lt-board" id="lt-guest-board"></ol>' +
-      '<div class="lt-guest-actions" id="lt-guest-actions" hidden>' +
-        '<button type="button" class="lt-btn lt-btn-primary" data-ltg="save">Save to my History</button>' +
-      '</div>' +
-      '<section class="lt-error" id="lt-guest-error" hidden>' +
-        '<h1>This live table has ended or wasn\'t found</h1>' +
-        '<a class="lt-btn lt-btn-primary" href="https://tallyit.fun/">Go to TallyIt</a>' +
-      '</section>';
+        '<section class="lt-error" id="lt-guest-error" hidden>' +
+          '<h1>This live table has ended or wasn\'t found</h1>' +
+          '<a class="lt-save" href="https://tallyit.fun/">Go to TallyIt</a>' +
+        '</section>' +
+        '<p class="lt-foot">Just watching · No account needed</p>' +
+      '</div>';
     doc.body.appendChild(el);
     el.addEventListener('click', onGuestClick);
     return el;
@@ -538,56 +574,79 @@
   function paintGuest(payload) {
     showGuestShell();
     const err = byId('lt-guest-error');
+    const live = byId('lt-guest-live');
     const board = byId('lt-guest-board');
-    const actions = byId('lt-guest-actions');
+    const saveBtn = doc.querySelector('[data-ltg="save"]');
+    const hint = byId('lt-save-hint');
     if (!payload) {
       if (err) err.hidden = false;
+      if (live) live.hidden = true;
       if (board) board.innerHTML = '';
-      if (actions) actions.hidden = true;
-      const game = byId('lt-guest-game');
       const pill = byId('lt-guest-pill');
-      const round = byId('lt-guest-round');
-      if (game) game.textContent = 'Live Table';
       if (pill) { pill.hidden = true; pill.classList.remove('is-live', 'is-final'); }
-      if (round) round.hidden = true;
       return;
     }
     if (err) err.hidden = true;
+    if (live) live.hidden = false;
     const pillOn = byId('lt-guest-pill');
-    const roundOn = byId('lt-guest-round');
     if (pillOn) pillOn.hidden = false;
-    if (roundOn) roundOn.hidden = false;
     const snap = sanitizeSnapshot(payload.snapshot || payload);
     const ended = (payload.status || snap.status) === 'ended';
-    const game = byId('lt-guest-game');
+    const kicker = byId('lt-guest-kicker');
+    const hero = byId('lt-guest-hero');
     const pill = byId('lt-guest-pill');
     const codeEl = byId('lt-guest-code');
     const round = byId('lt-guest-round');
-    if (game) game.textContent = snap.gameTitle || 'Live Table';
+    const watch = byId('lt-guest-watch');
+    const gameName = snap.gameTitle || 'Game';
+    if (kicker) kicker.textContent = 'Live Table · ' + gameName;
+    if (hero) hero.textContent = ended ? 'Final Scores' : 'Live Scores';
     if (pill) {
       pill.textContent = ended ? 'FINAL' : 'LIVE';
       pill.classList.toggle('is-live', !ended);
       pill.classList.toggle('is-final', ended);
     }
-    if (codeEl) codeEl.textContent = payload.code || '';
-    if (round) round.textContent = snap.roundLabel || (ended ? 'Final' : 'In progress');
+    if (codeEl) codeEl.textContent = 'Table code ' + (payload.code || '');
+    if (round) {
+      round.hidden = false;
+      round.textContent = snap.roundLabel || (ended ? 'Final' : 'In progress');
+    }
+    if (watch) watch.textContent = ended ? 'Final standings' : 'Updating live';
+    const scores = snap.players.map((p) => Number(p.score) || 0);
+    const leadScore = scores.length ? Math.max.apply(null, scores.map(Math.abs)) : 0;
+    const minScore = scores.length ? Math.min.apply(null, scores) : 0;
+    const lead = snap.players.find((p) => p.place === 1);
+    const lowWins = !!(lead && scores.length > 1 && lead.score === minScore && lead.score !== Math.max.apply(null, scores));
     if (board) {
       board.innerHTML = snap.players.map((p) => {
         const prev = lastScores[p.name];
         const changed = prev != null && Number(prev) !== Number(p.score);
         lastScores[p.name] = p.score;
-        const lead = p.place === 1 ? ' is-lead' : '';
+        const leadCls = p.place === 1 ? ' is-lead' : '';
         const flash = changed ? ' is-changed' : '';
-        return '<li class="lt-row' + lead + flash + '">' +
+        let pct = 0;
+        if (lowWins) {
+          const span = Math.max.apply(null, scores) - minScore;
+          pct = span <= 0 ? 100 : Math.round(((Math.max.apply(null, scores) - p.score) / span) * 100);
+        } else {
+          pct = leadScore <= 0 ? 0 : Math.round((Math.abs(p.score) / leadScore) * 100);
+        }
+        pct = Math.max(8, Math.min(100, pct || 8));
+        return '<li class="lt-row' + leadCls + flash + '">' +
           '<span class="lt-place">' + (p.place || '') + '</span>' +
           '<span class="lt-name"></span>' +
           '<span class="lt-score">' + p.score + '</span>' +
+          '<span class="lt-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
           '</li>';
       }).join('');
       const names = board.querySelectorAll('.lt-name');
       snap.players.forEach((p, i) => { if (names[i]) names[i].textContent = p.name; });
     }
-    if (actions) actions.hidden = !ended;
+    if (saveBtn) {
+      saveBtn.disabled = !ended;
+      saveBtn.textContent = 'Save to my History';
+    }
+    if (hint) hint.hidden = !!ended;
     guestState = { payload: payload, snap: snap, ended: ended };
   }
 
@@ -634,7 +693,7 @@
     showGuestShell();
     const norm = normalizeCode(code);
     const codeEl = byId('lt-guest-code');
-    if (codeEl) codeEl.textContent = isValidCode(norm) ? norm : '';
+    if (codeEl) codeEl.textContent = isValidCode(norm) ? ('Table code ' + norm) : '';
     if (!isValidCode(norm)) { paintGuest(null); return; }
     pollGuest(norm);
     if (pollTimer) global.clearInterval(pollTimer);
@@ -677,7 +736,7 @@
     const t = e.target.closest && e.target.closest('[data-ltg]');
     if (!t) return;
     if (t.getAttribute('data-ltg') !== 'save') return;
-    if (!guestState || !guestState.snap) return;
+    if (!guestState || !guestState.snap || !guestState.ended) return;
     const rec = historyRecordFromSnapshot(guestState.snap, guestState.payload && guestState.payload.code);
     const uid = currentUserId();
     if (!uid) {

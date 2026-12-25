@@ -50,6 +50,8 @@ t('join URL helpers read ?join= and keep the guest exception narrow', () => {
   assert.strictEqual(LT.hasJoinParam('https://tallyit.fun/'), false);
   assert.strictEqual(LT.hasJoinParam('https://tallyit.fun/?claim=abc'), false);
   assert.strictEqual(LT.joinUrl('k7mp2q'), 'https://tallyit.fun/?join=K7MP2Q');
+  assert.strictEqual(LT.displayCode('k7mp2q'), 'K 7 M P 2 Q');
+  assert.strictEqual(LT.displayLink('k7mp2q'), 'tallyit.fun/?join=K7MP2Q');
   assert.strictEqual(LT.channelName('room-1'), 'live-table-room-1');
 });
 

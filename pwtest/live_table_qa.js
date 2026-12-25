@@ -235,20 +235,26 @@ async function startCatan(P) {
       await host.P.waitForTimeout(500);
       const sheet = await host.P.evaluate(() => {
         const el = document.getElementById('lt-host-sheet');
+        const card = document.querySelector('.lt-sheet-card');
         const qr = document.getElementById('lt-host-qr');
         const code = document.getElementById('lt-host-code');
         const copy = el && [...el.querySelectorAll('button')].some((b) => b.textContent.trim() === 'Copy');
-        const share = el && [...el.querySelectorAll('button')].some((b) => /Share Link/.test(b.textContent));
+        const share = el && [...el.querySelectorAll('button')].some((b) => /share link/i.test(b.textContent));
+        const svg = qr && qr.querySelector('path');
         const r = el && !el.hidden ? el.getBoundingClientRect() : null;
+        const bg = card ? getComputedStyle(card).backgroundColor : '';
         return {
           open: !!(el && !el.hidden),
           code: code ? code.textContent.trim() : '',
           qr: !!(qr && qr.querySelector('svg')),
+          qrNavy: !!(svg && /#12233d/i.test(svg.getAttribute('fill') || '')),
           copy, share,
+          cream: /253,\s*248,\s*236/.test(bg),
+          help: !!(el && /No account needed/.test(el.textContent || '')),
           box: r ? { l: r.left, r: r.right, w: r.width } : null
         };
       });
-      check(vp.n + ' host sheet open with QR and K7MP2Q', sheet.open && sheet.qr && sheet.code === 'K7MP2Q' && sheet.copy && sheet.share, sheet);
+      check(vp.n + ' host sheet open with QR and K7MP2Q', sheet.open && sheet.qr && sheet.qrNavy && /K\s*7\s*M\s*P\s*2\s*Q/.test(sheet.code) && sheet.copy && sheet.share && sheet.cream && sheet.help, sheet);
       const ov = await overflow(host.P);
       check(vp.n + ' host sheet 0 overflow', !ov.overflow, ov);
       const codeC = await contrastOf(host.P, '#lt-host-code');
@@ -257,6 +263,28 @@ async function startCatan(P) {
       const bgRgb = parseRgb(cardBg);
       check(vp.n + ' host code contrast >= 4.5', !!(codeRgb && bgRgb && contrast(codeRgb, bgRgb) >= 4.5), { codeC, cardBg, ratio: codeRgb && bgRgb ? contrast(codeRgb, bgRgb) : null });
       try { await host.P.screenshot({ path: path.join(OUT, 'live_table_host_' + vp.n + '.png'), fullPage: false }); } catch (e) { console.warn('shot host', vp.n, e.message); }
+      await host.P.click('[data-lt="copy"]');
+      await host.P.waitForTimeout(150);
+      const copied = await host.P.evaluate(() => (document.getElementById('lt-host-fine') || {}).textContent || '');
+      check(vp.n + ' copy shows Link copied', /Link copied/.test(copied), copied);
+      await host.P.click('[data-lt="close"]');
+      await host.P.waitForTimeout(150);
+      await host.P.click('#btn-extras');
+      await host.P.waitForTimeout(150);
+      await host.P.click('[data-ex="live-table"]');
+      await host.P.waitForTimeout(400);
+      const reset = await host.P.evaluate(() => (document.getElementById('lt-host-fine') || {}).textContent || '');
+      check(vp.n + ' copy state resets when sheet reopens', reset === '', reset);
+      await host.P.click('[data-lt="end"]');
+      await host.P.waitForTimeout(250);
+      const endedHost = await host.P.evaluate(() => {
+        const endBtn = document.getElementById('lt-host-end');
+        const doneBtn = document.getElementById('lt-host-done');
+        const status = (document.getElementById('lt-host-status') || {}).textContent || '';
+        const vis = (e) => !!(e && !e.hidden && getComputedStyle(e).display !== 'none');
+        return { endHidden: !vis(endBtn), done: vis(doneBtn), status };
+      });
+      check(vp.n + ' End Live Table swaps to Done', endedHost.endHidden && endedHost.done && /Final/.test(endedHost.status), endedHost);
       check(vp.n + ' host 0 console/page errors', host.errs.length === 0, host.errs);
       await host.ctx.close();
 
@@ -267,24 +295,33 @@ async function startCatan(P) {
         const login = document.getElementById('login-view');
         const guestEl = document.getElementById('lt-guest');
         const vis = (e) => !!(e && !e.hidden && getComputedStyle(e).display !== 'none' && e.getBoundingClientRect().height > 1);
+        const bg = guestEl ? getComputedStyle(guestEl).backgroundColor : '';
         return {
           login: vis(login),
           guest: vis(guestEl),
-          game: (document.getElementById('lt-guest-game') || {}).textContent || '',
+          game: (document.getElementById('lt-guest-kicker') || {}).textContent || '',
+          hero: (document.getElementById('lt-guest-hero') || {}).textContent || '',
           code: (document.getElementById('lt-guest-code') || {}).textContent || '',
           pill: (document.getElementById('lt-guest-pill') || {}).textContent || '',
           rows: document.querySelectorAll('#lt-guest-board .lt-row').length,
           lead: !!document.querySelector('#lt-guest-board .lt-row.is-lead'),
-          saveHidden: !!(document.getElementById('lt-guest-actions') && document.getElementById('lt-guest-actions').hidden)
+          save: !!document.querySelector('[data-ltg="save"]'),
+          teal: /47,\s*179,\s*172/.test(bg),
+          cream: /253,\s*248,\s*236/.test(getComputedStyle(document.querySelector('#lt-guest-board .lt-row') || document.body).backgroundColor)
         };
       });
       check(vp.n + ' unauthenticated ?join= bypasses sign-in', g1.guest && !g1.login, g1);
-      check(vp.n + ' live scoreboard renders', g1.game === 'Catan' && g1.code === 'K7MP2Q' && /LIVE/.test(g1.pill) && g1.rows === 2 && g1.lead && g1.saveHidden, g1);
+      check(vp.n + ' live scoreboard renders', /Catan/.test(g1.game) && /K7MP2Q/.test(g1.code) && /LIVE/.test(g1.pill) && /Live Scores/i.test(g1.hero) && g1.rows === 2 && g1.lead && g1.save && g1.teal && g1.cream, g1);
       const ovg = await overflow(guest.P);
       check(vp.n + ' guest live 0 overflow', !ovg.overflow, ovg);
       const nameC = await contrastOf(guest.P, '#lt-guest-board .lt-name');
       const rowBg = await guest.P.evaluate(() => getComputedStyle(document.querySelector('#lt-guest-board .lt-row')).backgroundColor);
       check(vp.n + ' guest name contrast >= 4.5', !!(nameC && parseRgb(nameC.color) && parseRgb(rowBg) && contrast(parseRgb(nameC.color), parseRgb(rowBg)) >= 4.5), { nameC, rowBg });
+      const scoreC = await contrastOf(guest.P, '#lt-guest-board .lt-row.is-lead .lt-score');
+      check(vp.n + ' leader score contrast >= 4.5', !!(scoreC && parseRgb(scoreC.color) && parseRgb(rowBg) && contrast(parseRgb(scoreC.color), parseRgb(rowBg)) >= 4.5), { scoreC, rowBg });
+      const heroC = await contrastOf(guest.P, '#lt-guest-hero');
+      const tealBg = await guest.P.evaluate(() => getComputedStyle(document.getElementById('lt-guest')).backgroundColor);
+      check(vp.n + ' guest hero contrast >= 4.5 on teal', !!(heroC && parseRgb(heroC.color) && parseRgb(tealBg) && contrast(parseRgb(heroC.color), parseRgb(tealBg)) >= 4.5), { heroC, tealBg });
       try { await guest.P.screenshot({ path: path.join(OUT, 'live_table_guest_' + vp.n + '.png'), fullPage: false }); } catch (e) { console.warn('shot guest', vp.n, e.message); }
 
       await guest.P.evaluate(() => { window.__liveMode = 'updated'; });
@@ -297,10 +334,11 @@ async function startCatan(P) {
       await guest.P.waitForTimeout(400);
       const fin = await guest.P.evaluate(() => ({
         pill: (document.getElementById('lt-guest-pill') || {}).textContent || '',
-        save: !!(document.getElementById('lt-guest-actions') && !document.getElementById('lt-guest-actions').hidden),
+        hero: (document.getElementById('lt-guest-hero') || {}).textContent || '',
+        save: !!(document.querySelector('[data-ltg="save"]') && !document.querySelector('[data-ltg="save"]').disabled),
         saveText: ((document.querySelector('[data-ltg="save"]') || {}).textContent || '')
       }));
-      check(vp.n + ' final state shows Save to my History', /FINAL/.test(fin.pill) && fin.save && /Save to my History/.test(fin.saveText), fin);
+      check(vp.n + ' final state shows Save to my History', /FINAL/.test(fin.pill) && /Final Scores/i.test(fin.hero) && fin.save && /Save to my History/i.test(fin.saveText), fin);
       try { await guest.P.screenshot({ path: path.join(OUT, 'live_table_guest_final_' + vp.n + '.png'), fullPage: false }); } catch (e) { console.warn('shot final', vp.n, e.message); }
       check(vp.n + ' guest 0 console/page errors', guest.errs.filter((e) => !/PGRST202|not_found/.test(e)).length === 0, guest.errs);
       await guest.ctx.close();
@@ -313,9 +351,11 @@ async function startCatan(P) {
         const e = document.getElementById('lt-guest-error');
         const login = document.getElementById('login-view');
         const vis = (el) => !!(el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().height > 1);
-        return { err: vis(e), text: e ? e.textContent : '', login: vis(login), btn: !!(e && e.querySelector('a')) };
+        const guestEl = document.getElementById('lt-guest');
+        const bg = guestEl ? getComputedStyle(guestEl).backgroundColor : '';
+        return { err: vis(e), text: e ? e.textContent : '', login: vis(login), btn: !!(e && e.querySelector('a')), teal: /47,\s*179,\s*172/.test(bg) };
       });
-      check(vp.n + ' invalid code friendly state', err.err && /ended or wasn't found/.test(err.text) && err.btn && !err.login, err);
+      check(vp.n + ' invalid code friendly state', err.err && /ended or wasn't found/.test(err.text) && err.btn && !err.login && err.teal, err);
       const ovm = await overflow(miss.P);
       check(vp.n + ' missing 0 overflow', !ovm.overflow, ovm);
       try { await miss.P.screenshot({ path: path.join(OUT, 'live_table_missing_' + vp.n + '.png'), fullPage: false }); } catch (e) { console.warn('shot missing', vp.n, e.message); }
