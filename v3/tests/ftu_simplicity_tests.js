@@ -97,7 +97,9 @@ t('approved first-time copy is present in source markup', () => {
   assert.ok(auth.includes("We'll email you a link — no password needed."));
   assert.match(shell, /Add a player/);
   assert.match(shell, /Type each player's name and tap \+/);
+  assert.match(shell, /placeholder="Player name"/);
   assert.ok(!/Add Casual Guest/.test(shell));
+  assert.ok(!/placeholder="Type each player's name and tap \+"/.test(shell));
   const log = read('v3/v21_flow_markup.html');
   assert.match(log, /id="v21-log-scores"/);
   assert.match(log, /id="v21-log-zero-warn"/);
@@ -125,6 +127,27 @@ t('Catan scoring screen hides the duplicate Dice and Board buttons', () => {
   const extras = F && require('../extras_menu.js');
   const tools = extras.getGameExtras('catan').map((t) => t.id);
   assert.ok(tools.indexOf('catan-board') >= 0, 'Board lives in Catan Extras');
+});
+
+t('Game Setup helper and empty-name hint use readable contrast colors', () => {
+  const social = read('v3/social.css');
+  const setup = read('v3/v23_setup_themes.css');
+  assert.match(social, /\.setup-player-hint \{[\s\S]*?color:\s*#d5d8e0/);
+  assert.match(social, /\.setup-empty-name-hint \{[\s\S]*?color:\s*#ffb4a8/);
+  assert.match(setup, /#setup-screen\[class\*="setup-theme-"\] \.setup-player-hint \{[\s\S]*?color:\s*var\(--st-text\)/);
+  assert.match(setup, /#setup-screen\[class\*="setup-theme-"\] \.setup-empty-name-hint \{[\s\S]*?color:\s*#7a1a12/);
+});
+
+t('Between Two Castles iPad and desktop scoring keep Castle Total above the dock', () => {
+  const css = read('v3/betweentwocastles.css');
+  assert.match(css, /@media \(min-width: 700px\) \{[\s\S]*?\.btc-body \{[\s\S]*?padding:\s*10px 0 calc\(112px \+ var\(--tt-sab, 0px\) \+ var\(--tt-gt-pad, 0px\)\)/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-body \{ padding-bottom:\s*calc\(112px \+ var\(--tt-sab, 0px\) \+ var\(--tt-gt-pad, 0px\)\); \}/);
+});
+
+t('Catan board sheet points players to Extras Board', () => {
+  const markup = read('v3/v27_catan_board_markup.html');
+  assert.match(markup, /Extras → Board brings the same island back/);
+  assert.ok(!/The Board button on the tracker/.test(markup));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

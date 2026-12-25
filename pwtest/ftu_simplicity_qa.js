@@ -126,6 +126,51 @@ async function startNamed(P, gameId, names) {
     check(tag + ' setup says Add a player', setup.labels.includes('Add a player') && !setup.casual, setup);
     check(tag + ' setup hint is Type each player\'s name and tap +', setup.hint === "Type each player's name and tap +", setup);
 
+    const contrast = await P.evaluate(() => {
+      const parse = (c) => {
+        const m = String(c || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+      };
+      const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const lum = (rgb) => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+      const ratio = (a, b) => {
+        const L1 = lum(a), L2 = lum(b);
+        const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      const bgOf = (el) => {
+        const card = el.closest('#setup-screen .v23-setup-card, #setup-screen .card, #setup-players-section');
+        const nodes = [];
+        if (card) nodes.push(card);
+        let n = el;
+        while (n && n !== document.body) { nodes.push(n); n = n.parentElement; }
+        for (const node of nodes) {
+          const cs = getComputedStyle(node);
+          const rgb = parse(cs.backgroundColor);
+          const transparent = !cs.backgroundColor || cs.backgroundColor === 'transparent' || (String(cs.backgroundColor).startsWith('rgba') && String(cs.backgroundColor).endsWith(', 0)'));
+          if (rgb && !transparent) return rgb;
+          if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+            const stop = String(cs.backgroundImage).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (stop) return [Number(stop[1]), Number(stop[2]), Number(stop[3])];
+          }
+        }
+        return [245, 241, 228];
+      };
+      const hint = document.getElementById('setup-player-hint');
+      const input = document.getElementById('new-player-name');
+      const hintRgb = parse(getComputedStyle(hint).color);
+      const hintBg = bgOf(hint);
+      return {
+        placeholder: input ? input.getAttribute('placeholder') : '',
+        placeholderFits: !!(input && input.scrollWidth <= input.clientWidth + 1),
+        hintRatio: hintRgb ? ratio(hintRgb, hintBg) : 0,
+        hintColor: getComputedStyle(hint).color,
+        hintBg: hintBg.join(',')
+      };
+    });
+    check(tag + ' setup helper contrast is at least 4.5:1', contrast.hintRatio >= 4.5, contrast);
+    check(tag + ' setup placeholder is Player name and does not truncate', contrast.placeholder === 'Player name' && contrast.placeholderFits, contrast);
+
     await P.fill('#new-player-name', '');
     await P.click('#btn-add-player');
     await L.sleep(120);
@@ -138,6 +183,42 @@ async function startNamed(P, gameId, names) {
       };
     });
     check(tag + ' empty + focuses the name field and shows Type a name first', empty.hint === 'Type a name first' && empty.focused, empty);
+    const warnContrast = await P.evaluate(() => {
+      const parse = (c) => {
+        const m = String(c || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+        return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null;
+      };
+      const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+      const lum = (rgb) => 0.2126 * lin(rgb[0]) + 0.7152 * lin(rgb[1]) + 0.0722 * lin(rgb[2]);
+      const ratio = (a, b) => {
+        const L1 = lum(a), L2 = lum(b);
+        const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+        return (hi + 0.05) / (lo + 0.05);
+      };
+      const bgOf = (el) => {
+        const card = el.closest('#setup-screen .v23-setup-card, #setup-screen .card, #setup-players-section');
+        const nodes = [];
+        if (card) nodes.push(card);
+        let n = el;
+        while (n && n !== document.body) { nodes.push(n); n = n.parentElement; }
+        for (const node of nodes) {
+          const cs = getComputedStyle(node);
+          const rgb = parse(cs.backgroundColor);
+          const transparent = !cs.backgroundColor || cs.backgroundColor === 'transparent' || (String(cs.backgroundColor).startsWith('rgba') && String(cs.backgroundColor).endsWith(', 0)'));
+          if (rgb && !transparent) return rgb;
+          if (cs.backgroundImage && cs.backgroundImage !== 'none') {
+            const stop = String(cs.backgroundImage).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+            if (stop) return [Number(stop[1]), Number(stop[2]), Number(stop[3])];
+          }
+        }
+        return [245, 241, 228];
+      };
+      const hint = document.getElementById('setup-empty-name-hint');
+      const rgb = parse(getComputedStyle(hint).color);
+      const bg = bgOf(hint);
+      return { ratio: rgb ? ratio(rgb, bg) : 0, color: getComputedStyle(hint).color, bg: bg.join(',') };
+    });
+    check(tag + ' empty-name hint contrast is at least 4.5:1', warnContrast.ratio >= 4.5, warnContrast);
     await P.screenshot({ path: `${OUT}/ftu_empty_plus_${tag}.png`, fullPage: false });
     await P.fill('#new-player-name', 'R');
     await L.sleep(80);
@@ -266,7 +347,28 @@ async function startNamed(P, gameId, names) {
       };
     });
     check(tag + ' BTC has 15 rows at least 44px and no card Scan Castle', btc.type === 'betweentwocastles' && btc.n === 15 && btc.minH >= 44 && !btc.scanVisible && btc.cue === 'tap' && btc.placeholder === 'tap', btc);
+    await P.evaluate(() => {
+      const body = document.querySelector('.btc-body');
+      if (body) body.scrollTop = body.scrollHeight;
+      window.scrollTo(0, document.documentElement.scrollHeight);
+    });
+    await L.sleep(150);
+    const totalClear = await P.evaluate(() => {
+      const total = document.querySelector('.btc-total');
+      const dock = document.getElementById('v262-ctl');
+      const tr = total ? total.getBoundingClientRect() : null;
+      const dr = dock && !dock.hidden ? dock.getBoundingClientRect() : null;
+      return {
+        totalBottom: tr ? Math.round(tr.bottom) : null,
+        dockTop: dr ? Math.round(dr.top) : null,
+        clear: !!(tr && dr && tr.bottom < dr.top)
+      };
+    });
+    if (vp.n === 'ipad' || vp.n === 'desk') {
+      check(tag + ' BTC Castle Total sits above the floating dock', totalClear.clear, totalClear);
+    }
     await P.screenshot({ path: `${OUT}/ftu_btc_rows_${tag}.png`, fullPage: false });
+    await P.screenshot({ path: `${OUT}/ftu_btc_total_dock_${tag}.png`, fullPage: false });
 
     await P.click('#btn-extras');
     await L.sleep(200);

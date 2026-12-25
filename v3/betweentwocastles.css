@@ -670,7 +670,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
     gap: 16px;
     width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 10px 0 8px;
+    padding: 10px 0 calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px));
     align-items: start;
     overflow-y: auto;
   }
@@ -699,7 +699,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
   body.theme-betweentwocastles .btc-row { min-height: 44px; height: auto; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
-  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -842,13 +842,13 @@ body.theme-carcassonne .bottom-nav button .icon svg { visibility: hidden; }
   margin: -0.15rem 0 0.45rem;
   font-size: 0.82rem;
   line-height: 1.35;
-  color: var(--muted);
+  color: #d5d8e0;
 }
 .setup-empty-name-hint {
   margin: 0.4rem 0 0;
   font-size: 0.82rem;
   line-height: 1.35;
-  color: var(--accent-brass, var(--accent));
+  color: #ffb4a8;
 }
 .setup-empty-name-hint[hidden] { display: none !important; }
 .soc-setup-link {
@@ -15484,7 +15484,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
     gap: 16px;
     width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 10px 0 8px;
+    padding: 10px 0 calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px));
     align-items: start;
     overflow-y: auto;
   }
@@ -15513,7 +15513,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
   body.theme-betweentwocastles .btc-row { min-height: 44px; height: auto; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
-  body.theme-betweentwocastles .btc-body { padding-bottom: 10px; }
+  body.theme-betweentwocastles .btc-body { padding-bottom: calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -21753,6 +21753,21 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   min-width: 0;
   flex: 1 1 auto;
 }
+
+#setup-screen[class*="setup-theme-"] .setup-player-hint {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .setup-empty-name-hint {
+  color: #7a1a12;
+}
+#setup-screen.setup-theme-nertz .setup-empty-name-hint,
+#setup-screen.setup-theme-other .setup-empty-name-hint,
+#setup-screen.setup-theme-spoons .setup-empty-name-hint,
+#setup-screen.setup-theme-backgammon .setup-empty-name-hint,
+#setup-screen.setup-theme-terraformingmars .setup-empty-name-hint,
+#setup-screen.setup-theme-aeonsend .setup-empty-name-hint {
+  color: #ffb4a8;
+}
 @media (max-width: 699px) {
   #setup-screen.setup-theme-betweentwocastles {
     padding-bottom: calc(148px + var(--tt-sab, 0px));
@@ -26573,7 +26588,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
           <div class="soc-setup-label"><span>Add a player</span></div>
           <p class="setup-player-hint" id="setup-player-hint">Type each player's name and tap +</p>
           <div class="flex" style="flex-wrap:nowrap">
-            <input type="text" id="new-player-name" placeholder="Type each player's name and tap +" autocomplete="off" style="flex:1">
+            <input type="text" id="new-player-name" placeholder="Player name" autocomplete="off" style="flex:1">
             <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
           <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
@@ -70577,7 +70592,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.2"/><path d="M4 4.5v3.8h3.8"/><path d="M4 13a8 8 0 0 0 14.5 4.2"/><path d="M20 19.5v-3.8h-3.8"/></svg>
           <span>Regenerate</span>
         </button>
-        <p class="v27-cb-fact" id="v27-cb-fact">Lay out the same tiles and numbers on the table, then close this. The Board button on the tracker brings the same island back.</p>
+        <p class="v27-cb-fact" id="v27-cb-fact">Lay out the same tiles and numbers on the table, then close this. Extras → Board brings the same island back.</p>
       </div>
     </div>
   </div>

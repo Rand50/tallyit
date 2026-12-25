@@ -1295,6 +1295,21 @@
   min-width: 0;
   flex: 1 1 auto;
 }
+
+#setup-screen[class*="setup-theme-"] .setup-player-hint {
+  color: var(--st-text);
+}
+#setup-screen[class*="setup-theme-"] .setup-empty-name-hint {
+  color: #7a1a12;
+}
+#setup-screen.setup-theme-nertz .setup-empty-name-hint,
+#setup-screen.setup-theme-other .setup-empty-name-hint,
+#setup-screen.setup-theme-spoons .setup-empty-name-hint,
+#setup-screen.setup-theme-backgammon .setup-empty-name-hint,
+#setup-screen.setup-theme-terraformingmars .setup-empty-name-hint,
+#setup-screen.setup-theme-aeonsend .setup-empty-name-hint {
+  color: #ffb4a8;
+}
 @media (max-width: 699px) {
   #setup-screen.setup-theme-betweentwocastles {
     padding-bottom: calc(148px + var(--tt-sab, 0px));
