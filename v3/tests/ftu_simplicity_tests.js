@@ -140,8 +140,8 @@ t('Game Setup helper and empty-name hint use readable contrast colors', () => {
 
 t('Between Two Castles iPad and desktop scoring keep Castle Total above the dock', () => {
   const css = read('v3/betweentwocastles.css');
-  assert.match(css, /@media \(min-width: 700px\) \{[\s\S]*?\.btc-body \{[\s\S]*?padding:\s*10px 0 calc\(112px \+ var\(--tt-sab, 0px\) \+ var\(--tt-gt-pad, 0px\)\)/);
-  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-body \{ padding-bottom:\s*calc\(112px \+ var\(--tt-sab, 0px\) \+ var\(--tt-gt-pad, 0px\)\); \}/);
+  assert.match(css, /@media \(min-width: 700px\) \{[\s\S]*?\.btc-body \{[\s\S]*?padding:\s*10px 0 calc\(var\(--v262-dock-h, 78px\) \+ 20px \+ var\(--tt-gt-pad, 0px\)\)/);
+  assert.match(css, /@media \(min-width: 1024px\) \{[\s\S]*?\.btc-body \{ padding-bottom:\s*calc\(var\(--v262-dock-h, 78px\) \+ 20px \+ var\(--tt-gt-pad, 0px\)\); \}/);
 });
 
 t('Catan board sheet points players to Extras Board', () => {

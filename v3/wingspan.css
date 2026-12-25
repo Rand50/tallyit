@@ -58,7 +58,7 @@ body.theme-wingspan #ws-shell {
   width: 100%;
   min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: calc(8px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 12px);
+  padding: calc(8px + var(--tt-sat, 0px)) 14px calc(16px + var(--tt-fb-pad, 0px));
   box-sizing: border-box;
   overflow: visible;
   background: transparent;

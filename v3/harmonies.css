@@ -69,7 +69,7 @@ body.theme-harmonies #hm-shell {
   max-width: 100%;
   min-height: 0;
   margin: 0;
-  padding: calc(2px + var(--tt-sat, 0px)) 0 4px;
+  padding: calc(2px + var(--tt-sat, 0px)) 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 12px);
   box-sizing: border-box;
   overflow: visible;
   background: transparent;

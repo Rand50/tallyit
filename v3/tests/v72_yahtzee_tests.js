@@ -295,10 +295,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Yahtzee', () 
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="yz-shell"|__YZ_MARKUP__/);
   assert.match(read('sw.js'), /yahtzee/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v98-ios-scroll-lock-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v98-ios-scroll-lock-2026-12-25'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v98-ios-scroll-lock-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v98-ios-scroll-lock-2026-12-25'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v100-bottom-padding-fix-2026-12-25'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v100-bottom-padding-fix-2026-12-25'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v100-bottom-padding-fix-2026-12-25'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v100-bottom-padding-fix-2026-12-25'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

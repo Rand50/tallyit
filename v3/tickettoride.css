@@ -55,7 +55,7 @@ body.theme-tickettoride #ttr-shell {
   width: 100%;
   min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
+  padding: 0 0 16px;
   box-sizing: border-box;
   overflow: hidden;
   background: #1a100c;

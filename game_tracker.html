@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v98-ios-scroll-lock-2026-12-25">
+<meta name="score-tracker-build" content="v100-bottom-padding-fix-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -60,7 +60,7 @@ body { overflow-y: auto; }
   touch-action: pan-x pan-y;
 }
 body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; }
-body:not(:has(#app-shell[hidden])) { padding-bottom: 84px; }
+body:not(:has(#app-shell[hidden])) { padding-bottom: calc(var(--tt-nav-h, 64px) + var(--tt-sab, 0px) + 12px); }
 
 /* ---------- Login (neutral navy) ---------- */
 #login-view { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 1.5rem 1rem; align-items: center; justify-content: center;
@@ -7162,7 +7162,7 @@ body.theme-hearts #ht-shell {
   width: 100%;
   max-width: 440px;
   margin: 0 auto;
-  padding: calc(12px + var(--tt-sat-c)) 10px 36px; 
+  padding: calc(12px + var(--tt-sat-c)) 10px 16px; 
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -9573,7 +9573,7 @@ body.theme-backgammon #bg-shell {
   flex-direction: column;
   width: 100%;
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 116px) + 10px);
+  padding: 0 0 16px;
   box-sizing: border-box;
 }
 body.theme-backgammon #bg-shell *,
@@ -10060,7 +10060,7 @@ body.theme-tickettoride #ttr-shell {
   width: 100%;
   min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: 0 0 calc(var(--v262-dock-h, 78px) + 28px);
+  padding: 0 0 16px;
   box-sizing: border-box;
   overflow: hidden;
   background: #1a100c;
@@ -10622,9 +10622,9 @@ body.theme-terraformingmars #tm-shell {
   display: flex;
   flex-direction: column;
   width: 100%;
-  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  min-height: 0;
   margin: 0 auto;
-  padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 8px);
+  padding: calc(2px + var(--tt-sat-c, 12px)) 10px calc(8px + var(--tt-fb-pad, 0px));
   box-sizing: border-box;
   overflow-x: hidden;
 }
@@ -11578,7 +11578,7 @@ body.theme-wingspan #ws-shell {
   width: 100%;
   min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   margin: 0 auto;
-  padding: calc(8px + var(--tt-sat, 0px)) 14px calc(var(--v262-dock-h, 78px) + var(--tt-fb-pad, 0px) + 12px);
+  padding: calc(8px + var(--tt-sat, 0px)) 14px calc(16px + var(--tt-fb-pad, 0px));
   box-sizing: border-box;
   overflow: visible;
   background: transparent;
@@ -11992,7 +11992,7 @@ body.theme-harmonies #hm-shell {
   max-width: 100%;
   min-height: 0;
   margin: 0;
-  padding: calc(2px + var(--tt-sat, 0px)) 0 4px;
+  padding: calc(2px + var(--tt-sat, 0px)) 0 calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 12px);
   box-sizing: border-box;
   overflow: visible;
   background: transparent;
@@ -15029,7 +15029,7 @@ body.theme-betweentwocastles .btc-body {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 6px 12px calc(12px + var(--tt-gt-pad, 0px));
+  padding: 6px 12px calc(var(--v262-dock-h, 78px) + 20px + var(--tt-gt-pad, 0px));
 }
 body.theme-betweentwocastles .btc-main {
   display: flex;
@@ -15506,7 +15506,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
     gap: 16px;
     width: min(1120px, calc(100% - 48px));
     margin: 0 auto;
-    padding: 10px 0 calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px));
+    padding: 10px 0 calc(var(--v262-dock-h, 78px) + 20px + var(--tt-gt-pad, 0px));
     align-items: start;
     overflow-y: auto;
   }
@@ -15535,7 +15535,7 @@ body.theme-betweentwocastles .btc-scan-cancel {
   body.theme-betweentwocastles .btc-hero { min-height: calc(56px + var(--tt-sat, 0px)); }
   body.theme-betweentwocastles .btc-row { min-height: 44px; height: auto; }
   body.theme-betweentwocastles .btc-total { min-height: 24px; margin-top: 1px; }
-  body.theme-betweentwocastles .btc-body { padding-bottom: calc(112px + var(--tt-sab, 0px) + var(--tt-gt-pad, 0px)); }
+  body.theme-betweentwocastles .btc-body { padding-bottom: calc(var(--v262-dock-h, 78px) + 20px + var(--tt-gt-pad, 0px)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -19069,7 +19069,7 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
 
 
 .v21-setup-spacer {
-  height: 76px;
+  height: 64px;
 }
 
 .v21-sticky-cta {
@@ -21714,7 +21714,6 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-betweentwocastles {
   --st-bg: #efe4cc;
   --st-bg-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
-  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
   background-color: #f6efe0;
   background-image: linear-gradient(180deg, #9ec4de 0%, #efe4cc 28%, #f6efe0 52%, #f6efe0 100%);
   --st-card: #fbf6ea;
@@ -21791,9 +21790,6 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   color: #ffb4a8;
 }
 @media (max-width: 699px) {
-  #setup-screen.setup-theme-betweentwocastles {
-    padding-bottom: calc(148px + var(--tt-sab, 0px));
-  }
   #setup-screen.setup-theme-betweentwocastles .setup-seating-preview {
     margin-bottom: 28px;
     scroll-margin-bottom: 140px;
@@ -24043,9 +24039,9 @@ html.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v
   body.theme-backgammon #view-active, body.theme-spoons #view-active, body.theme-spoons .sp-wrap,
   body.theme-spoons .sp-topbar-in { max-width: var(--tt-col) !important; }
   body.theme-flip7 #view-active { max-width: min(720px, var(--tt-col)) !important; }
-  body.theme-catan #catan-board { padding-bottom: 48px !important; }
-  body.theme-hearts #ht-shell { padding-bottom: 48px !important; }
-  body.theme-tickettoride #ttr-shell { padding-bottom: 48px !important; }
+  body.theme-catan #catan-board { padding-bottom: 12px !important; }
+  body.theme-hearts #ht-shell { padding-bottom: 16px !important; }
+  body.theme-tickettoride #ttr-shell { padding-bottom: 16px !important; }
   body.theme-tickettoride .ttr-log { margin-bottom: 16px; }
   body.theme-qwirkle .qw-tile-strip, body.theme-qwirkle .qw-chip-grid { max-width: 640px; margin-left: auto; margin-right: auto; }
   body.theme-qwirkle .qw-player-cards { grid-template-columns: repeat(auto-fit, minmax(120px, 160px)); justify-content: center; }
@@ -24373,7 +24369,7 @@ body.theme-wingspan { --ls-surf: #FFFDF8; --ls-ink: #1E3338; --ls-muted: #4E646A
 body.theme-aeonsend .app-header, body.theme-aeonsend #generic-board, body.theme-aeonsend #flip7-board, body.theme-aeonsend #carc-board, body.theme-aeonsend #nz-shell, body.theme-aeonsend #rk-shell, body.theme-aeonsend #sw-shell, body.theme-aeonsend #ht-shell, body.theme-aeonsend #oh-shell, body.theme-aeonsend #qw-shell, body.theme-aeonsend #sp-shell, body.theme-aeonsend #catan-board { display: none !important; }
 body.theme-aeonsend { background: var(--ae-page); }
 body.theme-aeonsend #ae-board { position: relative; display: block; width: 100%; max-width: var(--tt-col, 560px); margin: 0 auto; box-sizing: border-box;
-  padding: calc(0px + var(--tt-sat-c)) 12px calc(128px + var(--tt-sab)); color: var(--ae-ink); font-family: var(--ae-body); }
+  padding: calc(0px + var(--tt-sat-c)) 12px 12px; color: var(--ae-ink); font-family: var(--ae-body); }
 body.theme-aeonsend #ae-board *, body.theme-aeonsend #ae-board *::before, body.theme-aeonsend #ae-board *::after, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::before, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) *::after { box-sizing: border-box; }
 body.theme-aeonsend #ae-board h1, body.theme-aeonsend #ae-board h2, body.theme-aeonsend #ae-board h3, body.theme-aeonsend #ae-board p, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h2, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) h3, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) p { margin: 0; }
 body.theme-aeonsend #ae-board button, #setup-screen.setup-theme-aeonsend :is(#ae-setup, #ae-step1) button { font-family: inherit; touch-action: manipulation; cursor: pointer; -webkit-tap-highlight-color: transparent; }
@@ -24748,7 +24744,7 @@ html.tt-sheet-open .tt-fb-chip, html.tt-fb-kb .tt-fb-chip { visibility: hidden !
 /* ---------- room for the chip: the last row can always scroll clear of it ---------- */
 html.tt-fb-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-fb-pad)) !important; }
 html.tt-fb-on.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v262-dock-stack, 0px) + var(--tt-fb-pad)); }
-html.tt-fb-on #v21-setup-spacer { height: calc(76px + var(--tt-fb-pad)) !important; }
+html.tt-fb-on #v21-setup-spacer { height: calc(64px + var(--tt-fb-pad)) !important; }
 html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + var(--tt-fb-pad)); }
 
 /* ---------- feedback sheet: the Log sheet structure (.v30-ls + .v21-modal-sheet), coloured by the registry ---------- */
@@ -26972,7 +26968,7 @@ body.lt-guest-on {
 </style>
 </head>
 <body>
-<!-- Build: v98-ios-scroll-lock-2026-12-25 -->
+<!-- Build: v100-bottom-padding-fix-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -27097,7 +27093,7 @@ body.lt-guest-on {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v98-ios-scroll-lock-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v100-bottom-padding-fix-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -54129,7 +54125,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const STYLE_ID = 'tt-core-ux-css';
   const CSS = [
-    '#view-new[data-v21-step="setup"] #setup-screen{padding-bottom:calc(120px + var(--tt-sab,0px))}',
+    '#view-new[data-v21-step="setup"] #setup-screen{padding-bottom:8px}',
     '#setup-last-night{margin:12px 0 0}',
     '#setup-last-night[hidden],#setup-recent-wrap[hidden],#setup-recent-pills[hidden]{display:none!important}',
     '.tt-crew-card{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:12px;border-radius:16px;',
@@ -55042,8 +55038,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const spacer = byId('v21-setup-spacer'), cta = byId('v21-sticky-cta');
     if (!spacer || spacer.hidden || !cta || cta.hidden || typeof cta.getBoundingClientRect !== 'function') return;
     const ctaH = Math.ceil(cta.getBoundingClientRect().height);
-    let h = ctaH > 76 ? ctaH + 16 : 76;
-    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 132);
+    let h = Math.max(64, ctaH);
+    if (selectedGame === 'betweentwocastles' && typeof window !== 'undefined' && window.innerWidth < 700) h = Math.max(h, 64);
     spacer.style.height = h + 'px';
   }
   function v21BackToGames() {
