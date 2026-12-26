@@ -82,6 +82,14 @@ body.v20-tab-play .v21-active-card {
   align-items: center;
 }
 
+body.v102-play .v21-active-meta.v21-active-scores,
+body.v20-tab-play .v21-active-meta.v21-active-scores,
+.v21-active-meta.v21-active-scores {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 body.v102-play .home-resume-cta,
 body.v20-tab-play .home-resume-cta {
   width: 44px;

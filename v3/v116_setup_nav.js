@@ -193,6 +193,13 @@
     return tokens.every((t) => hay.indexOf(t) !== -1 || hayRaw.indexOf(t) !== -1);
   }
 
+  function progressScoreLine(session) {
+    const snap = session && session.snapshot && typeof session.snapshot === 'object' ? session.snapshot : (session || {});
+    const players = snap.players || (session && session.players) || [];
+    const teams = !!(snap.type === 'nertz' && snap.nertzMode === 'teams') || !!(session && session.gameKey === 'nertz' && snap.nertzMode === 'teams');
+    return scoreLine(players, { teams: teams });
+  }
+
   function scoreLine(players, opts) {
     opts = opts || {};
     const list = Array.isArray(players) ? players : [];
@@ -374,7 +381,7 @@
     NUMBER_WORDS, PLAYER_LIMITS, GAME_ALIASES,
     playerLimits, setupReadiness, namesMatch, findDuplicateName,
     foldSearchText, expandSearchTokens, gameSearchParts, gameMatchesQuery,
-    scoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
+    scoreLine, progressScoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
     fingerprint, navStateFor, navReplaceOnEnter, applyNavTransition
   };
   global.TallyItV116 = api;

@@ -30998,6 +30998,14 @@ body.v20-tab-play .v21-active-card {
   align-items: center;
 }
 
+body.v102-play .v21-active-meta.v21-active-scores,
+body.v20-tab-play .v21-active-meta.v21-active-scores,
+.v21-active-meta.v21-active-scores {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 body.v102-play .home-resume-cta,
 body.v20-tab-play .home-resume-cta {
   width: 44px;
@@ -58421,6 +58429,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return tokens.every((t) => hay.indexOf(t) !== -1 || hayRaw.indexOf(t) !== -1);
   }
 
+  function progressScoreLine(session) {
+    const snap = session && session.snapshot && typeof session.snapshot === 'object' ? session.snapshot : (session || {});
+    const players = snap.players || (session && session.players) || [];
+    const teams = !!(snap.type === 'nertz' && snap.nertzMode === 'teams') || !!(session && session.gameKey === 'nertz' && snap.nertzMode === 'teams');
+    return scoreLine(players, { teams: teams });
+  }
+
   function scoreLine(players, opts) {
     opts = opts || {};
     const list = Array.isArray(players) ? players : [];
@@ -58602,7 +58617,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     NUMBER_WORDS, PLAYER_LIMITS, GAME_ALIASES,
     playerLimits, setupReadiness, namesMatch, findDuplicateName,
     foldSearchText, expandSearchTokens, gameSearchParts, gameMatchesQuery,
-    scoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
+    scoreLine, progressScoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
     fingerprint, navStateFor, navReplaceOnEnter, applyNavTransition
   };
   global.TallyItV116 = api;
@@ -59547,6 +59562,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     navFromPop = true;
     try {
       if (!st || !st.ttNav || st.ttNav === 'play') {
+        closePausedGamePrompt();
+        v21ClearSetupAlerts(null);
         if (currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
         v21Step = 'choose';
         showView('new');
@@ -88826,6 +88843,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     } catch (_) { return null; }
   }
 
+  function progressScores(sess) {
+    const api = global.TallyItV116;
+    if (api && typeof api.progressScoreLine === 'function') return api.progressScoreLine(sess) || '';
+    const snap = (sess && sess.snapshot) || sess || {};
+    const players = snap.players || [];
+    return players.map((p) => ((p && p.name) || 'Player') + ' ' + (Number(p && p.score) || 0)).join(' · ');
+  }
+
   function ensureHeadline() {
     const view = $('view-new');
     if (!view) return;
@@ -89021,6 +89046,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       meta.appendChild(strong);
       meta.appendChild(quiet);
     }
+    const scoresEl = $('home-resume-scores');
+    if (scoresEl) scoresEl.textContent = progressScores(sess);
     let art = btn.querySelector('.v102-resume-art');
     const src = gameArt(key);
     if (src) {
@@ -89060,11 +89087,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
       }
       const sess = sessionById(card.dataset.sessionId);
-      const snap = (sess && sess.snapshot) || {};
-      const n = ((snap.players || []).length) || 0;
-      const when = relTime(sess && sess.updatedAt);
+      const scores = progressScores(sess);
       const meta = card.querySelector('.v21-active-meta');
-      if (meta) meta.textContent = [n ? (n + (n === 1 ? ' player' : ' players')) : '', when].filter(Boolean).join(' · ');
+      if (meta) {
+        meta.textContent = scores;
+        meta.classList.add('v21-active-scores');
+      }
       const pill = card.querySelector('.v21-active-var');
       if (pill) pill.hidden = true;
       const actions = card.querySelector('.v21-active-actions');

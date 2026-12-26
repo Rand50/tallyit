@@ -563,6 +563,8 @@
     navFromPop = true;
     try {
       if (!st || !st.ttNav || st.ttNav === 'play') {
+        closePausedGamePrompt();
+        v21ClearSetupAlerts(null);
         if (currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
         v21Step = 'choose';
         showView('new');

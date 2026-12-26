@@ -126,6 +126,24 @@ t('#22 in-progress rows show names and scores, and resume actions share the list
   const css = read('v3/v116_setup_nav.css');
   assert.match(css, /home-resume-row \.v21-active-actions/);
   assert.match(css, /height: 44px/);
+  const row1 = V116.progressScoreLine({ snapshot: { players: [{ name: 'Randw50', score: 3 }, { name: 'Sam', score: 5 }, { name: 'Mia', score: 0 }] } });
+  const row2 = V116.progressScoreLine({ snapshot: { players: [{ name: 'Randw50', score: 8 }, { name: 'Audrey', score: 6 }] } });
+  assert.strictEqual(row1, 'Randw50 3 · Sam 5 · Mia 0');
+  assert.strictEqual(row2, 'Randw50 8 · Audrey 6');
+  const play = read('v3/v102_play_editorial.js');
+  assert.match(play, /function progressScores/);
+  assert.match(play, /progressScoreLine/);
+  assert.match(play, /enhanceExtraCards/);
+  assert.doesNotMatch(play, /meta\.textContent = \[n \? \(n \+ \(n === 1 \? ' player' : ' players'\)\) : '', when\]/);
+  const extraBlock = play.slice(play.indexOf('function enhanceExtraCards'), play.indexOf('function syncProgress'));
+  assert.match(extraBlock, /progressScores\(sess\)/);
+  assert.match(extraBlock, /v21-active-scores/);
+});
+
+t('#21 Back to Play closes the already-in-progress confirm modal', () => {
+  const eng = read('v3/engine.js');
+  const playBlock = eng.slice(eng.indexOf("st.ttNav === 'play'"), eng.indexOf("st.ttNav === 'setup'"));
+  assert.match(playBlock, /closePausedGamePrompt/);
 });
 
 t('#23 Play search matches number words, punctuation, and short aliases', () => {
