@@ -198,8 +198,8 @@ async function runViewport(engine, vp, shot) {
     check(tag + ' zero heart overlay buttons on Play tiles', state.hearts === 0, state);
     check(tag + ' zero favorites keeps All games shelf heading', state.shelf === 'All games' && !state.allHeadVis, state);
     check(tag + ' tile images are not draggable', state.callout.drag === 'false', state.callout);
-    check(tag + ' hint line is present', /Hold a game to favorite|Right-click a game to favorite/.test(state.hintText), state);
-    if (vp.m) check(tag + ' coarse pointer hint shows hold copy', state.hintTouchVis && !state.hintDeskVis, state);
+    check(tag + ' hint line is present', /Press and hold a game to favorite|Hold a game to favorite|Right-click a game to favorite/.test(state.hintText), state);
+    if (vp.m) check(tag + ' coarse pointer hint shows press-and-hold copy', state.hintTouchVis && !state.hintDeskVis, state);
     else check(tag + ' desktop hint shows right-click copy', state.hintDeskVis && !state.hintTouchVis, state);
     const hintRatio = contrast(state.hintColor, state.hintBg);
     check(tag + ' hint contrast is at least 4.5:1', hintRatio >= 4.5, { hintRatio, color: state.hintColor, bg: state.hintBg });

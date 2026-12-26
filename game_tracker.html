@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v111-dice-roller-restored-2026-12-26">
+<meta name="score-tracker-build" content="v113-qa-polish-sweep-2026-12-26">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -2885,6 +2885,16 @@ body.theme-catan #btn-dice {
 body.theme-catan #btn-dice svg { color: #f0c66c; }
 body.tt-extras-header-overlay.theme-catan #btn-dice svg,
 body.tt-extras-header-overlay #btn-dice svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+body.theme-yahtzee #btn-dice,
+body.theme-liars-dice #btn-dice,
+body.tt-extras-header-overlay #btn-dice {
+  color: #1A1816;
+}
+body.theme-yahtzee #btn-dice svg,
+body.theme-liars-dice #btn-dice svg {
   color: #1A1816;
   stroke: #1A1816;
 }
@@ -7002,7 +7012,7 @@ body.theme-seven-wonders .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 14px 10px;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 14px 10px;
   background: linear-gradient(180deg, rgba(42, 24, 12, 0.48) 0%, rgba(42, 24, 12, 0.16) 62%, rgba(42, 24, 12, 0) 100%);
   border: 0;
   box-shadow: none;
@@ -11366,7 +11376,7 @@ body.theme-euchre .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 6px;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 6px;
   background-color: #3a2414;
   background-image:
     linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),
@@ -12782,7 +12792,7 @@ body.theme-cascadia .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -13301,7 +13311,7 @@ body.theme-azul .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -13918,7 +13928,7 @@ body.theme-yahtzee .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -14617,7 +14627,7 @@ body.theme-liars-dice .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -15163,7 +15173,7 @@ body.theme-betweentwocastles .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -15874,7 +15884,7 @@ body.theme-betweentwocities .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -16353,7 +16363,7 @@ body.theme-wyrmspan .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -16948,7 +16958,7 @@ body.theme-viticulture .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -17495,7 +17505,7 @@ body.theme-libertalia .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -25034,6 +25044,8 @@ html.tt-sheet-open .tt-fb-chip, html.tt-fb-kb .tt-fb-chip { visibility: hidden !
 html.tt-fb-on body.v262-ctl-body { padding-bottom: calc(var(--v262-dock-h) + var(--v262-dock-stack) - 8px + var(--tt-fb-pad)) !important; }
 html.tt-fb-on.v262-ctl-on { scroll-padding-bottom: calc(var(--v262-dock-h, 0px) + var(--v262-dock-stack, 0px) + var(--tt-fb-pad)); }
 html.tt-fb-on #v21-setup-spacer { height: calc(64px + var(--tt-fb-pad)) !important; }
+html.tt-fb-on.tt-fb-setup #v21-setup-spacer { height: calc(64px + 52px + var(--tt-fb-pad)) !important; }
+html.tt-fb-setup #setup-recent-wrap { margin-bottom: 56px; }
 html.tt-fb-on.tt-fb-setup { scroll-padding-bottom: calc(150px + var(--tt-sab) + var(--tt-fb-pad)); }
 
 /* ---------- feedback sheet: the Log sheet structure (.v30-ls + .v21-modal-sheet), coloured by the registry ---------- */
@@ -26742,7 +26754,7 @@ body.tt-extras-header-overlay .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -26782,6 +26794,10 @@ body.tt-extras-header-overlay .app-header .tt-extras-btn[aria-expanded="true"] {
 
 /* Keep scoring titles and first controls below the restored header cluster. */
 body.tt-extras-header-overlay #view-active.view.active {
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
+}
+/* Catan's board already clears the blur band with --tt-sat-c; keep its scoring offset. */
+body.theme-catan.tt-extras-header-overlay #view-active.view.active {
   padding-top: calc(52px + var(--tt-sat, 0px)) !important;
 }
 
@@ -28193,9 +28209,13 @@ body.v20-tab-play #game-grid .game-card[data-game="flip7"] .overlay {
   line-height: 19px;
   letter-spacing: -0.1px;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: unset;
+  min-height: 38px;
 }
 
 body.v102-play .game-card .v21-tile-cue,
@@ -28610,6 +28630,8 @@ body.v106-editorial-tab .bottom-nav button.active {
 body.v106-editorial-tab .bottom-nav button.active::before {
   display: none;
 }
+
+.v106-tab-title { display: none; }
 
 body.v106-editorial-tab .v106-tab-title {
   display: block;
@@ -30526,9 +30548,184 @@ html.tt-fb-setup .tt-fb-chip svg {
 }
 
 </style>
+<style id="v113-qa-polish-css">
+/* TallyIt v113 QA polish: 44px header taps with a tighter 36px visible face.
+   Scoring overlay clearance lives in extras_menu.css. No blur, no emoji. */
+
+.app-header {
+  --tt-hdr-face: #14161b;
+  --tt-hdr-line: rgba(255, 255, 255, 0.16);
+}
+
+body.tt-extras-header-overlay .app-header {
+  --tt-hdr-face: #faf8f3;
+  --tt-hdr-line: rgba(28, 25, 21, 0.22);
+}
+
+body.theme-yahtzee .app-header { --tt-hdr-face: #fff8ea; --tt-hdr-line: rgba(42, 26, 18, 0.18); }
+body.theme-azul .app-header { --tt-hdr-face: #fff8ea; --tt-hdr-line: rgba(74, 35, 18, 0.22); }
+body.theme-cascadia .app-header { --tt-hdr-face: rgba(255, 250, 240, 0.78); --tt-hdr-line: rgba(34, 51, 59, 0.22); }
+body.theme-liars-dice .app-header { --tt-hdr-face: #f7efe1; --tt-hdr-line: rgba(23, 42, 64, 0.22); }
+body.theme-betweentwocastles .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(44, 36, 24, 0.18); }
+body.theme-betweentwocities .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(44, 36, 24, 0.2); }
+body.theme-wyrmspan .app-header { --tt-hdr-face: #FBF6EC; --tt-hdr-line: rgba(42, 33, 24, 0.18); }
+body.theme-viticulture .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(90, 48, 28, 0.22); }
+body.theme-libertalia .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(58, 42, 22, 0.22); }
+body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-line: rgba(247, 241, 228, 0.55); }
+
+/* Scoring headers clear the iOS blur band; panorama art still bleeds to y=0. */
+body.tt-extras-scoring .app-header {
+  padding-top: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-dice,
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn,
+.app-header .v20-inbox-btn {
+  position: relative !important;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn,
+.app-header .v20-inbox-btn {
+  width: 44px !important;
+}
+
+.app-header #btn-dice {
+  min-width: 44px !important;
+}
+
+.app-header .tt-extras-btn::before,
+.app-header #btn-dice::before,
+.app-header #btn-activity::before,
+.app-header #btn-header-menu::before,
+.app-header #btn-fullscreen-toggle::before,
+.app-header .v20-hmenu-btn::before,
+.app-header .v20-fs-btn::before,
+.app-header .v20-inbox-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
+  background: var(--tt-hdr-face, #14161b);
+  border: 1px solid var(--tt-hdr-line, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-header .tt-extras-btn::before,
+.app-header #btn-dice::before {
+  width: calc(100% - 8px);
+  min-width: 36px;
+  border-radius: 10px;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn {
+  font-size: inherit;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-dice { font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.app-header #btn-dice svg { width: 16px; height: 16px; }
+
+/* Cream Dice pills: #btn-dice ID color otherwise stays near-white on the light face. */
+body.theme-yahtzee .app-header #btn-dice,
+body.theme-liars-dice .app-header #btn-dice,
+body.tt-extras-header-overlay .app-header #btn-dice,
+body.theme-yahtzee .app-header #btn-dice svg,
+body.theme-liars-dice .app-header #btn-dice svg,
+body.tt-extras-header-overlay .app-header #btn-dice svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+.app-header #btn-activity svg,
+.app-header #btn-header-menu svg,
+.app-header .v20-hmenu-btn svg { width: 20px; height: 20px; }
+.app-header #btn-fullscreen-toggle svg,
+.app-header .v20-fs-btn svg { width: 16px; height: 16px; }
+
+.app-header .tt-extras-btn.is-open::before,
+.app-header .tt-extras-btn[aria-expanded="true"]::before {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+body.v102-play .app-header,
+body.v20-tab-play .app-header,
+body.v106-editorial-tab .app-header,
+body.v109-admin-editorial .app-header {
+  --tt-hdr-face: transparent;
+  --tt-hdr-line: transparent;
+}
+
+/* Keep panorama art at y=0, but drop hero titles/controls with the lowered header buttons. */
+body.theme-yahtzee .yz-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-azul .az-hero {
+  min-height: calc(47.1875vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 12px);
+  padding-top: calc(16px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-liars-dice .liars-dice-hero {
+  min-height: calc(32vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 20px);
+  padding-top: calc(4px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-wyrmspan .wy-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-betweentwocities .b2c-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(10px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-cascadia .ca-hero {
+  min-height: calc(196px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+
+body.v102-play .app-header .v20-hmenu-btn::before,
+body.v102-play .app-header #btn-activity::before,
+body.v20-tab-play .app-header .v20-hmenu-btn::before,
+body.v20-tab-play .app-header #btn-activity::before,
+body.v106-editorial-tab .app-header .v20-hmenu-btn::before,
+body.v106-editorial-tab .app-header #btn-activity::before,
+body.v109-admin-editorial .app-header .v20-hmenu-btn::before,
+body.v109-admin-editorial .app-header #btn-activity::before {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v111-dice-roller-restored-2026-12-26 -->
+<!-- Build: v113-qa-polish-sweep-2026-12-26 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -30653,7 +30850,7 @@ html.tt-fb-setup .tt-fb-chip svg {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v111-dice-roller-restored-2026-12-26</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v113-qa-polish-sweep-2026-12-26</div>
         </div>
       </div>
     </div>
@@ -74992,7 +75189,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       hint = doc.createElement('p');
       hint.id = 'v26-fav-hint';
       hint.className = 'v26-fav-hint';
-      hint.innerHTML = '<span class="v26-fav-hint-touch">Hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
+      hint.innerHTML = '<span class="v26-fav-hint-touch">Press and hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
     }
     var shelf = doc.getElementById('v102-shelf-h');
     if (shelf && shelf.parentNode) {
@@ -85778,9 +85975,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const sample = byId('btn-activity') || doc.querySelector('.app-header .v20-hmenu-btn');
     if (!sample) return;
     const cs = global.getComputedStyle(sample);
-    btn.style.background = cs.backgroundColor;
-    btn.style.borderColor = cs.borderTopColor;
+    const face = (cs.getPropertyValue('--tt-hdr-face') || '').trim();
+    const line = (cs.getPropertyValue('--tt-hdr-line') || '').trim();
+    btn.style.background = 'transparent';
+    btn.style.borderColor = 'transparent';
     btn.style.color = cs.color;
+    if (face) btn.style.setProperty('--tt-hdr-face', face);
+    if (line) btn.style.setProperty('--tt-hdr-line', line);
   }
 
   function placeMenu() {
@@ -87626,6 +87827,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       view.insertBefore(h, view.firstChild);
     }
     if (h.textContent !== text) h.textContent = text;
+    h.hidden = false;
+    if (h.style) h.style.display = '';
+  }
+
+  function clearTrackerTitle() {
+    const view = $('view-active');
+    if (!view) return;
+    const titles = view.querySelectorAll ? view.querySelectorAll(':scope > .v106-tab-title') : [];
+    Array.prototype.forEach.call(titles, (h) => {
+      h.hidden = true;
+      if (h.style) h.style.display = 'none';
+      if (h.parentNode) h.parentNode.removeChild(h);
+      else if (typeof h.remove === 'function') h.remove();
+    });
   }
 
   function hideNativeTitles() {
@@ -87640,10 +87855,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.body.classList.toggle('v106-editorial-tab', on);
     const meta = doc.querySelector('meta[name="theme-color"]');
     if (on && meta) meta.setAttribute('content', '#F6F2EA');
+    const st = state();
+    const trackerEmpty = st.currentView === 'active' && !st.currentGame;
+    if (!trackerEmpty) clearTrackerTitle();
     if (!on) return;
     hideNativeTitles();
-    const st = state();
-    if (st.currentView === 'active' && !st.currentGame) ensureTitle('view-active', 'Tracker');
+    if (trackerEmpty) ensureTitle('view-active', 'Tracker');
     if (st.currentView === 'social') ensureTitle('view-social', 'Friends');
     if (st.currentView === 'history') ensureTitle('view-history', 'History');
   }

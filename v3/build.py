@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v111-dice-roller-restored-2026-12-26'
+BUILD = 'v113-qa-polish-sweep-2026-12-26'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -605,7 +605,8 @@ def _ca_scope(css):
 _ca_scope(ca_css)
 assert not _emoji.search(ca_css), 'emoji in cascadia.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', ca_css): raise SystemExit('cascadia.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in ca_css: raise SystemExit('cascadia.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in ca_css: raise SystemExit('cascadia.css: scoring header must use --tt-sat-c')
+if re.search(r'\.ca-panorama \{[^}]*--tt-sat-c', ca_css): raise SystemExit('cascadia.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 ca_markup = re.sub(r'<!--.*?-->\s*', '', (V/'cascadia_markup.html').read_text(), flags=re.S).strip()
 assert ca_markup.startswith('<div id="ca-shell"') and ca_markup.count('id="ca-shell"') == 1
 ca_logic = (V/'cascadia_logic.js').read_text(); assert 'global.CascadiaLogic' in ca_logic
@@ -645,7 +646,8 @@ def _az_scope(css):
 _az_scope(az_css)
 assert not _emoji.search(az_css), 'emoji in azul.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', az_css): raise SystemExit('azul.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in az_css: raise SystemExit('azul.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in az_css: raise SystemExit('azul.css: scoring header must use --tt-sat-c')
+if re.search(r'\.az-panorama \{[^}]*--tt-sat-c', az_css): raise SystemExit('azul.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 az_markup = re.sub(r'<!--.*?-->\s*', '', (V/'azul_markup.html').read_text(), flags=re.S).strip()
 assert az_markup.startswith('<div id="az-shell"') and az_markup.count('id="az-shell"') == 1
 az_logic = (V/'azul_logic.js').read_text(); assert 'global.AzulLogic' in az_logic
@@ -685,7 +687,8 @@ def _ld_scope(css):
 _ld_scope(ld_css)
 assert not _emoji.search(ld_css), 'emoji in liars_dice.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', ld_css): raise SystemExit('liars_dice.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in ld_css: raise SystemExit('liars_dice.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in ld_css: raise SystemExit('liars_dice.css: scoring header must use --tt-sat-c')
+if re.search(r'\.liars-dice-panorama \{[^}]*--tt-sat-c', ld_css): raise SystemExit('liars_dice.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 ld_markup = re.sub(r'<!--.*?-->\s*', '', (V/'liars_dice_markup.html').read_text(), flags=re.S).strip()
 assert ld_markup.startswith('<div id="ld-shell"') and ld_markup.count('id="ld-shell"') == 1
 ld_logic = (V/'liars_dice_logic.js').read_text(); assert 'global.LiarsDiceLogic' in ld_logic
@@ -724,7 +727,8 @@ def _yz_scope(css):
 _yz_scope(yz_css)
 assert not _emoji.search(yz_css), 'emoji in yahtzee.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', yz_css): raise SystemExit('yahtzee.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in yz_css: raise SystemExit('yahtzee.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in yz_css: raise SystemExit('yahtzee.css: scoring header must use --tt-sat-c')
+if re.search(r'\.yz-panorama \{[^}]*--tt-sat-c', yz_css): raise SystemExit('yahtzee.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 yz_markup = re.sub(r'<!--.*?-->\s*', '', (V/'yahtzee_markup.html').read_text(), flags=re.S).strip()
 assert yz_markup.startswith('<div id="yz-shell"') and yz_markup.count('id="yz-shell"') == 1
 yz_logic = (V/'yahtzee_logic.js').read_text(); assert 'global.YahtzeeLogic' in yz_logic
@@ -767,7 +771,8 @@ def _b2c_scope(css):
 _b2c_scope(b2c_css)
 assert not _emoji.search(b2c_css), 'emoji in betweentwocities.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', b2c_css): raise SystemExit('betweentwocities.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in b2c_css: raise SystemExit('betweentwocities.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in b2c_css: raise SystemExit('betweentwocities.css: scoring header must use --tt-sat-c')
+if re.search(r'\.b2c-panorama \{[^}]*--tt-sat-c', b2c_css): raise SystemExit('betweentwocities.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 b2c_markup = re.sub(r'<!--.*?-->\s*', '', (V/'betweentwocities_markup.html').read_text(), flags=re.S).strip()
 assert b2c_markup.startswith('<div id="b2c-shell"') and b2c_markup.count('id="b2c-shell"') == 1
 b2c_logic = (V/'betweentwocities_logic.js').read_text(); assert 'global.BetweenTwoCitiesLogic' in b2c_logic
@@ -810,7 +815,8 @@ def _btc_scope(css):
 _btc_scope(btc_css)
 assert not _emoji.search(btc_css), 'emoji in betweentwocastles.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', btc_css): raise SystemExit('betweentwocastles.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in btc_css: raise SystemExit('betweentwocastles.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in btc_css: raise SystemExit('betweentwocastles.css: scoring header must use --tt-sat-c')
+if re.search(r'\.btc-panorama \{[^}]*--tt-sat-c', btc_css): raise SystemExit('betweentwocastles.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 btc_markup = re.sub(r'<!--.*?-->\s*', '', (V/'betweentwocastles_markup.html').read_text(), flags=re.S).strip()
 assert btc_markup.startswith('<div id="btc-shell"') and btc_markup.count('id="btc-shell"') == 1
 btc_scorer = (V/'betweentwocastles_scorer.js').read_text(); assert 'global.BetweenTwoCastlesScorer' in btc_scorer
@@ -854,7 +860,8 @@ def _lb_scope(css):
 _lb_scope(lb_css)
 assert not _emoji.search(lb_css), 'emoji in libertalia.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', lb_css): raise SystemExit('libertalia.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in lb_css: raise SystemExit('libertalia.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in lb_css: raise SystemExit('libertalia.css: scoring header must use --tt-sat-c')
+if re.search(r'\.lb-panorama \{[^}]*--tt-sat-c', lb_css): raise SystemExit('libertalia.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 lb_markup = re.sub(r'<!--.*?-->\s*', '', (V/'libertalia_markup.html').read_text(), flags=re.S).strip()
 assert lb_markup.startswith('<div id="lb-shell"') and lb_markup.count('id="lb-shell"') == 1
 lb_logic = (V/'libertalia_logic.js').read_text(); assert 'global.LibertaliaLogic' in lb_logic
@@ -900,7 +907,8 @@ def _wy_scope(css):
 _wy_scope(wy_css)
 assert not _emoji.search(wy_css), 'emoji in wyrmspan.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', wy_css): raise SystemExit('wyrmspan.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in wy_css: raise SystemExit('wyrmspan.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in wy_css: raise SystemExit('wyrmspan.css: scoring header must use --tt-sat-c')
+if re.search(r'\.wy-panorama \{[^}]*--tt-sat-c', wy_css): raise SystemExit('wyrmspan.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 wy_markup = re.sub(r'<!--.*?-->\s*', '', (V/'wyrmspan_markup.html').read_text(), flags=re.S).strip()
 assert wy_markup.startswith('<div id="wy-shell"') and wy_markup.count('id="wy-shell"') == 1
 wy_logic = (V/'wyrmspan_logic.js').read_text(); assert 'global.WyrmspanLogic' in wy_logic
@@ -944,7 +952,8 @@ def _vt_scope(css):
 _vt_scope(vt_css)
 assert not _emoji.search(vt_css), 'emoji in viticulture.css'
 if re.search(r'backdrop-filter\s*:\s*(?!none)|background-attachment\s*:\s*fixed', vt_css): raise SystemExit('viticulture.css: no blur, no fixed background-attachment')
-if '--tt-sat-c' in vt_css: raise SystemExit('viticulture.css: use --tt-sat, never --tt-sat-c')
+if '--tt-sat-c' not in vt_css: raise SystemExit('viticulture.css: scoring header must use --tt-sat-c')
+if re.search(r'\.vt-panorama \{[^}]*--tt-sat-c', vt_css): raise SystemExit('viticulture.css: panorama must bleed with --tt-sat, not --tt-sat-c')
 vt_markup = re.sub(r'<!--.*?-->\s*', '', (V/'viticulture_markup.html').read_text(), flags=re.S).strip()
 assert vt_markup.startswith('<div id="vt-shell"') and vt_markup.count('id="vt-shell"') == 1
 vt_logic = (V/'viticulture_logic.js').read_text(); assert 'global.ViticultureLogic' in vt_logic
@@ -1778,6 +1787,17 @@ if 'id="v110-light-icon-contrast-css"' not in html:
 assert html.count('id="v110-light-icon-contrast"') == 1 and html.count('id="v110-light-icon-contrast-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v110 light icon contrast ok', len(html))
+# ---- v113 QA polish: tighter header pills, last so scoring chrome wins ----
+_v113_css = (V/'v113_qa_polish.css').read_text()
+assert not _emoji.search(_v113_css), 'emoji in v113 qa polish css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v113_css, flags=re.S)): raise SystemExit('v113_qa_polish.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v113-qa-polish-css"' not in html:
+    html = html.replace('</head>', '<style id="v113-qa-polish-css">\n' + _v113_css + '\n</style>\n</head>', 1)
+assert html.count('id="v113-qa-polish-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v113 qa polish ok', len(html))
+
 
 
 

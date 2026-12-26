@@ -15,9 +15,9 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v111-dice-roller-restored-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+t('cache version is v113-qa-polish-sweep-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
 });
 
 t('game timer keeps the floating pill hidden and skips unchanged hidden writes', () => {
@@ -118,10 +118,11 @@ t('every shipped input stays at 16px so iOS Safari does not zoom', () => {
   assert.match(built, /input, select, textarea, #login-view \.auth-input \{ font-size: 16px !important; \}/);
 });
 
-t('Between Two Castles PWA header still uses --tt-sat, never --tt-sat-c', () => {
+t('Between Two Castles PWA header uses --tt-sat-c while panorama still bleeds with --tt-sat', () => {
   const css = read('v3/betweentwocastles.css');
+  assert.match(css, /body\.theme-betweentwocastles \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css));
+  assert.match(css, /\.btc-panorama \{[\s\S]*?top:\s*0/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

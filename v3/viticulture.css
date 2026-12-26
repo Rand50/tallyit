@@ -60,7 +60,7 @@ body.theme-viticulture .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;

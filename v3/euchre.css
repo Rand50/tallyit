@@ -27,7 +27,7 @@ body.theme-euchre .app-header {
   max-width: none;
   width: 100%;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 6px;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 6px;
   background-color: #3a2414;
   background-image:
     linear-gradient(180deg, rgba(28, 14, 6, 0.12), rgba(28, 14, 6, 0.22)),

@@ -865,9 +865,13 @@ body.v20-tab-play #game-grid .game-card[data-game="flip7"] .overlay {
   line-height: 19px;
   letter-spacing: -0.1px;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
   overflow: hidden;
-  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: unset;
+  min-height: 38px;
 }
 
 body.v102-play .game-card .v21-tile-cue,

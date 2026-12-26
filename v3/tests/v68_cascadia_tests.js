@@ -244,7 +244,7 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   const markup = read('v3/cascadia_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Cascadia header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-cascadia \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /cascadia-panorama\.jpg/);
   assert.match(css, /\.ca-panorama \{[\s\S]*?top:\s*0;/);
   assert.ok(!/\.ca-panorama \{[\s\S]*?top:\s*var\(--tt-sat/.test(css), 'Cascadia panorama must bleed to y=0, not start below the safe area');
@@ -257,10 +257,10 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="ca-shell"|__CA_MARKUP__/);
   assert.match(read('sw.js'), /cascadia\.svg|cascadia-box-art/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

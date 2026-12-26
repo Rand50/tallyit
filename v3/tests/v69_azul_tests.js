@@ -247,7 +247,7 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Azul', () => {
   const markup = read('v3/azul_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Azul header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-azul \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /azul-panorama\.jpg/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /AzulEngineSync/);
@@ -258,10 +258,10 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Azul', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="az-shell"|__AZ_MARKUP__/);
   assert.match(read('sw.js'), /azul\.svg|azul-box-art/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

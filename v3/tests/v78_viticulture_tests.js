@@ -168,7 +168,7 @@ t('markup, safe-area, original header art, and cache stay scoped to Viticulture'
   const markup = read('v3/viticulture_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Viticulture header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-viticulture \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /viticulture-header-a/);
   assert.ok(!/viticulture-box-art|box-art/.test(css), 'scoring CSS must not use box art');
   assert.match(css, /pointer-events:\s*none/);
@@ -183,8 +183,8 @@ t('markup, safe-area, original header art, and cache stay scoped to Viticulture'
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="vt-shell"|__VT_MARKUP__/);
   assert.match(read('sw.js'), /viticulture-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

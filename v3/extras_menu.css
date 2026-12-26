@@ -169,7 +169,7 @@ body.tt-extras-header-overlay .app-header {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding: calc(6px + var(--tt-sat, 0px)) 12px 0;
+  padding: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
   background: transparent;
   border: 0;
   box-shadow: none;
@@ -209,6 +209,10 @@ body.tt-extras-header-overlay .app-header .tt-extras-btn[aria-expanded="true"] {
 
 /* Keep scoring titles and first controls below the restored header cluster. */
 body.tt-extras-header-overlay #view-active.view.active {
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
+}
+/* Catan's board already clears the blur band with --tt-sat-c; keep its scoring offset. */
+body.theme-catan.tt-extras-header-overlay #view-active.view.active {
   padding-top: calc(52px + var(--tt-sat, 0px)) !important;
 }
 

@@ -1,0 +1,172 @@
+/* TallyIt v113 QA polish: 44px header taps with a tighter 36px visible face.
+   Scoring overlay clearance lives in extras_menu.css. No blur, no emoji. */
+
+.app-header {
+  --tt-hdr-face: #14161b;
+  --tt-hdr-line: rgba(255, 255, 255, 0.16);
+}
+
+body.tt-extras-header-overlay .app-header {
+  --tt-hdr-face: #faf8f3;
+  --tt-hdr-line: rgba(28, 25, 21, 0.22);
+}
+
+body.theme-yahtzee .app-header { --tt-hdr-face: #fff8ea; --tt-hdr-line: rgba(42, 26, 18, 0.18); }
+body.theme-azul .app-header { --tt-hdr-face: #fff8ea; --tt-hdr-line: rgba(74, 35, 18, 0.22); }
+body.theme-cascadia .app-header { --tt-hdr-face: rgba(255, 250, 240, 0.78); --tt-hdr-line: rgba(34, 51, 59, 0.22); }
+body.theme-liars-dice .app-header { --tt-hdr-face: #f7efe1; --tt-hdr-line: rgba(23, 42, 64, 0.22); }
+body.theme-betweentwocastles .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(44, 36, 24, 0.18); }
+body.theme-betweentwocities .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(44, 36, 24, 0.2); }
+body.theme-wyrmspan .app-header { --tt-hdr-face: #FBF6EC; --tt-hdr-line: rgba(42, 33, 24, 0.18); }
+body.theme-viticulture .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(90, 48, 28, 0.22); }
+body.theme-libertalia .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(58, 42, 22, 0.22); }
+body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-line: rgba(247, 241, 228, 0.55); }
+
+/* Scoring headers clear the iOS blur band; panorama art still bleeds to y=0. */
+body.tt-extras-scoring .app-header {
+  padding-top: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-dice,
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn,
+.app-header .v20-inbox-btn {
+  position: relative !important;
+  isolation: isolate;
+  box-sizing: border-box !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  height: 44px !important;
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn,
+.app-header .v20-inbox-btn {
+  width: 44px !important;
+}
+
+.app-header #btn-dice {
+  min-width: 44px !important;
+}
+
+.app-header .tt-extras-btn::before,
+.app-header #btn-dice::before,
+.app-header #btn-activity::before,
+.app-header #btn-header-menu::before,
+.app-header #btn-fullscreen-toggle::before,
+.app-header .v20-hmenu-btn::before,
+.app-header .v20-fs-btn::before,
+.app-header .v20-inbox-btn::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
+  background: var(--tt-hdr-face, #14161b);
+  border: 1px solid var(--tt-hdr-line, rgba(255, 255, 255, 0.16));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.app-header .tt-extras-btn::before,
+.app-header #btn-dice::before {
+  width: calc(100% - 8px);
+  min-width: 36px;
+  border-radius: 10px;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-activity,
+.app-header #btn-header-menu,
+.app-header #btn-fullscreen-toggle,
+.app-header .v20-hmenu-btn,
+.app-header .v20-fs-btn {
+  font-size: inherit;
+}
+
+.app-header .tt-extras-btn,
+.app-header #btn-dice { font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.app-header #btn-dice svg { width: 16px; height: 16px; }
+
+/* Cream Dice pills: #btn-dice ID color otherwise stays near-white on the light face. */
+body.theme-yahtzee .app-header #btn-dice,
+body.theme-liars-dice .app-header #btn-dice,
+body.tt-extras-header-overlay .app-header #btn-dice,
+body.theme-yahtzee .app-header #btn-dice svg,
+body.theme-liars-dice .app-header #btn-dice svg,
+body.tt-extras-header-overlay .app-header #btn-dice svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+.app-header #btn-activity svg,
+.app-header #btn-header-menu svg,
+.app-header .v20-hmenu-btn svg { width: 20px; height: 20px; }
+.app-header #btn-fullscreen-toggle svg,
+.app-header .v20-fs-btn svg { width: 16px; height: 16px; }
+
+.app-header .tt-extras-btn.is-open::before,
+.app-header .tt-extras-btn[aria-expanded="true"]::before {
+  background: #1e3a8a;
+  border-color: #1e3a8a;
+}
+
+body.v102-play .app-header,
+body.v20-tab-play .app-header,
+body.v106-editorial-tab .app-header,
+body.v109-admin-editorial .app-header {
+  --tt-hdr-face: transparent;
+  --tt-hdr-line: transparent;
+}
+
+/* Keep panorama art at y=0, but drop hero titles/controls with the lowered header buttons. */
+body.theme-yahtzee .yz-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-azul .az-hero {
+  min-height: calc(47.1875vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 12px);
+  padding-top: calc(16px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-liars-dice .liars-dice-hero {
+  min-height: calc(32vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 20px);
+  padding-top: calc(4px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-wyrmspan .wy-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-betweentwocities .b2c-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(10px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-cascadia .ca-hero {
+  min-height: calc(196px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+
+body.v102-play .app-header .v20-hmenu-btn::before,
+body.v102-play .app-header #btn-activity::before,
+body.v20-tab-play .app-header .v20-hmenu-btn::before,
+body.v20-tab-play .app-header #btn-activity::before,
+body.v106-editorial-tab .app-header .v20-hmenu-btn::before,
+body.v106-editorial-tab .app-header #btn-activity::before,
+body.v109-admin-editorial .app-header .v20-hmenu-btn::before,
+body.v109-admin-editorial .app-header #btn-activity::before {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}

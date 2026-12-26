@@ -17,7 +17,7 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e.message); }
 }
 
-const BUILD = 'v111-dice-roller-restored-2026-12-26';
+const BUILD = 'v113-qa-polish-sweep-2026-12-26';
 
 t('BUILD, CACHE_NAME, and the built page stamp are ' + BUILD, () => {
   assert.match(read('v3/build.py'), new RegExp("^BUILD = '" + BUILD + "'", 'm'));

@@ -260,7 +260,7 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   const markup = read('v3/betweentwocities_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Between Two Cities header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-betweentwocities \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /b2c-header-a/);
   assert.match(ui, /BetweenTwoCitiesEngineSync/);
   assert.match(markup, /id="b2c-shell"/);
@@ -273,10 +273,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="b2c-shell"|__B2C_MARKUP__/);
   assert.match(read('sw.js'), /betweentwocities|b2c-header/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
