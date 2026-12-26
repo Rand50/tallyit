@@ -130,6 +130,13 @@ const MOCK_ADMIN = `
       }
       if (fn === 'admin_list_community_variations') return Promise.resolve({ data: { ok: true, rows: full.community_variations, total: 2, limit: 50, offset: 0, has_more: false }, error: null });
       if (fn === 'admin_list_feedback' || fn === 'admin_update_feedback') return rpc0.apply(this, arguments);
+      if (fn === 'admin_list_game_requests') {
+        const rows = [
+          { id: 'rq1', created_at: iso(1), game_name: 'Sky Team', status: 'new', requester_name: 'Kit', requester_email: 'kit@example.com', website_url: 'https://www.scorpionmasque.com/en/skyteam' },
+          { id: 'rq2', created_at: iso(2), game_name: 'The Crew', status: 'new', requester_name: 'Audrey', requester_email: 'audrey@example.com', website_url: 'https://boardgamegeek.com/boardgame/284083/the-crew-the-quest-for-planet-nine' }
+        ];
+        return Promise.resolve({ data: { ok: true, rows, total: rows.length, limit: 50, offset: 0, has_more: false }, error: null });
+      }
       if (/^admin_list_/.test(fn) || fn === 'admin_drilldown') {
         const rows = [
           { id: 'u1', display_name: 'Rand', email: 'randw50@gmail.com', signed_up_at: iso(40), last_active_at: iso(0), plays_count: 22, friends_count: 6 },
@@ -480,6 +487,8 @@ async function runViewport(engine, vp) {
     await openDrill('kpi-requests-total');
     const reqSelects = await visibleSelects('#v25-admin-drill');
     check(tag + ' Game Requests selects keep a single chevron', reqSelects.length >= 1 && reqSelects.every((s) => s.repeat === 'no-repeat'), reqSelects);
+    const drillLinks = await P.evaluate(() => [...document.querySelectorAll('.v25-admin-panel a[href^="http"]')].map((a) => ({ href: a.getAttribute('href'), color: getComputedStyle(a).color })));
+    check(tag + ' Game Requests drill-down external links use editorial ink', drillLinks.length >= 1 && drillLinks.every((l) => l.color === 'rgb(26, 24, 22)'), drillLinks);
     await P.evaluate(() => { const c = document.getElementById('v25-admin-close'); if (c) c.click(); });
     await L.sleep(250);
 
