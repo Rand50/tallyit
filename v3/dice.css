@@ -49,6 +49,16 @@ body.tt-extras-header-overlay #btn-dice svg {
   color: #1A1816;
   stroke: #1A1816;
 }
+body.theme-yahtzee #btn-dice,
+body.theme-liars-dice #btn-dice,
+body.tt-extras-header-overlay #btn-dice {
+  color: #1A1816;
+}
+body.theme-yahtzee #btn-dice svg,
+body.theme-liars-dice #btn-dice svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
 
 /* ---------- Reusable Trigger Button (#dice-open-btn) ---------- */
 .dice-open-btn {

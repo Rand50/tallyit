@@ -70,6 +70,17 @@ t('non-overlay panorama scoring headers use --tt-sat-c while artwork still bleed
   assert.match(catan, /body\.theme-catan #catan-board \{[^}]*padding: calc\(12px \+ var\(--tt-sat-c\)\)/);
 });
 
+t('cream Dice pills use dark ink for the icon and Dice label', () => {
+  const polish = read('v3/v113_qa_polish.css');
+  const dice = read('v3/dice.css');
+  assert.match(polish, /#btn-dice[\s\S]*color:\s*#1A1816/);
+  for (const sel of ['body.theme-yahtzee .app-header #btn-dice', 'body.theme-liars-dice .app-header #btn-dice', 'body.tt-extras-header-overlay .app-header #btn-dice']) {
+    assert.ok(polish.includes(sel), sel);
+  }
+  assert.match(polish, /#btn-dice svg[\s\S]*#1A1816|#1A1816[\s\S]*#btn-dice svg/);
+  assert.match(dice, /#btn-dice/);
+});
+
 t('header pills keep a 44px tap target and draw a tighter 36px visual face', () => {
   const css = read('v3/extras_menu.css') + '\n' + read('v3/v28_sweep.css') + '\n' + (fs.existsSync(path.join(ROOT, 'v3/v113_qa_polish.css')) ? read('v3/v113_qa_polish.css') : '');
   assert.match(css, /#btn-fullscreen-toggle, #btn-header-menu, #btn-activity[\s\S]{0,80}width:\s*44px/);

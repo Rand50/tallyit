@@ -2888,6 +2888,16 @@ body.tt-extras-header-overlay #btn-dice svg {
   color: #1A1816;
   stroke: #1A1816;
 }
+body.theme-yahtzee #btn-dice,
+body.theme-liars-dice #btn-dice,
+body.tt-extras-header-overlay #btn-dice {
+  color: #1A1816;
+}
+body.theme-yahtzee #btn-dice svg,
+body.theme-liars-dice #btn-dice svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
 
 
 .dice-open-btn {
@@ -30642,6 +30652,17 @@ body.tt-extras-scoring .app-header {
 .app-header .tt-extras-btn,
 .app-header #btn-dice { font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
 .app-header #btn-dice svg { width: 16px; height: 16px; }
+
+/* Cream Dice pills: #btn-dice ID color otherwise stays near-white on the light face. */
+body.theme-yahtzee .app-header #btn-dice,
+body.theme-liars-dice .app-header #btn-dice,
+body.tt-extras-header-overlay .app-header #btn-dice,
+body.theme-yahtzee .app-header #btn-dice svg,
+body.theme-liars-dice .app-header #btn-dice svg,
+body.tt-extras-header-overlay .app-header #btn-dice svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
 .app-header #btn-activity svg,
 .app-header #btn-header-menu svg,
 .app-header .v20-hmenu-btn svg { width: 20px; height: 20px; }
