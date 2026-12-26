@@ -53,7 +53,9 @@ t('Between Two Castles typing keeps the score input and updates totals in place'
   assert.match(ui, /function typingDirect\(/);
   assert.match(ui, /function focusedScoreInput\(/);
   assert.match(ui, /function paintRowValues\(/);
-  assert.match(ui, /if \(typingDirect\(\) && host\.querySelector\('\.btc-row'\)\)/);
+  assert.match(ui, /function sameActiveRows\(/);
+  assert.match(ui, /if \(sameActiveRows\(host, s, A\)\)/);
+  assert.match(ui, /paintRowValues\(s, A\)/);
   assert.match(ui, /addEventListener\('input'/);
   assert.match(ui, /paintLiveEntry\(s, A\)/);
   assert.match(ui, /if \(!input \|\| input === focused\) return;/);

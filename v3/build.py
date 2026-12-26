@@ -1764,6 +1764,20 @@ assert html.count('id="v109-admin-stats-editorial"') == 1 and html.count('id="v1
 assert 'env(safe-area-inset-top' in html[html.index('id="v109-admin-stats-editorial-css"'):html.index('id="v109-admin-stats-editorial-css"')+8000]
 (D/'game_tracker.html').write_text(html)
 print('v109 admin stats editorial ok', len(html))
+# ---- v110 light Setup icon contrast ----
+_v110_css = (V/'v110_light_icon_contrast.css').read_text()
+_v110_js = (V/'v110_light_icon_contrast.js').read_text(); assert 'global.TallyItV110Contrast' in _v110_js
+for _n, _t in [('css', _v110_css), ('js', _v110_js)]:
+    assert not _emoji.search(_t), 'emoji in v110 light icon contrast ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v110_css, flags=re.S)): raise SystemExit('v110_light_icon_contrast.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v110-light-icon-contrast-css"' not in html:
+    html = html.replace('</head>', '<style id="v110-light-icon-contrast-css">\n' + _v110_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v110-light-icon-contrast">\n' + _v110_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v110-light-icon-contrast"') == 1 and html.count('id="v110-light-icon-contrast-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v110 light icon contrast ok', len(html))
 # ---- v113 QA polish: tighter header pills, last so scoring chrome wins ----
 _v113_css = (V/'v113_qa_polish.css').read_text()
 assert not _emoji.search(_v113_css), 'emoji in v113 qa polish css'
@@ -1774,6 +1788,7 @@ if 'id="v113-qa-polish-css"' not in html:
 assert html.count('id="v113-qa-polish-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v113 qa polish ok', len(html))
+
 
 
 

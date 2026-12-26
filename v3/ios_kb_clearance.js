@@ -3,7 +3,9 @@
    sheet is lifted into the visible visualViewport so the iOS keyboard cannot
    cover the field or its Save/Submit/Join/Cancel actions. Closed-keyboard
    layout is unchanged. Lift uses data attributes so modal class observers
-   never blur a focused field. */
+   never blur a focused field. Reveal runs on focus and keyboard-open only;
+   user scrolling is never yanked back, and closing the keyboard never
+   restores a stale scroll snapshot. */
 (function (global) {
   'use strict';
 
@@ -27,19 +29,15 @@
   var lifted = [];
   var bars = [];
   var padded = [];
-  var snap = null;
-  var watch = null;
   var sessionOn = false;
-
-  function startWatch() {
-    if (watch) return;
-    watch = setInterval(apply, 120);
-  }
-  function stopWatch() {
-    if (!watch) return;
-    clearInterval(watch);
-    watch = null;
-  }
+  var pending = [];
+  var userMoved = false;
+  var programmaticScroll = false;
+  var lastVvHeight = null;
+  var lastPadKey = '';
+  var settleUntil = 0;
+  var pointerDrag = null;
+  var SETTLE_MS = 350;
 
   function isKeyboardField(el) {
     if (!el || !el.tagName) return false;
@@ -66,50 +64,23 @@
     root.style.setProperty('--tt-kb-inset', vp.inset + 'px');
   }
 
-  function addSnapNode(nodes, el) {
-    if (!el) return;
-    for (var i = 0; i < nodes.length; i++) if (nodes[i].el === el) return;
-    nodes.push({ el: el, top: el.scrollTop || 0, left: el.scrollLeft || 0 });
+  function clearPending() {
+    pending.forEach(function (id) {
+      try { global.clearTimeout(id); } catch (_) {}
+    });
+    pending = [];
   }
 
-  function snapshotScroll(field) {
-    if (snap) return;
-    var doc = global.document;
-    var nodes = [];
-    addSnapNode(nodes, doc.scrollingElement);
-    addSnapNode(nodes, doc.documentElement);
-    addSnapNode(nodes, doc.body);
-    ['view-active', 'view-social', 'view-history', 'view-new', 'setup-screen', 'login-view'].forEach(function (id) {
-      addSnapNode(nodes, doc.getElementById(id));
-    });
-    var n = field;
-    while (n && n !== doc.body) {
-      var cs = global.getComputedStyle(n);
-      if (/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflow)) addSnapNode(nodes, n);
-      n = n.parentElement;
-    }
-    snap = { win: global.scrollY || 0, nodes: nodes };
-  }
-
-  function restoreScroll() {
-    if (!snap) return;
-    try { global.scrollTo(0, snap.win || 0); } catch (_) {}
-    snap.nodes.forEach(function (item) {
-      if (!item.el) return;
-      try {
-        item.el.scrollTop = item.top || 0;
-        item.el.scrollLeft = item.left || 0;
-      } catch (_) {}
-    });
-    snap = null;
+  function later(fn, ms) {
+    pending.push(global.setTimeout(fn, ms));
   }
 
   function clearPad() {
     padded.forEach(function (item) {
       if (!item || !item.el) return;
       item.el.removeAttribute('data-tt-kb-pad');
-      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
-      else item.el.style.paddingBottom = item.prev;
+      item.el.style.removeProperty('padding-bottom');
+      if (item.prev != null) item.el.style.paddingBottom = item.prev;
     });
     padded = [];
   }
@@ -124,6 +95,7 @@
     lifted = [];
     bars = [];
     clearPad();
+    lastPadKey = '';
   }
 
   function isFixed(el) {
@@ -247,23 +219,31 @@
   function scrollBy(scroller, dy) {
     if (!dy) return;
     var doc = global.document;
+    programmaticScroll = true;
     var rootScroll = !scroller || scroller === doc.documentElement || scroller === doc.body || scroller === doc.scrollingElement;
     if (rootScroll) {
       var next = Math.max(0, (global.scrollY || doc.documentElement.scrollTop || 0) + dy);
       try { global.scrollTo(0, next); } catch (_) {}
       if (doc.documentElement) doc.documentElement.scrollTop = next;
       if (doc.body) doc.body.scrollTop = next;
-      return;
+    } else {
+      scroller.scrollTop = (scroller.scrollTop || 0) + dy;
     }
-    scroller.scrollTop = (scroller.scrollTop || 0) + dy;
+    programmaticScroll = false;
   }
 
   function padScroller(el, inset) {
     if (!el) return;
-    for (var i = 0; i < padded.length; i++) if (padded[i].el === el) return;
+    var next = Math.max(inset, 0) + 24 + 'px';
+    for (var i = 0; i < padded.length; i++) {
+      if (padded[i].el === el) {
+        el.style.setProperty('padding-bottom', next, 'important');
+        return;
+      }
+    }
     padded.push({ el: el, prev: el.style.paddingBottom || null });
     el.setAttribute('data-tt-kb-pad', '1');
-    el.style.paddingBottom = Math.max(inset, 0) + 24 + 'px';
+    el.style.setProperty('padding-bottom', next, 'important');
   }
 
   function revealOverlay(field, overlay) {
@@ -293,8 +273,14 @@
     }
   }
 
+  function beginSettle() {
+    settleUntil = Date.now() + SETTLE_MS;
+    userMoved = false;
+  }
+
   function reveal(field, overlay) {
-    if (!field) return;
+    if (!field || userMoved) return;
+    beginSettle();
     if (overlay) {
       revealOverlay(field, overlay);
       return;
@@ -331,14 +317,23 @@
 
   function endSession() {
     var doc = global.document;
+    clearPending();
     if (doc && doc.documentElement) doc.documentElement.classList.remove('tt-vv-kb');
     clearLift();
-    restoreScroll();
-    stopWatch();
     sessionOn = false;
+    userMoved = false;
   }
 
-  function apply() {
+  function padKey(field, hit, vp, scroller) {
+    var overlayId = hit.overlay ? (hit.overlay.id || 'overlay') : '';
+    var barId = hit.bar ? (hit.bar.id || 'bar') : '';
+    var scrollId = scroller ? (scroller.id || scroller.className || 'scroller') : '';
+    return [overlayId, barId, scrollId, vp.inset].join('|');
+  }
+
+  function apply(opts) {
+    opts = opts || {};
+    hookShowView();
     var doc = global.document;
     if (!doc || !doc.documentElement) return viewport();
     var vp = viewport();
@@ -347,53 +342,101 @@
     var kbVisible = vp.inset >= 40 || vp.height < (global.innerHeight || 0) - 40;
     if (!field || !kbVisible) {
       if (sessionOn || !field) endSession();
+      lastVvHeight = vp.height;
       return vp;
     }
     doc.documentElement.classList.add('tt-vv-kb');
-    startWatch();
-    if (!sessionOn) {
-      snapshotScroll(field);
-      sessionOn = true;
-    }
-    clearLift();
+    if (!sessionOn) sessionOn = true;
     var hit = findTargets(field);
-    if (hit.overlay) {
-      hit.overlay.setAttribute('data-tt-kb-lift', '1');
-      if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
-      lifted.push(hit.overlay);
-    } else {
-      if (hit.bar) {
-        hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
-        bars.push(hit.bar);
+    var scroller = hit.overlay ? null : scrollParent(field);
+    var key = padKey(field, hit, vp, scroller);
+    if (key !== lastPadKey) {
+      clearLift();
+      if (hit.overlay) {
+        hit.overlay.setAttribute('data-tt-kb-lift', '1');
+        if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
+        lifted.push(hit.overlay);
+      } else {
+        if (hit.bar) {
+          hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
+          bars.push(hit.bar);
+        }
+        padScroller(scroller, vp.inset);
       }
-      padScroller(scrollParent(field), vp.inset);
-      padScroller(doc.getElementById('view-active'), vp.inset);
-      padScroller(doc.scrollingElement, vp.inset);
+      lastPadKey = key;
     }
-    reveal(field, hit.overlay);
+    var allowReveal = opts.reveal !== false && !userMoved;
+    if (allowReveal) reveal(field, hit.overlay);
+    lastVvHeight = vp.height;
     return vp;
+  }
+
+  function onViewportResize() {
+    var vp = viewport();
+    var shrunk = lastVvHeight != null && vp.height < lastVvHeight - 8;
+    apply({ reveal: !!(shrunk && !userMoved) });
+  }
+
+  function markUserMoved() {
+    if (programmaticScroll) return;
+    if (Date.now() < settleUntil) return;
+    userMoved = true;
+  }
+
+  function onPointerDown(e) {
+    pointerDrag = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+  }
+  function onPointerMove(e) {
+    if (!pointerDrag) return;
+    var dx = Math.abs(((e && e.clientX) || 0) - pointerDrag.x);
+    var dy = Math.abs(((e && e.clientY) || 0) - pointerDrag.y);
+    if (dx > 8 || dy > 8) markUserMoved();
+  }
+  function onPointerUp() {
+    pointerDrag = null;
+  }
+
+  function hookShowView() {
+    var current = global.showView;
+    if (typeof current !== 'function' || current.__ttKbClear) return;
+    function wrappedShowView() {
+      endSession();
+      return current.apply(this, arguments);
+    }
+    wrappedShowView.__ttKbClear = true;
+    global.showView = wrappedShowView;
   }
 
   function bind() {
     var doc = global.document;
     if (!doc || doc.__ttKbClearBound) return;
     doc.__ttKbClearBound = true;
-    var later = function () {
-      apply();
-      if (global.requestAnimationFrame) global.requestAnimationFrame(apply);
-      setTimeout(apply, 80);
-      setTimeout(apply, 280);
+    lastVvHeight = viewport().height;
+    var laterApply = function () {
+      beginSettle();
+      apply({ reveal: true });
+      if (global.requestAnimationFrame) {
+        global.requestAnimationFrame(function () { apply({ reveal: !userMoved }); });
+      }
+      later(function () { apply({ reveal: !userMoved }); }, 80);
+      later(function () { apply({ reveal: !userMoved }); }, 280);
     };
     doc.addEventListener('focusin', function (e) {
-      if (isKeyboardField(e && e.target)) later();
+      if (isKeyboardField(e && e.target)) laterApply();
     });
-    doc.addEventListener('focusout', function () { setTimeout(apply, 60); });
+    doc.addEventListener('focusout', function () { later(function () { apply({ reveal: false }); }, 60); });
+    doc.addEventListener('touchmove', markUserMoved, { passive: true });
+    doc.addEventListener('wheel', markUserMoved, { passive: true });
+    doc.addEventListener('pointerdown', onPointerDown, { passive: true });
+    doc.addEventListener('pointermove', onPointerMove, { passive: true });
+    doc.addEventListener('pointerup', onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', onPointerUp, { passive: true });
     if (global.visualViewport) {
-      global.visualViewport.addEventListener('resize', apply);
-      global.visualViewport.addEventListener('scroll', apply);
+      global.visualViewport.addEventListener('resize', onViewportResize);
     }
-    global.addEventListener('resize', apply);
-    apply();
+    global.addEventListener('resize', function () { apply({ reveal: false }); });
+    hookShowView();
+    apply({ reveal: false });
   }
 
   if (global.document) {
@@ -404,6 +447,7 @@
   global.TallyItKbClearance = {
     apply: apply,
     viewport: viewport,
-    isKeyboardField: isKeyboardField
+    isKeyboardField: isKeyboardField,
+    endSession: endSession
   };
 })(typeof window !== 'undefined' ? window : globalThis);

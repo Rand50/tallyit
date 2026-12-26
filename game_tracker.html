@@ -2845,6 +2845,51 @@ body.theme-carcassonne #app-shell > .bottom-nav { padding-left: 4px; padding-rig
 
 
 
+#btn-dice {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 22, 27, 0.88);
+  color: #f4f1ea;
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+#btn-dice:not([hidden]) { display: inline-flex; }
+#btn-dice[hidden] { display: none !important; }
+#btn-dice svg { width: 16px; height: 16px; flex: 0 0 auto; color: #d4a853; }
+#btn-dice .dice-open-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.64rem;
+}
+body.theme-catan #btn-dice {
+  background: linear-gradient(180deg, #5d3b1e 0%, #3b2310 100%);
+  border-color: #1b0e05;
+  color: #f7e8c4;
+}
+body.theme-catan #btn-dice svg { color: #f0c66c; }
+body.tt-extras-header-overlay.theme-catan #btn-dice svg,
+body.tt-extras-header-overlay #btn-dice svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+
+
 .dice-open-btn {
   display: inline-flex;
   align-items: center;
@@ -2948,11 +2993,11 @@ body.theme-catan .dice-open-badge {
   --dm-border: rgba(255, 255, 255, 0.09);
   --dm-border-strong: rgba(255, 255, 255, 0.16);
   --dm-text: #f4f4f6;
-  --dm-muted: #8b909c;
+  --dm-muted: #b7bcc6;
   --dm-accent: #f4f1ea;
   --dm-accent-ink: #0c0d10;
   --dm-brass: #d4a853;
-  --dm-crimson: #e05252;
+  --dm-crimson: #f28b8b;
   --dm-hot: #e0b45c;
   --die-sz: 62px;
   --die-half: 31px;
@@ -2988,11 +3033,11 @@ body.theme-catan .dice-sheet {
   --dm-border: rgba(235, 198, 125, 0.18);
   --dm-border-strong: rgba(235, 198, 125, 0.32);
   --dm-text: #f7ebd0;
-  --dm-muted: #c2aa84;
+  --dm-muted: #d8c4a0;
   --dm-accent: #e5b85c;
   --dm-accent-ink: #1e1207;
   --dm-brass: #e5b85c;
-  --dm-crimson: #d95b43;
+  --dm-crimson: #f08a74;
   --dm-hot: #f0c66c;
 }
 
@@ -3079,6 +3124,9 @@ body.theme-catan .dice-title {
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .dice-stage {
@@ -3090,6 +3138,9 @@ body.theme-catan .dice-title {
   padding: 0.55rem 0 0.35rem;
   cursor: pointer;
   touch-action: manipulation;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-wrap {
@@ -3097,6 +3148,9 @@ body.theme-catan .dice-title {
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-scene {
@@ -3104,6 +3158,9 @@ body.theme-catan .dice-title {
   height: var(--die-sz);
   perspective: 520px;
   -webkit-perspective: 520px;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-cube {
@@ -3113,16 +3170,15 @@ body.theme-catan .dice-title {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 420ms cubic-bezier(0.2, 0.88, 0.32, 1.08);
-  will-change: transform;
 }
 
 
-.die-cube[data-face="1"] { transform: rotateX(-14deg) rotateY(16deg); }
-.die-cube[data-face="2"] { transform: rotateX(-14deg) rotateY(-74deg); }
-.die-cube[data-face="3"] { transform: rotateX(76deg)  rotateY(14deg); }
-.die-cube[data-face="4"] { transform: rotateX(-104deg) rotateY(14deg); }
-.die-cube[data-face="5"] { transform: rotateX(-14deg) rotateY(106deg); }
-.die-cube[data-face="6"] { transform: rotateX(-14deg) rotateY(196deg); }
+.die-cube[data-face="1"] { transform: rotateX(-14deg) rotateY(16deg); -webkit-transform: rotateX(-14deg) rotateY(16deg); }
+.die-cube[data-face="2"] { transform: rotateX(-14deg) rotateY(-74deg); -webkit-transform: rotateX(-14deg) rotateY(-74deg); }
+.die-cube[data-face="3"] { transform: rotateX(76deg)  rotateY(14deg); -webkit-transform: rotateX(76deg)  rotateY(14deg); }
+.die-cube[data-face="4"] { transform: rotateX(-104deg) rotateY(14deg); -webkit-transform: rotateX(-104deg) rotateY(14deg); }
+.die-cube[data-face="5"] { transform: rotateX(-14deg) rotateY(106deg); -webkit-transform: rotateX(-14deg) rotateY(106deg); }
+.die-cube[data-face="6"] { transform: rotateX(-14deg) rotateY(196deg); -webkit-transform: rotateX(-14deg) rotateY(196deg); }
 
 
 .die-cube.is-rolling {
@@ -3181,12 +3237,42 @@ body.theme-catan .dice-title {
   box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -2px 5px rgba(95, 78, 52, 0.25);
 }
 
-.die-face.f1 { transform: rotateY(0deg)   translateZ(var(--die-half)); }
-.die-face.f2 { transform: rotateY(90deg)  translateZ(var(--die-half)); }
-.die-face.f3 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
-.die-face.f4 { transform: rotateX(90deg)  translateZ(var(--die-half)); }
-.die-face.f5 { transform: rotateY(-90deg) translateZ(var(--die-half)); }
-.die-face.f6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+.die-face.f1 { transform: rotateY(0deg)   translateZ(var(--die-half)); -webkit-transform: rotateY(0deg)   translateZ(var(--die-half)); }
+.die-face.f2 { transform: rotateY(90deg)  translateZ(var(--die-half)); -webkit-transform: rotateY(90deg)  translateZ(var(--die-half)); }
+.die-face.f3 { transform: rotateX(-90deg) translateZ(var(--die-half)); -webkit-transform: rotateX(-90deg) translateZ(var(--die-half)); }
+.die-face.f4 { transform: rotateX(90deg)  translateZ(var(--die-half)); -webkit-transform: rotateX(90deg)  translateZ(var(--die-half)); }
+.die-face.f5 { transform: rotateY(-90deg) translateZ(var(--die-half)); -webkit-transform: rotateY(-90deg) translateZ(var(--die-half)); }
+.die-face.f6 { transform: rotateY(180deg) translateZ(var(--die-half)); -webkit-transform: rotateY(180deg) translateZ(var(--die-half)); }
+
+
+html.dice-3d-flat .die-cube:not(.is-rolling) {
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+html.dice-3d-flat .die-cube:not(.is-rolling) .die-face {
+  transform: none !important;
+  -webkit-transform: none !important;
+  opacity: 0;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="1"] .die-face.f1,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="2"] .die-face.f2,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="3"] .die-face.f3,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="4"] .die-face.f4,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="5"] .die-face.f5,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="6"] .die-face.f6 {
+  opacity: 1;
+}
+html.dice-3d-flat .die-cube.is-rolling {
+  animation: diceTumbleFlat 520ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+@keyframes diceTumbleFlat {
+  0% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(140deg) scale(1.08); }
+  70% { transform: rotate(260deg) scale(0.96); }
+  100% { transform: rotate(360deg) scale(1); }
+}
 
 
 .pip {
@@ -3319,7 +3405,7 @@ body.theme-catan #die-2 .pip {
 .dice-sec-hint {
   font-size: 0.7rem;
   color: var(--dm-muted);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 
@@ -3516,6 +3602,167 @@ body.theme-catan #die-2 .pip {
   border-radius: 2px;
   background: var(--dm-hot);
 }
+
+
+.dice-picker {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36rem;
+}
+.dice-picker:not([hidden]):not(.hidden) { display: grid; }
+.dice-pick-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dice-pick-btn.is-on {
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.14);
+}
+
+.dice-num-stage {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+}
+.dice-num-stage:not([hidden]):not(.hidden) { display: flex; }
+.dice-num-die {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fbf8f0 0%, #e7dec9 100%);
+  border: 1.5px solid #cbbda0;
+  color: #1b1d24;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+.dice-num-die.is-rolling {
+  animation: diceNumSpin 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes diceNumSpin {
+  0% { transform: rotate(-18deg) scale(0.92); }
+  40% { transform: rotate(22deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-doubles-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(212, 168, 83, 0.16);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  color: #f3d285;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-prev-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.dice-prev-step {
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-step:disabled { opacity: 0.4; cursor: not-allowed; }
+.dice-prev-current {
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dice-prev-expand {
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: transparent;
+  color: var(--dm-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.dice-prev-list:not([hidden]):not(.hidden) { display: flex; }
+.dice-prev-item {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dice-prev-item.is-on { border-color: var(--dm-brass); background: rgba(212, 168, 83, 0.12); }
+.dice-prev-item.is-seven { border-color: rgba(224, 82, 82, 0.45); color: #f89b9b; }
+.dice-pill { cursor: pointer; }
+.dice-pill.is-on { box-shadow: inset 0 0 0 1px var(--dm-brass); }
+
+.dice-stage.is-one-die { gap: 0; }
+.dice-stage.is-six-dice,
+.dice-stage.is-five-dice {
+  --die-sz: 36px;
+  --die-half: 18px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.dice-stage.is-six-dice .die-face,
+.dice-stage.is-five-dice .die-face { padding: 5px; border-radius: 7px; }
+.dice-stage.is-six-dice .pip,
+.dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
+.dice-stage.is-six-dice .die-face.f1 .pip,
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
+.dice-stage.is-six-dice .die-shadow { width: 28px; height: 7px; }
+.dice-face-picked { grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); }
 
 
 .dice-recent-strip {
@@ -3864,12 +4111,18 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 .dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
 .dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
 .dice-stage.is-five-dice .die-shadow { width: 30px; height: 7px; }
-.dice-stage.is-five-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); }
-.dice-stage.is-five-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); }
-.dice-stage.is-five-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); }
-.dice-stage.is-five-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); }
-.dice-stage.is-five-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); }
-.dice-stage.is-five-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); }
+.dice-stage.is-five-dice .die-cube[data-face="1"],
+.dice-stage.is-six-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); -webkit-transform: rotateX(-8deg) rotateY(10deg); }
+.dice-stage.is-five-dice .die-cube[data-face="2"],
+.dice-stage.is-six-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); -webkit-transform: rotateX(-8deg) rotateY(-80deg); }
+.dice-stage.is-five-dice .die-cube[data-face="3"],
+.dice-stage.is-six-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); -webkit-transform: rotateX(82deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="4"],
+.dice-stage.is-six-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); -webkit-transform: rotateX(-98deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="5"],
+.dice-stage.is-six-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); -webkit-transform: rotateX(-8deg) rotateY(100deg); }
+.dice-stage.is-five-dice .die-cube[data-face="6"],
+.dice-stage.is-six-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); -webkit-transform: rotateX(-8deg) rotateY(190deg); }
 
 .dice-face-log { display: none; }
 .dice-face-log:not([hidden]):not(.hidden) { display: block; }
@@ -3956,13 +4209,14 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 #dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
 
 @media (max-width: 420px) {
-  .dice-stage.is-five-dice {
-    --die-sz: 34px;
-    --die-half: 17px;
-    gap: 8px;
+  .dice-stage.is-five-dice,
+  .dice-stage.is-six-dice {
+    --die-sz: 32px;
+    --die-half: 16px;
+    gap: 6px;
   }
   .dice-chart.is-wide .dice-col-label { font-size: 0.46rem; }
-  .dice-sheet { gap: 0.42rem; max-height: 92dvh; padding-bottom: 0.7rem; }
+  .dice-sheet { gap: 0.42rem; max-height: none; padding-bottom: 0.7rem; }
   .dice-face-chart { height: 76px; }
   .dice-chart.is-wide { height: 88px; }
   .dice-stage-card { padding: 0.55rem 0.65rem 0.5rem; gap: 0.42rem; }
@@ -9913,11 +10167,10 @@ body.theme-backgammon .bg-prompt {
 }
 body.theme-backgammon .bg-chips {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin: 0 0 8px;
 }
-body.theme-backgammon .bg-chips:has(#bg-roll[hidden]) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 body.theme-backgammon .bg-chip {
   display: inline-flex;
   flex-direction: column;
@@ -26279,6 +26532,9 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     max-height: none !important;
     min-height: 100svh !important;
     height: 100svh !important;
+  }
+  html.tt-gt-on body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]),
+  html body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #btc-shell,
@@ -26290,27 +26546,27 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body,
-  html body.tt-kb-open .az-body,
-  html body.tt-kb-open .b2c-body,
-  html body.tt-kb-open .lb-body {
+  html body.tt-kb-open .btc-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .az-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .b2c-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .lb-body:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
-  html body.tt-kb-open #b2c-shell,
-  html body.tt-kb-open #ws-shell,
-  html body.tt-kb-open #ttr-shell,
-  html body.tt-kb-open #tm-shell,
-  html body.tt-kb-open #ca-shell,
-  html body.tt-kb-open #az-shell,
-  html body.tt-kb-open #yz-shell,
-  html body.tt-kb-open #ld-shell,
-  html body.tt-kb-open #lb-shell,
-  html body.tt-kb-open #wy-shell,
-  html body.tt-kb-open #bg-shell,
-  html body.tt-kb-open #hm-shell,
-  html body.tt-kb-open #eu-shell,
-  html body.tt-kb-open #ht-shell,
-  html body.tt-kb-open #catan-board {
+  html body.tt-kb-open #b2c-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ws-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ttr-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #tm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ca-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #az-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #yz-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ld-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #lb-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #wy-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #bg-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #hm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #eu-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ht-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #catan-board:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
 }
@@ -26505,6 +26761,7 @@ body.tt-extras-header-overlay .app-header .app-header-actions {
 body.tt-extras-header-overlay .app-header .v20-fs-btn,
 body.tt-extras-header-overlay .app-header .v20-hmenu-btn,
 body.tt-extras-header-overlay .app-header #btn-activity,
+body.tt-extras-header-overlay .app-header #btn-dice,
 body.tt-extras-header-overlay .tt-extras-btn {
   background: #faf8f3;
   border: 1px solid rgba(28, 25, 21, 0.22);
@@ -26513,9 +26770,10 @@ body.tt-extras-header-overlay .tt-extras-btn {
 }
 body.tt-extras-header-overlay .app-header .v20-hmenu-btn svg,
 body.tt-extras-header-overlay .app-header #btn-activity svg,
+body.tt-extras-header-overlay .app-header #btn-dice svg,
 body.tt-extras-header-overlay .tt-extras-btn {
-  color: #1c1915;
-  stroke: #1c1915;
+  color: #1A1816;
+  stroke: #1A1816;
 }
 body.tt-extras-header-overlay .app-header .tt-extras-btn.is-open,
 body.tt-extras-header-overlay .app-header .tt-extras-btn[aria-expanded="true"] {
@@ -29112,24 +29370,31 @@ html.tt-vv-kb #login-view {
 
 html.tt-vv-kb #view-social,
 html.tt-vv-kb #view-history,
-html.tt-vv-kb #setup-screen,
-html.tt-vv-kb #view-active.view.active {
+html.tt-vv-kb #setup-screen {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
-html.tt-vv-kb [data-tt-kb-pad="1"] {
+/* Inner-scroll games (Between Two Castles .btc-body and other
+   --tt-gt-view-max shells) pad only that scroller via data-tt-kb-pad.
+   Do not also pad #view-active, or the page grows a second scroll track. */
+
+html.tt-vv-kb [data-tt-kb-pad="1"],
+html.tt-vv-kb body .btc-body[data-tt-kb-pad="1"],
+html.tt-vv-kb body #view-active[data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
 /* Scoring screens: hide floating Extras / bell / overflow pills while typing
    so they cannot cover a focused score field. Closed-keyboard layout is unchanged. */
 html.tt-vv-kb body.tt-extras-scoring .app-header .tt-extras-wrap,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-dice,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-extras,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-activity,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-header-menu,
 html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-btn,
 html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-wrap,
 html body.tt-kb-open.tt-extras-scoring .app-header .tt-extras-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-dice,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-extras,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-activity,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-header-menu,
@@ -30075,6 +30340,201 @@ body.v109-admin-editorial .tt-fbx-select {
   body.v109-admin-editorial .v25-admin-spin {
     animation: none;
   }
+}
+
+</style>
+<style id="v110-light-icon-contrast-css">
+/* TallyIt v110: high-contrast icons on light/editorial Setup chrome.
+   Setup-only. Game Scoring screens keep their approved themes.
+   Safe-area padding and keyboard clearance are left unchanged. */
+
+/* ---- Brand mark on every Setup header: cream tally on ink badge ---- */
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark,
+body.v110-setup .app-header .app-brand-mark {
+  background: #1A1816 !important;
+  border-color: #1A1816 !important;
+  color: #FBF8F3 !important;
+}
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark svg,
+body.v110-setup .app-header .app-brand-mark svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+
+/* Dark-canvas Setup headers keep charcoal buttons, with cream icons instead of muted grey */
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu {
+  color: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg circle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg circle {
+  fill: #FBF8F3 !important;
+}
+
+/* ---- Light-canvas Setup headers: cream utility buttons, ink icons ---- */
+body.v110-light-setup .app-header .v20-fs-btn,
+body.v110-light-setup .app-header .v20-hmenu-btn,
+body.v110-light-setup .app-header #btn-activity,
+body.v110-light-setup .app-header #btn-fullscreen-toggle,
+body.v110-light-setup .app-header #btn-header-menu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity {
+  background: #FBF8F3 !important;
+  border: 1px solid rgba(26, 24, 22, 0.22) !important;
+  color: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-fs-btn svg,
+body.v110-light-setup .app-header .v20-hmenu-btn svg,
+body.v110-light-setup .app-header #btn-activity svg,
+body.v110-light-setup .app-header #btn-fullscreen-toggle svg,
+body.v110-light-setup .app-header #btn-header-menu svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-hmenu-btn svg circle,
+body.v110-light-setup .app-header #btn-header-menu svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg circle {
+  fill: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header #btn-activity .tt-act-dot,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity .tt-act-dot {
+  background: #1A1816;
+  box-shadow: 0 0 0 2px #FBF8F3;
+}
+
+body.v110-light-setup .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .v20-hmenu {
+  background: #F6F2EA;
+  color: #1A1816;
+  border: 1px solid #D9D1C2;
+  box-shadow: 0 8px 24px rgba(40, 30, 15, 0.12);
+}
+
+body.v110-light-setup .v20-hmenu-item,
+body.v110-light-setup .v20-hmenu-name,
+body.v110-light-setup .v20-hmenu-sync,
+body.v110-light-setup .v20-hmenu-email,
+body.v110-light-setup .v20-hmenu-stamp,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-item,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-name {
+  color: #1A1816;
+}
+
+/* ---- Light Setup cards: ink arrows, remove, recent, Change Game ---- */
+#setup-screen[data-tt-setup-tone="light"] .seat-move {
+  color: #1A1816;
+  background: #FBF8F3;
+  border-color: rgba(26, 24, 22, 0.22);
+  font-weight: 800;
+}
+#setup-screen[data-tt-setup-tone="light"] .seat-move:disabled {
+  opacity: 1;
+  color: #5E564B;
+  background: #EBE4D6;
+  border-color: rgba(26, 24, 22, 0.16);
+}
+#setup-screen[data-tt-setup-tone="light"] .chip-remove,
+#app-shell #setup-screen[data-tt-setup-tone="light"] .player-chip .chip-remove {
+  color: #1A1816 !important;
+  opacity: 1 !important;
+}
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn,
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-plus {
+  color: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-forget {
+  color: #1A1816;
+  opacity: 1;
+}
+#setup-screen[data-tt-setup-tone="light"] #btn-add-player {
+  color: #1A1816;
+}
+
+/* Feedback chip on Setup: keep the speech-bubble icon inked against its own surface */
+html.tt-fb-setup .tt-fb-chip {
+  color: var(--fb-ink, #1A1816);
+}
+html.tt-fb-setup .tt-fb-chip svg {
+  color: var(--fb-ink, #1A1816);
+  stroke: currentColor;
 }
 
 </style>
@@ -31967,10 +32427,6 @@ body.v109-admin-editorial .app-header #btn-activity::before {
         <span class="bg-chip-k">Backgammon</span>
         <span class="bg-chip-m">3x</span>
       </button>
-      <button type="button" class="bg-chip" id="bg-roll">
-        <svg class="bg-ico" aria-hidden="true"><use href="#bg-ico-dice"/></svg>
-        <span class="bg-chip-k">Roll Dice</span>
-      </button>
     </div>
 
     <p class="bg-msg" id="bg-msg" role="status" hidden></p>
@@ -32380,19 +32836,6 @@ body.v109-admin-editorial .app-header #btn-activity::before {
     <h1 class="yz-brand">TallyIt</h1>
   </header>
   <div class="yz-standings" id="yz-standings" role="tablist" aria-label="Standings"></div>
-  <div class="yz-roll-row">
-    <button type="button" class="yz-roll" id="yz-roll" aria-label="Open Dice Roller and Roll Tracker">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/>
-        <circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
-        <circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/>
-      </svg>
-      <span>Roll Dice</span>
-    </button>
-  </div>
   <div class="yz-switch">
     <button type="button" class="yz-switch-nav" id="yz-prev" aria-label="Previous player">&#8249;</button>
     <div class="yz-tabs" id="yz-tabs" role="tablist" aria-label="Players"></div>
@@ -33554,6 +33997,22 @@ body.v109-admin-editorial .app-header #btn-activity::before {
       <span>Event Die (C&amp;K)</span>
     </button>
 
+    <!-- Custom die type picker -->
+    <div id="dice-type-picker" class="dice-picker hidden" hidden role="group" aria-label="Custom die type">
+      <button type="button" class="dice-pick-btn" data-die="d6" onclick="window.setCustomDieType && setCustomDieType('d6')">d6</button>
+      <button type="button" class="dice-pick-btn" data-die="2d6" onclick="window.setCustomDieType && setCustomDieType('2d6')">2d6</button>
+      <button type="button" class="dice-pick-btn" data-die="d10" onclick="window.setCustomDieType && setCustomDieType('d10')">d10</button>
+      <button type="button" class="dice-pick-btn" data-die="d20" onclick="window.setCustomDieType && setCustomDieType('d20')">d20</button>
+    </div>
+
+    <!-- Liar's Dice 3–6 d6 selector -->
+    <div id="dice-count-picker" class="dice-picker hidden" hidden role="group" aria-label="Number of dice">
+      <button type="button" class="dice-pick-btn" data-count="3" onclick="window.setLiarsDiceCount && setLiarsDiceCount(3)">3d6</button>
+      <button type="button" class="dice-pick-btn" data-count="4" onclick="window.setLiarsDiceCount && setLiarsDiceCount(4)">4d6</button>
+      <button type="button" class="dice-pick-btn" data-count="5" onclick="window.setLiarsDiceCount && setLiarsDiceCount(5)">5d6</button>
+      <button type="button" class="dice-pick-btn" data-count="6" onclick="window.setLiarsDiceCount && setLiarsDiceCount(6)">6d6</button>
+    </div>
+
     <!-- 3D Dice Stage + Readout + Roll CTA -->
     <div class="dice-stage-card">
       <div id="dice-stage" class="dice-stage" role="button" tabindex="0" aria-label="Tap to roll dice" onclick="window.rollVirtualDice && rollVirtualDice()">
@@ -33629,6 +34088,23 @@ body.v109-admin-editorial .app-header #btn-activity::before {
           </div>
           <div class="die-shadow" aria-hidden="true"></div>
         </div>
+        <div class="die-wrap hidden" id="die-wrap-6" hidden>
+          <div class="die-scene">
+            <div class="die-cube" id="die-6" data-face="6">
+              <div class="die-face f1"><span class="pip mc"></span></div>
+              <div class="die-face f2"><span class="pip tl"></span><span class="pip br"></span></div>
+              <div class="die-face f3"><span class="pip tl"></span><span class="pip mc"></span><span class="pip br"></span></div>
+              <div class="die-face f4"><span class="pip tl"></span><span class="pip tr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f5"><span class="pip tl"></span><span class="pip tr"></span><span class="pip mc"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f6"><span class="pip tl"></span><span class="pip tr"></span><span class="pip ml"></span><span class="pip mr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div id="dice-num-stage" class="dice-num-stage hidden" hidden>
+          <div id="dice-num-die" class="dice-num-die" data-sides="20">—</div>
+        </div>
 
         <!-- Die 3 / Cities & Knights Event Die -->
         <div class="die-wrap hidden" id="die-wrap-3" hidden>
@@ -33652,6 +34128,7 @@ body.v109-admin-editorial .app-header #btn-activity::before {
         <span id="dice-result-split" class="dice-result-split">Tap dice to roll</span>
         <span id="dice-robber-tag" class="dice-robber-tag hidden" hidden>Robber</span>
         <span id="dice-red-callout" class="dice-red-callout hidden" hidden></span>
+        <span id="dice-doubles-tag" class="dice-doubles-tag hidden" hidden>Doubles</span>
         <span id="dice-event-tag" class="dice-event-tag hidden" hidden></span>
       </div>
 
@@ -33776,15 +34253,22 @@ body.v109-admin-editorial .app-header #btn-activity::before {
       </div>
     </div>
 
-    <!-- Recent Rolls Strip -->
-    <div>
+    <!-- Previous Rolls navigator -->
+    <div id="dice-prev-rolls">
       <div class="dice-sec-head">
-        <span class="dice-sec-label">Recent Rolls</span>
-        <span class="dice-sec-hint">Newest first</span>
+        <span class="dice-sec-label">Previous Rolls</span>
+        <span id="dice-prev-count" class="dice-sec-hint">Newest first</span>
+      </div>
+      <div class="dice-prev-nav">
+        <button type="button" id="dice-prev-older" class="dice-prev-step" disabled onclick="window.stepDiceRoll && stepDiceRoll(1)">Older</button>
+        <div id="dice-prev-current" class="dice-prev-current" aria-live="polite">No rolls logged yet</div>
+        <button type="button" id="dice-prev-newer" class="dice-prev-step" disabled onclick="window.stepDiceRoll && stepDiceRoll(-1)">Newer</button>
       </div>
       <div id="dice-recent" class="dice-recent-strip" aria-live="polite">
         <span class="dice-recent-empty">No rolls logged yet</span>
       </div>
+      <button type="button" id="dice-prev-expand" class="dice-prev-expand" onclick="window.toggleDicePrevList && toggleDicePrevList()">Show all rolls</button>
+      <ol id="dice-prev-list" class="dice-prev-list hidden" hidden></ol>
     </div>
 
     <!-- Undo & Reset Controls -->
@@ -43873,7 +44357,6 @@ window.SocialUI = (function () {
     $('bg-cube').disabled = !!(s.over || !s.rules.doublingCube || s.crawford.active || s.cube.offered != null);
     var chips = $('bg-chips');
     chips.hidden = !!(s.over || s.cube.offered != null);
-    $('bg-roll').hidden = !s.rules.diceRoller;
     $('bg-prompt').hidden = !!s.over;
     var over = $('bg-over');
     over.hidden = !s.over;
@@ -43907,8 +44390,6 @@ window.SocialUI = (function () {
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
     });
-    var roll = $('bg-roll');
-    if (roll) roll.addEventListener('click', function () { if (global.openDiceModal) global.openDiceModal(); });
   }
 
   if (doc) {
@@ -49295,10 +49776,6 @@ window.SocialUI = (function () {
         if (logBtn) logBtn.click();
       }
     });
-    var roll = $('yz-roll');
-    if (roll) roll.addEventListener('click', function () {
-      if (global.openDiceModal) global.openDiceModal();
-    });
   }
 
   function render() {
@@ -49309,21 +49786,6 @@ window.SocialUI = (function () {
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
-    var roll = $('yz-roll');
-    var rollRow = doc.querySelector('.yz-roll-row');
-    var grand = doc.querySelector('.yz-grand');
-    var diceOn = !(s.rules && s.rules.diceRoller === false);
-    var desk = global.matchMedia && global.matchMedia('(min-width: 1024px)').matches;
-    if (roll && grand && rollRow) {
-      if (desk) {
-        if (roll.parentElement !== grand) grand.insertBefore(roll, grand.querySelector('strong'));
-        rollRow.hidden = true;
-      } else {
-        if (roll.parentElement !== rollRow) rollRow.appendChild(roll);
-        rollRow.hidden = !diceOn;
-      }
-    }
-    if (roll) roll.hidden = !diceOn;
     renderTabs(s);
     renderRows(s, A, 'upper', 'yz-upper-rows');
     renderRows(s, A, 'lower', 'yz-lower-rows');
@@ -51030,10 +51492,27 @@ window.SocialUI = (function () {
     paintStandings(s, A);
   }
 
+  function renderedRowKeys(host) {
+    var rows = host.querySelectorAll('.btc-row');
+    var keys = [];
+    for (var i = 0; i < rows.length; i++) keys.push((rows[i].dataset && rows[i].dataset.key) || '');
+    return keys;
+  }
+
+  function sameActiveRows(host, s, A) {
+    var have = renderedRowKeys(host);
+    var want = A.activeRows(s);
+    if (!have.length || have.length !== want.length) return false;
+    for (var i = 0; i < want.length; i++) {
+      if (have[i] !== want[i].key) return false;
+    }
+    return true;
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
     bindRows();
-    if (typingDirect() && host.querySelector('.btc-row')) {
+    if (sameActiveRows(host, s, A)) {
       paintRowValues(s, A);
       return;
     }
@@ -54940,9 +55419,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   });
 
   // Built-in per-game dice configs (extensible via registerDiceConfig or GAMES[type].dice)
+  const DICE_GAME_IDS = Object.freeze(['catan', 'backgammon', 'yahtzee', 'liarsdice', 'other']);
   const DICE_CONFIGS = {
-    catan: { count: 2, sides: 6, robberSum: 7 }
+    catan: { count: 2, sides: 6, robberSum: 7, label: '2d6' },
+    backgammon: { count: 2, sides: 6, label: '2d6' },
+    yahtzee: { count: 5, sides: 6, label: '5d6' },
+    liarsdice: { count: 5, sides: 6, label: '5d6' },
+    other: { count: 1, sides: 6, label: 'd6' }
   };
+  const CUSTOM_DICE = Object.freeze({
+    d6: { count: 1, sides: 6, label: 'd6' },
+    '2d6': { count: 2, sides: 6, label: '2d6' },
+    d10: { count: 1, sides: 10, label: 'd10' },
+    d20: { count: 1, sides: 20, label: 'd20' }
+  });
 
   // Official C&K Event Die: 3 barbarian ships + Trade / Politics / Science gates.
   const EVENT_DIE_FACES = Object.freeze(['barbarian', 'barbarian', 'barbarian', 'trade', 'politics', 'science']);
@@ -55005,10 +55495,36 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    * or `null` if that game does not use dice.
    * Lookup order: game.diceConfig -> gamesCatalog[type].dice -> global.GAMES -> built-in DICE_CONFIGS.
    */
+  function isDiceGame(gameType) {
+    return DICE_GAME_IDS.indexOf(String(gameType || '')) >= 0;
+  }
+
+  function customDiceConfig(label) {
+    const key = String(label || '').trim().toLowerCase();
+    const raw = CUSTOM_DICE[key];
+    return raw ? normalizeConfig(raw) : null;
+  }
+
+  function liarsDiceCount(game) {
+    if (!game || typeof game !== 'object') return 5;
+    if (game.diceConfig && Number(game.diceConfig.count) >= 3 && Number(game.diceConfig.count) <= 6) {
+      return Number(game.diceConfig.count);
+    }
+    const start = game.ld && Number(game.ld.startingDice);
+    if (start >= 3 && start <= 6) return start;
+    const m = /(\d+)/.exec(String(game.version || ''));
+    const n = m ? Number(m[1]) : 5;
+    return n >= 3 && n <= 6 ? n : 5;
+  }
+
   function getDiceConfig(gameTypeOrGame, gamesCatalog) {
     if (!gameTypeOrGame) return null;
     if (typeof gameTypeOrGame === 'object') {
       if (gameTypeOrGame.diceConfig) return normalizeConfig(gameTypeOrGame.diceConfig);
+      if (gameTypeOrGame.type === 'liarsdice') {
+        const n = liarsDiceCount(gameTypeOrGame);
+        return normalizeConfig({ count: n, sides: 6, label: n + 'd6' });
+      }
       return getDiceConfig(gameTypeOrGame.type, gamesCatalog);
     }
     const type = String(gameTypeOrGame);
@@ -55234,6 +55750,28 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return prevCount;
   }
 
+  function isDoubles(entry) {
+    return !!(entry && Array.isArray(entry.dice) && entry.dice.length >= 2 && entry.dice.every((n) => n === entry.dice[0]));
+  }
+
+  /**
+   * Newest-first previous rolls with chronological roll numbers, die faces, and totals.
+   */
+  function listPreviousRolls(game) {
+    const rolls = Array.isArray(game && game.diceRolls) ? game.diceRolls : [];
+    const cfg = getDiceConfig(game) || {};
+    const robber = cfg.robberSum;
+    return rolls.map((r, i) => ({
+      n: i + 1,
+      sum: r && r.sum,
+      dice: r && Array.isArray(r.dice) ? r.dice.slice() : null,
+      source: r && r.source,
+      eventDie: r && r.eventDie ? r.eventDie : null,
+      isSeven: robber != null && r && r.sum === robber,
+      isDoubles: isDoubles(r)
+    })).reverse();
+  }
+
   // ---------------- Combinatorial Analytics ----------------
   /**
    * Computes exact number of ways to achieve each sum for `count` dice of `sides`
@@ -55383,11 +55921,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   const api = {
     DEFAULT_DICE_CONFIG,
+    DICE_GAME_IDS,
     EVENT_DIE_FACES,
     EVENT_DIE_IDS,
     EVENT_DIE_LABELS,
+    isDiceGame,
+    customDiceConfig,
+    liarsDiceCount,
     getDiceConfig,
     registerDiceConfig,
+    listPreviousRolls,
+    isDoubles,
     ensureDiceRolls,
     rollDie,
     rollDice,
@@ -58644,6 +59188,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
+    if (g.id === 'other') currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' };
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -60531,48 +61076,120 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   const DLx = () => global.DiceLogic || null;
+  function probeDice3dSupport() {
+    // WebKit can report 3D layout boxes while painting preserve-3d cubes as edge-on slabs.
+    const ua = navigator.userAgent || '';
+    const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const safari = /AppleWebKit/i.test(ua) && !/Chrome\/|Chromium\/|Edg\/|OPR\/|Firefox\//i.test(ua);
+    const flat = !!(ios || safari);
+    document.documentElement.classList.toggle('dice-3d-flat', flat);
+    return !flat;
+  }
+  if (document.body) probeDice3dSupport();
+  else document.addEventListener('DOMContentLoaded', probeDice3dSupport);
   let diceAnimTimer = null;
   let dicePendingEvent = null;
   let dicePendingFaces = [];
+  let diceBrowse = 0;
+  let dicePrevListOpen = false;
   function diceConfigFor(game) { const d = DLx(); return d && game ? d.getDiceConfig(game, GAMES) : null; }
   function diceUsesFaceLog(cfg) { return !!(cfg && cfg.count > 2 && cfg.sides === 6); }
   function diceCubeIds(cfg) {
     if (diceEventOn()) return ['die-1', 'die-2'];
     const n = (cfg && cfg.count) || 2;
+    if (n <= 1) return ['die-1'];
     const ids = ['die-1', 'die-2'];
     if (n >= 3) ids.push('die-n3');
     if (n >= 4) ids.push('die-4');
     if (n >= 5) ids.push('die-5');
-    return ids.slice(0, Math.max(2, n));
+    if (n >= 6) ids.push('die-6');
+    return ids.slice(0, n);
   }
   function diceWrapIds(cfg) {
     return diceCubeIds(cfg).map((id) => id.replace(/^die-/, 'die-wrap-'));
   }
-  function diceEnabled() { return currentView === 'active' && !!currentGame && !!diceConfigFor(currentGame); }
+  function diceHouseOff() {
+    if (!currentGame) return false;
+    if (currentGame.type === 'yahtzee') {
+      const rules = (currentGame.yz && currentGame.yz.rules) || currentGame.houseRules;
+      return !!(rules && rules.diceRoller === false);
+    }
+    if (currentGame.type === 'backgammon') {
+      const rules = (currentGame.bg && currentGame.bg.rules) || currentGame.houseRules;
+      return !!(rules && rules.diceRoller === false);
+    }
+    return false;
+  }
+  function ensureGameDiceConfig() {
+    const d = DLx();
+    if (!currentGame || !d || !d.isDiceGame(currentGame.type) || diceHouseOff()) return;
+    const cfg = diceConfigFor(currentGame);
+    if (!cfg) return;
+    currentGame.diceConfig = { count: cfg.count, sides: cfg.sides, robberSum: cfg.robberSum, label: cfg.label };
+  }
+  function diceEnabled() {
+    const d = DLx();
+    if (currentView !== 'active' || !currentGame || !d || !d.isDiceGame(currentGame.type) || diceHouseOff()) return false;
+    ensureGameDiceConfig();
+    return !!diceConfigFor(currentGame);
+  }
   function diceEventOn() { const d = DLx(); return !!(d && currentGame && isCatan() && d.isEventDieEnabled(currentGame)); }
   function diceEventLabel(id) {
     const d = DLx();
     return (d && d.EVENT_DIE_LABELS && d.EVENT_DIE_LABELS[id]) || (id ? String(id) : '');
   }
+  function ensureHeaderDiceButton() {
+    const actions = document.querySelector('.app-header-actions');
+    if (!actions) return null;
+    let btn = byId('btn-dice');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'btn-dice';
+      btn.className = 'tt-dice-btn';
+      btn.hidden = true;
+      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Dice</span><span id="dice-header-badge" class="dice-open-badge hidden" hidden>0</span>';
+      btn.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); openDiceModal(); });
+    }
+    const extras = byId('tt-extras-wrap');
+    const activity = byId('btn-activity');
+    const menuWrap = actions.querySelector('.v20-hmenu-wrap');
+    const before = extras || activity || menuWrap;
+    if (before) {
+      if (btn.parentElement !== actions || btn.nextElementSibling !== before) actions.insertBefore(btn, before);
+    } else if (btn.parentElement !== actions) {
+      actions.appendChild(btn);
+    }
+    return btn;
+  }
   function syncDiceTrigger() {
-    const btn = byId('dice-open-btn'); if (!btn) return;
+    const oldBtn = byId('dice-open-btn');
+    if (oldBtn) {
+      const mount = byId('dice-mount');
+      if (mount && oldBtn.parentElement !== mount) mount.appendChild(oldBtn);
+      setHidden(oldBtn, true);
+    }
+    ['catan-dice-slot', 'gen-dice-slot'].forEach((id) => { const el = byId(id); if (el) el.classList.remove('has-dice'); });
+    const btn = ensureHeaderDiceButton();
     const on = diceEnabled();
-    const host = on ? byId(isCatan() ? 'catan-dice-slot' : 'gen-dice-slot') : byId('dice-mount');
-    if (host && btn.parentElement !== host) host.appendChild(btn);
-    ['catan-dice-slot', 'gen-dice-slot'].forEach((id) => { const el = byId(id); if (el) el.classList.toggle('has-dice', on && el === host); });
-    setHidden(btn, !on);
+    if (btn) setHidden(btn, !on);
     const n = on && Array.isArray(currentGame.diceRolls) ? currentGame.diceRolls.length : 0;
-    const badge = byId('dice-open-badge');
+    const badge = byId('dice-header-badge') || byId('dice-open-badge');
     if (badge) { badge.textContent = String(n); setHidden(badge, !n); }
-    btn.setAttribute('aria-label', n ? `Open Dice Roller and Roll Tracker (${n} rolls)` : 'Open Dice Roller and Roll Tracker');
+    if (btn) btn.setAttribute('aria-label', n ? `Open Dice and Rolls (${n} rolls)` : 'Open Dice and Rolls');
     if (!on) { const m = byId('dice-modal'); if (m && !m.hidden) closeDiceModal(); }
+  }
+  function syncDiceTitle() {
+    const cfg = diceConfigFor(currentGame);
+    const title = byId('dice-modal-title');
+    if (title) title.textContent = cfg && cfg.label && !isCatan() ? `Dice & Rolls · ${cfg.label}` : 'Dice & Rolls';
   }
   function openDiceModal() {
     if (!diceEnabled()) return;
     const m = byId('dice-modal'); if (!m) return;
-    const cfg = diceConfigFor(currentGame);
-    const title = byId('dice-modal-title'); if (title) title.textContent = cfg && cfg.label && !isCatan() ? `Dice & Rolls · ${cfg.label}` : 'Dice & Rolls';
+    syncDiceTitle();
     dicePendingFaces = [];
+    diceBrowse = 0;
     setHidden(m, false);
     document.body.classList.add('dice-open');
     diceReadoutFromLatest();
@@ -60587,13 +61204,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function diceShowReadout(entry, physical) {
     const cfg = diceConfigFor(currentGame) || {};
     const tot = byId('dice-result-total'), split = byId('dice-result-split'), robber = byId('dice-robber-tag');
-    const eventTag = byId('dice-event-tag'), redCall = byId('dice-red-callout');
+    const eventTag = byId('dice-event-tag'), redCall = byId('dice-red-callout'), doubles = byId('dice-doubles-tag');
     if (!entry) {
       if (tot) tot.textContent = '—';
       if (split) split.textContent = 'Tap dice to roll';
       setHidden(robber, true);
       setHidden(eventTag, true);
       setHidden(redCall, true);
+      setHidden(doubles, true);
       return;
     }
     if (tot) tot.textContent = String(entry.sum);
@@ -60615,10 +61233,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const cityGate = showEvent && entry.eventDie !== 'barbarian' && red != null;
     if (redCall) redCall.textContent = cityGate ? `Red ${red}` : '';
     setHidden(redCall, !cityGate);
+    const d = DLx();
+    const showDoubles = !!(currentGame && currentGame.type === 'backgammon' && d && d.isDoubles(entry));
+    setHidden(doubles, !showDoubles);
   }
   function diceSetFaces(entry) {
     if (!entry) return;
     const cfg = diceConfigFor(currentGame) || {};
+    const numbered = cfg.sides && cfg.sides !== 6;
+    const numDie = byId('dice-num-die');
+    if (numbered && numDie && Array.isArray(entry.dice) && entry.dice[0] != null) {
+      numDie.textContent = String(entry.dice[0]);
+      numDie.setAttribute('data-sides', String(cfg.sides));
+    }
     const ids = diceCubeIds(cfg);
     if (Array.isArray(entry.dice)) {
       entry.dice.forEach((v, i) => {
@@ -60655,16 +61282,36 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function syncDiceCountChrome() {
     const cfg = diceConfigFor(currentGame) || {};
     const eventOn = diceEventOn();
+    const numbered = !eventOn && cfg.sides && cfg.sides !== 6;
     const count = eventOn ? 2 : (cfg.count || 2);
-    const five = !eventOn && count >= 5;
-    setHidden(byId('die-wrap-n3'), eventOn || count < 3);
-    setHidden(byId('die-wrap-4'), eventOn || count < 4);
-    setHidden(byId('die-wrap-5'), eventOn || count < 5);
+    const five = !eventOn && !numbered && count === 5;
+    const six = !eventOn && !numbered && count >= 6;
+    setHidden(byId('die-wrap-1'), numbered);
+    setHidden(byId('die-wrap-2'), numbered || count < 2);
+    setHidden(byId('die-wrap-n3'), numbered || eventOn || count < 3);
+    setHidden(byId('die-wrap-4'), numbered || eventOn || count < 4);
+    setHidden(byId('die-wrap-5'), numbered || eventOn || count < 5);
+    setHidden(byId('die-wrap-6'), numbered || eventOn || count < 6);
+    setHidden(byId('dice-num-stage'), !numbered);
     const stage = byId('dice-stage');
-    if (stage) stage.classList.toggle('is-five-dice', five);
+    if (stage) {
+      stage.classList.toggle('is-five-dice', five);
+      stage.classList.toggle('is-six-dice', six);
+      stage.classList.toggle('is-one-die', !numbered && count === 1);
+    }
+    const typePicker = byId('dice-type-picker');
+    const countPicker = byId('dice-count-picker');
+    const custom = !!(currentGame && currentGame.type === 'other');
+    const liars = !!(currentGame && currentGame.type === 'liarsdice');
+    setHidden(typePicker, !custom);
+    setHidden(countPicker, !liars);
+    if (typePicker) typePicker.querySelectorAll('.dice-pick-btn').forEach((btn) => btn.classList.toggle('is-on', custom && btn.getAttribute('data-die') === (cfg.label || 'd6')));
+    if (countPicker) countPicker.querySelectorAll('.dice-pick-btn').forEach((btn) => btn.classList.toggle('is-on', liars && Number(btn.getAttribute('data-count')) === count));
     const faceLog = diceUsesFaceLog(cfg) && !eventOn;
+    const twoD6 = !eventOn && cfg.count === 2 && cfg.sides === 6;
     setHidden(byId('dice-face-log'), !faceLog);
-    setHidden(byId('dice-phys-block'), faceLog);
+    setHidden(byId('dice-phys-block'), !(twoD6 || eventOn));
+    setHidden(byId('dice-sum-chart-wrap'), !(twoD6 || eventOn || (cfg.count > 1 && cfg.sides === 6)));
     setHidden(byId('dice-face-chart-wrap'), !faceLog);
     const hint = byId('dice-face-hint');
     if (hint) hint.textContent = `Tap ${count} faces`;
@@ -60725,6 +61372,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const entry = d.logManualRoll(currentGame, faces, { gamesCatalog: GAMES });
     if (!entry) { renderPendingFaces(cfg.count); return null; }
     persistActive();
+    diceBrowse = 0;
     diceSetFaces(entry);
     diceShowReadout(entry, true);
     renderDiceUI();
@@ -60755,6 +61403,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function renderDiceUI() {
     const d = DLx(); if (!d || !currentGame) { syncDiceTrigger(); return; }
+    syncDiceTitle();
     syncEventDieChrome();
     const dist = d.getDistribution(currentGame, { gamesCatalog: GAMES });
     const tr = byId('dice-total-rolls'); if (tr) tr.textContent = `${dist.totalRolls} ${dist.totalRolls === 1 ? 'roll' : 'rolls'}`;
@@ -60785,17 +61434,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     const hot = byId('dice-hot-summary');
     if (hot) hot.textContent = dist.hotSums.length ? `Hottest: ${dist.hotSums.join(', ')}` : 'Expected vs. actual';
-    const rec = byId('dice-recent');
-    if (rec) {
-      const robberSum = dist.config ? dist.config.robberSum : null;
-      rec.innerHTML = dist.recent.length
-        ? dist.recent.map((r, i) => {
-            const ev = r.eventDie ? ` · ${diceEventLabel(r.eventDie)}` : '';
-            const title = (r.source === 'manual' ? 'Physical roll' : esc((r.dice || []).join(' + '))) + ev;
-            return `<span class="dice-pill${i === 0 ? ' is-latest' : ''}${robberSum != null && r.sum === robberSum ? ' is-seven' : ''}" title="${title}">${r.sum}</span>`;
-          }).join('')
-        : '<span class="dice-recent-empty">No rolls logged yet</span>';
-    }
+    renderPreviousRolls(d);
     const faceChart = byId('dice-face-chart');
     if (faceChart && dist.faceCounts) {
       const faceMax = Math.max(1, ...Object.keys(dist.faceCounts).map((k) => Number(dist.faceCounts[k]) || 0));
@@ -60848,7 +61487,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     clearTimeout(diceAnimTimer);
     diceAnimTimer = setTimeout(() => els.forEach((el) => el.classList.remove('is-rolling')), 580);
     persistActive();
+    diceBrowse = 0;
     diceShowReadout(entry, false);
+    const numDie = byId('dice-num-die');
+    if (numDie && !numDie.parentElement.hidden) {
+      numDie.classList.remove('is-rolling');
+      void numDie.offsetWidth;
+      numDie.classList.add('is-rolling');
+      setTimeout(() => numDie.classList.remove('is-rolling'), 580);
+    }
     renderDiceUI();
     return entry;
   }
@@ -60859,19 +61506,125 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const entry = d.logManualRoll(currentGame, Number(n), opts);
     if (!entry) return null;
     persistActive();
+    diceBrowse = 0;
     diceShowReadout(entry, true);
     renderDiceUI();
     return entry;
   }
+  function previousRolls() {
+    const d = DLx();
+    return d && currentGame ? d.listPreviousRolls(currentGame) : [];
+  }
+  function browsedRoll() {
+    const list = previousRolls();
+    if (!list.length) return null;
+    if (diceBrowse < 0) diceBrowse = 0;
+    if (diceBrowse >= list.length) diceBrowse = list.length - 1;
+    const item = list[diceBrowse];
+    const rolls = currentGame.diceRolls || [];
+    return rolls[item.n - 1] || null;
+  }
+  function rollMatchesConfig(entry, cfg) {
+    if (!entry || !cfg) return false;
+    if (Array.isArray(entry.dice) && entry.dice.length) {
+      return entry.dice.length === cfg.count && entry.dice.every((n) => n >= 1 && n <= cfg.sides);
+    }
+    return Number.isInteger(entry.sum) && entry.sum >= cfg.minSum && entry.sum <= cfg.maxSum;
+  }
   function diceReadoutFromLatest() {
-    const rolls = currentGame && Array.isArray(currentGame.diceRolls) ? currentGame.diceRolls : [];
-    const last = rolls[rolls.length - 1] || null;
-    if (last && (last.source !== 'manual' || last.eventFace)) diceSetFaces(last);
+    const cfg = diceConfigFor(currentGame);
+    const last = browsedRoll();
+    if (last && !rollMatchesConfig(last, cfg)) {
+      diceShowReadout(null);
+      return;
+    }
+    if (last && (last.source !== 'manual' || last.eventFace || (last.dice && last.dice.length))) diceSetFaces(last);
     diceShowReadout(last, last && last.source === 'manual');
+  }
+  function formatPrevRoll(item) {
+    if (!item) return 'No rolls logged yet';
+    const faces = Array.isArray(item.dice) && item.dice.length ? item.dice.join(' + ') : 'Physical';
+    const ev = item.eventDie ? ` · ${diceEventLabel(item.eventDie)}` : '';
+    return `#${item.n}  ${faces}  = ${item.sum}${ev}`;
+  }
+  function renderPreviousRolls(d) {
+    const list = d && currentGame ? d.listPreviousRolls(currentGame) : [];
+    if (diceBrowse >= list.length) diceBrowse = Math.max(0, list.length - 1);
+    const count = byId('dice-prev-count');
+    if (count) count.textContent = list.length ? `${list.length} ${list.length === 1 ? 'roll' : 'rolls'} · newest first` : 'Newest first';
+    const current = byId('dice-prev-current');
+    if (current) current.textContent = formatPrevRoll(list[diceBrowse] || null);
+    const older = byId('dice-prev-older');
+    const newer = byId('dice-prev-newer');
+    if (older) older.disabled = !list.length || diceBrowse >= list.length - 1;
+    if (newer) newer.disabled = !list.length || diceBrowse <= 0;
+    const rec = byId('dice-recent');
+    if (rec) {
+      rec.innerHTML = list.length
+        ? list.map((r, i) => `<button type="button" class="dice-pill${i === 0 ? ' is-latest' : ''}${i === diceBrowse ? ' is-on' : ''}${r.isSeven ? ' is-seven' : ''}" data-prev="${i}" title="${esc(formatPrevRoll(r))}">${r.sum}</button>`).join('')
+        : '<span class="dice-recent-empty">No rolls logged yet</span>';
+      rec.querySelectorAll('[data-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => selectDiceRoll(Number(btn.getAttribute('data-prev'))));
+      });
+    }
+    const expand = byId('dice-prev-expand');
+    if (expand) expand.textContent = dicePrevListOpen ? 'Hide roll list' : 'Show all rolls';
+    const ol = byId('dice-prev-list');
+    if (ol) {
+      setHidden(ol, !dicePrevListOpen);
+      ol.innerHTML = list.map((r, i) => {
+        const faces = Array.isArray(r.dice) && r.dice.length ? r.dice.join(', ') : 'Physical';
+        return `<li><button type="button" class="dice-prev-item${i === diceBrowse ? ' is-on' : ''}${r.isSeven ? ' is-seven' : ''}" data-prev="${i}"><span>#${r.n}</span><span>${esc(faces)}</span><span>${r.sum}</span></button></li>`;
+      }).join('');
+      ol.querySelectorAll('[data-prev]').forEach((btn) => {
+        btn.addEventListener('click', () => selectDiceRoll(Number(btn.getAttribute('data-prev'))));
+      });
+    }
+  }
+  function selectDiceRoll(newestIndex) {
+    const list = previousRolls();
+    if (!list.length) return null;
+    diceBrowse = Math.max(0, Math.min(list.length - 1, Number(newestIndex) || 0));
+    diceReadoutFromLatest();
+    renderDiceUI();
+    return list[diceBrowse];
+  }
+  function stepDiceRoll(delta) {
+    return selectDiceRoll(diceBrowse + (Number(delta) || 0));
+  }
+  function toggleDicePrevList() {
+    dicePrevListOpen = !dicePrevListOpen;
+    renderDiceUI();
+    return dicePrevListOpen;
+  }
+  function setCustomDieType(label) {
+    const d = DLx(); if (!d || !currentGame || currentGame.type !== 'other') return null;
+    const cfg = d.customDiceConfig(label); if (!cfg) return null;
+    currentGame.diceConfig = { count: cfg.count, sides: cfg.sides, label: cfg.label };
+    persistActive();
+    dicePendingFaces = [];
+    diceBrowse = 0;
+    syncDiceTitle();
+    diceReadoutFromLatest();
+    renderDiceUI();
+    return cfg;
+  }
+  function setLiarsDiceCount(n) {
+    const count = Number(n);
+    if (!currentGame || currentGame.type !== 'liarsdice' || count < 3 || count > 6) return null;
+    currentGame.diceConfig = { count, sides: 6, label: count + 'd6' };
+    persistActive();
+    dicePendingFaces = [];
+    diceBrowse = 0;
+    syncDiceTitle();
+    diceReadoutFromLatest();
+    renderDiceUI();
+    return currentGame.diceConfig;
   }
   function undoDiceRoll() {
     const d = DLx(); if (!d || !currentGame) return null;
     const r = d.undoLastRoll(currentGame);
+    diceBrowse = 0;
     persistActive(); diceReadoutFromLatest(); renderDiceUI();
     return r;
   }
@@ -60879,6 +61632,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const d = DLx(); if (!d || !currentGame) return 0;
     if (Array.isArray(currentGame.diceRolls) && currentGame.diceRolls.length > 1 && !confirm('Clear all logged rolls for this game?')) return 0;
     const n = d.clearRolls(currentGame);
+    diceBrowse = 0;
     persistActive(); diceShowReadout(null); renderDiceUI();
     return n;
   }
@@ -61764,6 +62518,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentGame.rounds = (next.rounds || []).slice();
     currentGame.winner = next.winner;
     currentGame.version = next.version || currentGame.version;
+    if (!currentGame.diceConfig) {
+      const ldCount = Math.max(3, Math.min(6, Number(next.startingDice) || 5));
+      currentGame.diceConfig = { count: ldCount, sides: 6, label: ldCount + 'd6' };
+    }
     persistActive();
     try { renderActive(); } catch (_) {}
   }
@@ -63498,7 +64256,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
-    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace,
+    openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace, selectDiceRoll, stepDiceRoll, toggleDicePrevList, setCustomDieType, setLiarsDiceCount,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, moveSetupPlayer, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
     addGroupModalGuest, removeGroupModalGuest, createGroupFromModal, deleteGroup, setHistoryFilter, setGroupLbFilter, refreshSocial, refreshFriendsScreen,
@@ -85051,9 +85809,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const counter = !!COUNTER_GAMES[id] && !!dice;
     return {
       timer: true,
-      dice: dice,
-      counter: counter,
-      counterLabel: counter ? 'Roll Counter' : null,
+      dice: null,
+      counter: false,
+      counterLabel: null,
       tools: getGameExtras(id)
     };
   }
@@ -85285,27 +86043,6 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="timer-reset">Reset</button>' +
         '</div>' +
       '</div>';
-    if (cfg.dice) {
-      html += '<div class="tt-ex-sec">' +
-        '<div class="tt-ex-kicker">Dice Roller</div>' +
-        '<div class="tt-ex-dice">';
-      cfg.dice.options.forEach((opt) => {
-        const on = dieCount === opt.count && dieSides === opt.sides;
-        html += '<button type="button" class="tt-ex-die' + (on ? ' is-on' : '') + '" data-ex="die" data-n="' + opt.count + '" data-s="' + opt.sides + '">' + opt.label + '</button>';
-      });
-      html += '</div><div class="tt-ex-roll" data-ex="dice-result">Tap a die</div></div>';
-    }
-    if (cfg.counter) {
-      html += '<div class="tt-ex-sec">' +
-        '<div class="tt-ex-kicker">' + (cfg.counterLabel || 'Roll Counter') + '</div>' +
-        '<div class="tt-ex-counter">' +
-          '<button type="button" class="tt-ex-step" data-ex="count-dec" aria-label="Decrease counter">−</button>' +
-          '<span class="tt-ex-count" data-ex="counter-val">' + count + '</span>' +
-          '<button type="button" class="tt-ex-step" data-ex="count-inc" aria-label="Increase counter">+</button>' +
-          '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="count-reset">Reset</button>' +
-        '</div>' +
-      '</div>';
-    }
     if (tools.length) {
       html += '<div class="tt-ex-sec tt-ex-tools">' +
         '<div class="tt-ex-kicker">Game Tools · ' + gameDisplayName(type) + '</div>';
@@ -87109,7 +87846,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    sheet is lifted into the visible visualViewport so the iOS keyboard cannot
    cover the field or its Save/Submit/Join/Cancel actions. Closed-keyboard
    layout is unchanged. Lift uses data attributes so modal class observers
-   never blur a focused field. */
+   never blur a focused field. Reveal runs on focus and keyboard-open only;
+   user scrolling is never yanked back, and closing the keyboard never
+   restores a stale scroll snapshot. */
 (function (global) {
   'use strict';
 
@@ -87133,19 +87872,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var lifted = [];
   var bars = [];
   var padded = [];
-  var snap = null;
-  var watch = null;
   var sessionOn = false;
-
-  function startWatch() {
-    if (watch) return;
-    watch = setInterval(apply, 120);
-  }
-  function stopWatch() {
-    if (!watch) return;
-    clearInterval(watch);
-    watch = null;
-  }
+  var pending = [];
+  var userMoved = false;
+  var programmaticScroll = false;
+  var lastVvHeight = null;
+  var lastPadKey = '';
+  var settleUntil = 0;
+  var pointerDrag = null;
+  var SETTLE_MS = 350;
 
   function isKeyboardField(el) {
     if (!el || !el.tagName) return false;
@@ -87172,50 +87907,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     root.style.setProperty('--tt-kb-inset', vp.inset + 'px');
   }
 
-  function addSnapNode(nodes, el) {
-    if (!el) return;
-    for (var i = 0; i < nodes.length; i++) if (nodes[i].el === el) return;
-    nodes.push({ el: el, top: el.scrollTop || 0, left: el.scrollLeft || 0 });
+  function clearPending() {
+    pending.forEach(function (id) {
+      try { global.clearTimeout(id); } catch (_) {}
+    });
+    pending = [];
   }
 
-  function snapshotScroll(field) {
-    if (snap) return;
-    var doc = global.document;
-    var nodes = [];
-    addSnapNode(nodes, doc.scrollingElement);
-    addSnapNode(nodes, doc.documentElement);
-    addSnapNode(nodes, doc.body);
-    ['view-active', 'view-social', 'view-history', 'view-new', 'setup-screen', 'login-view'].forEach(function (id) {
-      addSnapNode(nodes, doc.getElementById(id));
-    });
-    var n = field;
-    while (n && n !== doc.body) {
-      var cs = global.getComputedStyle(n);
-      if (/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflow)) addSnapNode(nodes, n);
-      n = n.parentElement;
-    }
-    snap = { win: global.scrollY || 0, nodes: nodes };
-  }
-
-  function restoreScroll() {
-    if (!snap) return;
-    try { global.scrollTo(0, snap.win || 0); } catch (_) {}
-    snap.nodes.forEach(function (item) {
-      if (!item.el) return;
-      try {
-        item.el.scrollTop = item.top || 0;
-        item.el.scrollLeft = item.left || 0;
-      } catch (_) {}
-    });
-    snap = null;
+  function later(fn, ms) {
+    pending.push(global.setTimeout(fn, ms));
   }
 
   function clearPad() {
     padded.forEach(function (item) {
       if (!item || !item.el) return;
       item.el.removeAttribute('data-tt-kb-pad');
-      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
-      else item.el.style.paddingBottom = item.prev;
+      item.el.style.removeProperty('padding-bottom');
+      if (item.prev != null) item.el.style.paddingBottom = item.prev;
     });
     padded = [];
   }
@@ -87230,6 +87938,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     lifted = [];
     bars = [];
     clearPad();
+    lastPadKey = '';
   }
 
   function isFixed(el) {
@@ -87353,23 +88062,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function scrollBy(scroller, dy) {
     if (!dy) return;
     var doc = global.document;
+    programmaticScroll = true;
     var rootScroll = !scroller || scroller === doc.documentElement || scroller === doc.body || scroller === doc.scrollingElement;
     if (rootScroll) {
       var next = Math.max(0, (global.scrollY || doc.documentElement.scrollTop || 0) + dy);
       try { global.scrollTo(0, next); } catch (_) {}
       if (doc.documentElement) doc.documentElement.scrollTop = next;
       if (doc.body) doc.body.scrollTop = next;
-      return;
+    } else {
+      scroller.scrollTop = (scroller.scrollTop || 0) + dy;
     }
-    scroller.scrollTop = (scroller.scrollTop || 0) + dy;
+    programmaticScroll = false;
   }
 
   function padScroller(el, inset) {
     if (!el) return;
-    for (var i = 0; i < padded.length; i++) if (padded[i].el === el) return;
+    var next = Math.max(inset, 0) + 24 + 'px';
+    for (var i = 0; i < padded.length; i++) {
+      if (padded[i].el === el) {
+        el.style.setProperty('padding-bottom', next, 'important');
+        return;
+      }
+    }
     padded.push({ el: el, prev: el.style.paddingBottom || null });
     el.setAttribute('data-tt-kb-pad', '1');
-    el.style.paddingBottom = Math.max(inset, 0) + 24 + 'px';
+    el.style.setProperty('padding-bottom', next, 'important');
   }
 
   function revealOverlay(field, overlay) {
@@ -87399,8 +88116,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function beginSettle() {
+    settleUntil = Date.now() + SETTLE_MS;
+    userMoved = false;
+  }
+
   function reveal(field, overlay) {
-    if (!field) return;
+    if (!field || userMoved) return;
+    beginSettle();
     if (overlay) {
       revealOverlay(field, overlay);
       return;
@@ -87437,14 +88160,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function endSession() {
     var doc = global.document;
+    clearPending();
     if (doc && doc.documentElement) doc.documentElement.classList.remove('tt-vv-kb');
     clearLift();
-    restoreScroll();
-    stopWatch();
     sessionOn = false;
+    userMoved = false;
   }
 
-  function apply() {
+  function padKey(field, hit, vp, scroller) {
+    var overlayId = hit.overlay ? (hit.overlay.id || 'overlay') : '';
+    var barId = hit.bar ? (hit.bar.id || 'bar') : '';
+    var scrollId = scroller ? (scroller.id || scroller.className || 'scroller') : '';
+    return [overlayId, barId, scrollId, vp.inset].join('|');
+  }
+
+  function apply(opts) {
+    opts = opts || {};
+    hookShowView();
     var doc = global.document;
     if (!doc || !doc.documentElement) return viewport();
     var vp = viewport();
@@ -87453,53 +88185,101 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var kbVisible = vp.inset >= 40 || vp.height < (global.innerHeight || 0) - 40;
     if (!field || !kbVisible) {
       if (sessionOn || !field) endSession();
+      lastVvHeight = vp.height;
       return vp;
     }
     doc.documentElement.classList.add('tt-vv-kb');
-    startWatch();
-    if (!sessionOn) {
-      snapshotScroll(field);
-      sessionOn = true;
-    }
-    clearLift();
+    if (!sessionOn) sessionOn = true;
     var hit = findTargets(field);
-    if (hit.overlay) {
-      hit.overlay.setAttribute('data-tt-kb-lift', '1');
-      if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
-      lifted.push(hit.overlay);
-    } else {
-      if (hit.bar) {
-        hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
-        bars.push(hit.bar);
+    var scroller = hit.overlay ? null : scrollParent(field);
+    var key = padKey(field, hit, vp, scroller);
+    if (key !== lastPadKey) {
+      clearLift();
+      if (hit.overlay) {
+        hit.overlay.setAttribute('data-tt-kb-lift', '1');
+        if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
+        lifted.push(hit.overlay);
+      } else {
+        if (hit.bar) {
+          hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
+          bars.push(hit.bar);
+        }
+        padScroller(scroller, vp.inset);
       }
-      padScroller(scrollParent(field), vp.inset);
-      padScroller(doc.getElementById('view-active'), vp.inset);
-      padScroller(doc.scrollingElement, vp.inset);
+      lastPadKey = key;
     }
-    reveal(field, hit.overlay);
+    var allowReveal = opts.reveal !== false && !userMoved;
+    if (allowReveal) reveal(field, hit.overlay);
+    lastVvHeight = vp.height;
     return vp;
+  }
+
+  function onViewportResize() {
+    var vp = viewport();
+    var shrunk = lastVvHeight != null && vp.height < lastVvHeight - 8;
+    apply({ reveal: !!(shrunk && !userMoved) });
+  }
+
+  function markUserMoved() {
+    if (programmaticScroll) return;
+    if (Date.now() < settleUntil) return;
+    userMoved = true;
+  }
+
+  function onPointerDown(e) {
+    pointerDrag = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+  }
+  function onPointerMove(e) {
+    if (!pointerDrag) return;
+    var dx = Math.abs(((e && e.clientX) || 0) - pointerDrag.x);
+    var dy = Math.abs(((e && e.clientY) || 0) - pointerDrag.y);
+    if (dx > 8 || dy > 8) markUserMoved();
+  }
+  function onPointerUp() {
+    pointerDrag = null;
+  }
+
+  function hookShowView() {
+    var current = global.showView;
+    if (typeof current !== 'function' || current.__ttKbClear) return;
+    function wrappedShowView() {
+      endSession();
+      return current.apply(this, arguments);
+    }
+    wrappedShowView.__ttKbClear = true;
+    global.showView = wrappedShowView;
   }
 
   function bind() {
     var doc = global.document;
     if (!doc || doc.__ttKbClearBound) return;
     doc.__ttKbClearBound = true;
-    var later = function () {
-      apply();
-      if (global.requestAnimationFrame) global.requestAnimationFrame(apply);
-      setTimeout(apply, 80);
-      setTimeout(apply, 280);
+    lastVvHeight = viewport().height;
+    var laterApply = function () {
+      beginSettle();
+      apply({ reveal: true });
+      if (global.requestAnimationFrame) {
+        global.requestAnimationFrame(function () { apply({ reveal: !userMoved }); });
+      }
+      later(function () { apply({ reveal: !userMoved }); }, 80);
+      later(function () { apply({ reveal: !userMoved }); }, 280);
     };
     doc.addEventListener('focusin', function (e) {
-      if (isKeyboardField(e && e.target)) later();
+      if (isKeyboardField(e && e.target)) laterApply();
     });
-    doc.addEventListener('focusout', function () { setTimeout(apply, 60); });
+    doc.addEventListener('focusout', function () { later(function () { apply({ reveal: false }); }, 60); });
+    doc.addEventListener('touchmove', markUserMoved, { passive: true });
+    doc.addEventListener('wheel', markUserMoved, { passive: true });
+    doc.addEventListener('pointerdown', onPointerDown, { passive: true });
+    doc.addEventListener('pointermove', onPointerMove, { passive: true });
+    doc.addEventListener('pointerup', onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', onPointerUp, { passive: true });
     if (global.visualViewport) {
-      global.visualViewport.addEventListener('resize', apply);
-      global.visualViewport.addEventListener('scroll', apply);
+      global.visualViewport.addEventListener('resize', onViewportResize);
     }
-    global.addEventListener('resize', apply);
-    apply();
+    global.addEventListener('resize', function () { apply({ reveal: false }); });
+    hookShowView();
+    apply({ reveal: false });
   }
 
   if (global.document) {
@@ -87510,7 +88290,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   global.TallyItKbClearance = {
     apply: apply,
     viewport: viewport,
-    isKeyboardField: isKeyboardField
+    isKeyboardField: isKeyboardField,
+    endSession: endSession
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -87577,6 +88358,108 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
   global.TallyItV109Admin = { sync: syncChrome, on: adminOn };
+})(window);
+
+</script>
+<script id="v110-light-icon-contrast">
+/* TallyIt v110: stamp Setup chrome classes for light-canvas icon contrast.
+   Never applied on game Scoring screens. */
+(function (global) {
+  'use strict';
+  const doc = global.document;
+  if (!doc) return;
+
+  const $ = (id) => doc.getElementById(id);
+
+  function setupOn() {
+    const view = $('view-new');
+    const step = $('v21-setup-step');
+    return !!(view && view.classList.contains('active') && step && !step.hidden);
+  }
+
+  function parseRgb(str) {
+    const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?/);
+    if (!m) return null;
+    const a = m[4] == null ? 1 : Number(m[4]);
+    if (!(a >= 0.2)) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]) };
+  }
+
+  function luminance(rgb) {
+    const lin = [rgb.r, rgb.g, rgb.b].map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function canvasRgb() {
+    const nodes = [doc.body, $('view-new'), doc.querySelector('.app-header'), doc.documentElement];
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!el) continue;
+      const rgb = parseRgb(getComputedStyle(el).backgroundColor);
+      if (rgb) return rgb;
+    }
+    return { r: 12, g: 13, b: 16 };
+  }
+
+  function lightCanvas() {
+    return luminance(canvasRgb()) >= 0.45;
+  }
+
+  function setupTone() {
+    const screen = $('setup-screen');
+    if (!screen) return 'light';
+    const raw = (getComputedStyle(screen).getPropertyValue('--st-card') || '').trim();
+    let r = 245, g = 241, b = 228;
+    const rgb = String(raw).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    const hex = String(raw).match(/#([0-9a-f]{6})/i);
+    if (rgb) { r = Number(rgb[1]); g = Number(rgb[2]); b = Number(rgb[3]); }
+    else if (hex) { r = parseInt(hex[1].slice(0, 2), 16); g = parseInt(hex[1].slice(2, 4), 16); b = parseInt(hex[1].slice(4, 6), 16); }
+    const y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return y < 0.45 ? 'dark' : 'light';
+  }
+
+  function syncChrome() {
+    const on = setupOn();
+    doc.body.classList.toggle('v110-setup', on);
+    doc.body.classList.toggle('v110-light-setup', on && lightCanvas());
+    const screen = $('setup-screen');
+    if (on && screen) screen.setAttribute('data-tt-setup-tone', setupTone());
+  }
+
+  function hook() {
+    ['showView', 'selectGame', 'v21BackToGames', 'startGame', 'resumeGame'].forEach((name) => {
+      const wrap = global[name];
+      if (typeof wrap === 'function' && !wrap._v110) {
+        const next = function () { const r = wrap.apply(this, arguments); try { syncChrome(); } catch (_) {} return r; };
+        next._v110 = true;
+        global[name] = next;
+      }
+    });
+  }
+
+  function boot() {
+    hook();
+    syncChrome();
+    const viewNew = $('view-new');
+    if (viewNew && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(viewNew, { attributes: true, attributeFilter: ['data-v21-step', 'class'] });
+    }
+    const setupStep = $('v21-setup-step');
+    if (setupStep && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setupStep, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    }
+    const setup = $('setup-screen');
+    if (setup && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setup, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  global.TallyItV110Contrast = { sync: syncChrome, setupOn: setupOn, lightCanvas: lightCanvas };
 })(window);
 
 </script>

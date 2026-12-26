@@ -95,42 +95,21 @@ const ALL_GAMES = [
 ];
 
 const EXPECTED = {
-  catan: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: ['catan-board'] },
-  backgammon: { dice: ['d6', '2d6'], diceDefault: '2d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
-  yahtzee: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
-  liarsdice: { dice: ['d6', '5d6'], diceDefault: '5d6', counter: true, counterLabel: 'Roll Counter', tools: [] },
-  other: { dice: ['d6', 'd10', 'd20', '2d6'], diceDefault: 'd6', counter: true, counterLabel: 'Roll Counter', tools: [] },
-  betweentwocastles: { dice: [], diceDefault: null, counter: false, counterLabel: null, tools: ['scan-castle'] }
+  catan: { tools: ['catan-board'] },
+  betweentwocastles: { tools: ['scan-castle'] }
 };
 
-t('all 28 games expose Timer and only the extras that apply to that game', () => {
+t('all 28 games expose Timer and Game Tools, with Dice Roller and Roll Counter removed from Extras', () => {
   assert.deepStrictEqual(X.listGameIds().slice().sort(), ALL_GAMES.slice().sort());
   assert.strictEqual(ALL_GAMES.length, X.listGameIds().length);
   ALL_GAMES.forEach((id) => {
     const cfg = X.getExtrasConfig(id);
-    const want = EXPECTED[id] || { dice: [], diceDefault: null, counter: false, counterLabel: null, tools: [] };
+    const want = EXPECTED[id] || { tools: [] };
     assert.strictEqual(cfg.timer, true, id + ' timer');
-    assert.deepStrictEqual((cfg.dice && cfg.dice.options || []).map((o) => o.label), want.dice, id + ' dice');
-    assert.strictEqual(cfg.dice ? cfg.dice.defaultLabel : null, want.diceDefault, id + ' dice default');
-    assert.strictEqual(!!cfg.counter, want.counter, id + ' counter');
-    assert.strictEqual(cfg.counterLabel || null, want.counterLabel, id + ' counter label');
+    assert.strictEqual(cfg.dice, null, id + ' Extras must not host Dice Roller');
+    assert.strictEqual(cfg.counter, false, id + ' Extras must not host Roll Counter');
+    assert.strictEqual(cfg.counterLabel || null, null, id + ' counter label');
     assert.deepStrictEqual((cfg.tools || []).map((t) => t.id), want.tools, id + ' tools');
-    if (!want.dice.length) {
-      assert.strictEqual(cfg.dice, null, id + ' must not get Dice Roller');
-      assert.strictEqual(cfg.counter, false, id + ' must not get Roll Counter');
-    } else {
-      assert.strictEqual(cfg.counter, true, id + ' dice games get Roll Counter');
-    }
-  });
-  ['betweentwocities', 'betweentwocastles', 'wingspan', 'wyrmspan', 'flip7', 'tickettoride', 'carcassonne', '7wonders', 'azul', 'cascadia', 'harmonies', 'euchre', 'terraformingmars', 'viticulture', 'libertalia', 'aeonsend'].forEach((id) => {
-    assert.strictEqual(X.getExtrasConfig(id).dice, null, id + ' is not a dice game');
-    assert.strictEqual(X.getExtrasConfig(id).counter, false, id + ' should not get Counter');
-  });
-  ['catan', 'backgammon', 'yahtzee', 'liarsdice', 'other'].forEach((id) => {
-    const cfg = X.getExtrasConfig(id);
-    assert.ok(cfg.dice, id + ' has Dice Roller');
-    assert.strictEqual(cfg.counter, true, id + ' has Roll Counter');
-    assert.strictEqual(cfg.counterLabel, 'Roll Counter');
   });
 });
 
@@ -144,14 +123,18 @@ t('rolling a die increments the persisted roll counter', () => {
   assert.strictEqual(X.getCounter(sid).value, 2);
 });
 
-t('Extras menu dice active state beats game header button CSS', () => {
+t('Extras menu no longer renders Dice Roller or Roll Counter sections', () => {
   const fs = require('fs');
   const path = require('path');
-  const css = fs.readFileSync(path.join(__dirname, '..', 'extras_menu.css'), 'utf8');
-  assert.match(css, /body \.app-header \.tt-extras-menu \.tt-ex-die\.is-on \{[\s\S]*background:\s*#1e3a8a/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'extras_menu.js'), 'utf8');
+  const menu = js.match(/function renderMenu[\s\S]*function onMenuClick/);
+  assert.ok(menu);
+  assert.ok(!/Dice Roller/.test(menu[0]));
+  assert.ok(!/Roll Counter/.test(menu[0]));
+  assert.match(menu[0], /Live Table/);
+  assert.match(menu[0], /Timer/);
   const yahtzee = fs.readFileSync(path.join(__dirname, '..', 'yahtzee.css'), 'utf8');
   assert.match(yahtzee, /body\.theme-yahtzee \.app-header button/);
-  assert.strictEqual(X.getExtrasConfig('yahtzee').dice.defaultLabel, '5d6');
 });
 
 t('5d6 rolls five values in 1..6 and reports the sum', () => {

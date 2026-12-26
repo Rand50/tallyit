@@ -81,24 +81,31 @@ html.tt-vv-kb #login-view {
 
 html.tt-vv-kb #view-social,
 html.tt-vv-kb #view-history,
-html.tt-vv-kb #setup-screen,
-html.tt-vv-kb #view-active.view.active {
+html.tt-vv-kb #setup-screen {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
-html.tt-vv-kb [data-tt-kb-pad="1"] {
+/* Inner-scroll games (Between Two Castles .btc-body and other
+   --tt-gt-view-max shells) pad only that scroller via data-tt-kb-pad.
+   Do not also pad #view-active, or the page grows a second scroll track. */
+
+html.tt-vv-kb [data-tt-kb-pad="1"],
+html.tt-vv-kb body .btc-body[data-tt-kb-pad="1"],
+html.tt-vv-kb body #view-active[data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
 /* Scoring screens: hide floating Extras / bell / overflow pills while typing
    so they cannot cover a focused score field. Closed-keyboard layout is unchanged. */
 html.tt-vv-kb body.tt-extras-scoring .app-header .tt-extras-wrap,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-dice,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-extras,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-activity,
 html.tt-vv-kb body.tt-extras-scoring .app-header #btn-header-menu,
 html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-btn,
 html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-wrap,
 html body.tt-kb-open.tt-extras-scoring .app-header .tt-extras-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-dice,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-extras,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-activity,
 html body.tt-kb-open.tt-extras-scoring .app-header #btn-header-menu,

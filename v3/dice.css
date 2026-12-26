@@ -5,6 +5,51 @@
    Catan override: Parchment / Carved Wood / Antique Brass + Catan Red/Gold dice.
    ========================================================================== */
 
+/* ---------- Header Dice button (#btn-dice), immediately before Extras ---------- */
+#btn-dice {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 22, 27, 0.88);
+  color: #f4f1ea;
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+#btn-dice:not([hidden]) { display: inline-flex; }
+#btn-dice[hidden] { display: none !important; }
+#btn-dice svg { width: 16px; height: 16px; flex: 0 0 auto; color: #d4a853; }
+#btn-dice .dice-open-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.64rem;
+}
+body.theme-catan #btn-dice {
+  background: linear-gradient(180deg, #5d3b1e 0%, #3b2310 100%);
+  border-color: #1b0e05;
+  color: #f7e8c4;
+}
+body.theme-catan #btn-dice svg { color: #f0c66c; }
+body.tt-extras-header-overlay.theme-catan #btn-dice svg,
+body.tt-extras-header-overlay #btn-dice svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+
 /* ---------- Reusable Trigger Button (#dice-open-btn) ---------- */
 .dice-open-btn {
   display: inline-flex;
@@ -109,11 +154,11 @@ body.theme-catan .dice-open-badge {
   --dm-border: rgba(255, 255, 255, 0.09);
   --dm-border-strong: rgba(255, 255, 255, 0.16);
   --dm-text: #f4f4f6;
-  --dm-muted: #8b909c;
+  --dm-muted: #b7bcc6;
   --dm-accent: #f4f1ea;
   --dm-accent-ink: #0c0d10;
   --dm-brass: #d4a853;
-  --dm-crimson: #e05252;
+  --dm-crimson: #f28b8b;
   --dm-hot: #e0b45c;
   --die-sz: 62px;
   --die-half: 31px;
@@ -149,11 +194,11 @@ body.theme-catan .dice-sheet {
   --dm-border: rgba(235, 198, 125, 0.18);
   --dm-border-strong: rgba(235, 198, 125, 0.32);
   --dm-text: #f7ebd0;
-  --dm-muted: #c2aa84;
+  --dm-muted: #d8c4a0;
   --dm-accent: #e5b85c;
   --dm-accent-ink: #1e1207;
   --dm-brass: #e5b85c;
-  --dm-crimson: #d95b43;
+  --dm-crimson: #f08a74;
   --dm-hot: #f0c66c;
 }
 
@@ -240,6 +285,9 @@ body.theme-catan .dice-title {
   flex-direction: column;
   align-items: center;
   gap: 0.85rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .dice-stage {
@@ -251,6 +299,9 @@ body.theme-catan .dice-title {
   padding: 0.55rem 0 0.35rem;
   cursor: pointer;
   touch-action: manipulation;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-wrap {
@@ -258,6 +309,9 @@ body.theme-catan .dice-title {
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-scene {
@@ -265,6 +319,9 @@ body.theme-catan .dice-title {
   height: var(--die-sz);
   perspective: 520px;
   -webkit-perspective: 520px;
+  overflow: visible;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
 }
 
 .die-cube {
@@ -274,16 +331,15 @@ body.theme-catan .dice-title {
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
   transition: transform 420ms cubic-bezier(0.2, 0.88, 0.32, 1.08);
-  will-change: transform;
 }
 
 /* Final resting orientations per face 1..6 (with subtle 3D isometric angle) */
-.die-cube[data-face="1"] { transform: rotateX(-14deg) rotateY(16deg); }
-.die-cube[data-face="2"] { transform: rotateX(-14deg) rotateY(-74deg); }
-.die-cube[data-face="3"] { transform: rotateX(76deg)  rotateY(14deg); }
-.die-cube[data-face="4"] { transform: rotateX(-104deg) rotateY(14deg); }
-.die-cube[data-face="5"] { transform: rotateX(-14deg) rotateY(106deg); }
-.die-cube[data-face="6"] { transform: rotateX(-14deg) rotateY(196deg); }
+.die-cube[data-face="1"] { transform: rotateX(-14deg) rotateY(16deg); -webkit-transform: rotateX(-14deg) rotateY(16deg); }
+.die-cube[data-face="2"] { transform: rotateX(-14deg) rotateY(-74deg); -webkit-transform: rotateX(-14deg) rotateY(-74deg); }
+.die-cube[data-face="3"] { transform: rotateX(76deg)  rotateY(14deg); -webkit-transform: rotateX(76deg)  rotateY(14deg); }
+.die-cube[data-face="4"] { transform: rotateX(-104deg) rotateY(14deg); -webkit-transform: rotateX(-104deg) rotateY(14deg); }
+.die-cube[data-face="5"] { transform: rotateX(-14deg) rotateY(106deg); -webkit-transform: rotateX(-14deg) rotateY(106deg); }
+.die-cube[data-face="6"] { transform: rotateX(-14deg) rotateY(196deg); -webkit-transform: rotateX(-14deg) rotateY(196deg); }
 
 /* Smooth 60fps multi-axis 3D tumble */
 .die-cube.is-rolling {
@@ -342,12 +398,43 @@ body.theme-catan .dice-title {
   box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), inset 0 -2px 5px rgba(95, 78, 52, 0.25);
 }
 
-.die-face.f1 { transform: rotateY(0deg)   translateZ(var(--die-half)); }
-.die-face.f2 { transform: rotateY(90deg)  translateZ(var(--die-half)); }
-.die-face.f3 { transform: rotateX(-90deg) translateZ(var(--die-half)); }
-.die-face.f4 { transform: rotateX(90deg)  translateZ(var(--die-half)); }
-.die-face.f5 { transform: rotateY(-90deg) translateZ(var(--die-half)); }
-.die-face.f6 { transform: rotateY(180deg) translateZ(var(--die-half)); }
+.die-face.f1 { transform: rotateY(0deg)   translateZ(var(--die-half)); -webkit-transform: rotateY(0deg)   translateZ(var(--die-half)); }
+.die-face.f2 { transform: rotateY(90deg)  translateZ(var(--die-half)); -webkit-transform: rotateY(90deg)  translateZ(var(--die-half)); }
+.die-face.f3 { transform: rotateX(-90deg) translateZ(var(--die-half)); -webkit-transform: rotateX(-90deg) translateZ(var(--die-half)); }
+.die-face.f4 { transform: rotateX(90deg)  translateZ(var(--die-half)); -webkit-transform: rotateX(90deg)  translateZ(var(--die-half)); }
+.die-face.f5 { transform: rotateY(-90deg) translateZ(var(--die-half)); -webkit-transform: rotateY(-90deg) translateZ(var(--die-half)); }
+.die-face.f6 { transform: rotateY(180deg) translateZ(var(--die-half)); -webkit-transform: rotateY(180deg) translateZ(var(--die-half)); }
+
+/* WebKit can flatten preserve-3d, which leaves settled cubes edge-on or showing the back face.
+   When the runtime probe marks dice-3d-flat, settled dice paint only the rolled face, full-on. */
+html.dice-3d-flat .die-cube:not(.is-rolling) {
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+html.dice-3d-flat .die-cube:not(.is-rolling) .die-face {
+  transform: none !important;
+  -webkit-transform: none !important;
+  opacity: 0;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="1"] .die-face.f1,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="2"] .die-face.f2,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="3"] .die-face.f3,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="4"] .die-face.f4,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="5"] .die-face.f5,
+html.dice-3d-flat .die-cube:not(.is-rolling)[data-face="6"] .die-face.f6 {
+  opacity: 1;
+}
+html.dice-3d-flat .die-cube.is-rolling {
+  animation: diceTumbleFlat 520ms cubic-bezier(0.22, 0.61, 0.36, 1) !important;
+}
+@keyframes diceTumbleFlat {
+  0% { transform: rotate(0deg) scale(1); }
+  35% { transform: rotate(140deg) scale(1.08); }
+  70% { transform: rotate(260deg) scale(0.96); }
+  100% { transform: rotate(360deg) scale(1); }
+}
 
 /* Recessed Pips (3x3 grid coordinates) */
 .pip {
@@ -480,7 +567,7 @@ body.theme-catan #die-2 .pip {
 .dice-sec-hint {
   font-size: 0.7rem;
   color: var(--dm-muted);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 /* ---------- Physical Dice Quick-Log Grid (2..12) ---------- */
@@ -677,6 +764,167 @@ body.theme-catan #die-2 .pip {
   border-radius: 2px;
   background: var(--dm-hot);
 }
+
+/* ---------- Pickers, numbered dice, previous rolls ---------- */
+.dice-picker {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36rem;
+}
+.dice-picker:not([hidden]):not(.hidden) { display: grid; }
+.dice-pick-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dice-pick-btn.is-on {
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.14);
+}
+
+.dice-num-stage {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+}
+.dice-num-stage:not([hidden]):not(.hidden) { display: flex; }
+.dice-num-die {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fbf8f0 0%, #e7dec9 100%);
+  border: 1.5px solid #cbbda0;
+  color: #1b1d24;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+.dice-num-die.is-rolling {
+  animation: diceNumSpin 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes diceNumSpin {
+  0% { transform: rotate(-18deg) scale(0.92); }
+  40% { transform: rotate(22deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-doubles-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(212, 168, 83, 0.16);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  color: #f3d285;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-prev-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.dice-prev-step {
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-step:disabled { opacity: 0.4; cursor: not-allowed; }
+.dice-prev-current {
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dice-prev-expand {
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: transparent;
+  color: var(--dm-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.dice-prev-list:not([hidden]):not(.hidden) { display: flex; }
+.dice-prev-item {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dice-prev-item.is-on { border-color: var(--dm-brass); background: rgba(212, 168, 83, 0.12); }
+.dice-prev-item.is-seven { border-color: rgba(224, 82, 82, 0.45); color: #f89b9b; }
+.dice-pill { cursor: pointer; }
+.dice-pill.is-on { box-shadow: inset 0 0 0 1px var(--dm-brass); }
+
+.dice-stage.is-one-die { gap: 0; }
+.dice-stage.is-six-dice,
+.dice-stage.is-five-dice {
+  --die-sz: 36px;
+  --die-half: 18px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.dice-stage.is-six-dice .die-face,
+.dice-stage.is-five-dice .die-face { padding: 5px; border-radius: 7px; }
+.dice-stage.is-six-dice .pip,
+.dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
+.dice-stage.is-six-dice .die-face.f1 .pip,
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
+.dice-stage.is-six-dice .die-shadow { width: 28px; height: 7px; }
+.dice-face-picked { grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); }
 
 /* ---------- Recent Rolls Strip & Footer Controls ---------- */
 .dice-recent-strip {
@@ -1025,12 +1273,18 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 .dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
 .dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
 .dice-stage.is-five-dice .die-shadow { width: 30px; height: 7px; }
-.dice-stage.is-five-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); }
-.dice-stage.is-five-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); }
-.dice-stage.is-five-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); }
-.dice-stage.is-five-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); }
-.dice-stage.is-five-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); }
-.dice-stage.is-five-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); }
+.dice-stage.is-five-dice .die-cube[data-face="1"],
+.dice-stage.is-six-dice .die-cube[data-face="1"] { transform: rotateX(-8deg) rotateY(10deg); -webkit-transform: rotateX(-8deg) rotateY(10deg); }
+.dice-stage.is-five-dice .die-cube[data-face="2"],
+.dice-stage.is-six-dice .die-cube[data-face="2"] { transform: rotateX(-8deg) rotateY(-80deg); -webkit-transform: rotateX(-8deg) rotateY(-80deg); }
+.dice-stage.is-five-dice .die-cube[data-face="3"],
+.dice-stage.is-six-dice .die-cube[data-face="3"] { transform: rotateX(82deg) rotateY(8deg); -webkit-transform: rotateX(82deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="4"],
+.dice-stage.is-six-dice .die-cube[data-face="4"] { transform: rotateX(-98deg) rotateY(8deg); -webkit-transform: rotateX(-98deg) rotateY(8deg); }
+.dice-stage.is-five-dice .die-cube[data-face="5"],
+.dice-stage.is-six-dice .die-cube[data-face="5"] { transform: rotateX(-8deg) rotateY(100deg); -webkit-transform: rotateX(-8deg) rotateY(100deg); }
+.dice-stage.is-five-dice .die-cube[data-face="6"],
+.dice-stage.is-six-dice .die-cube[data-face="6"] { transform: rotateX(-8deg) rotateY(190deg); -webkit-transform: rotateX(-8deg) rotateY(190deg); }
 
 .dice-face-log { display: none; }
 .dice-face-log:not([hidden]):not(.hidden) { display: block; }
@@ -1117,13 +1371,14 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 #dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
 
 @media (max-width: 420px) {
-  .dice-stage.is-five-dice {
-    --die-sz: 34px;
-    --die-half: 17px;
-    gap: 8px;
+  .dice-stage.is-five-dice,
+  .dice-stage.is-six-dice {
+    --die-sz: 32px;
+    --die-half: 16px;
+    gap: 6px;
   }
   .dice-chart.is-wide .dice-col-label { font-size: 0.46rem; }
-  .dice-sheet { gap: 0.42rem; max-height: 92dvh; padding-bottom: 0.7rem; }
+  .dice-sheet { gap: 0.42rem; max-height: none; padding-bottom: 0.7rem; }
   .dice-face-chart { height: 76px; }
   .dice-chart.is-wide { height: 88px; }
   .dice-stage-card { padding: 0.55rem 0.65rem 0.5rem; gap: 0.42rem; }
