@@ -84,6 +84,11 @@
       return { gameKey: gk, gameName: meta.name && meta.name !== gk ? meta.name : "Aeon's End", version: g.version || null, players: ps };
     }
     const low = !!(g.low != null ? g.low : g.meta && g.meta.low != null ? g.meta.low : metaOf(gk).low);
+    const SS = global.SocialScoring;
+    if (SS && typeof SS.rankFeedPlayers === 'function') {
+      const ranked = SS.rankFeedPlayers(g.players || [], { low });
+      return { gameKey: gk, gameName: metaOf(gk).name, version: g.version || null, players: ranked };
+    }
     const ps = (g.players || []).map((p, i) => ({ index: i, name: p.name, score: Number(p.score) || 0, members: p.members }));
     ps.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
     let place = 0, last = null;
@@ -92,8 +97,15 @@
   }
   function modelOf(g) {
     const gk = gameKeyOf(g), R = RT();
-    if (R && R.describeRecord) { try { return R.describeRecord(g); } catch (_) {} }
-    return fallbackModel(g, gk);
+    let model = null;
+    if (R && R.describeRecord) { try { model = R.describeRecord(g); } catch (_) { model = null; } }
+    if (!model) model = fallbackModel(g, gk);
+    const SS = global.SocialScoring;
+    if (model && SS && typeof SS.rankFeedPlayers === 'function' && Array.isArray(g.players) && g.players.some((p) => p && ((p.meta && (p.meta.team_id || p.meta.nertz_mode === 'teams')) || (Array.isArray(p.members) && p.members.length)))) {
+      const ranked = SS.rankFeedPlayers(g.players, { low: !!(g.low || (g.meta && g.meta.low)) });
+      model = Object.assign({}, model, { players: ranked });
+    }
+    return model;
   }
   function variationOf(g, m) {
     const v = (g && g.v22VariationName) || (m && m.version) || (g && g.version) || '';

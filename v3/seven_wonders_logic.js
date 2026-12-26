@@ -91,9 +91,28 @@
     return Math.max(min, Math.min(max, n));
   }
 
-  function parseCategoryValue(cat, raw) {
+  function militaryBounds(game) {
+    const exp = game && game.expansions ? game.expansions : {};
+    // Base military is 6 conflicts: max +18 / min -6. Armada adds naval tokens scored
+    // on the Armada row; Military itself stays on the base conflict tokens.
+    if (exp.armada) return { min: -6, max: 18 };
+    return { min: -6, max: 18 };
+  }
+  function armadaBounds() {
+    // Naval tokens: Age I/II/III defeats -1/-2/-3 and victories up to +3/+5/+7.
+    return { min: -6, max: 18 };
+  }
+  function parseCategoryValue(cat, raw, game) {
     const meta = CATEGORY_META[cat];
     if (!meta) return 0;
+    if (cat === 'military') {
+      const b = militaryBounds(game);
+      return clampInt(raw, b.min, b.max);
+    }
+    if (cat === 'armada') {
+      const b = armadaBounds();
+      return clampInt(raw, b.min, b.max);
+    }
     if (meta.signed) return clampInt(raw, -999, 999);
     return clampInt(raw, 0, 999);
   }
@@ -137,11 +156,11 @@
     };
   }
 
-  function normalizeScores(raw) {
+  function normalizeScores(raw, game) {
     const src = (raw && typeof raw === 'object') ? raw : {};
     const out = emptyScores();
     for (const key of Object.keys(out)) {
-      out[key] = parseCategoryValue(key, src[key]);
+      out[key] = parseCategoryValue(key, src[key], game);
     }
     return out;
   }
@@ -443,7 +462,7 @@
       return swSetScienceOverride(game, playerIdx, Math.max(0, cur + clampInt(delta, -999, 999)));
     }
     pushUndo(game);
-    const nextVal = parseCategoryValue(key, (p.scores[key] || 0) + clampInt(delta, -999, 999));
+    const nextVal = parseCategoryValue(key, (p.scores[key] || 0) + clampInt(delta, -999, 999), game);
     p.scores[key] = nextVal;
     recomputePlayer(p, game.expansions);
     return p;
@@ -458,7 +477,7 @@
       return swSetScienceOverride(game, playerIdx, val);
     }
     pushUndo(game);
-    p.scores[key] = parseCategoryValue(key, val);
+    p.scores[key] = parseCategoryValue(key, val, game);
     recomputePlayer(p, game.expansions);
     return p;
   }

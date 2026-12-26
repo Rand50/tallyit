@@ -93,6 +93,11 @@
   // Keep playing: close the sheet and leave the open game completely untouched.
   function keepPlaying() {
     closeSheetDom();
+    try {
+      const st = global.ScoreTracker;
+      if (st && typeof st.continueAfterTarget === 'function') st.continueAfterTarget();
+      else if (global.HeartsUI && typeof global.HeartsUI.continuePlaying === 'function') global.HeartsUI.continuePlaying();
+    } catch (_) {}
     return true;
   }
   function closeEndGameModal() { return keepPlaying(); }

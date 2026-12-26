@@ -193,9 +193,30 @@
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
   // snapshot too, so one undo reverses exactly one action.
+  function customEnsureRound() {
+    if (!currentGame || currentGame.type !== 'other') return;
+    if (!Number.isFinite(Number(currentGame.customRound)) || Number(currentGame.customRound) < 1) currentGame.customRound = 1;
+    if (!Array.isArray(currentGame.customRoundBy)) currentGame.customRoundBy = [];
+  }
+  function customNoteRoundScore(idx) {
+    if (!currentGame || currentGame.type !== 'other' || idx == null) return;
+    customEnsureRound();
+    if (!currentGame.customRoundBy.includes(idx)) currentGame.customRoundBy.push(idx);
+    if (currentGame.players.every((_, i) => currentGame.customRoundBy.includes(i))) {
+      currentGame.customRound += 1;
+      currentGame.customRoundBy = [];
+    }
+  }
+  function customRoundLabel() {
+    customEnsureRound();
+    return currentGame && currentGame.type === 'other' ? (Number(currentGame.customRound) || 1) : ((currentGame && currentGame.rounds.length) || 0) + 1;
+  }
   function customSnap() {
+    customEnsureRound();
     return {
       players: currentGame.players.map((p) => ({ ...p })),
+      customRound: currentGame.customRound,
+      customRoundBy: (currentGame.customRoundBy || []).slice(),
       rounds: currentGame.rounds.map((r) => ({
         ...r,
         prev: Array.isArray(r.prev) ? r.prev.slice() : r.prev,
@@ -217,6 +238,8 @@
     const snap = currentGame.customUndo.pop();
     currentGame.players = snap.players;
     currentGame.rounds = snap.rounds;
+    if (snap.customRound != null) currentGame.customRound = snap.customRound;
+    if (Array.isArray(snap.customRoundBy)) currentGame.customRoundBy = snap.customRoundBy.slice();
     scoringPlayer = null;
     persistActive();
     renderActive();
@@ -1099,7 +1122,7 @@
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
-    if (g.id === 'other') currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' };
+    if (g.id === 'other') { currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = []; }
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1224,6 +1247,7 @@
       return;
     }
     if (currentGame && currentGame.type === 'other') customPushUndo();
+    const scoredIdx = scoringPlayer;
     const prev = currentGame.players.map((p) => p.score);
     currentGame.players.forEach((p, i) => { p.score = prev[i] + (Number(deltas[i]) || 0); });
     if (isCatan()) {
@@ -1234,6 +1258,7 @@
       }
     }
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, deltas: currentGame.players.map((p, i) => p.score - prev[i]), detail: detail || null });
+    if (currentGame.type === 'other') customNoteRoundScore(scoredIdx);
     scoringPlayer = null;
     persistActive();
     renderActive();
@@ -1260,6 +1285,7 @@
       const p = currentGame.players[r.detail.player];
       CATAN_CATS.forEach((c) => { p.breakdown[c.key] = Math.max(0, (p.breakdown[c.key] || 0) - (r.detail.breakdown[c.key] || 0)); });
     }
+    if (isCatan()) currentGame.players.forEach((p) => catanReconcileAwards(p));
     if (!isCatan()) { scoringPlayer = null; f7 = null; }
     persistActive();
     renderActive();
@@ -1523,6 +1549,11 @@
     if (!info || !info.reached || !currentGame) return false;
     return currentGame.type === 'catan' || currentGame.type === 'flip7' || currentGame.type === 'nertz' || currentGame.type === 'other';
   }
+  function continueAfterTarget() {
+    if (!currentGame) return false;
+    if (currentGame.type === 'hearts' && HeartsUI && typeof HeartsUI.continuePlaying === 'function') return HeartsUI.continuePlaying();
+    return false;
+  }
   function f7HasPendingInput() {
     if (!isFlip7() || scoringPlayer === null || !f7) return false;
     if (f7.bust) return true;
@@ -1626,7 +1657,7 @@
     byId('gen-title').textContent = g.name;
     const t = currentGame.target;
     const low = isLowGame(currentGame);
-    byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${currentGame.rounds.length + 1}`].filter(Boolean).join(' · ');
+    byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${customRoundLabel()}`].filter(Boolean).join(' · ');
     const sorted = currentGame.players.map((p, idx) => ({ ...p, idx })).sort((a, b) => (low ? a.score - b.score : b.score - a.score) || a.idx - b.idx);
     const lead = sorted.length ? sorted[0].score : null;
     byId('gen-leaderboard').innerHTML = sorted.map((p, r) => `
@@ -1676,7 +1707,7 @@
     const g = gameById(currentGame.type);
     if (padMode === 'simple' || !g.detailedLabel) {
       form.innerHTML = `<label class="small" for="simple-pts">Points this round (negative allowed)</label>
-        <input type="number" id="simple-pts" value="0" inputmode="numeric">
+        <input type="number" id="simple-pts" value="" placeholder="0" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();commitSimplePoints()}">
         <div class="action-bar"><button class="btn primary" type="button" id="commit-simple" onclick="commitSimplePoints()">Add</button>${cancelBtn}</div>`;
       return;
     }
@@ -1738,7 +1769,10 @@
   function flipToggle(kind, val) {
     if (!flip) return;
     const tog = (arr, x) => { const i = arr.indexOf(x); i >= 0 ? arr.splice(i, 1) : arr.push(x); };
-    if (kind === 'n') { tog(flip.numbers, val); byId('f7n' + val).classList.toggle('active', flip.numbers.includes(val)); }
+    if (kind === 'n') {
+      if (!flip.numbers.includes(val) && flip.numbers.length >= 7) return;
+      tog(flip.numbers, val); byId('f7n' + val).classList.toggle('active', flip.numbers.includes(val));
+    }
     if (kind === 'm') { tog(flip.mods, val); byId('f7m' + val).classList.toggle('active', flip.mods.includes(val)); }
     if (kind === 'x2') { flip.x2 = !flip.x2; byId('f7x2').classList.toggle('active', flip.x2); }
     if (kind === 'bust') { flip.bust = !flip.bust; byId('f7bust').classList.toggle('active', flip.bust); }
@@ -1859,9 +1893,16 @@
     setHidden(byId('f7-hint'), scoringPlayer !== null);
     renderF7Drawer();
   }
+  function f7PlayerScoredThisRound(idx) {
+    if (!isFlip7() || !currentGame) return false;
+    const round = f7Round();
+    const count = currentGame.rounds.filter((r) => r.mode === 'flip7' && r.detail && r.detail.player === idx).length;
+    return count >= round;
+  }
   function f7Select(idx) {
     if (!isFlip7() || !currentGame.players[idx]) return;
     if (scoringLockedByTarget()) return;
+    if (f7PlayerScoredThisRound(idx)) return;
     if (scoringPlayer !== idx || !f7) f7 = { numbers: [], x2: false, mods: [], bust: false, mode: (f7 && f7.mode) || 'cards', manual: '' };
     scoringPlayer = idx;
     renderFlip7();
@@ -1935,7 +1976,10 @@
   function f7Toggle(kind, val) {
     if (!f7) return;
     const tog = (arr, x) => { const i = arr.indexOf(x); i >= 0 ? arr.splice(i, 1) : arr.push(x); };
-    if (kind === 'n') tog(f7.numbers, val);
+    if (kind === 'n') {
+      if (!f7.numbers.includes(val) && f7.numbers.length >= 7) return;
+      tog(f7.numbers, val);
+    }
     if (kind === 'm') tog(f7.mods, val);
     if (kind === 'x2') f7.x2 = !f7.x2;
     if (kind === 'bust') f7.bust = !f7.bust;
@@ -1960,6 +2004,7 @@
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
     if (scoringLockedByTarget()) return null;
+    if (f7PlayerScoredThisRound(scoringPlayer)) return null;
     const idx = scoringPlayer, c = f7Calc();
     const detail = f7.mode === 'num'
       ? { player: idx, manual: true, value: c.manual, bust: f7.bust, total: c.total, flip7: false }
@@ -2069,7 +2114,7 @@
     const prevBd = currentGame.players.map((p) => ({ ...emptyBreakdown(), ...(p.breakdown || {}) }));
     currentGame.players.forEach((p) => { p.breakdown = { ...emptyBreakdown(), ...(p.breakdown || {}) }; });
     mutate(currentGame.players);
-    currentGame.players.forEach((p) => { p.score = Math.max(0, Number(p.score) || 0); });
+    currentGame.players.forEach((p) => { p.score = Math.max(0, Number(p.score) || 0); catanReconcileAwards(p); });
     const deltas = currentGame.players.map((p, i) => p.score - prev[i]);
     if (deltas.every((d) => d === 0) && JSON.stringify(prevBd) === JSON.stringify(currentGame.players.map((p) => p.breakdown))) return false;
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, prevBd, deltas, detail: detail || null });
@@ -2129,10 +2174,25 @@
     renderCatanLeaderboard(); renderCatanPad(); renderCatanActions();
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
   }
+  function catanAwardVp(p) {
+    const bd = (p && p.breakdown) || {};
+    return UNIQUE_CATS.reduce((s, key) => s + ((bd[key] || 0) > 0 ? 2 : 0), 0);
+  }
+  function catanReconcileAwards(p) {
+    if (!p) return;
+    p.breakdown = { ...emptyBreakdown(), ...(p.breakdown || {}) };
+    // A holder cannot keep Longest Road / Largest Army once VP falls below the award total.
+    UNIQUE_CATS.slice().reverse().forEach((key) => {
+      if ((p.breakdown[key] || 0) > 0 && (Number(p.score) || 0) < catanAwardVp(p)) p.breakdown[key] = 0;
+    });
+  }
   function catanStep(d) {
     if (scoringLockedByTarget()) return;
     const idx = cgSelected(); if (idx === null) return;
-    const ok = commitCatan((ps) => { ps[idx].score += d; }, 'simple', { player: idx, step: d });
+    const ok = commitCatan((ps) => {
+      ps[idx].score += d;
+      if (d < 0) catanReconcileAwards(ps[idx]);
+    }, 'simple', { player: idx, step: d });
     if (ok) cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val']);
   }
   function catanAction(key) {
@@ -2140,7 +2200,16 @@
     const c = CATAN_CATS.find((x) => x.key === key); const idx = cgSelected();
     if (!c || idx === null) return;
     const me = currentGame.players[idx];
-    if (UNIQUE_CATS.includes(key) && (me.breakdown || {})[key] > 0) { cgToast(`${me.name} already holds ${c.label}`); return; }
+    if (UNIQUE_CATS.includes(key) && (me.breakdown || {})[key] > 0) {
+      const okOff = commitCatan((ps) => {
+        ps[idx].breakdown[key] = 0;
+        ps[idx].score -= c.vp;
+      }, 'detailed', { player: idx, breakdown: { [key]: -1 } });
+      if (!okOff) return;
+      cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', `.cg-act[data-cat="${key}"]`]);
+      cgToast(`${me.name} dropped ${c.label}`);
+      return;
+    }
     let from = null;
     const ok = commitCatan((ps) => {
       if (UNIQUE_CATS.includes(key)) {
@@ -2622,8 +2691,9 @@
     let body = '';
     if (nzSheetKind === 'target') {
       body = head('Target Score') + `<p class="nz-sheet-note">First to reach this score wins.</p>
-        <div class="nz-field-row"><input type="number" inputmode="numeric" class="nz-field" id="nz-target-input" value="${g.target}" aria-label="Target score">
+        <div class="nz-field-row"><input type="number" inputmode="numeric" class="nz-field" id="nz-target-input" value="${g.target}" aria-label="Target score" min="1">
         <button type="button" class="nz-sheet-btn primary" id="nz-target-save" onclick="nzUiSaveTarget()">Save</button></div>
+        <p class="nz-sheet-note" id="nz-target-error" hidden></p>
         <div class="nz-quick-row">${[50, 75, 100, 150, 200].map((v) => `<button type="button" class="nz-quick${v === g.target ? ' active' : ''}" onclick="nzUiSaveTarget(${v})">${v}</button>`).join('')}</div>`;
     } else if (nzSheetKind === 'add') {
       const inGame = new Set(g.players.map((p) => lc(p.name)));
@@ -2655,7 +2725,18 @@
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;
-    const t = NZL().nzSetTarget(currentGame, v !== undefined ? v : (byId('nz-target-input') || {}).value);
+    const raw = v !== undefined ? v : (byId('nz-target-input') || {}).value;
+    const n = parseInt(String(raw ?? '').trim(), 10);
+    const err = byId('nz-target-error');
+    if (!Number.isFinite(n) || n < 1 || String(raw).trim() === '') {
+      if (err) { err.hidden = false; err.textContent = 'Target score must be a positive integer (1 or more).'; }
+      return null;
+    }
+    const t = NZL().nzSetTarget(currentGame, n);
+    if (t && t.ok === false) {
+      if (err) { err.hidden = false; err.textContent = t.error || 'Target score must be a positive integer (1 or more).'; }
+      return null;
+    }
     nzCloseSheet(); nzCommit(true); return t;
   }
   function nzUiAddPlayer(quickIdx) {
@@ -2784,8 +2865,8 @@
     // Footer
     byId('sw-btn-prev').disabled = idx === 0;
     const last = idx === cats.length - 1;
-    byId('sw-btn-next').disabled = last;
-    byId('sw-btn-next-label').textContent = last ? 'Last Category' : 'Next: ' + L.CATEGORY_META[cats[idx + 1]].label;
+    byId('sw-btn-next').disabled = false;
+    byId('sw-btn-next-label').textContent = last ? 'Finish' : 'Next: ' + L.CATEGORY_META[cats[idx + 1]].label;
     const swUndoBtn = byId('sw-btn-undo'); if (swUndoBtn) swUndoBtn.disabled = !(g.undoStack && g.undoStack.length);
   }
   function swRenderLeaderboard() {
@@ -2907,7 +2988,14 @@
   function swStepCategory(dir) {
     if (!isSw()) return null;
     const g = currentGame;
-    if (dir > 0) swMarkDone(g.activeCategory);
+    if (dir > 0) {
+      swMarkDone(g.activeCategory);
+      const cats = SWL().swGetActiveCategories(g);
+      if (cats.length && g.activeCategory === cats[cats.length - 1]) {
+        swEditKey = null; swCommit();
+        return swFinishGame();
+      }
+    }
     const r = dir < 0 ? SWL().swPrevCategory(g) : SWL().swNextCategory(g);
     swEditKey = null; swCommit(); swScrollCard(); return r;
   }
@@ -3912,6 +4000,14 @@
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
       return res;
     },
+    continuePlaying() {
+      if (!isHt() || !currentGame) return false;
+      currentGame.isGameOver = false;
+      currentGame.htKeepPlaying = true;
+      persistActive();
+      renderHearts();
+      return true;
+    },
     undoHand() {
       if (!isHt()) return null; htEnsure();
       if (heartsHasPending()) {
@@ -4051,11 +4147,12 @@
   const QW_SHAPES = ['circle', 'square', 'diamond', 'clover', 'star', 'burst'];
   let qwMsg = '';
   function qwFreshDraft(idx) { return { idx: typeof idx === 'number' ? idx : 0, points: 0, qwirkles: 0, wentOut: false, picked: null }; }
+  function qwClearCustomInput() { const inp = byId('qw-custom-input'); if (inp) inp.value = ''; }
   function qwStartGame() {
     const L = QWL(); if (!L || !currentGame) return;
     currentGame.qw = L.initState({ players: currentGame.players.map((p) => ({ name: p.name })), houseRules: currentGame.houseRules || {}, target: currentGame.target || 0 });
     currentGame.qwDraft = qwFreshDraft(currentGame.qw.currentPlayerIndex);
-    qwMsg = ''; qwSync();
+    qwMsg = ''; qwClearCustomInput(); qwSync();
   }
   function qwEnsure() {
     const L = QWL(); if (!L || !currentGame) return null;
@@ -4136,7 +4233,7 @@
   }
   const QwirkleUI = {
     render: () => { if (isQw()) renderQwirkle(); },
-    selectPlayer(i) { if (!isQw() || !currentGame.players[i]) return; qwEnsure(); currentGame.qwDraft.idx = i; qwMsg = ''; persistActive(); renderQwirkle(); },
+    selectPlayer(i) { if (!isQw() || !currentGame.players[i]) return; qwEnsure(); currentGame.qwDraft.idx = i; qwMsg = ''; qwClearCustomInput(); persistActive(); renderQwirkle(); },
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
@@ -4148,11 +4245,20 @@
       if (inp) inp.value = '';
       QwirkleUI.addPoints(v); currentGame.qwDraft.picked = null; renderQwirkle();
     },
-    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; persistActive(); renderQwirkle(); },
+    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; qwClearCustomInput(); persistActive(); renderQwirkle(); },
     toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     addTurn() {
       if (!isQw()) return null; const q = qwEnsure(), L = QWL(), d = currentGame.qwDraft;
+      const inp = byId('qw-custom-input');
+      const raw = inp ? String(inp.value || '').trim() : '';
+      if (raw) {
+        const v = Number(raw);
+        if (!Number.isFinite(v) || v < 0 || v > 99) { qwMsg = 'Enter a points number first.'; renderQwirkle(); return null; }
+        d.points = Math.min(999, (Number(d.points) || 0) + Math.trunc(v));
+        d.picked = null;
+        if (inp) inp.value = '';
+      }
       let res;
       if (!d.points && !d.qwirkles && !d.wentOut) res = L.passTurn(q, d.idx);
       // Went Out always ends the game here: the bag counter is a manual aid, so a table that says it is out wins the +6
@@ -4160,6 +4266,7 @@
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
       currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
+      qwClearCustomInput();
       qwCommit();
       if (q.isGameOver) openLogSheet();
       return res;
@@ -4171,6 +4278,7 @@
       if (!res.ok) return null;
       const u = res.undone;
       currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; currentGame.qwDraftDirty = false; qwMsg = '';
+      qwClearCustomInput();
       qwCommit(); return u;
     },
     editBag() {
@@ -6405,7 +6513,8 @@
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive,
-      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget }
+      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget,
+      continueAfterTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 

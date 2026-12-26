@@ -12,7 +12,14 @@
   const ROUTE_POINTS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 8: 21 };
   const STARTING_TRAINS = [45, 40, 35];
   const BONUS_CARDS = ['longest', 'globetrotter', 'both', 'none'];
-  const TICKET_CHIPS = [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21];
+  const TICKET_CHIPS_USA = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 22];
+  const TICKET_CHIPS_EUROPE = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21];
+  const TICKET_CHIPS = TICKET_CHIPS_USA;
+  function ticketChipsFor(edition) {
+    const ed = String(edition || 'usa').toLowerCase();
+    if (ed === 'europe') return TICKET_CHIPS_EUROPE.slice();
+    return TICKET_CHIPS_USA.slice();
+  }
   const STATION_POINTS = 4;
   const LONGEST_POINTS = 10;
   const GLOBETROTTER_POINTS = 15;
@@ -359,7 +366,7 @@
   }
 
   const api = {
-    GAME_KEY, COLORS, ROUTE_POINTS, STARTING_TRAINS, BONUS_CARDS, TICKET_CHIPS,
+    GAME_KEY, COLORS, ROUTE_POINTS, STARTING_TRAINS, BONUS_CARDS, TICKET_CHIPS, TICKET_CHIPS_USA, TICKET_CHIPS_EUROPE, ticketChipsFor,
     STATION_POINTS, LONGEST_POINTS, GLOBETROTTER_POINTS, TEAM_NAMES,
     createGame, claimRoute, recordTicket, setStations, toggleBonus,
     canUndo, undo, standings, finish, normalizeRules, liveScore

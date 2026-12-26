@@ -3,7 +3,7 @@
   'use strict';
   var doc = global.document;
   var selected = 0;
-  var ticketValue = 10;
+  var ticketValue = null;
   var ticketMode = 'completed';
   var logOpen = false;
 
@@ -109,7 +109,11 @@
   function renderChips() {
     var box = $('ttr-ticket-chips'); if (!box) return;
     box.textContent = '';
-    (api() && api().TICKET_CHIPS || [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21]).forEach(function (n) {
+    var s = state();
+    var chips = (api() && api().ticketChipsFor)
+      ? api().ticketChipsFor(s && s.rules && s.rules.edition)
+      : (api() && api().TICKET_CHIPS) || [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 22];
+    chips.forEach(function (n) {
       var b = doc.createElement('button');
       b.type = 'button';
       b.className = 'ttr-chip' + (ticketValue === n ? ' is-on' : '');
@@ -133,6 +137,8 @@
     var s = state(); if (!s) return;
     if (!needSeat(s)) return;
     ticketMode = mode;
+    ticketValue = null;
+    var custom = $('ttr-ticket-custom'); if (custom) custom.value = '';
     var sheet = $('ttr-ticket-sheet');
     var title = $('ttr-ticket-title');
     if (title) title.textContent = mode === 'failed' ? 'Failed ticket value' : 'Completed ticket value';
@@ -237,7 +243,9 @@
     if (confirm) confirm.addEventListener('click', function () {
       var A = api(), s = state(); if (!A || !s) return;
       if (!needSeat(s)) return;
-      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: currentTicketValue() }));
+      var value = currentTicketValue();
+      if (value == null || value === '' || !Number.isFinite(Number(value))) { showMsg('Tap a ticket value first.'); return; }
+      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: Number(value) }));
     });
     var sheet = $('ttr-ticket-sheet');
     if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeTicketSheet(); });

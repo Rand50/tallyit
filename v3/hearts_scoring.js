@@ -162,7 +162,7 @@
     const standings = getStandings(state);
     const winners = standings.filter((s) => s.isWinner);
 
-    state.isGameOver = reached;
+    state.isGameOver = reached && !state.htKeepPlaying;
     state.winnerNames = reached ? winners.map((w) => w.name) : [];
     state.winner = state.winnerNames.join(', ');
     state.nextPass = getPassDirection((state.hands || []).length, players.length);
@@ -303,6 +303,7 @@
    */
   function scoreHand(state, entries, opts) {
     initState(state);
+    state.htKeepPlaying = false;
     const rules = resolveRules(state);
     const check = validateHand(state, entries, opts);
     if (!check.ok) return check;

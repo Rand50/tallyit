@@ -47,10 +47,10 @@ function makeDoc() {
   return doc;
 }
 
-t('cache version is v114-p0-scoring-integrity-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v114-p0-scoring-integrity-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v114-p0-scoring-integrity-2026-12-26'/m);
-  assert.match(read('game_tracker.html'), /content="v114-p0-scoring-integrity-2026-12-26"/);
+t('cache version is v115-scoring-bugs-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v115-scoring-bugs-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v115-scoring-bugs-2026-12-26'/m);
+  assert.match(read('game_tracker.html'), /content="v115-scoring-bugs-2026-12-26"/);
 });
 
 t('keyboard module treats text, search, and number fields as keyboard fields', () => {

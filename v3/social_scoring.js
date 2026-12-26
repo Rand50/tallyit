@@ -554,6 +554,56 @@
   // 3. Personal History & Group Leaderboard Engine
   // =========================================================================
 
+  function teamKeyOf(p) {
+    if (!p || typeof p !== 'object') return null;
+    const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+    if (meta.team_id) return 'id:' + String(meta.team_id);
+    if (meta.team_name) return 'name:' + String(meta.team_name);
+    if (p.team_id) return 'id:' + String(p.team_id);
+    if (Array.isArray(p.members) && p.members.length) return 'row:' + String(p.name || '');
+    if (p.isTeam) return 'row:' + String(p.name || '');
+    if (meta.nertz_mode === 'teams' && meta.team_name) return 'name:' + String(meta.team_name);
+    return null;
+  }
+
+  function rankFeedPlayers(players, opts) {
+    const list = Array.isArray(players) ? players.map((p, i) => Object.assign({ index: i }, p || {})) : [];
+    const low = !!(opts && opts.low);
+    const keys = list.map(teamKeyOf);
+    const teamGame = keys.some(Boolean);
+    let rows;
+    if (teamGame) {
+      const groups = [];
+      const seen = new Map();
+      list.forEach((p, i) => {
+        const key = keys[i] || ('solo:' + i);
+        if (!seen.has(key)) {
+          const row = Object.assign({}, p, {
+            name: (p.meta && p.meta.team_name) || p.name,
+            score: Number(p.score) || 0,
+            members: Array.isArray(p.members) && p.members.length ? p.members.slice() : [{ name: p.name, userId: p.userId || null }]
+          });
+          seen.set(key, groups.length);
+          groups.push(row);
+        } else {
+          const row = groups[seen.get(key)];
+          row.members = (row.members || []).concat([{ name: p.name, userId: p.userId || null }]);
+        }
+      });
+      rows = groups;
+    } else {
+      rows = list.map((p) => Object.assign({}, p, { score: Number(p.score) || 0 }));
+    }
+    rows.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+    let place = 0, last = null;
+    rows.forEach((p, k) => {
+      if (last === null || p.score !== last) { place = k + 1; last = p.score; }
+      p.place = place;
+      p.isWinner = place === 1;
+    });
+    return rows;
+  }
+
   function normalizeSharedGameRecord(raw, currentUserId) {
     if (!raw || typeof raw !== 'object') return null;
     const summary = (raw.summary && typeof raw.summary === 'object') ? raw.summary : {};
@@ -563,7 +613,7 @@
       ? raw.participants
       : (Array.isArray(raw.game_participants) ? raw.game_participants : []);
 
-    const players = rawParticipants.map((p) => {
+    let players = rawParticipants.map((p) => {
       const userId = extractUserId(p, false);
       const name = extractProfileName(p) || 'Player';
       const pMeta = (p && p.meta && typeof p.meta === 'object') ? p.meta : {};
@@ -598,6 +648,7 @@
       }
       return out;
     });
+    if (players.some((p) => teamKeyOf(p))) players = rankFeedPlayers(players, { low: Boolean(meta.low) });
 
     if (isSevenWondersType(gameType)) {
       const SW = sevenWondersApi();
@@ -1030,7 +1081,9 @@
     computeWinnersForGame,
     buildSharedGamePayload,
     mergePersonalHistory,
-    computeGroupLeaderboard
+    computeGroupLeaderboard,
+    rankFeedPlayers,
+    normalizeSharedGameRecord
   };
 
   global.SocialScoring = api;

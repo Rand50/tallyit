@@ -575,6 +575,28 @@
       return 0;
     });
     rows.forEach((r) => { r.isWinner = rows.length > 0 && r.place === 1; });
+    const teamKey = (i) => {
+      const p = (rec.players || [])[i] || {};
+      const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+      if (meta.team_id) return 'id:' + String(meta.team_id);
+      if (meta.team_name) return 'name:' + String(meta.team_name);
+      return null;
+    };
+    if ((rec.players || []).some((_, i) => teamKey(i))) {
+      const groups = new Map();
+      rows.forEach((r) => {
+        const key = teamKey(r.index) || ('solo:' + r.index);
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(r);
+      });
+      const teams = [...groups.values()].map((members) => ({ score: members[0].score, members }));
+      teams.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+      let place = 0, last = null;
+      teams.forEach((team, k) => {
+        if (last === null || team.score !== last) { place = k + 1; last = team.score; }
+        team.members.forEach((r) => { r.place = place; r.isWinner = place === 1; });
+      });
+    }
     return rows;
   }
 
