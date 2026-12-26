@@ -48,6 +48,9 @@
     max-height: none !important;
     min-height: 100svh !important;
     height: 100svh !important;
+  }
+  html.tt-gt-on body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]),
+  html body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #btc-shell,
@@ -59,27 +62,27 @@
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body,
-  html body.tt-kb-open .az-body,
-  html body.tt-kb-open .b2c-body,
-  html body.tt-kb-open .lb-body {
+  html body.tt-kb-open .btc-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .az-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .b2c-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .lb-body:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
-  html body.tt-kb-open #b2c-shell,
-  html body.tt-kb-open #ws-shell,
-  html body.tt-kb-open #ttr-shell,
-  html body.tt-kb-open #tm-shell,
-  html body.tt-kb-open #ca-shell,
-  html body.tt-kb-open #az-shell,
-  html body.tt-kb-open #yz-shell,
-  html body.tt-kb-open #ld-shell,
-  html body.tt-kb-open #lb-shell,
-  html body.tt-kb-open #wy-shell,
-  html body.tt-kb-open #bg-shell,
-  html body.tt-kb-open #hm-shell,
-  html body.tt-kb-open #eu-shell,
-  html body.tt-kb-open #ht-shell,
-  html body.tt-kb-open #catan-board {
+  html body.tt-kb-open #b2c-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ws-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ttr-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #tm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ca-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #az-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #yz-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ld-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #lb-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #wy-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #bg-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #hm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #eu-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ht-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #catan-board:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
 }

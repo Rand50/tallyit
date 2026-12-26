@@ -199,10 +199,27 @@
     paintStandings(s, A);
   }
 
+  function renderedRowKeys(host) {
+    var rows = host.querySelectorAll('.btc-row');
+    var keys = [];
+    for (var i = 0; i < rows.length; i++) keys.push((rows[i].dataset && rows[i].dataset.key) || '');
+    return keys;
+  }
+
+  function sameActiveRows(host, s, A) {
+    var have = renderedRowKeys(host);
+    var want = A.activeRows(s);
+    if (!have.length || have.length !== want.length) return false;
+    for (var i = 0; i < want.length; i++) {
+      if (have[i] !== want[i].key) return false;
+    }
+    return true;
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
     bindRows();
-    if (typingDirect() && host.querySelector('.btc-row')) {
+    if (sameActiveRows(host, s, A)) {
       paintRowValues(s, A);
       return;
     }

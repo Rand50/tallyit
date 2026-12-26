@@ -26530,6 +26530,9 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     max-height: none !important;
     min-height: 100svh !important;
     height: 100svh !important;
+  }
+  html.tt-gt-on body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]),
+  html body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #btc-shell,
@@ -26541,27 +26544,27 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body,
-  html body.tt-kb-open .az-body,
-  html body.tt-kb-open .b2c-body,
-  html body.tt-kb-open .lb-body {
+  html body.tt-kb-open .btc-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .az-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .b2c-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .lb-body:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
-  html body.tt-kb-open #b2c-shell,
-  html body.tt-kb-open #ws-shell,
-  html body.tt-kb-open #ttr-shell,
-  html body.tt-kb-open #tm-shell,
-  html body.tt-kb-open #ca-shell,
-  html body.tt-kb-open #az-shell,
-  html body.tt-kb-open #yz-shell,
-  html body.tt-kb-open #ld-shell,
-  html body.tt-kb-open #lb-shell,
-  html body.tt-kb-open #wy-shell,
-  html body.tt-kb-open #bg-shell,
-  html body.tt-kb-open #hm-shell,
-  html body.tt-kb-open #eu-shell,
-  html body.tt-kb-open #ht-shell,
-  html body.tt-kb-open #catan-board {
+  html body.tt-kb-open #b2c-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ws-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ttr-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #tm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ca-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #az-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #yz-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ld-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #lb-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #wy-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #bg-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #hm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #eu-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ht-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #catan-board:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
 }
@@ -29355,12 +29358,17 @@ html.tt-vv-kb #login-view {
 
 html.tt-vv-kb #view-social,
 html.tt-vv-kb #view-history,
-html.tt-vv-kb #setup-screen,
-html.tt-vv-kb #view-active.view.active {
+html.tt-vv-kb #setup-screen {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
-html.tt-vv-kb [data-tt-kb-pad="1"] {
+/* Inner-scroll games (Between Two Castles .btc-body and other
+   --tt-gt-view-max shells) pad only that scroller via data-tt-kb-pad.
+   Do not also pad #view-active, or the page grows a second scroll track. */
+
+html.tt-vv-kb [data-tt-kb-pad="1"],
+html.tt-vv-kb body .btc-body[data-tt-kb-pad="1"],
+html.tt-vv-kb body #view-active[data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
@@ -30320,6 +30328,201 @@ body.v109-admin-editorial .tt-fbx-select {
   body.v109-admin-editorial .v25-admin-spin {
     animation: none;
   }
+}
+
+</style>
+<style id="v110-light-icon-contrast-css">
+/* TallyIt v110: high-contrast icons on light/editorial Setup chrome.
+   Setup-only. Game Scoring screens keep their approved themes.
+   Safe-area padding and keyboard clearance are left unchanged. */
+
+/* ---- Brand mark on every Setup header: cream tally on ink badge ---- */
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark,
+body.v110-setup .app-header .app-brand-mark {
+  background: #1A1816 !important;
+  border-color: #1A1816 !important;
+  color: #FBF8F3 !important;
+}
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark svg,
+body.v110-setup .app-header .app-brand-mark svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+
+/* Dark-canvas Setup headers keep charcoal buttons, with cream icons instead of muted grey */
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu {
+  color: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg circle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg circle {
+  fill: #FBF8F3 !important;
+}
+
+/* ---- Light-canvas Setup headers: cream utility buttons, ink icons ---- */
+body.v110-light-setup .app-header .v20-fs-btn,
+body.v110-light-setup .app-header .v20-hmenu-btn,
+body.v110-light-setup .app-header #btn-activity,
+body.v110-light-setup .app-header #btn-fullscreen-toggle,
+body.v110-light-setup .app-header #btn-header-menu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity {
+  background: #FBF8F3 !important;
+  border: 1px solid rgba(26, 24, 22, 0.22) !important;
+  color: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-fs-btn svg,
+body.v110-light-setup .app-header .v20-hmenu-btn svg,
+body.v110-light-setup .app-header #btn-activity svg,
+body.v110-light-setup .app-header #btn-fullscreen-toggle svg,
+body.v110-light-setup .app-header #btn-header-menu svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-hmenu-btn svg circle,
+body.v110-light-setup .app-header #btn-header-menu svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg circle {
+  fill: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header #btn-activity .tt-act-dot,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity .tt-act-dot {
+  background: #1A1816;
+  box-shadow: 0 0 0 2px #FBF8F3;
+}
+
+body.v110-light-setup .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .v20-hmenu {
+  background: #F6F2EA;
+  color: #1A1816;
+  border: 1px solid #D9D1C2;
+  box-shadow: 0 8px 24px rgba(40, 30, 15, 0.12);
+}
+
+body.v110-light-setup .v20-hmenu-item,
+body.v110-light-setup .v20-hmenu-name,
+body.v110-light-setup .v20-hmenu-sync,
+body.v110-light-setup .v20-hmenu-email,
+body.v110-light-setup .v20-hmenu-stamp,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-item,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-name {
+  color: #1A1816;
+}
+
+/* ---- Light Setup cards: ink arrows, remove, recent, Change Game ---- */
+#setup-screen[data-tt-setup-tone="light"] .seat-move {
+  color: #1A1816;
+  background: #FBF8F3;
+  border-color: rgba(26, 24, 22, 0.22);
+  font-weight: 800;
+}
+#setup-screen[data-tt-setup-tone="light"] .seat-move:disabled {
+  opacity: 1;
+  color: #5E564B;
+  background: #EBE4D6;
+  border-color: rgba(26, 24, 22, 0.16);
+}
+#setup-screen[data-tt-setup-tone="light"] .chip-remove,
+#app-shell #setup-screen[data-tt-setup-tone="light"] .player-chip .chip-remove {
+  color: #1A1816 !important;
+  opacity: 1 !important;
+}
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn,
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-plus {
+  color: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-forget {
+  color: #1A1816;
+  opacity: 1;
+}
+#setup-screen[data-tt-setup-tone="light"] #btn-add-player {
+  color: #1A1816;
+}
+
+/* Feedback chip on Setup: keep the speech-bubble icon inked against its own surface */
+html.tt-fb-setup .tt-fb-chip {
+  color: var(--fb-ink, #1A1816);
+}
+html.tt-fb-setup .tt-fb-chip svg {
+  color: var(--fb-ink, #1A1816);
+  stroke: currentColor;
 }
 
 </style>
@@ -51153,10 +51356,27 @@ window.SocialUI = (function () {
     paintStandings(s, A);
   }
 
+  function renderedRowKeys(host) {
+    var rows = host.querySelectorAll('.btc-row');
+    var keys = [];
+    for (var i = 0; i < rows.length; i++) keys.push((rows[i].dataset && rows[i].dataset.key) || '');
+    return keys;
+  }
+
+  function sameActiveRows(host, s, A) {
+    var have = renderedRowKeys(host);
+    var want = A.activeRows(s);
+    if (!have.length || have.length !== want.length) return false;
+    for (var i = 0; i < want.length; i++) {
+      if (have[i] !== want[i].key) return false;
+    }
+    return true;
+  }
+
   function renderRows(s, A) {
     var host = $('btc-rows'); if (!host) return;
     bindRows();
-    if (typingDirect() && host.querySelector('.btc-row')) {
+    if (sameActiveRows(host, s, A)) {
       paintRowValues(s, A);
       return;
     }
@@ -87470,7 +87690,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
    sheet is lifted into the visible visualViewport so the iOS keyboard cannot
    cover the field or its Save/Submit/Join/Cancel actions. Closed-keyboard
    layout is unchanged. Lift uses data attributes so modal class observers
-   never blur a focused field. */
+   never blur a focused field. Reveal runs on focus and keyboard-open only;
+   user scrolling is never yanked back, and closing the keyboard never
+   restores a stale scroll snapshot. */
 (function (global) {
   'use strict';
 
@@ -87494,19 +87716,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var lifted = [];
   var bars = [];
   var padded = [];
-  var snap = null;
-  var watch = null;
   var sessionOn = false;
-
-  function startWatch() {
-    if (watch) return;
-    watch = setInterval(apply, 120);
-  }
-  function stopWatch() {
-    if (!watch) return;
-    clearInterval(watch);
-    watch = null;
-  }
+  var pending = [];
+  var userMoved = false;
+  var programmaticScroll = false;
+  var lastVvHeight = null;
+  var lastPadKey = '';
+  var settleUntil = 0;
+  var pointerDrag = null;
+  var SETTLE_MS = 350;
 
   function isKeyboardField(el) {
     if (!el || !el.tagName) return false;
@@ -87533,50 +87751,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     root.style.setProperty('--tt-kb-inset', vp.inset + 'px');
   }
 
-  function addSnapNode(nodes, el) {
-    if (!el) return;
-    for (var i = 0; i < nodes.length; i++) if (nodes[i].el === el) return;
-    nodes.push({ el: el, top: el.scrollTop || 0, left: el.scrollLeft || 0 });
+  function clearPending() {
+    pending.forEach(function (id) {
+      try { global.clearTimeout(id); } catch (_) {}
+    });
+    pending = [];
   }
 
-  function snapshotScroll(field) {
-    if (snap) return;
-    var doc = global.document;
-    var nodes = [];
-    addSnapNode(nodes, doc.scrollingElement);
-    addSnapNode(nodes, doc.documentElement);
-    addSnapNode(nodes, doc.body);
-    ['view-active', 'view-social', 'view-history', 'view-new', 'setup-screen', 'login-view'].forEach(function (id) {
-      addSnapNode(nodes, doc.getElementById(id));
-    });
-    var n = field;
-    while (n && n !== doc.body) {
-      var cs = global.getComputedStyle(n);
-      if (/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflow)) addSnapNode(nodes, n);
-      n = n.parentElement;
-    }
-    snap = { win: global.scrollY || 0, nodes: nodes };
-  }
-
-  function restoreScroll() {
-    if (!snap) return;
-    try { global.scrollTo(0, snap.win || 0); } catch (_) {}
-    snap.nodes.forEach(function (item) {
-      if (!item.el) return;
-      try {
-        item.el.scrollTop = item.top || 0;
-        item.el.scrollLeft = item.left || 0;
-      } catch (_) {}
-    });
-    snap = null;
+  function later(fn, ms) {
+    pending.push(global.setTimeout(fn, ms));
   }
 
   function clearPad() {
     padded.forEach(function (item) {
       if (!item || !item.el) return;
       item.el.removeAttribute('data-tt-kb-pad');
-      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
-      else item.el.style.paddingBottom = item.prev;
+      item.el.style.removeProperty('padding-bottom');
+      if (item.prev != null) item.el.style.paddingBottom = item.prev;
     });
     padded = [];
   }
@@ -87591,6 +87782,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     lifted = [];
     bars = [];
     clearPad();
+    lastPadKey = '';
   }
 
   function isFixed(el) {
@@ -87714,23 +87906,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function scrollBy(scroller, dy) {
     if (!dy) return;
     var doc = global.document;
+    programmaticScroll = true;
     var rootScroll = !scroller || scroller === doc.documentElement || scroller === doc.body || scroller === doc.scrollingElement;
     if (rootScroll) {
       var next = Math.max(0, (global.scrollY || doc.documentElement.scrollTop || 0) + dy);
       try { global.scrollTo(0, next); } catch (_) {}
       if (doc.documentElement) doc.documentElement.scrollTop = next;
       if (doc.body) doc.body.scrollTop = next;
-      return;
+    } else {
+      scroller.scrollTop = (scroller.scrollTop || 0) + dy;
     }
-    scroller.scrollTop = (scroller.scrollTop || 0) + dy;
+    programmaticScroll = false;
   }
 
   function padScroller(el, inset) {
     if (!el) return;
-    for (var i = 0; i < padded.length; i++) if (padded[i].el === el) return;
+    var next = Math.max(inset, 0) + 24 + 'px';
+    for (var i = 0; i < padded.length; i++) {
+      if (padded[i].el === el) {
+        el.style.setProperty('padding-bottom', next, 'important');
+        return;
+      }
+    }
     padded.push({ el: el, prev: el.style.paddingBottom || null });
     el.setAttribute('data-tt-kb-pad', '1');
-    el.style.paddingBottom = Math.max(inset, 0) + 24 + 'px';
+    el.style.setProperty('padding-bottom', next, 'important');
   }
 
   function revealOverlay(field, overlay) {
@@ -87760,8 +87960,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function beginSettle() {
+    settleUntil = Date.now() + SETTLE_MS;
+    userMoved = false;
+  }
+
   function reveal(field, overlay) {
-    if (!field) return;
+    if (!field || userMoved) return;
+    beginSettle();
     if (overlay) {
       revealOverlay(field, overlay);
       return;
@@ -87798,14 +88004,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function endSession() {
     var doc = global.document;
+    clearPending();
     if (doc && doc.documentElement) doc.documentElement.classList.remove('tt-vv-kb');
     clearLift();
-    restoreScroll();
-    stopWatch();
     sessionOn = false;
+    userMoved = false;
   }
 
-  function apply() {
+  function padKey(field, hit, vp, scroller) {
+    var overlayId = hit.overlay ? (hit.overlay.id || 'overlay') : '';
+    var barId = hit.bar ? (hit.bar.id || 'bar') : '';
+    var scrollId = scroller ? (scroller.id || scroller.className || 'scroller') : '';
+    return [overlayId, barId, scrollId, vp.inset].join('|');
+  }
+
+  function apply(opts) {
+    opts = opts || {};
+    hookShowView();
     var doc = global.document;
     if (!doc || !doc.documentElement) return viewport();
     var vp = viewport();
@@ -87814,53 +88029,101 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var kbVisible = vp.inset >= 40 || vp.height < (global.innerHeight || 0) - 40;
     if (!field || !kbVisible) {
       if (sessionOn || !field) endSession();
+      lastVvHeight = vp.height;
       return vp;
     }
     doc.documentElement.classList.add('tt-vv-kb');
-    startWatch();
-    if (!sessionOn) {
-      snapshotScroll(field);
-      sessionOn = true;
-    }
-    clearLift();
+    if (!sessionOn) sessionOn = true;
     var hit = findTargets(field);
-    if (hit.overlay) {
-      hit.overlay.setAttribute('data-tt-kb-lift', '1');
-      if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
-      lifted.push(hit.overlay);
-    } else {
-      if (hit.bar) {
-        hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
-        bars.push(hit.bar);
+    var scroller = hit.overlay ? null : scrollParent(field);
+    var key = padKey(field, hit, vp, scroller);
+    if (key !== lastPadKey) {
+      clearLift();
+      if (hit.overlay) {
+        hit.overlay.setAttribute('data-tt-kb-lift', '1');
+        if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
+        lifted.push(hit.overlay);
+      } else {
+        if (hit.bar) {
+          hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
+          bars.push(hit.bar);
+        }
+        padScroller(scroller, vp.inset);
       }
-      padScroller(scrollParent(field), vp.inset);
-      padScroller(doc.getElementById('view-active'), vp.inset);
-      padScroller(doc.scrollingElement, vp.inset);
+      lastPadKey = key;
     }
-    reveal(field, hit.overlay);
+    var allowReveal = opts.reveal !== false && !userMoved;
+    if (allowReveal) reveal(field, hit.overlay);
+    lastVvHeight = vp.height;
     return vp;
+  }
+
+  function onViewportResize() {
+    var vp = viewport();
+    var shrunk = lastVvHeight != null && vp.height < lastVvHeight - 8;
+    apply({ reveal: !!(shrunk && !userMoved) });
+  }
+
+  function markUserMoved() {
+    if (programmaticScroll) return;
+    if (Date.now() < settleUntil) return;
+    userMoved = true;
+  }
+
+  function onPointerDown(e) {
+    pointerDrag = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+  }
+  function onPointerMove(e) {
+    if (!pointerDrag) return;
+    var dx = Math.abs(((e && e.clientX) || 0) - pointerDrag.x);
+    var dy = Math.abs(((e && e.clientY) || 0) - pointerDrag.y);
+    if (dx > 8 || dy > 8) markUserMoved();
+  }
+  function onPointerUp() {
+    pointerDrag = null;
+  }
+
+  function hookShowView() {
+    var current = global.showView;
+    if (typeof current !== 'function' || current.__ttKbClear) return;
+    function wrappedShowView() {
+      endSession();
+      return current.apply(this, arguments);
+    }
+    wrappedShowView.__ttKbClear = true;
+    global.showView = wrappedShowView;
   }
 
   function bind() {
     var doc = global.document;
     if (!doc || doc.__ttKbClearBound) return;
     doc.__ttKbClearBound = true;
-    var later = function () {
-      apply();
-      if (global.requestAnimationFrame) global.requestAnimationFrame(apply);
-      setTimeout(apply, 80);
-      setTimeout(apply, 280);
+    lastVvHeight = viewport().height;
+    var laterApply = function () {
+      beginSettle();
+      apply({ reveal: true });
+      if (global.requestAnimationFrame) {
+        global.requestAnimationFrame(function () { apply({ reveal: !userMoved }); });
+      }
+      later(function () { apply({ reveal: !userMoved }); }, 80);
+      later(function () { apply({ reveal: !userMoved }); }, 280);
     };
     doc.addEventListener('focusin', function (e) {
-      if (isKeyboardField(e && e.target)) later();
+      if (isKeyboardField(e && e.target)) laterApply();
     });
-    doc.addEventListener('focusout', function () { setTimeout(apply, 60); });
+    doc.addEventListener('focusout', function () { later(function () { apply({ reveal: false }); }, 60); });
+    doc.addEventListener('touchmove', markUserMoved, { passive: true });
+    doc.addEventListener('wheel', markUserMoved, { passive: true });
+    doc.addEventListener('pointerdown', onPointerDown, { passive: true });
+    doc.addEventListener('pointermove', onPointerMove, { passive: true });
+    doc.addEventListener('pointerup', onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', onPointerUp, { passive: true });
     if (global.visualViewport) {
-      global.visualViewport.addEventListener('resize', apply);
-      global.visualViewport.addEventListener('scroll', apply);
+      global.visualViewport.addEventListener('resize', onViewportResize);
     }
-    global.addEventListener('resize', apply);
-    apply();
+    global.addEventListener('resize', function () { apply({ reveal: false }); });
+    hookShowView();
+    apply({ reveal: false });
   }
 
   if (global.document) {
@@ -87871,7 +88134,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   global.TallyItKbClearance = {
     apply: apply,
     viewport: viewport,
-    isKeyboardField: isKeyboardField
+    isKeyboardField: isKeyboardField,
+    endSession: endSession
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -87938,6 +88202,108 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
   global.TallyItV109Admin = { sync: syncChrome, on: adminOn };
+})(window);
+
+</script>
+<script id="v110-light-icon-contrast">
+/* TallyIt v110: stamp Setup chrome classes for light-canvas icon contrast.
+   Never applied on game Scoring screens. */
+(function (global) {
+  'use strict';
+  const doc = global.document;
+  if (!doc) return;
+
+  const $ = (id) => doc.getElementById(id);
+
+  function setupOn() {
+    const view = $('view-new');
+    const step = $('v21-setup-step');
+    return !!(view && view.classList.contains('active') && step && !step.hidden);
+  }
+
+  function parseRgb(str) {
+    const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?/);
+    if (!m) return null;
+    const a = m[4] == null ? 1 : Number(m[4]);
+    if (!(a >= 0.2)) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]) };
+  }
+
+  function luminance(rgb) {
+    const lin = [rgb.r, rgb.g, rgb.b].map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function canvasRgb() {
+    const nodes = [doc.body, $('view-new'), doc.querySelector('.app-header'), doc.documentElement];
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!el) continue;
+      const rgb = parseRgb(getComputedStyle(el).backgroundColor);
+      if (rgb) return rgb;
+    }
+    return { r: 12, g: 13, b: 16 };
+  }
+
+  function lightCanvas() {
+    return luminance(canvasRgb()) >= 0.45;
+  }
+
+  function setupTone() {
+    const screen = $('setup-screen');
+    if (!screen) return 'light';
+    const raw = (getComputedStyle(screen).getPropertyValue('--st-card') || '').trim();
+    let r = 245, g = 241, b = 228;
+    const rgb = String(raw).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    const hex = String(raw).match(/#([0-9a-f]{6})/i);
+    if (rgb) { r = Number(rgb[1]); g = Number(rgb[2]); b = Number(rgb[3]); }
+    else if (hex) { r = parseInt(hex[1].slice(0, 2), 16); g = parseInt(hex[1].slice(2, 4), 16); b = parseInt(hex[1].slice(4, 6), 16); }
+    const y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return y < 0.45 ? 'dark' : 'light';
+  }
+
+  function syncChrome() {
+    const on = setupOn();
+    doc.body.classList.toggle('v110-setup', on);
+    doc.body.classList.toggle('v110-light-setup', on && lightCanvas());
+    const screen = $('setup-screen');
+    if (on && screen) screen.setAttribute('data-tt-setup-tone', setupTone());
+  }
+
+  function hook() {
+    ['showView', 'selectGame', 'v21BackToGames', 'startGame', 'resumeGame'].forEach((name) => {
+      const wrap = global[name];
+      if (typeof wrap === 'function' && !wrap._v110) {
+        const next = function () { const r = wrap.apply(this, arguments); try { syncChrome(); } catch (_) {} return r; };
+        next._v110 = true;
+        global[name] = next;
+      }
+    });
+  }
+
+  function boot() {
+    hook();
+    syncChrome();
+    const viewNew = $('view-new');
+    if (viewNew && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(viewNew, { attributes: true, attributeFilter: ['data-v21-step', 'class'] });
+    }
+    const setupStep = $('v21-setup-step');
+    if (setupStep && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setupStep, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    }
+    const setup = $('setup-screen');
+    if (setup && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setup, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  global.TallyItV110Contrast = { sync: syncChrome, setupOn: setupOn, lightCanvas: lightCanvas };
 })(window);
 
 </script>
