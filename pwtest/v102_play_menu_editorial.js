@@ -83,10 +83,13 @@ function sessionsPayload() {
   ];
 }
 
-async function seed(P, withSessions) {
-  await P.evaluate(({ uid, sessions, withSessions }) => {
+const FAVS = ['aeonsend', 'carcassonne', 'catan', 'flip7', 'nertz', 'ohhell'];
+
+async function seed(P, withSessions, favorites) {
+  await P.evaluate(({ uid, sessions, withSessions, favorites }) => {
     localStorage.setItem('gst_cache', JSON.stringify({ userId: uid, players: ['Rand', 'Audrey', 'Mom', 'Dad'], history: [], pendingSync: false }));
     localStorage.removeItem('tt_install_tip_dismissed');
+    sessionStorage.setItem('__favs', JSON.stringify(favorites || []));
     if (withSessions) {
       localStorage.setItem('tallyit_active_sessions_v1', JSON.stringify(sessions));
       localStorage.removeItem('tallyit_focused_session_id_v1');
@@ -94,7 +97,7 @@ async function seed(P, withSessions) {
       localStorage.removeItem('tallyit_active_sessions_v1');
       localStorage.removeItem('tallyit_focused_session_id_v1');
     }
-  }, { uid: UID, sessions: sessionsPayload(), withSessions: !!withSessions });
+  }, { uid: UID, sessions: sessionsPayload(), withSessions: !!withSessions, favorites: favorites || [] });
   await P.evaluate(async () => {
     if (!navigator.serviceWorker) return;
     const regs = await navigator.serviceWorker.getRegistrations();
@@ -177,8 +180,10 @@ async function playProbe(P) {
         overlayColor: overlay ? getComputedStyle(overlay).color : ''
       };
     });
-    const grid = document.querySelector('#v26-all-grid, #game-grid');
-    const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length : 0;
+    const inner = document.getElementById('v26-all-grid');
+    const host = document.getElementById('game-grid');
+    const grid = (inner && inner.getClientRects().length) ? inner : host;
+    const cols = grid ? getComputedStyle(grid).gridTemplateColumns.split(' ').filter((x) => x && x !== 'none').length : 0;
     const wrap = document.querySelector('#setup-screen .v23-setup-card');
     const wrapCs = wrap ? getComputedStyle(wrap) : null;
     const searchWrap = document.getElementById('v22-game-search-wrap');
@@ -235,7 +240,7 @@ async function runViewport(engine, vp, shot) {
   const tag = engine + ' ' + vp.n;
   const { browser, ctx, P, errs, cdp } = await openEngine(engine, vp);
   try {
-    await seed(P, true);
+    await seed(P, true, []);
     await applySafeArea(P, vp, cdp);
     await L.sleep(250);
 
@@ -246,9 +251,29 @@ async function runViewport(engine, vp, shot) {
     check(tag + ' Play chrome class is on', probe.playClass, probe.playClass);
     check(tag + ' warm cream canvas', near(parseRgb(probe.bodyBg), CREAM) || near(parseRgb(probe.htmlBg), CREAM), { body: probe.bodyBg, html: probe.htmlBg });
     check(tag + ' cream bleeds to y=0', near(parseRgb(probe.y0bg), CREAM) || near(parseRgb(probe.bodyBg), CREAM), { y0: probe.y0bg, tag: probe.y0tag });
+    const topChrome = await P.evaluate(() => {
+      const word = document.querySelector('.app-header h1');
+      const bell = document.getElementById('btn-activity');
+      const menu = document.querySelector('.app-header .v20-hmenu-btn, .app-header #btn-header-menu, .app-header [aria-label*="menu" i], .app-header .v20-hmenu-wrap button');
+      const rect = (el) => el && el.getClientRects().length ? el.getBoundingClientRect() : null;
+      const wr = rect(word), br = rect(bell), mr = rect(menu);
+      const screen = document.getElementById('view-new') || document.getElementById('screen-play');
+      return {
+        wordTop: wr ? wr.top : -1,
+        wordColor: word ? getComputedStyle(word).color : '',
+        bellTop: br ? br.top : null,
+        bellHidden: !bell || bell.hidden || getComputedStyle(bell).display === 'none',
+        menuTop: mr ? mr.top : -1,
+        screenBg: screen ? getComputedStyle(screen).backgroundColor : '',
+        bodyBg: getComputedStyle(document.body).backgroundColor
+      };
+    });
     if (vp.top >= 62) {
-      check(tag + ' wordmark offsets by --tt-sat', probe.wordTop >= 50, { wordTop: probe.wordTop, sat: probe.sat });
+      check(tag + ' TallyIt wordmark sits at or below 62px', topChrome.wordTop >= 62, topChrome);
+      check(tag + ' overflow menu sits at or below 62px', topChrome.menuTop >= 62, topChrome);
+      if (!topChrome.bellHidden) check(tag + ' notification bell sits at or below 62px', topChrome.bellTop >= 62, topChrome);
     }
+    check(tag + ' TallyIt wordmark is crisp editorial ink', near(parseRgb(topChrome.wordColor), [26, 24, 22], 12), topChrome.wordColor);
     check(tag + ' editorial headline', probe.title === 'What are we playing?', probe.title);
     check(tag + ' Fraunces or editorial serif on headline', /Fraunces|Palatino|Georgia|serif/i.test(probe.titleFont), probe.titleFont);
     check(tag + ' all published games + Custom render', probe.nCards >= 27 && probe.tiles.some((t) => t.id === 'other'), { n: probe.nCards, ids: probe.tiles.map((t) => t.id) });
@@ -448,6 +473,132 @@ async function runViewport(engine, vp, shot) {
       return m && Number(m[1]) > 220 && Number(m[2]) > 210 && Number(m[3]) > 200;
     })();
     check(tag + ' empty search uses light editorial surface and ≥ 4.5:1 text', empty.shown && empty.vis === 0 && /No games match/.test(empty.title) && emptyLight && empty.titleRatio >= 4.5 && empty.subRatio >= 4.5, empty);
+    await P.click('#btn-v22-game-search-clear');
+    await L.sleep(150);
+
+    // Safe-area must follow env(safe-area-inset-top) even when --tt-sat is forced to 0.
+    if (vp.top >= 62 && cdp) {
+      await P.evaluate(() => document.documentElement.style.setProperty('--tt-sat', '0px'));
+      await L.sleep(80);
+      const envClear = await P.evaluate(() => {
+        const word = document.querySelector('.app-header h1');
+        const menu = document.querySelector('.app-header .v20-hmenu-btn, .app-header #btn-header-menu, .app-header .v20-hmenu-wrap button');
+        const probe = document.createElement('div');
+        probe.style.paddingTop = 'env(safe-area-inset-top, 0px)';
+        document.body.appendChild(probe);
+        const envTop = getComputedStyle(probe).paddingTop;
+        probe.remove();
+        return {
+          envTop,
+          sat: getComputedStyle(document.documentElement).getPropertyValue('--tt-sat').trim(),
+          wordTop: word ? word.getBoundingClientRect().top : -1,
+          menuTop: menu ? menu.getBoundingClientRect().top : -1,
+          y0: (() => { const el = document.elementFromPoint(Math.floor(innerWidth / 2), 0); return el ? getComputedStyle(el).backgroundColor : ''; })()
+        };
+      });
+      check(tag + ' env(safe-area-inset-top) is 62px under CDP', envClear.envTop === '62px', envClear);
+      check(tag + ' wordmark clears 62px from env() even if --tt-sat is 0', envClear.wordTop >= 62, envClear);
+      check(tag + ' overflow menu clears 62px from env() even if --tt-sat is 0', envClear.menuTop >= 62, envClear);
+      check(tag + ' cream still bleeds to y=0 with env() safe area', near(parseRgb(envClear.y0), CREAM), envClear);
+      await applySafeArea(P, vp, cdp);
+    }
+
+    // Favorites: 6 populated keys, full-width tiles, compact hearts, search across both sections.
+    await seed(P, true, FAVS);
+    await applySafeArea(P, vp, cdp);
+    await P.waitForFunction(() => document.querySelectorAll('#game-grid .v26-fav-btn').length >= 6, null, { timeout: 8000 }).catch(() => {});
+    await L.sleep(300);
+    const favLayout = await P.evaluate((favs) => {
+      const vis = (el) => el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+      const cards = [...document.querySelectorAll('#game-grid .game-card')].filter(vis);
+      const favCards = cards.filter((c) => favs.includes(c.dataset.game));
+      const otherCards = cards.filter((c) => !favs.includes(c.dataset.game));
+      const widths = cards.map((c) => Math.round(c.getBoundingClientRect().width));
+      const favHead = document.getElementById('v26-fav-heading');
+      const favSec = document.getElementById('v26-fav-section');
+      const allSec = document.getElementById('v26-all-section');
+      const grid = document.getElementById('game-grid');
+      const hearts = [...document.querySelectorAll('#game-grid .game-card .v26-fav-btn')].filter(vis).map((btn) => {
+        const card = btn.closest('.game-card');
+        const cover = card.querySelector('.v102-cover') || card;
+        const br = btn.getBoundingClientRect();
+        const cr = cover.getBoundingClientRect();
+        const before = getComputedStyle(btn, '::before');
+        const bw = parseFloat(before.width) || 0;
+        const bh = parseFloat(before.height) || 0;
+        const cx = (br.left + br.right) / 2;
+        const cy = (br.top + br.bottom) / 2;
+        return {
+          id: card.dataset.game,
+          tapW: Math.round(br.width),
+          tapH: Math.round(br.height),
+          badgeW: Math.round(bw),
+          badgeH: Math.round(bh),
+          badgeBg: before.backgroundColor,
+          inTopRight: br.right <= cr.right + 2 && br.left >= cr.left + cr.width * 0.45 && br.top >= cr.top - 2 && br.bottom <= cr.top + cr.height * 0.55,
+          coversCenter: cx > cr.left + cr.width * 0.3 && cx < cr.left + cr.width * 0.7 && cy > cr.top + cr.height * 0.3 && cy < cr.top + cr.height * 0.7
+        };
+      });
+      return {
+        host: !!(grid && grid.classList.contains('v26-fav-host')),
+        favHead: favHead && vis(favHead) ? favHead.textContent.trim() : '',
+        favHeadFont: favHead ? getComputedStyle(favHead).fontFamily : '',
+        favSecW: favSec && vis(favSec) ? Math.round(favSec.getBoundingClientRect().width) : 0,
+        allSecW: allSec && vis(allSec) ? Math.round(allSec.getBoundingClientRect().width) : 0,
+        gridW: grid ? Math.round(grid.getBoundingClientRect().width) : 0,
+        nFav: favCards.length,
+        nOther: otherCards.length,
+        minW: widths.length ? Math.min(...widths) : 0,
+        maxW: widths.length ? Math.max(...widths) : 0,
+        overflow: document.documentElement.scrollWidth - innerWidth,
+        hearts,
+        titles: cards.map((c) => {
+          const overlay = c.querySelector('.overlay');
+          return { id: c.dataset.game, name: overlay ? overlay.textContent.trim() : '', truncated: overlay ? overlay.scrollWidth > overlay.clientWidth + 1 : true };
+        })
+      };
+    }, FAVS);
+    check(tag + ' favorites host is active with 6 favorites', favLayout.host && favLayout.nFav === 6, favLayout);
+    check(tag + ' Favorites heading is visible editorial type', favLayout.favHead === 'Favorites' && /Fraunces|Palatino|Georgia|serif/i.test(favLayout.favHeadFont), favLayout);
+    check(tag + ' Favorites and All games sections span the grid', favLayout.favSecW >= favLayout.gridW - 2 && favLayout.allSecW >= favLayout.gridW - 2, favLayout);
+    const minTile = vp.w <= 430 ? 100 : (vp.w < 1000 ? 120 : 140);
+    check(tag + ' favorite and catalog tiles keep full column width', favLayout.minW >= minTile, favLayout);
+    check(tag + ' favorites layout has zero horizontal overflow', favLayout.overflow <= 0, favLayout);
+    const clipped = favLayout.titles.filter((t) => t.truncated && t.name && t.name.length <= 12);
+    check(tag + ' normal titles are not truncated with favorites populated', clipped.length === 0, clipped.slice(0, 6));
+    check(tag + ' heart buttons stay compact in the top-right of each cover', favLayout.hearts.length >= 6 && favLayout.hearts.every((h) => h.tapW >= 44 && h.tapH >= 44 && h.badgeW >= 24 && h.badgeW <= 30 && h.badgeH >= 24 && h.badgeH <= 30 && h.inTopRight && !h.coversCenter), favLayout.hearts.slice(0, 4));
+
+    await P.click('#v102-search-toggle');
+    await L.sleep(150);
+    await P.fill('#v22-game-search', 'catan');
+    await L.sleep(200);
+    const favSearch = await P.evaluate(() => {
+      const visCards = [...document.querySelectorAll('#game-grid .game-card')].filter((c) => getComputedStyle(c).display !== 'none' && c.getClientRects().length > 0).map((c) => c.dataset.game);
+      const favSec = document.getElementById('v26-fav-section');
+      const allSec = document.getElementById('v26-all-section');
+      const favHead = document.getElementById('v26-fav-heading');
+      return {
+        visCards,
+        favHidden: !favSec || favSec.hidden || getComputedStyle(favSec).display === 'none',
+        allHidden: !allSec || allSec.hidden || getComputedStyle(allSec).display === 'none',
+        favHeadVis: !!(favHead && getComputedStyle(favHead).display !== 'none' && favHead.getClientRects().length)
+      };
+    });
+    check(tag + ' search with favorites keeps matching favorite Catan and hides empty All games', favSearch.visCards.length === 1 && favSearch.visCards[0] === 'catan' && !favSearch.favHidden && favSearch.allHidden, favSearch);
+
+    await P.fill('#v22-game-search', 'wing');
+    await L.sleep(200);
+    const otherSearch = await P.evaluate(() => {
+      const visCards = [...document.querySelectorAll('#game-grid .game-card')].filter((c) => getComputedStyle(c).display !== 'none' && c.getClientRects().length > 0).map((c) => c.dataset.game);
+      const favSec = document.getElementById('v26-fav-section');
+      const allSec = document.getElementById('v26-all-section');
+      return {
+        visCards,
+        favHidden: !favSec || favSec.hidden || getComputedStyle(favSec).display === 'none',
+        allHidden: !allSec || allSec.hidden || getComputedStyle(allSec).display === 'none'
+      };
+    });
+    check(tag + ' search with favorites hides empty Favorites and shows Wingspan', otherSearch.visCards.length === 1 && otherSearch.visCards[0] === 'wingspan' && otherSearch.favHidden && !otherSearch.allHidden, otherSearch);
     await P.click('#btn-v22-game-search-clear');
     await L.sleep(150);
 

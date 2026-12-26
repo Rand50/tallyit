@@ -135,6 +135,23 @@
     window.__rpcCalls.push(fn);
     // v20 public.is_admin() exists on live independently of the social migration
     if (fn === 'is_admin') { const s0 = sess(); return { data: String((s0 && s0.user && s0.user.email) || '').toLowerCase() === 'randw50@gmail.com', error: null }; }
+    // v26 favorites RPCs exist independently of the social migration. Tests seed sessionStorage.__favs.
+    const favList = () => { try { return JSON.parse(sessionStorage.getItem('__favs') || '[]'); } catch (_) { return []; } };
+    const setFavList = (list) => { sessionStorage.setItem('__favs', JSON.stringify(list || [])); };
+    if (fn === 'get_my_favorites') return { data: { ok: true, favorites: favList() }, error: null };
+    if (fn === 'set_my_favorites') {
+      const keys = Array.isArray(args && args.p_game_keys) ? args.p_game_keys.slice() : [];
+      setFavList(keys);
+      return { data: { ok: true, favorites: keys }, error: null };
+    }
+    if (fn === 'toggle_favorite') {
+      const key = String((args && args.p_game_key) || '');
+      const list = favList();
+      const i = list.indexOf(key);
+      if (i >= 0) list.splice(i, 1); else if (key) list.push(key);
+      setFavList(list);
+      return { data: { ok: true, favorited: i < 0, game_key: key, favorites: list }, error: null };
+    }
     if (!migrated()) return { data: null, error: { code: 'PGRST202', message: 'Could not find the function public.' + fn + ' in the schema cache' } };
     const d = loadDb(), me = uid(), s = sess();
     const prof = (id) => d.profiles.find(p => p.id === id);

@@ -236,6 +236,29 @@ async function runViewport(engine, vp, shotPrefix) {
       check(tag + ' ' + tab.name + ' canvas is not dark slate', !isDarkSlate(probe.bodyBg), probe.bodyBg);
       if (vp.top >= 62) {
         check(tag + ' ' + tab.name + ' TallyIt clears PWA safe area', probe.wordTop >= 62, { wordTop: probe.wordTop, sat: probe.sat });
+        if (cdp && tab.id !== 'new') {
+          await P.evaluate(() => document.documentElement.style.setProperty('--tt-sat', '0px'));
+          await L.sleep(80);
+          const envClear = await P.evaluate(() => {
+            const word = document.querySelector('.app-header h1');
+            const menu = document.querySelector('.app-header #btn-header-menu');
+            const probeEl = document.createElement('div');
+            probeEl.style.paddingTop = 'env(safe-area-inset-top, 0px)';
+            document.body.appendChild(probeEl);
+            const envTop = getComputedStyle(probeEl).paddingTop;
+            probeEl.remove();
+            return {
+              envTop,
+              sat: getComputedStyle(document.documentElement).getPropertyValue('--tt-sat').trim(),
+              wordTop: word ? word.getBoundingClientRect().top : -1,
+              menuTop: menu ? menu.getBoundingClientRect().top : -1
+            };
+          });
+          check(tag + ' ' + tab.name + ' env(safe-area-inset-top) is 62px under CDP', envClear.envTop === '62px', envClear);
+          check(tag + ' ' + tab.name + ' wordmark clears 62px from env() even if --tt-sat is 0', envClear.wordTop >= 62, envClear);
+          check(tag + ' ' + tab.name + ' overflow menu clears 62px from env() even if --tt-sat is 0', envClear.menuTop >= 62, envClear);
+          await applySafeArea(P, vp, cdp);
+        }
         if (probe.bellTop != null) check(tag + ' ' + tab.name + ' bell clears PWA safe area', probe.bellTop >= 62, probe.bellTop);
         check(tag + ' ' + tab.name + ' menu clears PWA safe area', probe.menuTop >= 62, probe.menuTop);
       }
@@ -311,6 +334,7 @@ async function runViewport(engine, vp, shotPrefix) {
         cardBg: card ? getComputedStyle(card).backgroundColor : '',
         cardColor: card ? getComputedStyle(card).color : '',
         searchBg: search ? getComputedStyle(search).backgroundColor : '',
+        inputBg: document.querySelector('.v27-hl-q') ? getComputedStyle(document.querySelector('.v27-hl-q')).backgroundColor : '',
         filterBg: filter ? getComputedStyle(filter).backgroundColor : '',
         title: title ? title.textContent.trim() : ''
       };
@@ -318,6 +342,7 @@ async function runViewport(engine, vp, shotPrefix) {
     check(tag + ' History list renders logged games', hist.n >= 1, hist);
     check(tag + ' History cards are cream editorial, not dark slate', hist.n >= 1 && isCard(hist.cardBg) && !isDarkSlate(hist.cardBg), hist);
     check(tag + ' History card text contrast ≥ 4.5:1', hist.n >= 1 && contrast(hist.cardColor, hist.cardBg) >= 4.5, hist);
+    check(tag + ' History search input background is transparent', /rgba\(0, 0, 0, 0\)|transparent/.test(hist.inputBg), hist);
 
     const statsBtn = await P.$('#ps-hist-seg [data-ps-mode="stats"]');
     if (statsBtn) {

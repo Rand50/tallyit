@@ -1704,8 +1704,9 @@ for _n, _t in [('css', _v102_css), ('js', _v102_js)]:
 if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v102_css, flags=re.S)): raise SystemExit('v102_play_editorial.css: no blur')
 html = (D/'game_tracker.html').read_text()
 if 'id="v102-play-editorial-css"' not in html:
-    _v102_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v102_css)
-    _v102_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v102_css_out)
+    # Keep env(safe-area-inset-top) in the Play header so a real iPhone PWA still
+    # clears the status bar if --tt-sat is 0 or late. Bottom inset still uses --tt-sab.
+    _v102_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v102_css)
     html = html.replace('</head>', '<style id="v102-play-editorial-css">\n' + _v102_css_out + '\n</style>\n</head>', 1)
     _bi = html.rindex('</body>')
     html = html[:_bi] + '<script id="v102-play-editorial">\n' + _v102_js + '\n</script>\n' + html[_bi:]
@@ -1721,10 +1722,14 @@ for _n, _t in [('css', _v106_css), ('js', _v106_js)]:
 if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v106_css, flags=re.S)): raise SystemExit('v106_tabs_editorial.css: no blur')
 html = (D/'game_tracker.html').read_text()
 if 'id="v106-tabs-editorial-css"' not in html:
-    html = html.replace('</head>', '<style id="v106-tabs-editorial-css">\n' + _v106_css + '\n</style>\n</head>', 1)
+    # Keep env(safe-area-inset-top) in the shared-tab header so a real iPhone PWA still
+    # clears the status bar if --tt-sat is 0 or late. Bottom inset still uses --tt-sab.
+    _v106_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v106_css)
+    html = html.replace('</head>', '<style id="v106-tabs-editorial-css">\n' + _v106_css_out + '\n</style>\n</head>', 1)
     _bi = html.rindex('</body>')
     html = html[:_bi] + '<script id="v106-tabs-editorial">\n' + _v106_js + '\n</script>\n' + html[_bi:]
 assert html.count('id="v106-tabs-editorial"') == 1 and html.count('id="v106-tabs-editorial-css"') == 1
+assert 'env(safe-area-inset-top' in html[html.index('id="v106-tabs-editorial-css"'):html.index('id="v106-tabs-editorial-css"')+8000]
 (D/'game_tracker.html').write_text(html)
 print('v106 tabs editorial ok', len(html))
 

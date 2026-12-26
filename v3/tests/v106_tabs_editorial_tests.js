@@ -46,6 +46,12 @@ t('v106 CSS uses the warm editorial canvas and PWA safe-area max()', () => {
   assert.match(css, /body\.v106-editorial-tab/);
   assert.match(css, /max\(var\(--tt-sat, 0px\), env\(safe-area-inset-top, 0px\)\)/);
   assert.doesNotMatch(css, /theme-catan|theme-flip7|theme-wingspan/);
+  const build = read('v3/build.py');
+  assert.match(build, /Keep env\(safe-area-inset-top\) in the shared-tab header/);
+  assert.doesNotMatch(build, /_v106_css_out = re\.sub\(r'env\\\(safe-area-inset-top/);
+  const html = read('game_tracker.html');
+  const cssStart = html.indexOf('id="v106-tabs-editorial-css"');
+  assert.ok(cssStart > 0 && html.slice(cssStart, cssStart + 4000).includes('env(safe-area-inset-top'));
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

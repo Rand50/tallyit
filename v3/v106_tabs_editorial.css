@@ -13,6 +13,7 @@ body.v106-editorial-tab {
   --v106-danger: #8A2E2E;
   --v106-serif: "Fraunces", "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
   --v106-sans: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --v106-sat: max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px));
   --bg: #F6F2EA;
   --surface: #FBF8F3;
   --surface2: #F6F2EA;
@@ -44,8 +45,8 @@ body.v106-editorial-tab #view-new {
 body.v106-editorial-tab .app-header {
   max-width: none;
   margin: 0;
-  padding: calc(8px + max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) 22px 8px;
-  min-height: calc(48px + max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)));
+  padding: calc(8px + var(--v106-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)))) 22px 8px;
+  min-height: calc(48px + var(--v106-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))));
   background: #F6F2EA;
   border-bottom: 0;
   color: #1A1816;
@@ -199,7 +200,6 @@ body.v106-editorial-tab input,
 body.v106-editorial-tab textarea,
 body.v106-editorial-tab select,
 body.v106-editorial-tab #soc-add-friend-input,
-body.v106-editorial-tab .v27-hl-q,
 body.v106-editorial-tab .v27-hl-search,
 body.v106-editorial-tab .v27-hl-fbtn,
 body.v106-editorial-tab .v27-hl-in {
@@ -207,6 +207,17 @@ body.v106-editorial-tab .v27-hl-in {
   color: #1A1816 !important;
   border-color: #E5DEC9 !important;
   color-scheme: light;
+}
+
+body.v106-editorial-tab .v27-hl-search .v27-hl-q,
+body.v106-editorial-tab input.v27-hl-q {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #1A1816 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 body.v106-editorial-tab input::placeholder,
@@ -525,7 +536,7 @@ body.v106-editorial-tab #tt-act-sheet .tt-act-bar {
 
 body.v106-editorial-tab #tt-act-sheet .tt-act-bar {
   border-bottom: 1px solid #E5DEC9;
-  padding-top: calc(12px + max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)));
+  padding-top: calc(12px + var(--v106-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))));
 }
 
 body.v106-editorial-tab #tt-act-sheet .tt-act-close {
