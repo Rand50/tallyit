@@ -431,7 +431,7 @@
         <div class="v22-mod-info"><div class="v22-mod-top"><span class="v22-mod-name">${esc(r.name)}</span><span class="v22-mod-game">${esc(gameName(r.game_key))}</span></div>
         <div class="v22-mod-meta">${esc(meta)}</div></div>
         <button type="button" class="v22-mod-btn${r.is_hidden ? ' is-restore' : ''}" data-id="${esc(r.id)}" aria-label="${r.is_hidden ? 'Restore' : 'Hide'} ${esc(r.name)}">${r.is_hidden ? 'Restore' : 'Hide'}</button></div>`;
-    }).join('') : '<div class="v22-empty-note">No community variations published yet.</div>';
+    }).join('') : '<div class="v22-empty-note">No community variations published yet. Player-published rule sets will land here for review.</div>';
   }
   async function moderate(id) {
     const row = adminRows.find((r) => String(r.id) === String(id)); if (!row || !BE()) return null;

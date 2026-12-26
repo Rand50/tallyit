@@ -47,10 +47,10 @@ function makeDoc() {
   return doc;
 }
 
-t('cache version is v107-join-live-table-ios-2026-12-25', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v107-join-live-table-ios-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v107-join-live-table-ios-2026-12-25'/m);
-  assert.match(read('game_tracker.html'), /content="v107-join-live-table-ios-2026-12-25"/);
+t('cache version is v109-admin-stats-editorial-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
+  assert.match(read('game_tracker.html'), /content="v109-admin-stats-editorial-2026-12-26"/);
 });
 
 t('keyboard module treats text, search, and number fields as keyboard fields', () => {

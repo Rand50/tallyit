@@ -192,15 +192,21 @@
     show(scr, false); scr.classList.remove('active');
     if (wasOpen && !silent && typeof global.showView === 'function') global.showView('new');
   }
-  function banner(msg, tone) { const b = $('admin-status-banner'); if (!b) return; b.textContent = msg || ''; b.hidden = !msg; if (tone) b.dataset.tone = tone; else delete b.dataset.tone; }
+  function banner(msg, tone) { const b = $('admin-status-banner'); if (!b) return; b.textContent = msg || ''; b.hidden = !msg; if (tone) { b.dataset.tone = tone; b.classList.toggle('is-error', tone === 'error'); } else { delete b.dataset.tone; b.classList.remove('is-error'); } }
+  function setAdminLoading(on) {
+    const scr = $('admin-screen'); if (scr) scr.classList.toggle('is-loading', !!on);
+    const sk = $('admin-skel'); if (sk) { sk.hidden = !on; sk.classList.toggle('hidden', !on); }
+  }
   async function loadAdminStats() {
     if (!adminOk || !BE()) return;
     const upd = $('admin-last-updated'); if (upd) upd.textContent = 'Loading...';
+    setAdminLoading(true);
     let res;
     try { res = await BE().getAdminStats(); } catch (err) { res = { ok: false, error: (err && err.message) || 'Could not load stats' }; }
+    setAdminLoading(false);
     if (!res || !res.ok || !res.stats) {
       if (res && res.forbidden) { adminOk = false; show($('btn-open-admin'), false); closeAdminScreen(); return; }
-      banner((res && res.error) || 'Could not load admin stats.', 'error'); if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
+      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error'); if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
     }
     adminStats = res.stats;
     banner(res.isFallback ? 'Showing this device\'s local data. Run supabase_v20_features_migration.sql in Supabase to see all-time stats for every player.' : '', res.isFallback ? 'info' : null);
@@ -238,14 +244,14 @@
     const tg = $('admin-top-games');
     if (tg) tg.innerHTML = games.length ? games.slice(0, 10).map((g) => { const pct = gTotal ? Math.round((g.play_count / gTotal) * 100) : 0;
       return bkRow(gameName(g.game_key), (g.avg_players ? 'Avg ' + g.avg_players + ' players · ' : '') + fmt(g.plays_30d || 0) + ' in 30d', fmt(g.play_count) + ' · ' + pct + '%', pct); }).join('')
-      : '<div class="v20-empty-note">No games played yet.</div>';
+      : '<div class="v20-empty-note">No logged games yet. Plays appear here after a table is saved.</div>';
     // Top variations
     const vars = (s.by_variation || []).slice().sort((a, b) => (b.play_count || 0) - (a.play_count || 0));
     const vTotal = vars.reduce((a, v) => a + (Number(v.play_count) || 0), 0);
     const tv = $('admin-top-variations');
     if (tv) tv.innerHTML = vars.length ? vars.slice(0, 12).map((v) => { const pct = vTotal ? Math.round((v.play_count / vTotal) * 100) : 0;
       return bkRow(variationName(v.game_key, v.variation_key), gameName(v.game_key), fmt(v.play_count) + ' · ' + pct + '%', pct); }).join('')
-      : '<div class="v20-empty-note">No variation plays tracked yet.</div>';
+      : '<div class="v20-empty-note">No variation plays tracked yet. Rule sets show up after logged games.</div>';
     renderRequests();
     if (V22() && V22().renderAdminCommunity) { try { V22().renderAdminCommunity(s); } catch (_) {} }
   }
@@ -268,7 +274,7 @@
       return `<div class="v20-req-item" data-id="${esc(r.id)}"><div class="v20-req-item-top"><div class="v20-req-item-info"><div class="v20-req-item-name">${esc(r.game_name)}</div><div class="v20-req-item-meta">${esc(who)}${when ? ' · ' + esc(when) : ''}</div>
         ${r.website_url && /^https?:\/\//i.test(r.website_url) ? `<a class="v20-req-link" href="${esc(r.website_url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>${esc(host)}</span></a>` : ''}</div>
         <select class="v20-status-select" data-status="${st}" data-id="${esc(r.id)}" aria-label="Status for ${esc(r.game_name)}">${statuses().map((s) => `<option value="${s}"${s === st ? ' selected' : ''}>${STATUS_LABELS[s] || s}</option>`).join('')}</select></div></div>`;
-    }).join('') : `<div class="v20-empty-note">${adminFilter === 'all' ? 'No game requests yet.' : 'No ' + esc((STATUS_LABELS[adminFilter] || adminFilter).toLowerCase()) + ' requests.'}</div>`;
+    }).join('') : `<div class="v20-empty-note">${adminFilter === 'all' ? 'No game requests yet. New requests from Play land in this inbox.' : 'No ' + esc((STATUS_LABELS[adminFilter] || adminFilter).toLowerCase()) + ' requests.'}</div>`;
     listEl.querySelectorAll('.v20-status-select').forEach((sel) => sel.addEventListener('change', () => changeRequestStatus(sel)));
   }
   async function changeRequestStatus(sel) {
