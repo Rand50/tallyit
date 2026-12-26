@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v108-play-longpress-favorites-2026-12-25">
+<meta name="score-tracker-build" content="v109-admin-stats-editorial-2026-12-26">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -29142,9 +29142,933 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
 }
 
 </style>
+<style id="v109-admin-stats-editorial-css">
+/* TallyIt v109 Admin Stats: Warm Editorial Tabletop.
+   Applied while body.v109-admin-editorial is on (Admin Stats and its drill-down / feedback inbox).
+   Game Setup and Scoring screens never receive this class. */
+
+body.v109-admin-editorial {
+  --v109-paper: #F6F2EA;
+  --v109-card: #FBF8F3;
+  --v109-ink: #1A1816;
+  --v109-muted: #574F45;
+  --v109-quiet: #6B6257;
+  --v109-rule: #E5DEC9;
+  --v109-rule-strong: #D9D1C2;
+  --v109-track: #EBE4D6;
+  --v109-fill: #1A1816;
+  --v109-accent: #8A4B2F;
+  --v109-forest: #2F5D3A;
+  --v109-danger: #8A2E2E;
+  --v109-serif: "Fraunces", "Palatino Linotype", Palatino, "Iowan Old Style", Georgia, serif;
+  --v109-sans: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --v109-sat: max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px));
+  --v20-bg: #F6F2EA;
+  --v20-surface: #FBF8F3;
+  --v20-surface-2: #F6F2EA;
+  --v20-surface-3: #EBE4D6;
+  --v20-border: #E5DEC9;
+  --v20-border-hi: #D9D1C2;
+  --v20-text: #1A1816;
+  --v20-muted: #574F45;
+  --v20-brass: #1A1816;
+  --v20-brass-soft: #EBE4D6;
+  --v20-brass-border: #D9D1C2;
+  --v20-success: #2F5D3A;
+  --v20-success-soft: #E7EFE8;
+  --v20-danger: #8A2E2E;
+  --v20-danger-soft: #F3E6E4;
+  --v22-bg: #F6F2EA;
+  --v22-surface: #FBF8F3;
+  --v22-surface-2: #F6F2EA;
+  --v22-border: #E5DEC9;
+  --v22-border-hi: #D9D1C2;
+  --v22-text: #1A1816;
+  --v22-muted: #574F45;
+  --v22-brass: #1A1816;
+  --v22-brass-soft: #EBE4D6;
+  --v22-brass-border: #D9D1C2;
+  --v22-danger: #8A2E2E;
+  --v22-danger-soft: #F3E6E4;
+  --v22-danger-border: #C9A8A4;
+  --bg: #F6F2EA;
+  --surface: #FBF8F3;
+  --surface2: #F6F2EA;
+  --text: #1A1816;
+  --muted: #574F45;
+  --accent: #1A1816;
+  --accent-ink: #F6F2EA;
+  --border: #E5DEC9;
+  --danger: #8A2E2E;
+  background: #F6F2EA !important;
+  color: #1A1816 !important;
+  font-family: var(--v109-sans);
+}
+
+html:has(body.v109-admin-editorial) {
+  background: #F6F2EA !important;
+}
+
+body.v109-admin-editorial #app-shell,
+body.v109-admin-editorial #admin-screen,
+body.v109-admin-editorial .view {
+  background: #F6F2EA;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .app-header {
+  max-width: none;
+  margin: 0;
+  padding: calc(8px + var(--v109-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)))) 22px 8px;
+  min-height: calc(48px + var(--v109-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))));
+  background: #F6F2EA;
+  border-bottom: 0;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .app-brand-mark {
+  display: none;
+}
+
+body.v109-admin-editorial .app-header h1 {
+  font-family: var(--v109-serif);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 28px;
+  letter-spacing: -0.2px;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v20-fs-wrap,
+body.v109-admin-editorial #btn-fullscreen-toggle {
+  display: none !important;
+}
+
+body.v109-admin-editorial .app-header .v20-hmenu-btn,
+body.v109-admin-editorial .app-header #btn-activity {
+  color: #1A1816;
+  background: transparent;
+  border: 0;
+  width: 44px;
+  height: 44px;
+}
+
+body.v109-admin-editorial .app-header .v20-hmenu-btn svg,
+body.v109-admin-editorial .app-header #btn-activity svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+
+body.v109-admin-editorial #btn-activity .tt-act-dot {
+  background: #1A1816;
+  box-shadow: 0 0 0 2px #F6F2EA;
+}
+
+body.v109-admin-editorial .v20-hmenu {
+  background: #F6F2EA;
+  color: #1A1816;
+  border: 1px solid #E5DEC9;
+  box-shadow: none;
+}
+
+body.v109-admin-editorial .v20-hmenu-item,
+body.v109-admin-editorial .v20-hmenu-name,
+body.v109-admin-editorial .v20-hmenu .v20-admin-trigger,
+body.v109-admin-editorial .v20-hmenu-legal a {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v20-hmenu-stamp,
+body.v109-admin-editorial .v20-hmenu-email,
+body.v109-admin-editorial .v20-hmenu-sync {
+  color: #574F45;
+}
+
+body.v109-admin-editorial .v20-hmenu-item svg,
+body.v109-admin-editorial .v20-hmenu .v20-admin-trigger svg {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v20-hmenu-item:hover,
+body.v109-admin-editorial .v20-hmenu-item:active,
+body.v109-admin-editorial .v20-hmenu .v20-admin-trigger:hover,
+body.v109-admin-editorial .v20-hmenu .v20-admin-trigger:active {
+  background: #EBE4D6;
+}
+
+body.v109-admin-editorial .v20-hmenu-item.ad-hmenu-del,
+body.v109-admin-editorial .v20-hmenu-item.ad-hmenu-del svg,
+body.v109-admin-editorial .v20-hmenu-signout,
+body.v109-admin-editorial .v20-hmenu-signout svg {
+  color: #8A2E2E;
+}
+
+body.v109-admin-editorial .bottom-nav {
+  background: #F6F2EA !important;
+  border-top: 1px solid #D9D1C2 !important;
+  color: #574F45;
+  box-shadow: none;
+}
+
+body.v109-admin-editorial .bottom-nav button {
+  color: #574F45 !important;
+  font-family: var(--v109-sans);
+  font-weight: 500;
+}
+
+body.v109-admin-editorial .bottom-nav button.active {
+  color: #1A1816 !important;
+  font-weight: 600;
+}
+
+body.v109-admin-editorial .bottom-nav button.active::before {
+  display: none;
+}
+
+/* ---------- Admin Stats page ---------- */
+body.v109-admin-editorial #admin-screen {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 16px calc(28px + var(--tt-sab, 0px));
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 18px;
+  padding: 0;
+  background: #F6F2EA;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  stroke: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-title {
+  margin: 4px 0 0;
+  font-family: var(--v109-serif);
+  font-weight: 500;
+  font-size: 31px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-sub {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-banner {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  color: #1A1816;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-banner.is-error,
+body.v109-admin-editorial #admin-screen .v20-admin-banner[data-tone="error"] {
+  border-color: #C9A8A4;
+  background: #F3E6E4;
+  color: #8A2E2E;
+}
+
+body.v109-admin-editorial #admin-screen.is-loading #admin-kpi-grid,
+body.v109-admin-editorial #admin-screen.is-loading .v20-admin-card,
+body.v109-admin-editorial #admin-screen.is-loading .v22-admin-card,
+body.v109-admin-editorial #admin-screen.is-loading #tt-fbx-tile {
+  display: none;
+}
+
+body.v109-admin-editorial #admin-skel {
+  display: none;
+}
+
+body.v109-admin-editorial #admin-screen.is-loading #admin-skel {
+  display: grid;
+  gap: 16px;
+}
+
+body.v109-admin-editorial .v109-skel-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+body.v109-admin-editorial .v109-skel-card,
+body.v109-admin-editorial .v109-skel-block {
+  background: #FBF8F3;
+  border: 1px solid #E5DEC9;
+  border-radius: 14px;
+}
+
+body.v109-admin-editorial .v109-skel-card {
+  min-height: 92px;
+  padding: 14px;
+}
+
+body.v109-admin-editorial .v109-skel-block {
+  min-height: 148px;
+}
+
+body.v109-admin-editorial .v109-skel-line {
+  height: 10px;
+  border-radius: 4px;
+  background: #EBE4D6;
+  margin-bottom: 10px;
+}
+
+body.v109-admin-editorial .v109-skel-line.is-lg {
+  height: 28px;
+  width: 42%;
+  margin-top: 8px;
+}
+
+body.v109-admin-editorial .v109-skel-line.is-sm {
+  width: 58%;
+}
+
+/* KPI grid */
+body.v109-admin-editorial #admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-card,
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-card.is-accent {
+  min-height: 92px;
+  padding: 14px 14px 12px;
+  border-radius: 14px;
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  background-image: none;
+  box-shadow: none;
+}
+
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #574F45;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-val,
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-card.is-accent .v20-kpi-val {
+  font-family: var(--v109-serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 32px;
+  color: #1A1816;
+  font-variant-numeric: tabular-nums;
+}
+
+body.v109-admin-editorial #admin-kpi-grid .v20-kpi-foot {
+  margin-top: 6px;
+  font-size: 12px;
+  line-height: 16px;
+  color: #574F45;
+}
+
+body.v109-admin-editorial #tt-fbx-tile.tt-fbx-kpi {
+  grid-column: 1 / -1;
+  min-height: 76px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #tt-fbx-tile .k {
+  color: #574F45;
+}
+
+body.v109-admin-editorial #tt-fbx-tile .v,
+body.v109-admin-editorial #tt-fbx-tile .v em {
+  color: #1A1816;
+  font-style: normal;
+}
+
+body.v109-admin-editorial #tt-fbx-tile .f,
+body.v109-admin-editorial #tt-fbx-tile .x-ic {
+  color: #574F45;
+}
+
+/* Section cards */
+body.v109-admin-editorial #admin-screen .v20-admin-card,
+body.v109-admin-editorial #admin-screen .v22-admin-card {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  margin-bottom: 14px;
+  box-shadow: none;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-card-title,
+body.v109-admin-editorial #admin-screen .v22-admin-card-title {
+  margin: 0;
+  font-family: var(--v109-serif);
+  font-weight: 500;
+  font-size: 20px;
+  line-height: 24px;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v20-admin-card-meta,
+body.v109-admin-editorial #admin-screen .v22-admin-card-meta {
+  font-size: 12px;
+  color: #574F45;
+  font-variant-numeric: tabular-nums;
+}
+
+body.v109-admin-editorial #admin-screen .v25-admin-viewall {
+  border: 1px solid #E5DEC9;
+  background: #F6F2EA;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v25-admin-box-chev {
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-screen .v25-admin-box:hover,
+body.v109-admin-editorial #admin-screen .v25-admin-box:active {
+  border-color: #D9D1C2;
+}
+
+/* Chart */
+body.v109-admin-editorial #admin-daily-chart.v20-chart-bars {
+  height: 128px;
+  padding: 10px 0 0;
+  border-bottom: 1px solid #E5DEC9;
+  background: none;
+  gap: 3px;
+}
+
+body.v109-admin-editorial #admin-daily-chart .v20-chart-bar {
+  border-radius: 2px 2px 0 0;
+  background: #1A1816;
+}
+
+body.v109-admin-editorial #admin-daily-chart .v20-chart-bar.is-zero {
+  background: #EBE4D6;
+}
+
+body.v109-admin-editorial #admin-screen .v20-chart-axis {
+  color: #574F45;
+  font-size: 11px;
+}
+
+/* Breakdowns */
+body.v109-admin-editorial #admin-screen .v20-bk-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v20-bk-sub {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-screen .v20-bk-stat {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1A1816;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+body.v109-admin-editorial #admin-screen .v20-bk-track,
+body.v109-admin-editorial #admin-screen .v20-share-track {
+  height: 6px;
+  border-radius: 99px;
+  background: #EBE4D6;
+}
+
+body.v109-admin-editorial #admin-screen .v20-bk-fill,
+body.v109-admin-editorial #admin-screen .v20-share-fill {
+  background: #1A1816;
+  background-image: none;
+}
+
+body.v109-admin-editorial #admin-screen .v20-empty-note,
+body.v109-admin-editorial #admin-screen .v22-empty-note {
+  padding: 18px 8px;
+  text-align: left;
+  font-size: 14px;
+  line-height: 20px;
+  color: #574F45;
+}
+
+/* Request filters: wrap, no sideways scroll */
+body.v109-admin-editorial #admin-req-filters.v20-req-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow: visible;
+  padding-bottom: 0;
+  margin-bottom: 12px;
+}
+
+body.v109-admin-editorial #admin-req-filters .v20-filter-pill {
+  min-height: 36px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid #E5DEC9;
+  background: #F6F2EA;
+  color: #574F45;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.v109-admin-editorial #admin-req-filters .v20-filter-pill.is-active {
+  background: #1A1816;
+  border-color: #1A1816;
+  color: #F6F2EA;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-req-item {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #E5DEC9;
+  background: #F6F2EA;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-req-item-name {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-req-item-meta {
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-req-link {
+  color: #1A1816;
+  text-decoration: underline;
+  text-decoration-color: #574F45;
+  text-underline-offset: 2px;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-status-select {
+  min-width: 112px;
+  max-width: 140px;
+  min-height: 40px;
+  border: 1px solid #D9D1C2;
+  background-color: #FBF8F3;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-requests-list .v20-status-select[data-status="new"],
+body.v109-admin-editorial #admin-requests-list .v20-status-select[data-status="planned"] {
+  border-color: #D9D1C2;
+  color: #1A1816;
+}
+
+/* Community variations */
+body.v109-admin-editorial #admin-screen .v22-mod-row {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #E5DEC9;
+  background: #F6F2EA;
+}
+
+body.v109-admin-editorial #admin-screen .v22-mod-name {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #admin-screen .v22-mod-game {
+  border: 1px solid #E5DEC9;
+  background: #FBF8F3;
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-screen .v22-mod-meta {
+  color: #574F45;
+}
+
+body.v109-admin-editorial #admin-screen .v22-mod-btn {
+  min-height: 40px;
+  border: 1px solid #C9A8A4;
+  background: #F3E6E4;
+  color: #8A2E2E;
+}
+
+body.v109-admin-editorial #admin-screen .v22-mod-btn.is-restore {
+  border-color: #D9D1C2;
+  background: #FBF8F3;
+  color: #1A1816;
+}
+
+/* ---------- Drill-down sheet ---------- */
+body.v109-admin-editorial .v25-admin-overlay {
+  --v25-bg: #F6F2EA;
+  --v25-surface: #FBF8F3;
+  --v25-surface-2: #F6F2EA;
+  --v25-surface-3: #EBE4D6;
+  --v25-border: #E5DEC9;
+  --v25-border-hi: #D9D1C2;
+  --v25-text: #1A1816;
+  --v25-muted: #574F45;
+  --v25-brass: #1A1816;
+  --v25-brass-soft: #EBE4D6;
+  --v25-brass-border: #D9D1C2;
+  --v25-success: #2F5D3A;
+  --v25-success-soft: #E7EFE8;
+  --v25-danger: #8A2E2E;
+  --v25-danger-soft: #F3E6E4;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v25-admin-scrim {
+  background: rgba(26, 24, 22, 0.28);
+}
+
+body.v109-admin-editorial .v25-admin-panel,
+body.v109-admin-editorial .v25-admin-panel[data-mode="panel"] {
+  background: #F6F2EA;
+  color: #1A1816;
+  box-shadow: none;
+}
+
+body.v109-admin-editorial .v25-admin-head {
+  padding: calc(var(--v109-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) + 10px) 14px 12px;
+  background: #F6F2EA;
+  border-bottom: 1px solid #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-panel[data-mode="panel"] .v25-admin-head {
+  padding-top: 14px;
+}
+
+body.v109-admin-editorial .v25-admin-title {
+  font-family: var(--v109-serif);
+  font-weight: 500;
+  font-size: 22px;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v25-admin-sub,
+body.v109-admin-editorial .v25-admin-field-label,
+body.v109-admin-editorial .v25-admin-range,
+body.v109-admin-editorial .v25-admin-crumb,
+body.v109-admin-editorial .v25-admin-dt,
+body.v109-admin-editorial .v25-admin-section-label {
+  color: #574F45;
+}
+
+body.v109-admin-editorial .v25-admin-icon-btn,
+body.v109-admin-editorial .v25-admin-btn,
+body.v109-admin-editorial .v25-admin-tab,
+body.v109-admin-editorial .v25-admin-input {
+  background: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-select {
+  background-color: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-input::placeholder {
+  color: #574F45;
+}
+
+body.v109-admin-editorial .v25-admin-tab[aria-selected="true"] {
+  background: #1A1816;
+  border-color: #1A1816;
+  color: #F6F2EA;
+}
+
+body.v109-admin-editorial .v25-admin-toolbar,
+body.v109-admin-editorial .v25-admin-tabs,
+body.v109-admin-editorial .v25-admin-crumbs,
+body.v109-admin-editorial .v25-admin-thead,
+body.v109-admin-editorial .v25-admin-pager {
+  background: #F6F2EA;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-body,
+body.v109-admin-editorial .v25-admin-panel[data-mode="panel"] .v25-admin-body {
+  background: #F6F2EA;
+}
+
+body.v109-admin-editorial .v25-admin-row {
+  background: #FBF8F3;
+  border-color: #E5DEC9;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v25-admin-row:hover,
+body.v109-admin-editorial .v25-admin-row:active {
+  background: #F6F2EA;
+  border-color: #D9D1C2;
+}
+
+body.v109-admin-editorial .v25-admin-badge {
+  background: #F6F2EA;
+  border-color: #E5DEC9;
+  color: #574F45;
+}
+
+body.v109-admin-editorial .v25-admin-badge[data-tone="ok"] {
+  color: #2F5D3A;
+  border-color: #B7CDBB;
+  background: #E7EFE8;
+}
+
+body.v109-admin-editorial .v25-admin-badge[data-tone="warn"] {
+  color: #8A4B2F;
+  border-color: #D9C2B4;
+  background: #F3EBE4;
+}
+
+body.v109-admin-editorial .v25-admin-badge[data-tone="bad"] {
+  color: #8A2E2E;
+  border-color: #C9A8A4;
+  background: #F3E6E4;
+}
+
+body.v109-admin-editorial .v25-admin-badge[data-tone="info"] {
+  color: #1A1816;
+  border-color: #D9D1C2;
+  background: #EBE4D6;
+}
+
+body.v109-admin-editorial .v25-admin-skel-row {
+  background: #EBE4D6;
+  background-image: none;
+  animation: none;
+}
+
+body.v109-admin-editorial .v25-admin-state,
+body.v109-admin-editorial .v25-admin-state p {
+  color: #574F45;
+}
+
+body.v109-admin-editorial .v25-admin-state strong {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v25-admin-dl,
+body.v109-admin-editorial .v25-admin-subitem {
+  background: #FBF8F3;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-dd a,
+body.v109-admin-editorial .v25-admin-crumb[data-crumb]:hover,
+body.v109-admin-editorial .v25-admin-sortbtn[aria-sort="ascending"],
+body.v109-admin-editorial .v25-admin-sortbtn[aria-sort="descending"] {
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .v25-admin-panel a[href^="http"] {
+  color: #1A1816;
+  text-decoration: underline;
+  text-decoration-color: #574F45;
+  text-underline-offset: 2px;
+}
+
+body.v109-admin-editorial .v25-admin-select {
+  background-color: #FBF8F3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F45' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+  padding-right: 30px;
+}
+
+/* ---------- Feedback inbox ---------- */
+body.v109-admin-editorial .tt-fbx,
+body.v109-admin-editorial #tt-fbx-inbox.tt-fbx {
+  --x-bg: #F6F2EA;
+  --x-s: #FBF8F3;
+  --x-s2: #F6F2EA;
+  --x-b: #E5DEC9;
+  --x-bh: #D9D1C2;
+  --x-t: #1A1816;
+  --x-m: #574F45;
+  --x-br: #1A1816;
+  --x-ok: #2F5D3A;
+  --x-f: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial #tt-fbx-inbox {
+  background: rgba(26, 24, 22, 0.28);
+}
+
+body.v109-admin-editorial .tt-fbx-panel {
+  background: #F6F2EA;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .tt-fbx-head,
+body.v109-admin-editorial .tt-fbx-bar {
+  background: #F6F2EA;
+  border-bottom-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .tt-fbx-head {
+  padding-top: calc(var(--v109-sat, max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) + 8px);
+}
+
+body.v109-admin-editorial .tt-fbx-head h2 {
+  font-family: var(--v109-serif);
+  font-weight: 500;
+  color: #1A1816;
+}
+
+body.v109-admin-editorial .tt-fbx-head p,
+body.v109-admin-editorial .tt-fbx-flab,
+body.v109-admin-editorial .tt-fbx-time,
+body.v109-admin-editorial .tt-fbx-r3,
+body.v109-admin-editorial .tt-fbx-end,
+body.v109-admin-editorial .tt-fbx-load,
+body.v109-admin-editorial .tt-fbx-empty span,
+body.v109-admin-editorial .tt-fbx-meta dt,
+body.v109-admin-editorial .tt-fbx-h,
+body.v109-admin-editorial .tt-fbx-noterow .sv {
+  color: #574F45;
+}
+
+body.v109-admin-editorial .tt-fbx-ib,
+body.v109-admin-editorial .tt-fbx-tab,
+body.v109-admin-editorial .tt-fbx-row,
+body.v109-admin-editorial .tt-fbx-more,
+body.v109-admin-editorial .tt-fbx-btn,
+body.v109-admin-editorial .tt-fbx-note,
+body.v109-admin-editorial .tt-fbx-card,
+body.v109-admin-editorial .tt-fbx-empty {
+  background: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .tt-fbx-select {
+  background-color: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .tt-fbx-tab.is-on {
+  background: #1A1816;
+  border-color: #1A1816;
+  color: #F6F2EA;
+}
+
+body.v109-admin-editorial .tt-fbx-tab.is-on .n {
+  color: #F6F2EA;
+}
+
+body.v109-admin-editorial .tt-fbx-st.new,
+body.v109-admin-editorial .tt-fbx-st .dot {
+  color: #8A4B2F;
+  background: transparent;
+}
+
+body.v109-admin-editorial .tt-fbx-st .dot {
+  background: #8A4B2F;
+}
+
+body.v109-admin-editorial .tt-fbx-st.done {
+  color: #2F5D3A;
+}
+
+body.v109-admin-editorial .tt-fbx-err {
+  color: #8A2E2E;
+}
+
+body.v109-admin-editorial .tt-fbx-select {
+  background-color: #FBF8F3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F45' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+  padding-right: 30px;
+}
+
+@media (min-width: 700px) {
+  body.v109-admin-editorial #admin-screen {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
+
+  body.v109-admin-editorial #admin-kpi-grid,
+  body.v109-admin-editorial .v109-skel-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.v109-admin-editorial #tt-fbx-inbox {
+    background: rgba(26, 24, 22, 0.28);
+  }
+
+  body.v109-admin-editorial .tt-fbx-head {
+    padding-top: 10px;
+  }
+}
+
+@media (min-width: 1100px) {
+  body.v109-admin-editorial #admin-kpi-grid,
+  body.v109-admin-editorial .v109-skel-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.v109-admin-editorial .v25-admin-skel-row,
+  body.v109-admin-editorial .v25-admin-spin {
+    animation: none;
+  }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v108-play-longpress-favorites-2026-12-25 -->
+<!-- Build: v109-admin-stats-editorial-2026-12-26 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -29269,7 +30193,7 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v108-play-longpress-favorites-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v109-admin-stats-editorial-2026-12-26</div>
         </div>
       </div>
     </div>
@@ -31749,6 +32673,20 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
 
   <div id="admin-status-banner" class="v20-admin-banner" hidden role="status"></div>
 
+  <div id="admin-skel" class="v109-admin-skel" hidden aria-hidden="true">
+    <div class="v109-skel-kpis">
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+      <div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>
+    </div>
+    <div class="v109-skel-block"></div>
+    <div class="v109-skel-block"></div>
+    <div class="v109-skel-block"></div>
+  </div>
+
   <!-- KPI Summary Grid -->
   <div id="admin-kpi-grid" class="v20-kpi-grid">
     <div class="v20-kpi-card is-accent">
@@ -32771,7 +33709,7 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
   </div>
 </section>
 
-<div id="v25-admin-drill" class="v25-admin-overlay" hidden>
+<div id="v25-admin-drill" class="v25-admin-overlay" hidden role="dialog" aria-modal="true">
   <div class="v25-admin-scrim" data-v25-close="1"></div>
   <section class="v25-admin-panel" role="dialog" aria-modal="true" aria-labelledby="v25-admin-title" tabindex="-1" data-mode="sheet" data-layout="stack" data-view="list">
     <header class="v25-admin-head">
@@ -64913,15 +65851,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     show(scr, false); scr.classList.remove('active');
     if (wasOpen && !silent && typeof global.showView === 'function') global.showView('new');
   }
-  function banner(msg, tone) { const b = $('admin-status-banner'); if (!b) return; b.textContent = msg || ''; b.hidden = !msg; if (tone) b.dataset.tone = tone; else delete b.dataset.tone; }
+  function banner(msg, tone) { const b = $('admin-status-banner'); if (!b) return; b.textContent = msg || ''; b.hidden = !msg; if (tone) { b.dataset.tone = tone; b.classList.toggle('is-error', tone === 'error'); } else { delete b.dataset.tone; b.classList.remove('is-error'); } }
+  function setAdminLoading(on) {
+    const scr = $('admin-screen'); if (scr) scr.classList.toggle('is-loading', !!on);
+    const sk = $('admin-skel'); if (sk) { sk.hidden = !on; sk.classList.toggle('hidden', !on); }
+  }
   async function loadAdminStats() {
     if (!adminOk || !BE()) return;
     const upd = $('admin-last-updated'); if (upd) upd.textContent = 'Loading...';
+    setAdminLoading(true);
     let res;
     try { res = await BE().getAdminStats(); } catch (err) { res = { ok: false, error: (err && err.message) || 'Could not load stats' }; }
+    setAdminLoading(false);
     if (!res || !res.ok || !res.stats) {
       if (res && res.forbidden) { adminOk = false; show($('btn-open-admin'), false); closeAdminScreen(); return; }
-      banner((res && res.error) || 'Could not load admin stats.', 'error'); if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
+      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error');
+      const tg = $('admin-top-games'); if (tg) tg.innerHTML = '<div class="v20-empty-note">Could not load game breakdown.</div>';
+      const tv = $('admin-top-variations'); if (tv) tv.innerHTML = '<div class="v20-empty-note">Could not load variations breakdown.</div>';
+      if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
     }
     adminStats = res.stats;
     banner(res.isFallback ? 'Showing this device\'s local data. Run supabase_v20_features_migration.sql in Supabase to see all-time stats for every player.' : '', res.isFallback ? 'info' : null);
@@ -64959,14 +65906,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const tg = $('admin-top-games');
     if (tg) tg.innerHTML = games.length ? games.slice(0, 10).map((g) => { const pct = gTotal ? Math.round((g.play_count / gTotal) * 100) : 0;
       return bkRow(gameName(g.game_key), (g.avg_players ? 'Avg ' + g.avg_players + ' players · ' : '') + fmt(g.plays_30d || 0) + ' in 30d', fmt(g.play_count) + ' · ' + pct + '%', pct); }).join('')
-      : '<div class="v20-empty-note">No games played yet.</div>';
+      : '<div class="v20-empty-note">No logged games yet. Plays appear here after a table is saved.</div>';
     // Top variations
     const vars = (s.by_variation || []).slice().sort((a, b) => (b.play_count || 0) - (a.play_count || 0));
     const vTotal = vars.reduce((a, v) => a + (Number(v.play_count) || 0), 0);
     const tv = $('admin-top-variations');
     if (tv) tv.innerHTML = vars.length ? vars.slice(0, 12).map((v) => { const pct = vTotal ? Math.round((v.play_count / vTotal) * 100) : 0;
       return bkRow(variationName(v.game_key, v.variation_key), gameName(v.game_key), fmt(v.play_count) + ' · ' + pct + '%', pct); }).join('')
-      : '<div class="v20-empty-note">No variation plays tracked yet.</div>';
+      : '<div class="v20-empty-note">No variation plays tracked yet. Rule sets show up after logged games.</div>';
     renderRequests();
     if (V22() && V22().renderAdminCommunity) { try { V22().renderAdminCommunity(s); } catch (_) {} }
   }
@@ -64989,7 +65936,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return `<div class="v20-req-item" data-id="${esc(r.id)}"><div class="v20-req-item-top"><div class="v20-req-item-info"><div class="v20-req-item-name">${esc(r.game_name)}</div><div class="v20-req-item-meta">${esc(who)}${when ? ' · ' + esc(when) : ''}</div>
         ${r.website_url && /^https?:\/\//i.test(r.website_url) ? `<a class="v20-req-link" href="${esc(r.website_url)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg><span>${esc(host)}</span></a>` : ''}</div>
         <select class="v20-status-select" data-status="${st}" data-id="${esc(r.id)}" aria-label="Status for ${esc(r.game_name)}">${statuses().map((s) => `<option value="${s}"${s === st ? ' selected' : ''}>${STATUS_LABELS[s] || s}</option>`).join('')}</select></div></div>`;
-    }).join('') : `<div class="v20-empty-note">${adminFilter === 'all' ? 'No game requests yet.' : 'No ' + esc((STATUS_LABELS[adminFilter] || adminFilter).toLowerCase()) + ' requests.'}</div>`;
+    }).join('') : `<div class="v20-empty-note">${adminFilter === 'all' ? 'No game requests yet. New requests from Play land in this inbox.' : 'No ' + esc((STATUS_LABELS[adminFilter] || adminFilter).toLowerCase()) + ' requests.'}</div>`;
     listEl.querySelectorAll('.v20-status-select').forEach((sel) => sel.addEventListener('change', () => changeRequestStatus(sel)));
   }
   async function changeRequestStatus(sel) {
@@ -67482,7 +68429,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         <div class="v22-mod-info"><div class="v22-mod-top"><span class="v22-mod-name">${esc(r.name)}</span><span class="v22-mod-game">${esc(gameName(r.game_key))}</span></div>
         <div class="v22-mod-meta">${esc(meta)}</div></div>
         <button type="button" class="v22-mod-btn${r.is_hidden ? ' is-restore' : ''}" data-id="${esc(r.id)}" aria-label="${r.is_hidden ? 'Restore' : 'Hide'} ${esc(r.name)}">${r.is_hidden ? 'Restore' : 'Hide'}</button></div>`;
-    }).join('') : '<div class="v22-empty-note">No community variations published yet.</div>';
+    }).join('') : '<div class="v22-empty-note">No community variations published yet. Player-published rule sets will land here for review.</div>';
   }
   async function moderate(id) {
     const row = adminRows.find((r) => String(r.id) === String(id)); if (!row || !BE()) return null;
@@ -86410,6 +87357,71 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     isKeyboardField: isKeyboardField
   };
 })(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="v109-admin-stats-editorial">
+/* TallyIt v109 Admin Stats: Warm Editorial Tabletop chrome.
+   Turns on only while #admin-screen is visible. Game Setup and Scoring stay untouched. */
+(function (global) {
+  'use strict';
+  const doc = global.document;
+  if (!doc) return;
+
+  const $ = (id) => doc.getElementById(id);
+
+  function adminOn() {
+    const scr = $('admin-screen');
+    return !!(scr && !scr.hidden && scr.classList.contains('active'));
+  }
+
+  function ensureSkeleton() {
+    const scr = $('admin-screen');
+    if (!scr || $('admin-skel')) return;
+    const sk = doc.createElement('div');
+    sk.id = 'admin-skel';
+    sk.className = 'v109-admin-skel';
+    sk.setAttribute('aria-hidden', 'true');
+    sk.innerHTML = '<div class="v109-skel-kpis">' +
+      '<div class="v109-skel-card"><div class="v109-skel-line is-sm"></div><div class="v109-skel-line is-lg"></div></div>'.repeat(6) +
+      '</div><div class="v109-skel-block"></div><div class="v109-skel-block"></div><div class="v109-skel-block"></div>';
+    const banner = $('admin-status-banner');
+    if (banner && banner.parentNode === scr) banner.insertAdjacentElement('afterend', sk);
+    else scr.appendChild(sk);
+  }
+
+  function syncChrome() {
+    const on = adminOn();
+    doc.body.classList.toggle('v109-admin-editorial', on);
+    const meta = doc.querySelector('meta[name="theme-color"]');
+    if (on && meta) meta.setAttribute('content', '#F6F2EA');
+    if (on) ensureSkeleton();
+  }
+
+  function hook() {
+    ['openAdminScreen', 'closeAdminScreen', 'showView'].forEach((name) => {
+      const wrap = global[name];
+      if (typeof wrap === 'function' && !wrap._v109) {
+        const next = function () { const r = wrap.apply(this, arguments); try { syncChrome(); } catch (_) {} return r; };
+        next._v109 = true;
+        global[name] = next;
+      }
+    });
+  }
+
+  function boot() {
+    hook();
+    ensureSkeleton();
+    syncChrome();
+    const scr = $('admin-screen');
+    if (scr && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(scr, { attributes: true, attributeFilter: ['class', 'hidden'] });
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  global.TallyItV109Admin = { sync: syncChrome, on: adminOn };
+})(window);
 
 </script>
 </body>

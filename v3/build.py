@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v108-play-longpress-favorites-2026-12-25'
+BUILD = 'v109-admin-stats-editorial-2026-12-26'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1746,6 +1746,24 @@ if 'id="ios-kb-clearance-css"' not in html:
 assert html.count('id="ios-kb-clearance"') == 1 and html.count('id="ios-kb-clearance-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('ios kb clearance ok', len(html))
+# ---- v109 Admin Stats: Warm Editorial Tabletop ----
+_v109_css = (V/'v109_admin_stats_editorial.css').read_text()
+_v109_js = (V/'v109_admin_stats_editorial.js').read_text(); assert 'global.TallyItV109Admin' in _v109_js
+for _n, _t in [('css', _v109_css), ('js', _v109_js)]:
+    assert not _emoji.search(_t), 'emoji in v109 admin stats editorial ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v109_css, flags=re.S)): raise SystemExit('v109_admin_stats_editorial.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v109-admin-stats-editorial-css"' not in html:
+    # Keep env(safe-area-inset-top) in the Admin header so a real iPhone PWA still
+    # clears the status bar if --tt-sat is 0 or late. Bottom inset still uses --tt-sab.
+    _v109_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v109_css)
+    html = html.replace('</head>', '<style id="v109-admin-stats-editorial-css">\n' + _v109_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v109-admin-stats-editorial">\n' + _v109_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v109-admin-stats-editorial"') == 1 and html.count('id="v109-admin-stats-editorial-css"') == 1
+assert 'env(safe-area-inset-top' in html[html.index('id="v109-admin-stats-editorial-css"'):html.index('id="v109-admin-stats-editorial-css"')+8000]
+(D/'game_tracker.html').write_text(html)
+print('v109 admin stats editorial ok', len(html))
 
 
 

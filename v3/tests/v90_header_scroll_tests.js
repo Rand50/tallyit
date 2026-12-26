@@ -15,10 +15,10 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v108-play-longpress-favorites-2026-12-25', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v108-play-longpress-favorites-2026-12-25'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v108-play-longpress-favorites-2026-12-25'/m);
-  assert.match(read('game_tracker.html'), /content="v108-play-longpress-favorites-2026-12-25"/);
+t('cache version is v109-admin-stats-editorial-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
+  assert.match(read('game_tracker.html'), /content="v109-admin-stats-editorial-2026-12-26"/);
 });
 
 t('Azul locks the view and scrolls .az-body below the hero', () => {
