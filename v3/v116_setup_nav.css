@@ -1,0 +1,109 @@
+/* TallyIt v116 Setup & Navigation: duplicate-name hint, Start Scoring gate,
+   In Progress score lines, and aligned bin/chevron on every row including Row 1. */
+
+#setup-dup-name-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #7a1a12;
+}
+#setup-dup-name-hint[hidden] { display: none !important; }
+#setup-screen.setup-theme-nertz #setup-dup-name-hint,
+#setup-screen.setup-theme-other #setup-dup-name-hint,
+#setup-screen.setup-theme-spoons #setup-dup-name-hint,
+#setup-screen.setup-theme-backgammon #setup-dup-name-hint,
+#setup-screen.setup-theme-terraformingmars #setup-dup-name-hint,
+#setup-screen.setup-theme-aeonsend #setup-dup-name-hint {
+  color: #ffb4a8;
+}
+
+#btn-v21-start-scoring:disabled,
+#btn-v21-start-scoring[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.v21-cta-label.is-waiting {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 12px;
+}
+
+.home-resume-scores,
+.v21-active-scores {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #5E564B;
+}
+
+.home-resume-row .v21-active-actions,
+.v21-active-card .v21-active-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: none;
+  height: 44px;
+}
+
+.home-resume-row .v21-btn-discard,
+.home-resume-row .home-resume-cta,
+.v21-active-card .v21-btn-discard,
+.v21-active-card .v21-active-chevron,
+.v21-active-card .v21-btn-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.home-resume-row {
+  align-items: center;
+}
+
+body.v102-play .home-resume-row,
+body.v20-tab-play .home-resume-row,
+body.v102-play .v21-active-card,
+body.v20-tab-play .v21-active-card {
+  align-items: center;
+}
+
+body.v102-play .v21-active-meta.v21-active-scores,
+body.v20-tab-play .v21-active-meta.v21-active-scores,
+.v21-active-meta.v21-active-scores {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+body.v102-play .home-resume-cta,
+body.v20-tab-play .home-resume-cta {
+  width: 44px;
+  height: 44px;
+}
+
+#tt-install-tip .tt-install-note {
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fcfaf5;
+  border: 1px solid #e6dfd2;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #162235;
+}

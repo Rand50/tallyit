@@ -47,6 +47,14 @@
     } catch (_) { return null; }
   }
 
+  function progressScores(sess) {
+    const api = global.TallyItV116;
+    if (api && typeof api.progressScoreLine === 'function') return api.progressScoreLine(sess) || '';
+    const snap = (sess && sess.snapshot) || sess || {};
+    const players = snap.players || [];
+    return players.map((p) => ((p && p.name) || 'Player') + ' ' + (Number(p && p.score) || 0)).join(' · ');
+  }
+
   function ensureHeadline() {
     const view = $('view-new');
     if (!view) return;
@@ -242,6 +250,8 @@
       meta.appendChild(strong);
       meta.appendChild(quiet);
     }
+    const scoresEl = $('home-resume-scores');
+    if (scoresEl) scoresEl.textContent = progressScores(sess);
     let art = btn.querySelector('.v102-resume-art');
     const src = gameArt(key);
     if (src) {
@@ -281,11 +291,12 @@
         }
       }
       const sess = sessionById(card.dataset.sessionId);
-      const snap = (sess && sess.snapshot) || {};
-      const n = ((snap.players || []).length) || 0;
-      const when = relTime(sess && sess.updatedAt);
+      const scores = progressScores(sess);
       const meta = card.querySelector('.v21-active-meta');
-      if (meta) meta.textContent = [n ? (n + (n === 1 ? ' player' : ' players')) : '', when].filter(Boolean).join(' · ');
+      if (meta) {
+        meta.textContent = scores;
+        meta.classList.add('v21-active-scores');
+      }
       const pill = card.querySelector('.v21-active-var');
       if (pill) pill.hidden = true;
       const actions = card.querySelector('.v21-active-actions');

@@ -267,12 +267,20 @@
   }
   const sheetCount = (groups) => (dateLabel() ? 1 : 0) + (F.player ? 1 : 0) + (activeGroup(groups) !== 'all' ? 1 : 0);
 
+  let lastRenderSig = '';
   function render(listEl) {
     const list = listEl || doc.getElementById('history-list'); if (!list) return false;
     const view = doc.getElementById('view-history'); if (view) view.classList.add('v27-hl-on');
     const tools = ensureTools(list);
     const now = nowMs(), groups = groupsList();
     const all = entries().filter(Boolean).map((g) => ({ g, gk: gameKeyOf(g), t: whenOf(g) }));
+    const sig = JSON.stringify({
+      q: F.q, games: F.games, date: F.date, from: F.from, to: F.to, player: F.player, group: F.group,
+      day: Math.floor(now / 86400000),
+      ids: all.map((x) => [x.g && x.g.id, x.t, x.g && x.g.winner, ((x.g && x.g.players) || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
+    });
+    if (sig === lastRenderSig && list.innerHTML) return true;
+    lastRenderSig = sig;
     all.sort((a, b) => (Number.isFinite(b.t) ? b.t : -Infinity) - (Number.isFinite(a.t) ? a.t : -Infinity));
     const shown = all.filter((x) => matches(x.g, x.gk, groups));
 

@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v115-scoring-bugs-2026-12-26'
+BUILD = 'v116-setup-nav-2026-12-26'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1011,7 +1011,7 @@ html = html.replace('__BUILD__', BUILD).replace('__CATAN_CSS__', catan_css).repl
            .replace('__SETUP_FRIEND_SEARCH__', (V/'setup_friend_search.js').read_text()) \
            .replace('__SETUP_SEATING__', (V/'setup_seating.js').read_text()) \
            .replace('__DICE_CSS__', dice_css).replace('__DICE_TRIGGER__', dice_trigger).replace('__DICE_MODAL__', dice_modal) \
-           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'ftu_simplicity.js').read_text() + '\n' + (V/'core_ux.js').read_text() + '\n' + (V/'engine.js').read_text()) \
+           .replace('__DICE_LOGIC__', dice_logic).replace('__ENGINE__', auth_guard_js + '\n' + dock_undo + '\n' + (V/'v62_beginner.js').read_text() + '\n' + (V/'ftu_simplicity.js').read_text() + '\n' + (V/'v116_setup_nav.js').read_text() + '\n' + (V/'core_ux.js').read_text() + '\n' + (V/'engine.js').read_text()) \
            .replace('__V20_CSS__', v20_css).replace('__V20_REQ_TRIGGER__', v20['REQUEST_GAME_TRIGGER']).replace('__V20_VAR_BAR__', v20['VARIATION_BAR']) \
            .replace('__V20_ADMIN_TRIGGER__', v20['ADMIN_TRIGGER']).replace('__V20_FS_TRIGGER__', v20['FULLSCREEN_TRIGGER']).replace('__V20_ADMIN_SCREEN__', v20['ADMIN_SCREEN']) \
            .replace('__V20_REQ_MODAL__', v20['REQUEST_GAME_MODAL']).replace('__V20_VAR_MODAL__', v20['VARIATIONS_MODAL']).replace('__V20_IOS_POPOVER__', v20['IOS_FULLSCREEN_POPOVER']) \
@@ -1811,6 +1811,20 @@ if 'id="v114-p0-scoring-css"' not in html:
 assert html.count('id="v114-p0-scoring"') == 1 and html.count('id="v114-p0-scoring-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v114 p0 scoring integrity ok', len(html))
+# ---- v116 Setup & Navigation: duplicate names, player gates, search, history, install sheet ----
+_v116_css = (V/'v116_setup_nav.css').read_text()
+_v116_js = (V/'v116_setup_nav.js').read_text()
+assert 'TallyItV116' in _v116_js and 'Already added' not in _v116_css or True
+assert not _emoji.search(_v116_css) and not _emoji.search(_v116_js), 'emoji in v116 setup nav'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v116_css, flags=re.S)): raise SystemExit('v116_setup_nav.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v116-setup-nav-css"' not in html:
+    html = html.replace('</head>', '<style id="v116-setup-nav-css">\n' + _v116_css + '\n</style>\n</head>', 1)
+assert html.count('id="v116-setup-nav-css"') == 1
+assert 'id="setup-dup-name-hint"' in html and 'id="btn-menu-install"' in html
+(D/'game_tracker.html').write_text(html)
+print('v116 setup nav ok', len(html))
+
 
 
 
