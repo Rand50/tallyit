@@ -143,6 +143,25 @@ function aboveKeyboard(box, visibleBottom) {
   return !!(box && box.visible && box.bottom <= visibleBottom + 1 && box.top >= -1);
 }
 
+async function startScoredGame(P, key) {
+  await P.evaluate((game) => {
+    window.showView && showView('new');
+    window.selectGame && selectGame(game);
+  }, key);
+  await L.sleep(350);
+  await P.evaluate(() => {
+    const modal = document.getElementById('ftu-paused-game-modal');
+    if (modal && !modal.hidden) {
+      const cancel = modal.querySelector('button');
+      if (cancel) cancel.click();
+    }
+    const name = document.getElementById('new-player-name');
+    if (name) { name.value = 'Rand'; window.addPlayer && addPlayer(); name.value = 'Audrey'; window.addPlayer && addPlayer(); }
+    window.startGame && startGame();
+  });
+  await L.sleep(700);
+}
+
 async function assertCleared(P, tag, name, inputSel, actionSel, inset) {
   const visibleBottom = (await P.evaluate(() => innerHeight)) - inset;
   const m = await measure(P, inputSel, actionSel);
@@ -226,6 +245,145 @@ async function runViewport(engine, vp) {
       await c.close();
       await clearKeyboard(P);
       await L.sleep(120);
+    }
+
+    if (vp.full) {
+      // 1. Request a Game keeps focus and accepts typing when the keyboard opens.
+      await P.evaluate(() => window.showView && showView('new'));
+      await L.sleep(200);
+      await P.evaluate(() => window.openRequestGameModal && openRequestGameModal());
+      await L.sleep(250);
+      await P.focus('#req-game-name');
+      await installKeyboard(P, inset);
+      await P.keyboard.type('Azul');
+      const reqFocus = await P.evaluate(() => ({
+        id: document.activeElement && document.activeElement.id,
+        value: (document.getElementById('req-game-name') || {}).value || ''
+      }));
+      check(tag + ' Request a Game Name keeps focus and accepts typed text', reqFocus.id === 'req-game-name' && /Azul/.test(reqFocus.value), reqFocus);
+      await P.evaluate(() => window.closeRequestGameModal && closeRequestGameModal());
+      await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+      await clearKeyboard(P);
+
+      // 2-4. Scoring inputs and primary actions clear y <= 496.
+      const scoring = [
+        { game: 'qwirkle', input: '#qw-custom-input', action: '#qw-custom-add', name: 'Qwirkle custom points' },
+        { game: 'nertz', input: '#nz-net-input', action: '#nz-confirm', name: 'Nertz score' },
+        { game: 'rummikub', input: '#rk-delta-input', action: '#rk-confirm', name: 'Rummikub score' }
+      ];
+      for (const s of scoring) {
+        await startScoredGame(P, s.game);
+        const present = await P.$(s.input);
+        check(tag + ' ' + s.name + ' input is present', !!present, s.input);
+        if (!present) continue;
+        await P.focus(s.input);
+        await installKeyboard(P, inset);
+        const m = await measure(P, s.input, s.action);
+        check(tag + ' ' + s.name + ' input clears y <= 496', m.input && m.input.bottom <= 496, m);
+        check(tag + ' ' + s.name + ' action clears y <= 496', m.action && m.action.bottom <= 496, m);
+        await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+        await clearKeyboard(P);
+        await P.evaluate(() => window.showView && showView('new'));
+        await L.sleep(200);
+      }
+
+      // 5. History Edit stays anchored; History Filter stays below safe area.
+      await P.evaluate(() => window.showView && showView('history'));
+      await L.sleep(400);
+      const card = await P.$('#history-list .v27-hl-card');
+      if (card) await card.click();
+      await L.sleep(400);
+      await P.evaluate(() => {
+        const edit = document.querySelector('#v26-hist-sheet [data-act="edit"]');
+        if (edit) edit.click();
+      });
+      await L.sleep(300);
+      const firstScore = await P.$('#v26-hist-sheet .v26-hist-in');
+      if (firstScore) await P.focus('#v26-hist-sheet .v26-hist-in');
+      await installKeyboard(P, inset);
+      const editUi = await P.evaluate(() => {
+        const title = document.querySelector('#v26-hist-sheet .v26-hist-title');
+        const row = document.querySelector('#v26-hist-sheet .v26-hist-in');
+        const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
+        const tr = title ? title.getBoundingClientRect() : null;
+        const rr = row ? row.getBoundingClientRect() : null;
+        return {
+          titleTop: tr ? tr.top : -1,
+          titleBottom: tr ? tr.bottom : -1,
+          rowTop: rr ? rr.top : -1,
+          rowBottom: rr ? rr.bottom : -1,
+          sat,
+          mode: (document.getElementById('v26-hist-sheet') || {}).getAttribute && document.getElementById('v26-hist-sheet').getAttribute('data-mode')
+        };
+      });
+      check(tag + ' History Edit header stays below the safe-area top', editUi.titleTop >= editUi.sat - 1 && editUi.titleTop <= editUi.sat + 80, editUi);
+      check(tag + ' History Edit first player row is unclipped under the header', editUi.rowTop >= editUi.titleBottom - 1 && editUi.rowBottom <= 504, editUi);
+      await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+      await clearKeyboard(P);
+      await P.evaluate(() => {
+        const close = document.querySelector('#v26-hist-sheet [data-act="close"]');
+        if (close) close.click();
+        window.showView && showView('history');
+      });
+      await L.sleep(300);
+      await P.evaluate(() => {
+        const btn = document.getElementById('v27-hl-fbtn');
+        if (btn) btn.click();
+      });
+      await P.waitForSelector('#v27-hl-filter', { timeout: 5000 }).catch(() => {});
+      await L.sleep(200);
+      const player = await P.$('#v27-hl-player');
+      if (player) await P.focus('#v27-hl-player');
+      await installKeyboard(P, inset);
+      const filterUi = await P.evaluate(() => {
+        const sheet = document.getElementById('v27-hl-filter');
+        const grab = document.querySelector('#v27-hl-filter .v27-hl-grab, #v27-hl-filter .v27-hl-sheet-bar');
+        const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
+        const sr = sheet && !sheet.hidden ? sheet.getBoundingClientRect() : null;
+        const gr = grab ? grab.getBoundingClientRect() : null;
+        return { sat, open: !!(sheet && !sheet.hidden), sheetTop: sr ? sr.top : -1, grabTop: gr ? gr.top : -1 };
+      });
+      check(tag + ' History Filter sheet stays below the safe-area top', filterUi.sheetTop >= filterUi.sat - 1 && filterUi.grabTop >= filterUi.sat - 1, filterUi);
+      await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+      await clearKeyboard(P);
+
+      // 6. Closing the keyboard restores scrollTop.
+      const restoreCases = [
+        { name: 'Friends Add Friend', open: async () => { await P.evaluate(() => showView('social')); await L.sleep(300); }, input: '#soc-add-friend-input', scroller: '#view-social' },
+        { name: 'Setup', open: async () => { await P.evaluate(() => { showView('new'); selectGame('catan'); }); await L.sleep(400); }, input: '#new-player-name', scroller: '#setup-screen' },
+        { name: 'Nertz', open: async () => { await startScoredGame(P, 'nertz'); }, input: '#nz-net-input', scroller: '#view-active' },
+        { name: 'Rummikub', open: async () => { await startScoredGame(P, 'rummikub'); }, input: '#rk-delta-input', scroller: '#view-active' }
+      ];
+      for (const rc of restoreCases) {
+        await rc.open();
+        const before = await P.evaluate((sel) => {
+          const el = document.querySelector(sel);
+          return {
+            win: window.scrollY || 0,
+            doc: document.scrollingElement ? document.scrollingElement.scrollTop : 0,
+            inner: el ? el.scrollTop : 0
+          };
+        }, rc.scroller);
+        const field = await P.$(rc.input);
+        if (field) await P.focus(rc.input);
+        await installKeyboard(P, inset);
+        await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
+        await clearKeyboard(P);
+        await L.sleep(180);
+        const after = await P.evaluate((sel) => {
+          const el = document.querySelector(sel);
+          return {
+            win: window.scrollY || 0,
+            doc: document.scrollingElement ? document.scrollingElement.scrollTop : 0,
+            inner: el ? el.scrollTop : 0
+          };
+        }, rc.scroller);
+        const startedAtZero = before.win === 0 && before.doc === 0 && before.inner === 0;
+        const restored = startedAtZero
+          ? after.win === 0 && after.doc === 0 && after.inner === 0
+          : Math.abs(after.win - before.win) <= 1 && Math.abs(after.doc - before.doc) <= 1 && Math.abs(after.inner - before.inner) <= 1;
+        check(tag + ' ' + rc.name + ' restores scrollTop after keyboard close', restored, { before, after });
+      }
     }
 
     if (engine === 'chromium' && vp.n === 'phone-pwa') {

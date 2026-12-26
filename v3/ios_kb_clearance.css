@@ -7,26 +7,54 @@
   --tt-kb-inset: 0px;
 }
 
-html.tt-vv-kb .tt-kb-lift {
+html.tt-vv-kb [data-tt-kb-lift="1"]:not([data-tt-kb-tall="1"]) {
+  top: calc(var(--tt-vv-offset-top) + max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: calc(var(--tt-vv-height) - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  max-height: calc(var(--tt-vv-height) - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  align-items: flex-start !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"]:not([data-tt-kb-tall="1"]) > *:not(.dn-scrim):not(.v27-hl-scrim):not([class*="scrim"]) {
+  max-height: calc(var(--tt-vv-height) - 28px - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  overflow: auto !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] {
   top: var(--tt-vv-offset-top) !important;
   left: 0 !important;
   right: 0 !important;
   bottom: auto !important;
   height: var(--tt-vv-height) !important;
   max-height: var(--tt-vv-height) !important;
-  align-items: flex-start !important;
-  padding-top: calc(max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)) + 12px) !important;
-  padding-bottom: 12px !important;
-  overflow: auto !important;
+  align-items: stretch !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
   box-sizing: border-box !important;
 }
 
-html.tt-vv-kb .tt-kb-lift > *:not(.dn-scrim):not(.v27-hl-scrim):not([class*="scrim"]) {
-  max-height: calc(var(--tt-vv-height) - 28px - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
-  overflow: auto !important;
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] .v26-hist-panel,
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] > * {
+  max-height: var(--tt-vv-height) !important;
+  height: 100% !important;
+  overflow: hidden !important;
 }
 
-html.tt-vv-kb .tt-kb-lift-bar {
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] .v26-hist-body {
+  overflow-y: auto !important;
+  max-height: none !important;
+  height: auto !important;
+  flex: 1 1 auto !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift-bar="1"] {
   bottom: calc(var(--tt-kb-inset) + var(--tt-sab, 0px)) !important;
 }
 
@@ -53,6 +81,11 @@ html.tt-vv-kb #login-view {
 
 html.tt-vv-kb #view-social,
 html.tt-vv-kb #view-history,
-html.tt-vv-kb #setup-screen {
+html.tt-vv-kb #setup-screen,
+html.tt-vv-kb #view-active.view.active {
+  padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
+}
+
+html.tt-vv-kb [data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
