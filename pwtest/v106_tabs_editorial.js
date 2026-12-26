@@ -499,15 +499,24 @@ async function runViewport(engine, vp, shotPrefix) {
         if (card) card.click();
       }, item.game);
       await L.sleep(450);
+      if (item.game === 'catan') {
+        await P.waitForSelector('#v26-hist-sheet .gf-hist-h h3, #v26-hist-sheet .gf-hist-h', { timeout: 4000 }).catch(() => {});
+      }
       const themed = await P.evaluate(() => {
         const sheet = document.getElementById('v26-hist-sheet');
         const back = document.querySelector('#v26-hist-sheet .v26-hist-bar .v26-hist-iconbtn');
-        const heads = [...document.querySelectorAll('#v26-hist-sheet .v26-hist-sec-h h3')].map((el) => {
+        const heads = [...document.querySelectorAll('#v26-hist-sheet .v26-hist-sec-h h3, #v26-hist-sheet .gf-hist-h, #v26-hist-sheet .gf-hist-h h3')].map((el) => {
           const cs = getComputedStyle(el);
           let bg = cs.backgroundColor;
           if (!bg || bg === 'rgba(0, 0, 0, 0)') bg = getComputedStyle(sheet).backgroundColor;
-          return { text: (el.textContent || '').trim(), color: cs.color, bg };
+          return { text: (el.textContent || '').trim(), color: cs.color, bg, cls: el.className || el.tagName };
         });
+        const gf = document.querySelector('#v26-hist-sheet .gf-hist-h h3, #v26-hist-sheet .gf-hist-h');
+        const gfHead = gf ? {
+          text: (gf.textContent || '').trim(),
+          color: getComputedStyle(gf).color,
+          bg: getComputedStyle(sheet).backgroundColor
+        } : null;
         const backCs = back ? getComputedStyle(back) : null;
         const sheetBg = sheet ? getComputedStyle(sheet).backgroundColor : '';
         return {
@@ -517,7 +526,8 @@ async function runViewport(engine, vp, shotPrefix) {
           sheetBg,
           backColor: backCs ? backCs.color : '',
           backBg: backCs ? (backCs.backgroundColor === 'rgba(0, 0, 0, 0)' ? sheetBg : backCs.backgroundColor) : '',
-          heads
+          heads,
+          gfHead
         };
       });
       check(tag + ' History Match Detail opens for ' + item.game, themed.open && themed.editorial, themed);
@@ -530,6 +540,10 @@ async function runViewport(engine, vp, shotPrefix) {
       themed.heads.forEach((h) => {
         check(tag + ' History Match Detail ' + item.game + ' heading "' + h.text + '" contrast ≥ 4.5:1', contrast(h.color, h.bg) >= 4.5, h);
       });
+      if (item.game === 'catan') {
+        check(tag + ' History Match Detail Catan body has theme-catan', themed.theme === 'theme-catan', themed);
+        check(tag + ' History Match Detail Catan .gf-hist-h / Players contrast ≥ 4.5:1', !!(themed.gfHead && /Players/i.test(themed.gfHead.text) && contrast(themed.gfHead.color, themed.gfHead.bg) >= 4.5), themed.gfHead);
+      }
       await P.evaluate(() => {
         const c = document.querySelector('#v26-hist-sheet [data-act="close"]');
         if (c) c.click();
