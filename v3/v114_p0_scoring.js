@@ -78,10 +78,12 @@
     if (doc.body) doc.body.classList.toggle('v114-target-locked', !!locked);
     if (!g || !info || !info.reached) {
       el.hidden = true;
+      if (doc.body) doc.body.classList.remove('v114-win-on');
       return;
     }
     if (g.type === 'euchre' || g.type === 'hearts' || g.type === 'qwirkle') {
       el.hidden = true;
+      if (doc.body) doc.body.classList.remove('v114-win-on');
       return;
     }
     var names = (info.names || []).filter(Boolean);
@@ -89,6 +91,7 @@
     var verb = names.length > 1 ? 'tie' : 'wins';
     byId('v114-win-title').textContent = who + ' ' + verb + ' at the target of ' + info.target + '.';
     el.hidden = false;
+    if (doc.body) doc.body.classList.add('v114-win-on');
   }
 
   function ensurePending() {

@@ -556,7 +556,13 @@
       html += '<p class="ps-rival-h">Shared matches</p><ul class="ps-shared">';
       shared.forEach((g) => {
         const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-        const tag = g.outcome === 'win' ? 'Win' : g.outcome === 'loss' ? 'Loss' : 'Tie';
+        const opp = (g.seats || []).find((seat) => {
+          if (!seat || seat === g.me) return false;
+          if (r.userId && seat.userId) return String(seat.userId) === String(r.userId);
+          return normName(seat.name) === normName(r.name);
+        });
+        const res = opp ? h2hResult(g.me, opp, g.lowWins) : 'T';
+        const tag = res === 'W' ? 'Win' : res === 'L' ? 'Loss' : 'Tie';
         html += '<li><button type="button" class="ps-shared-btn" data-ps-game="' + esc(g.id || '') + '">'
           + '<span class="ps-shared-g">' + esc(g.gameName) + '</span>'
           + '<span class="ps-shared-r">' + esc(tag) + '</span>'

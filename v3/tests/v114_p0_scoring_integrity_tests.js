@@ -57,7 +57,8 @@ t('P0-5: dock clearance CSS covers scoring shells and preserves btc keyboard fil
   assert.match(css, /#ht-btn-record/);
   assert.match(css, /#sw-btn-next/);
   assert.match(css, /#qw-chip-grid/);
-  assert.match(css, /\.az-body/);
+  assert.match(css, /body\.theme-azul \.az-body/);
+  assert.match(css, /#nz-winner-banner/);
   assert.match(css, /#hm-shell/);
   assert.match(css, /Keyboard clearance stays in ios_kb_clearance/);
   const kb = read('v3/ios_kb_clearance.css') + read('v3/ios_kb_clearance.js');

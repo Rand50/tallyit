@@ -15,7 +15,6 @@ html.v262-ctl-on #view-active.view.active {
   scroll-padding-bottom: var(--v114-dock-clear);
 }
 
-html.v262-ctl-on body.theme-azul .az-body,
 html.v262-ctl-on body.theme-cascadia .ca-body,
 html.v262-ctl-on body.theme-yahtzee #yz-shell,
 html.v262-ctl-on body.theme-liars-dice #ld-shell,
@@ -25,6 +24,28 @@ html.v262-ctl-on body.theme-viticulture #vt-shell,
 html.v262-ctl-on body.theme-libertalia #lb-shell,
 html.v262-ctl-on body.theme-harmonies #hm-shell {
   padding-bottom: var(--v114-dock-clear) !important;
+}
+
+/* Azul's shell already ends above the bottom nav, so the inner scroller only
+   needs the dock tray plus a short margin. The shared dock-clear value also
+   counts the nav stack and overscrolls far enough to clip Round Score. */
+html.v262-ctl-on body.theme-azul .az-body {
+  padding-bottom: calc(var(--v262-dock-h, 78px) + 6px) !important;
+}
+/* Later panorama rules set a viewport-width min-height that beats the short
+   desktop banner height, so the inner scroller collapses and Round Score
+   slides under the hero. Keep the intended short banner from 768px up. */
+@media (min-width: 768px) {
+  html.v262-ctl-on body.theme-azul .az-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  html.v262-ctl-on body.theme-azul .az-hero {
+    min-height: calc(196px + var(--tt-sat, 0px));
+    height: calc(196px + var(--tt-sat, 0px));
+  }
 }
 
 html.v262-ctl-on #nz-confirm,
@@ -107,6 +128,7 @@ body.v114-target-locked #v114-win * {
   pointer-events: auto;
   opacity: 1;
 }
+body.v114-win-on #nz-winner-banner { display: none !important; }
 
 #v114-pending {
   position: fixed;

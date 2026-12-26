@@ -225,6 +225,22 @@ t('Option B Rivals HTML lists every opponent with W-L-T and win rate', () => {
   assert.match(html, /games together|game together/);
 });
 
+t('expanded rival Shared matches uses the head-to-head result, so an 8-8 tie is Tie', () => {
+  const s = S.computePlayerStats([
+    game({
+      id: 'tie8', type: 'catan', endTime: '2026-12-04T12:00:00.000Z',
+      players: [seat('Rand', ME.id, 8, false), seat('Ned', 'n', 8, false), seat('Fay', 'f', 12, true)]
+    })
+  ], ME);
+  const ned = s.headToHead.find((r) => r.userId === 'n');
+  assert.ok(ned);
+  assert.strictEqual(ned.ties, 1);
+  const html = S.renderRivalsHtml(s, ned.key);
+  assert.match(html, /Shared matches/);
+  assert.match(html, /ps-shared-r">Tie</);
+  assert.doesNotMatch(html, /ps-shared-r">Loss</);
+});
+
 t('empty Stats and Rivals HTML invite the player to log a first game', () => {
   const s = S.computePlayerStats([], ME);
   const stats = S.renderStatsHtml(s);
