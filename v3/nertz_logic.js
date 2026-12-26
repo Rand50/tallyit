@@ -231,20 +231,38 @@
     const teams = [];
     const colors = Array.isArray(existingColors) ? existingColors : [];
 
-    for (let i = 0; i < clean.length; i += 2) {
-      const pair = clean.slice(i, i + 2);
-      const tIdx = teams.length;
-      teams.push({
-        id: uid('team'),
-        name: `Team ${tIdx + 1}`,
-        score: 0,
-        color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
-          ? colors[tIdx]
-          : NZ_COLORS[tIdx % NZ_COLORS.length].key,
-        nertzCalls: 0,
-        isTeam: true,
-        partners: pair
+    // Two players become Team 1 vs Team 2. Larger tables still pair, then leftover
+    // seats join the smaller team so Team 1 and Team 2 stay balanced.
+    if (clean.length === 2) {
+      clean.forEach((partner, tIdx) => {
+        teams.push({
+          id: uid('team'),
+          name: `Team ${tIdx + 1}`,
+          score: 0,
+          color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
+            ? colors[tIdx]
+            : NZ_COLORS[tIdx % NZ_COLORS.length].key,
+          nertzCalls: 0,
+          isTeam: true,
+          partners: [partner]
+        });
       });
+    } else {
+      for (let i = 0; i < clean.length; i += 2) {
+        const pair = clean.slice(i, i + 2);
+        const tIdx = teams.length;
+        teams.push({
+          id: uid('team'),
+          name: `Team ${tIdx + 1}`,
+          score: 0,
+          color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
+            ? colors[tIdx]
+            : NZ_COLORS[tIdx % NZ_COLORS.length].key,
+          nertzCalls: 0,
+          isTeam: true,
+          partners: pair
+        });
+      }
     }
 
     while (teams.length < 2) {
@@ -454,8 +472,12 @@
   }
 
   function nzSetTarget(game, targetVal) {
-    if (!game) return DEFAULT_TARGET;
-    game.target = clampTarget(targetVal);
+    if (!game) return { ok: false, error: 'No game', target: DEFAULT_TARGET };
+    const n = parseInt(String(targetVal ?? '').trim(), 10);
+    if (!Number.isFinite(n) || n < 1) {
+      return { ok: false, error: 'Target score must be a positive integer (1 or more).', target: game.target };
+    }
+    game.target = Math.min(9999, n);
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
     return game.target;

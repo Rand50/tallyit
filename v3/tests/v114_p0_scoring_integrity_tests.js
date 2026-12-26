@@ -10,7 +10,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v114-p0-scoring-integrity-2026-12-26';
+const BUILD = 'v115-scoring-bugs-2026-12-26';
 
 let pass = 0, fail = 0;
 function t(name, fn) {

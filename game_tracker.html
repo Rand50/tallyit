@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v114-p0-scoring-integrity-2026-12-26">
+<meta name="score-tracker-build" content="v115-scoring-bugs-2026-12-26">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -30915,7 +30915,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
 </style>
 </head>
 <body>
-<!-- Build: v114-p0-scoring-integrity-2026-12-26 -->
+<!-- Build: v115-scoring-bugs-2026-12-26 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31040,7 +31040,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v114-p0-scoring-integrity-2026-12-26</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v115-scoring-bugs-2026-12-26</div>
         </div>
       </div>
     </div>
@@ -35448,6 +35448,82 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
   // 3. Personal History & Group Leaderboard Engine
   // =========================================================================
 
+  function teamKeyOf(p) {
+    if (!p || typeof p !== 'object') return null;
+    const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+    if (meta.team_id) return 'id:' + String(meta.team_id);
+    if (meta.team_name) return 'name:' + String(meta.team_name);
+    if (p.team_id) return 'id:' + String(p.team_id);
+    if (Array.isArray(p.members) && p.members.length) return 'row:' + String(p.name || '');
+    if (p.isTeam) return 'row:' + String(p.name || '');
+    if (meta.nertz_mode === 'teams' && meta.team_name) return 'name:' + String(meta.team_name);
+    return null;
+  }
+
+  function playerWon(p) {
+    return !!(p && (p.isWinner || p.is_winner));
+  }
+
+  function isTeamFeedGame(players, opts) {
+    const list = Array.isArray(players) ? players : [];
+    const type = String((opts && (opts.type || opts.gameKey || opts.game_type)) || '').toLowerCase();
+    const meta = (opts && opts.meta && typeof opts.meta === 'object') ? opts.meta : {};
+    if (meta.mode === 'teams' || meta.nertz_mode === 'teams') return true;
+    if (type === 'euchre') return true;
+    if (list.some((p) => teamKeyOf(p))) return true;
+    if (list.length < 4) return false;
+    const winners = list.filter(playerWon);
+    if (winners.length < 2) return false;
+    const winScore = Number(winners[0].score) || 0;
+    if (!winners.every((w) => (Number(w.score) || 0) === winScore)) return false;
+    const counts = {};
+    list.forEach((p) => {
+      const s = Number(p && p.score) || 0;
+      counts[s] = (counts[s] || 0) + 1;
+    });
+    return Object.keys(counts).every((k) => counts[k] >= 2);
+  }
+
+  function feedTeamKey(p, teamGame) {
+    const explicit = teamKeyOf(p);
+    if (explicit) return explicit;
+    if (teamGame) return 'score:' + String(Number(p && p.score) || 0);
+    return null;
+  }
+
+  function rankFeedPlayers(players, opts) {
+    const list = Array.isArray(players) ? players.map((p, i) => Object.assign({ index: i }, p || {}, { score: Number(p && p.score) || 0 })) : [];
+    const low = !!(opts && opts.low);
+    const teamGame = isTeamFeedGame(list, opts);
+    if (!teamGame) {
+      const rows = list.slice().sort((a, b) => (low ? a.score - b.score : b.score - a.score) || a.index - b.index);
+      let place = 0, last = null;
+      rows.forEach((p, k) => {
+        if (last === null || p.score !== last) { place = k + 1; last = p.score; }
+        p.place = place;
+        p.isWinner = place === 1;
+      });
+      return list;
+    }
+    const groups = new Map();
+    list.forEach((p) => {
+      const key = feedTeamKey(p, true);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
+    });
+    const teams = [...groups.values()].map((members) => ({ score: members[0].score, members }));
+    teams.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+    let place = 0, last = null;
+    teams.forEach((team, k) => {
+      if (last === null || team.score !== last) { place = k + 1; last = team.score; }
+      team.members.forEach((p) => {
+        p.place = place;
+        p.isWinner = place === 1;
+      });
+    });
+    return list;
+  }
+
   function normalizeSharedGameRecord(raw, currentUserId) {
     if (!raw || typeof raw !== 'object') return null;
     const summary = (raw.summary && typeof raw.summary === 'object') ? raw.summary : {};
@@ -35457,7 +35533,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
       ? raw.participants
       : (Array.isArray(raw.game_participants) ? raw.game_participants : []);
 
-    const players = rawParticipants.map((p) => {
+    let players = rawParticipants.map((p) => {
       const userId = extractUserId(p, false);
       const name = extractProfileName(p) || 'Player';
       const pMeta = (p && p.meta && typeof p.meta === 'object') ? p.meta : {};
@@ -35492,6 +35568,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
       }
       return out;
     });
+    if (players.some((p) => teamKeyOf(p))) players = rankFeedPlayers(players, { low: Boolean(meta.low) });
 
     if (isSevenWondersType(gameType)) {
       const SW = sevenWondersApi();
@@ -35924,7 +36001,10 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
     computeWinnersForGame,
     buildSharedGamePayload,
     mergePersonalHistory,
-    computeGroupLeaderboard
+    computeGroupLeaderboard,
+    rankFeedPlayers,
+    isTeamFeedGame,
+    normalizeSharedGameRecord
   };
 
   global.SocialScoring = api;
@@ -38701,20 +38781,38 @@ window.SocialUI = (function () {
     const teams = [];
     const colors = Array.isArray(existingColors) ? existingColors : [];
 
-    for (let i = 0; i < clean.length; i += 2) {
-      const pair = clean.slice(i, i + 2);
-      const tIdx = teams.length;
-      teams.push({
-        id: uid('team'),
-        name: `Team ${tIdx + 1}`,
-        score: 0,
-        color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
-          ? colors[tIdx]
-          : NZ_COLORS[tIdx % NZ_COLORS.length].key,
-        nertzCalls: 0,
-        isTeam: true,
-        partners: pair
+    // Two players become Team 1 vs Team 2. Larger tables still pair, then leftover
+    // seats join the smaller team so Team 1 and Team 2 stay balanced.
+    if (clean.length === 2) {
+      clean.forEach((partner, tIdx) => {
+        teams.push({
+          id: uid('team'),
+          name: `Team ${tIdx + 1}`,
+          score: 0,
+          color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
+            ? colors[tIdx]
+            : NZ_COLORS[tIdx % NZ_COLORS.length].key,
+          nertzCalls: 0,
+          isTeam: true,
+          partners: [partner]
+        });
       });
+    } else {
+      for (let i = 0; i < clean.length; i += 2) {
+        const pair = clean.slice(i, i + 2);
+        const tIdx = teams.length;
+        teams.push({
+          id: uid('team'),
+          name: `Team ${tIdx + 1}`,
+          score: 0,
+          color: colors[tIdx] && NZ_COLORS.some((c) => c.key === colors[tIdx])
+            ? colors[tIdx]
+            : NZ_COLORS[tIdx % NZ_COLORS.length].key,
+          nertzCalls: 0,
+          isTeam: true,
+          partners: pair
+        });
+      }
     }
 
     while (teams.length < 2) {
@@ -38924,8 +39022,12 @@ window.SocialUI = (function () {
   }
 
   function nzSetTarget(game, targetVal) {
-    if (!game) return DEFAULT_TARGET;
-    game.target = clampTarget(targetVal);
+    if (!game) return { ok: false, error: 'No game', target: DEFAULT_TARGET };
+    const n = parseInt(String(targetVal ?? '').trim(), 10);
+    if (!Number.isFinite(n) || n < 1) {
+      return { ok: false, error: 'Target score must be a positive integer (1 or more).', target: game.target };
+    }
+    game.target = Math.min(9999, n);
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
     return game.target;
@@ -39966,9 +40068,28 @@ window.SocialUI = (function () {
     return Math.max(min, Math.min(max, n));
   }
 
-  function parseCategoryValue(cat, raw) {
+  function militaryBounds(game) {
+    const exp = game && game.expansions ? game.expansions : {};
+    // Base military is 6 conflicts: max +18 / min -6. Armada adds naval tokens scored
+    // on the Armada row; Military itself stays on the base conflict tokens.
+    if (exp.armada) return { min: -6, max: 18 };
+    return { min: -6, max: 18 };
+  }
+  function armadaBounds() {
+    // Naval tokens: Age I/II/III defeats -1/-2/-3 and victories up to +3/+5/+7.
+    return { min: -6, max: 18 };
+  }
+  function parseCategoryValue(cat, raw, game) {
     const meta = CATEGORY_META[cat];
     if (!meta) return 0;
+    if (cat === 'military') {
+      const b = militaryBounds(game);
+      return clampInt(raw, b.min, b.max);
+    }
+    if (cat === 'armada') {
+      const b = armadaBounds();
+      return clampInt(raw, b.min, b.max);
+    }
     if (meta.signed) return clampInt(raw, -999, 999);
     return clampInt(raw, 0, 999);
   }
@@ -40012,11 +40133,11 @@ window.SocialUI = (function () {
     };
   }
 
-  function normalizeScores(raw) {
+  function normalizeScores(raw, game) {
     const src = (raw && typeof raw === 'object') ? raw : {};
     const out = emptyScores();
     for (const key of Object.keys(out)) {
-      out[key] = parseCategoryValue(key, src[key]);
+      out[key] = parseCategoryValue(key, src[key], game);
     }
     return out;
   }
@@ -40318,7 +40439,7 @@ window.SocialUI = (function () {
       return swSetScienceOverride(game, playerIdx, Math.max(0, cur + clampInt(delta, -999, 999)));
     }
     pushUndo(game);
-    const nextVal = parseCategoryValue(key, (p.scores[key] || 0) + clampInt(delta, -999, 999));
+    const nextVal = parseCategoryValue(key, (p.scores[key] || 0) + clampInt(delta, -999, 999), game);
     p.scores[key] = nextVal;
     recomputePlayer(p, game.expansions);
     return p;
@@ -40333,7 +40454,7 @@ window.SocialUI = (function () {
       return swSetScienceOverride(game, playerIdx, val);
     }
     pushUndo(game);
-    p.scores[key] = parseCategoryValue(key, val);
+    p.scores[key] = parseCategoryValue(key, val, game);
     recomputePlayer(p, game.expansions);
     return p;
   }
@@ -41234,7 +41355,7 @@ window.SocialUI = (function () {
     const standings = getStandings(state);
     const winners = standings.filter((s) => s.isWinner);
 
-    state.isGameOver = reached;
+    state.isGameOver = reached && !state.htKeepPlaying;
     state.winnerNames = reached ? winners.map((w) => w.name) : [];
     state.winner = state.winnerNames.join(', ');
     state.nextPass = getPassDirection((state.hands || []).length, players.length);
@@ -41378,6 +41499,8 @@ window.SocialUI = (function () {
     const rules = resolveRules(state);
     const check = validateHand(state, entries, opts);
     if (!check.ok) return check;
+    // Keep the continue-playing unlock until a hand is actually recorded.
+    state.htKeepPlaying = false;
 
     const prevScores = state.players.map((p) => Number(p.score) || 0);
     const prevMoonShots = state.players.map((p) => Number(p.moonShots) || 0);
@@ -44783,7 +44906,14 @@ window.SocialUI = (function () {
   const ROUTE_POINTS = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 10, 6: 15, 8: 21 };
   const STARTING_TRAINS = [45, 40, 35];
   const BONUS_CARDS = ['longest', 'globetrotter', 'both', 'none'];
-  const TICKET_CHIPS = [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21];
+  const TICKET_CHIPS_USA = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 22];
+  const TICKET_CHIPS_EUROPE = [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 21];
+  const TICKET_CHIPS = TICKET_CHIPS_USA;
+  function ticketChipsFor(edition) {
+    const ed = String(edition || 'usa').toLowerCase();
+    if (ed === 'europe') return TICKET_CHIPS_EUROPE.slice();
+    return TICKET_CHIPS_USA.slice();
+  }
   const STATION_POINTS = 4;
   const LONGEST_POINTS = 10;
   const GLOBETROTTER_POINTS = 15;
@@ -45130,7 +45260,7 @@ window.SocialUI = (function () {
   }
 
   const api = {
-    GAME_KEY, COLORS, ROUTE_POINTS, STARTING_TRAINS, BONUS_CARDS, TICKET_CHIPS,
+    GAME_KEY, COLORS, ROUTE_POINTS, STARTING_TRAINS, BONUS_CARDS, TICKET_CHIPS, TICKET_CHIPS_USA, TICKET_CHIPS_EUROPE, ticketChipsFor,
     STATION_POINTS, LONGEST_POINTS, GLOBETROTTER_POINTS, TEAM_NAMES,
     createGame, claimRoute, recordTicket, setStations, toggleBonus,
     canUndo, undo, standings, finish, normalizeRules, liveScore
@@ -45146,7 +45276,7 @@ window.SocialUI = (function () {
   'use strict';
   var doc = global.document;
   var selected = 0;
-  var ticketValue = 10;
+  var ticketValue = null;
   var ticketMode = 'completed';
   var logOpen = false;
 
@@ -45252,7 +45382,11 @@ window.SocialUI = (function () {
   function renderChips() {
     var box = $('ttr-ticket-chips'); if (!box) return;
     box.textContent = '';
-    (api() && api().TICKET_CHIPS || [5, 7, 8, 9, 10, 11, 12, 13, 15, 20, 21]).forEach(function (n) {
+    var s = state();
+    var chips = (api() && api().ticketChipsFor)
+      ? api().ticketChipsFor(s && s.rules && s.rules.edition)
+      : (api() && api().TICKET_CHIPS) || [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 16, 17, 20, 21, 22];
+    chips.forEach(function (n) {
       var b = doc.createElement('button');
       b.type = 'button';
       b.className = 'ttr-chip' + (ticketValue === n ? ' is-on' : '');
@@ -45276,6 +45410,8 @@ window.SocialUI = (function () {
     var s = state(); if (!s) return;
     if (!needSeat(s)) return;
     ticketMode = mode;
+    ticketValue = null;
+    var custom = $('ttr-ticket-custom'); if (custom) custom.value = '';
     var sheet = $('ttr-ticket-sheet');
     var title = $('ttr-ticket-title');
     if (title) title.textContent = mode === 'failed' ? 'Failed ticket value' : 'Completed ticket value';
@@ -45380,7 +45516,9 @@ window.SocialUI = (function () {
     if (confirm) confirm.addEventListener('click', function () {
       var A = api(), s = state(); if (!A || !s) return;
       if (!needSeat(s)) return;
-      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: currentTicketValue() }));
+      var value = currentTicketValue();
+      if (value == null || value === '' || !Number.isFinite(Number(value))) { showMsg('Tap a ticket value first.'); return; }
+      apply(A.recordTicket(s, selected, { completed: ticketMode !== 'failed', value: Number(value) }));
     });
     var sheet = $('ttr-ticket-sheet');
     if (sheet) sheet.addEventListener('click', function (e) { if (e.target === sheet) closeTicketSheet(); });
@@ -49957,7 +50095,7 @@ window.SocialUI = (function () {
     if (title) title.textContent = cat.label;
     if (hint) {
       hint.textContent = cat.kind === 'upper'
-        ? 'Tap how many ' + cat.short + ' you rolled.'
+        ? 'Tap your ' + cat.label + ' score (0–5 ' + cat.short + ').'
         : cat.kind === 'fixed'
           ? 'Score ' + cat.value + ', or scratch with 0.'
           : 'Enter the sum of all five dice, or 0 to scratch.';
@@ -49975,7 +50113,12 @@ window.SocialUI = (function () {
         var b = doc.createElement('button');
         b.type = 'button';
         b.className = 'yz-chip' + (cat.kind === 'fixed' && v === cat.value ? ' is-hit' : '') + (v === 0 ? ' is-scratch' : '');
-        b.textContent = String(v);
+        if (cat.kind === 'upper') {
+          var count = cat.face ? (v / cat.face) : 0;
+          b.textContent = count + ' × ' + cat.face + ' = ' + v;
+        } else {
+          b.textContent = String(v);
+        }
         b.addEventListener('click', function () {
           apply(A.setScore(s, selected, key, v));
           closeSheet();
@@ -58535,9 +58678,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
   // snapshot too, so one undo reverses exactly one action.
+  function customEnsureRound() {
+    if (!currentGame || currentGame.type !== 'other') return;
+    if (!Number.isFinite(Number(currentGame.customRound)) || Number(currentGame.customRound) < 1) currentGame.customRound = 1;
+    if (!Array.isArray(currentGame.customRoundBy)) currentGame.customRoundBy = [];
+  }
+  function customNoteRoundScore(idx) {
+    if (!currentGame || currentGame.type !== 'other' || idx == null) return;
+    customEnsureRound();
+    if (!currentGame.customRoundBy.includes(idx)) currentGame.customRoundBy.push(idx);
+    if (currentGame.players.every((_, i) => currentGame.customRoundBy.includes(i))) {
+      currentGame.customRound += 1;
+      currentGame.customRoundBy = [];
+    }
+  }
+  function customRoundLabel() {
+    customEnsureRound();
+    return currentGame && currentGame.type === 'other' ? (Number(currentGame.customRound) || 1) : ((currentGame && currentGame.rounds.length) || 0) + 1;
+  }
   function customSnap() {
+    customEnsureRound();
     return {
       players: currentGame.players.map((p) => ({ ...p })),
+      customRound: currentGame.customRound,
+      customRoundBy: (currentGame.customRoundBy || []).slice(),
       rounds: currentGame.rounds.map((r) => ({
         ...r,
         prev: Array.isArray(r.prev) ? r.prev.slice() : r.prev,
@@ -58559,6 +58723,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const snap = currentGame.customUndo.pop();
     currentGame.players = snap.players;
     currentGame.rounds = snap.rounds;
+    if (snap.customRound != null) currentGame.customRound = snap.customRound;
+    if (Array.isArray(snap.customRoundBy)) currentGame.customRoundBy = snap.customRoundBy.slice();
     scoringPlayer = null;
     persistActive();
     renderActive();
@@ -59441,7 +59607,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
-    if (g.id === 'other') currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' };
+    if (g.id === 'other') { currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = []; }
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -59566,6 +59732,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     if (currentGame && currentGame.type === 'other') customPushUndo();
+    const scoredIdx = scoringPlayer;
     const prev = currentGame.players.map((p) => p.score);
     currentGame.players.forEach((p, i) => { p.score = prev[i] + (Number(deltas[i]) || 0); });
     if (isCatan()) {
@@ -59576,6 +59743,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     }
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, deltas: currentGame.players.map((p, i) => p.score - prev[i]), detail: detail || null });
+    if (currentGame.type === 'other') customNoteRoundScore(scoredIdx);
     scoringPlayer = null;
     persistActive();
     renderActive();
@@ -59602,6 +59770,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const p = currentGame.players[r.detail.player];
       CATAN_CATS.forEach((c) => { p.breakdown[c.key] = Math.max(0, (p.breakdown[c.key] || 0) - (r.detail.breakdown[c.key] || 0)); });
     }
+    if (isCatan()) currentGame.players.forEach((p) => catanReconcileAwards(p));
     if (!isCatan()) { scoringPlayer = null; f7 = null; }
     persistActive();
     renderActive();
@@ -59865,6 +60034,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!info || !info.reached || !currentGame) return false;
     return currentGame.type === 'catan' || currentGame.type === 'flip7' || currentGame.type === 'nertz' || currentGame.type === 'other';
   }
+  function continueAfterTarget() {
+    if (!currentGame) return false;
+    if (currentGame.type === 'hearts' && HeartsUI && typeof HeartsUI.continuePlaying === 'function') return HeartsUI.continuePlaying();
+    return false;
+  }
   function f7HasPendingInput() {
     if (!isFlip7() || scoringPlayer === null || !f7) return false;
     if (f7.bust) return true;
@@ -59968,7 +60142,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     byId('gen-title').textContent = g.name;
     const t = currentGame.target;
     const low = isLowGame(currentGame);
-    byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${currentGame.rounds.length + 1}`].filter(Boolean).join(' · ');
+    byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${customRoundLabel()}`].filter(Boolean).join(' · ');
     const sorted = currentGame.players.map((p, idx) => ({ ...p, idx })).sort((a, b) => (low ? a.score - b.score : b.score - a.score) || a.idx - b.idx);
     const lead = sorted.length ? sorted[0].score : null;
     byId('gen-leaderboard').innerHTML = sorted.map((p, r) => `
@@ -60018,7 +60192,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = gameById(currentGame.type);
     if (padMode === 'simple' || !g.detailedLabel) {
       form.innerHTML = `<label class="small" for="simple-pts">Points this round (negative allowed)</label>
-        <input type="number" id="simple-pts" value="0" inputmode="numeric">
+        <input type="number" id="simple-pts" value="" placeholder="0" inputmode="numeric" onkeydown="if(event.key==='Enter'){event.preventDefault();commitSimplePoints()}">
         <div class="action-bar"><button class="btn primary" type="button" id="commit-simple" onclick="commitSimplePoints()">Add</button>${cancelBtn}</div>`;
       return;
     }
@@ -60080,7 +60254,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function flipToggle(kind, val) {
     if (!flip) return;
     const tog = (arr, x) => { const i = arr.indexOf(x); i >= 0 ? arr.splice(i, 1) : arr.push(x); };
-    if (kind === 'n') { tog(flip.numbers, val); byId('f7n' + val).classList.toggle('active', flip.numbers.includes(val)); }
+    if (kind === 'n') {
+      if (!flip.numbers.includes(val) && flip.numbers.length >= 7) return;
+      tog(flip.numbers, val); byId('f7n' + val).classList.toggle('active', flip.numbers.includes(val));
+    }
     if (kind === 'm') { tog(flip.mods, val); byId('f7m' + val).classList.toggle('active', flip.mods.includes(val)); }
     if (kind === 'x2') { flip.x2 = !flip.x2; byId('f7x2').classList.toggle('active', flip.x2); }
     if (kind === 'bust') { flip.bust = !flip.bust; byId('f7bust').classList.toggle('active', flip.bust); }
@@ -60201,9 +60378,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setHidden(byId('f7-hint'), scoringPlayer !== null);
     renderF7Drawer();
   }
+  function f7PlayerScoredThisRound(idx) {
+    if (!isFlip7() || !currentGame) return false;
+    const round = f7Round();
+    const count = currentGame.rounds.filter((r) => r.mode === 'flip7' && r.detail && r.detail.player === idx).length;
+    return count >= round;
+  }
   function f7Select(idx) {
     if (!isFlip7() || !currentGame.players[idx]) return;
     if (scoringLockedByTarget()) return;
+    if (f7PlayerScoredThisRound(idx)) return;
     if (scoringPlayer !== idx || !f7) f7 = { numbers: [], x2: false, mods: [], bust: false, mode: (f7 && f7.mode) || 'cards', manual: '' };
     scoringPlayer = idx;
     renderFlip7();
@@ -60277,7 +60461,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function f7Toggle(kind, val) {
     if (!f7) return;
     const tog = (arr, x) => { const i = arr.indexOf(x); i >= 0 ? arr.splice(i, 1) : arr.push(x); };
-    if (kind === 'n') tog(f7.numbers, val);
+    if (kind === 'n') {
+      if (!f7.numbers.includes(val) && f7.numbers.length >= 7) return;
+      tog(f7.numbers, val);
+    }
     if (kind === 'm') tog(f7.mods, val);
     if (kind === 'x2') f7.x2 = !f7.x2;
     if (kind === 'bust') f7.bust = !f7.bust;
@@ -60302,6 +60489,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
     if (scoringLockedByTarget()) return null;
+    if (f7PlayerScoredThisRound(scoringPlayer)) return null;
     const idx = scoringPlayer, c = f7Calc();
     const detail = f7.mode === 'num'
       ? { player: idx, manual: true, value: c.manual, bust: f7.bust, total: c.total, flip7: false }
@@ -60411,7 +60599,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const prevBd = currentGame.players.map((p) => ({ ...emptyBreakdown(), ...(p.breakdown || {}) }));
     currentGame.players.forEach((p) => { p.breakdown = { ...emptyBreakdown(), ...(p.breakdown || {}) }; });
     mutate(currentGame.players);
-    currentGame.players.forEach((p) => { p.score = Math.max(0, Number(p.score) || 0); });
+    currentGame.players.forEach((p) => { p.score = Math.max(0, Number(p.score) || 0); catanReconcileAwards(p); });
     const deltas = currentGame.players.map((p, i) => p.score - prev[i]);
     if (deltas.every((d) => d === 0) && JSON.stringify(prevBd) === JSON.stringify(currentGame.players.map((p) => p.breakdown))) return false;
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, prevBd, deltas, detail: detail || null });
@@ -60471,10 +60659,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     renderCatanLeaderboard(); renderCatanPad(); renderCatanActions();
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
   }
+  function catanAwardVp(p) {
+    const bd = (p && p.breakdown) || {};
+    return UNIQUE_CATS.reduce((s, key) => s + ((bd[key] || 0) > 0 ? 2 : 0), 0);
+  }
+  function catanReconcileAwards(p) {
+    if (!p) return;
+    p.breakdown = { ...emptyBreakdown(), ...(p.breakdown || {}) };
+    // A holder cannot keep Longest Road / Largest Army once VP falls below the award total.
+    UNIQUE_CATS.slice().reverse().forEach((key) => {
+      if ((p.breakdown[key] || 0) > 0 && (Number(p.score) || 0) < catanAwardVp(p)) p.breakdown[key] = 0;
+    });
+  }
   function catanStep(d) {
     if (scoringLockedByTarget()) return;
     const idx = cgSelected(); if (idx === null) return;
-    const ok = commitCatan((ps) => { ps[idx].score += d; }, 'simple', { player: idx, step: d });
+    const ok = commitCatan((ps) => {
+      ps[idx].score += d;
+      if (d < 0) catanReconcileAwards(ps[idx]);
+    }, 'simple', { player: idx, step: d });
     if (ok) cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val']);
   }
   function catanAction(key) {
@@ -60482,7 +60685,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const c = CATAN_CATS.find((x) => x.key === key); const idx = cgSelected();
     if (!c || idx === null) return;
     const me = currentGame.players[idx];
-    if (UNIQUE_CATS.includes(key) && (me.breakdown || {})[key] > 0) { cgToast(`${me.name} already holds ${c.label}`); return; }
+    if (UNIQUE_CATS.includes(key) && (me.breakdown || {})[key] > 0) {
+      const okOff = commitCatan((ps) => {
+        ps[idx].breakdown[key] = 0;
+        ps[idx].score -= c.vp;
+      }, 'detailed', { player: idx, breakdown: { [key]: -1 } });
+      if (!okOff) return;
+      cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', `.cg-act[data-cat="${key}"]`]);
+      cgToast(`${me.name} dropped ${c.label}`);
+      return;
+    }
     let from = null;
     const ok = commitCatan((ps) => {
       if (UNIQUE_CATS.includes(key)) {
@@ -60964,8 +61176,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     let body = '';
     if (nzSheetKind === 'target') {
       body = head('Target Score') + `<p class="nz-sheet-note">First to reach this score wins.</p>
-        <div class="nz-field-row"><input type="number" inputmode="numeric" class="nz-field" id="nz-target-input" value="${g.target}" aria-label="Target score">
+        <div class="nz-field-row"><input type="number" inputmode="numeric" class="nz-field" id="nz-target-input" value="${g.target}" aria-label="Target score" min="1">
         <button type="button" class="nz-sheet-btn primary" id="nz-target-save" onclick="nzUiSaveTarget()">Save</button></div>
+        <p class="nz-sheet-note" id="nz-target-error" hidden></p>
         <div class="nz-quick-row">${[50, 75, 100, 150, 200].map((v) => `<button type="button" class="nz-quick${v === g.target ? ' active' : ''}" onclick="nzUiSaveTarget(${v})">${v}</button>`).join('')}</div>`;
     } else if (nzSheetKind === 'add') {
       const inGame = new Set(g.players.map((p) => lc(p.name)));
@@ -60997,7 +61210,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;
-    const t = NZL().nzSetTarget(currentGame, v !== undefined ? v : (byId('nz-target-input') || {}).value);
+    const raw = v !== undefined ? v : (byId('nz-target-input') || {}).value;
+    const n = parseInt(String(raw ?? '').trim(), 10);
+    const err = byId('nz-target-error');
+    if (!Number.isFinite(n) || n < 1 || String(raw).trim() === '') {
+      if (err) { err.hidden = false; err.textContent = 'Target score must be a positive integer (1 or more).'; }
+      return null;
+    }
+    const t = NZL().nzSetTarget(currentGame, n);
+    if (t && t.ok === false) {
+      if (err) { err.hidden = false; err.textContent = t.error || 'Target score must be a positive integer (1 or more).'; }
+      return null;
+    }
     nzCloseSheet(); nzCommit(true); return t;
   }
   function nzUiAddPlayer(quickIdx) {
@@ -61126,8 +61350,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     // Footer
     byId('sw-btn-prev').disabled = idx === 0;
     const last = idx === cats.length - 1;
-    byId('sw-btn-next').disabled = last;
-    byId('sw-btn-next-label').textContent = last ? 'Last Category' : 'Next: ' + L.CATEGORY_META[cats[idx + 1]].label;
+    byId('sw-btn-next').disabled = false;
+    byId('sw-btn-next-label').textContent = last ? 'Finish' : 'Next: ' + L.CATEGORY_META[cats[idx + 1]].label;
     const swUndoBtn = byId('sw-btn-undo'); if (swUndoBtn) swUndoBtn.disabled = !(g.undoStack && g.undoStack.length);
   }
   function swRenderLeaderboard() {
@@ -61249,7 +61473,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function swStepCategory(dir) {
     if (!isSw()) return null;
     const g = currentGame;
-    if (dir > 0) swMarkDone(g.activeCategory);
+    if (dir > 0) {
+      swMarkDone(g.activeCategory);
+      const cats = SWL().swGetActiveCategories(g);
+      if (cats.length && g.activeCategory === cats[cats.length - 1]) {
+        swEditKey = null; swCommit();
+        return swFinishGame();
+      }
+    }
     const r = dir < 0 ? SWL().swPrevCategory(g) : SWL().swNextCategory(g);
     swEditKey = null; swCommit(); swScrollCard(); return r;
   }
@@ -62254,6 +62485,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
       return res;
     },
+    continuePlaying() {
+      if (!isHt() || !currentGame) return false;
+      currentGame.isGameOver = false;
+      currentGame.htKeepPlaying = true;
+      persistActive();
+      renderHearts();
+      return true;
+    },
     undoHand() {
       if (!isHt()) return null; htEnsure();
       if (heartsHasPending()) {
@@ -62393,11 +62632,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const QW_SHAPES = ['circle', 'square', 'diamond', 'clover', 'star', 'burst'];
   let qwMsg = '';
   function qwFreshDraft(idx) { return { idx: typeof idx === 'number' ? idx : 0, points: 0, qwirkles: 0, wentOut: false, picked: null }; }
+  function qwClearCustomInput() { const inp = byId('qw-custom-input'); if (inp) inp.value = ''; }
   function qwStartGame() {
     const L = QWL(); if (!L || !currentGame) return;
     currentGame.qw = L.initState({ players: currentGame.players.map((p) => ({ name: p.name })), houseRules: currentGame.houseRules || {}, target: currentGame.target || 0 });
     currentGame.qwDraft = qwFreshDraft(currentGame.qw.currentPlayerIndex);
-    qwMsg = ''; qwSync();
+    qwMsg = ''; qwClearCustomInput(); qwSync();
   }
   function qwEnsure() {
     const L = QWL(); if (!L || !currentGame) return null;
@@ -62478,7 +62718,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   const QwirkleUI = {
     render: () => { if (isQw()) renderQwirkle(); },
-    selectPlayer(i) { if (!isQw() || !currentGame.players[i]) return; qwEnsure(); currentGame.qwDraft.idx = i; qwMsg = ''; persistActive(); renderQwirkle(); },
+    selectPlayer(i) { if (!isQw() || !currentGame.players[i]) return; qwEnsure(); currentGame.qwDraft.idx = i; qwMsg = ''; qwClearCustomInput(); persistActive(); renderQwirkle(); },
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
@@ -62490,11 +62730,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (inp) inp.value = '';
       QwirkleUI.addPoints(v); currentGame.qwDraft.picked = null; renderQwirkle();
     },
-    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; persistActive(); renderQwirkle(); },
+    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; qwClearCustomInput(); persistActive(); renderQwirkle(); },
     toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     addTurn() {
       if (!isQw()) return null; const q = qwEnsure(), L = QWL(), d = currentGame.qwDraft;
+      const inp = byId('qw-custom-input');
+      const raw = inp ? String(inp.value || '').trim() : '';
+      if (raw) {
+        const v = Number(raw);
+        if (!Number.isFinite(v) || v < 0 || v > 99) { qwMsg = 'Enter a points number first.'; renderQwirkle(); return null; }
+        d.points = Math.min(999, (Number(d.points) || 0) + Math.trunc(v));
+        d.picked = null;
+        if (inp) inp.value = '';
+      }
       let res;
       if (!d.points && !d.qwirkles && !d.wentOut) res = L.passTurn(q, d.idx);
       // Went Out always ends the game here: the bag counter is a manual aid, so a table that says it is out wins the +6
@@ -62502,6 +62751,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
       currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
+      qwClearCustomInput();
       qwCommit();
       if (q.isGameOver) openLogSheet();
       return res;
@@ -62513,6 +62763,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!res.ok) return null;
       const u = res.undone;
       currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; currentGame.qwDraftDirty = false; qwMsg = '';
+      qwClearCustomInput();
       qwCommit(); return u;
     },
     editBag() {
@@ -64747,7 +64998,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
       selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive,
-      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget }
+      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget,
+      continueAfterTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 
@@ -67520,6 +67772,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // Keep playing: close the sheet and leave the open game completely untouched.
   function keepPlaying() {
     closeSheetDom();
+    try {
+      const st = global.ScoreTracker;
+      if (st && typeof st.continueAfterTarget === 'function') st.continueAfterTarget();
+      else if (global.HeartsUI && typeof global.HeartsUI.continuePlaying === 'function') global.HeartsUI.continuePlaying();
+    } catch (_) {}
     return true;
   }
   function closeEndGameModal() { return keepPlaying(); }
@@ -72316,6 +72573,43 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return 0;
     });
     rows.forEach((r) => { r.isWinner = rows.length > 0 && r.place === 1; });
+    let Social = global.SocialScoring;
+    if (!Social && typeof require === 'function') {
+      try { Social = require('./social_scoring.js'); } catch (_) { Social = null; }
+    }
+    const feedPlayers = (rec.players || []).map((p, i) => Object.assign({}, p, { score: rows[i] ? rows[i].score : p.score, isWinner: p.isWinner || p.is_winner }));
+    if (Social && typeof Social.rankFeedPlayers === 'function' && typeof Social.isTeamFeedGame === 'function' && Social.isTeamFeedGame(feedPlayers, { low, type: gk, meta: rec.meta })) {
+      const ranked = Social.rankFeedPlayers(feedPlayers, { low, type: gk, meta: rec.meta });
+      ranked.forEach((p, i) => {
+        if (!rows[i]) return;
+        rows[i].place = p.place;
+        rows[i].isWinner = p.isWinner;
+      });
+    } else if (!(Social && Social.rankFeedPlayers)) {
+      const teamKey = (i) => {
+        const p = (rec.players || [])[i] || {};
+        const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+        if (meta.team_id) return 'id:' + String(meta.team_id);
+        if (meta.team_name) return 'name:' + String(meta.team_name);
+        if (p.team_id) return 'id:' + String(p.team_id);
+        return null;
+      };
+      if ((rec.players || []).some((_, i) => teamKey(i))) {
+        const groups = new Map();
+        rows.forEach((r) => {
+          const key = teamKey(r.index) || ('solo:' + r.index);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        });
+        const teams = [...groups.values()].map((members) => ({ score: members[0].score, members }));
+        teams.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+        let tPlace = 0, tLast = null;
+        teams.forEach((team, k) => {
+          if (tLast === null || team.score !== tLast) { tPlace = k + 1; tLast = team.score; }
+          team.members.forEach((r) => { r.place = tPlace; r.isWinner = tPlace === 1; });
+        });
+      }
+    }
     return rows;
   }
 
@@ -76205,6 +76499,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return { gameKey: gk, gameName: meta.name && meta.name !== gk ? meta.name : "Aeon's End", version: g.version || null, players: ps };
     }
     const low = !!(g.low != null ? g.low : g.meta && g.meta.low != null ? g.meta.low : metaOf(gk).low);
+    const SS = global.SocialScoring;
+    if (SS && typeof SS.rankFeedPlayers === 'function') {
+      const ranked = SS.rankFeedPlayers(g.players || [], { low, type: gk, meta: g.meta });
+      return { gameKey: gk, gameName: metaOf(gk).name, version: g.version || null, players: ranked };
+    }
     const ps = (g.players || []).map((p, i) => ({ index: i, name: p.name, score: Number(p.score) || 0, members: p.members }));
     ps.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
     let place = 0, last = null;
@@ -76213,8 +76512,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function modelOf(g) {
     const gk = gameKeyOf(g), R = RT();
-    if (R && R.describeRecord) { try { return R.describeRecord(g); } catch (_) {} }
-    return fallbackModel(g, gk);
+    let model = null;
+    if (R && R.describeRecord) { try { model = R.describeRecord(g); } catch (_) { model = null; } }
+    if (!model) model = fallbackModel(g, gk);
+    const SS = global.SocialScoring;
+    if (model && SS && typeof SS.rankFeedPlayers === 'function' && typeof SS.isTeamFeedGame === 'function' && Array.isArray(g.players) && SS.isTeamFeedGame(g.players, { type: gk, meta: g.meta })) {
+      const ranked = SS.rankFeedPlayers(g.players, { low: !!(g.low || (g.meta && g.meta.low)), type: gk, meta: g.meta });
+      const byName = new Map(ranked.map((p) => [String(p.name || ''), p]));
+      model = Object.assign({}, model, {
+        players: (model.players || ranked).map((p, i) => {
+          const hit = ranked[i] || byName.get(String(p.name || ''));
+          return hit ? Object.assign({}, p, { place: hit.place, isWinner: hit.isWinner }) : p;
+        })
+      });
+    }
+    return model;
   }
   function variationOf(g, m) {
     const v = (g && g.v22VariationName) || (m && m.version) || (g && g.version) || '';
@@ -78386,7 +78698,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return {
       id: String(x.game_id), sharedGameId: String(x.game_id), source: 'shared', type: x.game_type || 'other', version: x.version || null,
       endTime: x.ended_at || null, startTime: x.ended_at || null, winner: x.winner_name || null,
-      players: (x.players || []).map((p) => ({ name: p.display_name || 'Player', score: Number(p.score) || 0, isWinner: !!p.is_winner })),
+      players: (x.players || []).map((p) => {
+        const meta = (p && p.meta && typeof p.meta === 'object') ? Object.assign({}, p.meta) : {};
+        const teamId = (p && (p.team_id || p.teamId || p.team)) || meta.team_id || null;
+        if (teamId && !meta.team_id) meta.team_id = teamId;
+        const row = { name: (p && (p.display_name || p.name)) || 'Player', score: Number(p && p.score) || 0, isWinner: !!(p && (p.is_winner || p.isWinner)) };
+        if (teamId) row.team_id = teamId;
+        if (p && p.team) row.team = p.team;
+        if (Object.keys(meta).length) row.meta = meta;
+        if (p && Array.isArray(p.members) && p.members.length) row.members = p.members;
+        return row;
+      }),
       createdBy: x.recorder_id || null, sharedByName: x.recorder_name || null,
       duration_seconds: x.duration_seconds || (x.meta && x.meta.duration_seconds) || null,
       meta: x.meta || (x.payload && x.payload.meta) || null,

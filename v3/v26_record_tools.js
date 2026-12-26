@@ -575,6 +575,43 @@
       return 0;
     });
     rows.forEach((r) => { r.isWinner = rows.length > 0 && r.place === 1; });
+    let Social = global.SocialScoring;
+    if (!Social && typeof require === 'function') {
+      try { Social = require('./social_scoring.js'); } catch (_) { Social = null; }
+    }
+    const feedPlayers = (rec.players || []).map((p, i) => Object.assign({}, p, { score: rows[i] ? rows[i].score : p.score, isWinner: p.isWinner || p.is_winner }));
+    if (Social && typeof Social.rankFeedPlayers === 'function' && typeof Social.isTeamFeedGame === 'function' && Social.isTeamFeedGame(feedPlayers, { low, type: gk, meta: rec.meta })) {
+      const ranked = Social.rankFeedPlayers(feedPlayers, { low, type: gk, meta: rec.meta });
+      ranked.forEach((p, i) => {
+        if (!rows[i]) return;
+        rows[i].place = p.place;
+        rows[i].isWinner = p.isWinner;
+      });
+    } else if (!(Social && Social.rankFeedPlayers)) {
+      const teamKey = (i) => {
+        const p = (rec.players || [])[i] || {};
+        const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+        if (meta.team_id) return 'id:' + String(meta.team_id);
+        if (meta.team_name) return 'name:' + String(meta.team_name);
+        if (p.team_id) return 'id:' + String(p.team_id);
+        return null;
+      };
+      if ((rec.players || []).some((_, i) => teamKey(i))) {
+        const groups = new Map();
+        rows.forEach((r) => {
+          const key = teamKey(r.index) || ('solo:' + r.index);
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(r);
+        });
+        const teams = [...groups.values()].map((members) => ({ score: members[0].score, members }));
+        teams.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+        let tPlace = 0, tLast = null;
+        teams.forEach((team, k) => {
+          if (tLast === null || team.score !== tLast) { tPlace = k + 1; tLast = team.score; }
+          team.members.forEach((r) => { r.place = tPlace; r.isWinner = tPlace === 1; });
+        });
+      }
+    }
     return rows;
   }
 

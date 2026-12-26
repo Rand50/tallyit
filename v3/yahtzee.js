@@ -189,7 +189,7 @@
     if (title) title.textContent = cat.label;
     if (hint) {
       hint.textContent = cat.kind === 'upper'
-        ? 'Tap how many ' + cat.short + ' you rolled.'
+        ? 'Tap your ' + cat.label + ' score (0–5 ' + cat.short + ').'
         : cat.kind === 'fixed'
           ? 'Score ' + cat.value + ', or scratch with 0.'
           : 'Enter the sum of all five dice, or 0 to scratch.';
@@ -207,7 +207,12 @@
         var b = doc.createElement('button');
         b.type = 'button';
         b.className = 'yz-chip' + (cat.kind === 'fixed' && v === cat.value ? ' is-hit' : '') + (v === 0 ? ' is-scratch' : '');
-        b.textContent = String(v);
+        if (cat.kind === 'upper') {
+          var count = cat.face ? (v / cat.face) : 0;
+          b.textContent = count + ' × ' + cat.face + ' = ' + v;
+        } else {
+          b.textContent = String(v);
+        }
         b.addEventListener('click', function () {
           apply(A.setScore(s, selected, key, v));
           closeSheet();

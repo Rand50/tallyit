@@ -89,7 +89,17 @@
     return {
       id: String(x.game_id), sharedGameId: String(x.game_id), source: 'shared', type: x.game_type || 'other', version: x.version || null,
       endTime: x.ended_at || null, startTime: x.ended_at || null, winner: x.winner_name || null,
-      players: (x.players || []).map((p) => ({ name: p.display_name || 'Player', score: Number(p.score) || 0, isWinner: !!p.is_winner })),
+      players: (x.players || []).map((p) => {
+        const meta = (p && p.meta && typeof p.meta === 'object') ? Object.assign({}, p.meta) : {};
+        const teamId = (p && (p.team_id || p.teamId || p.team)) || meta.team_id || null;
+        if (teamId && !meta.team_id) meta.team_id = teamId;
+        const row = { name: (p && (p.display_name || p.name)) || 'Player', score: Number(p && p.score) || 0, isWinner: !!(p && (p.is_winner || p.isWinner)) };
+        if (teamId) row.team_id = teamId;
+        if (p && p.team) row.team = p.team;
+        if (Object.keys(meta).length) row.meta = meta;
+        if (p && Array.isArray(p.members) && p.members.length) row.members = p.members;
+        return row;
+      }),
       createdBy: x.recorder_id || null, sharedByName: x.recorder_name || null,
       duration_seconds: x.duration_seconds || (x.meta && x.meta.duration_seconds) || null,
       meta: x.meta || (x.payload && x.payload.meta) || null,

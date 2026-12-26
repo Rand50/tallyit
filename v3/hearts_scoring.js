@@ -162,7 +162,7 @@
     const standings = getStandings(state);
     const winners = standings.filter((s) => s.isWinner);
 
-    state.isGameOver = reached;
+    state.isGameOver = reached && !state.htKeepPlaying;
     state.winnerNames = reached ? winners.map((w) => w.name) : [];
     state.winner = state.winnerNames.join(', ');
     state.nextPass = getPassDirection((state.hands || []).length, players.length);
@@ -306,6 +306,8 @@
     const rules = resolveRules(state);
     const check = validateHand(state, entries, opts);
     if (!check.ok) return check;
+    // Keep the continue-playing unlock until a hand is actually recorded.
+    state.htKeepPlaying = false;
 
     const prevScores = state.players.map((p) => Number(p.score) || 0);
     const prevMoonShots = state.players.map((p) => Number(p.moonShots) || 0);
