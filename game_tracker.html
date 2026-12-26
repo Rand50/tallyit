@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v105-play-menu-favorites-safearea-2026-12-25">
+<meta name="score-tracker-build" content="v107-join-live-table-ios-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -28030,26 +28030,39 @@ body.v20-tab-play .bottom-nav button.active::before {
   display: none;
 }
 
+#v102-join-sheet,
 body.v102-play #v102-join-sheet,
 body.v20-tab-play #v102-join-sheet {
   position: fixed;
-  inset: 0;
-  z-index: 220;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 100%;
+  height: 100dvh;
+  z-index: 9400;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   background: rgba(26, 24, 22, 0.28);
-  padding: 16px 16px calc(16px + var(--tt-sab, 0px));
+  padding: calc(max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)) + 28px) 16px 16px;
+  box-sizing: border-box;
+  overflow: auto;
 }
 
+#v102-join-sheet[hidden],
 body.v102-play #v102-join-sheet[hidden],
 body.v20-tab-play #v102-join-sheet[hidden] {
   display: none !important;
 }
 
+#v102-join-sheet .v102-join-panel,
 body.v102-play .v102-join-panel,
 body.v20-tab-play .v102-join-panel {
+  position: relative;
   width: min(420px, 100%);
+  max-height: calc(100% - 8px);
+  overflow: auto;
   background: #F6F2EA;
   color: #1A1816;
   border: 1px solid #D9D1C2;
@@ -28058,15 +28071,35 @@ body.v20-tab-play .v102-join-panel {
   box-shadow: 0 12px 32px rgba(40, 30, 15, 0.18);
 }
 
+#v102-join-close,
+body.v102-play #v102-join-close,
+body.v20-tab-play #v102-join-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #1A1816;
+  font: 500 28px/44px var(--v102-sans, "Figtree", sans-serif);
+  cursor: pointer;
+}
+
+#v102-join-sheet .v102-join-panel h2,
 body.v102-play .v102-join-panel h2,
 body.v20-tab-play .v102-join-panel h2 {
-  margin: 0 0 8px;
-  font-family: var(--v102-serif);
+  margin: 0 44px 8px 0;
+  font-family: var(--v102-serif, "Fraunces", Georgia, serif);
   font-weight: 500;
   font-size: 22px;
   line-height: 26px;
+  color: #1A1816;
 }
 
+#v102-join-sheet .v102-join-panel p,
 body.v102-play .v102-join-panel p,
 body.v20-tab-play .v102-join-panel p {
   margin: 0 0 12px;
@@ -28075,6 +28108,7 @@ body.v20-tab-play .v102-join-panel p {
   line-height: 20px;
 }
 
+#v102-join-code,
 body.v102-play #v102-join-code,
 body.v20-tab-play #v102-join-code {
   width: 100%;
@@ -28091,12 +28125,22 @@ body.v20-tab-play #v102-join-code {
   text-transform: uppercase;
 }
 
+#v102-join-code::placeholder,
+body.v102-play #v102-join-code::placeholder,
+body.v20-tab-play #v102-join-code::placeholder {
+  color: #5E564B;
+  opacity: 1;
+  letter-spacing: 0.12em;
+}
+
+#v102-join-sheet .v102-join-actions,
 body.v102-play .v102-join-actions,
 body.v20-tab-play .v102-join-actions {
   display: flex;
   gap: 8px;
 }
 
+#v102-join-sheet .v102-join-actions button,
 body.v102-play .v102-join-actions button,
 body.v20-tab-play .v102-join-actions button {
   flex: 1;
@@ -28105,10 +28149,11 @@ body.v20-tab-play .v102-join-actions button {
   border: 1px solid #D9D1C2;
   background: #F6F2EA;
   color: #1A1816;
-  font: 600 15px/20px var(--v102-sans);
+  font: 600 15px/20px var(--v102-sans, "Figtree", sans-serif);
   cursor: pointer;
 }
 
+#v102-join-go,
 body.v102-play #v102-join-go,
 body.v20-tab-play #v102-join-go {
   background: #1A1816;
@@ -28116,6 +28161,7 @@ body.v20-tab-play #v102-join-go {
   border-color: #1A1816;
 }
 
+#v102-join-error,
 body.v102-play #v102-join-error,
 body.v20-tab-play #v102-join-error {
   min-height: 18px;
@@ -28136,7 +28182,7 @@ body.v20-tab-play .v24-suggest-banner {
 </style>
 </head>
 <body>
-<!-- Build: v105-play-menu-favorites-safearea-2026-12-25 -->
+<!-- Build: v107-join-live-table-ios-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -28261,7 +28307,7 @@ body.v20-tab-play .v24-suggest-banner {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v105-play-menu-favorites-safearea-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v107-join-live-table-ios-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -84274,9 +84320,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-labelledby', 'v102-join-title');
     sheet.innerHTML = '<div class="v102-join-panel">' +
+      '<button type="button" id="v102-join-close" class="v102-join-close" aria-label="Close">×</button>' +
       '<h2 id="v102-join-title">Join a Live Table</h2>' +
       '<p>Enter the 6-character table code.</p>' +
-      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Live table code">' +
+      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7M2PQ" aria-label="Live table code">' +
       '<p id="v102-join-error" role="status"></p>' +
       '<div class="v102-join-actions">' +
       '<button type="button" id="v102-join-cancel">Cancel</button>' +
@@ -84285,8 +84332,66 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', (e) => { if (e.target === sheet) closeJoin(); });
     $('v102-join-cancel').addEventListener('click', closeJoin);
+    $('v102-join-close').addEventListener('click', closeJoin);
     $('v102-join-go').addEventListener('click', submitJoin);
     $('v102-join-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitJoin(); });
+    doc.addEventListener('keydown', (e) => {
+      const open = $('v102-join-sheet');
+      if (e.key === 'Escape' && open && !open.hidden) { e.preventDefault(); closeJoin(); }
+    });
+  }
+
+  let joinVvBound = false;
+
+  function pinJoinViewport() {
+    const sheet = $('v102-join-sheet');
+    if (!sheet || sheet.hidden) return;
+    const vv = global.visualViewport;
+    const top = vv ? Math.round(vv.offsetTop) : 0;
+    const height = vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0);
+    sheet.style.top = top + 'px';
+    sheet.style.left = '0px';
+    sheet.style.right = '0px';
+    sheet.style.bottom = 'auto';
+    sheet.style.height = Math.max(240, height) + 'px';
+  }
+
+  function bindJoinViewport(on) {
+    const vv = global.visualViewport;
+    if (on) {
+      if (!joinVvBound) {
+        joinVvBound = true;
+        if (vv) {
+          vv.addEventListener('resize', pinJoinViewport);
+          vv.addEventListener('scroll', pinJoinViewport);
+        }
+        global.addEventListener('resize', pinJoinViewport);
+      }
+      pinJoinViewport();
+    } else if (joinVvBound) {
+      joinVvBound = false;
+      if (vv) {
+        vv.removeEventListener('resize', pinJoinViewport);
+        vv.removeEventListener('scroll', pinJoinViewport);
+      }
+      global.removeEventListener('resize', pinJoinViewport);
+      const sheet = $('v102-join-sheet');
+      if (sheet) {
+        sheet.style.top = '';
+        sheet.style.left = '';
+        sheet.style.right = '';
+        sheet.style.bottom = '';
+        sheet.style.height = '';
+      }
+    }
+  }
+
+  function focusJoinInput() {
+    const sheet = $('v102-join-sheet');
+    const inp = $('v102-join-code');
+    if (!sheet || sheet.hidden || !inp) return;
+    pinJoinViewport();
+    try { inp.focus({ preventScroll: true }); } catch (_) {}
   }
 
   function openJoin() {
@@ -84298,12 +84403,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (inp) inp.value = '';
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
-    try { inp.focus({ preventScroll: true }); } catch (_) {}
+    bindJoinViewport(true);
+    if (global.requestAnimationFrame) {
+      global.requestAnimationFrame(() => global.requestAnimationFrame(focusJoinInput));
+    } else {
+      global.setTimeout(focusJoinInput, 0);
+    }
   }
 
   function closeJoin() {
     const sheet = $('v102-join-sheet');
     if (sheet) sheet.hidden = true;
+    bindJoinViewport(false);
     doc.documentElement.classList.remove('tt-sheet-open');
   }
 
