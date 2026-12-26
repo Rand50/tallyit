@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v109-admin-stats-editorial-2026-12-26'
+BUILD = 'v113-qa-polish-sweep-2026-12-26'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1764,6 +1764,17 @@ assert html.count('id="v109-admin-stats-editorial"') == 1 and html.count('id="v1
 assert 'env(safe-area-inset-top' in html[html.index('id="v109-admin-stats-editorial-css"'):html.index('id="v109-admin-stats-editorial-css"')+8000]
 (D/'game_tracker.html').write_text(html)
 print('v109 admin stats editorial ok', len(html))
+# ---- v113 QA polish: tighter header pills, last so scoring chrome wins ----
+_v113_css = (V/'v113_qa_polish.css').read_text()
+assert not _emoji.search(_v113_css), 'emoji in v113 qa polish css'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v113_css, flags=re.S)): raise SystemExit('v113_qa_polish.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v113-qa-polish-css"' not in html:
+    html = html.replace('</head>', '<style id="v113-qa-polish-css">\n' + _v113_css + '\n</style>\n</head>', 1)
+assert html.count('id="v113-qa-polish-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v113 qa polish ok', len(html))
+
 
 
 

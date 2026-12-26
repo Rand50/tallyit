@@ -139,6 +139,8 @@ body.v106-editorial-tab .bottom-nav button.active::before {
   display: none;
 }
 
+.v106-tab-title { display: none; }
+
 body.v106-editorial-tab .v106-tab-title {
   display: block;
   margin: 6px 0 16px;

@@ -44,6 +44,20 @@
       view.insertBefore(h, view.firstChild);
     }
     if (h.textContent !== text) h.textContent = text;
+    h.hidden = false;
+    if (h.style) h.style.display = '';
+  }
+
+  function clearTrackerTitle() {
+    const view = $('view-active');
+    if (!view) return;
+    const titles = view.querySelectorAll ? view.querySelectorAll(':scope > .v106-tab-title') : [];
+    Array.prototype.forEach.call(titles, (h) => {
+      h.hidden = true;
+      if (h.style) h.style.display = 'none';
+      if (h.parentNode) h.parentNode.removeChild(h);
+      else if (typeof h.remove === 'function') h.remove();
+    });
   }
 
   function hideNativeTitles() {
@@ -58,10 +72,12 @@
     doc.body.classList.toggle('v106-editorial-tab', on);
     const meta = doc.querySelector('meta[name="theme-color"]');
     if (on && meta) meta.setAttribute('content', '#F6F2EA');
+    const st = state();
+    const trackerEmpty = st.currentView === 'active' && !st.currentGame;
+    if (!trackerEmpty) clearTrackerTitle();
     if (!on) return;
     hideNativeTitles();
-    const st = state();
-    if (st.currentView === 'active' && !st.currentGame) ensureTitle('view-active', 'Tracker');
+    if (trackerEmpty) ensureTitle('view-active', 'Tracker');
     if (st.currentView === 'social') ensureTitle('view-social', 'Friends');
     if (st.currentView === 'history') ensureTitle('view-history', 'History');
   }

@@ -235,7 +235,7 @@
       hint = doc.createElement('p');
       hint.id = 'v26-fav-hint';
       hint.className = 'v26-fav-hint';
-      hint.innerHTML = '<span class="v26-fav-hint-touch">Hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
+      hint.innerHTML = '<span class="v26-fav-hint-touch">Press and hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
     }
     var shelf = doc.getElementById('v102-shelf-h');
     if (shelf && shelf.parentNode) {

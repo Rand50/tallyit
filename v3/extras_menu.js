@@ -292,9 +292,13 @@
     const sample = byId('btn-activity') || doc.querySelector('.app-header .v20-hmenu-btn');
     if (!sample) return;
     const cs = global.getComputedStyle(sample);
-    btn.style.background = cs.backgroundColor;
-    btn.style.borderColor = cs.borderTopColor;
+    const face = (cs.getPropertyValue('--tt-hdr-face') || '').trim();
+    const line = (cs.getPropertyValue('--tt-hdr-line') || '').trim();
+    btn.style.background = 'transparent';
+    btn.style.borderColor = 'transparent';
     btn.style.color = cs.color;
+    if (face) btn.style.setProperty('--tt-hdr-face', face);
+    if (line) btn.style.setProperty('--tt-hdr-line', line);
   }
 
   function placeMenu() {
