@@ -11,10 +11,11 @@
      mergeGuestFavorites()     Auth runs this automatically on sign-in while subscribed;
                                the UI does not call it
      Event on window: 'tallyit:favorites-changed' detail {favorites, source, guest}
-     {ok:false, unavailable:true} -> hide hearts
+     {ok:false, unavailable:true} -> hide favorite gestures
      Guests live inside the backend (localStorage gst_v26_guest_favorites).
      Signed-out calls return {ok:true, favorites, guest:true}.
    Favorited games are removed from All games (no duplicates). Both sections A-Z.
+   Play tiles have no heart overlay: hold (~450ms) or right-click toggles favorite.
    Zero emojis. */
 (function (global) {
   'use strict';
@@ -31,7 +32,8 @@
     'aeons-end': 'aeonsend',
     "aeon's end": 'aeonsend'
   };
-  var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.57c-3.38 3.48-7.5 6.93-7.5 6.93s-4.12-3.45-7.5-6.93C2.4 10.4 3.22 6.7 6.4 5.62c1.74-.6 3.58.12 5.6 1.86 2.02-1.74 3.86-2.46 5.6-1.86 3.18 1.08 4 4.78 1.9 6.95z"/></svg>';
+  var HOLD_MS = 450;
+  var MOVE_PX = 10;
 
   var doc = global.document;
   var cache = [];
@@ -41,6 +43,17 @@
   var ready = false;
   var hidden = true;
   var busy = false;
+  var gesturesBound = false;
+  var holdTimer = null;
+  var holdCard = null;
+  var holdId = '';
+  var holdX = 0;
+  var holdY = 0;
+  var holdFired = false;
+  var holdMoved = false;
+  var suppressClick = false;
+  var lastPointerType = 'mouse';
+  var toastTimer = null;
 
   function be() { return global.TallyItV26Backend || null; }
   function normKey(k) {
@@ -82,8 +95,16 @@
       el.setAttribute('aria-live', 'polite');
       (doc.body || doc.documentElement).appendChild(el);
     }
-    el.textContent = '';
-    if (msg) setTimeout(function () { el.textContent = msg; }, 20);
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    el.textContent = msg || '';
+    el.classList.toggle('v26-fav-toast-on', !!msg);
+    if (msg) {
+      toastTimer = setTimeout(function () {
+        el.textContent = '';
+        el.classList.remove('v26-fav-toast-on');
+        toastTimer = null;
+      }, 2000);
+    }
   }
 
   async function getFavorites() {
@@ -187,45 +208,45 @@
     else if (mql.addListener) mql.addListener(ch);
   }
 
-  function heartLabel(id, on) {
-    var n = gameName(id);
-    return on ? ('Remove ' + n + ' from favorites') : ('Add ' + n + ' to favorites');
+  function stripHearts(root) {
+    var scope = root || doc;
+    if (!scope.querySelectorAll) return;
+    scope.querySelectorAll('.v26-fav-btn, .game-fav-btn').forEach(function (b) {
+      if (b.parentNode) b.parentNode.removeChild(b);
+    });
   }
 
   function decorate(card) {
     if (!card || !card.getAttribute) return;
     var id = normKey(card.getAttribute('data-game'));
     if (!id) return;
-    var btn = card.querySelector(':scope > .v26-fav-btn');
-    if (!btn) {
-      btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'v26-fav-btn';
-      btn.innerHTML = HEART;
-      var stop = function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      };
-      // NOTE: do NOT preventDefault on pointerdown/mousedown/touchstart: on touch devices preventDefault on touchstart
-      // cancels the synthesized click, so the heart would never toggle on a real phone. Only keep the card from seeing the press.
-      var isolate = function (e) { e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); };
-      btn.addEventListener('pointerdown', isolate);
-      btn.addEventListener('mousedown', isolate);
-      btn.addEventListener('touchstart', isolate, { passive: true });
-      btn.addEventListener('keydown', function (e) {
-        var k = e.key || e.code;
-        if (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'Space') stop(e);
-      });
-      btn.addEventListener('click', function (e) {
-        stop(e);
-        onToggle(id, btn);
-      });
-      card.appendChild(btn);
-    }
+    stripHearts(card);
+    card.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('draggable', 'false');
+    });
+    card.classList.add('v26-fav-tile');
     var on = isFavKey(id);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', heartLabel(id, on));
+    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function ensureHint() {
+    var hint = doc.getElementById('v26-fav-hint');
+    if (!hint) {
+      hint = doc.createElement('p');
+      hint.id = 'v26-fav-hint';
+      hint.className = 'v26-fav-hint';
+      hint.innerHTML = '<span class="v26-fav-hint-touch">Hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
+    }
+    var shelf = doc.getElementById('v102-shelf-h');
+    if (shelf && shelf.parentNode) {
+      if (hint.previousElementSibling !== shelf) shelf.parentNode.insertBefore(hint, shelf.nextSibling);
+    } else {
+      var grid = doc.getElementById('game-grid');
+      if (grid && grid.parentNode && hint.parentNode !== grid.parentNode) {
+        grid.parentNode.insertBefore(hint, grid);
+      }
+    }
+    return hint;
   }
 
   function ensureSections(grid) {
@@ -253,6 +274,25 @@
     return { fav: fav, all: all, favGrid: fav.querySelector('.v26-fav-grid'), allGrid: all.querySelector('.v26-fav-grid') };
   }
 
+  function syncPlayHeadings(showFav, allVis) {
+    var shelfHead = doc.getElementById('v102-all-heading');
+    var favHead = doc.getElementById('v26-fav-heading');
+    var allHead = doc.getElementById('v26-all-heading');
+    var both = !!(showFav && allVis > 0);
+    if (shelfHead) {
+      var shelfWant = showFav ? 'Favorites' : 'All games';
+      if (shelfHead.textContent !== shelfWant) shelfHead.textContent = shelfWant;
+    }
+    if (favHead) favHead.hidden = true;
+    if (allHead) {
+      allHead.hidden = !both;
+      if (allHead.textContent !== 'All games') allHead.textContent = 'All games';
+    }
+    var body = doc.body;
+    if (body) body.classList.toggle('v26-has-favs', !!showFav);
+    ensureHint();
+  }
+
   function syncSectionVisibility() {
     var fav = doc.getElementById('v26-fav-section');
     var all = doc.getElementById('v26-all-section');
@@ -267,8 +307,7 @@
     fav.classList.toggle('v26-fav-hidden', !showFav);
     all.hidden = allVis === 0 && showFav;
     all.classList.toggle('v26-fav-hidden', all.hidden);
-    var head = doc.getElementById('v26-all-heading');
-    if (head) head.hidden = !showFav;
+    syncPlayHeadings(showFav, allVis);
   }
 
   function partition(cards) {
@@ -284,7 +323,10 @@
     var allG = doc.getElementById('v26-all-grid');
     if (!favG || !allG || favG.parentNode.parentNode !== grid || allG.parentNode.parentNode !== grid) return false;
     var i;
-    for (i = 0; i < cards.length; i++) if (!cards[i].querySelector(':scope > .v26-fav-btn')) return false;
+    for (i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector(':scope > .v26-fav-btn, :scope > .game-fav-btn')) return false;
+      if (!cards[i].classList.contains('v26-fav-tile')) return false;
+    }
     var favNow = favG.querySelectorAll(':scope > .game-card');
     var allNow = allG.querySelectorAll(':scope > .game-card');
     if (favNow.length !== parts.favs.length || allNow.length !== parts.rest.length) return false;
@@ -299,7 +341,9 @@
     if (!cards.length) return;
     var parts = partition(cards);
     var needDecorate = false;
-    cards.forEach(function (c) { if (!c.querySelector(':scope > .v26-fav-btn')) needDecorate = true; });
+    cards.forEach(function (c) {
+      if (!c.classList.contains('v26-fav-tile') || c.querySelector(':scope > .v26-fav-btn, :scope > .game-fav-btn')) needDecorate = true;
+    });
     if (!needDecorate && alreadyArranged(grid, cards, parts)) { syncSectionVisibility(); return; }
     busy = true;
     try {
@@ -320,7 +364,11 @@
     var grid = doc.getElementById('game-grid');
     if (!grid) return;
     busy = true;
-    grid.querySelectorAll('.v26-fav-btn').forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+    stripHearts(grid);
+    grid.querySelectorAll('.game-card').forEach(function (c) {
+      c.classList.remove('v26-fav-tile', 'v26-fav-holding');
+      c.removeAttribute('aria-pressed');
+    });
     var favG = doc.getElementById('v26-fav-grid');
     var allG = doc.getElementById('v26-all-grid');
     var host = grid;
@@ -334,29 +382,151 @@
     if (fav && fav.parentNode) fav.parentNode.removeChild(fav);
     if (all && all.parentNode) all.parentNode.removeChild(all);
     grid.classList.remove('v26-fav-host');
+    var hint = doc.getElementById('v26-fav-hint');
+    if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+    var shelfHead = doc.getElementById('v102-all-heading');
+    if (shelfHead) shelfHead.textContent = 'All games';
+    if (doc.body) doc.body.classList.remove('v26-has-favs');
     busy = false;
   }
 
-  function pop(btn) {
-    if (!btn || (doc.documentElement && doc.documentElement.classList.contains('v26-fav-reduced'))) return;
-    btn.classList.remove('v26-fav-pop');
-    void btn.offsetWidth;
-    btn.classList.add('v26-fav-pop');
-    setTimeout(function () { btn.classList.remove('v26-fav-pop'); }, 320);
+  function clearHoldVisual() {
+    if (holdCard) holdCard.classList.remove('v26-fav-holding');
+  }
+  function cancelHold() {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    clearHoldVisual();
+    holdCard = null;
+    holdId = '';
+  }
+  function tileFromEvent(e) {
+    var t = e && e.target;
+    if (!t || !t.closest) return null;
+    var card = t.closest('#game-grid .game-card');
+    if (!card || card.classList.contains('v22-filtered-out')) return null;
+    if (card.style && card.style.display === 'none') return null;
+    return card;
+  }
+  function pointFromEvent(e) {
+    if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    if (e.changedTouches && e.changedTouches[0]) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+    return { x: e.clientX, y: e.clientY };
+  }
+  function startHold(card, x, y) {
+    if (!card || hidden || !ready) return;
+    cancelHold();
+    holdFired = false;
+    holdMoved = false;
+    holdCard = card;
+    holdId = normKey(card.getAttribute('data-game'));
+    holdX = x;
+    holdY = y;
+    card.classList.add('v26-fav-holding');
+    holdTimer = setTimeout(function () {
+      holdTimer = null;
+      if (!holdCard || !holdId) return;
+      holdFired = true;
+      suppressClick = true;
+      clearHoldVisual();
+      try { if (global.navigator && typeof navigator.vibrate === 'function') navigator.vibrate(15); } catch (_) {}
+      onToggle(holdId);
+      holdCard = null;
+      holdId = '';
+    }, HOLD_MS);
+  }
+  function moveHold(x, y) {
+    if (!holdTimer && !holdCard) return;
+    var dx = x - holdX, dy = y - holdY;
+    if ((dx * dx + dy * dy) > (MOVE_PX * MOVE_PX)) {
+      holdMoved = true;
+      suppressClick = true;
+      cancelHold();
+    }
+  }
+
+  function onPointerDown(e) {
+    if (e.pointerType) lastPointerType = e.pointerType;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    suppressClick = false;
+    holdMoved = false;
+    var card = tileFromEvent(e);
+    if (!card) return;
+    var p = pointFromEvent(e);
+    startHold(card, p.x, p.y);
+  }
+  function onPointerMove(e) {
+    if (!holdCard && !holdTimer) return;
+    var p = pointFromEvent(e);
+    moveHold(p.x, p.y);
+  }
+  function onPointerUp() {
+    if (holdFired || holdMoved) {
+      suppressClick = true;
+      cancelHold();
+      holdMoved = false;
+      return;
+    }
+    cancelHold();
+  }
+  function onTouchStart(e) {
+    lastPointerType = 'touch';
+    suppressClick = false;
+    holdMoved = false;
+    if (holdTimer || holdCard) return;
+    var card = tileFromEvent(e);
+    if (!card) return;
+    var p = pointFromEvent(e);
+    startHold(card, p.x, p.y);
+  }
+  function onClickCapture(e) {
+    if (suppressClick || holdFired) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      holdFired = false;
+      suppressClick = false;
+    }
+  }
+  function onContextMenu(e) {
+    var card = tileFromEvent(e);
+    if (!card) return;
+    e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    if (holdFired || holdTimer || lastPointerType === 'touch' || lastPointerType === 'pen') {
+      if (holdTimer) {
+        // Touch long-press may surface a context menu; the hold timer owns the toggle.
+      }
+      return;
+    }
+    var id = normKey(card.getAttribute('data-game'));
+    if (!id) return;
+    suppressClick = true;
+    try { if (global.navigator && typeof navigator.vibrate === 'function') navigator.vibrate(15); } catch (_) {}
+    onToggle(id);
+  }
+
+  function bindGestures() {
+    if (gesturesBound) return;
+    gesturesBound = true;
+    doc.addEventListener('pointerdown', onPointerDown, true);
+    doc.addEventListener('pointermove', onPointerMove, true);
+    doc.addEventListener('pointerup', onPointerUp, true);
+    doc.addEventListener('pointercancel', onPointerUp, true);
+    doc.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+    doc.addEventListener('touchmove', onPointerMove, { capture: true, passive: true });
+    doc.addEventListener('touchend', onPointerUp, { capture: true, passive: true });
+    doc.addEventListener('touchcancel', onPointerUp, { capture: true, passive: true });
+    doc.addEventListener('click', onClickCapture, true);
+    doc.addEventListener('contextmenu', onContextMenu, true);
   }
 
   var inflight = Object.create(null);
-  async function onToggle(id, btn) {
+  async function onToggle(id) {
     id = normKey(id);
     if (!id || inflight[id] || hidden) return;
     var was = isFavKey(id);
     inflight[id] = 1;
     pending[id] = !was;
-    if (btn) {
-      btn.setAttribute('aria-pressed', !was ? 'true' : 'false');
-      btn.setAttribute('aria-label', heartLabel(id, !was));
-      if (!was) pop(btn);
-    }
     enhance();
     var res = await toggleFavorite(id);
     delete pending[id];
@@ -369,6 +539,8 @@
     }
     enhance();
     notify();
+    var name = gameName(id);
+    announce(was ? ('Removed ' + name + ' from Favorites') : ('Added ' + name + ' to Favorites'));
   }
 
   function applyIncoming(favs) {
@@ -412,6 +584,7 @@
     hookMotion();
     hookSearch();
     observe();
+    bindGestures();
     var res = await getFavorites();
     if (!res || !res.ok) {
       if (res && res.unavailable) hideHearts();

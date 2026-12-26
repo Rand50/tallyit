@@ -503,46 +503,45 @@ async function runViewport(engine, vp, shot) {
       await applySafeArea(P, vp, cdp);
     }
 
-    // Favorites: 6 populated keys, full-width tiles, compact hearts, search across both sections.
+    // Favorites: 6 populated keys, full-width tiles, clean box art, split headings, search across both sections.
     await seed(P, true, FAVS);
     await applySafeArea(P, vp, cdp);
-    await P.waitForFunction(() => document.querySelectorAll('#game-grid .v26-fav-btn').length >= 6, null, { timeout: 8000 }).catch(() => {});
+    await P.waitForFunction(() => document.getElementById('game-grid') && document.getElementById('game-grid').classList.contains('v26-fav-host') && document.querySelectorAll('#v26-fav-grid .game-card').length >= 6, null, { timeout: 8000 }).catch(() => {});
     await L.sleep(300);
     const favLayout = await P.evaluate((favs) => {
       const vis = (el) => el && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
       const cards = [...document.querySelectorAll('#game-grid .game-card')].filter(vis);
-      const favCards = cards.filter((c) => favs.includes(c.dataset.game));
-      const otherCards = cards.filter((c) => !favs.includes(c.dataset.game));
+      const favCards = [...document.querySelectorAll('#v26-fav-grid .game-card')].filter(vis);
+      const otherCards = [...document.querySelectorAll('#v26-all-grid .game-card')].filter(vis);
       const widths = cards.map((c) => Math.round(c.getBoundingClientRect().width));
+      const shelfHead = document.getElementById('v102-all-heading');
       const favHead = document.getElementById('v26-fav-heading');
+      const allHead = document.getElementById('v26-all-heading');
       const favSec = document.getElementById('v26-fav-section');
       const allSec = document.getElementById('v26-all-section');
       const grid = document.getElementById('game-grid');
-      const hearts = [...document.querySelectorAll('#game-grid .game-card .v26-fav-btn')].filter(vis).map((btn) => {
-        const card = btn.closest('.game-card');
-        const cover = card.querySelector('.v102-cover') || card;
-        const br = btn.getBoundingClientRect();
+      const hearts = [...document.querySelectorAll('#game-grid .game-card .v26-fav-btn, #game-grid .game-card .game-fav-btn')].filter(vis);
+      const overlays = cards.map((c) => {
+        const cover = c.querySelector('.v102-cover') || c;
         const cr = cover.getBoundingClientRect();
-        const before = getComputedStyle(btn, '::before');
-        const bw = parseFloat(before.width) || 0;
-        const bh = parseFloat(before.height) || 0;
-        const cx = (br.left + br.right) / 2;
-        const cy = (br.top + br.bottom) / 2;
-        return {
-          id: card.dataset.game,
-          tapW: Math.round(br.width),
-          tapH: Math.round(br.height),
-          badgeW: Math.round(bw),
-          badgeH: Math.round(bh),
-          badgeBg: before.backgroundColor,
-          inTopRight: br.right <= cr.right + 2 && br.left >= cr.left + cr.width * 0.45 && br.top >= cr.top - 2 && br.bottom <= cr.top + cr.height * 0.55,
-          coversCenter: cx > cr.left + cr.width * 0.3 && cx < cr.left + cr.width * 0.7 && cy > cr.top + cr.height * 0.3 && cy < cr.top + cr.height * 0.7
-        };
+        const kids = [...c.querySelectorAll('button, .v26-fav-btn, .game-fav-btn, .v21-tile-cue')].filter(vis);
+        return { id: c.dataset.game, badges: kids.length, coverH: Math.round(cr.height) };
       });
+      const favRects = favCards.map((c) => c.getBoundingClientRect());
+      const otherRects = otherCards.map((c) => c.getBoundingClientRect());
+      const favLastRowBottom = favRects.length ? Math.max(...favRects.map((r) => r.bottom)) : 0;
+      const nonFavFirstTileTop = otherRects.length ? Math.min(...otherRects.map((r) => r.top)) : 0;
+      const allGamesHeadingTop = allHead && vis(allHead) ? allHead.getBoundingClientRect().top : -1;
+      const shelfText = shelfHead && vis(shelfHead) ? shelfHead.textContent.trim() : '';
+      const duplicateAllAboveFav = !!(shelfHead && favSec && vis(shelfHead) && vis(favSec) && shelfText === 'All games' && favSec.getBoundingClientRect().top > shelfHead.getBoundingClientRect().bottom - 2);
       return {
         host: !!(grid && grid.classList.contains('v26-fav-host')),
-        favHead: favHead && vis(favHead) ? favHead.textContent.trim() : '',
-        favHeadFont: favHead ? getComputedStyle(favHead).fontFamily : '',
+        shelfText,
+        shelfFont: shelfHead ? getComputedStyle(shelfHead).fontFamily : '',
+        favHeadHidden: !favHead || favHead.hidden || getComputedStyle(favHead).display === 'none' || favHead.getClientRects().length === 0,
+        allHead: allHead && vis(allHead) ? allHead.textContent.trim() : '',
+        allHeadFont: allHead ? getComputedStyle(allHead).fontFamily : '',
+        allHeadBorder: allHead ? getComputedStyle(allHead).borderBottomColor : '',
         favSecW: favSec && vis(favSec) ? Math.round(favSec.getBoundingClientRect().width) : 0,
         allSecW: allSec && vis(allSec) ? Math.round(allSec.getBoundingClientRect().width) : 0,
         gridW: grid ? Math.round(grid.getBoundingClientRect().width) : 0,
@@ -551,7 +550,13 @@ async function runViewport(engine, vp, shot) {
         minW: widths.length ? Math.min(...widths) : 0,
         maxW: widths.length ? Math.max(...widths) : 0,
         overflow: document.documentElement.scrollWidth - innerWidth,
-        hearts,
+        hearts: hearts.length,
+        overlays,
+        favLastRowBottom,
+        allGamesHeadingTop,
+        nonFavFirstTileTop,
+        gap: allGamesHeadingTop - favLastRowBottom,
+        duplicateAllAboveFav,
         titles: cards.map((c) => {
           const overlay = c.querySelector('.overlay');
           return { id: c.dataset.game, name: overlay ? overlay.textContent.trim() : '', truncated: overlay ? overlay.scrollWidth > overlay.clientWidth + 1 : true };
@@ -559,14 +564,18 @@ async function runViewport(engine, vp, shot) {
       };
     }, FAVS);
     check(tag + ' favorites host is active with 6 favorites', favLayout.host && favLayout.nFav === 6, favLayout);
-    check(tag + ' Favorites heading is visible editorial type', favLayout.favHead === 'Favorites' && /Fraunces|Palatino|Georgia|serif/i.test(favLayout.favHeadFont), favLayout);
+    check(tag + ' Favorites heading is visible editorial type', favLayout.shelfText === 'Favorites' && /Fraunces|Palatino|Georgia|serif/i.test(favLayout.shelfFont) && favLayout.favHeadHidden, favLayout);
+    check(tag + ' All games heading sits between Favorites and the catalog', favLayout.allHead === 'All games' && /Fraunces|Palatino|Georgia|serif/i.test(favLayout.allHeadFont) && favLayout.favLastRowBottom < favLayout.allGamesHeadingTop && favLayout.allGamesHeadingTop < favLayout.nonFavFirstTileTop && favLayout.gap >= 20 && !favLayout.duplicateAllAboveFav, favLayout);
     check(tag + ' Favorites and All games sections span the grid', favLayout.favSecW >= favLayout.gridW - 2 && favLayout.allSecW >= favLayout.gridW - 2, favLayout);
     const minTile = vp.w <= 430 ? 100 : (vp.w < 1000 ? 120 : 140);
     check(tag + ' favorite and catalog tiles keep full column width', favLayout.minW >= minTile, favLayout);
     check(tag + ' favorites layout has zero horizontal overflow', favLayout.overflow <= 0, favLayout);
     const clipped = favLayout.titles.filter((t) => t.truncated && t.name && t.name.length <= 12);
     check(tag + ' normal titles are not truncated with favorites populated', clipped.length === 0, clipped.slice(0, 6));
-    check(tag + ' heart buttons stay compact in the top-right of each cover', favLayout.hearts.length >= 6 && favLayout.hearts.every((h) => h.tapW >= 44 && h.tapH >= 44 && h.badgeW >= 24 && h.badgeW <= 30 && h.badgeH >= 24 && h.badgeH <= 30 && h.inTopRight && !h.coversCenter), favLayout.hearts.slice(0, 4));
+    check(tag + ' Play tiles show clean box art with zero heart overlays', favLayout.hearts === 0 && favLayout.overlays.every((o) => o.badges === 0), favLayout);
+    if (shot) {
+      await P.screenshot({ path: path.join(OUT, shot.replace('v102_', 'v108_favs_')), fullPage: false });
+    }
 
     await P.click('#v102-search-toggle');
     await L.sleep(150);
@@ -584,7 +593,13 @@ async function runViewport(engine, vp, shot) {
         favHeadVis: !!(favHead && getComputedStyle(favHead).display !== 'none' && favHead.getClientRects().length)
       };
     });
-    check(tag + ' search with favorites keeps matching favorite Catan and hides empty All games', favSearch.visCards.length === 1 && favSearch.visCards[0] === 'catan' && !favSearch.favHidden && favSearch.allHidden, favSearch);
+    const favSearchHeads = await P.evaluate(() => {
+      const shelf = document.getElementById('v102-all-heading');
+      const allHead = document.getElementById('v26-all-heading');
+      const vis = (el) => el && !el.hidden && getComputedStyle(el).display !== 'none' && el.getClientRects().length > 0;
+      return { shelf: shelf ? shelf.textContent.trim() : '', allHeadVis: vis(allHead) };
+    });
+    check(tag + ' search with favorites keeps matching favorite Catan and hides empty All games', favSearch.visCards.length === 1 && favSearch.visCards[0] === 'catan' && !favSearch.favHidden && favSearch.allHidden && favSearchHeads.shelf === 'Favorites' && !favSearchHeads.allHeadVis, { favSearch, favSearchHeads });
 
     await P.fill('#v22-game-search', 'wing');
     await L.sleep(200);
@@ -598,7 +613,11 @@ async function runViewport(engine, vp, shot) {
         allHidden: !allSec || allSec.hidden || getComputedStyle(allSec).display === 'none'
       };
     });
-    check(tag + ' search with favorites hides empty Favorites and shows Wingspan', otherSearch.visCards.length === 1 && otherSearch.visCards[0] === 'wingspan' && otherSearch.favHidden && !otherSearch.allHidden, otherSearch);
+    const wingHeads = await P.evaluate(() => {
+      const shelf = document.getElementById('v102-all-heading');
+      return { shelf: shelf ? shelf.textContent.trim() : '' };
+    });
+    check(tag + ' search with favorites hides empty Favorites and shows Wingspan', otherSearch.visCards.length === 1 && otherSearch.visCards[0] === 'wingspan' && otherSearch.favHidden && !otherSearch.allHidden && wingHeads.shelf === 'All games', { otherSearch, wingHeads });
     await P.click('#btn-v22-game-search-clear');
     await L.sleep(150);
 
