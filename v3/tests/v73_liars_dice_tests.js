@@ -196,10 +196,10 @@ t('tracker markup, safe-area, and cache stay scoped to Liar\'s Dice', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="ld-shell"|__LD_MARKUP__/);
   assert.match(read('sw.js'), /liars-dice/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

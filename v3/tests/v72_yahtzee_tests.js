@@ -260,17 +260,16 @@ t('diceRoller defaults on and can be turned off from house rules', () => {
   assert.strictEqual(rec.houseRules.diceRoller, false);
 });
 
-t('engine wires Yahtzee 5d6 diceConfig from diceRoller and scoring markup has Roll Dice', () => {
+t('engine wires Yahtzee 5d6 diceConfig from diceRoller and the header Dice button opens the modal', () => {
   const engine = read('v3/engine.js');
   const markup = read('v3/yahtzee_markup.html');
   const ui = read('v3/yahtzee.js');
-  const css = read('v3/yahtzee.css');
   assert.match(engine, /count:\s*5,\s*sides:\s*6,\s*label:\s*'5d6'/);
   assert.match(engine, /diceRoller/);
-  assert.match(markup, /id="yz-roll"/);
-  assert.match(ui, /yz-roll/);
-  assert.match(ui, /openDiceModal/);
-  assert.match(css, /\.yz-roll/);
+  assert.match(engine, /btn-dice/);
+  assert.match(engine, /openDiceModal/);
+  assert.ok(!/id="yz-roll"/.test(markup));
+  assert.ok(!/yz-roll/.test(ui));
   assert.match(read('v3/dice_markup.html'), /id="die-wrap-4"/);
   assert.match(read('v3/dice_markup.html'), /id="dice-face-log"/);
 });
@@ -295,10 +294,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Yahtzee', () 
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="yz-shell"|__YZ_MARKUP__/);
   assert.match(read('sw.js'), /yahtzee/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

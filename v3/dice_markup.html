@@ -48,6 +48,22 @@
       <span>Event Die (C&amp;K)</span>
     </button>
 
+    <!-- Custom die type picker -->
+    <div id="dice-type-picker" class="dice-picker hidden" hidden role="group" aria-label="Custom die type">
+      <button type="button" class="dice-pick-btn" data-die="d6" onclick="window.setCustomDieType && setCustomDieType('d6')">d6</button>
+      <button type="button" class="dice-pick-btn" data-die="2d6" onclick="window.setCustomDieType && setCustomDieType('2d6')">2d6</button>
+      <button type="button" class="dice-pick-btn" data-die="d10" onclick="window.setCustomDieType && setCustomDieType('d10')">d10</button>
+      <button type="button" class="dice-pick-btn" data-die="d20" onclick="window.setCustomDieType && setCustomDieType('d20')">d20</button>
+    </div>
+
+    <!-- Liar's Dice 3–6 d6 selector -->
+    <div id="dice-count-picker" class="dice-picker hidden" hidden role="group" aria-label="Number of dice">
+      <button type="button" class="dice-pick-btn" data-count="3" onclick="window.setLiarsDiceCount && setLiarsDiceCount(3)">3d6</button>
+      <button type="button" class="dice-pick-btn" data-count="4" onclick="window.setLiarsDiceCount && setLiarsDiceCount(4)">4d6</button>
+      <button type="button" class="dice-pick-btn" data-count="5" onclick="window.setLiarsDiceCount && setLiarsDiceCount(5)">5d6</button>
+      <button type="button" class="dice-pick-btn" data-count="6" onclick="window.setLiarsDiceCount && setLiarsDiceCount(6)">6d6</button>
+    </div>
+
     <!-- 3D Dice Stage + Readout + Roll CTA -->
     <div class="dice-stage-card">
       <div id="dice-stage" class="dice-stage" role="button" tabindex="0" aria-label="Tap to roll dice" onclick="window.rollVirtualDice && rollVirtualDice()">
@@ -123,6 +139,23 @@
           </div>
           <div class="die-shadow" aria-hidden="true"></div>
         </div>
+        <div class="die-wrap hidden" id="die-wrap-6" hidden>
+          <div class="die-scene">
+            <div class="die-cube" id="die-6" data-face="6">
+              <div class="die-face f1"><span class="pip mc"></span></div>
+              <div class="die-face f2"><span class="pip tl"></span><span class="pip br"></span></div>
+              <div class="die-face f3"><span class="pip tl"></span><span class="pip mc"></span><span class="pip br"></span></div>
+              <div class="die-face f4"><span class="pip tl"></span><span class="pip tr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f5"><span class="pip tl"></span><span class="pip tr"></span><span class="pip mc"></span><span class="pip bl"></span><span class="pip br"></span></div>
+              <div class="die-face f6"><span class="pip tl"></span><span class="pip tr"></span><span class="pip ml"></span><span class="pip mr"></span><span class="pip bl"></span><span class="pip br"></span></div>
+            </div>
+          </div>
+          <div class="die-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div id="dice-num-stage" class="dice-num-stage hidden" hidden>
+          <div id="dice-num-die" class="dice-num-die" data-sides="20">—</div>
+        </div>
 
         <!-- Die 3 / Cities & Knights Event Die -->
         <div class="die-wrap hidden" id="die-wrap-3" hidden>
@@ -146,6 +179,7 @@
         <span id="dice-result-split" class="dice-result-split">Tap dice to roll</span>
         <span id="dice-robber-tag" class="dice-robber-tag hidden" hidden>Robber</span>
         <span id="dice-red-callout" class="dice-red-callout hidden" hidden></span>
+        <span id="dice-doubles-tag" class="dice-doubles-tag hidden" hidden>Doubles</span>
         <span id="dice-event-tag" class="dice-event-tag hidden" hidden></span>
       </div>
 
@@ -270,15 +304,22 @@
       </div>
     </div>
 
-    <!-- Recent Rolls Strip -->
-    <div>
+    <!-- Previous Rolls navigator -->
+    <div id="dice-prev-rolls">
       <div class="dice-sec-head">
-        <span class="dice-sec-label">Recent Rolls</span>
-        <span class="dice-sec-hint">Newest first</span>
+        <span class="dice-sec-label">Previous Rolls</span>
+        <span id="dice-prev-count" class="dice-sec-hint">Newest first</span>
+      </div>
+      <div class="dice-prev-nav">
+        <button type="button" id="dice-prev-older" class="dice-prev-step" disabled onclick="window.stepDiceRoll && stepDiceRoll(1)">Older</button>
+        <div id="dice-prev-current" class="dice-prev-current" aria-live="polite">No rolls logged yet</div>
+        <button type="button" id="dice-prev-newer" class="dice-prev-step" disabled onclick="window.stepDiceRoll && stepDiceRoll(-1)">Newer</button>
       </div>
       <div id="dice-recent" class="dice-recent-strip" aria-live="polite">
         <span class="dice-recent-empty">No rolls logged yet</span>
       </div>
+      <button type="button" id="dice-prev-expand" class="dice-prev-expand" onclick="window.toggleDicePrevList && toggleDicePrevList()">Show all rolls</button>
+      <ol id="dice-prev-list" class="dice-prev-list hidden" hidden></ol>
     </div>
 
     <!-- Undo & Reset Controls -->

@@ -47,10 +47,10 @@ function makeDoc() {
   return doc;
 }
 
-t('cache version is v112-btc-scroll-kb-fix-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
-  assert.match(read('game_tracker.html'), /content="v112-btc-scroll-kb-fix-2026-12-26"/);
+t('cache version is v111-dice-roller-restored-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('game_tracker.html'), /content="v111-dice-roller-restored-2026-12-26"/);
 });
 
 t('keyboard module treats text, search, and number fields as keyboard fields', () => {

@@ -186,6 +186,7 @@ body.tt-extras-header-overlay .app-header .app-header-actions {
 body.tt-extras-header-overlay .app-header .v20-fs-btn,
 body.tt-extras-header-overlay .app-header .v20-hmenu-btn,
 body.tt-extras-header-overlay .app-header #btn-activity,
+body.tt-extras-header-overlay .app-header #btn-dice,
 body.tt-extras-header-overlay .tt-extras-btn {
   background: #faf8f3;
   border: 1px solid rgba(28, 25, 21, 0.22);
@@ -194,9 +195,10 @@ body.tt-extras-header-overlay .tt-extras-btn {
 }
 body.tt-extras-header-overlay .app-header .v20-hmenu-btn svg,
 body.tt-extras-header-overlay .app-header #btn-activity svg,
+body.tt-extras-header-overlay .app-header #btn-dice svg,
 body.tt-extras-header-overlay .tt-extras-btn {
-  color: #1c1915;
-  stroke: #1c1915;
+  color: #1A1816;
+  stroke: #1A1816;
 }
 body.tt-extras-header-overlay .app-header .tt-extras-btn.is-open,
 body.tt-extras-header-overlay .app-header .tt-extras-btn[aria-expanded="true"] {
