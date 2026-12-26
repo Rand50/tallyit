@@ -426,8 +426,27 @@
     restyleRequest();
     hideOkSync();
     syncProgress();
+    syncFavShelf();
+  }
+
+  function syncFavShelf() {
+    const favSec = $('v26-fav-section');
+    const allSec = $('v26-all-section');
+    const shelfHead = $('v102-all-heading');
+    const favHead = $('v26-fav-heading');
     const allHead = $('v26-all-heading');
-    if (allHead) allHead.hidden = true;
+    const vis = (el) => !!(el && el.style.display !== 'none' && !el.classList.contains('v22-filtered-out') && !el.hidden);
+    let favVis = 0, allVis = 0;
+    if (favSec) favSec.querySelectorAll('.game-card').forEach((c) => { if (vis(c) && getComputedStyle(c).display !== 'none') favVis++; });
+    if (allSec) allSec.querySelectorAll('.game-card').forEach((c) => { if (vis(c) && getComputedStyle(c).display !== 'none') allVis++; });
+    const showFav = favVis > 0;
+    if (shelfHead) {
+      const want = showFav ? 'Favorites' : 'All games';
+      if (shelfHead.textContent !== want) shelfHead.textContent = want;
+    }
+    if (favHead) favHead.hidden = true;
+    if (allHead) allHead.hidden = !(showFav && allVis > 0);
+    doc.body.classList.toggle('v26-has-favs', showFav);
   }
 
   function hook() {
@@ -462,7 +481,7 @@
     syncChrome();
     const grid = $('game-grid');
     if (grid && global.MutationObserver) {
-      new MutationObserver(() => { try { if (playChooseOn()) { wrapTiles(); syncProgress(); } } catch (_) {} }).observe(grid, { childList: true, subtree: true });
+      new MutationObserver(() => { try { if (playChooseOn()) { wrapTiles(); syncProgress(); syncFavShelf(); } } catch (_) {} }).observe(grid, { childList: true, subtree: true });
     }
     const list = $('v21-active-games-list');
     if (list && global.MutationObserver) {

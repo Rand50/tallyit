@@ -519,18 +519,50 @@ body.v20-tab-play #v26-all-heading {
 
 body.v102-play #v26-fav-heading,
 body.v20-tab-play #v26-fav-heading {
-  display: block;
-  width: 100%;
-  margin: 4px 0 0;
-  padding: 0 0 8px;
-  border-bottom: 1px solid #D9D1C2;
-  font-family: var(--v102-serif);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 22px;
-  letter-spacing: -0.2px;
-  text-transform: none;
-  color: #1A1816;
+  display: none !important;
+}
+
+body.v102-play .v26-fav-hint,
+body.v20-tab-play .v26-fav-hint {
+  margin: 8px 0 2px;
+  padding: 0;
+  font-family: var(--v102-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #6B6257;
+}
+
+body.v102-play .v26-fav-hint-touch,
+body.v20-tab-play .v26-fav-hint-touch {
+  display: none;
+}
+
+body.v102-play .v26-fav-hint-desk,
+body.v20-tab-play .v26-fav-hint-desk {
+  display: inline;
+}
+
+@media (pointer: coarse) {
+  body.v102-play .v26-fav-hint-touch,
+  body.v20-tab-play .v26-fav-hint-touch {
+    display: inline;
+  }
+  body.v102-play .v26-fav-hint-desk,
+  body.v20-tab-play .v26-fav-hint-desk {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.v102-play .v26-fav-hint-touch,
+  body.v20-tab-play .v26-fav-hint-touch {
+    display: none;
+  }
+  body.v102-play .v26-fav-hint-desk,
+  body.v20-tab-play .v26-fav-hint-desk {
+    display: inline;
+  }
 }
 
 body.v102-play #v102-search-toggle,
@@ -745,6 +777,30 @@ body.v20-tab-play #v26-fav-grid .game-card {
   border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.v102-play #game-grid .game-card.v26-fav-holding,
+body.v102-play #v26-all-grid .game-card.v26-fav-holding,
+body.v102-play #v26-fav-grid .game-card.v26-fav-holding,
+body.v20-tab-play #game-grid .game-card.v26-fav-holding,
+body.v20-tab-play #v26-all-grid .game-card.v26-fav-holding,
+body.v20-tab-play #v26-fav-grid .game-card.v26-fav-holding {
+  transform: scale(0.97) !important;
+}
+
+body.v102-play #game-grid .game-card img,
+body.v102-play #v26-all-grid .game-card img,
+body.v102-play #v26-fav-grid .game-card img,
+body.v20-tab-play #game-grid .game-card img,
+body.v20-tab-play #v26-all-grid .game-card img,
+body.v20-tab-play #v26-fav-grid .game-card img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 body.v102-play #game-grid .game-card.v22-filtered-out,
@@ -820,42 +876,10 @@ body.v20-tab-play .game-card .v21-tile-cue {
 }
 
 body.v102-play #game-grid .game-card .v26-fav-btn,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn {
-  top: 2px;
-  right: 2px;
-  left: auto;
-  width: 44px;
-  height: 44px;
-  color: #FFFFFF;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn::before,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn::before {
-  width: 27px;
-  height: 27px;
-  background: rgba(26, 24, 22, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: none;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn svg,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: #FFFFFF;
-  filter: none;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"],
-body.v20-tab-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] {
-  color: #C45C4A;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] svg,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] svg {
-  fill: #C45C4A;
-  stroke: #C45C4A;
+body.v102-play #game-grid .game-card .game-fav-btn,
+body.v20-tab-play #game-grid .game-card .v26-fav-btn,
+body.v20-tab-play #game-grid .game-card .game-fav-btn {
+  display: none !important;
 }
 
 body.v102-play .v20-req-slot,
@@ -894,8 +918,34 @@ body.v20-tab-play .v20-req-chev {
   display: none;
 }
 
+body.v102-play #v26-all-section,
+body.v20-tab-play #v26-all-section {
+  margin-top: 0;
+}
+
+body.v102-play.v26-has-favs #v26-all-section,
+body.v20-tab-play.v26-has-favs #v26-all-section {
+  margin-top: 30px;
+}
+
 body.v102-play #v26-all-heading,
 body.v20-tab-play #v26-all-heading {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #E5DEC9;
+  font-family: var(--v102-serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: #1A1816;
+}
+
+body.v102-play #v26-all-heading[hidden],
+body.v20-tab-play #v26-all-heading[hidden] {
   display: none !important;
 }
 

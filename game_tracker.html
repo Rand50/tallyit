@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v107-join-live-table-ios-2026-12-25">
+<meta name="score-tracker-build" content="v108-play-longpress-favorites-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -23085,94 +23085,74 @@ body.theme-libertalia { --v25-bg: #dcc48a; }
   max-width: 100%;
 }
 
-.v26-fav-btn {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  right: auto;
-  transform: none;
-  z-index: 4;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 12px 0 12px 0;
-  background: transparent;
-  color: rgba(255, 255, 255, 0.94);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  -webkit-tap-highlight-color: transparent;
-  appearance: none;
-  box-sizing: border-box;
-}
-
-.v26-fav-btn::before {
-  content: "";
-  position: absolute;
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  background: rgba(8, 10, 14, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  pointer-events: none;
-}
-
+.v26-fav-btn,
+.v26-fav-btn::before,
 .v26-fav-btn svg {
-  position: relative;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
-  display: block;
-  fill: none;
-  stroke: currentColor;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.65));
-  transform-origin: 50% 55%;
+  display: none !important;
 }
 
-.v26-fav-btn[aria-pressed="true"] {
-  color: #b42318;
+.v26-fav-tile {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-.v26-fav-btn[aria-pressed="true"] svg {
-  fill: currentColor;
+.v26-fav-tile img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-.v26-fav-btn:focus {
-  outline: none;
+.v26-fav-holding {
+  transform: scale(0.97);
 }
 
-.v26-fav-btn:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -6px;
+.v26-fav-reduced .v26-fav-holding {
+  transform: none;
 }
 
-.v26-fav-btn.v26-fav-pop svg {
-  animation: v26-fav-pop 280ms ease;
+.v26-fav-hint {
+  margin: 8px 0 0;
+  padding: 0 2px;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #6B6257;
 }
 
-.v26-fav-reduced .v26-fav-btn.v26-fav-pop svg {
-  animation: none;
+.v26-fav-hint-touch {
+  display: none;
+}
+
+.v26-fav-hint-desk {
+  display: inline;
 }
 
 .v26-fav-status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  position: fixed;
+  left: 50%;
+  bottom: calc(78px + var(--tt-sab));
+  transform: translateX(-50%);
+  z-index: 240;
+  max-width: min(320px, calc(100% - 32px));
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #1A1816;
+  color: #F6F2EA;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
 }
 
-@keyframes v26-fav-pop {
-  0% { transform: scale(1); }
-  40% { transform: scale(1.18); }
-  100% { transform: scale(1); }
+.v26-fav-status.v26-fav-toast-on {
+  opacity: 1;
+  visibility: visible;
 }
 
 </style>
@@ -24026,8 +24006,9 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="viticulture"] .game-art { object-fit: cover; object-position: center; background: #3f778f; }
   #game-grid .game-card[data-game="libertalia"] .game-art { object-fit: cover; object-position: center; background: #3aa0c8; }
 }
-/* Favorite heart sits top-left at the same offset as the top-right chevron */
-#game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
+/* Play tiles keep box art clean; favorite is hold / right-click, not a heart overlay. */
+#game-grid .game-card .v26-fav-btn,
+#game-grid .game-card .game-fav-btn { display: none !important; }
 #game-grid .game-card .overlay {
   background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.92) 100%);
   padding: 1.35rem .5rem .6rem;
@@ -27608,18 +27589,50 @@ body.v20-tab-play #v26-all-heading {
 
 body.v102-play #v26-fav-heading,
 body.v20-tab-play #v26-fav-heading {
-  display: block;
-  width: 100%;
-  margin: 4px 0 0;
-  padding: 0 0 8px;
-  border-bottom: 1px solid #D9D1C2;
-  font-family: var(--v102-serif);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 22px;
-  letter-spacing: -0.2px;
-  text-transform: none;
-  color: #1A1816;
+  display: none !important;
+}
+
+body.v102-play .v26-fav-hint,
+body.v20-tab-play .v26-fav-hint {
+  margin: 8px 0 2px;
+  padding: 0;
+  font-family: var(--v102-sans);
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 400;
+  color: #6B6257;
+}
+
+body.v102-play .v26-fav-hint-touch,
+body.v20-tab-play .v26-fav-hint-touch {
+  display: none;
+}
+
+body.v102-play .v26-fav-hint-desk,
+body.v20-tab-play .v26-fav-hint-desk {
+  display: inline;
+}
+
+@media (pointer: coarse) {
+  body.v102-play .v26-fav-hint-touch,
+  body.v20-tab-play .v26-fav-hint-touch {
+    display: inline;
+  }
+  body.v102-play .v26-fav-hint-desk,
+  body.v20-tab-play .v26-fav-hint-desk {
+    display: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.v102-play .v26-fav-hint-touch,
+  body.v20-tab-play .v26-fav-hint-touch {
+    display: none;
+  }
+  body.v102-play .v26-fav-hint-desk,
+  body.v20-tab-play .v26-fav-hint-desk {
+    display: inline;
+  }
 }
 
 body.v102-play #v102-search-toggle,
@@ -27834,6 +27847,30 @@ body.v20-tab-play #v26-fav-grid .game-card {
   border-radius: 0 !important;
   box-shadow: none !important;
   transform: none !important;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body.v102-play #game-grid .game-card.v26-fav-holding,
+body.v102-play #v26-all-grid .game-card.v26-fav-holding,
+body.v102-play #v26-fav-grid .game-card.v26-fav-holding,
+body.v20-tab-play #game-grid .game-card.v26-fav-holding,
+body.v20-tab-play #v26-all-grid .game-card.v26-fav-holding,
+body.v20-tab-play #v26-fav-grid .game-card.v26-fav-holding {
+  transform: scale(0.97) !important;
+}
+
+body.v102-play #game-grid .game-card img,
+body.v102-play #v26-all-grid .game-card img,
+body.v102-play #v26-fav-grid .game-card img,
+body.v20-tab-play #game-grid .game-card img,
+body.v20-tab-play #v26-all-grid .game-card img,
+body.v20-tab-play #v26-fav-grid .game-card img {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 body.v102-play #game-grid .game-card.v22-filtered-out,
@@ -27909,42 +27946,10 @@ body.v20-tab-play .game-card .v21-tile-cue {
 }
 
 body.v102-play #game-grid .game-card .v26-fav-btn,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn {
-  top: 2px;
-  right: 2px;
-  left: auto;
-  width: 44px;
-  height: 44px;
-  color: #FFFFFF;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn::before,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn::before {
-  width: 27px;
-  height: 27px;
-  background: rgba(26, 24, 22, 0.48);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: none;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn svg,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn svg {
-  width: 15px;
-  height: 15px;
-  fill: none;
-  stroke: #FFFFFF;
-  filter: none;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"],
-body.v20-tab-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] {
-  color: #C45C4A;
-}
-
-body.v102-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] svg,
-body.v20-tab-play #game-grid .game-card .v26-fav-btn[aria-pressed="true"] svg {
-  fill: #C45C4A;
-  stroke: #C45C4A;
+body.v102-play #game-grid .game-card .game-fav-btn,
+body.v20-tab-play #game-grid .game-card .v26-fav-btn,
+body.v20-tab-play #game-grid .game-card .game-fav-btn {
+  display: none !important;
 }
 
 body.v102-play .v20-req-slot,
@@ -27983,8 +27988,34 @@ body.v20-tab-play .v20-req-chev {
   display: none;
 }
 
+body.v102-play #v26-all-section,
+body.v20-tab-play #v26-all-section {
+  margin-top: 0;
+}
+
+body.v102-play.v26-has-favs #v26-all-section,
+body.v20-tab-play.v26-has-favs #v26-all-section {
+  margin-top: 30px;
+}
+
 body.v102-play #v26-all-heading,
 body.v20-tab-play #v26-all-heading {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0 0 9px;
+  border-bottom: 1px solid #E5DEC9;
+  font-family: var(--v102-serif);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  text-transform: none;
+  color: #1A1816;
+}
+
+body.v102-play #v26-all-heading[hidden],
+body.v20-tab-play #v26-all-heading[hidden] {
   display: none !important;
 }
 
@@ -29113,7 +29144,7 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
 </style>
 </head>
 <body>
-<!-- Build: v107-join-live-table-ios-2026-12-25 -->
+<!-- Build: v108-play-longpress-favorites-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -29238,7 +29269,7 @@ html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v107-join-live-table-ios-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v108-play-longpress-favorites-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -73032,10 +73063,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
      mergeGuestFavorites()     Auth runs this automatically on sign-in while subscribed;
                                the UI does not call it
      Event on window: 'tallyit:favorites-changed' detail {favorites, source, guest}
-     {ok:false, unavailable:true} -> hide hearts
+     {ok:false, unavailable:true} -> hide favorite gestures
      Guests live inside the backend (localStorage gst_v26_guest_favorites).
      Signed-out calls return {ok:true, favorites, guest:true}.
    Favorited games are removed from All games (no duplicates). Both sections A-Z.
+   Play tiles have no heart overlay: hold (~450ms) or right-click toggles favorite.
    Zero emojis. */
 (function (global) {
   'use strict';
@@ -73052,7 +73084,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'aeons-end': 'aeonsend',
     "aeon's end": 'aeonsend'
   };
-  var HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19.5 12.57c-3.38 3.48-7.5 6.93-7.5 6.93s-4.12-3.45-7.5-6.93C2.4 10.4 3.22 6.7 6.4 5.62c1.74-.6 3.58.12 5.6 1.86 2.02-1.74 3.86-2.46 5.6-1.86 3.18 1.08 4 4.78 1.9 6.95z"/></svg>';
+  var HOLD_MS = 450;
+  var MOVE_PX = 10;
 
   var doc = global.document;
   var cache = [];
@@ -73062,6 +73095,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var ready = false;
   var hidden = true;
   var busy = false;
+  var gesturesBound = false;
+  var holdTimer = null;
+  var holdCard = null;
+  var holdId = '';
+  var holdX = 0;
+  var holdY = 0;
+  var holdFired = false;
+  var holdMoved = false;
+  var suppressClick = false;
+  var lastPointerType = 'mouse';
+  var toastTimer = null;
 
   function be() { return global.TallyItV26Backend || null; }
   function normKey(k) {
@@ -73103,8 +73147,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       el.setAttribute('aria-live', 'polite');
       (doc.body || doc.documentElement).appendChild(el);
     }
-    el.textContent = '';
-    if (msg) setTimeout(function () { el.textContent = msg; }, 20);
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    el.textContent = msg || '';
+    el.classList.toggle('v26-fav-toast-on', !!msg);
+    if (msg) {
+      toastTimer = setTimeout(function () {
+        el.textContent = '';
+        el.classList.remove('v26-fav-toast-on');
+        toastTimer = null;
+      }, 2000);
+    }
   }
 
   async function getFavorites() {
@@ -73208,45 +73260,45 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     else if (mql.addListener) mql.addListener(ch);
   }
 
-  function heartLabel(id, on) {
-    var n = gameName(id);
-    return on ? ('Remove ' + n + ' from favorites') : ('Add ' + n + ' to favorites');
+  function stripHearts(root) {
+    var scope = root || doc;
+    if (!scope.querySelectorAll) return;
+    scope.querySelectorAll('.v26-fav-btn, .game-fav-btn').forEach(function (b) {
+      if (b.parentNode) b.parentNode.removeChild(b);
+    });
   }
 
   function decorate(card) {
     if (!card || !card.getAttribute) return;
     var id = normKey(card.getAttribute('data-game'));
     if (!id) return;
-    var btn = card.querySelector(':scope > .v26-fav-btn');
-    if (!btn) {
-      btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'v26-fav-btn';
-      btn.innerHTML = HEART;
-      var stop = function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-      };
-      // NOTE: do NOT preventDefault on pointerdown/mousedown/touchstart: on touch devices preventDefault on touchstart
-      // cancels the synthesized click, so the heart would never toggle on a real phone. Only keep the card from seeing the press.
-      var isolate = function (e) { e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); };
-      btn.addEventListener('pointerdown', isolate);
-      btn.addEventListener('mousedown', isolate);
-      btn.addEventListener('touchstart', isolate, { passive: true });
-      btn.addEventListener('keydown', function (e) {
-        var k = e.key || e.code;
-        if (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'Space') stop(e);
-      });
-      btn.addEventListener('click', function (e) {
-        stop(e);
-        onToggle(id, btn);
-      });
-      card.appendChild(btn);
-    }
+    stripHearts(card);
+    card.querySelectorAll('img').forEach(function (img) {
+      img.setAttribute('draggable', 'false');
+    });
+    card.classList.add('v26-fav-tile');
     var on = isFavKey(id);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-    btn.setAttribute('aria-label', heartLabel(id, on));
+    card.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+
+  function ensureHint() {
+    var hint = doc.getElementById('v26-fav-hint');
+    if (!hint) {
+      hint = doc.createElement('p');
+      hint.id = 'v26-fav-hint';
+      hint.className = 'v26-fav-hint';
+      hint.innerHTML = '<span class="v26-fav-hint-touch">Hold a game to favorite</span><span class="v26-fav-hint-desk">Right-click a game to favorite</span>';
+    }
+    var shelf = doc.getElementById('v102-shelf-h');
+    if (shelf && shelf.parentNode) {
+      if (hint.previousElementSibling !== shelf) shelf.parentNode.insertBefore(hint, shelf.nextSibling);
+    } else {
+      var grid = doc.getElementById('game-grid');
+      if (grid && grid.parentNode && hint.parentNode !== grid.parentNode) {
+        grid.parentNode.insertBefore(hint, grid);
+      }
+    }
+    return hint;
   }
 
   function ensureSections(grid) {
@@ -73274,6 +73326,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return { fav: fav, all: all, favGrid: fav.querySelector('.v26-fav-grid'), allGrid: all.querySelector('.v26-fav-grid') };
   }
 
+  function syncPlayHeadings(showFav, allVis) {
+    var shelfHead = doc.getElementById('v102-all-heading');
+    var favHead = doc.getElementById('v26-fav-heading');
+    var allHead = doc.getElementById('v26-all-heading');
+    var both = !!(showFav && allVis > 0);
+    if (shelfHead) {
+      var shelfWant = showFav ? 'Favorites' : 'All games';
+      if (shelfHead.textContent !== shelfWant) shelfHead.textContent = shelfWant;
+    }
+    if (favHead) favHead.hidden = true;
+    if (allHead) {
+      allHead.hidden = !both;
+      if (allHead.textContent !== 'All games') allHead.textContent = 'All games';
+    }
+    var body = doc.body;
+    if (body) body.classList.toggle('v26-has-favs', !!showFav);
+    ensureHint();
+  }
+
   function syncSectionVisibility() {
     var fav = doc.getElementById('v26-fav-section');
     var all = doc.getElementById('v26-all-section');
@@ -73288,8 +73359,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     fav.classList.toggle('v26-fav-hidden', !showFav);
     all.hidden = allVis === 0 && showFav;
     all.classList.toggle('v26-fav-hidden', all.hidden);
-    var head = doc.getElementById('v26-all-heading');
-    if (head) head.hidden = !showFav;
+    syncPlayHeadings(showFav, allVis);
   }
 
   function partition(cards) {
@@ -73305,7 +73375,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var allG = doc.getElementById('v26-all-grid');
     if (!favG || !allG || favG.parentNode.parentNode !== grid || allG.parentNode.parentNode !== grid) return false;
     var i;
-    for (i = 0; i < cards.length; i++) if (!cards[i].querySelector(':scope > .v26-fav-btn')) return false;
+    for (i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector(':scope > .v26-fav-btn, :scope > .game-fav-btn')) return false;
+      if (!cards[i].classList.contains('v26-fav-tile')) return false;
+    }
     var favNow = favG.querySelectorAll(':scope > .game-card');
     var allNow = allG.querySelectorAll(':scope > .game-card');
     if (favNow.length !== parts.favs.length || allNow.length !== parts.rest.length) return false;
@@ -73320,7 +73393,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!cards.length) return;
     var parts = partition(cards);
     var needDecorate = false;
-    cards.forEach(function (c) { if (!c.querySelector(':scope > .v26-fav-btn')) needDecorate = true; });
+    cards.forEach(function (c) {
+      if (!c.classList.contains('v26-fav-tile') || c.querySelector(':scope > .v26-fav-btn, :scope > .game-fav-btn')) needDecorate = true;
+    });
     if (!needDecorate && alreadyArranged(grid, cards, parts)) { syncSectionVisibility(); return; }
     busy = true;
     try {
@@ -73341,7 +73416,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var grid = doc.getElementById('game-grid');
     if (!grid) return;
     busy = true;
-    grid.querySelectorAll('.v26-fav-btn').forEach(function (b) { if (b.parentNode) b.parentNode.removeChild(b); });
+    stripHearts(grid);
+    grid.querySelectorAll('.game-card').forEach(function (c) {
+      c.classList.remove('v26-fav-tile', 'v26-fav-holding');
+      c.removeAttribute('aria-pressed');
+    });
     var favG = doc.getElementById('v26-fav-grid');
     var allG = doc.getElementById('v26-all-grid');
     var host = grid;
@@ -73355,29 +73434,151 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (fav && fav.parentNode) fav.parentNode.removeChild(fav);
     if (all && all.parentNode) all.parentNode.removeChild(all);
     grid.classList.remove('v26-fav-host');
+    var hint = doc.getElementById('v26-fav-hint');
+    if (hint && hint.parentNode) hint.parentNode.removeChild(hint);
+    var shelfHead = doc.getElementById('v102-all-heading');
+    if (shelfHead) shelfHead.textContent = 'All games';
+    if (doc.body) doc.body.classList.remove('v26-has-favs');
     busy = false;
   }
 
-  function pop(btn) {
-    if (!btn || (doc.documentElement && doc.documentElement.classList.contains('v26-fav-reduced'))) return;
-    btn.classList.remove('v26-fav-pop');
-    void btn.offsetWidth;
-    btn.classList.add('v26-fav-pop');
-    setTimeout(function () { btn.classList.remove('v26-fav-pop'); }, 320);
+  function clearHoldVisual() {
+    if (holdCard) holdCard.classList.remove('v26-fav-holding');
+  }
+  function cancelHold() {
+    if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+    clearHoldVisual();
+    holdCard = null;
+    holdId = '';
+  }
+  function tileFromEvent(e) {
+    var t = e && e.target;
+    if (!t || !t.closest) return null;
+    var card = t.closest('#game-grid .game-card');
+    if (!card || card.classList.contains('v22-filtered-out')) return null;
+    if (card.style && card.style.display === 'none') return null;
+    return card;
+  }
+  function pointFromEvent(e) {
+    if (e.touches && e.touches[0]) return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    if (e.changedTouches && e.changedTouches[0]) return { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY };
+    return { x: e.clientX, y: e.clientY };
+  }
+  function startHold(card, x, y) {
+    if (!card || hidden || !ready) return;
+    cancelHold();
+    holdFired = false;
+    holdMoved = false;
+    holdCard = card;
+    holdId = normKey(card.getAttribute('data-game'));
+    holdX = x;
+    holdY = y;
+    card.classList.add('v26-fav-holding');
+    holdTimer = setTimeout(function () {
+      holdTimer = null;
+      if (!holdCard || !holdId) return;
+      holdFired = true;
+      suppressClick = true;
+      clearHoldVisual();
+      try { if (global.navigator && typeof navigator.vibrate === 'function') navigator.vibrate(15); } catch (_) {}
+      onToggle(holdId);
+      holdCard = null;
+      holdId = '';
+    }, HOLD_MS);
+  }
+  function moveHold(x, y) {
+    if (!holdTimer && !holdCard) return;
+    var dx = x - holdX, dy = y - holdY;
+    if ((dx * dx + dy * dy) > (MOVE_PX * MOVE_PX)) {
+      holdMoved = true;
+      suppressClick = true;
+      cancelHold();
+    }
+  }
+
+  function onPointerDown(e) {
+    if (e.pointerType) lastPointerType = e.pointerType;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    suppressClick = false;
+    holdMoved = false;
+    var card = tileFromEvent(e);
+    if (!card) return;
+    var p = pointFromEvent(e);
+    startHold(card, p.x, p.y);
+  }
+  function onPointerMove(e) {
+    if (!holdCard && !holdTimer) return;
+    var p = pointFromEvent(e);
+    moveHold(p.x, p.y);
+  }
+  function onPointerUp() {
+    if (holdFired || holdMoved) {
+      suppressClick = true;
+      cancelHold();
+      holdMoved = false;
+      return;
+    }
+    cancelHold();
+  }
+  function onTouchStart(e) {
+    lastPointerType = 'touch';
+    suppressClick = false;
+    holdMoved = false;
+    if (holdTimer || holdCard) return;
+    var card = tileFromEvent(e);
+    if (!card) return;
+    var p = pointFromEvent(e);
+    startHold(card, p.x, p.y);
+  }
+  function onClickCapture(e) {
+    if (suppressClick || holdFired) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+      holdFired = false;
+      suppressClick = false;
+    }
+  }
+  function onContextMenu(e) {
+    var card = tileFromEvent(e);
+    if (!card) return;
+    e.preventDefault();
+    if (e.stopPropagation) e.stopPropagation();
+    if (holdFired || holdTimer || lastPointerType === 'touch' || lastPointerType === 'pen') {
+      if (holdTimer) {
+        // Touch long-press may surface a context menu; the hold timer owns the toggle.
+      }
+      return;
+    }
+    var id = normKey(card.getAttribute('data-game'));
+    if (!id) return;
+    suppressClick = true;
+    try { if (global.navigator && typeof navigator.vibrate === 'function') navigator.vibrate(15); } catch (_) {}
+    onToggle(id);
+  }
+
+  function bindGestures() {
+    if (gesturesBound) return;
+    gesturesBound = true;
+    doc.addEventListener('pointerdown', onPointerDown, true);
+    doc.addEventListener('pointermove', onPointerMove, true);
+    doc.addEventListener('pointerup', onPointerUp, true);
+    doc.addEventListener('pointercancel', onPointerUp, true);
+    doc.addEventListener('touchstart', onTouchStart, { capture: true, passive: true });
+    doc.addEventListener('touchmove', onPointerMove, { capture: true, passive: true });
+    doc.addEventListener('touchend', onPointerUp, { capture: true, passive: true });
+    doc.addEventListener('touchcancel', onPointerUp, { capture: true, passive: true });
+    doc.addEventListener('click', onClickCapture, true);
+    doc.addEventListener('contextmenu', onContextMenu, true);
   }
 
   var inflight = Object.create(null);
-  async function onToggle(id, btn) {
+  async function onToggle(id) {
     id = normKey(id);
     if (!id || inflight[id] || hidden) return;
     var was = isFavKey(id);
     inflight[id] = 1;
     pending[id] = !was;
-    if (btn) {
-      btn.setAttribute('aria-pressed', !was ? 'true' : 'false');
-      btn.setAttribute('aria-label', heartLabel(id, !was));
-      if (!was) pop(btn);
-    }
     enhance();
     var res = await toggleFavorite(id);
     delete pending[id];
@@ -73390,6 +73591,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     enhance();
     notify();
+    var name = gameName(id);
+    announce(was ? ('Removed ' + name + ' from Favorites') : ('Added ' + name + ' to Favorites'));
   }
 
   function applyIncoming(favs) {
@@ -73433,6 +73636,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     hookMotion();
     hookSearch();
     observe();
+    bindGestures();
     var res = await getFavorites();
     if (!res || !res.ok) {
       if (res && res.unavailable) hideHearts();
@@ -85610,8 +85814,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     restyleRequest();
     hideOkSync();
     syncProgress();
+    syncFavShelf();
+  }
+
+  function syncFavShelf() {
+    const favSec = $('v26-fav-section');
+    const allSec = $('v26-all-section');
+    const shelfHead = $('v102-all-heading');
+    const favHead = $('v26-fav-heading');
     const allHead = $('v26-all-heading');
-    if (allHead) allHead.hidden = true;
+    const vis = (el) => !!(el && el.style.display !== 'none' && !el.classList.contains('v22-filtered-out') && !el.hidden);
+    let favVis = 0, allVis = 0;
+    if (favSec) favSec.querySelectorAll('.game-card').forEach((c) => { if (vis(c) && getComputedStyle(c).display !== 'none') favVis++; });
+    if (allSec) allSec.querySelectorAll('.game-card').forEach((c) => { if (vis(c) && getComputedStyle(c).display !== 'none') allVis++; });
+    const showFav = favVis > 0;
+    if (shelfHead) {
+      const want = showFav ? 'Favorites' : 'All games';
+      if (shelfHead.textContent !== want) shelfHead.textContent = want;
+    }
+    if (favHead) favHead.hidden = true;
+    if (allHead) allHead.hidden = !(showFav && allVis > 0);
+    doc.body.classList.toggle('v26-has-favs', showFav);
   }
 
   function hook() {
@@ -85646,7 +85869,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     syncChrome();
     const grid = $('game-grid');
     if (grid && global.MutationObserver) {
-      new MutationObserver(() => { try { if (playChooseOn()) { wrapTiles(); syncProgress(); } } catch (_) {} }).observe(grid, { childList: true, subtree: true });
+      new MutationObserver(() => { try { if (playChooseOn()) { wrapTiles(); syncProgress(); syncFavShelf(); } } catch (_) {} }).observe(grid, { childList: true, subtree: true });
     }
     const list = $('v21-active-games-list');
     if (list && global.MutationObserver) {
