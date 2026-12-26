@@ -437,8 +437,9 @@ html.tt-custom-score #view-active { padding-top: calc(var(--tt-sat-c, 0px) + 12p
   #game-grid .game-card[data-game="viticulture"] .game-art { object-fit: cover; object-position: center; background: #3f778f; }
   #game-grid .game-card[data-game="libertalia"] .game-art { object-fit: cover; object-position: center; background: #3aa0c8; }
 }
-/* Favorite heart sits top-left at the same offset as the top-right chevron */
-#game-grid .game-card .v26-fav-btn { top: 8px; left: 8px; right: auto; transform: none; }
+/* Play tiles keep box art clean; favorite is hold / right-click, not a heart overlay. */
+#game-grid .game-card .v26-fav-btn,
+#game-grid .game-card .game-fav-btn { display: none !important; }
 #game-grid .game-card .overlay {
   background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.42) 38%, rgba(0,0,0,.92) 100%);
   padding: 1.35rem .5rem .6rem;

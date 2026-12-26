@@ -52,7 +52,7 @@ async function scoreUntil(P, a, b) {
     const tile = await P.evaluate(() => {
       const c = document.querySelector('#game-grid .game-card[data-game="euchre"]');
       const im = c && c.querySelector('img.game-art');
-      const fav = c && c.querySelector('.v26-fav-btn');
+      const fav = c && c.querySelector('.v26-fav-btn, .game-fav-btn');
       const cue = c && c.querySelector('.v21-tile-cue');
       const cr = c && c.getBoundingClientRect();
       const hit = (el) => {
@@ -60,16 +60,17 @@ async function scoreUntil(P, a, b) {
         const r = el.getBoundingClientRect();
         return r.width > 0 && r.height > 0 && r.left >= cr.left - 1 && r.right <= cr.right + 1 && r.top >= cr.top - 1 && r.bottom <= cr.bottom + 1;
       };
+      const favVis = !!(fav && getComputedStyle(fav).display !== 'none' && fav.getClientRects().length);
       return {
         ok: !!(im && im.complete && im.naturalWidth > 0),
         src: im && im.getAttribute('src'),
         overlay: c && c.querySelector('.overlay') && c.querySelector('.overlay').textContent.trim(),
-        favOk: hit(fav),
-        cueOk: hit(cue)
+        favHidden: !favVis,
+        cueOk: !cue || getComputedStyle(cue).display === 'none' || hit(cue)
       };
     });
     check(T('Play tile loads euchre_tile.webp'), tile.ok && tile.src === 'assets/euchre/euchre_tile.webp' && tile.overlay === 'Euchre', tile);
-    check(T('Play tile heart and chevron sit inside the card'), tile.favOk && tile.cueOk, tile);
+    check(T('Play tile has clean box art and chevron stays inside the card'), tile.favHidden && tile.cueOk, tile);
     await P.evaluate(() => { const c = document.querySelector('#game-grid .game-card[data-game="euchre"]'); if (c) c.scrollIntoView({ block: 'center' }); });
     await L.sleep(200);
     if (vp.n === 'phone402') await P.screenshot({ path: `${OUT}/euchre_play_tile.png`, fullPage: false });
