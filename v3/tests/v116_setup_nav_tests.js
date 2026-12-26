@@ -45,6 +45,13 @@ t('#18 duplicate names match case-insensitively after trim', () => {
   assert.match(eng, /setDupNameHint\(false\)/);
 });
 
+t('#19 player-count copy is not duplicated in the Setup card alert', () => {
+  const eng = read('v3/engine.js');
+  assert.match(eng, /Player-count copy lives only in the sticky Start bar/);
+  assert.match(eng, /el\.hidden = true/);
+  assert.doesNotMatch(eng, /const msg = v21Step === 'setup' \? v21SetupAlertText\(\) : ''/);
+});
+
 t('#19 every catalog game has a true min/max and Setup blocks Start until it is met', () => {
   const ids = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
   assert.strictEqual(ids.length, 27);
@@ -92,6 +99,16 @@ t('#21 SPA history sends Back from a game or Setup to Play', () => {
   assert.deepStrictEqual(V116.navStateFor('active', 'choose', 'g1'), { ttNav: 'game', id: 'g1' });
   assert.deepStrictEqual(V116.navStateFor('new', 'setup', ''), { ttNav: 'setup' });
   assert.deepStrictEqual(V116.navStateFor('new', 'choose', ''), { ttNav: 'play' });
+  assert.strictEqual(V116.navReplaceOnEnter({ ttNav: 'setup' }, { ttNav: 'game', id: 'g1' }), true);
+  assert.strictEqual(V116.navReplaceOnEnter({ ttNav: 'play' }, { ttNav: 'setup' }), false);
+  let stack = [{ ttNav: 'play' }];
+  stack = V116.applyNavTransition(stack, { ttNav: 'setup' }, false);
+  stack = V116.applyNavTransition(stack, { ttNav: 'game', id: 'g1' }, V116.navReplaceOnEnter(stack[stack.length - 1], { ttNav: 'game', id: 'g1' }));
+  assert.deepStrictEqual(stack.map((s) => s.ttNav), ['play', 'game']);
+  const afterBack = stack[stack.length - 2];
+  assert.strictEqual(afterBack.ttNav, 'play');
+  assert.match(eng, /navReplaceOnEnter/);
+  assert.match(eng, /syncNavHistory\(replace\)/);
 });
 
 t('#22 in-progress rows show names and scores, and resume actions share the list axis', () => {
@@ -248,6 +265,73 @@ t('#18/#19 engine addPlayer keeps the box and Start stays gated', () => {
   assert.strictEqual(start.disabled, true);
   const label = document.getElementById('v21-cta-label');
   assert.match(String(label.textContent || ''), /needs 4|Add/);
+  const alertEl = document.getElementById('v21-setup-alert');
+  assert.ok(!alertEl.textContent, 'setup card should not repeat the sticky player-count message');
+  assert.notStrictEqual(alertEl.hidden, false);
+});
+
+t('#21 Play -> Setup -> Start Game -> Back lands on Play', () => {
+  const stack = [];
+  const listeners = [];
+  const ids = new Map();
+  const documentStub = {
+    hidden: false, readyState: 'complete', activeElement: null,
+    body: makeEl(), documentElement: makeEl(),
+    getElementById(id) { if (!ids.has(id)) { const el = makeEl(); el.id = id; ids.set(id, el); } return ids.get(id); },
+    querySelector() { return null; }, querySelectorAll() { return []; },
+    addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
+    createElement() { return makeEl(); }, createElementNS() { return makeEl(); },
+    createTextNode(text) { return { textContent: String(text == null ? '' : text) }; }
+  };
+  documentStub.body.classList = makeClassList();
+  documentStub.documentElement.classList = makeClassList();
+  documentStub.body.hidden = false;
+  documentStub.documentElement.hidden = false;
+  global.window = global;
+  global.document = documentStub;
+  global.localStorage = { getItem() { return null; }, setItem() {}, removeItem() {} };
+  try { global.navigator = { vibrate() {}, onLine: true, userAgent: 'Mozilla/5.0' }; } catch (_) {
+    Object.defineProperty(global, 'navigator', { value: { vibrate() {}, onLine: true, userAgent: 'Mozilla/5.0' }, configurable: true });
+  }
+  global.alert = () => {};
+  global.confirm = () => true;
+  global.prompt = () => null;
+  global.scrollTo = () => {};
+  global.requestAnimationFrame = (fn) => { fn(); return 1; };
+  global.cancelAnimationFrame = () => {};
+  global.setInterval = () => 0;
+  global.clearInterval = () => {};
+  global.setTimeout = (fn) => { if (typeof fn === 'function') fn(); return 0; };
+  global.clearTimeout = () => {};
+  global.addEventListener = (type, fn) => { if (type === 'popstate') listeners.push(fn); };
+  global.removeEventListener = () => {};
+  global.history = {
+    state: null,
+    pushState(s) { stack.push(s); this.state = s; },
+    replaceState(s) { if (!stack.length) stack.push(s); else stack[stack.length - 1] = s; this.state = s; },
+    back() {
+      if (stack.length > 1) stack.pop();
+      this.state = stack[stack.length - 1] || null;
+      listeners.forEach((fn) => fn({ state: this.state }));
+    }
+  };
+  global.TallyItV116 = V116;
+  vm.runInThisContext(read('v3/engine.js'), { filename: 'engine.js' });
+  global.showView('new');
+  global.selectGame('catan');
+  assert.strictEqual(global.history.state && global.history.state.ttNav, 'setup');
+  const input = document.getElementById('new-player-name');
+  input.value = 'Ann'; global.addPlayer();
+  input.value = 'Bo'; global.addPlayer();
+  const game = global.startGame();
+  assert.ok(game, 'catan started');
+  assert.strictEqual(global.history.state && global.history.state.ttNav, 'game');
+  assert.deepStrictEqual(stack.map((s) => s && s.ttNav), ['play', 'game']);
+  global.history.back();
+  const st = global.ScoreTracker.getState();
+  assert.strictEqual(st.currentView, 'new');
+  assert.strictEqual(global.ScoreTracker.getSetup().step, 'choose');
+  assert.notStrictEqual(global.history.state && global.history.state.ttNav, 'setup');
 });
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed');

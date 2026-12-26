@@ -358,12 +358,24 @@
     return { ttNav: 'play' };
   }
 
+  function navReplaceOnEnter(cur, next) {
+    return !!(cur && next && cur.ttNav === 'setup' && next.ttNav === 'game');
+  }
+
+  function applyNavTransition(stack, next, replace) {
+    const hist = Array.isArray(stack) ? stack.slice() : [];
+    if (!hist.length) return [next];
+    if (replace) hist[hist.length - 1] = next;
+    else hist.push(next);
+    return hist;
+  }
+
   const api = {
     NUMBER_WORDS, PLAYER_LIMITS, GAME_ALIASES,
     playerLimits, setupReadiness, namesMatch, findDuplicateName,
     foldSearchText, expandSearchTokens, gameSearchParts, gameMatchesQuery,
     scoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
-    fingerprint, navStateFor
+    fingerprint, navStateFor, navReplaceOnEnter, applyNavTransition
   };
   global.TallyItV116 = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -621,7 +621,13 @@
     if (v === 'social') { renderSocial(); refreshSocial(); }
     if (v === 'active') renderActive();
     window.scrollTo(0, 0);
-    if (!navFromPop) syncNavHistory(false);
+    if (!navFromPop) {
+      const next = currentNavState();
+      const cur = global.history && global.history.state;
+      const api = V116();
+      const replace = api && api.navReplaceOnEnter ? api.navReplaceOnEnter(cur, next) : !!(cur && cur.ttNav === 'setup' && next.ttNav === 'game');
+      syncNavHistory(replace);
+    }
   }
   // v25 polish: every view / setup-step change goes through TallyItV25Fx.wrap (synchronous; plain pass-through if the module is absent)
   function v25Fx(fn) { const f = window.TallyItV25Fx; return f && f.wrap ? f.wrap(fn) : fn(); }
@@ -804,9 +810,9 @@
       host.appendChild(el);
     }
     if (!el) return;
-    const msg = v21Step === 'setup' ? v21SetupAlertText() : '';
-    el.textContent = msg;
-    el.hidden = !msg;
+    // Player-count copy lives only in the sticky Start bar so Setup does not stack a second box.
+    el.textContent = '';
+    el.hidden = true;
   }
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;

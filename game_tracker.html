@@ -58586,12 +58586,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return { ttNav: 'play' };
   }
 
+  function navReplaceOnEnter(cur, next) {
+    return !!(cur && next && cur.ttNav === 'setup' && next.ttNav === 'game');
+  }
+
+  function applyNavTransition(stack, next, replace) {
+    const hist = Array.isArray(stack) ? stack.slice() : [];
+    if (!hist.length) return [next];
+    if (replace) hist[hist.length - 1] = next;
+    else hist.push(next);
+    return hist;
+  }
+
   const api = {
     NUMBER_WORDS, PLAYER_LIMITS, GAME_ALIASES,
     playerLimits, setupReadiness, namesMatch, findDuplicateName,
     foldSearchText, expandSearchTokens, gameSearchParts, gameMatchesQuery,
     scoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
-    fingerprint, navStateFor
+    fingerprint, navStateFor, navReplaceOnEnter, applyNavTransition
   };
   global.TallyItV116 = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -59593,7 +59605,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (v === 'social') { renderSocial(); refreshSocial(); }
     if (v === 'active') renderActive();
     window.scrollTo(0, 0);
-    if (!navFromPop) syncNavHistory(false);
+    if (!navFromPop) {
+      const next = currentNavState();
+      const cur = global.history && global.history.state;
+      const api = V116();
+      const replace = api && api.navReplaceOnEnter ? api.navReplaceOnEnter(cur, next) : !!(cur && cur.ttNav === 'setup' && next.ttNav === 'game');
+      syncNavHistory(replace);
+    }
   }
   // v25 polish: every view / setup-step change goes through TallyItV25Fx.wrap (synchronous; plain pass-through if the module is absent)
   function v25Fx(fn) { const f = window.TallyItV25Fx; return f && f.wrap ? f.wrap(fn) : fn(); }
@@ -59776,9 +59794,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       host.appendChild(el);
     }
     if (!el) return;
-    const msg = v21Step === 'setup' ? v21SetupAlertText() : '';
-    el.textContent = msg;
-    el.hidden = !msg;
+    // Player-count copy lives only in the sticky Start bar so Setup does not stack a second box.
+    el.textContent = '';
+    el.hidden = true;
   }
   function v21UpdateSetupMeta() {
     const el = byId('v21-cta-meta'); if (!el) return;
