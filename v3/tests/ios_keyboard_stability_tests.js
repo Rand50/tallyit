@@ -15,9 +15,9 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-t('cache version is v109-admin-stats-editorial-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
+t('cache version is v112-btc-scroll-kb-fix-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v112-btc-scroll-kb-fix-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v112-btc-scroll-kb-fix-2026-12-26'/m);
 });
 
 t('game timer keeps the floating pill hidden and skips unchanged hidden writes', () => {
@@ -53,7 +53,9 @@ t('Between Two Castles typing keeps the score input and updates totals in place'
   assert.match(ui, /function typingDirect\(/);
   assert.match(ui, /function focusedScoreInput\(/);
   assert.match(ui, /function paintRowValues\(/);
-  assert.match(ui, /if \(typingDirect\(\) && host\.querySelector\('\.btc-row'\)\)/);
+  assert.match(ui, /function sameActiveRows\(/);
+  assert.match(ui, /if \(sameActiveRows\(host, s, A\)\)/);
+  assert.match(ui, /paintRowValues\(s, A\)/);
   assert.match(ui, /addEventListener\('input'/);
   assert.match(ui, /paintLiveEntry\(s, A\)/);
   assert.match(ui, /if \(!input \|\| input === focused\) return;/);

@@ -81,10 +81,13 @@ html.tt-vv-kb #login-view {
 
 html.tt-vv-kb #view-social,
 html.tt-vv-kb #view-history,
-html.tt-vv-kb #setup-screen,
-html.tt-vv-kb #view-active.view.active {
+html.tt-vv-kb #setup-screen {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
+
+/* Inner-scroll games (Between Two Castles .btc-body and other
+   --tt-gt-view-max shells) pad only that scroller via data-tt-kb-pad.
+   Do not also pad #view-active, or the page grows a second scroll track. */
 
 html.tt-vv-kb [data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
