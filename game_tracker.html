@@ -30074,6 +30074,201 @@ body.v109-admin-editorial .tt-fbx-select {
 }
 
 </style>
+<style id="v110-light-icon-contrast-css">
+/* TallyIt v110: high-contrast icons on light/editorial Setup chrome.
+   Setup-only. Game Scoring screens keep their approved themes.
+   Safe-area padding and keyboard clearance are left unchanged. */
+
+/* ---- Brand mark on every Setup header: cream tally on ink badge ---- */
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark,
+body.v110-setup .app-header .app-brand-mark {
+  background: #1A1816 !important;
+  border-color: #1A1816 !important;
+  color: #FBF8F3 !important;
+}
+body:has(#view-new.view.active #v21-setup-step:not([hidden])) .app-header .app-brand-mark svg,
+body.v110-setup .app-header .app-brand-mark svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+
+/* Dark-canvas Setup headers keep charcoal buttons, with cream icons instead of muted grey */
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu {
+  color: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-fs-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-activity svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-fullscreen-toggle svg,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg {
+  color: #FBF8F3 !important;
+  stroke: #FBF8F3 !important;
+}
+body.v110-setup:not(.v110-light-setup) .app-header .v20-hmenu-btn svg circle,
+body.v110-setup:not(.v110-light-setup) .app-header #btn-header-menu svg circle {
+  fill: #FBF8F3 !important;
+}
+
+/* ---- Light-canvas Setup headers: cream utility buttons, ink icons ---- */
+body.v110-light-setup .app-header .v20-fs-btn,
+body.v110-light-setup .app-header .v20-hmenu-btn,
+body.v110-light-setup .app-header #btn-activity,
+body.v110-light-setup .app-header #btn-fullscreen-toggle,
+body.v110-light-setup .app-header #btn-header-menu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity {
+  background: #FBF8F3 !important;
+  border: 1px solid rgba(26, 24, 22, 0.22) !important;
+  color: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-fs-btn svg,
+body.v110-light-setup .app-header .v20-hmenu-btn svg,
+body.v110-light-setup .app-header #btn-activity svg,
+body.v110-light-setup .app-header #btn-fullscreen-toggle svg,
+body.v110-light-setup .app-header #btn-header-menu svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header #btn-activity svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-fs-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header #btn-activity svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header .v20-hmenu-btn svg circle,
+body.v110-light-setup .app-header #btn-header-menu svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .app-header .v20-hmenu-btn svg circle,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .app-header .v20-hmenu-btn svg circle {
+  fill: #1A1816 !important;
+}
+
+body.v110-light-setup .app-header #btn-activity .tt-act-dot,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .app-header #btn-activity .tt-act-dot {
+  background: #1A1816;
+  box-shadow: 0 0 0 2px #FBF8F3;
+}
+
+body.v110-light-setup .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-wyrmspan) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-viticulture) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-liarsdice) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-azul) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocities) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-libertalia) .v20-hmenu,
+body:has(#view-new.view.active #setup-screen.setup-theme-yahtzee) .v20-hmenu {
+  background: #F6F2EA;
+  color: #1A1816;
+  border: 1px solid #D9D1C2;
+  box-shadow: 0 8px 24px rgba(40, 30, 15, 0.12);
+}
+
+body.v110-light-setup .v20-hmenu-item,
+body.v110-light-setup .v20-hmenu-name,
+body.v110-light-setup .v20-hmenu-sync,
+body.v110-light-setup .v20-hmenu-email,
+body.v110-light-setup .v20-hmenu-stamp,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-item,
+body:has(#view-new.view.active #setup-screen.setup-theme-betweentwocastles) .v20-hmenu-name {
+  color: #1A1816;
+}
+
+/* ---- Light Setup cards: ink arrows, remove, recent, Change Game ---- */
+#setup-screen[data-tt-setup-tone="light"] .seat-move {
+  color: #1A1816;
+  background: #FBF8F3;
+  border-color: rgba(26, 24, 22, 0.22);
+  font-weight: 800;
+}
+#setup-screen[data-tt-setup-tone="light"] .seat-move:disabled {
+  opacity: 1;
+  color: #5E564B;
+  background: #EBE4D6;
+  border-color: rgba(26, 24, 22, 0.16);
+}
+#setup-screen[data-tt-setup-tone="light"] .chip-remove,
+#app-shell #setup-screen[data-tt-setup-tone="light"] .player-chip .chip-remove {
+  color: #1A1816 !important;
+  opacity: 1 !important;
+}
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn,
+#setup-screen[data-tt-setup-tone="light"] .v21-change-game-btn svg {
+  color: #1A1816;
+  stroke: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-plus {
+  color: #1A1816;
+}
+#setup-screen[data-tt-setup-tone="light"] .tt-recent-forget {
+  color: #1A1816;
+  opacity: 1;
+}
+#setup-screen[data-tt-setup-tone="light"] #btn-add-player {
+  color: #1A1816;
+}
+
+/* Feedback chip on Setup: keep the speech-bubble icon inked against its own surface */
+html.tt-fb-setup .tt-fb-chip {
+  color: var(--fb-ink, #1A1816);
+}
+html.tt-fb-setup .tt-fb-chip svg {
+  color: var(--fb-ink, #1A1816);
+  stroke: currentColor;
+}
+
+</style>
 </head>
 <body>
 <!-- Build: v112-btc-scroll-kb-fix-2026-12-26 -->
@@ -87490,6 +87685,108 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
   else boot();
   global.TallyItV109Admin = { sync: syncChrome, on: adminOn };
+})(window);
+
+</script>
+<script id="v110-light-icon-contrast">
+/* TallyIt v110: stamp Setup chrome classes for light-canvas icon contrast.
+   Never applied on game Scoring screens. */
+(function (global) {
+  'use strict';
+  const doc = global.document;
+  if (!doc) return;
+
+  const $ = (id) => doc.getElementById(id);
+
+  function setupOn() {
+    const view = $('view-new');
+    const step = $('v21-setup-step');
+    return !!(view && view.classList.contains('active') && step && !step.hidden);
+  }
+
+  function parseRgb(str) {
+    const m = String(str || '').match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([0-9.]+))?/);
+    if (!m) return null;
+    const a = m[4] == null ? 1 : Number(m[4]);
+    if (!(a >= 0.2)) return null;
+    return { r: Number(m[1]), g: Number(m[2]), b: Number(m[3]) };
+  }
+
+  function luminance(rgb) {
+    const lin = [rgb.r, rgb.g, rgb.b].map((v) => {
+      const c = v / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function canvasRgb() {
+    const nodes = [doc.body, $('view-new'), doc.querySelector('.app-header'), doc.documentElement];
+    for (let i = 0; i < nodes.length; i++) {
+      const el = nodes[i];
+      if (!el) continue;
+      const rgb = parseRgb(getComputedStyle(el).backgroundColor);
+      if (rgb) return rgb;
+    }
+    return { r: 12, g: 13, b: 16 };
+  }
+
+  function lightCanvas() {
+    return luminance(canvasRgb()) >= 0.45;
+  }
+
+  function setupTone() {
+    const screen = $('setup-screen');
+    if (!screen) return 'light';
+    const raw = (getComputedStyle(screen).getPropertyValue('--st-card') || '').trim();
+    let r = 245, g = 241, b = 228;
+    const rgb = String(raw).match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    const hex = String(raw).match(/#([0-9a-f]{6})/i);
+    if (rgb) { r = Number(rgb[1]); g = Number(rgb[2]); b = Number(rgb[3]); }
+    else if (hex) { r = parseInt(hex[1].slice(0, 2), 16); g = parseInt(hex[1].slice(2, 4), 16); b = parseInt(hex[1].slice(4, 6), 16); }
+    const y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    return y < 0.45 ? 'dark' : 'light';
+  }
+
+  function syncChrome() {
+    const on = setupOn();
+    doc.body.classList.toggle('v110-setup', on);
+    doc.body.classList.toggle('v110-light-setup', on && lightCanvas());
+    const screen = $('setup-screen');
+    if (on && screen) screen.setAttribute('data-tt-setup-tone', setupTone());
+  }
+
+  function hook() {
+    ['showView', 'selectGame', 'v21BackToGames', 'startGame', 'resumeGame'].forEach((name) => {
+      const wrap = global[name];
+      if (typeof wrap === 'function' && !wrap._v110) {
+        const next = function () { const r = wrap.apply(this, arguments); try { syncChrome(); } catch (_) {} return r; };
+        next._v110 = true;
+        global[name] = next;
+      }
+    });
+  }
+
+  function boot() {
+    hook();
+    syncChrome();
+    const viewNew = $('view-new');
+    if (viewNew && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(viewNew, { attributes: true, attributeFilter: ['data-v21-step', 'class'] });
+    }
+    const setupStep = $('v21-setup-step');
+    if (setupStep && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setupStep, { attributes: true, attributeFilter: ['hidden', 'class'] });
+    }
+    const setup = $('setup-screen');
+    if (setup && global.MutationObserver) {
+      new MutationObserver(() => { try { syncChrome(); } catch (_) {} }).observe(setup, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
+  global.TallyItV110Contrast = { sync: syncChrome, setupOn: setupOn, lightCanvas: lightCanvas };
 })(window);
 
 </script>
