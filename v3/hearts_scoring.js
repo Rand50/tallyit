@@ -303,10 +303,11 @@
    */
   function scoreHand(state, entries, opts) {
     initState(state);
-    state.htKeepPlaying = false;
     const rules = resolveRules(state);
     const check = validateHand(state, entries, opts);
     if (!check.ok) return check;
+    // Keep the continue-playing unlock until a hand is actually recorded.
+    state.htKeepPlaying = false;
 
     const prevScores = state.players.map((p) => Number(p.score) || 0);
     const prevMoonShots = state.players.map((p) => Number(p.moonShots) || 0);

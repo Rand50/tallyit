@@ -566,42 +566,68 @@
     return null;
   }
 
-  function rankFeedPlayers(players, opts) {
-    const list = Array.isArray(players) ? players.map((p, i) => Object.assign({ index: i }, p || {})) : [];
-    const low = !!(opts && opts.low);
-    const keys = list.map(teamKeyOf);
-    const teamGame = keys.some(Boolean);
-    let rows;
-    if (teamGame) {
-      const groups = [];
-      const seen = new Map();
-      list.forEach((p, i) => {
-        const key = keys[i] || ('solo:' + i);
-        if (!seen.has(key)) {
-          const row = Object.assign({}, p, {
-            name: (p.meta && p.meta.team_name) || p.name,
-            score: Number(p.score) || 0,
-            members: Array.isArray(p.members) && p.members.length ? p.members.slice() : [{ name: p.name, userId: p.userId || null }]
-          });
-          seen.set(key, groups.length);
-          groups.push(row);
-        } else {
-          const row = groups[seen.get(key)];
-          row.members = (row.members || []).concat([{ name: p.name, userId: p.userId || null }]);
-        }
-      });
-      rows = groups;
-    } else {
-      rows = list.map((p) => Object.assign({}, p, { score: Number(p.score) || 0 }));
-    }
-    rows.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
-    let place = 0, last = null;
-    rows.forEach((p, k) => {
-      if (last === null || p.score !== last) { place = k + 1; last = p.score; }
-      p.place = place;
-      p.isWinner = place === 1;
+  function playerWon(p) {
+    return !!(p && (p.isWinner || p.is_winner));
+  }
+
+  function isTeamFeedGame(players, opts) {
+    const list = Array.isArray(players) ? players : [];
+    const type = String((opts && (opts.type || opts.gameKey || opts.game_type)) || '').toLowerCase();
+    const meta = (opts && opts.meta && typeof opts.meta === 'object') ? opts.meta : {};
+    if (meta.mode === 'teams' || meta.nertz_mode === 'teams') return true;
+    if (type === 'euchre') return true;
+    if (list.some((p) => teamKeyOf(p))) return true;
+    if (list.length < 4) return false;
+    const winners = list.filter(playerWon);
+    if (winners.length < 2) return false;
+    const winScore = Number(winners[0].score) || 0;
+    if (!winners.every((w) => (Number(w.score) || 0) === winScore)) return false;
+    const counts = {};
+    list.forEach((p) => {
+      const s = Number(p && p.score) || 0;
+      counts[s] = (counts[s] || 0) + 1;
     });
-    return rows;
+    return Object.keys(counts).every((k) => counts[k] >= 2);
+  }
+
+  function feedTeamKey(p, teamGame) {
+    const explicit = teamKeyOf(p);
+    if (explicit) return explicit;
+    if (teamGame) return 'score:' + String(Number(p && p.score) || 0);
+    return null;
+  }
+
+  function rankFeedPlayers(players, opts) {
+    const list = Array.isArray(players) ? players.map((p, i) => Object.assign({ index: i }, p || {}, { score: Number(p && p.score) || 0 })) : [];
+    const low = !!(opts && opts.low);
+    const teamGame = isTeamFeedGame(list, opts);
+    if (!teamGame) {
+      const rows = list.slice().sort((a, b) => (low ? a.score - b.score : b.score - a.score) || a.index - b.index);
+      let place = 0, last = null;
+      rows.forEach((p, k) => {
+        if (last === null || p.score !== last) { place = k + 1; last = p.score; }
+        p.place = place;
+        p.isWinner = place === 1;
+      });
+      return list;
+    }
+    const groups = new Map();
+    list.forEach((p) => {
+      const key = feedTeamKey(p, true);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
+    });
+    const teams = [...groups.values()].map((members) => ({ score: members[0].score, members }));
+    teams.sort((a, b) => (low ? a.score - b.score : b.score - a.score));
+    let place = 0, last = null;
+    teams.forEach((team, k) => {
+      if (last === null || team.score !== last) { place = k + 1; last = team.score; }
+      team.members.forEach((p) => {
+        p.place = place;
+        p.isWinner = place === 1;
+      });
+    });
+    return list;
   }
 
   function normalizeSharedGameRecord(raw, currentUserId) {
@@ -1083,6 +1109,7 @@
     mergePersonalHistory,
     computeGroupLeaderboard,
     rankFeedPlayers,
+    isTeamFeedGame,
     normalizeSharedGameRecord
   };
 

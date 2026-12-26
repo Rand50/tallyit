@@ -195,6 +195,60 @@ t('#17 history list fallback ranks teams rather than expanded partners', () => {
   assert.match(src, /rankFeedPlayers/);
 });
 
+const Notes = require('../v30_notes.js');
+t('#17 recordFromSummary keeps team_id / meta when the feed summary has them', () => {
+  const rec = Notes.recordFromSummary({
+    game_id: 'g-team', game_type: 'nertz', ended_at: '2026-12-26T20:00:00Z', winner_name: 'Randw50',
+    meta: { mode: 'teams' },
+    players: [
+      { display_name: 'Randw50', score: 40, is_winner: true, team_id: 't1', meta: { team_id: 't1', team_name: 'Team 1', nertz_mode: 'teams' } },
+      { display_name: 'Ned', score: 40, is_winner: true, team_id: 't1', meta: { team_id: 't1', team_name: 'Team 1', nertz_mode: 'teams' } },
+      { display_name: 'Fay', score: 25, is_winner: false, team_id: 't2', meta: { team_id: 't2', team_name: 'Team 2', nertz_mode: 'teams' } },
+      { display_name: 'Sam', score: 25, is_winner: false, team_id: 't2', meta: { team_id: 't2', team_name: 'Team 2', nertz_mode: 'teams' } }
+    ]
+  });
+  assert.strictEqual(rec.meta.mode, 'teams');
+  assert.strictEqual(rec.players[0].meta.team_id, 't1');
+  assert.strictEqual(rec.players[2].team_id || rec.players[2].meta.team_id, 't2');
+  const ranked = Social.rankFeedPlayers(rec.players, { type: rec.type, meta: rec.meta });
+  assert.deepStrictEqual(ranked.map((p) => p.place).sort(), [1, 1, 2, 2]);
+});
+
+t('#17 live-style 2v2 summary without team_id still ranks the 2nd team as 2', () => {
+  const rec = Notes.recordFromSummary({
+    game_id: 'g-live', game_type: 'nertz', ended_at: '2026-12-26T20:00:00Z', winner_name: 'Randw50',
+    players: [
+      { display_name: 'Randw50', score: 40, is_winner: true, place: 1 },
+      { display_name: 'Ned', score: 40, is_winner: true, place: 1 },
+      { display_name: 'Fay', score: 25, is_winner: false, place: 3 },
+      { display_name: 'Sam', score: 25, is_winner: false, place: 3 }
+    ]
+  });
+  const ranked = Social.rankFeedPlayers(rec.players, { type: rec.type, meta: rec.meta });
+  const fay = ranked.find((p) => p.name === 'Fay');
+  const sam = ranked.find((p) => p.name === 'Sam');
+  assert.strictEqual(fay.place, 2);
+  assert.strictEqual(sam.place, 2);
+  assert.ok(ranked.every((p) => p.place !== 3));
+});
+
+t('#17 tied teams share rank 2 and the next distinct team is 3 or 4', () => {
+  const ranked = Social.rankFeedPlayers([
+    { name: 'A1', score: 40, isWinner: true },
+    { name: 'A2', score: 40, isWinner: true },
+    { name: 'B1', score: 25, isWinner: false },
+    { name: 'B2', score: 25, isWinner: false },
+    { name: 'C1', score: 25, isWinner: false },
+    { name: 'C2', score: 25, isWinner: false },
+    { name: 'D1', score: 10, isWinner: false },
+    { name: 'D2', score: 10, isWinner: false }
+  ], { type: 'nertz', meta: { mode: 'teams' } });
+  assert.ok(ranked.filter((p) => p.score === 40).every((p) => p.place === 1));
+  assert.ok(ranked.filter((p) => p.score === 25).every((p) => p.place === 2));
+  const last = ranked.filter((p) => p.score === 10).map((p) => p.place);
+  assert.ok(last.every((n) => n === 3 || n === 4));
+});
+
 // ---- engine harness ----
 function makeClassList() {
   const set = new Set();
@@ -398,6 +452,26 @@ t('#9 Keep playing still enforces 26-point / Shoot the Moon validation', () => {
   assert.strictEqual(game().hands.length, 4);
 });
 
+t('#9 invalid hand after Keep playing leaves Record Hand enabled for a later valid hand', () => {
+  begin('hearts', ['Ann', 'Bo', 'Cy', 'Di']);
+  for (let h = 0; h < 4; h++) {
+    heartsHandFor(0, 4);
+    global.HeartsUI.recordHand();
+  }
+  global.TallyLogSheet.keepPlaying();
+  assert.strictEqual(game().htKeepPlaying, true);
+  global.HeartsUI.stepHearts(0, 1);
+  const bad = global.HeartsUI.recordHand();
+  assert.ok(bad && !bad.ok);
+  assert.strictEqual(game().htKeepPlaying, true);
+  assert.strictEqual(game().isGameOver, false);
+  assert.strictEqual(document.getElementById('ht-btn-record').disabled, false);
+  heartsHandFor(1, 4);
+  const next = global.HeartsUI.recordHand();
+  assert.ok(next && next.ok, next && next.error);
+  assert.strictEqual(game().hands.length, 5);
+});
+
 // ---- #10 Qwirkle custom score ----
 t('#10 Add Turn includes a typed Custom score without tapping Add first', () => {
   begin('qwirkle', ['Ann', 'Bo']);
@@ -506,6 +580,26 @@ t('#16 typing 5 after an empty field records 5, and explicit 0 still works', () 
   document.getElementById('simple-pts').value = '0';
   global.commitSimplePoints();
   assert.strictEqual(game().players[1].score, 0);
+});
+
+t('#17 Friends feed card renders 2nd-place teammates as place 2', () => {
+  loadScript('v26_record_tools.js');
+  loadScript('social_scoring.js');
+  loadScript('v27_history_list.js');
+  const rec = Notes.recordFromSummary({
+    game_id: 'g-card', game_type: 'nertz', ended_at: '2026-12-26T20:00:00Z', winner_name: 'Randw50',
+    players: [
+      { display_name: 'Randw50', score: 40, is_winner: true },
+      { display_name: 'Ned', score: 40, is_winner: true },
+      { display_name: 'Fay', score: 25, is_winner: false },
+      { display_name: 'Sam', score: 25, is_winner: false }
+    ]
+  });
+  const html = global.TallyItV27HistoryList._cardHtml(rec, Date.now());
+  assert.match(html, /Fay/);
+  assert.match(html, /Sam/);
+  assert.doesNotMatch(html, /Place 3/);
+  assert.match(html, /Place 2/);
 });
 
 async function run() {
