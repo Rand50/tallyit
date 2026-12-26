@@ -206,7 +206,10 @@
     setAdminLoading(false);
     if (!res || !res.ok || !res.stats) {
       if (res && res.forbidden) { adminOk = false; show($('btn-open-admin'), false); closeAdminScreen(); return; }
-      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error'); if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
+      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error');
+      const tg = $('admin-top-games'); if (tg) tg.innerHTML = '<div class="v20-empty-note">Could not load game breakdown.</div>';
+      const tv = $('admin-top-variations'); if (tv) tv.innerHTML = '<div class="v20-empty-note">Could not load variations breakdown.</div>';
+      if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
     }
     adminStats = res.stats;
     banner(res.isFallback ? 'Showing this device\'s local data. Run supabase_v20_features_migration.sql in Supabase to see all-time stats for every player.' : '', res.isFallback ? 'info' : null);

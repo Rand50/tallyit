@@ -410,6 +410,11 @@ async function runViewport(engine, vp) {
     check(tag + ' KPI grid is ' + expectCols + ' columns', p.cols === expectCols, { cols: p.cols, expectCols });
     check(tag + ' KPI cards are elevated cream with hairline', isCard(p.cardBg), { cardBg: p.cardBg, cardBorder: p.cardBorder });
     check(tag + ' populated KPIs and lists render', /1,?284/.test(p.games) && p.topGame === 'Catan' && p.reqs.includes('Sky Team'), p);
+    const links = await P.evaluate(() => [...document.querySelectorAll('#admin-requests-list .v20-req-link')].map((a) => {
+      const cs = getComputedStyle(a);
+      return { href: a.getAttribute('href'), color: cs.color, deco: cs.textDecorationLine || cs.textDecoration, decoColor: cs.textDecorationColor };
+    }));
+    check(tag + ' Game Requests external links use editorial ink', links.length >= 1 && links.every((l) => l.color !== 'rgb(0, 0, 238)' && near(parseRgb(l.color), [26, 24, 22], 12)), links);
     check(tag + ' chart and breakdown bars use warm tracks', p.chartH >= 100 && near(parseRgb(p.barBg), [26, 24, 22], 12) && parseRgb(p.trackBg) && near(parseRgb(p.trackBg), [235, 228, 214], 12), { chartH: p.chartH, barBg: p.barBg, trackBg: p.trackBg, fillBg: p.fillBg });
     check(tag + ' no sideways scroll', p.scrollWidth <= p.innerWidth + 1 && p.scrollX === 0, { scrollWidth: p.scrollWidth, innerWidth: p.innerWidth, scrollX: p.scrollX });
     check(tag + ' zero broken images', p.broken.length === 0, p.broken);
@@ -422,11 +427,26 @@ async function runViewport(engine, vp) {
       check(tag + ' contrast ' + pair.sel + ' >= 4.5', ratio >= 4.5, { ratio: Number(ratio.toFixed(2)), color: pair.color, bg: pair.bg });
     }
 
-    await P.evaluate(() => {
-      const box = document.querySelector('#admin-kpi-grid .v20-kpi-card');
-      if (box) box.click();
-    });
-    await L.sleep(500);
+    async function openDrill(kpiId) {
+      await P.evaluate((id) => {
+        const el = document.getElementById(id);
+        const box = el && (el.closest('.v20-kpi-card, .v25-admin-box') || el);
+        if (box) box.click();
+      }, kpiId);
+      await L.sleep(500);
+    }
+    async function visibleSelects(scope) {
+      return P.evaluate((scope) => {
+        const root = scope ? document.querySelector(scope) : document;
+        if (!root) return [];
+        return [...root.querySelectorAll('select')].filter((el) => el.getClientRects().length).map((el) => {
+          const cs = getComputedStyle(el);
+          return { id: el.id || el.className, repeat: cs.backgroundRepeat, size: cs.backgroundSize, padRight: cs.paddingRight };
+        });
+      }, scope);
+    }
+
+    await openDrill('kpi-games-total');
     const drill = await P.evaluate(() => {
       const ov = document.getElementById('v25-admin-drill');
       const panel = ov && ov.querySelector('.v25-admin-panel');
@@ -445,9 +465,23 @@ async function runViewport(engine, vp) {
       await P.fill('#v25-admin-search', 'Rand');
       const kbOk = await P.evaluate(() => !!(window.TallyItKbClearance));
       check(tag + ' drill-down search is present and keyboard clearance is available', kbOk && drill.inputColor, drill);
+      const gamesSelects = await visibleSelects('#v25-admin-drill');
+      check(tag + ' All-Time Games selects keep a single chevron', gamesSelects.length >= 1 && gamesSelects.every((s) => s.repeat === 'no-repeat'), gamesSelects);
       await P.evaluate(() => { const c = document.getElementById('v25-admin-close'); if (c) c.click(); });
       await L.sleep(250);
     }
+
+    await openDrill('kpi-users-total');
+    const usersSelects = await visibleSelects('#v25-admin-drill');
+    check(tag + ' Registered Users selects keep a single chevron', usersSelects.length >= 1 && usersSelects.every((s) => s.repeat === 'no-repeat'), usersSelects);
+    await P.evaluate(() => { const c = document.getElementById('v25-admin-close'); if (c) c.click(); });
+    await L.sleep(250);
+
+    await openDrill('kpi-requests-total');
+    const reqSelects = await visibleSelects('#v25-admin-drill');
+    check(tag + ' Game Requests selects keep a single chevron', reqSelects.length >= 1 && reqSelects.every((s) => s.repeat === 'no-repeat'), reqSelects);
+    await P.evaluate(() => { const c = document.getElementById('v25-admin-close'); if (c) c.click(); });
+    await L.sleep(250);
 
     await P.waitForFunction(() => {
       const tile = document.getElementById('tt-fbx-tile');
@@ -471,6 +505,8 @@ async function runViewport(engine, vp) {
         };
       });
       check(tag + ' feedback inbox is cream editorial', inbox.open && isCream(inbox.panelBg) && inbox.rows >= 1, inbox);
+      const fbSelects = await visibleSelects('#tt-fbx-inbox');
+      check(tag + ' Feedback Inbox selects keep a single chevron', fbSelects.length >= 1 && fbSelects.every((s) => s.repeat === 'no-repeat') && fbSelects.some((s) => s.id === 'tt-fbx-game'), fbSelects);
       await P.evaluate(() => { const b = document.querySelector('#tt-fbx-inbox [data-x="close"]'); if (b) b.click(); });
       await L.sleep(200);
     } else {
@@ -496,6 +532,24 @@ async function runViewport(engine, vp) {
     const empty = await probe(P);
     check(tag + ' empty Admin Stats keeps cream canvas and empty copy', empty.editorial && isCream(empty.screenBg) && /No logged games yet/.test(empty.emptyGames) && /No game requests yet/.test(empty.emptyReqs), empty);
     check(tag + ' empty state has no sideways scroll', empty.scrollWidth <= empty.innerWidth + 1, empty);
+
+    await P.evaluate(() => {
+      sessionStorage.setItem('__admin_stats_delay', '0');
+      sessionStorage.setItem('__admin_stats_mode', 'error');
+    });
+    await P.evaluate(() => window.closeAdminScreen && closeAdminScreen());
+    await L.sleep(200);
+    await P.evaluate(() => window.openAdminScreen && openAdminScreen());
+    await P.waitForFunction(() => {
+      const b = document.getElementById('admin-status-banner');
+      return b && !b.hidden && /Could not load Admin Stats/.test(b.textContent || '');
+    }, null, { timeout: 8000 }).catch(() => {});
+    const errState = await P.evaluate(() => ({
+      banner: (document.getElementById('admin-status-banner') || {}).textContent || '',
+      games: (document.getElementById('admin-top-games') || {}).textContent || '',
+      vars: (document.getElementById('admin-top-variations') || {}).textContent || ''
+    }));
+    check(tag + ' error state replaces breakdown Loading copy', /Could not load Admin Stats/.test(errState.banner) && !/Loading/i.test(errState.games) && !/Loading/i.test(errState.vars) && /Could not load game breakdown/.test(errState.games) && /Could not load variations breakdown/.test(errState.vars), errState);
 
     const realErrs = errs.filter((e) => !/favicon|Download the React DevTools|net::ERR_|Failed to load resource|supabase|fonts.googleapis|fonts.gstatic/i.test(e));
     check(tag + ' no page errors', realErrs.length === 0, realErrs.slice(0, 8));

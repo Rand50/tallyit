@@ -29684,6 +29684,9 @@ body.v109-admin-editorial #admin-requests-list .v20-req-item-meta {
 
 body.v109-admin-editorial #admin-requests-list .v20-req-link {
   color: #1A1816;
+  text-decoration: underline;
+  text-decoration-color: #574F45;
+  text-underline-offset: 2px;
 }
 
 body.v109-admin-editorial #admin-requests-list .v20-status-select {
@@ -29691,7 +29694,7 @@ body.v109-admin-editorial #admin-requests-list .v20-status-select {
   max-width: 140px;
   min-height: 40px;
   border: 1px solid #D9D1C2;
-  background: #FBF8F3;
+  background-color: #FBF8F3;
   color: #1A1816;
 }
 
@@ -29796,9 +29799,14 @@ body.v109-admin-editorial .v25-admin-section-label {
 body.v109-admin-editorial .v25-admin-icon-btn,
 body.v109-admin-editorial .v25-admin-btn,
 body.v109-admin-editorial .v25-admin-tab,
-body.v109-admin-editorial .v25-admin-select,
 body.v109-admin-editorial .v25-admin-input {
   background: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .v25-admin-select {
+  background-color: #FBF8F3;
   color: #1A1816;
   border-color: #E5DEC9;
 }
@@ -29898,7 +29906,12 @@ body.v109-admin-editorial .v25-admin-sortbtn[aria-sort="descending"] {
 }
 
 body.v109-admin-editorial .v25-admin-select {
+  background-color: #FBF8F3;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F45' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+  padding-right: 30px;
 }
 
 /* ---------- Feedback inbox ---------- */
@@ -29956,7 +29969,6 @@ body.v109-admin-editorial .tt-fbx-noterow .sv {
 }
 
 body.v109-admin-editorial .tt-fbx-ib,
-body.v109-admin-editorial .tt-fbx-select,
 body.v109-admin-editorial .tt-fbx-tab,
 body.v109-admin-editorial .tt-fbx-row,
 body.v109-admin-editorial .tt-fbx-more,
@@ -29965,6 +29977,12 @@ body.v109-admin-editorial .tt-fbx-note,
 body.v109-admin-editorial .tt-fbx-card,
 body.v109-admin-editorial .tt-fbx-empty {
   background: #FBF8F3;
+  color: #1A1816;
+  border-color: #E5DEC9;
+}
+
+body.v109-admin-editorial .tt-fbx-select {
+  background-color: #FBF8F3;
   color: #1A1816;
   border-color: #E5DEC9;
 }
@@ -29998,7 +30016,12 @@ body.v109-admin-editorial .tt-fbx-err {
 }
 
 body.v109-admin-editorial .tt-fbx-select {
+  background-color: #FBF8F3;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23574F45' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+  padding-right: 30px;
 }
 
 @media (min-width: 700px) {
@@ -65835,7 +65858,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setAdminLoading(false);
     if (!res || !res.ok || !res.stats) {
       if (res && res.forbidden) { adminOk = false; show($('btn-open-admin'), false); closeAdminScreen(); return; }
-      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error'); if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
+      banner((res && res.error) || 'Could not load Admin Stats. Tap refresh to try again.', 'error');
+      const tg = $('admin-top-games'); if (tg) tg.innerHTML = '<div class="v20-empty-note">Could not load game breakdown.</div>';
+      const tv = $('admin-top-variations'); if (tv) tv.innerHTML = '<div class="v20-empty-note">Could not load variations breakdown.</div>';
+      if (upd) upd.textContent = 'Private TallyIt telemetry'; return;
     }
     adminStats = res.stats;
     banner(res.isFallback ? 'Showing this device\'s local data. Run supabase_v20_features_migration.sql in Supabase to see all-time stats for every player.' : '', res.isFallback ? 'info' : null);
