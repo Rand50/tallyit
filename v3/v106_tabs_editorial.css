@@ -435,21 +435,88 @@ body.v106-editorial-tab .ps-seg-btn.is-on {
 body.v106-editorial-tab .ps-streak,
 body.v106-editorial-tab .ps-strip,
 body.v106-editorial-tab .ps-panel .card,
-body.v106-editorial-tab .ps-stats-grid > * {
+body.v106-editorial-tab .ps-card,
+body.v106-editorial-tab .ps-rival,
+body.v106-editorial-tab .ps-sheet-card {
   background: #FBF8F3 !important;
   border: 1px solid #E5DEC9 !important;
-  color: #1A1816;
-  box-shadow: none;
+  color: #1A1816 !important;
+  box-shadow: none !important;
 }
 
+body.v106-editorial-tab .ps-h,
+body.v106-editorial-tab .ps-best-name,
+body.v106-editorial-tab .ps-best-rate-v,
+body.v106-editorial-tab .ps-best-v,
+body.v106-editorial-tab .ps-hl-name,
+body.v106-editorial-tab .ps-hl-rec,
+body.v106-editorial-tab .ps-see-rivals,
+body.v106-editorial-tab .ps-rival-name,
+body.v106-editorial-tab .ps-rival-rec,
+body.v106-editorial-tab .ps-empty-t,
+body.v106-editorial-tab .ps-h2h-games li,
+body.v106-editorial-tab .ps-shared-btn,
+body.v106-editorial-tab #ps-h2h-title,
+body.v106-editorial-tab .ps-h2h-hero-rec,
 body.v106-editorial-tab .ps-streak-v,
 body.v106-editorial-tab .ps-strip-v {
-  color: #1A1816;
+  color: #1A1816 !important;
 }
 
+body.v106-editorial-tab .ps-muted,
+body.v106-editorial-tab .ps-best-sub,
+body.v106-editorial-tab .ps-best-rate-k,
+body.v106-editorial-tab .ps-best-k,
+body.v106-editorial-tab .ps-hl-sub,
+body.v106-editorial-tab .ps-chev,
+body.v106-editorial-tab .ps-rival-sub,
+body.v106-editorial-tab .ps-rival-pct,
+body.v106-editorial-tab .ps-rival-h,
+body.v106-editorial-tab .ps-empty-s,
+body.v106-editorial-tab .ps-shared-d,
+body.v106-editorial-tab .ps-h2h-hero-sub,
+body.v106-editorial-tab .ps-recent-d,
 body.v106-editorial-tab .ps-streak-l,
 body.v106-editorial-tab .ps-strip-l {
-  color: #574F45;
+  color: #574F45 !important;
+}
+
+body.v106-editorial-tab .ps-best,
+body.v106-editorial-tab .ps-hl,
+body.v106-editorial-tab .ps-h2h-games li,
+body.v106-editorial-tab .ps-shared-btn,
+body.v106-editorial-tab .ps-recent li {
+  border-top-color: #E5DEC9 !important;
+}
+
+body.v106-editorial-tab .ps-best-art,
+body.v106-editorial-tab .ps-av {
+  background: #EBE4D6 !important;
+  color: #1A1816 !important;
+}
+
+body.v106-editorial-tab .ps-bar {
+  background: #E5DEC9 !important;
+}
+
+body.v106-editorial-tab .ps-bar-fill {
+  background: #1A1816 !important;
+}
+
+body.v106-editorial-tab .ps-h2h-pill,
+body.v106-editorial-tab .ps-view-stats {
+  background: #FBF8F3 !important;
+  color: #1A1816 !important;
+  border: 1px solid #E5DEC9 !important;
+}
+
+body.v106-editorial-tab .ps-empty-go {
+  background: #1A1816 !important;
+  color: #F6F2EA !important;
+}
+
+body.v106-editorial-tab .ps-sheet-x {
+  color: #1A1816 !important;
 }
 
 /* History detail + inline delete */
@@ -471,10 +538,87 @@ body.v106-editorial-tab .v26-hist-sheet {
   color: #1A1816 !important;
 }
 
+body.v106-editorial-tab .v26-hist-sheet,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-sheet {
+  --v26-bg: #F6F2EA !important;
+  --v26-bg2: #F6F2EA !important;
+  --v26-surface: #FBF8F3 !important;
+  --v26-surface2: #F6F2EA !important;
+  --v26-text: #1A1816 !important;
+  --v26-muted: #574F45 !important;
+  --v26-border: #E5DEC9 !important;
+  --v26-accent: #1A1816 !important;
+  --v26-accent-ink: #F6F2EA !important;
+  --v26-bar: #F6F2EA !important;
+  --v26-input: #FBF8F3 !important;
+  background: #F6F2EA !important;
+  background-image: none !important;
+  color: #1A1816 !important;
+}
+
 body.v106-editorial-tab .v26-hist-bar,
-body.v106-editorial-tab .v26-hist-panel {
-  background: #F6F2EA;
-  color: #1A1816;
+body.v106-editorial-tab .v26-hist-panel,
+body.v106-editorial-tab .v26-hist-foot,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-bar,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-foot {
+  background: #F6F2EA !important;
+  color: #1A1816 !important;
+  border-color: #E5DEC9 !important;
+}
+
+body.v106-editorial-tab .v26-hist-iconbtn,
+body.v106-editorial-tab .v26-hist-bar .v26-hist-iconbtn,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-bar .v26-hist-iconbtn {
+  background: #FBF8F3 !important;
+  color: #1A1816 !important;
+  border: 1px solid #E5DEC9 !important;
+}
+
+body.v106-editorial-tab .v26-hist-iconbtn svg,
+body.v106-editorial-tab .v26-hist-bar .v26-hist-iconbtn svg {
+  color: #1A1816 !important;
+  stroke: #1A1816 !important;
+}
+
+body.v106-editorial-tab .v26-hist-title,
+body.v106-editorial-tab .v26-hist-game,
+body.v106-editorial-tab .v26-hist-sec-h,
+body.v106-editorial-tab .v26-hist-sec-h h3,
+body.v106-editorial-tab .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h,
+body.v106-editorial-tab .v26-hist-st-name,
+body.v106-editorial-tab .v26-hist-score,
+body.v106-editorial-tab .v26-hist-winner-v,
+body.v106-editorial-tab .v26-hist-table,
+body.v106-editorial-tab .v26-hist-pts {
+  color: #1A1816 !important;
+}
+
+body.v106-editorial-tab .v26-hist-sub,
+body.v106-editorial-tab .v26-hist-hint,
+body.v106-editorial-tab .v26-hist-sec-h .v26-hist-hint,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-col > .v26-hist-sec > .v26-hist-sec-h .v26-hist-hint,
+body.v106-editorial-tab .v26-hist-legend,
+body.v106-editorial-tab .v26-hist-ro,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-col > .v26-hist-legend,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-ro,
+body.v106-editorial-tab .v26-hist-winner-k,
+body.v106-editorial-tab .v26-hist-quiet {
+  color: #574F45 !important;
+}
+
+body.v106-editorial-tab .v26-hist-head,
+body.v106-editorial-tab .v26-hist-winner,
+body.v106-editorial-tab .v26-hist-note {
+  background: #FBF8F3 !important;
+  border-color: #E5DEC9 !important;
+  color: #1A1816 !important;
+}
+
+body.v106-editorial-tab .v26-hist-btn-ghost,
+body.v106-editorial-tab[class*="theme-"] .v26-hist-foot .v26-hist-btn-ghost {
+  color: #1A1816 !important;
+  border-color: #E5DEC9 !important;
 }
 
 body.v106-editorial-tab .v26-hist-del,

@@ -63,17 +63,23 @@ function isDarkSlate(s) {
 
 function historyPayload() {
   const now = Date.now();
-  return [{
-    id: 'hist-catan-1',
-    type: 'catan',
-    gameName: 'Catan',
+  const mk = (id, type, name, agoH) => ({
+    id,
+    type,
+    gameName: name,
     version: 'Standard',
-    startTime: new Date(now - 7200000).toISOString(),
-    endTime: new Date(now - 3600000).toISOString(),
+    startTime: new Date(now - (agoH + 1) * 3600000).toISOString(),
+    endTime: new Date(now - agoH * 3600000).toISOString(),
     winner: 'Rand',
-    players: [{ name: 'Rand', score: 10 }, { name: 'Audrey', score: 7 }],
+    players: [{ name: 'Rand', score: 10, userId: UID }, { name: 'Audrey', score: 7 }],
     rounds: []
-  }];
+  });
+  return [
+    mk('hist-catan-1', 'catan', 'Catan', 1),
+    mk('hist-flip7-1', 'flip7', 'Flip 7', 2),
+    mk('hist-aeon-1', 'aeonsend', "Aeon's End", 3),
+    mk('hist-yahtzee-1', 'yahtzee', 'Yahtzee', 4)
+  ];
 }
 
 async function seed(P, opts) {
@@ -349,17 +355,54 @@ async function runViewport(engine, vp, shotPrefix) {
       await statsBtn.click();
       await L.sleep(300);
       const stats = await P.evaluate(() => {
-        const panel = document.querySelector('.ps-panel, #ps-stats-panel, .ps-streak');
-        const streak = document.querySelector('.ps-streak');
+        const pick = (sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return null;
+          const cs = getComputedStyle(el);
+          return { sel, bg: cs.backgroundColor, color: cs.color, text: (el.textContent || '').trim().slice(0, 40) };
+        };
+        const heads = [...document.querySelectorAll('#ps-stats-panel .ps-h, #ps-stats-panel h2, #ps-stats-panel h3')].map((el) => {
+          const cs = getComputedStyle(el);
+          return { text: (el.textContent || '').trim(), color: cs.color, bg: getComputedStyle(document.body).backgroundColor };
+        });
         return {
-          bg: streak ? getComputedStyle(streak).backgroundColor : (panel ? getComputedStyle(panel).backgroundColor : ''),
-          color: streak ? getComputedStyle(streak).color : ''
+          streak: pick('.ps-streak'),
+          cards: [...document.querySelectorAll('#ps-stats-panel .ps-card')].map((el) => getComputedStyle(el).backgroundColor),
+          heads
         };
       });
-      check(tag + ' History stats use cream editorial surfaces', !isDarkSlate(stats.bg), stats);
-      await P.click('#ps-hist-seg [data-ps-mode="matches"], #ps-hist-seg [data-ps-mode="list"]').catch(() => {});
-      await L.sleep(200);
+      check(tag + ' History stats use cream editorial surfaces', stats.streak && !isDarkSlate(stats.streak.bg), stats);
+      check(tag + ' History Stats Personal Bests and Head-to-Head panels are cream, not dark slate', stats.cards.length >= 1 && stats.cards.every((bg) => isCard(bg) && !isDarkSlate(bg)), stats.cards);
+      const bestHead = stats.heads.find((h) => /Personal Bests/i.test(h.text));
+      const h2hHead = stats.heads.find((h) => /Head-to-Head/i.test(h.text));
+      check(tag + ' History Stats Personal Bests heading contrast ≥ 4.5:1', !!(bestHead && contrast(bestHead.color, bestHead.bg) >= 4.5), bestHead);
+      check(tag + ' History Stats Head-to-Head heading contrast ≥ 4.5:1', !!(h2hHead && contrast(h2hHead.color, h2hHead.bg) >= 4.5), h2hHead);
     }
+
+    const rivalsBtn = await P.$('#ps-hist-seg [data-ps-mode="rivals"]');
+    if (rivalsBtn) {
+      await rivalsBtn.click();
+      await L.sleep(300);
+      const rivals = await P.evaluate(() => {
+        return [...document.querySelectorAll('.ps-rival')].map((el) => {
+          const name = el.querySelector('.ps-rival-name');
+          const cs = getComputedStyle(el);
+          return {
+            bg: cs.backgroundColor,
+            nameColor: name ? getComputedStyle(name).color : cs.color,
+            text: name ? name.textContent.trim() : ''
+          };
+        });
+      });
+      check(tag + ' History Rivals cards render', rivals.length >= 1, rivals);
+      check(tag + ' History Rivals .ps-rival cards are cream, not dark slate', rivals.length >= 1 && rivals.every((r) => isCard(r.bg) && !isDarkSlate(r.bg)), rivals);
+      rivals.forEach((r) => {
+        check(tag + ' History Rivals card contrast ≥ 4.5:1', contrast(r.nameColor, r.bg) >= 4.5, r);
+      });
+    }
+
+    await P.click('#ps-hist-seg [data-ps-mode="matches"]').catch(() => {});
+    await L.sleep(250);
 
     const firstCard = await P.$('#history-list .v27-hl-card');
     if (firstCard) {
@@ -435,6 +478,58 @@ async function runViewport(engine, vp, shotPrefix) {
         await L.sleep(200);
       }
 
+      await P.evaluate(() => {
+        const c = document.querySelector('#v26-hist-sheet [data-act="close"]');
+        if (c) c.click();
+      });
+      await L.sleep(200);
+    }
+
+    const detailThemes = [
+      { game: 'flip7', theme: 'theme-flip7' },
+      { game: 'catan', theme: 'theme-catan' },
+      { game: 'aeonsend', theme: 'theme-aeonsend' },
+      { game: 'yahtzee', theme: 'theme-yahtzee' }
+    ];
+    for (const item of detailThemes) {
+      await P.evaluate(() => window.showView('history'));
+      await L.sleep(250);
+      await P.evaluate((game) => {
+        const card = document.querySelector('#history-list .v27-hl-card[data-game="' + game + '"]');
+        if (card) card.click();
+      }, item.game);
+      await L.sleep(450);
+      const themed = await P.evaluate(() => {
+        const sheet = document.getElementById('v26-hist-sheet');
+        const back = document.querySelector('#v26-hist-sheet .v26-hist-bar .v26-hist-iconbtn');
+        const heads = [...document.querySelectorAll('#v26-hist-sheet .v26-hist-sec-h h3')].map((el) => {
+          const cs = getComputedStyle(el);
+          let bg = cs.backgroundColor;
+          if (!bg || bg === 'rgba(0, 0, 0, 0)') bg = getComputedStyle(sheet).backgroundColor;
+          return { text: (el.textContent || '').trim(), color: cs.color, bg };
+        });
+        const backCs = back ? getComputedStyle(back) : null;
+        const sheetBg = sheet ? getComputedStyle(sheet).backgroundColor : '';
+        return {
+          open: !!(sheet && !sheet.hidden),
+          theme: [...document.body.classList].find((c) => c.startsWith('theme-')) || '',
+          editorial: document.body.classList.contains('v106-editorial-tab'),
+          sheetBg,
+          backColor: backCs ? backCs.color : '',
+          backBg: backCs ? (backCs.backgroundColor === 'rgba(0, 0, 0, 0)' ? sheetBg : backCs.backgroundColor) : '',
+          heads
+        };
+      });
+      check(tag + ' History Match Detail opens for ' + item.game, themed.open && themed.editorial, themed);
+      check(tag + ' History Match Detail ' + item.game + ' keeps cream canvas under ' + item.theme, isCream(themed.sheetBg) || isCard(themed.sheetBg), themed);
+      check(tag + ' History Match Detail ' + item.game + ' back chevron contrast ≥ 4.5:1', contrast(themed.backColor, themed.backBg || themed.sheetBg) >= 4.5, themed);
+      const standings = themed.heads.find((h) => /Final standings|Result|Standings|Final scores/i.test(h.text));
+      const players = themed.heads.find((h) => /Players|Player names|Final standings/i.test(h.text));
+      check(tag + ' History Match Detail ' + item.game + ' section heading contrast ≥ 4.5:1', !!(standings && contrast(standings.color, standings.bg) >= 4.5), standings || themed.heads);
+      if (players) check(tag + ' History Match Detail ' + item.game + ' Players/standings heading contrast ≥ 4.5:1', contrast(players.color, players.bg) >= 4.5, players);
+      themed.heads.forEach((h) => {
+        check(tag + ' History Match Detail ' + item.game + ' heading "' + h.text + '" contrast ≥ 4.5:1', contrast(h.color, h.bg) >= 4.5, h);
+      });
       await P.evaluate(() => {
         const c = document.querySelector('#v26-hist-sheet [data-act="close"]');
         if (c) c.click();
