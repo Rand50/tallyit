@@ -89,3 +89,35 @@ html.tt-vv-kb #view-active.view.active {
 html.tt-vv-kb [data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
+
+/* Scoring screens: hide floating Extras / bell / overflow pills while typing
+   so they cannot cover a focused score field. Closed-keyboard layout is unchanged. */
+html.tt-vv-kb body.tt-extras-scoring .app-header .tt-extras-wrap,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-extras,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-activity,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-header-menu,
+html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-btn,
+html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header .tt-extras-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-extras,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-activity,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-header-menu,
+html body.tt-kb-open.tt-extras-scoring .app-header .v20-hmenu-btn,
+html body.tt-kb-open.tt-extras-scoring .app-header .v20-hmenu-wrap {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] > .v27-hl-sheet-in {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}

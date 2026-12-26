@@ -182,16 +182,80 @@
     return null;
   }
 
+  function isScrollable(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var cs = global.getComputedStyle(el);
+    if (!/(auto|scroll)/.test(cs.overflowY) && !/(auto|scroll)/.test(cs.overflow)) return false;
+    return el.scrollHeight > el.clientHeight + 4 || (el.scrollTop || 0) > 0;
+  }
+
   function scrollParent(field) {
     var n = field && field.parentElement;
     while (n && n !== global.document.body) {
-      var cs = global.getComputedStyle(n);
-      if ((/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflow)) && n.scrollHeight > n.clientHeight + 4) return n;
+      if (isScrollable(n)) return n;
       n = n.parentElement;
     }
+    var html = global.document.documentElement;
+    if (html && (html.scrollHeight > html.clientHeight + 4 || (html.scrollTop || 0) > 0 || (global.scrollY || 0) > 0)) return html;
     var active = global.document.getElementById('view-active');
-    if (active && field && active.contains(field)) return active;
-    return global.document.scrollingElement || global.document.documentElement;
+    if (active && field && active.contains(field) && isScrollable(active)) return active;
+    return global.document.scrollingElement || html;
+  }
+
+  function safeAreaTop() {
+    var root = global.document && global.document.documentElement;
+    var sat = 0;
+    if (root) {
+      sat = parseFloat(global.getComputedStyle(root).getPropertyValue('--tt-sat')) || 0;
+    }
+    return Math.max(0, sat);
+  }
+
+  function topFloor() {
+    return viewport().offsetTop + safeAreaTop() + 12;
+  }
+
+  function sheetScroller(overlay, field) {
+    if (overlay && overlay.querySelector) {
+      var named = overlay.querySelector('.v27-hl-sheet-body, .v26-hist-body');
+      if (named && field && named.contains(field)) return named;
+    }
+    return scrollParent(field);
+  }
+
+  function sheetFooter(overlay) {
+    if (!overlay || !overlay.querySelector) return null;
+    var known = overlay.querySelector('.v27-hl-sheet-foot, .v26-hist-actions');
+    if (known) return known;
+    var nodes = overlay.querySelectorAll('*');
+    var box = overlay.getBoundingClientRect();
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var pos = global.getComputedStyle(el).position;
+      if (pos !== 'sticky' && pos !== 'fixed') continue;
+      var r = el.getBoundingClientRect();
+      if (r.height >= 28 && r.bottom >= box.bottom - 96 && r.top > box.top + 40) return el;
+    }
+    return null;
+  }
+
+  function sheetHeader(overlay) {
+    if (!overlay || !overlay.querySelector) return null;
+    return overlay.querySelector('.v27-hl-sheet-bar, .v26-hist-bar, .v27-hl-grab');
+  }
+
+  function scrollBy(scroller, dy) {
+    if (!dy) return;
+    var doc = global.document;
+    var rootScroll = !scroller || scroller === doc.documentElement || scroller === doc.body || scroller === doc.scrollingElement;
+    if (rootScroll) {
+      var next = Math.max(0, (global.scrollY || doc.documentElement.scrollTop || 0) + dy);
+      try { global.scrollTo(0, next); } catch (_) {}
+      if (doc.documentElement) doc.documentElement.scrollTop = next;
+      if (doc.body) doc.body.scrollTop = next;
+      return;
+    }
+    scroller.scrollTop = (scroller.scrollTop || 0) + dy;
   }
 
   function padScroller(el, inset) {
@@ -202,35 +266,65 @@
     el.style.paddingBottom = Math.max(inset, 0) + 24 + 'px';
   }
 
+  function revealOverlay(field, overlay) {
+    var vp = viewport();
+    var scroller = sheetScroller(overlay, field);
+    var footer = sheetFooter(overlay);
+    var header = sheetHeader(overlay);
+    var headerBottom = header ? header.getBoundingClientRect().bottom : overlay.getBoundingClientRect().top;
+    var minTop = headerBottom + 8;
+    var footerTop = footer ? footer.getBoundingClientRect().top : (vp.offsetTop + vp.height);
+    var effectiveBottom = Math.min(vp.offsetTop + vp.height, footerTop) - 12;
+    var r = field.getBoundingClientRect();
+    if (r.bottom > effectiveBottom) scrollBy(scroller, Math.ceil(r.bottom - effectiveBottom));
+    r = field.getBoundingClientRect();
+    if (r.top < minTop) scrollBy(scroller, -Math.ceil(minTop - r.top));
+    r = field.getBoundingClientRect();
+    if (r.bottom > effectiveBottom) scrollBy(scroller, Math.ceil(r.bottom - effectiveBottom));
+    var actions = findAction(field, overlay);
+    if (actions && overlay.contains(actions) && actions !== footer && !(header && header.contains(actions))) {
+      var ar = actions.getBoundingClientRect();
+      r = field.getBoundingClientRect();
+      if (ar.bottom > effectiveBottom && r.top > minTop) {
+        var room = Math.floor(r.top - minTop);
+        var need = Math.ceil(ar.bottom - effectiveBottom);
+        if (room > 0) scrollBy(scroller, Math.min(room, need));
+      }
+    }
+  }
+
   function reveal(field, overlay) {
     if (!field) return;
+    if (overlay) {
+      revealOverlay(field, overlay);
+      return;
+    }
     var vp = viewport();
     var visibleBottom = vp.offsetTop + vp.height - 12;
-    var visibleTop = vp.offsetTop + 8;
+    var floor = topFloor();
     var actions = findAction(field, overlay);
-    var targets = [field, actions].filter(Boolean);
-    targets.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (r.bottom > visibleBottom || r.top < visibleTop) {
-        try { el.scrollIntoView({ block: 'center', inline: 'nearest' }); } catch (_) {}
-      }
-    });
+    var scroller = scrollParent(field);
     if (actions) {
       var ar = actions.getBoundingClientRect();
-      if (ar.bottom > visibleBottom) {
-        try { actions.scrollIntoView({ block: 'end', inline: 'nearest' }); } catch (_) {}
-      }
+      if (ar.bottom > visibleBottom) scrollBy(scroller, Math.ceil(ar.bottom - visibleBottom));
     }
     var fr = field.getBoundingClientRect();
-    if (fr.bottom > visibleBottom) {
-      var scroller = scrollParent(field);
-      if (scroller) scroller.scrollTop += Math.ceil(fr.bottom - visibleBottom + 12);
-    }
+    if (fr.bottom > visibleBottom) scrollBy(scroller, Math.ceil(fr.bottom - visibleBottom));
     if (actions) {
       var br = actions.getBoundingClientRect();
-      if (br.bottom > visibleBottom) {
-        var scroller2 = scrollParent(field);
-        if (scroller2) scroller2.scrollTop += Math.ceil(br.bottom - visibleBottom + 12);
+      if (br.bottom > visibleBottom) scrollBy(scroller, Math.ceil(br.bottom - visibleBottom));
+    }
+    // Keep the focused field below the safe-area floor even if that means
+    // the confirm button sits closer to the keyboard.
+    fr = field.getBoundingClientRect();
+    if (fr.top < floor) scrollBy(scroller, -Math.ceil(floor - fr.top));
+    if (actions) {
+      var cr = actions.getBoundingClientRect();
+      fr = field.getBoundingClientRect();
+      if (cr.bottom > visibleBottom && fr.top > floor) {
+        var room = Math.floor(fr.top - floor);
+        var need = Math.ceil(cr.bottom - visibleBottom);
+        if (room > 0) scrollBy(scroller, Math.min(room, need));
       }
     }
   }

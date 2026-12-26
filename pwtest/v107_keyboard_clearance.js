@@ -281,6 +281,30 @@ async function runViewport(engine, vp) {
         const m = await measure(P, s.input, s.action);
         check(tag + ' ' + s.name + ' input clears y <= 496', m.input && m.input.bottom <= 496, m);
         check(tag + ' ' + s.name + ' action clears y <= 496', m.action && m.action.bottom <= 496, m);
+        if (s.game === 'nertz' || s.game === 'rummikub') {
+          const pills = await P.evaluate((sel) => {
+            const input = document.querySelector(sel);
+            const ir = input ? input.getBoundingClientRect() : null;
+            const nodes = [...document.querySelectorAll('#btn-extras, #btn-activity, #btn-header-menu, .tt-extras-btn, .v20-hmenu-btn')];
+            const visible = [];
+            const overlaps = [];
+            nodes.forEach((el) => {
+              const cs = getComputedStyle(el);
+              const r = el.getBoundingClientRect();
+              const shown = cs.display !== 'none' && cs.visibility !== 'hidden' && Number(cs.opacity) > 0.05 && r.height > 1 && r.width > 1;
+              if (!shown) return;
+              visible.push({ id: el.id || el.className, top: r.top, bottom: r.bottom, opacity: cs.opacity });
+              if (!ir) return;
+              const ox = Math.min(ir.right, r.right) - Math.max(ir.left, r.left);
+              const oy = Math.min(ir.bottom, r.bottom) - Math.max(ir.top, r.top);
+              if (ox > 1 && oy > 1) overlaps.push({ id: el.id || el.className, ox, oy });
+            });
+            return { top: ir ? ir.top : -1, bottom: ir ? ir.bottom : -1, visible, overlaps };
+          }, s.input);
+          check(tag + ' ' + s.name + ' focused input stays at top >= 74', pills.top >= 74, pills);
+          check(tag + ' ' + s.name + ' focused input stays at bottom <= 496', pills.bottom <= 496, pills);
+          check(tag + ' ' + s.name + ' focused input does not overlap visible header pills', pills.overlaps.length === 0, pills);
+        }
         await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
         await clearKeyboard(P);
         await P.evaluate(() => window.showView && showView('new'));
@@ -338,12 +362,25 @@ async function runViewport(engine, vp) {
       const filterUi = await P.evaluate(() => {
         const sheet = document.getElementById('v27-hl-filter');
         const grab = document.querySelector('#v27-hl-filter .v27-hl-grab, #v27-hl-filter .v27-hl-sheet-bar');
+        const player = document.getElementById('v27-hl-player');
+        const foot = document.querySelector('#v27-hl-filter .v27-hl-sheet-foot');
         const sat = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-sat')) || 0;
         const sr = sheet && !sheet.hidden ? sheet.getBoundingClientRect() : null;
         const gr = grab ? grab.getBoundingClientRect() : null;
-        return { sat, open: !!(sheet && !sheet.hidden), sheetTop: sr ? sr.top : -1, grabTop: gr ? gr.top : -1 };
+        const pr = player ? player.getBoundingClientRect() : null;
+        const fr = foot ? foot.getBoundingClientRect() : null;
+        return {
+          sat,
+          open: !!(sheet && !sheet.hidden),
+          sheetTop: sr ? sr.top : -1,
+          grabTop: gr ? gr.top : -1,
+          playerTop: pr ? pr.top : -1,
+          playerBottom: pr ? pr.bottom : -1,
+          footerTop: fr ? fr.top : -1
+        };
       });
       check(tag + ' History Filter sheet stays below the safe-area top', filterUi.sheetTop >= filterUi.sat - 1 && filterUi.grabTop >= filterUi.sat - 1, filterUi);
+      check(tag + ' History Filter Player name stays fully above Reset/Done', filterUi.playerBottom <= filterUi.footerTop - 8 && filterUi.playerTop >= 62, filterUi);
       await P.evaluate(() => { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); });
       await clearKeyboard(P);
 
