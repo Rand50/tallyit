@@ -2,7 +2,9 @@
    Keyboard clearance stays in ios_kb_clearance.css / .btc-body. */
 
 html.v262-ctl-on {
-  --v114-dock-clear: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 36px);
+  /* Dock top sits ~144px above the viewport bottom (nav + 6px gap + 56px tray).
+     24px of breathing room puts the last scoring control ~168px above the bottom. */
+  --v114-dock-clear: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 16px);
 }
 
 html.v262-ctl-on body.v262-ctl-body {
@@ -13,26 +15,6 @@ html.v262-ctl-on #view-active.view.active {
   scroll-padding-bottom: var(--v114-dock-clear);
 }
 
-html.v262-ctl-on body.theme-nertz #nz-shell,
-html.v262-ctl-on body.theme-rummikub #rk-shell,
-html.v262-ctl-on body.theme-hearts #ht-shell,
-html.v262-ctl-on body.theme-ohhell #oh-shell,
-html.v262-ctl-on body.theme-qwirkle #qw-shell,
-html.v262-ctl-on body.theme-flip7 #flip7-board,
-html.v262-ctl-on body.theme-catan #catan-board,
-html.v262-ctl-on body.theme-carcassonne #carc-board,
-html.v262-ctl-on body.theme-seven-wonders #sw-shell,
-html.v262-ctl-on body.theme-spoons #sp-shell,
-html.v262-ctl-on body.theme-euchre #eu-shell,
-html.v262-ctl-on body.theme-wingspan #ws-shell,
-html.v262-ctl-on body.theme-harmonies #hm-shell,
-html.v262-ctl-on body.theme-backgammon #bg-shell,
-html.v262-ctl-on body.theme-tickettoride #ttr-shell,
-html.v262-ctl-on body.theme-terraformingmars #tm-shell,
-html.v262-ctl-on #generic-board {
-  padding-bottom: calc(28px + var(--v114-dock-clear)) !important;
-}
-
 html.v262-ctl-on body.theme-azul .az-body,
 html.v262-ctl-on body.theme-cascadia .ca-body,
 html.v262-ctl-on body.theme-yahtzee #yz-shell,
@@ -40,7 +22,8 @@ html.v262-ctl-on body.theme-liars-dice #ld-shell,
 html.v262-ctl-on body.theme-betweentwocities .b2c-body,
 html.v262-ctl-on body.theme-wyrmspan #wy-shell,
 html.v262-ctl-on body.theme-viticulture #vt-shell,
-html.v262-ctl-on body.theme-libertalia #lb-shell {
+html.v262-ctl-on body.theme-libertalia #lb-shell,
+html.v262-ctl-on body.theme-harmonies #hm-shell {
   padding-bottom: var(--v114-dock-clear) !important;
 }
 
@@ -61,8 +44,10 @@ html.v262-ctl-on #hm-total {
 #v114-win {
   position: relative;
   z-index: 4;
-  margin: 12px 12px 8px;
+  margin: 10px 0 12px;
   padding: 14px 14px 12px;
+  box-sizing: border-box;
+  width: 100%;
   border-radius: 16px;
   background: #162235;
   color: #f6f1e7;

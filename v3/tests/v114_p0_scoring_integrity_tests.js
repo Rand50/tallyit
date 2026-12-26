@@ -50,6 +50,9 @@ t('P0-1: auto-update never force-reloads; Refresh tap still can', () => {
 t('P0-5: dock clearance CSS covers scoring shells and preserves btc keyboard files', () => {
   const css = read('v3/v114_p0_scoring.css');
   assert.match(css, /--v114-dock-clear/);
+  assert.doesNotMatch(css, /padding-bottom:\s*calc\(28px \+ var\(--v114-dock-clear\)\)/);
+  assert.match(read('v3/v114_p0_scoring.js'), /cg-header/);
+  assert.match(read('v3/v114_p0_scoring.js'), /placeWinBanner/);
   assert.match(css, /#nz-confirm/);
   assert.match(css, /#ht-btn-record/);
   assert.match(css, /#sw-btn-next/);

@@ -30,8 +30,7 @@
       + '<button type="button" class="v114-win-btn" id="v114-win-log">Log</button>'
       + '<button type="button" class="v114-win-btn v114-win-btn-ghost" id="v114-win-new">New Game</button>'
       + '</div>';
-    var host = byId('view-active') || doc.body;
-    host.insertBefore(el, host.firstChild);
+    placeWinBanner(el);
     byId('v114-win-log').addEventListener('click', function () {
       if (typeof global.openEndGameModal === 'function') global.openEndGameModal();
     });
@@ -41,10 +40,39 @@
     return el;
   }
 
+  function placeWinBanner(el) {
+    var g = game();
+    var type = g && g.type;
+    var anchor = null;
+    var parent = null;
+    if (type === 'catan') {
+      parent = doc.querySelector('#catan-board');
+      anchor = parent && parent.querySelector('.cg-header');
+    } else if (type === 'flip7') {
+      parent = byId('flip7-board');
+      anchor = parent && (parent.querySelector('.f7-sub') || parent.querySelector('.f7-top'));
+    } else if (type === 'nertz') {
+      parent = doc.querySelector('#nz-shell .nz-frame') || byId('nz-shell');
+      anchor = parent && parent.querySelector('.nz-head');
+    } else if (type === 'other') {
+      parent = byId('generic-board');
+      anchor = parent && parent.querySelector('.active-head');
+    }
+    if (parent && anchor && anchor.parentNode === parent) {
+      if (el.parentNode !== parent || el.previousElementSibling !== anchor) {
+        parent.insertBefore(el, anchor.nextSibling);
+      }
+      return;
+    }
+    var host = byId('view-active') || doc.body;
+    if (el.parentNode !== host) host.appendChild(el);
+  }
+
   function syncWinBanner() {
     var S = st();
     var g = game();
     var el = ensureWin();
+    placeWinBanner(el);
     var info = S && typeof S.targetWinInfo === 'function' ? S.targetWinInfo() : null;
     var locked = S && typeof S.scoringLockedByTarget === 'function' ? S.scoringLockedByTarget() : false;
     if (doc.body) doc.body.classList.toggle('v114-target-locked', !!locked);

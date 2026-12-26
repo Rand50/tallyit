@@ -33,7 +33,11 @@ async function addPlayers(P, names) {
 }
 
 async function startGame(P, game, names) {
-  await P.evaluate(() => window.showView && showView('new'));
+  await P.evaluate(() => {
+    const modal = document.getElementById('ftu-paused-game-modal');
+    if (modal && !modal.hidden && window.TallyItFtuUi && TallyItFtuUi.cancelPausedPrompt) TallyItFtuUi.cancelPausedPrompt();
+    if (window.showView) showView('new');
+  });
   await L.sleep(250);
   const tile = '#game-grid .game-card[data-game="' + game + '"]';
   await P.click(tile);
@@ -41,6 +45,14 @@ async function startGame(P, game, names) {
   await addPlayers(P, names);
   await P.click('#btn-v21-start-scoring');
   await L.sleep(500);
+  for (let i = 0; i < 10; i++) {
+    const started = await P.evaluate((id) => {
+      const g = window.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState().currentGame;
+      return !!(g && g.type === id);
+    }, game);
+    if (started) return;
+    await L.sleep(150);
+  }
 }
 
 async function scrollBottom(P) {
@@ -50,6 +62,7 @@ async function scrollBottom(P) {
       document.getElementById('ht-shell'), document.getElementById('nz-shell'), document.getElementById('sw-shell'),
       document.getElementById('hm-shell')];
     nodes.forEach((n) => { if (n) n.scrollTop = n.scrollHeight; });
+    document.querySelectorAll('.b2c-body, .btc-body, .az-body, .ca-body').forEach((n) => { n.scrollTop = n.scrollHeight; });
     window.scrollTo(0, document.documentElement.scrollHeight);
   });
   await L.sleep(150);
@@ -118,7 +131,51 @@ async function clearOfDock(P, selector) {
       check(vp.n + ' Harmonies total clears dock', hm.ok, hm);
       await P.screenshot({ path: path.join(OUT, 'v114-harmonies-total-' + vp.n + '.png'), fullPage: false });
 
-      await P.evaluate(() => window.showView && showView('new'));
+      const gap = await P.evaluate(() => {
+        const dock = document.getElementById('v262-ctl');
+        const total = document.getElementById('hm-total');
+        if (!dock || !total) return { ok: false };
+        const gapPx = Math.round(dock.getBoundingClientRect().top - total.getBoundingClientRect().bottom);
+        const scrolled = document.documentElement.scrollHeight > window.innerHeight + 8
+          || ((document.getElementById('hm-shell') || {}).scrollHeight || 0) > window.innerHeight + 8;
+        return { ok: gapPx >= 8 && (!scrolled || gapPx <= 96), gapPx, scrolled };
+      });
+      check(vp.n + ' Harmonies bottom gap is a crisp margin above the dock', gap.ok, gap);
+
+      await startGame(P, 'catan', ['Ann', 'Bo']);
+      await P.evaluate(() => { for (let i = 0; i < 10; i++) catanStep(1); });
+      await L.sleep(250);
+      const win = await P.evaluate(() => {
+        const banner = document.getElementById('v114-win');
+        const headerBtns = [...document.querySelectorAll('.app-header button, #btn-dice, .tt-extras-btn, #btn-header-menu')];
+        const title = document.querySelector('#catan-board .cg-header');
+        const board = document.querySelector('#catan-board .cg-board');
+        if (!banner || banner.hidden || !title || !board) return { ok: false, reason: 'missing' };
+        const b = banner.getBoundingClientRect();
+        const t = title.getBoundingClientRect();
+        const s = board.getBoundingClientRect();
+        const overlapHeader = headerBtns.some((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 2 || r.height < 2) return false;
+          return !(b.bottom <= r.top + 1 || b.top >= r.bottom - 1 || b.right <= r.left + 1 || b.left >= r.right - 1);
+        });
+        return {
+          ok: !overlapHeader && b.top >= t.bottom - 2 && b.bottom <= s.top + 4,
+          overlapHeader,
+          bannerTop: Math.round(b.top),
+          titleBottom: Math.round(t.bottom),
+          boardTop: Math.round(s.top),
+          text: (document.getElementById('v114-win-title') || {}).textContent || ''
+        };
+      });
+      check(vp.n + ' Catan winner banner sits below the title and clear of header buttons', win.ok, win);
+      if (vp.n === '390') await P.screenshot({ path: path.join(OUT, 'v114-catan-win-390.png'), fullPage: false });
+
+      await P.evaluate(() => {
+        const modal = document.getElementById('ftu-paused-game-modal');
+        if (modal && !modal.hidden && window.TallyItFtuUi && TallyItFtuUi.cancelPausedPrompt) TallyItFtuUi.cancelPausedPrompt();
+        if (window.showView) showView('new');
+      });
       await L.sleep(200);
       await P.click('#btn-header-menu');
       await L.sleep(200);
