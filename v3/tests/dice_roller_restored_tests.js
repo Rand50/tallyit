@@ -203,6 +203,23 @@ t('Dice modal markup covers per-game dice, Previous Rolls navigator, Undo, and R
   assert.match(read('v3/v28_sweep.css'), /--tt-sat-c/);
 });
 
+t('WebKit settled dice paint the rolled face, and header/sheet contrast tokens are readable', () => {
+  const css = read('v3/dice.css');
+  const extras = read('v3/extras_menu.css');
+  const engine = read('v3/engine.js');
+  assert.match(engine, /probeDice3dSupport/);
+  assert.match(engine, /dice-3d-flat/);
+  assert.match(engine, /AppleWebKit/);
+  assert.match(css, /html\.dice-3d-flat \.die-cube:not\(\.is-rolling\)\[data-face="4"\] \.die-face\.f4/);
+  assert.match(css, /diceTumbleFlat/);
+  assert.match(css, /--dm-muted:\s*#b7bcc6/);
+  assert.match(css, /--dm-crimson:\s*#f28b8b/);
+  assert.match(css, /\.dice-sec-hint \{[\s\S]*opacity:\s*1/);
+  assert.match(css, /#1A1816/);
+  assert.match(extras, /#btn-dice svg/);
+  assert.match(extras, /#1A1816/);
+});
+
 t('engine enables dice only for the five dice games on the active scoring screen', () => {
   const engine = read('v3/engine.js');
   assert.match(engine, /isDiceGame|DICE_GAMES|catan.*backgammon.*yahtzee.*liarsdice.*other/);

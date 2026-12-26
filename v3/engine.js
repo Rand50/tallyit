@@ -2985,6 +2985,17 @@
   }
 
   const DLx = () => global.DiceLogic || null;
+  function probeDice3dSupport() {
+    // WebKit can report 3D layout boxes while painting preserve-3d cubes as edge-on slabs.
+    const ua = navigator.userAgent || '';
+    const ios = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const safari = /AppleWebKit/i.test(ua) && !/Chrome\/|Chromium\/|Edg\/|OPR\/|Firefox\//i.test(ua);
+    const flat = !!(ios || safari);
+    document.documentElement.classList.toggle('dice-3d-flat', flat);
+    return !flat;
+  }
+  if (document.body) probeDice3dSupport();
+  else document.addEventListener('DOMContentLoaded', probeDice3dSupport);
   let diceAnimTimer = null;
   let dicePendingEvent = null;
   let dicePendingFaces = [];
