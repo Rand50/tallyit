@@ -280,7 +280,7 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Yahtzee', () 
   const markup = read('v3/yahtzee_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Yahtzee header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-yahtzee \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /yahtzee-header/);
   assert.match(css, /linear-gradient\(90deg, #e31c23/);
   assert.match(ui, /yz-crown/);

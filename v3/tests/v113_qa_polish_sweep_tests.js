@@ -36,12 +36,36 @@ t('scoring overlay header uses --tt-sat-c so buttons start below the iOS blur ba
   assert.match(view[0], /padding-top:\s*calc\(52px \+ var\(--tt-sat-c, var\(--tt-sat, 0px\)\)\)/);
 });
 
-t('game panorama CSS still bleeds with --tt-sat and never --tt-sat-c', () => {
-  for (const file of ['betweentwocastles.css', 'betweentwocities.css', 'yahtzee.css', 'azul.css', 'cascadia.css', 'libertalia.css', 'wyrmspan.css', 'viticulture.css']) {
+t('non-overlay panorama scoring headers use --tt-sat-c while artwork still bleeds with --tt-sat', () => {
+  const games = [
+    ['betweentwocastles.css', 'body.theme-betweentwocastles .app-header', 'btc-panorama'],
+    ['yahtzee.css', 'body.theme-yahtzee .app-header', 'yz-panorama'],
+    ['betweentwocities.css', 'body.theme-betweentwocities .app-header', 'b2c-panorama'],
+    ['azul.css', 'body.theme-azul .app-header', 'az-panorama'],
+    ['cascadia.css', 'body.theme-cascadia .app-header', 'ca-panorama'],
+    ['liars_dice.css', 'body.theme-liars-dice .app-header', 'liars-dice-panorama'],
+    ['viticulture.css', 'body.theme-viticulture .app-header', 'vt-panorama'],
+    ['libertalia.css', 'body.theme-libertalia .app-header', 'lb-panorama'],
+    ['wyrmspan.css', 'body.theme-wyrmspan .app-header', 'wy-panorama']
+  ];
+  for (const [file, sel, pano] of games) {
     const css = read('v3/' + file);
-    assert.match(css, /var\(--tt-sat, 0px\)/, file);
-    assert.ok(!/--tt-sat-c/.test(css), file + ' must not use --tt-sat-c');
+    const header = css.match(new RegExp(sel.replace(/\./g, '\\.') + ' \\{[\\s\\S]*?\\n\\}'));
+    assert.ok(header, file + ' header rule');
+    assert.match(header[0], /padding:\s*calc\(6px \+ var\(--tt-sat-c, var\(--tt-sat, 0px\)\)\)/, file + ' header uses --tt-sat-c');
+    assert.doesNotMatch(header[0], /padding:\s*calc\(6px \+ var\(--tt-sat, 0px\)\)/, file + ' header must not stay on --tt-sat');
+    assert.match(css, /var\(--tt-sat, 0px\)/, file + ' panorama/hero still uses --tt-sat');
+    const panoRule = css.match(new RegExp('\\.' + pano + ' \\{[\\s\\S]*?\\n\\}'));
+    if (panoRule) {
+      assert.match(panoRule[0], /top:\s*0/, file + ' panorama bleeds to y=0');
+      assert.doesNotMatch(panoRule[0], /--tt-sat-c/, file + ' panorama must not use --tt-sat-c');
+    }
   }
+  const polish = read('v3/v113_qa_polish.css');
+  assert.match(polish, /body\.tt-extras-scoring \.app-header \{[\s\S]*padding-top:\s*calc\(6px \+ var\(--tt-sat-c, var\(--tt-sat, 0px\)\)\)/);
+  assert.match(polish, /body\.theme-yahtzee \.yz-hero \{[\s\S]*--tt-sat-c/);
+  assert.match(polish, /body\.theme-azul \.az-hero \{[\s\S]*--tt-sat-c/);
+  assert.match(polish, /#btn-dice::before/);
   const catan = read('v3/catan.css');
   assert.match(catan, /body\.theme-catan #catan-board \{[^}]*padding: calc\(12px \+ var\(--tt-sat-c\)\)/);
 });
@@ -49,7 +73,7 @@ t('game panorama CSS still bleeds with --tt-sat and never --tt-sat-c', () => {
 t('header pills keep a 44px tap target and draw a tighter 36px visual face', () => {
   const css = read('v3/extras_menu.css') + '\n' + read('v3/v28_sweep.css') + '\n' + (fs.existsSync(path.join(ROOT, 'v3/v113_qa_polish.css')) ? read('v3/v113_qa_polish.css') : '');
   assert.match(css, /#btn-fullscreen-toggle, #btn-header-menu, #btn-activity[\s\S]{0,80}width:\s*44px/);
-  for (const sel of ['.tt-extras-btn', '#btn-activity', '#btn-header-menu', '#btn-fullscreen-toggle']) {
+  for (const sel of ['.tt-extras-btn', '#btn-dice', '#btn-activity', '#btn-header-menu', '#btn-fullscreen-toggle']) {
     assert.ok(css.includes(sel), sel + ' is covered');
   }
   assert.match(css, /::before/);

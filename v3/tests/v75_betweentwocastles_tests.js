@@ -338,7 +338,7 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   const markup = read('v3/betweentwocastles_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Between Two Castles header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-betweentwocastles \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /b2castles-header-a/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /BetweenTwoCastlesEngineSync/);

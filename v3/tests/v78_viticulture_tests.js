@@ -168,7 +168,7 @@ t('markup, safe-area, original header art, and cache stay scoped to Viticulture'
   const markup = read('v3/viticulture_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Viticulture header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-viticulture \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /viticulture-header-a/);
   assert.ok(!/viticulture-box-art|box-art/.test(css), 'scoring CSS must not use box art');
   assert.match(css, /pointer-events:\s*none/);

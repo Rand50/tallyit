@@ -118,10 +118,11 @@ t('every shipped input stays at 16px so iOS Safari does not zoom', () => {
   assert.match(built, /input, select, textarea, #login-view \.auth-input \{ font-size: 16px !important; \}/);
 });
 
-t('Between Two Castles PWA header still uses --tt-sat, never --tt-sat-c', () => {
+t('Between Two Castles PWA header uses --tt-sat-c while panorama still bleeds with --tt-sat', () => {
   const css = read('v3/betweentwocastles.css');
+  assert.match(css, /body\.theme-betweentwocastles \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css));
+  assert.match(css, /\.btc-panorama \{[\s\S]*?top:\s*0/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

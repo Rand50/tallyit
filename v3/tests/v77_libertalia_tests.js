@@ -180,7 +180,7 @@ t('markup, safe-area, original header, and cache stay scoped to Libertalia', () 
   const markup = read('v3/libertalia_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Libertalia header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-libertalia \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /libertalia-header-a/);
   assert.match(css, /libertalia-parchment/);
   assert.match(css, /pointer-events:\s*none/);

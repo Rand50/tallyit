@@ -247,7 +247,7 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Azul', () => {
   const markup = read('v3/azul_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Azul header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-azul \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /azul-panorama\.jpg/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /AzulEngineSync/);

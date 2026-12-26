@@ -185,7 +185,7 @@ t('tracker markup, safe-area, and cache stay scoped to Liar\'s Dice', () => {
   const markup = read('v3/liars_dice_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Liar\'s Dice header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-liars-dice \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /liars-dice-header/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(css, /flex-wrap:\s*nowrap/);

@@ -244,7 +244,7 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Cascadia', () => {
   const markup = read('v3/cascadia_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Cascadia header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-cascadia \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /cascadia-panorama\.jpg/);
   assert.match(css, /\.ca-panorama \{[\s\S]*?top:\s*0;/);
   assert.ok(!/\.ca-panorama \{[\s\S]*?top:\s*var\(--tt-sat/.test(css), 'Cascadia panorama must bleed to y=0, not start below the safe area');

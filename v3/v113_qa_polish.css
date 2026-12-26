@@ -22,7 +22,13 @@ body.theme-viticulture .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba
 body.theme-libertalia .app-header { --tt-hdr-face: #fbf6ea; --tt-hdr-line: rgba(58, 42, 22, 0.22); }
 body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-line: rgba(247, 241, 228, 0.55); }
 
+/* Scoring headers clear the iOS blur band; panorama art still bleeds to y=0. */
+body.tt-extras-scoring .app-header {
+  padding-top: calc(6px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
+}
+
 .app-header .tt-extras-btn,
+.app-header #btn-dice,
 .app-header #btn-activity,
 .app-header #btn-header-menu,
 .app-header #btn-fullscreen-toggle,
@@ -49,7 +55,12 @@ body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-l
   width: 44px !important;
 }
 
+.app-header #btn-dice {
+  min-width: 44px !important;
+}
+
 .app-header .tt-extras-btn::before,
+.app-header #btn-dice::before,
 .app-header #btn-activity::before,
 .app-header #btn-header-menu::before,
 .app-header #btn-fullscreen-toggle::before,
@@ -71,7 +82,8 @@ body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-l
   pointer-events: none;
 }
 
-.app-header .tt-extras-btn::before {
+.app-header .tt-extras-btn::before,
+.app-header #btn-dice::before {
   width: calc(100% - 8px);
   min-width: 36px;
   border-radius: 10px;
@@ -86,7 +98,9 @@ body.theme-euchre .app-header { --tt-hdr-face: rgba(20, 12, 8, 0.42); --tt-hdr-l
   font-size: inherit;
 }
 
-.app-header .tt-extras-btn { font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.app-header .tt-extras-btn,
+.app-header #btn-dice { font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif; }
+.app-header #btn-dice svg { width: 16px; height: 16px; }
 .app-header #btn-activity svg,
 .app-header #btn-header-menu svg,
 .app-header .v20-hmenu-btn svg { width: 20px; height: 20px; }
@@ -105,6 +119,32 @@ body.v106-editorial-tab .app-header,
 body.v109-admin-editorial .app-header {
   --tt-hdr-face: transparent;
   --tt-hdr-line: transparent;
+}
+
+/* Keep panorama art at y=0, but drop hero titles/controls with the lowered header buttons. */
+body.theme-yahtzee .yz-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-azul .az-hero {
+  min-height: calc(47.1875vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 12px);
+  padding-top: calc(16px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-liars-dice .liars-dice-hero {
+  min-height: calc(32vw + var(--tt-sat-c, var(--tt-sat, 0px)) + 20px);
+  padding-top: calc(4px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-wyrmspan .wy-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-betweentwocities .b2c-hero {
+  min-height: calc(148px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(10px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+body.theme-cascadia .ca-hero {
+  min-height: calc(196px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(52px + var(--tt-sat-c, var(--tt-sat, 0px)));
 }
 
 body.v102-play .app-header .v20-hmenu-btn::before,

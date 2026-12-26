@@ -260,7 +260,7 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Between Two C
   const markup = read('v3/betweentwocities_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Between Two Cities header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-betweentwocities \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /b2c-header-a/);
   assert.match(ui, /BetweenTwoCitiesEngineSync/);
   assert.match(markup, /id="b2c-shell"/);

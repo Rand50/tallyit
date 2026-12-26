@@ -201,7 +201,7 @@ t('markup, safe-area, IP, and cache stay scoped to Wyrmspan', () => {
   const markup = read('v3/wyrmspan_markup.html');
   const shell = read('v3/shell.html');
   assert.match(css, /var\(--tt-sat, 0px\)/);
-  assert.ok(!/--tt-sat-c/.test(css), 'Wyrmspan header must not use --tt-sat-c');
+  assert.match(css, /body\.theme-wyrmspan \.app-header \{[\s\S]*?--tt-sat-c/);
   assert.match(css, /wyrmspan-header/);
   assert.match(css, /pointer-events:\s*none/);
   assert.match(ui, /WyrmspanEngineSync/);
