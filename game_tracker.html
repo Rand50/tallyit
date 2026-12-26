@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v115-scoring-bugs-2026-12-26">
+<meta name="score-tracker-build" content="v116-setup-nav-2026-12-26">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -30913,9 +30913,113 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
 #v114-pending .v114-pending-cancel { background: transparent; color: #f2f3f5; border: 1.5px solid rgba(255,255,255,0.18); }
 
 </style>
+<style id="v116-setup-nav-css">
+/* TallyIt v116 Setup & Navigation: duplicate-name hint, Start Scoring gate,
+   In Progress score lines, and aligned bin/chevron on every row including Row 1. */
+
+#setup-dup-name-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #7a1a12;
+}
+#setup-dup-name-hint[hidden] { display: none !important; }
+#setup-screen.setup-theme-nertz #setup-dup-name-hint,
+#setup-screen.setup-theme-other #setup-dup-name-hint,
+#setup-screen.setup-theme-spoons #setup-dup-name-hint,
+#setup-screen.setup-theme-backgammon #setup-dup-name-hint,
+#setup-screen.setup-theme-terraformingmars #setup-dup-name-hint,
+#setup-screen.setup-theme-aeonsend #setup-dup-name-hint {
+  color: #ffb4a8;
+}
+
+#btn-v21-start-scoring:disabled,
+#btn-v21-start-scoring[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.v21-cta-label.is-waiting {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-size: 12px;
+}
+
+.home-resume-scores,
+.v21-active-scores {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: #5E564B;
+}
+
+.home-resume-row .v21-active-actions,
+.v21-active-card .v21-active-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: none;
+  height: 44px;
+}
+
+.home-resume-row .v21-btn-discard,
+.home-resume-row .home-resume-cta,
+.v21-active-card .v21-btn-discard,
+.v21-active-card .v21-active-chevron,
+.v21-active-card .v21-btn-resume {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  flex: none;
+  box-sizing: border-box;
+}
+
+.home-resume-row {
+  align-items: center;
+}
+
+body.v102-play .home-resume-row,
+body.v20-tab-play .home-resume-row,
+body.v102-play .v21-active-card,
+body.v20-tab-play .v21-active-card {
+  align-items: center;
+}
+
+body.v102-play .home-resume-cta,
+body.v20-tab-play .home-resume-cta {
+  width: 44px;
+  height: 44px;
+}
+
+#tt-install-tip .tt-install-note {
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fcfaf5;
+  border: 1px solid #e6dfd2;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #162235;
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v115-scoring-bugs-2026-12-26 -->
+<!-- Build: v116-setup-nav-2026-12-26 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31027,6 +31131,10 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
   </svg>
   <span>Admin Stats</span>
 </button>
+          <button type="button" id="btn-menu-install" class="v20-hmenu-item" role="menuitem" onclick="window.closeHeaderMenu && closeHeaderMenu(); window.TallyItInstallTip && TallyItInstallTip.open && TallyItInstallTip.open()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            <span>Keep TallyIt on your Home Screen</span>
+          </button>
           <button type="button" id="btn-menu-fullscreen" class="v20-hmenu-item" role="menuitem" onclick="window.closeHeaderMenu && closeHeaderMenu(); window.toggleFullscreen && toggleFullscreen()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
             <span id="btn-menu-fullscreen-label">Full Screen</span>
@@ -31040,7 +31148,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v115-scoring-bugs-2026-12-26</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v116-setup-nav-2026-12-26</div>
         </div>
       </div>
     </div>
@@ -31105,17 +31213,20 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
           <span class="home-resume-text">
             <span class="home-resume-label">Pick up where you left off</span>
             <span class="home-resume-title" id="home-resume-meta">Resume Active Game</span>
+            <span class="home-resume-scores" id="home-resume-scores"></span>
           </span>
         </span>
       </button>
-  <button type="button" id="btn-resume-discard" class="v21-btn-discard" data-session-id="" aria-label="Delete most recent game without recording" title="Delete without recording" onclick="v21DiscardMostRecent(this)">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
-  </button>
-  <span class="home-resume-cta" aria-hidden="true">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="9 18 15 12 9 6"/>
-    </svg>
-  </span>
+  <div class="v21-active-actions">
+    <button type="button" id="btn-resume-discard" class="v21-btn-discard" data-session-id="" aria-label="Delete most recent game without recording" title="Delete without recording" onclick="v21DiscardMostRecent(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+    </button>
+    <span class="home-resume-cta v21-active-chevron" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </span>
+  </div>
 </div>
   <div id="v21-active-games-list" class="v21-active-list"></div>
 </section>
@@ -31246,6 +31357,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
             <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
           <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
+          <p class="setup-dup-name-hint" id="setup-dup-name-hint" role="status" hidden>Already added</p>
         </div>
         <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 
@@ -31342,7 +31454,7 @@ body.v114-win-on #nz-winner-banner { display: none !important; }
 <div id="v21-setup-spacer" class="v21-setup-spacer hidden" hidden aria-hidden="true"></div>
 <div id="v21-sticky-cta" class="v21-sticky-cta hidden" hidden role="region" aria-label="Start game">
   <div class="v21-cta-summary">
-    <span class="v21-cta-label">Ready to play</span>
+    <span class="v21-cta-label" id="v21-cta-label">Ready to play</span>
     <span id="v21-cta-meta" class="v21-cta-meta">Select players</span>
   </div>
   <button type="button" id="btn-v21-start-scoring" class="v21-start-btn" onclick="window.startGame && startGame()">
@@ -58114,6 +58226,377 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
+/* TallyIt v116 Setup & Navigation helpers (#18–#24).
+   Pure functions export for Node tests; the browser engine reads window.TallyItV116. */
+(function (global) {
+  'use strict';
+
+  const NUMBER_WORDS = {
+    zero: '0', one: '1', two: '2', three: '3', four: '4',
+    five: '5', six: '6', seven: '7', eight: '8', nine: '9', ten: '10'
+  };
+  const DIGIT_WORDS = {
+    0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four',
+    5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten'
+  };
+
+  // True table limits used by Setup "Ready to play" / Start Scoring.
+  const PLAYER_LIMITS = {
+    flip7: { min: 2 },
+    '7wonders': { min: 3, max: 7 },
+    carcassonne: { min: 2 },
+    catan: { min: 2 },
+    ohhell: { min: 2 },
+    hearts: { min: 2 },
+    nertz: { min: 2 },
+    rummikub: { min: 2, max: 6 },
+    qwirkle: { min: 2, max: 6 },
+    spoons: { min: 2, max: 12 },
+    aeonsend: { min: 1, max: 4 },
+    backgammon: { min: 2, max: 12 },
+    tickettoride: { min: 2, max: 5 },
+    terraformingmars: { min: 1, max: 5 },
+    euchre: { min: 4, max: 4, exact: 4 },
+    wingspan: { min: 1, max: 7 },
+    harmonies: { min: 1, max: 4 },
+    cascadia: { min: 1, max: 6 },
+    azul: { min: 2, max: 4 },
+    yahtzee: { min: 1, max: 8 },
+    liarsdice: { min: 2, max: 8 },
+    betweentwocastles: { min: 2, max: 8 },
+    betweentwocities: { min: 2, max: 7 },
+    wyrmspan: { min: 1, max: 5 },
+    viticulture: { min: 1, max: 6 },
+    libertalia: { min: 1, max: 6 },
+    other: { min: 1 }
+  };
+
+  const GAME_ALIASES = {
+    flip7: ['f7', 'flip seven', 'flip 7'],
+    '7wonders': ['7w', 'seven wonders', '7 wonders'],
+    tickettoride: ['ttr', 'ticket', 'ticket to ride'],
+    liarsdice: ['liars dice', "liar's dice", 'liar dice'],
+    aeonsend: ['aeons end', "aeon's end"],
+    betweentwocities: ['btc', 'between 2', 'between two', 'between two cities'],
+    betweentwocastles: ['btc', 'between 2', 'between two', 'between two castles'],
+    catan: ['catan', 'settlers', 'settlers of catan'],
+    yahtzee: ['yahtzee', 'yatzy', 'yachtzee'],
+    rummikub: ['rummikub', 'rummy', 'rummykub', 'rummikub'],
+    carcassonne: ['carc', 'carcassonne'],
+    terraformingmars: ['tm', 'terraforming mars'],
+    backgammon: ['bg', 'backgammon'],
+    nertz: ['nertz', 'racing demon', 'pounce'],
+    wingspan: ['wingspan'],
+    wyrmspan: ['wyrmspan'],
+    harmonies: ['harmonies'],
+    cascadia: ['cascadia'],
+    azul: ['azul'],
+    euchre: ['euchre'],
+    hearts: ['hearts'],
+    ohhell: ['oh hell', 'ohhell'],
+    qwirkle: ['qwirkle'],
+    spoons: ['spoons'],
+    viticulture: ['viticulture'],
+    libertalia: ['libertalia'],
+    other: ['custom']
+  };
+
+  function clean(v) { return String(v == null ? '' : v).trim(); }
+  function lc(v) { return clean(v).toLowerCase(); }
+
+  function playerLimits(game) {
+    const id = game && (game.id || game.gameKey || game.type) || '';
+    const row = PLAYER_LIMITS[id] || {};
+    const min = Number(row.min != null ? row.min : (game && game.minPlayers) || 1) || 1;
+    const max = Number(row.max != null ? row.max : (game && game.maxPlayers) || 0) || 0;
+    const exact = row.exact || (min && max && min === max ? min : 0);
+    return { id: id, min: min, max: max, exact: exact || 0 };
+  }
+
+  function setupReadiness(game, count, extra) {
+    extra = extra || {};
+    const n = Math.max(0, Number(count) || 0);
+    const lim = playerLimits(game);
+    let min = lim.min, max = lim.max, exact = lim.exact;
+    if (lim.id === 'backgammon' && extra.backgammonMode === 'teams') {
+      min = 3; max = 12; exact = 0;
+    } else if (lim.id === 'backgammon') {
+      min = 2; max = 2; exact = 2;
+    }
+    const name = (game && game.name) || 'This game';
+    if (exact && n !== exact) {
+      if (n < exact) {
+        const need = exact - n;
+        return {
+          ready: false, startEnabled: false, min: min, max: max, exact: exact,
+          label: 'Add ' + need + ' more player' + (need === 1 ? '' : 's') + ' (needs ' + exact + ')',
+          meta: n ? (n + (n === 1 ? ' player' : ' players')) : 'Add players'
+        };
+      }
+      const extraN = n - exact;
+      return {
+        ready: false, startEnabled: false, min: min, max: max, exact: exact,
+        label: name + ' needs exactly ' + exact + ' players — remove ' + extraN,
+        meta: n + ' players'
+      };
+    }
+    if (n < min) {
+      const need = min - n;
+      return {
+        ready: false, startEnabled: false, min: min, max: max, exact: exact,
+        label: 'Add ' + need + ' more player' + (need === 1 ? '' : 's') + ' (needs ' + min + ')',
+        meta: n ? (n + (n === 1 ? ' player' : ' players')) : 'Add players'
+      };
+    }
+    if (max && n > max) {
+      const extraN = n - max;
+      return {
+        ready: false, startEnabled: false, min: min, max: max, exact: exact,
+        label: name + ' supports up to ' + max + ' players — remove ' + extraN,
+        meta: n + ' players'
+      };
+    }
+    return {
+      ready: true, startEnabled: true, min: min, max: max, exact: exact,
+      label: 'Ready to play',
+      meta: n + (n === 1 ? ' player' : ' players')
+    };
+  }
+
+  function namesMatch(a, b) { return lc(a) === lc(b) && !!lc(a); }
+
+  function findDuplicateName(roster, typed) {
+    const want = lc(typed);
+    if (!want) return '';
+    const list = Array.isArray(roster) ? roster : [];
+    for (let i = 0; i < list.length; i++) {
+      const n = typeof list[i] === 'string' ? list[i] : (list[i] && list[i].name);
+      if (lc(n) === want) return clean(n);
+    }
+    return '';
+  }
+
+  function foldSearchText(value) {
+    let t = lc(value);
+    t = t.replace(/[''`´’]/g, '');
+    t = t.replace(/[^a-z0-9]+/g, ' ').trim();
+    t = t.replace(/\b(zero|one|two|three|four|five|six|seven|eight|nine|ten)\b/g, (m) => NUMBER_WORDS[m] || m);
+    return t;
+  }
+
+  function expandSearchTokens(value) {
+    const folded = foldSearchText(value);
+    const out = new Set();
+    if (folded) out.add(folded);
+    const raw = lc(value).replace(/[''`´’]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    if (raw) out.add(raw);
+    folded.split(/\s+/).filter(Boolean).forEach((tok) => {
+      out.add(tok);
+      if (DIGIT_WORDS[tok]) out.add(DIGIT_WORDS[tok]);
+    });
+    return [...out];
+  }
+
+  function gameSearchParts(game) {
+    const parts = [];
+    if (!game) return parts;
+    if (typeof game === 'string') { parts.push(game); return parts; }
+    if (game.name) parts.push(game.name);
+    if (game.id) parts.push(game.id);
+    if (game.gameKey) parts.push(game.gameKey);
+    if (game.category) parts.push(game.category);
+    if (Array.isArray(game.tags)) parts.push.apply(parts, game.tags);
+    if (Array.isArray(game.versions)) parts.push.apply(parts, game.versions);
+    if (Array.isArray(game.aliases)) parts.push.apply(parts, game.aliases);
+    const id = game.id || game.gameKey || '';
+    (GAME_ALIASES[id] || []).forEach((a) => parts.push(a));
+    return parts;
+  }
+
+  function gameMatchesQuery(game, query) {
+    const tokens = foldSearchText(query).split(/\s+/).filter(Boolean);
+    if (!tokens.length) return true;
+    const hay = foldSearchText(gameSearchParts(game).join(' '));
+    const hayRaw = lc(gameSearchParts(game).join(' ')).replace(/[''`´’]/g, '');
+    return tokens.every((t) => hay.indexOf(t) !== -1 || hayRaw.indexOf(t) !== -1);
+  }
+
+  function scoreLine(players, opts) {
+    opts = opts || {};
+    const list = Array.isArray(players) ? players : [];
+    if (!list.length) return '';
+    const teams = list.filter((p) => p && Array.isArray(p.members) && p.members.length);
+    if (opts.teams || teams.length) {
+      return list.map((p) => {
+        const members = (p && p.members && p.members.length)
+          ? p.members.map((m) => clean(m && m.name) || 'Player').join(', ')
+          : (clean(p && p.name) || 'Player');
+        const score = Number(p && p.score) || 0;
+        return members + ' ' + score;
+      }).join(' vs ');
+    }
+    return list.map((p) => {
+      const name = clean(typeof p === 'string' ? p : (p && p.name)) || 'Player';
+      const score = Number(p && p.score) || 0;
+      return name + ' ' + score;
+    }).join(' · ');
+  }
+
+  function detectInstallEnv(opts) {
+    opts = opts || {};
+    const ua = String(opts.ua || '');
+    const nav = opts.nav || {};
+    if (opts.standalone === true || nav.standalone === true) return 'standalone';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && Number(nav.maxTouchPoints) > 1);
+    const crios = /CriOS/i.test(ua);
+    const fxios = /FxiOS/i.test(ua);
+    const edgios = /EdgiOS/i.test(ua);
+    const android = /Android/i.test(ua);
+    const firefox = /Firefox|FxiOS/i.test(ua);
+    const edge = /Edg\//i.test(ua) || edgios;
+    const chrome = (/Chrome|CriOS|Chromium/i.test(ua) && !/Edg\//i.test(ua)) || crios;
+    const safari = /Safari/i.test(ua) && !chrome && !firefox && !edge && !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(ua);
+    if (ios && (crios || fxios || edgios || /OPiOS/i.test(ua))) return 'ios-other';
+    if (ios && safari) return 'ios-safari';
+    if (ios) return 'ios-other';
+    if (android && edge) return 'android-edge';
+    if (android && chrome) return 'android-chrome';
+    if (android && firefox) return 'android-firefox';
+    if (android) return 'android-other';
+    if (firefox) return 'firefox';
+    if (safari) return 'desktop-safari';
+    if ((chrome || edge) && opts.canPrompt) return 'desktop-chromium-prompt';
+    if (edge) return 'desktop-edge';
+    if (chrome) return 'desktop-chrome';
+    return 'desktop-other';
+  }
+
+  function installTipCopy(opts) {
+    opts = opts || {};
+    const env = opts.env || detectInstallEnv(opts);
+    const title = 'Keep TallyIt on your Home Screen';
+    const dismissLabel = 'Not now';
+    if (env === 'standalone') {
+      return {
+        env: env, title: title,
+        subtitle: 'TallyIt is already installed on this device.',
+        steps: [],
+        installedNote: 'You are running the Home Screen app. Open TallyIt from your Home Screen for full-screen play.',
+        installLabel: '', dismissLabel: 'Done', footnote: ''
+      };
+    }
+    const table = {
+      'ios-safari': {
+        subtitle: 'Opens full screen, like an app. Takes a few seconds.',
+        steps: ['Tap Share at the bottom of Safari', 'Choose Add to Home Screen', 'Tap Add'],
+        footnote: ''
+      },
+      'ios-other': {
+        subtitle: 'On iPhone and iPad, Home Screen apps are added from the browser menu.',
+        steps: ['Tap the Share or menu button in this browser', 'Choose Add to Home Screen', 'Tap Add'],
+        footnote: 'If you do not see Add to Home Screen, open tallyit.fun in Safari and add it from Share.'
+      },
+      'android-chrome': {
+        subtitle: 'Install TallyIt from the Chrome menu.',
+        steps: ['Tap the Chrome menu (three dots)', 'Tap Add to Home screen or Install app', 'Confirm Install'],
+        footnote: ''
+      },
+      'android-edge': {
+        subtitle: 'Install TallyIt from the Edge menu.',
+        steps: ['Tap the Edge menu', 'Tap Add to phone or Install app', 'Confirm'],
+        footnote: ''
+      },
+      'android-firefox': {
+        subtitle: 'Install TallyIt from the Firefox menu.',
+        steps: ['Tap the Firefox menu', 'Tap Install or Add to Home screen', 'Confirm'],
+        footnote: ''
+      },
+      'android-other': {
+        subtitle: 'Use your browser menu to add TallyIt to the Home Screen.',
+        steps: ['Open the browser menu', 'Choose Add to Home screen or Install', 'Confirm'],
+        footnote: ''
+      },
+      firefox: {
+        subtitle: 'Firefox can pin TallyIt from the menu on some devices.',
+        steps: ['Open the Firefox menu', 'Look for Install or Add to Home screen', 'Confirm if prompted'],
+        footnote: 'If Install is missing, bookmark TallyIt or open it in Chrome or Edge to install.'
+      },
+      'desktop-safari': {
+        subtitle: 'Add TallyIt from the Safari Share menu.',
+        steps: ['Click Share in the Safari toolbar', 'Choose Add to Dock or Add to Home Screen', 'Confirm Add'],
+        footnote: ''
+      },
+      'desktop-chromium-prompt': {
+        subtitle: 'Install TallyIt as an app on this computer.',
+        steps: ['Click Install TallyIt below', 'Confirm the browser install prompt'],
+        footnote: 'You can also use the browser menu and choose Install TallyIt or Cast, save, and share.'
+      },
+      'desktop-chrome': {
+        subtitle: 'Install TallyIt from the Chrome menu.',
+        steps: ['Click the Chrome menu (three dots)', 'Choose Cast, save, and share, then Install TallyIt', 'Confirm Install'],
+        footnote: ''
+      },
+      'desktop-edge': {
+        subtitle: 'Install TallyIt from the Edge menu.',
+        steps: ['Click the Edge menu', 'Choose Apps, then Install TallyIt', 'Confirm Install'],
+        footnote: ''
+      },
+      'desktop-other': {
+        subtitle: 'Use your browser menu to install or bookmark TallyIt.',
+        steps: ['Open the browser menu', 'Look for Install, Add to Dock, or Bookmark', 'Confirm if prompted'],
+        footnote: ''
+      }
+    };
+    const row = table[env] || table['desktop-other'];
+    const canPrompt = !!opts.canPrompt && (env === 'desktop-chromium-prompt' || env === 'android-chrome' || env === 'desktop-chrome' || env === 'desktop-edge' || env === 'android-edge');
+    return {
+      env: env,
+      title: title,
+      subtitle: row.subtitle,
+      steps: row.steps.slice(),
+      installedNote: '',
+      installLabel: canPrompt ? 'Install TallyIt' : '',
+      dismissLabel: dismissLabel,
+      footnote: row.footnote || ''
+    };
+  }
+
+  function closeOpenMenus(doc) {
+    if (!doc) return;
+    try { if (typeof global.closeHeaderMenu === 'function') global.closeHeaderMenu(); } catch (_) {}
+    const menu = doc.getElementById && doc.getElementById('v20-header-menu');
+    if (menu) { menu.hidden = true; if (menu.classList) menu.classList.add('hidden'); }
+    const btn = doc.getElementById && doc.getElementById('btn-header-menu');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+    ['tt-extras-menu', 'v20-ios-fs-popover', 'v27-hl-filter'].forEach((id) => {
+      const el = doc.getElementById && doc.getElementById(id);
+      if (el) { el.hidden = true; if (el.classList) el.classList.add('hidden'); }
+    });
+  }
+
+  function fingerprint(value) {
+    try { return JSON.stringify(value); } catch (_) { return String(value); }
+  }
+
+  function navStateFor(view, step, gameId) {
+    if (view === 'active') return { ttNav: 'game', id: gameId || '' };
+    if (view === 'new' && step === 'setup') return { ttNav: 'setup' };
+    if (view === 'history') return { ttNav: 'history' };
+    if (view === 'social') return { ttNav: 'social' };
+    return { ttNav: 'play' };
+  }
+
+  const api = {
+    NUMBER_WORDS, PLAYER_LIMITS, GAME_ALIASES,
+    playerLimits, setupReadiness, namesMatch, findDuplicateName,
+    foldSearchText, expandSearchTokens, gameSearchParts, gameMatchesQuery,
+    scoreLine, detectInstallEnv, installTipCopy, closeOpenMenus,
+    fingerprint, navStateFor
+  };
+  global.TallyItV116 = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
 /* TallyIt v95 core usage polish: last night's crew, saved recent names,
    non-destructive setup removal, and + Name pills. Pure helpers export for Node. */
 (function (global) {
@@ -58291,6 +58774,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function installTipCopy(opts) {
     opts = opts || {};
+    const Nav = global.TallyItV116 || (typeof require === 'function' ? (function () { try { return require('./v116_setup_nav.js'); } catch (_) { return null; } })() : null);
+    if (Nav && typeof Nav.installTipCopy === 'function' && (opts.env || opts.ua || opts.standalone || opts.forceEnv)) {
+      return Nav.installTipCopy(opts);
+    }
     return {
       title: 'Keep TallyIt on your Home Screen',
       subtitle: 'Opens full screen, like an app. Takes a few seconds.',
@@ -58559,6 +59046,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // v22: a session's House Rules can flip high/low scoring
   const isLowGame = (game) => (game && typeof game.lowWins === 'boolean' ? game.lowWins : !!gameById(game && game.type).low);
   const gameById = (id) => GAMES.find((g) => g.id === id) || GAMES[GAMES.length - 1];
+  const V116 = () => global.TallyItV116 || null;
+  let setupDomSig = '', historyDomSig = '', homeDomSig = '', newDomSig = '';
+  let navFromPop = false, navReady = false;
 
   const FLIP7_COLORS = {
     0: '#1a1a1a', 1: '#4a90d9', 2: '#f4d03f', 3: '#e74c3c', 4: '#27ae60', 5: '#2ecc71', 6: '#8e44ad',
@@ -59020,6 +59510,62 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (scr) { scr.hidden = false; scr.classList.remove('hidden'); scr.classList.add('active'); }
     try { window.scrollTo(0, 0); } catch (_) {}
   }
+  function currentNavState() {
+    const api = V116();
+    if (api && api.navStateFor) return api.navStateFor(currentView, v21Step, currentGame && currentGame.id);
+    if (currentView === 'active') return { ttNav: 'game', id: currentGame && currentGame.id || '' };
+    if (currentView === 'new' && v21Step === 'setup') return { ttNav: 'setup' };
+    if (currentView === 'history') return { ttNav: 'history' };
+    if (currentView === 'social') return { ttNav: 'social' };
+    return { ttNav: 'play' };
+  }
+  function syncNavHistory(replace) {
+    try {
+      if (!global.history || typeof global.history.pushState !== 'function') return;
+      const next = currentNavState();
+      const cur = global.history.state;
+      const same = cur && cur.ttNav === next.ttNav && String(cur.id || '') === String(next.id || '');
+      if (same && !replace) return;
+      if (replace || !navReady) global.history.replaceState(next, '');
+      else global.history.pushState(next, '');
+      navReady = true;
+    } catch (_) {}
+  }
+  function applyNavState(st) {
+    navFromPop = true;
+    try {
+      if (!st || !st.ttNav || st.ttNav === 'play') {
+        if (currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
+        v21Step = 'choose';
+        showView('new');
+        return;
+      }
+      if (st.ttNav === 'setup') {
+        v21HoldStep = true;
+        try { showView('new'); } finally { v21HoldStep = false; }
+        v21Step = 'setup';
+        v21ApplyStep();
+        return;
+      }
+      if (st.ttNav === 'game') {
+        if (st.id) resumeGame(st.id);
+        else if (currentGame) showView('active');
+        else showView('new');
+        return;
+      }
+      if (st.ttNav === 'history' || st.ttNav === 'social') showView(st.ttNav);
+      else showView('new');
+    } finally { navFromPop = false; }
+  }
+  function onNavPop(e) {
+    const st = e && e.state;
+    if (st && (st.ttSheet || st.v25drill)) return;
+    if (st && st.ttNav) { applyNavState(st); return; }
+    if (currentView === 'active' || (currentView === 'new' && v21Step === 'setup')) {
+      applyNavState({ ttNav: 'play' });
+      try { if (global.history && global.history.pushState) global.history.pushState({ ttNav: 'play' }, ''); } catch (_) {}
+    }
+  }
   function showView(v) {
     const guard = global.TallyAuthGuard;
     if (guard && typeof guard.gate === 'function') {
@@ -59047,6 +59593,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (v === 'social') { renderSocial(); refreshSocial(); }
     if (v === 'active') renderActive();
     window.scrollTo(0, 0);
+    if (!navFromPop) syncNavHistory(false);
   }
   // v25 polish: every view / setup-step change goes through TallyItV25Fx.wrap (synchronous; plain pass-through if the module is absent)
   function v25Fx(fn) { const f = window.TallyItV25Fx; return f && f.wrap ? f.wrap(fn) : fn(); }
@@ -59058,6 +59605,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!g) return 'Resume Active Game';
     const n = (g.players || []).length, teams = g.type === 'nertz' && g.nertzMode === 'teams';
     return `${gameLabel(g)} · ${n} ${teams ? (n === 1 ? 'team' : 'teams') : (n === 1 ? 'player' : 'players')}`;
+  }
+  function sessionScoreLine(g) {
+    const api = V116();
+    const players = (g && g.players) || [];
+    if (api && api.scoreLine) return api.scoreLine(players, { teams: !!(g && g.type === 'nertz' && g.nertzMode === 'teams') });
+    return players.map((p) => (p && p.name ? p.name : 'Player') + ' ' + (Number(p && p.score) || 0)).join(' · ');
   }
   function renderHome() {
     const rb = byId('btn-resume-game'), row = byId('home-resume-row'), discardBtn = byId('btn-resume-discard');
@@ -59072,15 +59625,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     const meta = byId('home-resume-meta');
     if (meta) meta.textContent = resumeMeta(hgame);
-    if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) : 'Resume Active Game');
+    const scoresEl = byId('home-resume-scores');
+    if (scoresEl) scoresEl.textContent = hgame ? sessionScoreLine(hgame) : '';
+    if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) + (sessionScoreLine(hgame) ? ' · ' + sessionScoreLine(hgame) : '') : 'Resume Active Game');
     v21RenderActiveGames(hg ? hg.id : null);
     if (currentUser) v24RefreshSuggestions();
     const el = byId('recent-list');
     if (!el) return;
-    el.innerHTML = history.length
+    const recentHtml = history.length
       ? history.slice(0, 5).map((g) => `<div class="recent-item"><strong>${esc(gameLabel(g))}</strong> · ${g.winner ? esc(g.winner) + ' won' : 'No winner'}
           <div class="small">${esc(new Date(g.endTime || g.startTime || Date.now()).toLocaleDateString())} · ${(g.players || []).map((p) => esc(p.name) + ' ' + p.score).join(', ')}</div></div>`).join('')
       : '<p class="small">No games yet — tap Play to start.</p>';
+    const homeSig = (V116() && V116().fingerprint) ? V116().fingerprint({ resume: resumeMeta(hgame), scores: sessionScoreLine(hgame), recent: recentHtml, open: listOpenGames().map((s) => s.id + ':' + (s.updatedAt || '') + ':' + (s.playersSummary || '') + ':' + (s.leaderText || '')) }) : recentHtml;
+    if (homeSig === homeDomSig && el.innerHTML) return;
+    homeDomSig = homeSig;
+    el.innerHTML = recentHtml;
   }
 
   // v21: In Progress list (every open game except the one featured in the Resume card above)
@@ -59097,15 +59656,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (cnt) cnt.textContent = all.length + ' open';
     setHidden(sec, !all.length && !featuredId);
     setHidden(list, !shown.length);
+    const listSig = shown.map((s) => [s.id, s.updatedAt, s.playersSummary, s.leaderText, s.roundLabel, sessionScoreLine(s.snapshot || {})].join(':')).join('|');
+    if (list.getAttribute('data-v116-sig') === listSig && list.innerHTML) return;
+    list.setAttribute('data-v116-sig', listSig);
     list.innerHTML = shown.map((s) => {
       const g = s.snapshot || {}, name = s.gameName || gameById(s.gameKey || g.type).name;
       const ver = v21ShortVersion(s.versionLabel || g.version);
-      const meta = [s.playersSummary, s.leaderText, s.roundLabel].filter(Boolean).join(' · ');
+      const scores = sessionScoreLine(g);
+      const meta = [scores || s.playersSummary, s.roundLabel].filter(Boolean).join(' · ');
       const sid = esc(s.id);
-      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
+      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}${scores ? ' · ' + esc(scores) : ''}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
           <div class="v21-active-info">
             <div class="v21-active-title-row"><span class="v21-active-name">${esc(name)}</span>${ver ? `<span class="v21-active-var">${esc(ver)}</span>` : ''}</div>
-            <div class="v21-active-meta">${esc(meta)}</div>
+            <div class="v21-active-meta v21-active-scores">${esc(meta)}</div>
           </div>
           <div class="v21-active-actions">
             <span class="v21-btn-resume v21-active-chevron" aria-hidden="true">${V21_ICO_PLAY}</span>
@@ -59176,11 +59739,30 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const alertEl = byId('v21-setup-alert');
     if (alertEl) { alertEl.hidden = true; alertEl.textContent = ''; }
   }
+  function backgammonSetupMode() {
+    try {
+      const api = global.BackgammonSetup;
+      if (api && typeof api.mode === 'function') return api.mode();
+    } catch (_) {}
+    return 'solo';
+  }
+  function setupGate() {
+    const g = gameById(selectedGame);
+    const n = setupParticipants().length;
+    const api = V116();
+    if (api && api.setupReadiness) return api.setupReadiness(g, n, { backgammonMode: g.id === 'backgammon' ? backgammonSetupMode() : '' });
+    const min = g.minPlayers || 1, max = g.maxPlayers || 0;
+    if (n < min) return { ready: false, startEnabled: false, label: 'Add ' + (min - n) + ' more player' + (min - n === 1 ? '' : 's') + ' (needs ' + min + ')' };
+    if (max && n > max) return { ready: false, startEnabled: false, label: g.name + ' supports up to ' + max + ' players' };
+    return { ready: true, startEnabled: true, label: 'Ready to play' };
+  }
   function v21SetupAlertText() {
+    const gate = setupGate();
+    if (!gate.ready && setupParticipants().length) return gate.label;
     const chosen = setupParticipants(), g = gameById(selectedGame);
-    const gMax = g.maxPlayers, gMin = g.id === '7wonders' ? g.minPlayers : 0;
-    if (gMin && chosen.length && chosen.length < gMin) return `${g.name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`;
-    if (gMax && chosen.length > gMax) return `${g.name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`;
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(g) : { min: g.minPlayers || 0, max: g.maxPlayers || 0 };
+    if (lim.min && chosen.length && chosen.length < lim.min) return `${g.name} needs at least ${lim.min} players — add ${lim.min - chosen.length} more to start.`;
+    if (lim.max && chosen.length > lim.max) return `${g.name} supports up to ${lim.max} players — deselect ${chosen.length - lim.max} to start.`;
     return '';
   }
   function v21RenderSetupAlert() {
@@ -59202,8 +59784,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
     const ver = v21SetupModeLabel();
+    const gate = setupGate();
+    const label = byId('v21-cta-label') || document.querySelector('.v21-cta-label');
+    if (label) {
+      label.textContent = gate.ready ? 'Ready to play' : gate.label;
+      label.classList.toggle('is-waiting', !gate.ready);
+    }
+    const startBtn = byId('btn-v21-start-scoring');
+    if (startBtn) {
+      startBtn.disabled = !gate.startEnabled;
+      startBtn.setAttribute('aria-disabled', gate.startEnabled ? 'false' : 'true');
+    }
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
-    const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(g) : { max: g.maxPlayers || 0 };
+    const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (lim.max ? `Up to ${lim.max} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
     const verLabel = document.querySelector('label[for="version-select"]');
     if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
@@ -59271,21 +59865,32 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function v21BackToGames() {
     v21ClearSetupAlerts(null);
     v21Step = 'choose'; v25Fx(() => { renderNew(); window.scrollTo(0, 0); });
+    if (!navFromPop) syncNavHistory(false);
     const card = document.querySelector(`#game-grid .game-card[data-game="${selectedGame}"]`);
     if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
   }
   function renderNew() {
     const grid = byId('game-grid');
+    const gridSig = GAMES.map((g) => g.id).join(',');
+    if (grid && grid.getAttribute('data-v116-sig') === gridSig && grid.childNodes && grid.childNodes.length) {
+      /* keep the existing tiles so a poll/refresh does not wipe Play */
+    } else if (grid) {
+    grid.setAttribute('data-v116-sig', gridSig);
     grid.innerHTML = GAMES.map((g) => `
       <div class="game-card" data-game="${g.id}" role="button" tabindex="0" onclick="selectGame('${g.id}')">
         ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async"${g.artPos ? ` style="object-position:${g.artPos}"` : ''}>` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
         <div class="overlay">${esc(g.name)}</div>
         <span class="v21-tile-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>`).join('');
+    }
     const g = gameById(selectedGame);
     if (!selectedVersion || !g.versions.includes(selectedVersion)) selectedVersion = g.versions[0];
     const sel = byId('version-select');
-    sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    const verSig = selectedGame + '|' + (g.versions || []).join('|') + '|' + selectedVersion;
+    if (sel && sel.getAttribute('data-v116-sig') !== verSig) {
+      sel.setAttribute('data-v116-sig', verSig);
+      sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    }
     sel.onchange = () => {
       selectedVersion = sel.value;
       if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
@@ -59355,6 +59960,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
+    if (!navFromPop) syncNavHistory(false);
   }
   function selectGame(id) {
     if (gameById(id).id !== id) return;
@@ -59377,17 +59983,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     hint.hidden = !show;
     hint.classList.toggle('hidden', !show);
   }
+  function setDupNameHint(show) {
+    const hint = byId('setup-dup-name-hint');
+    if (!hint) return;
+    hint.hidden = !show;
+    hint.classList.toggle('hidden', !show);
+    hint.textContent = 'Already added';
+  }
+  function setupRosterNames() {
+    const names = [];
+    try { setupParticipants().forEach((p) => { if (p && p.name) names.push(p.name); }); } catch (_) {}
+    players.forEach((p) => { if (p && !deselected.has(p)) names.push(p); });
+    if (selfPlayer && selfIncluded && selfPlayer.name) names.push(selfPlayer.name);
+    setupFriends.forEach((f) => { if (f && f.name) names.push(f.name); });
+    return names;
+  }
   function addPlayer() {
     const input = byId('new-player-name');
     const name = (input && input.value || '').trim();
     if (!name) {
       setEmptyNameHint(true);
+      setDupNameHint(false);
       if (input && input.focus) { try { input.focus(); } catch (_) {} }
       return;
     }
     setEmptyNameHint(false);
-    input.value = '';
     const existing = players.find((p) => p.toLowerCase() === name.toLowerCase());
+    const alreadySeated = !!(V116() && V116().findDuplicateName
+      ? V116().findDuplicateName(setupRosterNames(), name)
+      : setupRosterNames().some((n) => String(n).trim().toLowerCase() === name.toLowerCase()));
+    if (alreadySeated || (existing && !deselected.has(existing))) {
+      setDupNameHint(true);
+      if (input && input.focus) { try { input.focus(); } catch (_) {} }
+      return;
+    }
+    setDupNameHint(false);
+    input.value = '';
     if (existing) {
       deselected.delete(existing);
       renderSetupPlayers();
@@ -59470,7 +60101,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function startGame() {
     const chosen = setupParticipants();
     if (!chosen.length) { alert('Add and select at least one player'); return null; }
-    const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
+    const gate = setupGate();
+    if (!gate.startEnabled) { alert(gate.label); return null; }
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(gameById(selectedGame)) : { min: gameById(selectedGame).minPlayers || 0, max: gameById(selectedGame).maxPlayers || 0 };
+    const gMax = lim.max, gMin = lim.min;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
     if (selectedGame === 'backgammon') {
@@ -63834,8 +64468,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   v24Init();
 
+  function historyRenderSig() {
+    const entries = historyEntries();
+    return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
+      filter: historyFilter,
+      n: entries.length,
+      ids: entries.map((g) => [g && g.id, g && g.endTime, g && g.winner, (g && g.players || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
+    });
+  }
   function renderHistory() {
     const el = byId('history-list');
+    const sig = historyRenderSig();
+    if (sig === historyDomSig && el && el.innerHTML) return;
+    historyDomSig = sig;
     // v27: the hybrid History list (v27_history_list.js) owns #history-list when it is loaded; classic list below is the fallback
     const v27 = global.TallyItV27HistoryList;
     if (v27 && typeof v27.render === 'function' && el) { try { if (v27.render(el) !== false) return; } catch (e) { console.warn('[v27] history list failed, showing the classic list:', e); } }
@@ -64183,11 +64828,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     preview.innerHTML = html;
     setHidden(preview, !html);
   }
+  function setupPlayersSig() {
+    const ordered = setupParticipants();
+    return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
+      game: selectedGame,
+      step: v21Step,
+      self: selfPlayer && selfPlayer.name,
+      selfIncluded: !!selfIncluded,
+      players: players.slice(),
+      deselected: [...deselected],
+      friends: setupFriends.map((f) => f.userId + ':' + f.name),
+      group: setupGroup && setupGroup.id,
+      accepted: (social.friends.accepted || []).map((f) => f.userId + ':' + (f.name || f.displayName || '')),
+      groups: (social.groups || []).map((g) => g.id + ':' + g.name),
+      seats: ordered.map((p) => p.name),
+      seating: !!seatingOn()
+    });
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
     // A social refresh while the friend search is focused used to rewrite the chips and
     // results under the caret. Keep the focused field still and refresh after blur.
     if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
+    const sig = setupPlayersSig();
+    if (sig === setupDomSig && chipsEl.innerHTML) { v21UpdateSetupMeta(); return; }
+    setupDomSig = sig;
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
     const ordered = setupParticipants();
     if (seatingOn()) {
@@ -64801,7 +65466,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const input = byId('new-player-name');
     if (input) {
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
-      input.addEventListener('input', () => { if ((input.value || '').trim()) setEmptyNameHint(false); });
+      input.addEventListener('input', () => {
+        if ((input.value || '').trim()) setEmptyNameHint(false);
+        setDupNameHint(false);
+      });
     }
     bindPausedGamePrompt();
   });
@@ -64831,6 +65499,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   startGamesPoll();
   document.addEventListener('visibilitychange', maybeRefreshOnResume);
   global.addEventListener('focus', maybeRefreshOnResume);
+  try {
+    if (global.history && typeof global.history.replaceState === 'function') {
+      global.history.replaceState(currentNavState(), '');
+      navReady = true;
+    }
+    global.addEventListener('popstate', onNavPop);
+  } catch (_) {}
 
   // One dock entry per game type. Keys match currentGame.type / ScoreTracker.GAMES[].id.
   function registerDockGames() {
@@ -68913,8 +69588,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!tokens.length) return list.slice();
 
     const V = global.TallyItVariations;
+    const Nav = global.TallyItV116 || (typeof require === 'function' ? (function () { try { return require('./v116_setup_nav.js'); } catch (_) { return null; } })() : null);
     return list.filter((g) => {
       if (!g) return false;
+      if (Nav && typeof Nav.gameMatchesQuery === 'function' && Nav.gameMatchesQuery(g, query)) return true;
       const parts = [];
       if (typeof g === 'string') {
         parts.push(g);
@@ -68935,6 +69612,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
       }
       const haystack = parts.filter(Boolean).join(' ').toLowerCase();
+      const folded = Nav && Nav.foldSearchText ? Nav.foldSearchText(query) : '';
+      const foldedHay = Nav && Nav.foldSearchText ? Nav.foldSearchText(haystack) : haystack;
+      if (folded && folded.split(/\s+/).filter(Boolean).every((t) => foldedHay.includes(t))) return true;
       return tokens.every((t) => haystack.includes(t));
     });
   }
@@ -76682,12 +77362,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   const sheetCount = (groups) => (dateLabel() ? 1 : 0) + (F.player ? 1 : 0) + (activeGroup(groups) !== 'all' ? 1 : 0);
 
+  let lastRenderSig = '';
   function render(listEl) {
     const list = listEl || doc.getElementById('history-list'); if (!list) return false;
     const view = doc.getElementById('view-history'); if (view) view.classList.add('v27-hl-on');
     const tools = ensureTools(list);
     const now = nowMs(), groups = groupsList();
     const all = entries().filter(Boolean).map((g) => ({ g, gk: gameKeyOf(g), t: whenOf(g) }));
+    const sig = JSON.stringify({
+      q: F.q, games: F.games, date: F.date, from: F.from, to: F.to, player: F.player, group: F.group,
+      day: Math.floor(now / 86400000),
+      ids: all.map((x) => [x.g && x.g.id, x.t, x.g && x.g.winner, ((x.g && x.g.players) || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
+    });
+    if (sig === lastRenderSig && list.innerHTML) return true;
+    lastRenderSig = sig;
     all.sort((a, b) => (Number.isFinite(b.t) ? b.t : -Infinity) - (Number.isFinite(a.t) ? a.t : -Infinity));
     const shown = all.filter((x) => matches(x.g, x.gk, groups));
 
@@ -87093,9 +87781,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return { view: view, setupStep: step };
   }
 
+  let openedFromMenu = false;
+
   function hide() {
-    setDismissed();
+    if (!openedFromMenu) setDismissed();
+    openedFromMenu = false;
     if (sheet) sheet.hidden = true;
+  }
+
+  function closeMenus() {
+    const Nav = global.TallyItV116;
+    if (Nav && typeof Nav.closeOpenMenus === 'function') Nav.closeOpenMenus(doc);
+    else {
+      try { if (typeof global.closeHeaderMenu === 'function') global.closeHeaderMenu(); } catch (_) {}
+    }
+  }
+
+  function currentCopy() {
+    const Nav = global.TallyItV116;
+    const ua = (global.navigator && navigator.userAgent) || '';
+    if (Nav && typeof Nav.installTipCopy === 'function') {
+      return Nav.installTipCopy({
+        ua: ua,
+        nav: global.navigator,
+        standalone: standaloneNow(),
+        canPrompt: !!deferredPrompt
+      });
+    }
+    const ios = UX.isIosDevice(ua, global.navigator);
+    return UX.installTipCopy({ ios: ios, canPrompt: !!deferredPrompt });
   }
 
   function ensureSheet() {
@@ -87127,9 +87841,33 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       + '<span class="tt-install-glyph">' + (STEP_ICONS[i] || IC_CHECK) + '</span></div>';
   }
 
-  function render() {
+  function paint(copy) {
     ensureCss();
     const root = ensureSheet();
+    const steps = (copy.steps || []).map(stepHtml).join('');
+    const note = copy.installedNote ? '<p class="tt-install-note">' + copy.installedNote + '</p>' : '';
+    const foot = copy.footnote ? '<p class="tt-install-foot">' + copy.footnote + '</p>' : '';
+    root.innerHTML = '<div class="tt-install-scrim" data-tt-install-scrim="1"></div>'
+      + '<div class="tt-install-sheet">'
+      + '<div class="tt-install-handle" aria-hidden="true"></div>'
+      + '<div class="tt-install-head">'
+      + '<img class="tt-install-icon" src="assets/icons/apple-touch-icon.png" alt="" width="44" height="44">'
+      + '<div class="tt-install-copy"><h2 id="tt-install-tip-title">' + copy.title + '</h2>'
+      + '<p class="tt-install-sub">' + copy.subtitle + '</p></div>'
+      + '<button type="button" class="tt-install-x" data-tt-install-x="1" aria-label="Close">×</button>'
+      + '</div>'
+      + note
+      + steps
+      + (copy.installLabel ? '<button type="button" class="tt-install-go" data-tt-install-go="1">' + copy.installLabel + '</button>' : '')
+      + '<button type="button" class="tt-install-later" data-tt-install-later="1">' + copy.dismissLabel + '</button>'
+      + foot
+      + '</div>';
+    root.hidden = false;
+  }
+
+  function render() {
+    const root = ensureSheet();
+    if (openedFromMenu) { paint(currentCopy()); return; }
     const screen = playScreen();
     const show = UX.shouldShowInstallTip({
       standalone: standaloneNow(),
@@ -87140,24 +87878,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       setupStep: screen.setupStep
     });
     if (!show) { root.hidden = true; return; }
-    const ios = UX.isIosDevice(global.navigator && navigator.userAgent, global.navigator);
-    const copy = UX.installTipCopy({ ios: ios, canPrompt: !!deferredPrompt });
-    const steps = (copy.steps || []).map(stepHtml).join('');
-    root.innerHTML = '<div class="tt-install-scrim" data-tt-install-scrim="1"></div>'
-      + '<div class="tt-install-sheet">'
-      + '<div class="tt-install-handle" aria-hidden="true"></div>'
-      + '<div class="tt-install-head">'
-      + '<img class="tt-install-icon" src="assets/icons/apple-touch-icon.png" alt="" width="44" height="44">'
-      + '<div class="tt-install-copy"><h2 id="tt-install-tip-title">' + copy.title + '</h2>'
-      + '<p class="tt-install-sub">' + copy.subtitle + '</p></div>'
-      + '<button type="button" class="tt-install-x" data-tt-install-x="1" aria-label="Close">×</button>'
-      + '</div>'
-      + steps
-      + (copy.installLabel ? '<button type="button" class="tt-install-go" data-tt-install-go="1">' + copy.installLabel + '</button>' : '')
-      + '<button type="button" class="tt-install-later" data-tt-install-later="1">' + copy.dismissLabel + '</button>'
-      + '<p class="tt-install-foot">On Android Chrome: menu ⋮ then <strong>Add to Home screen</strong></p>'
-      + '</div>';
-    root.hidden = false;
+    const menu = doc.getElementById('v20-header-menu');
+    if (menu && !menu.hidden) return;
+    paint(currentCopy());
+  }
+
+  function open() {
+    closeMenus();
+    openedFromMenu = true;
+    paint(currentCopy());
   }
 
   global.addEventListener('beforeinstallprompt', (e) => {
@@ -87173,7 +87902,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   doc.addEventListener('click', () => { setTimeout(kick, 0); }, true);
   global.addEventListener('pageshow', kick);
 
-  global.TallyItInstallTip = { render: render, dismissed: dismissed };
+  global.TallyItInstallTip = { render: render, open: open, dismissed: dismissed };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

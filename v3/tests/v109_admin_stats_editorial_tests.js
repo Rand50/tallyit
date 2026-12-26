@@ -13,7 +13,7 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e.message); }
 }
 
-const BUILD = 'v115-scoring-bugs-2026-12-26';
+const BUILD = 'v116-setup-nav-2026-12-26';
 
 t('BUILD, CACHE_NAME, and the built page stamp are ' + BUILD, () => {
   assert.match(read('v3/build.py'), new RegExp("^BUILD = '" + BUILD + "'", 'm'));

@@ -74,6 +74,9 @@
   // v22: a session's House Rules can flip high/low scoring
   const isLowGame = (game) => (game && typeof game.lowWins === 'boolean' ? game.lowWins : !!gameById(game && game.type).low);
   const gameById = (id) => GAMES.find((g) => g.id === id) || GAMES[GAMES.length - 1];
+  const V116 = () => global.TallyItV116 || null;
+  let setupDomSig = '', historyDomSig = '', homeDomSig = '', newDomSig = '';
+  let navFromPop = false, navReady = false;
 
   const FLIP7_COLORS = {
     0: '#1a1a1a', 1: '#4a90d9', 2: '#f4d03f', 3: '#e74c3c', 4: '#27ae60', 5: '#2ecc71', 6: '#8e44ad',
@@ -535,6 +538,62 @@
     if (scr) { scr.hidden = false; scr.classList.remove('hidden'); scr.classList.add('active'); }
     try { window.scrollTo(0, 0); } catch (_) {}
   }
+  function currentNavState() {
+    const api = V116();
+    if (api && api.navStateFor) return api.navStateFor(currentView, v21Step, currentGame && currentGame.id);
+    if (currentView === 'active') return { ttNav: 'game', id: currentGame && currentGame.id || '' };
+    if (currentView === 'new' && v21Step === 'setup') return { ttNav: 'setup' };
+    if (currentView === 'history') return { ttNav: 'history' };
+    if (currentView === 'social') return { ttNav: 'social' };
+    return { ttNav: 'play' };
+  }
+  function syncNavHistory(replace) {
+    try {
+      if (!global.history || typeof global.history.pushState !== 'function') return;
+      const next = currentNavState();
+      const cur = global.history.state;
+      const same = cur && cur.ttNav === next.ttNav && String(cur.id || '') === String(next.id || '');
+      if (same && !replace) return;
+      if (replace || !navReady) global.history.replaceState(next, '');
+      else global.history.pushState(next, '');
+      navReady = true;
+    } catch (_) {}
+  }
+  function applyNavState(st) {
+    navFromPop = true;
+    try {
+      if (!st || !st.ttNav || st.ttNav === 'play') {
+        if (currentView === 'active' && currentGame && SESS()) v21ParkCurrent();
+        v21Step = 'choose';
+        showView('new');
+        return;
+      }
+      if (st.ttNav === 'setup') {
+        v21HoldStep = true;
+        try { showView('new'); } finally { v21HoldStep = false; }
+        v21Step = 'setup';
+        v21ApplyStep();
+        return;
+      }
+      if (st.ttNav === 'game') {
+        if (st.id) resumeGame(st.id);
+        else if (currentGame) showView('active');
+        else showView('new');
+        return;
+      }
+      if (st.ttNav === 'history' || st.ttNav === 'social') showView(st.ttNav);
+      else showView('new');
+    } finally { navFromPop = false; }
+  }
+  function onNavPop(e) {
+    const st = e && e.state;
+    if (st && (st.ttSheet || st.v25drill)) return;
+    if (st && st.ttNav) { applyNavState(st); return; }
+    if (currentView === 'active' || (currentView === 'new' && v21Step === 'setup')) {
+      applyNavState({ ttNav: 'play' });
+      try { if (global.history && global.history.pushState) global.history.pushState({ ttNav: 'play' }, ''); } catch (_) {}
+    }
+  }
   function showView(v) {
     const guard = global.TallyAuthGuard;
     if (guard && typeof guard.gate === 'function') {
@@ -562,6 +621,7 @@
     if (v === 'social') { renderSocial(); refreshSocial(); }
     if (v === 'active') renderActive();
     window.scrollTo(0, 0);
+    if (!navFromPop) syncNavHistory(false);
   }
   // v25 polish: every view / setup-step change goes through TallyItV25Fx.wrap (synchronous; plain pass-through if the module is absent)
   function v25Fx(fn) { const f = window.TallyItV25Fx; return f && f.wrap ? f.wrap(fn) : fn(); }
@@ -573,6 +633,12 @@
     if (!g) return 'Resume Active Game';
     const n = (g.players || []).length, teams = g.type === 'nertz' && g.nertzMode === 'teams';
     return `${gameLabel(g)} · ${n} ${teams ? (n === 1 ? 'team' : 'teams') : (n === 1 ? 'player' : 'players')}`;
+  }
+  function sessionScoreLine(g) {
+    const api = V116();
+    const players = (g && g.players) || [];
+    if (api && api.scoreLine) return api.scoreLine(players, { teams: !!(g && g.type === 'nertz' && g.nertzMode === 'teams') });
+    return players.map((p) => (p && p.name ? p.name : 'Player') + ' ' + (Number(p && p.score) || 0)).join(' · ');
   }
   function renderHome() {
     const rb = byId('btn-resume-game'), row = byId('home-resume-row'), discardBtn = byId('btn-resume-discard');
@@ -587,15 +653,21 @@
     }
     const meta = byId('home-resume-meta');
     if (meta) meta.textContent = resumeMeta(hgame);
-    if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) : 'Resume Active Game');
+    const scoresEl = byId('home-resume-scores');
+    if (scoresEl) scoresEl.textContent = hgame ? sessionScoreLine(hgame) : '';
+    if (rb) rb.setAttribute('aria-label', hgame ? 'Resume ' + resumeMeta(hgame) + (sessionScoreLine(hgame) ? ' · ' + sessionScoreLine(hgame) : '') : 'Resume Active Game');
     v21RenderActiveGames(hg ? hg.id : null);
     if (currentUser) v24RefreshSuggestions();
     const el = byId('recent-list');
     if (!el) return;
-    el.innerHTML = history.length
+    const recentHtml = history.length
       ? history.slice(0, 5).map((g) => `<div class="recent-item"><strong>${esc(gameLabel(g))}</strong> · ${g.winner ? esc(g.winner) + ' won' : 'No winner'}
           <div class="small">${esc(new Date(g.endTime || g.startTime || Date.now()).toLocaleDateString())} · ${(g.players || []).map((p) => esc(p.name) + ' ' + p.score).join(', ')}</div></div>`).join('')
       : '<p class="small">No games yet — tap Play to start.</p>';
+    const homeSig = (V116() && V116().fingerprint) ? V116().fingerprint({ resume: resumeMeta(hgame), scores: sessionScoreLine(hgame), recent: recentHtml, open: listOpenGames().map((s) => s.id + ':' + (s.updatedAt || '') + ':' + (s.playersSummary || '') + ':' + (s.leaderText || '')) }) : recentHtml;
+    if (homeSig === homeDomSig && el.innerHTML) return;
+    homeDomSig = homeSig;
+    el.innerHTML = recentHtml;
   }
 
   // v21: In Progress list (every open game except the one featured in the Resume card above)
@@ -612,15 +684,19 @@
     if (cnt) cnt.textContent = all.length + ' open';
     setHidden(sec, !all.length && !featuredId);
     setHidden(list, !shown.length);
+    const listSig = shown.map((s) => [s.id, s.updatedAt, s.playersSummary, s.leaderText, s.roundLabel, sessionScoreLine(s.snapshot || {})].join(':')).join('|');
+    if (list.getAttribute('data-v116-sig') === listSig && list.innerHTML) return;
+    list.setAttribute('data-v116-sig', listSig);
     list.innerHTML = shown.map((s) => {
       const g = s.snapshot || {}, name = s.gameName || gameById(s.gameKey || g.type).name;
       const ver = v21ShortVersion(s.versionLabel || g.version);
-      const meta = [s.playersSummary, s.leaderText, s.roundLabel].filter(Boolean).join(' · ');
+      const scores = sessionScoreLine(g);
+      const meta = [scores || s.playersSummary, s.roundLabel].filter(Boolean).join(' · ');
       const sid = esc(s.id);
-      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
+      return `<div class="v21-active-card" data-session-id="${sid}" data-game="${esc(s.gameKey || g.type || '')}" role="button" tabindex="0" aria-label="Resume ${esc(name)}${scores ? ' · ' + esc(scores) : ''}" onclick="resumeGame('${sid}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();resumeGame('${sid}')}">
           <div class="v21-active-info">
             <div class="v21-active-title-row"><span class="v21-active-name">${esc(name)}</span>${ver ? `<span class="v21-active-var">${esc(ver)}</span>` : ''}</div>
-            <div class="v21-active-meta">${esc(meta)}</div>
+            <div class="v21-active-meta v21-active-scores">${esc(meta)}</div>
           </div>
           <div class="v21-active-actions">
             <span class="v21-btn-resume v21-active-chevron" aria-hidden="true">${V21_ICO_PLAY}</span>
@@ -691,11 +767,30 @@
     const alertEl = byId('v21-setup-alert');
     if (alertEl) { alertEl.hidden = true; alertEl.textContent = ''; }
   }
+  function backgammonSetupMode() {
+    try {
+      const api = global.BackgammonSetup;
+      if (api && typeof api.mode === 'function') return api.mode();
+    } catch (_) {}
+    return 'solo';
+  }
+  function setupGate() {
+    const g = gameById(selectedGame);
+    const n = setupParticipants().length;
+    const api = V116();
+    if (api && api.setupReadiness) return api.setupReadiness(g, n, { backgammonMode: g.id === 'backgammon' ? backgammonSetupMode() : '' });
+    const min = g.minPlayers || 1, max = g.maxPlayers || 0;
+    if (n < min) return { ready: false, startEnabled: false, label: 'Add ' + (min - n) + ' more player' + (min - n === 1 ? '' : 's') + ' (needs ' + min + ')' };
+    if (max && n > max) return { ready: false, startEnabled: false, label: g.name + ' supports up to ' + max + ' players' };
+    return { ready: true, startEnabled: true, label: 'Ready to play' };
+  }
   function v21SetupAlertText() {
+    const gate = setupGate();
+    if (!gate.ready && setupParticipants().length) return gate.label;
     const chosen = setupParticipants(), g = gameById(selectedGame);
-    const gMax = g.maxPlayers, gMin = g.id === '7wonders' ? g.minPlayers : 0;
-    if (gMin && chosen.length && chosen.length < gMin) return `${g.name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`;
-    if (gMax && chosen.length > gMax) return `${g.name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`;
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(g) : { min: g.minPlayers || 0, max: g.maxPlayers || 0 };
+    if (lim.min && chosen.length && chosen.length < lim.min) return `${g.name} needs at least ${lim.min} players — add ${lim.min - chosen.length} more to start.`;
+    if (lim.max && chosen.length > lim.max) return `${g.name} supports up to ${lim.max} players — deselect ${chosen.length - lim.max} to start.`;
     return '';
   }
   function v21RenderSetupAlert() {
@@ -717,8 +812,20 @@
     const el = byId('v21-cta-meta'); if (!el) return;
     const n = setupParticipants().length, g = gameById(selectedGame);
     const ver = v21SetupModeLabel();
+    const gate = setupGate();
+    const label = byId('v21-cta-label') || document.querySelector('.v21-cta-label');
+    if (label) {
+      label.textContent = gate.ready ? 'Ready to play' : gate.label;
+      label.classList.toggle('is-waiting', !gate.ready);
+    }
+    const startBtn = byId('btn-v21-start-scoring');
+    if (startBtn) {
+      startBtn.disabled = !gate.startEnabled;
+      startBtn.setAttribute('aria-disabled', gate.startEnabled ? 'false' : 'true');
+    }
     el.textContent = n ? `${n} ${n === 1 ? 'player' : 'players'} · ${ver}` : `Add players · ${ver}`;
-    const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (g.maxPlayers ? `Up to ${g.maxPlayers} players · ` : '') + ver;
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(g) : { max: g.maxPlayers || 0 };
+    const hs = byId('v23-hero-sub'); if (hs) hs.textContent = (lim.max ? `Up to ${lim.max} players · ` : '') + ver;
     v61UpdateGameOptionsSummary(ver);
     const verLabel = document.querySelector('label[for="version-select"]');
     if (verLabel) verLabel.textContent = selectedGame === 'harmonies' ? 'Board side' : 'Version / Scoring rules';
@@ -786,21 +893,32 @@
   function v21BackToGames() {
     v21ClearSetupAlerts(null);
     v21Step = 'choose'; v25Fx(() => { renderNew(); window.scrollTo(0, 0); });
+    if (!navFromPop) syncNavHistory(false);
     const card = document.querySelector(`#game-grid .game-card[data-game="${selectedGame}"]`);
     if (card && card.scrollIntoView) card.scrollIntoView({ block: 'nearest' });
   }
   function renderNew() {
     const grid = byId('game-grid');
+    const gridSig = GAMES.map((g) => g.id).join(',');
+    if (grid && grid.getAttribute('data-v116-sig') === gridSig && grid.childNodes && grid.childNodes.length) {
+      /* keep the existing tiles so a poll/refresh does not wipe Play */
+    } else if (grid) {
+    grid.setAttribute('data-v116-sig', gridSig);
     grid.innerHTML = GAMES.map((g) => `
       <div class="game-card" data-game="${g.id}" role="button" tabindex="0" onclick="selectGame('${g.id}')">
         ${g.img ? (g.fit === 'contain' ? `<img class="game-art-bg" src="${g.img}" alt="" aria-hidden="true" draggable="false">` : '') + `<img class="game-art${g.fit === 'contain' ? ' contain' : ''}" src="${g.img}" alt="" draggable="false" decoding="async"${g.artPos ? ` style="object-position:${g.artPos}"` : ''}>` : `<div class="game-icon" aria-hidden="true">${g.icon}</div>`}
         <div class="overlay">${esc(g.name)}</div>
         <span class="v21-tile-cue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>
       </div>`).join('');
+    }
     const g = gameById(selectedGame);
     if (!selectedVersion || !g.versions.includes(selectedVersion)) selectedVersion = g.versions[0];
     const sel = byId('version-select');
-    sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    const verSig = selectedGame + '|' + (g.versions || []).join('|') + '|' + selectedVersion;
+    if (sel && sel.getAttribute('data-v116-sig') !== verSig) {
+      sel.setAttribute('data-v116-sig', verSig);
+      sel.innerHTML = g.versions.map((v) => `<option ${v === selectedVersion ? 'selected' : ''}>${esc(v)}</option>`).join('');
+    }
     sel.onchange = () => {
       selectedVersion = sel.value;
       if (selectedGame === 'wingspan' && V22() && typeof V22().setRule === 'function') {
@@ -870,6 +988,7 @@
     v21ClearSetupAlerts(id);
     selectedGame = id; selectedVersion = null; v21Step = 'setup'; rematchRoster = null; setupSeatOrder = []; unseatGuestsForFreshSetup();
     if (currentView === 'new') v25Fx(() => { renderNew(); window.scrollTo(0, 0); }); else v21OpenSetup();
+    if (!navFromPop) syncNavHistory(false);
   }
   function selectGame(id) {
     if (gameById(id).id !== id) return;
@@ -892,17 +1011,42 @@
     hint.hidden = !show;
     hint.classList.toggle('hidden', !show);
   }
+  function setDupNameHint(show) {
+    const hint = byId('setup-dup-name-hint');
+    if (!hint) return;
+    hint.hidden = !show;
+    hint.classList.toggle('hidden', !show);
+    hint.textContent = 'Already added';
+  }
+  function setupRosterNames() {
+    const names = [];
+    try { setupParticipants().forEach((p) => { if (p && p.name) names.push(p.name); }); } catch (_) {}
+    players.forEach((p) => { if (p && !deselected.has(p)) names.push(p); });
+    if (selfPlayer && selfIncluded && selfPlayer.name) names.push(selfPlayer.name);
+    setupFriends.forEach((f) => { if (f && f.name) names.push(f.name); });
+    return names;
+  }
   function addPlayer() {
     const input = byId('new-player-name');
     const name = (input && input.value || '').trim();
     if (!name) {
       setEmptyNameHint(true);
+      setDupNameHint(false);
       if (input && input.focus) { try { input.focus(); } catch (_) {} }
       return;
     }
     setEmptyNameHint(false);
-    input.value = '';
     const existing = players.find((p) => p.toLowerCase() === name.toLowerCase());
+    const alreadySeated = !!(V116() && V116().findDuplicateName
+      ? V116().findDuplicateName(setupRosterNames(), name)
+      : setupRosterNames().some((n) => String(n).trim().toLowerCase() === name.toLowerCase()));
+    if (alreadySeated || (existing && !deselected.has(existing))) {
+      setDupNameHint(true);
+      if (input && input.focus) { try { input.focus(); } catch (_) {} }
+      return;
+    }
+    setDupNameHint(false);
+    input.value = '';
     if (existing) {
       deselected.delete(existing);
       renderSetupPlayers();
@@ -985,7 +1129,10 @@
   function startGame() {
     const chosen = setupParticipants();
     if (!chosen.length) { alert('Add and select at least one player'); return null; }
-    const gMax = gameById(selectedGame).maxPlayers, gMin = gameById(selectedGame).id === '7wonders' ? gameById(selectedGame).minPlayers : 0;
+    const gate = setupGate();
+    if (!gate.startEnabled) { alert(gate.label); return null; }
+    const lim = (V116() && V116().playerLimits) ? V116().playerLimits(gameById(selectedGame)) : { min: gameById(selectedGame).minPlayers || 0, max: gameById(selectedGame).maxPlayers || 0 };
+    const gMax = lim.max, gMin = lim.min;
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
     if (selectedGame === 'backgammon') {
@@ -5349,8 +5496,19 @@
   }
   v24Init();
 
+  function historyRenderSig() {
+    const entries = historyEntries();
+    return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
+      filter: historyFilter,
+      n: entries.length,
+      ids: entries.map((g) => [g && g.id, g && g.endTime, g && g.winner, (g && g.players || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
+    });
+  }
   function renderHistory() {
     const el = byId('history-list');
+    const sig = historyRenderSig();
+    if (sig === historyDomSig && el && el.innerHTML) return;
+    historyDomSig = sig;
     // v27: the hybrid History list (v27_history_list.js) owns #history-list when it is loaded; classic list below is the fallback
     const v27 = global.TallyItV27HistoryList;
     if (v27 && typeof v27.render === 'function' && el) { try { if (v27.render(el) !== false) return; } catch (e) { console.warn('[v27] history list failed, showing the classic list:', e); } }
@@ -5698,11 +5856,31 @@
     preview.innerHTML = html;
     setHidden(preview, !html);
   }
+  function setupPlayersSig() {
+    const ordered = setupParticipants();
+    return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
+      game: selectedGame,
+      step: v21Step,
+      self: selfPlayer && selfPlayer.name,
+      selfIncluded: !!selfIncluded,
+      players: players.slice(),
+      deselected: [...deselected],
+      friends: setupFriends.map((f) => f.userId + ':' + f.name),
+      group: setupGroup && setupGroup.id,
+      accepted: (social.friends.accepted || []).map((f) => f.userId + ':' + (f.name || f.displayName || '')),
+      groups: (social.groups || []).map((g) => g.id + ':' + g.name),
+      seats: ordered.map((p) => p.name),
+      seating: !!seatingOn()
+    });
+  }
   function renderSetupPlayers() {
     const chipsEl = byId('player-chips'); if (!chipsEl) return;
     // A social refresh while the friend search is focused used to rewrite the chips and
     // results under the caret. Keep the focused field still and refresh after blur.
     if (setupSearchFocused()) { syncSetupFriendSearch(); return; }
+    const sig = setupPlayersSig();
+    if (sig === setupDomSig && chipsEl.innerHTML) { v21UpdateSetupMeta(); return; }
+    setupDomSig = sig;
     const ui = SUI(), chips = [], hide = hiddenRosterNames();
     const ordered = setupParticipants();
     if (seatingOn()) {
@@ -6316,7 +6494,10 @@
     const input = byId('new-player-name');
     if (input) {
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addPlayer(); } });
-      input.addEventListener('input', () => { if ((input.value || '').trim()) setEmptyNameHint(false); });
+      input.addEventListener('input', () => {
+        if ((input.value || '').trim()) setEmptyNameHint(false);
+        setDupNameHint(false);
+      });
     }
     bindPausedGamePrompt();
   });
@@ -6346,6 +6527,13 @@
   startGamesPoll();
   document.addEventListener('visibilitychange', maybeRefreshOnResume);
   global.addEventListener('focus', maybeRefreshOnResume);
+  try {
+    if (global.history && typeof global.history.replaceState === 'function') {
+      global.history.replaceState(currentNavState(), '');
+      navReady = true;
+    }
+    global.addEventListener('popstate', onNavPop);
+  } catch (_) {}
 
   // One dock entry per game type. Keys match currentGame.type / ScoreTracker.GAMES[].id.
   function registerDockGames() {

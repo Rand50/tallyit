@@ -90,9 +90,35 @@
     return { view: view, setupStep: step };
   }
 
+  let openedFromMenu = false;
+
   function hide() {
-    setDismissed();
+    if (!openedFromMenu) setDismissed();
+    openedFromMenu = false;
     if (sheet) sheet.hidden = true;
+  }
+
+  function closeMenus() {
+    const Nav = global.TallyItV116;
+    if (Nav && typeof Nav.closeOpenMenus === 'function') Nav.closeOpenMenus(doc);
+    else {
+      try { if (typeof global.closeHeaderMenu === 'function') global.closeHeaderMenu(); } catch (_) {}
+    }
+  }
+
+  function currentCopy() {
+    const Nav = global.TallyItV116;
+    const ua = (global.navigator && navigator.userAgent) || '';
+    if (Nav && typeof Nav.installTipCopy === 'function') {
+      return Nav.installTipCopy({
+        ua: ua,
+        nav: global.navigator,
+        standalone: standaloneNow(),
+        canPrompt: !!deferredPrompt
+      });
+    }
+    const ios = UX.isIosDevice(ua, global.navigator);
+    return UX.installTipCopy({ ios: ios, canPrompt: !!deferredPrompt });
   }
 
   function ensureSheet() {
@@ -124,9 +150,33 @@
       + '<span class="tt-install-glyph">' + (STEP_ICONS[i] || IC_CHECK) + '</span></div>';
   }
 
-  function render() {
+  function paint(copy) {
     ensureCss();
     const root = ensureSheet();
+    const steps = (copy.steps || []).map(stepHtml).join('');
+    const note = copy.installedNote ? '<p class="tt-install-note">' + copy.installedNote + '</p>' : '';
+    const foot = copy.footnote ? '<p class="tt-install-foot">' + copy.footnote + '</p>' : '';
+    root.innerHTML = '<div class="tt-install-scrim" data-tt-install-scrim="1"></div>'
+      + '<div class="tt-install-sheet">'
+      + '<div class="tt-install-handle" aria-hidden="true"></div>'
+      + '<div class="tt-install-head">'
+      + '<img class="tt-install-icon" src="assets/icons/apple-touch-icon.png" alt="" width="44" height="44">'
+      + '<div class="tt-install-copy"><h2 id="tt-install-tip-title">' + copy.title + '</h2>'
+      + '<p class="tt-install-sub">' + copy.subtitle + '</p></div>'
+      + '<button type="button" class="tt-install-x" data-tt-install-x="1" aria-label="Close">×</button>'
+      + '</div>'
+      + note
+      + steps
+      + (copy.installLabel ? '<button type="button" class="tt-install-go" data-tt-install-go="1">' + copy.installLabel + '</button>' : '')
+      + '<button type="button" class="tt-install-later" data-tt-install-later="1">' + copy.dismissLabel + '</button>'
+      + foot
+      + '</div>';
+    root.hidden = false;
+  }
+
+  function render() {
+    const root = ensureSheet();
+    if (openedFromMenu) { paint(currentCopy()); return; }
     const screen = playScreen();
     const show = UX.shouldShowInstallTip({
       standalone: standaloneNow(),
@@ -137,24 +187,15 @@
       setupStep: screen.setupStep
     });
     if (!show) { root.hidden = true; return; }
-    const ios = UX.isIosDevice(global.navigator && navigator.userAgent, global.navigator);
-    const copy = UX.installTipCopy({ ios: ios, canPrompt: !!deferredPrompt });
-    const steps = (copy.steps || []).map(stepHtml).join('');
-    root.innerHTML = '<div class="tt-install-scrim" data-tt-install-scrim="1"></div>'
-      + '<div class="tt-install-sheet">'
-      + '<div class="tt-install-handle" aria-hidden="true"></div>'
-      + '<div class="tt-install-head">'
-      + '<img class="tt-install-icon" src="assets/icons/apple-touch-icon.png" alt="" width="44" height="44">'
-      + '<div class="tt-install-copy"><h2 id="tt-install-tip-title">' + copy.title + '</h2>'
-      + '<p class="tt-install-sub">' + copy.subtitle + '</p></div>'
-      + '<button type="button" class="tt-install-x" data-tt-install-x="1" aria-label="Close">×</button>'
-      + '</div>'
-      + steps
-      + (copy.installLabel ? '<button type="button" class="tt-install-go" data-tt-install-go="1">' + copy.installLabel + '</button>' : '')
-      + '<button type="button" class="tt-install-later" data-tt-install-later="1">' + copy.dismissLabel + '</button>'
-      + '<p class="tt-install-foot">On Android Chrome: menu ⋮ then <strong>Add to Home screen</strong></p>'
-      + '</div>';
-    root.hidden = false;
+    const menu = doc.getElementById('v20-header-menu');
+    if (menu && !menu.hidden) return;
+    paint(currentCopy());
+  }
+
+  function open() {
+    closeMenus();
+    openedFromMenu = true;
+    paint(currentCopy());
   }
 
   global.addEventListener('beforeinstallprompt', (e) => {
@@ -170,5 +211,5 @@
   doc.addEventListener('click', () => { setTimeout(kick, 0); }, true);
   global.addEventListener('pageshow', kick);
 
-  global.TallyItInstallTip = { render: render, dismissed: dismissed };
+  global.TallyItInstallTip = { render: render, open: open, dismissed: dismissed };
 })(typeof window !== 'undefined' ? window : globalThis);

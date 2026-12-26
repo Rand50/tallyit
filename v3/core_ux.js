@@ -175,6 +175,10 @@
 
   function installTipCopy(opts) {
     opts = opts || {};
+    const Nav = global.TallyItV116 || (typeof require === 'function' ? (function () { try { return require('./v116_setup_nav.js'); } catch (_) { return null; } })() : null);
+    if (Nav && typeof Nav.installTipCopy === 'function' && (opts.env || opts.ua || opts.standalone || opts.forceEnv)) {
+      return Nav.installTipCopy(opts);
+    }
     return {
       title: 'Keep TallyIt on your Home Screen',
       subtitle: 'Opens full screen, like an app. Takes a few seconds.',

@@ -526,6 +526,10 @@ __V20_FS_TRIGGER__
             <span>Edit Name</span>
           </button>
 __V20_ADMIN_TRIGGER__
+          <button type="button" id="btn-menu-install" class="v20-hmenu-item" role="menuitem" onclick="window.closeHeaderMenu && closeHeaderMenu(); window.TallyItInstallTip && TallyItInstallTip.open && TallyItInstallTip.open()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+            <span>Keep TallyIt on your Home Screen</span>
+          </button>
           <button type="button" id="btn-menu-fullscreen" class="v20-hmenu-item" role="menuitem" onclick="window.closeHeaderMenu && closeHeaderMenu(); window.toggleFullscreen && toggleFullscreen()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
             <span id="btn-menu-fullscreen-label">Full Screen</span>
@@ -626,6 +630,7 @@ __V21_SETUP_HEADER__
             <button class="btn tt-icon-btn" type="button" id="btn-add-player" onclick="addPlayer()" aria-label="Add a player"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
           </div>
           <p class="setup-empty-name-hint" id="setup-empty-name-hint" role="status" hidden>Type a name first</p>
+          <p class="setup-dup-name-hint" id="setup-dup-name-hint" role="status" hidden>Already added</p>
         </div>
         <p id="v62-solo-hint" class="v62-solo-hint" role="status" hidden></p>
 

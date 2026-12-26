@@ -1098,8 +1098,10 @@
     if (!tokens.length) return list.slice();
 
     const V = global.TallyItVariations;
+    const Nav = global.TallyItV116 || (typeof require === 'function' ? (function () { try { return require('./v116_setup_nav.js'); } catch (_) { return null; } })() : null);
     return list.filter((g) => {
       if (!g) return false;
+      if (Nav && typeof Nav.gameMatchesQuery === 'function' && Nav.gameMatchesQuery(g, query)) return true;
       const parts = [];
       if (typeof g === 'string') {
         parts.push(g);
@@ -1120,6 +1122,9 @@
         }
       }
       const haystack = parts.filter(Boolean).join(' ').toLowerCase();
+      const folded = Nav && Nav.foldSearchText ? Nav.foldSearchText(query) : '';
+      const foldedHay = Nav && Nav.foldSearchText ? Nav.foldSearchText(haystack) : haystack;
+      if (folded && folded.split(/\s+/).filter(Boolean).every((t) => foldedHay.includes(t))) return true;
       return tokens.every((t) => haystack.includes(t));
     });
   }
