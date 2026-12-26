@@ -5,6 +5,46 @@
    Catan override: Parchment / Carved Wood / Antique Brass + Catan Red/Gold dice.
    ========================================================================== */
 
+/* ---------- Header Dice button (#btn-dice), immediately before Extras ---------- */
+#btn-dice {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  min-width: 44px;
+  margin: 0;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(20, 22, 27, 0.88);
+  color: #f4f1ea;
+  font: 700 13px/1 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+}
+#btn-dice:not([hidden]) { display: inline-flex; }
+#btn-dice[hidden] { display: none !important; }
+#btn-dice svg { width: 16px; height: 16px; flex: 0 0 auto; color: #d4a853; }
+#btn-dice .dice-open-badge {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.64rem;
+}
+body.theme-catan #btn-dice {
+  background: linear-gradient(180deg, #5d3b1e 0%, #3b2310 100%);
+  border-color: #1b0e05;
+  color: #f7e8c4;
+}
+body.theme-catan #btn-dice svg { color: #f0c66c; }
+
 /* ---------- Reusable Trigger Button (#dice-open-btn) ---------- */
 .dice-open-btn {
   display: inline-flex;
@@ -678,6 +718,167 @@ body.theme-catan #die-2 .pip {
   background: var(--dm-hot);
 }
 
+/* ---------- Pickers, numbered dice, previous rolls ---------- */
+.dice-picker {
+  display: none;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.36rem;
+}
+.dice-picker:not([hidden]):not(.hidden) { display: grid; }
+.dice-pick-btn {
+  min-height: 40px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.dice-pick-btn.is-on {
+  border-color: var(--dm-brass);
+  background: rgba(212, 168, 83, 0.14);
+}
+
+.dice-num-stage {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+}
+.dice-num-stage:not([hidden]):not(.hidden) { display: flex; }
+.dice-num-die {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #fbf8f0 0%, #e7dec9 100%);
+  border: 1.5px solid #cbbda0;
+  color: #1b1d24;
+  font-size: 1.7rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.75), 0 8px 16px rgba(0, 0, 0, 0.28);
+}
+.dice-num-die.is-rolling {
+  animation: diceNumSpin 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+@keyframes diceNumSpin {
+  0% { transform: rotate(-18deg) scale(0.92); }
+  40% { transform: rotate(22deg) scale(1.06); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-doubles-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(212, 168, 83, 0.16);
+  border: 1px solid rgba(212, 168, 83, 0.45);
+  color: #f3d285;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dice-prev-nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.dice-prev-step {
+  min-height: 40px;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-step:disabled { opacity: 0.4; cursor: not-allowed; }
+.dice-prev-current {
+  min-height: 40px;
+  padding: 0.35rem 0.5rem;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.dice-prev-expand {
+  margin-top: 0.4rem;
+  width: 100%;
+  min-height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--dm-border);
+  background: transparent;
+  color: var(--dm-muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.dice-prev-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  max-height: 180px;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+.dice-prev-list:not([hidden]):not(.hidden) { display: flex; }
+.dice-prev-item {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--dm-border);
+  background: var(--dm-surface);
+  color: var(--dm-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.dice-prev-item.is-on { border-color: var(--dm-brass); background: rgba(212, 168, 83, 0.12); }
+.dice-prev-item.is-seven { border-color: rgba(224, 82, 82, 0.45); color: #f89b9b; }
+.dice-pill { cursor: pointer; }
+.dice-pill.is-on { box-shadow: inset 0 0 0 1px var(--dm-brass); }
+
+.dice-stage.is-one-die { gap: 0; }
+.dice-stage.is-six-dice,
+.dice-stage.is-five-dice {
+  --die-sz: 36px;
+  --die-half: 18px;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.dice-stage.is-six-dice .die-face,
+.dice-stage.is-five-dice .die-face { padding: 5px; border-radius: 7px; }
+.dice-stage.is-six-dice .pip,
+.dice-stage.is-five-dice .pip { width: 6px; height: 6px; }
+.dice-stage.is-six-dice .die-face.f1 .pip,
+.dice-stage.is-five-dice .die-face.f1 .pip { width: 8px; height: 8px; }
+.dice-stage.is-six-dice .die-shadow { width: 28px; height: 7px; }
+.dice-face-picked { grid-template-columns: repeat(auto-fit, minmax(32px, 1fr)); }
+
 /* ---------- Recent Rolls Strip & Footer Controls ---------- */
 .dice-recent-strip {
   display: flex;
@@ -1117,10 +1318,11 @@ body.theme-catan .dice-stage.is-event-die #die-2 .pip {
 #dice-face-chart-wrap:not([hidden]):not(.hidden) { display: block; }
 
 @media (max-width: 420px) {
-  .dice-stage.is-five-dice {
-    --die-sz: 34px;
-    --die-half: 17px;
-    gap: 8px;
+  .dice-stage.is-five-dice,
+  .dice-stage.is-six-dice {
+    --die-sz: 32px;
+    --die-half: 16px;
+    gap: 6px;
   }
   .dice-chart.is-wide .dice-col-label { font-size: 0.46rem; }
   .dice-sheet { gap: 0.42rem; max-height: 92dvh; padding-bottom: 0.7rem; }

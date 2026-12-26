@@ -141,7 +141,6 @@
     $('bg-cube').disabled = !!(s.over || !s.rules.doublingCube || s.crawford.active || s.cube.offered != null);
     var chips = $('bg-chips');
     chips.hidden = !!(s.over || s.cube.offered != null);
-    $('bg-roll').hidden = !s.rules.diceRoller;
     $('bg-prompt').hidden = !!s.over;
     var over = $('bg-over');
     over.hidden = !s.over;
@@ -175,8 +174,6 @@
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
     });
-    var roll = $('bg-roll');
-    if (roll) roll.addEventListener('click', function () { if (global.openDiceModal) global.openDiceModal(); });
   }
 
   if (doc) {

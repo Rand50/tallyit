@@ -368,10 +368,10 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);
   assert.match(read('sw.js'), /b2castles-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

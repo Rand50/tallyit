@@ -52,7 +52,7 @@ const check = (n, c, x) => {
   });
   check('History Matches | Stats | Rivals renders', hist.labels.join('|') === 'Matches|Stats|Rivals', hist);
   check('History has zero horizontal overflow', hist.overflow <= 0, hist);
-  check('combined build stamp is live', hist.build === 'v109-admin-stats-editorial-2026-12-26', hist);
+  check('combined build stamp is live', hist.build === 'v111-dice-roller-restored-2026-12-26', hist);
   await P.click('[data-ps-mode="stats"]');
   await L.sleep(200);
   const stats = await P.evaluate(() => /Personal Bests|win streak|Stats/i.test(document.getElementById('view-history').innerText));

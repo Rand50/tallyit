@@ -26,9 +26,20 @@
   });
 
   // Built-in per-game dice configs (extensible via registerDiceConfig or GAMES[type].dice)
+  const DICE_GAME_IDS = Object.freeze(['catan', 'backgammon', 'yahtzee', 'liarsdice', 'other']);
   const DICE_CONFIGS = {
-    catan: { count: 2, sides: 6, robberSum: 7 }
+    catan: { count: 2, sides: 6, robberSum: 7, label: '2d6' },
+    backgammon: { count: 2, sides: 6, label: '2d6' },
+    yahtzee: { count: 5, sides: 6, label: '5d6' },
+    liarsdice: { count: 5, sides: 6, label: '5d6' },
+    other: { count: 1, sides: 6, label: 'd6' }
   };
+  const CUSTOM_DICE = Object.freeze({
+    d6: { count: 1, sides: 6, label: 'd6' },
+    '2d6': { count: 2, sides: 6, label: '2d6' },
+    d10: { count: 1, sides: 10, label: 'd10' },
+    d20: { count: 1, sides: 20, label: 'd20' }
+  });
 
   // Official C&K Event Die: 3 barbarian ships + Trade / Politics / Science gates.
   const EVENT_DIE_FACES = Object.freeze(['barbarian', 'barbarian', 'barbarian', 'trade', 'politics', 'science']);
@@ -91,10 +102,36 @@
    * or `null` if that game does not use dice.
    * Lookup order: game.diceConfig -> gamesCatalog[type].dice -> global.GAMES -> built-in DICE_CONFIGS.
    */
+  function isDiceGame(gameType) {
+    return DICE_GAME_IDS.indexOf(String(gameType || '')) >= 0;
+  }
+
+  function customDiceConfig(label) {
+    const key = String(label || '').trim().toLowerCase();
+    const raw = CUSTOM_DICE[key];
+    return raw ? normalizeConfig(raw) : null;
+  }
+
+  function liarsDiceCount(game) {
+    if (!game || typeof game !== 'object') return 5;
+    if (game.diceConfig && Number(game.diceConfig.count) >= 3 && Number(game.diceConfig.count) <= 6) {
+      return Number(game.diceConfig.count);
+    }
+    const start = game.ld && Number(game.ld.startingDice);
+    if (start >= 3 && start <= 6) return start;
+    const m = /(\d+)/.exec(String(game.version || ''));
+    const n = m ? Number(m[1]) : 5;
+    return n >= 3 && n <= 6 ? n : 5;
+  }
+
   function getDiceConfig(gameTypeOrGame, gamesCatalog) {
     if (!gameTypeOrGame) return null;
     if (typeof gameTypeOrGame === 'object') {
       if (gameTypeOrGame.diceConfig) return normalizeConfig(gameTypeOrGame.diceConfig);
+      if (gameTypeOrGame.type === 'liarsdice') {
+        const n = liarsDiceCount(gameTypeOrGame);
+        return normalizeConfig({ count: n, sides: 6, label: n + 'd6' });
+      }
       return getDiceConfig(gameTypeOrGame.type, gamesCatalog);
     }
     const type = String(gameTypeOrGame);
@@ -320,6 +357,28 @@
     return prevCount;
   }
 
+  function isDoubles(entry) {
+    return !!(entry && Array.isArray(entry.dice) && entry.dice.length >= 2 && entry.dice.every((n) => n === entry.dice[0]));
+  }
+
+  /**
+   * Newest-first previous rolls with chronological roll numbers, die faces, and totals.
+   */
+  function listPreviousRolls(game) {
+    const rolls = Array.isArray(game && game.diceRolls) ? game.diceRolls : [];
+    const cfg = getDiceConfig(game) || {};
+    const robber = cfg.robberSum;
+    return rolls.map((r, i) => ({
+      n: i + 1,
+      sum: r && r.sum,
+      dice: r && Array.isArray(r.dice) ? r.dice.slice() : null,
+      source: r && r.source,
+      eventDie: r && r.eventDie ? r.eventDie : null,
+      isSeven: robber != null && r && r.sum === robber,
+      isDoubles: isDoubles(r)
+    })).reverse();
+  }
+
   // ---------------- Combinatorial Analytics ----------------
   /**
    * Computes exact number of ways to achieve each sum for `count` dice of `sides`
@@ -469,11 +528,17 @@
 
   const api = {
     DEFAULT_DICE_CONFIG,
+    DICE_GAME_IDS,
     EVENT_DIE_FACES,
     EVENT_DIE_IDS,
     EVENT_DIE_LABELS,
+    isDiceGame,
+    customDiceConfig,
+    liarsDiceCount,
     getDiceConfig,
     registerDiceConfig,
+    listPreviousRolls,
+    isDoubles,
     ensureDiceRolls,
     rollDie,
     rollDice,

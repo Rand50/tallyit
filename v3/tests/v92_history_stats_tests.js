@@ -248,9 +248,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v109-admin-stats-editorial-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v109-admin-stats-editorial-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v109-admin-stats-editorial-2026-12-26'/m);
+t('BUILD and CACHE_NAME are v111-dice-roller-restored-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v111-dice-roller-restored-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v111-dice-roller-restored-2026-12-26'/m);
 });
 
 if (fail) {

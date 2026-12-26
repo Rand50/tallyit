@@ -187,9 +187,9 @@
     const counter = !!COUNTER_GAMES[id] && !!dice;
     return {
       timer: true,
-      dice: dice,
-      counter: counter,
-      counterLabel: counter ? 'Roll Counter' : null,
+      dice: null,
+      counter: false,
+      counterLabel: null,
       tools: getGameExtras(id)
     };
   }
@@ -417,27 +417,6 @@
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="timer-reset">Reset</button>' +
         '</div>' +
       '</div>';
-    if (cfg.dice) {
-      html += '<div class="tt-ex-sec">' +
-        '<div class="tt-ex-kicker">Dice Roller</div>' +
-        '<div class="tt-ex-dice">';
-      cfg.dice.options.forEach((opt) => {
-        const on = dieCount === opt.count && dieSides === opt.sides;
-        html += '<button type="button" class="tt-ex-die' + (on ? ' is-on' : '') + '" data-ex="die" data-n="' + opt.count + '" data-s="' + opt.sides + '">' + opt.label + '</button>';
-      });
-      html += '</div><div class="tt-ex-roll" data-ex="dice-result">Tap a die</div></div>';
-    }
-    if (cfg.counter) {
-      html += '<div class="tt-ex-sec">' +
-        '<div class="tt-ex-kicker">' + (cfg.counterLabel || 'Roll Counter') + '</div>' +
-        '<div class="tt-ex-counter">' +
-          '<button type="button" class="tt-ex-step" data-ex="count-dec" aria-label="Decrease counter">−</button>' +
-          '<span class="tt-ex-count" data-ex="counter-val">' + count + '</span>' +
-          '<button type="button" class="tt-ex-step" data-ex="count-inc" aria-label="Increase counter">+</button>' +
-          '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="count-reset">Reset</button>' +
-        '</div>' +
-      '</div>';
-    }
     if (tools.length) {
       html += '<div class="tt-ex-sec tt-ex-tools">' +
         '<div class="tt-ex-kicker">Game Tools · ' + gameDisplayName(type) + '</div>';
