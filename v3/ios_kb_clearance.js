@@ -35,6 +35,9 @@
   var programmaticScroll = false;
   var lastVvHeight = null;
   var lastPadKey = '';
+  var settleUntil = 0;
+  var pointerDrag = null;
+  var SETTLE_MS = 350;
 
   function isKeyboardField(el) {
     if (!el || !el.tagName) return false;
@@ -76,8 +79,8 @@
     padded.forEach(function (item) {
       if (!item || !item.el) return;
       item.el.removeAttribute('data-tt-kb-pad');
-      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
-      else item.el.style.paddingBottom = item.prev;
+      item.el.style.removeProperty('padding-bottom');
+      if (item.prev != null) item.el.style.paddingBottom = item.prev;
     });
     padded = [];
   }
@@ -234,13 +237,13 @@
     var next = Math.max(inset, 0) + 24 + 'px';
     for (var i = 0; i < padded.length; i++) {
       if (padded[i].el === el) {
-        if (el.style.paddingBottom !== next) el.style.paddingBottom = next;
+        el.style.setProperty('padding-bottom', next, 'important');
         return;
       }
     }
     padded.push({ el: el, prev: el.style.paddingBottom || null });
     el.setAttribute('data-tt-kb-pad', '1');
-    el.style.paddingBottom = next;
+    el.style.setProperty('padding-bottom', next, 'important');
   }
 
   function revealOverlay(field, overlay) {
@@ -270,8 +273,14 @@
     }
   }
 
+  function beginSettle() {
+    settleUntil = Date.now() + SETTLE_MS;
+    userMoved = false;
+  }
+
   function reveal(field, overlay) {
     if (!field || userMoved) return;
+    beginSettle();
     if (overlay) {
       revealOverlay(field, overlay);
       return;
@@ -370,7 +379,21 @@
 
   function markUserMoved() {
     if (programmaticScroll) return;
+    if (Date.now() < settleUntil) return;
     userMoved = true;
+  }
+
+  function onPointerDown(e) {
+    pointerDrag = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+  }
+  function onPointerMove(e) {
+    if (!pointerDrag) return;
+    var dx = Math.abs(((e && e.clientX) || 0) - pointerDrag.x);
+    var dy = Math.abs(((e && e.clientY) || 0) - pointerDrag.y);
+    if (dx > 8 || dy > 8) markUserMoved();
+  }
+  function onPointerUp() {
+    pointerDrag = null;
   }
 
   function hookShowView() {
@@ -390,7 +413,7 @@
     doc.__ttKbClearBound = true;
     lastVvHeight = viewport().height;
     var laterApply = function () {
-      userMoved = false;
+      beginSettle();
       apply({ reveal: true });
       if (global.requestAnimationFrame) {
         global.requestAnimationFrame(function () { apply({ reveal: !userMoved }); });
@@ -404,7 +427,10 @@
     doc.addEventListener('focusout', function () { later(function () { apply({ reveal: false }); }, 60); });
     doc.addEventListener('touchmove', markUserMoved, { passive: true });
     doc.addEventListener('wheel', markUserMoved, { passive: true });
-    doc.addEventListener('scroll', markUserMoved, true);
+    doc.addEventListener('pointerdown', onPointerDown, { passive: true });
+    doc.addEventListener('pointermove', onPointerMove, { passive: true });
+    doc.addEventListener('pointerup', onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', onPointerUp, { passive: true });
     if (global.visualViewport) {
       global.visualViewport.addEventListener('resize', onViewportResize);
     }

@@ -26277,6 +26277,9 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     max-height: none !important;
     min-height: 100svh !important;
     height: 100svh !important;
+  }
+  html.tt-gt-on body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]),
+  html body.tt-kb-open #view-active.view.active:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
   html body.tt-kb-open #btc-shell,
@@ -26288,27 +26291,27 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
     height: 100svh !important;
     max-height: none !important;
   }
-  html body.tt-kb-open .btc-body,
-  html body.tt-kb-open .az-body,
-  html body.tt-kb-open .b2c-body,
-  html body.tt-kb-open .lb-body {
+  html body.tt-kb-open .btc-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .az-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .b2c-body:not([data-tt-kb-pad]),
+  html body.tt-kb-open .lb-body:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
-  html body.tt-kb-open #b2c-shell,
-  html body.tt-kb-open #ws-shell,
-  html body.tt-kb-open #ttr-shell,
-  html body.tt-kb-open #tm-shell,
-  html body.tt-kb-open #ca-shell,
-  html body.tt-kb-open #az-shell,
-  html body.tt-kb-open #yz-shell,
-  html body.tt-kb-open #ld-shell,
-  html body.tt-kb-open #lb-shell,
-  html body.tt-kb-open #wy-shell,
-  html body.tt-kb-open #bg-shell,
-  html body.tt-kb-open #hm-shell,
-  html body.tt-kb-open #eu-shell,
-  html body.tt-kb-open #ht-shell,
-  html body.tt-kb-open #catan-board {
+  html body.tt-kb-open #b2c-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ws-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ttr-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #tm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ca-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #az-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #yz-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ld-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #lb-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #wy-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #bg-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #hm-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #eu-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #ht-shell:not([data-tt-kb-pad]),
+  html body.tt-kb-open #catan-board:not([data-tt-kb-pad]) {
     padding-bottom: 12px !important;
   }
 }
@@ -29108,7 +29111,9 @@ html.tt-vv-kb #setup-screen {
    --tt-gt-view-max shells) pad only that scroller via data-tt-kb-pad.
    Do not also pad #view-active, or the page grows a second scroll track. */
 
-html.tt-vv-kb [data-tt-kb-pad="1"] {
+html.tt-vv-kb [data-tt-kb-pad="1"],
+html.tt-vv-kb body .btc-body[data-tt-kb-pad="1"],
+html.tt-vv-kb body #view-active[data-tt-kb-pad="1"] {
   padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
 }
 
@@ -87005,6 +87010,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   var programmaticScroll = false;
   var lastVvHeight = null;
   var lastPadKey = '';
+  var settleUntil = 0;
+  var pointerDrag = null;
+  var SETTLE_MS = 350;
 
   function isKeyboardField(el) {
     if (!el || !el.tagName) return false;
@@ -87046,8 +87054,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     padded.forEach(function (item) {
       if (!item || !item.el) return;
       item.el.removeAttribute('data-tt-kb-pad');
-      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
-      else item.el.style.paddingBottom = item.prev;
+      item.el.style.removeProperty('padding-bottom');
+      if (item.prev != null) item.el.style.paddingBottom = item.prev;
     });
     padded = [];
   }
@@ -87204,13 +87212,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var next = Math.max(inset, 0) + 24 + 'px';
     for (var i = 0; i < padded.length; i++) {
       if (padded[i].el === el) {
-        if (el.style.paddingBottom !== next) el.style.paddingBottom = next;
+        el.style.setProperty('padding-bottom', next, 'important');
         return;
       }
     }
     padded.push({ el: el, prev: el.style.paddingBottom || null });
     el.setAttribute('data-tt-kb-pad', '1');
-    el.style.paddingBottom = next;
+    el.style.setProperty('padding-bottom', next, 'important');
   }
 
   function revealOverlay(field, overlay) {
@@ -87240,8 +87248,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
   }
 
+  function beginSettle() {
+    settleUntil = Date.now() + SETTLE_MS;
+    userMoved = false;
+  }
+
   function reveal(field, overlay) {
     if (!field || userMoved) return;
+    beginSettle();
     if (overlay) {
       revealOverlay(field, overlay);
       return;
@@ -87340,7 +87354,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function markUserMoved() {
     if (programmaticScroll) return;
+    if (Date.now() < settleUntil) return;
     userMoved = true;
+  }
+
+  function onPointerDown(e) {
+    pointerDrag = { x: (e && e.clientX) || 0, y: (e && e.clientY) || 0 };
+  }
+  function onPointerMove(e) {
+    if (!pointerDrag) return;
+    var dx = Math.abs(((e && e.clientX) || 0) - pointerDrag.x);
+    var dy = Math.abs(((e && e.clientY) || 0) - pointerDrag.y);
+    if (dx > 8 || dy > 8) markUserMoved();
+  }
+  function onPointerUp() {
+    pointerDrag = null;
   }
 
   function hookShowView() {
@@ -87360,7 +87388,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.__ttKbClearBound = true;
     lastVvHeight = viewport().height;
     var laterApply = function () {
-      userMoved = false;
+      beginSettle();
       apply({ reveal: true });
       if (global.requestAnimationFrame) {
         global.requestAnimationFrame(function () { apply({ reveal: !userMoved }); });
@@ -87374,7 +87402,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.addEventListener('focusout', function () { later(function () { apply({ reveal: false }); }, 60); });
     doc.addEventListener('touchmove', markUserMoved, { passive: true });
     doc.addEventListener('wheel', markUserMoved, { passive: true });
-    doc.addEventListener('scroll', markUserMoved, true);
+    doc.addEventListener('pointerdown', onPointerDown, { passive: true });
+    doc.addEventListener('pointermove', onPointerMove, { passive: true });
+    doc.addEventListener('pointerup', onPointerUp, { passive: true });
+    doc.addEventListener('pointercancel', onPointerUp, { passive: true });
     if (global.visualViewport) {
       global.visualViewport.addEventListener('resize', onViewportResize);
     }

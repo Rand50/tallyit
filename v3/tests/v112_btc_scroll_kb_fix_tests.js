@@ -564,5 +564,45 @@ t('built page ships the row-reuse and clearance fixes', () => {
   assert.match(html, /padScroller\(\s*scroller\s*,\s*vp\.inset\s*\)/);
 });
 
+t('phone keyboard-open CSS does not clamp padded .btc-body to 12px', () => {
+  const css = read('v3/ios_keyboard.css');
+  const html = read('game_tracker.html');
+  for (const src of [css, html]) {
+    assert.ok(!/html body\.tt-kb-open \.btc-body,\s*html body\.tt-kb-open \.az-body/.test(src),
+      'unconditional .btc-body 12px !important override still present');
+    assert.match(src, /\.btc-body:not\(\[data-tt-kb-pad\]\)/);
+  }
+  const pad = read('v3/ios_kb_clearance.css');
+  assert.match(pad, /html\.tt-vv-kb \[data-tt-kb-pad="1"\][\s\S]*padding-bottom:\s*calc\(var\(--tt-kb-inset\) \+ 24px\)\s*!important/);
+});
+
+t('keyboard pad uses important inline padding so fill-space CSS cannot win', () => {
+  const js = read('v3/ios_kb_clearance.js');
+  assert.match(js, /setProperty\(\s*['"]padding-bottom['"][\s\S]*['"]important['"]\s*\)/);
+});
+
+t('browser focus scroll is not treated as a manual user scroll', () => {
+  const js = read('v3/ios_kb_clearance.js');
+  assert.ok(!/addEventListener\(\s*['"]scroll['"]\s*,\s*markUserMoved/.test(js),
+    'generic scroll events still mark a manual user scroll');
+  assert.match(js, /touchmove/);
+  assert.match(js, /wheel/);
+  assert.match(js, /pointerdown|pointermove/);
+  assert.match(js, /350/);
+});
+
+t('focusin still reveals after a browser-initiated scroll-into-view', () => {
+  const env = bootClearance({ vvHeight: 504 });
+  env.field.getBoundingClientRect = () => ({ top: 500, bottom: 544, left: 0, right: 300, width: 300, height: 44 });
+  env.doc.activeElement = env.field;
+  env.doc._listeners.focusin.forEach((h) => h.fn({ type: 'focusin', target: env.field }));
+  if (env.doc._listeners.scroll) {
+    env.doc._listeners.scroll.forEach((h) => h.fn({ type: 'scroll', target: env.inner }));
+  }
+  const before = env.inner.scrollTop;
+  env.win.TallyItKbClearance.apply();
+  assert.ok(env.inner.scrollTop > before, 'reveal skipped after the browser focus scroll');
+});
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
