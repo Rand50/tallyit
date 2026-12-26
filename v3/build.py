@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v105-play-menu-favorites-safearea-2026-12-25'
+BUILD = 'v106-tabs-editorial-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1714,6 +1714,24 @@ assert html.count('id="v102-play-editorial"') == 1 and html.count('id="v102-play
 assert 'What are we playing?' in html
 (D/'game_tracker.html').write_text(html)
 print('v102 play editorial ok', len(html))
+# ---- v106 shared tabs: Warm Editorial Tabletop on Play / Tracker / Friends / History ----
+_v106_css = (V/'v106_tabs_editorial.css').read_text()
+_v106_js = (V/'v106_tabs_editorial.js').read_text(); assert 'global.TallyItV106Tabs' in _v106_js
+for _n, _t in [('css', _v106_css), ('js', _v106_js)]:
+    assert not _emoji.search(_t), 'emoji in v106 tabs editorial ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v106_css, flags=re.S)): raise SystemExit('v106_tabs_editorial.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v106-tabs-editorial-css"' not in html:
+    # Keep env(safe-area-inset-top) in the shared-tab header so a real iPhone PWA still
+    # clears the status bar if --tt-sat is 0 or late. Bottom inset still uses --tt-sab.
+    _v106_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v106_css)
+    html = html.replace('</head>', '<style id="v106-tabs-editorial-css">\n' + _v106_css_out + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v106-tabs-editorial">\n' + _v106_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v106-tabs-editorial"') == 1 and html.count('id="v106-tabs-editorial-css"') == 1
+assert 'env(safe-area-inset-top' in html[html.index('id="v106-tabs-editorial-css"'):html.index('id="v106-tabs-editorial-css"')+8000]
+(D/'game_tracker.html').write_text(html)
+print('v106 tabs editorial ok', len(html))
 
 
 
