@@ -69,9 +69,10 @@
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-labelledby', 'v102-join-title');
     sheet.innerHTML = '<div class="v102-join-panel">' +
+      '<button type="button" id="v102-join-close" class="v102-join-close" aria-label="Close">×</button>' +
       '<h2 id="v102-join-title">Join a Live Table</h2>' +
       '<p>Enter the 6-character table code.</p>' +
-      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Live table code">' +
+      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7M2PQ" aria-label="Live table code">' +
       '<p id="v102-join-error" role="status"></p>' +
       '<div class="v102-join-actions">' +
       '<button type="button" id="v102-join-cancel">Cancel</button>' +
@@ -80,8 +81,66 @@
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', (e) => { if (e.target === sheet) closeJoin(); });
     $('v102-join-cancel').addEventListener('click', closeJoin);
+    $('v102-join-close').addEventListener('click', closeJoin);
     $('v102-join-go').addEventListener('click', submitJoin);
     $('v102-join-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitJoin(); });
+    doc.addEventListener('keydown', (e) => {
+      const open = $('v102-join-sheet');
+      if (e.key === 'Escape' && open && !open.hidden) { e.preventDefault(); closeJoin(); }
+    });
+  }
+
+  let joinVvBound = false;
+
+  function pinJoinViewport() {
+    const sheet = $('v102-join-sheet');
+    if (!sheet || sheet.hidden) return;
+    const vv = global.visualViewport;
+    const top = vv ? Math.round(vv.offsetTop) : 0;
+    const height = vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0);
+    sheet.style.top = top + 'px';
+    sheet.style.left = '0px';
+    sheet.style.right = '0px';
+    sheet.style.bottom = 'auto';
+    sheet.style.height = Math.max(240, height) + 'px';
+  }
+
+  function bindJoinViewport(on) {
+    const vv = global.visualViewport;
+    if (on) {
+      if (!joinVvBound) {
+        joinVvBound = true;
+        if (vv) {
+          vv.addEventListener('resize', pinJoinViewport);
+          vv.addEventListener('scroll', pinJoinViewport);
+        }
+        global.addEventListener('resize', pinJoinViewport);
+      }
+      pinJoinViewport();
+    } else if (joinVvBound) {
+      joinVvBound = false;
+      if (vv) {
+        vv.removeEventListener('resize', pinJoinViewport);
+        vv.removeEventListener('scroll', pinJoinViewport);
+      }
+      global.removeEventListener('resize', pinJoinViewport);
+      const sheet = $('v102-join-sheet');
+      if (sheet) {
+        sheet.style.top = '';
+        sheet.style.left = '';
+        sheet.style.right = '';
+        sheet.style.bottom = '';
+        sheet.style.height = '';
+      }
+    }
+  }
+
+  function focusJoinInput() {
+    const sheet = $('v102-join-sheet');
+    const inp = $('v102-join-code');
+    if (!sheet || sheet.hidden || !inp) return;
+    pinJoinViewport();
+    try { inp.focus({ preventScroll: true }); } catch (_) {}
   }
 
   function openJoin() {
@@ -93,12 +152,18 @@
     if (inp) inp.value = '';
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
-    try { inp.focus({ preventScroll: true }); } catch (_) {}
+    bindJoinViewport(true);
+    if (global.requestAnimationFrame) {
+      global.requestAnimationFrame(() => global.requestAnimationFrame(focusJoinInput));
+    } else {
+      global.setTimeout(focusJoinInput, 0);
+    }
   }
 
   function closeJoin() {
     const sheet = $('v102-join-sheet');
     if (sheet) sheet.hidden = true;
+    bindJoinViewport(false);
     doc.documentElement.classList.remove('tt-sheet-open');
   }
 

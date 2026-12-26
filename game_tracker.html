@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v106-tabs-editorial-2026-12-25">
+<meta name="score-tracker-build" content="v107-join-live-table-ios-2026-12-25">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -28030,26 +28030,39 @@ body.v20-tab-play .bottom-nav button.active::before {
   display: none;
 }
 
+#v102-join-sheet,
 body.v102-play #v102-join-sheet,
 body.v20-tab-play #v102-join-sheet {
   position: fixed;
-  inset: 0;
-  z-index: 220;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 100%;
+  height: 100dvh;
+  z-index: 9400;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   background: rgba(26, 24, 22, 0.28);
-  padding: 16px 16px calc(16px + var(--tt-sab, 0px));
+  padding: calc(max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)) + 28px) 16px 16px;
+  box-sizing: border-box;
+  overflow: auto;
 }
 
+#v102-join-sheet[hidden],
 body.v102-play #v102-join-sheet[hidden],
 body.v20-tab-play #v102-join-sheet[hidden] {
   display: none !important;
 }
 
+#v102-join-sheet .v102-join-panel,
 body.v102-play .v102-join-panel,
 body.v20-tab-play .v102-join-panel {
+  position: relative;
   width: min(420px, 100%);
+  max-height: calc(100% - 8px);
+  overflow: auto;
   background: #F6F2EA;
   color: #1A1816;
   border: 1px solid #D9D1C2;
@@ -28058,15 +28071,35 @@ body.v20-tab-play .v102-join-panel {
   box-shadow: 0 12px 32px rgba(40, 30, 15, 0.18);
 }
 
+#v102-join-close,
+body.v102-play #v102-join-close,
+body.v20-tab-play #v102-join-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  background: transparent;
+  color: #1A1816;
+  font: 500 28px/44px var(--v102-sans, "Figtree", sans-serif);
+  cursor: pointer;
+}
+
+#v102-join-sheet .v102-join-panel h2,
 body.v102-play .v102-join-panel h2,
 body.v20-tab-play .v102-join-panel h2 {
-  margin: 0 0 8px;
-  font-family: var(--v102-serif);
+  margin: 0 44px 8px 0;
+  font-family: var(--v102-serif, "Fraunces", Georgia, serif);
   font-weight: 500;
   font-size: 22px;
   line-height: 26px;
+  color: #1A1816;
 }
 
+#v102-join-sheet .v102-join-panel p,
 body.v102-play .v102-join-panel p,
 body.v20-tab-play .v102-join-panel p {
   margin: 0 0 12px;
@@ -28075,6 +28108,7 @@ body.v20-tab-play .v102-join-panel p {
   line-height: 20px;
 }
 
+#v102-join-code,
 body.v102-play #v102-join-code,
 body.v20-tab-play #v102-join-code {
   width: 100%;
@@ -28091,12 +28125,22 @@ body.v20-tab-play #v102-join-code {
   text-transform: uppercase;
 }
 
+#v102-join-code::placeholder,
+body.v102-play #v102-join-code::placeholder,
+body.v20-tab-play #v102-join-code::placeholder {
+  color: #5E564B;
+  opacity: 1;
+  letter-spacing: 0.12em;
+}
+
+#v102-join-sheet .v102-join-actions,
 body.v102-play .v102-join-actions,
 body.v20-tab-play .v102-join-actions {
   display: flex;
   gap: 8px;
 }
 
+#v102-join-sheet .v102-join-actions button,
 body.v102-play .v102-join-actions button,
 body.v20-tab-play .v102-join-actions button {
   flex: 1;
@@ -28105,10 +28149,11 @@ body.v20-tab-play .v102-join-actions button {
   border: 1px solid #D9D1C2;
   background: #F6F2EA;
   color: #1A1816;
-  font: 600 15px/20px var(--v102-sans);
+  font: 600 15px/20px var(--v102-sans, "Figtree", sans-serif);
   cursor: pointer;
 }
 
+#v102-join-go,
 body.v102-play #v102-join-go,
 body.v20-tab-play #v102-join-go {
   background: #1A1816;
@@ -28116,6 +28161,7 @@ body.v20-tab-play #v102-join-go {
   border-color: #1A1816;
 }
 
+#v102-join-error,
 body.v102-play #v102-join-error,
 body.v20-tab-play #v102-join-error {
   min-height: 18px;
@@ -28874,13 +28920,20 @@ body.v106-editorial-tab #btn-save-display-name {
 
 body.v106-editorial-tab #v102-join-sheet {
   position: fixed;
-  inset: 0;
-  z-index: 220;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 100%;
+  height: 100dvh;
+  z-index: 9400;
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   background: rgba(26, 24, 22, 0.28);
-  padding: 16px 16px calc(16px + var(--tt-sab, 0px));
+  padding: calc(max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px)) + 28px) 16px 16px;
+  box-sizing: border-box;
+  overflow: auto;
 }
 
 body.v106-editorial-tab #v102-join-sheet[hidden] {
@@ -28888,21 +28941,25 @@ body.v106-editorial-tab #v102-join-sheet[hidden] {
 }
 
 body.v106-editorial-tab .v102-join-panel {
+  position: relative;
   width: min(420px, 100%);
+  max-height: calc(100% - 8px);
+  overflow: auto;
   background: #F6F2EA;
   color: #1A1816;
   border: 1px solid #D9D1C2;
   border-radius: 16px;
   padding: 18px 18px 16px;
-  box-shadow: none;
+  box-shadow: 0 12px 32px rgba(40, 30, 15, 0.18);
 }
 
 body.v106-editorial-tab .v102-join-panel h2 {
-  margin: 0 0 8px;
+  margin: 0 44px 8px 0;
   font-family: var(--v106-serif);
   font-weight: 500;
   font-size: 22px;
   line-height: 26px;
+  color: #1A1816;
 }
 
 body.v106-editorial-tab #v102-join-go {
@@ -28928,9 +28985,135 @@ body.v106-editorial-tab .v262-del-card {
 }
 
 </style>
+<style id="ios-kb-clearance-css">
+/* Shared iOS keyboard clearance. Rules apply only while html.tt-vv-kb is set,
+   so closed-keyboard layout stays unchanged. */
+
+:root {
+  --tt-vv-height: 100dvh;
+  --tt-vv-offset-top: 0px;
+  --tt-kb-inset: 0px;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"]:not([data-tt-kb-tall="1"]) {
+  top: calc(var(--tt-vv-offset-top) + max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: calc(var(--tt-vv-height) - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  max-height: calc(var(--tt-vv-height) - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  align-items: flex-start !important;
+  padding-top: 12px !important;
+  padding-bottom: 12px !important;
+  overflow: auto !important;
+  box-sizing: border-box !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"]:not([data-tt-kb-tall="1"]) > *:not(.dn-scrim):not(.v27-hl-scrim):not([class*="scrim"]) {
+  max-height: calc(var(--tt-vv-height) - 28px - max(var(--tt-sat, 0px), env(safe-area-inset-top, 0px))) !important;
+  overflow: auto !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] {
+  top: var(--tt-vv-offset-top) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  height: var(--tt-vv-height) !important;
+  max-height: var(--tt-vv-height) !important;
+  align-items: stretch !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] .v26-hist-panel,
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] > * {
+  max-height: var(--tt-vv-height) !important;
+  height: 100% !important;
+  overflow: hidden !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift="1"][data-tt-kb-tall="1"] .v26-hist-body {
+  overflow-y: auto !important;
+  max-height: none !important;
+  height: auto !important;
+  flex: 1 1 auto !important;
+}
+
+html.tt-vv-kb [data-tt-kb-lift-bar="1"] {
+  bottom: calc(var(--tt-kb-inset) + var(--tt-sab, 0px)) !important;
+}
+
+html.tt-vv-kb {
+  scroll-padding-bottom: calc(var(--tt-kb-inset) + 16px);
+}
+
+html.tt-vv-kb body,
+html.tt-vv-kb #login-view,
+html.tt-vv-kb #view-social,
+html.tt-vv-kb #view-history,
+html.tt-vv-kb #view-new,
+html.tt-vv-kb #setup-screen,
+html.tt-vv-kb #view-active {
+  scroll-padding-bottom: calc(var(--tt-kb-inset) + 24px);
+}
+
+html.tt-vv-kb #login-view {
+  max-height: var(--tt-vv-height) !important;
+  overflow-y: auto !important;
+  padding-bottom: calc(var(--tt-kb-inset) + 16px) !important;
+  box-sizing: border-box;
+}
+
+html.tt-vv-kb #view-social,
+html.tt-vv-kb #view-history,
+html.tt-vv-kb #setup-screen,
+html.tt-vv-kb #view-active.view.active {
+  padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
+}
+
+html.tt-vv-kb [data-tt-kb-pad="1"] {
+  padding-bottom: calc(var(--tt-kb-inset) + 24px) !important;
+}
+
+/* Scoring screens: hide floating Extras / bell / overflow pills while typing
+   so they cannot cover a focused score field. Closed-keyboard layout is unchanged. */
+html.tt-vv-kb body.tt-extras-scoring .app-header .tt-extras-wrap,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-extras,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-activity,
+html.tt-vv-kb body.tt-extras-scoring .app-header #btn-header-menu,
+html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-btn,
+html.tt-vv-kb body.tt-extras-scoring .app-header .v20-hmenu-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header .tt-extras-wrap,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-extras,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-activity,
+html body.tt-kb-open.tt-extras-scoring .app-header #btn-header-menu,
+html body.tt-kb-open.tt-extras-scoring .app-header .v20-hmenu-btn,
+html body.tt-kb-open.tt-extras-scoring .app-header .v20-hmenu-wrap {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] > .v27-hl-sheet-in {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+}
+
+html.tt-vv-kb #v27-hl-filter[data-tt-kb-lift="1"] .v27-hl-sheet-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v106-tabs-editorial-2026-12-25 -->
+<!-- Build: v107-join-live-table-ios-2026-12-25 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -29055,7 +29238,7 @@ body.v106-editorial-tab .v262-del-card {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v106-tabs-editorial-2026-12-25</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v107-join-live-table-ios-2026-12-25</div>
         </div>
       </div>
     </div>
@@ -72818,7 +73001,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function sync() {
     if (isOpen()) {
       prep(); bind(); update();
-      var a = doc.activeElement; if (a && modal.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur();
+      var a = doc.activeElement;
+      // Keyboard lift must not steal focus from a field already being typed in.
+      if (a && modal.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
     } else unbind();
   }
   function init() {
@@ -85068,9 +85253,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.setAttribute('aria-modal', 'true');
     sheet.setAttribute('aria-labelledby', 'v102-join-title');
     sheet.innerHTML = '<div class="v102-join-panel">' +
+      '<button type="button" id="v102-join-close" class="v102-join-close" aria-label="Close">×</button>' +
       '<h2 id="v102-join-title">Join a Live Table</h2>' +
       '<p>Enter the 6-character table code.</p>' +
-      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" maxlength="8" aria-label="Live table code">' +
+      '<input id="v102-join-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="K7M2PQ" aria-label="Live table code">' +
       '<p id="v102-join-error" role="status"></p>' +
       '<div class="v102-join-actions">' +
       '<button type="button" id="v102-join-cancel">Cancel</button>' +
@@ -85079,8 +85265,66 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', (e) => { if (e.target === sheet) closeJoin(); });
     $('v102-join-cancel').addEventListener('click', closeJoin);
+    $('v102-join-close').addEventListener('click', closeJoin);
     $('v102-join-go').addEventListener('click', submitJoin);
     $('v102-join-code').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitJoin(); });
+    doc.addEventListener('keydown', (e) => {
+      const open = $('v102-join-sheet');
+      if (e.key === 'Escape' && open && !open.hidden) { e.preventDefault(); closeJoin(); }
+    });
+  }
+
+  let joinVvBound = false;
+
+  function pinJoinViewport() {
+    const sheet = $('v102-join-sheet');
+    if (!sheet || sheet.hidden) return;
+    const vv = global.visualViewport;
+    const top = vv ? Math.round(vv.offsetTop) : 0;
+    const height = vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0);
+    sheet.style.top = top + 'px';
+    sheet.style.left = '0px';
+    sheet.style.right = '0px';
+    sheet.style.bottom = 'auto';
+    sheet.style.height = Math.max(240, height) + 'px';
+  }
+
+  function bindJoinViewport(on) {
+    const vv = global.visualViewport;
+    if (on) {
+      if (!joinVvBound) {
+        joinVvBound = true;
+        if (vv) {
+          vv.addEventListener('resize', pinJoinViewport);
+          vv.addEventListener('scroll', pinJoinViewport);
+        }
+        global.addEventListener('resize', pinJoinViewport);
+      }
+      pinJoinViewport();
+    } else if (joinVvBound) {
+      joinVvBound = false;
+      if (vv) {
+        vv.removeEventListener('resize', pinJoinViewport);
+        vv.removeEventListener('scroll', pinJoinViewport);
+      }
+      global.removeEventListener('resize', pinJoinViewport);
+      const sheet = $('v102-join-sheet');
+      if (sheet) {
+        sheet.style.top = '';
+        sheet.style.left = '';
+        sheet.style.right = '';
+        sheet.style.bottom = '';
+        sheet.style.height = '';
+      }
+    }
+  }
+
+  function focusJoinInput() {
+    const sheet = $('v102-join-sheet');
+    const inp = $('v102-join-code');
+    if (!sheet || sheet.hidden || !inp) return;
+    pinJoinViewport();
+    try { inp.focus({ preventScroll: true }); } catch (_) {}
   }
 
   function openJoin() {
@@ -85092,12 +85336,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (inp) inp.value = '';
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
-    try { inp.focus({ preventScroll: true }); } catch (_) {}
+    bindJoinViewport(true);
+    if (global.requestAnimationFrame) {
+      global.requestAnimationFrame(() => global.requestAnimationFrame(focusJoinInput));
+    } else {
+      global.setTimeout(focusJoinInput, 0);
+    }
   }
 
   function closeJoin() {
     const sheet = $('v102-join-sheet');
     if (sheet) sheet.hidden = true;
+    bindJoinViewport(false);
     doc.documentElement.classList.remove('tt-sheet-open');
   }
 
@@ -85525,6 +85775,418 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   else boot();
   global.TallyItV106Tabs = { sync: syncChrome, on: editorialOn };
 })(window);
+
+</script>
+<script id="ios-kb-clearance">
+/* Shared visualViewport keyboard clearance (window.TallyItKbClearance).
+   Any focused input, textarea, select, or contenteditable inside a bottom
+   sheet is lifted into the visible visualViewport so the iOS keyboard cannot
+   cover the field or its Save/Submit/Join/Cancel actions. Closed-keyboard
+   layout is unchanged. Lift uses data attributes so modal class observers
+   never blur a focused field. */
+(function (global) {
+  'use strict';
+
+  var SKIP_TYPES = {
+    checkbox: 1, radio: 1, button: 1, submit: 1, reset: 1,
+    file: 1, hidden: 1, range: 1, color: 1, image: 1
+  };
+  var ACTION_FOR = {
+    'qw-custom-input': 'qw-custom-add',
+    'nz-net-input': 'nz-confirm',
+    'rk-delta-input': 'rk-confirm',
+    email: 'btn-email-signin',
+    'soc-add-friend-input': 'btn-send-friend-req',
+    'new-player-name': 'btn-add-player',
+    'req-game-name': 'btn-submit-game-request',
+    'v102-join-code': 'v102-join-go',
+    'soc-display-name': 'btn-save-display-name',
+    'soc-group-name': 'btn-confirm-create-group',
+    'ad-input': 'ad-confirm'
+  };
+  var lifted = [];
+  var bars = [];
+  var padded = [];
+  var snap = null;
+  var watch = null;
+  var sessionOn = false;
+
+  function startWatch() {
+    if (watch) return;
+    watch = setInterval(apply, 120);
+  }
+  function stopWatch() {
+    if (!watch) return;
+    clearInterval(watch);
+    watch = null;
+  }
+
+  function isKeyboardField(el) {
+    if (!el || !el.tagName) return false;
+    var tag = String(el.tagName).toUpperCase();
+    if (tag === 'TEXTAREA' || tag === 'SELECT' || el.isContentEditable) return true;
+    if (tag !== 'INPUT') return false;
+    var type = String(el.type || 'text').toLowerCase();
+    return !SKIP_TYPES[type];
+  }
+
+  function viewport() {
+    var vv = global.visualViewport;
+    var height = vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0);
+    var offsetTop = vv ? Math.round(vv.offsetTop) : 0;
+    var inset = Math.max(0, Math.round((global.innerHeight || 0) - height - offsetTop));
+    return { height: height, offsetTop: offsetTop, inset: inset };
+  }
+
+  function setVars(vp) {
+    var root = global.document && global.document.documentElement;
+    if (!root || !root.style) return;
+    root.style.setProperty('--tt-vv-height', Math.max(240, vp.height) + 'px');
+    root.style.setProperty('--tt-vv-offset-top', vp.offsetTop + 'px');
+    root.style.setProperty('--tt-kb-inset', vp.inset + 'px');
+  }
+
+  function addSnapNode(nodes, el) {
+    if (!el) return;
+    for (var i = 0; i < nodes.length; i++) if (nodes[i].el === el) return;
+    nodes.push({ el: el, top: el.scrollTop || 0, left: el.scrollLeft || 0 });
+  }
+
+  function snapshotScroll(field) {
+    if (snap) return;
+    var doc = global.document;
+    var nodes = [];
+    addSnapNode(nodes, doc.scrollingElement);
+    addSnapNode(nodes, doc.documentElement);
+    addSnapNode(nodes, doc.body);
+    ['view-active', 'view-social', 'view-history', 'view-new', 'setup-screen', 'login-view'].forEach(function (id) {
+      addSnapNode(nodes, doc.getElementById(id));
+    });
+    var n = field;
+    while (n && n !== doc.body) {
+      var cs = global.getComputedStyle(n);
+      if (/(auto|scroll)/.test(cs.overflowY) || /(auto|scroll)/.test(cs.overflow)) addSnapNode(nodes, n);
+      n = n.parentElement;
+    }
+    snap = { win: global.scrollY || 0, nodes: nodes };
+  }
+
+  function restoreScroll() {
+    if (!snap) return;
+    try { global.scrollTo(0, snap.win || 0); } catch (_) {}
+    snap.nodes.forEach(function (item) {
+      if (!item.el) return;
+      try {
+        item.el.scrollTop = item.top || 0;
+        item.el.scrollLeft = item.left || 0;
+      } catch (_) {}
+    });
+    snap = null;
+  }
+
+  function clearPad() {
+    padded.forEach(function (item) {
+      if (!item || !item.el) return;
+      item.el.removeAttribute('data-tt-kb-pad');
+      if (item.prev == null) item.el.style.removeProperty('padding-bottom');
+      else item.el.style.paddingBottom = item.prev;
+    });
+    padded = [];
+  }
+
+  function clearLift() {
+    lifted.forEach(function (el) {
+      if (!el) return;
+      el.removeAttribute('data-tt-kb-lift');
+      el.removeAttribute('data-tt-kb-tall');
+    });
+    bars.forEach(function (el) { if (el) el.removeAttribute('data-tt-kb-lift-bar'); });
+    lifted = [];
+    bars = [];
+    clearPad();
+  }
+
+  function isFixed(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var pos = global.getComputedStyle(el).position;
+    return pos === 'fixed' || pos === 'sticky';
+  }
+
+  function coversViewport(el) {
+    var r = el.getBoundingClientRect();
+    return r.width >= (global.innerWidth || 0) * 0.72 && r.height >= Math.min(280, (global.innerHeight || 0) * 0.35);
+  }
+
+  function isTallSheet(el) {
+    if (!el) return false;
+    if (el.id === 'v26-hist-sheet' || (el.classList && el.classList.contains('v26-hist-sheet'))) return true;
+    var r = el.getBoundingClientRect();
+    return r.height >= (global.innerHeight || 0) * 0.86;
+  }
+
+  function findTargets(field) {
+    var overlay = null;
+    var bar = null;
+    var n = field;
+    while (n && n !== global.document.body && n !== global.document.documentElement) {
+      if (n.getAttribute && (n.getAttribute('role') === 'dialog' || n.id === 'v102-join-sheet' || n.id === 'v26-hist-sheet' || n.id === 'v27-hl-filter')) {
+        overlay = n;
+      }
+      if (isFixed(n)) {
+        if (coversViewport(n)) overlay = n;
+        else bar = n;
+      }
+      n = n.parentElement;
+    }
+    if (!overlay && field.closest) {
+      overlay = field.closest('[role="dialog"], .v20-modal-backdrop, .soc-modal-backdrop, .sfs-sheet-backdrop, #v102-join-sheet, #dn-sheet, #dice-modal, #lt-sheet, .lt-sheet, #v30-edit, #tt-fb-sheet, #ad-modal, #tt-dlg, #v21-end-game-modal, #req-game-modal, #soc-create-group-modal, #setup-all-friends-sheet, #v24-link-sheet, #v24-claim-sheet, #v26-hist-sheet, #v27-hl-filter');
+    }
+    return { overlay: overlay, bar: overlay ? null : bar };
+  }
+
+  function findAction(field, overlay) {
+    var doc = global.document;
+    if (field && field.id && ACTION_FOR[field.id]) {
+      var known = doc.getElementById(ACTION_FOR[field.id]);
+      if (known) return known;
+    }
+    var row = field && field.parentElement;
+    if (row) {
+      var near = row.querySelector('button, [type="submit"]');
+      if (near && near !== field) return near;
+    }
+    var root = overlay || (field && field.form) || (field && field.parentElement);
+    if (root && root.querySelector) {
+      return root.querySelector('button[type="submit"], #v102-join-go, #btn-submit-game-request, #btn-save-display-name, #btn-send-friend-req, #btn-email-signin, #btn-add-player, .tt-dlg-primary, #v21-end-game-confirm, #tt-fb-send, #ad-confirm, #btn-confirm-create-group, #qw-custom-add, #nz-confirm, #rk-confirm');
+    }
+    return null;
+  }
+
+  function isScrollable(el) {
+    if (!el || el.nodeType !== 1) return false;
+    var cs = global.getComputedStyle(el);
+    if (!/(auto|scroll)/.test(cs.overflowY) && !/(auto|scroll)/.test(cs.overflow)) return false;
+    return el.scrollHeight > el.clientHeight + 4 || (el.scrollTop || 0) > 0;
+  }
+
+  function scrollParent(field) {
+    var n = field && field.parentElement;
+    while (n && n !== global.document.body) {
+      if (isScrollable(n)) return n;
+      n = n.parentElement;
+    }
+    var html = global.document.documentElement;
+    if (html && (html.scrollHeight > html.clientHeight + 4 || (html.scrollTop || 0) > 0 || (global.scrollY || 0) > 0)) return html;
+    var active = global.document.getElementById('view-active');
+    if (active && field && active.contains(field) && isScrollable(active)) return active;
+    return global.document.scrollingElement || html;
+  }
+
+  function safeAreaTop() {
+    var root = global.document && global.document.documentElement;
+    var sat = 0;
+    if (root) {
+      sat = parseFloat(global.getComputedStyle(root).getPropertyValue('--tt-sat')) || 0;
+    }
+    return Math.max(0, sat);
+  }
+
+  function topFloor() {
+    return viewport().offsetTop + safeAreaTop() + 12;
+  }
+
+  function sheetScroller(overlay, field) {
+    if (overlay && overlay.querySelector) {
+      var named = overlay.querySelector('.v27-hl-sheet-body, .v26-hist-body');
+      if (named && field && named.contains(field)) return named;
+    }
+    return scrollParent(field);
+  }
+
+  function sheetFooter(overlay) {
+    if (!overlay || !overlay.querySelector) return null;
+    var known = overlay.querySelector('.v27-hl-sheet-foot, .v26-hist-actions');
+    if (known) return known;
+    var nodes = overlay.querySelectorAll('*');
+    var box = overlay.getBoundingClientRect();
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var pos = global.getComputedStyle(el).position;
+      if (pos !== 'sticky' && pos !== 'fixed') continue;
+      var r = el.getBoundingClientRect();
+      if (r.height >= 28 && r.bottom >= box.bottom - 96 && r.top > box.top + 40) return el;
+    }
+    return null;
+  }
+
+  function sheetHeader(overlay) {
+    if (!overlay || !overlay.querySelector) return null;
+    return overlay.querySelector('.v27-hl-sheet-bar, .v26-hist-bar, .v27-hl-grab');
+  }
+
+  function scrollBy(scroller, dy) {
+    if (!dy) return;
+    var doc = global.document;
+    var rootScroll = !scroller || scroller === doc.documentElement || scroller === doc.body || scroller === doc.scrollingElement;
+    if (rootScroll) {
+      var next = Math.max(0, (global.scrollY || doc.documentElement.scrollTop || 0) + dy);
+      try { global.scrollTo(0, next); } catch (_) {}
+      if (doc.documentElement) doc.documentElement.scrollTop = next;
+      if (doc.body) doc.body.scrollTop = next;
+      return;
+    }
+    scroller.scrollTop = (scroller.scrollTop || 0) + dy;
+  }
+
+  function padScroller(el, inset) {
+    if (!el) return;
+    for (var i = 0; i < padded.length; i++) if (padded[i].el === el) return;
+    padded.push({ el: el, prev: el.style.paddingBottom || null });
+    el.setAttribute('data-tt-kb-pad', '1');
+    el.style.paddingBottom = Math.max(inset, 0) + 24 + 'px';
+  }
+
+  function revealOverlay(field, overlay) {
+    var vp = viewport();
+    var scroller = sheetScroller(overlay, field);
+    var footer = sheetFooter(overlay);
+    var header = sheetHeader(overlay);
+    var headerBottom = header ? header.getBoundingClientRect().bottom : overlay.getBoundingClientRect().top;
+    var minTop = headerBottom + 8;
+    var footerTop = footer ? footer.getBoundingClientRect().top : (vp.offsetTop + vp.height);
+    var effectiveBottom = Math.min(vp.offsetTop + vp.height, footerTop) - 12;
+    var r = field.getBoundingClientRect();
+    if (r.bottom > effectiveBottom) scrollBy(scroller, Math.ceil(r.bottom - effectiveBottom));
+    r = field.getBoundingClientRect();
+    if (r.top < minTop) scrollBy(scroller, -Math.ceil(minTop - r.top));
+    r = field.getBoundingClientRect();
+    if (r.bottom > effectiveBottom) scrollBy(scroller, Math.ceil(r.bottom - effectiveBottom));
+    var actions = findAction(field, overlay);
+    if (actions && overlay.contains(actions) && actions !== footer && !(header && header.contains(actions))) {
+      var ar = actions.getBoundingClientRect();
+      r = field.getBoundingClientRect();
+      if (ar.bottom > effectiveBottom && r.top > minTop) {
+        var room = Math.floor(r.top - minTop);
+        var need = Math.ceil(ar.bottom - effectiveBottom);
+        if (room > 0) scrollBy(scroller, Math.min(room, need));
+      }
+    }
+  }
+
+  function reveal(field, overlay) {
+    if (!field) return;
+    if (overlay) {
+      revealOverlay(field, overlay);
+      return;
+    }
+    var vp = viewport();
+    var visibleBottom = vp.offsetTop + vp.height - 12;
+    var floor = topFloor();
+    var actions = findAction(field, overlay);
+    var scroller = scrollParent(field);
+    if (actions) {
+      var ar = actions.getBoundingClientRect();
+      if (ar.bottom > visibleBottom) scrollBy(scroller, Math.ceil(ar.bottom - visibleBottom));
+    }
+    var fr = field.getBoundingClientRect();
+    if (fr.bottom > visibleBottom) scrollBy(scroller, Math.ceil(fr.bottom - visibleBottom));
+    if (actions) {
+      var br = actions.getBoundingClientRect();
+      if (br.bottom > visibleBottom) scrollBy(scroller, Math.ceil(br.bottom - visibleBottom));
+    }
+    // Keep the focused field below the safe-area floor even if that means
+    // the confirm button sits closer to the keyboard.
+    fr = field.getBoundingClientRect();
+    if (fr.top < floor) scrollBy(scroller, -Math.ceil(floor - fr.top));
+    if (actions) {
+      var cr = actions.getBoundingClientRect();
+      fr = field.getBoundingClientRect();
+      if (cr.bottom > visibleBottom && fr.top > floor) {
+        var room = Math.floor(fr.top - floor);
+        var need = Math.ceil(cr.bottom - visibleBottom);
+        if (room > 0) scrollBy(scroller, Math.min(room, need));
+      }
+    }
+  }
+
+  function endSession() {
+    var doc = global.document;
+    if (doc && doc.documentElement) doc.documentElement.classList.remove('tt-vv-kb');
+    clearLift();
+    restoreScroll();
+    stopWatch();
+    sessionOn = false;
+  }
+
+  function apply() {
+    var doc = global.document;
+    if (!doc || !doc.documentElement) return viewport();
+    var vp = viewport();
+    setVars(vp);
+    var field = isKeyboardField(doc.activeElement) ? doc.activeElement : null;
+    var kbVisible = vp.inset >= 40 || vp.height < (global.innerHeight || 0) - 40;
+    if (!field || !kbVisible) {
+      if (sessionOn || !field) endSession();
+      return vp;
+    }
+    doc.documentElement.classList.add('tt-vv-kb');
+    startWatch();
+    if (!sessionOn) {
+      snapshotScroll(field);
+      sessionOn = true;
+    }
+    clearLift();
+    var hit = findTargets(field);
+    if (hit.overlay) {
+      hit.overlay.setAttribute('data-tt-kb-lift', '1');
+      if (isTallSheet(hit.overlay)) hit.overlay.setAttribute('data-tt-kb-tall', '1');
+      lifted.push(hit.overlay);
+    } else {
+      if (hit.bar) {
+        hit.bar.setAttribute('data-tt-kb-lift-bar', '1');
+        bars.push(hit.bar);
+      }
+      padScroller(scrollParent(field), vp.inset);
+      padScroller(doc.getElementById('view-active'), vp.inset);
+      padScroller(doc.scrollingElement, vp.inset);
+    }
+    reveal(field, hit.overlay);
+    return vp;
+  }
+
+  function bind() {
+    var doc = global.document;
+    if (!doc || doc.__ttKbClearBound) return;
+    doc.__ttKbClearBound = true;
+    var later = function () {
+      apply();
+      if (global.requestAnimationFrame) global.requestAnimationFrame(apply);
+      setTimeout(apply, 80);
+      setTimeout(apply, 280);
+    };
+    doc.addEventListener('focusin', function (e) {
+      if (isKeyboardField(e && e.target)) later();
+    });
+    doc.addEventListener('focusout', function () { setTimeout(apply, 60); });
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', apply);
+      global.visualViewport.addEventListener('scroll', apply);
+    }
+    global.addEventListener('resize', apply);
+    apply();
+  }
+
+  if (global.document) {
+    if (global.document.readyState === 'loading') global.document.addEventListener('DOMContentLoaded', bind, { once: true });
+    else bind();
+  }
+
+  global.TallyItKbClearance = {
+    apply: apply,
+    viewport: viewport,
+    isKeyboardField: isKeyboardField
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 </body>

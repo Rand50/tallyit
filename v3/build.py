@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v106-tabs-editorial-2026-12-25'
+BUILD = 'v107-join-live-table-ios-2026-12-25'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1732,6 +1732,21 @@ assert html.count('id="v106-tabs-editorial"') == 1 and html.count('id="v106-tabs
 assert 'env(safe-area-inset-top' in html[html.index('id="v106-tabs-editorial-css"'):html.index('id="v106-tabs-editorial-css"')+8000]
 (D/'game_tracker.html').write_text(html)
 print('v106 tabs editorial ok', len(html))
+# ---- v107 shared visualViewport keyboard clearance for every input sheet ----
+_kbclr_css = (V/'ios_kb_clearance.css').read_text()
+_kbclr_js = (V/'ios_kb_clearance.js').read_text(); assert 'global.TallyItKbClearance' in _kbclr_js
+for _n, _t in [('css', _kbclr_css), ('js', _kbclr_js)]:
+    assert not _emoji.search(_t), 'emoji in ios kb clearance ' + _n
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _kbclr_css, flags=re.S)): raise SystemExit('ios_kb_clearance.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="ios-kb-clearance-css"' not in html:
+    html = html.replace('</head>', '<style id="ios-kb-clearance-css">\n' + _kbclr_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="ios-kb-clearance">\n' + _kbclr_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="ios-kb-clearance"') == 1 and html.count('id="ios-kb-clearance-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('ios kb clearance ok', len(html))
+
 
 
 

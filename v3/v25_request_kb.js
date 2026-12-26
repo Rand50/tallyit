@@ -62,7 +62,9 @@
   function sync() {
     if (isOpen()) {
       prep(); bind(); update();
-      var a = doc.activeElement; if (a && modal.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) a.blur();
+      var a = doc.activeElement;
+      // Keyboard lift must not steal focus from a field already being typed in.
+      if (a && modal.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
     } else unbind();
   }
   function init() {
