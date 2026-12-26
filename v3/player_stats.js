@@ -199,7 +199,8 @@
       return Object.assign({}, s, {
         score: row.score != null ? Number(row.score) || 0 : s.score,
         isWinner: win,
-        name: s.name || row.name
+        name: s.name || row.name,
+        place: row.place != null && Number.isFinite(Number(row.place)) ? Number(row.place) : s.place
       });
     });
     return { seats: next, lowWins: !!d.lowWins, winnerNames: d.winnerNames || [], described: d };
@@ -238,10 +239,18 @@
     return n ? 'name:' + n : '';
   }
 
-  function h2hResult(me, opp) {
-    if (me.isWinner && !opp.isWinner) return 'W';
-    if (!me.isWinner && opp.isWinner) return 'L';
-    return 'T';
+  function h2hResult(me, opp, lowWins) {
+    const mePlace = me && me.place != null && Number.isFinite(Number(me.place)) ? Number(me.place) : null;
+    const oppPlace = opp && opp.place != null && Number.isFinite(Number(opp.place)) ? Number(opp.place) : null;
+    if (mePlace != null && oppPlace != null) {
+      if (mePlace === oppPlace) return 'T';
+      return mePlace < oppPlace ? 'W' : 'L';
+    }
+    const ms = Number(me && me.score) || 0;
+    const os = Number(opp && opp.score) || 0;
+    if (ms === os) return 'T';
+    if (lowWins) return ms < os ? 'W' : 'L';
+    return ms > os ? 'W' : 'L';
   }
 
   function formatPlayTime(ms) {
@@ -381,7 +390,7 @@
         }
         if (opp.name && (!row.name || row.name === 'Player')) row.name = opp.name;
         if (opp.userId && !row.userId) row.userId = opp.userId;
-        const res = h2hResult(g.me, opp);
+        const res = h2hResult(g.me, opp, g.lowWins);
         row.played++;
         if (res === 'W') row.wins++;
         else if (res === 'L') row.losses++;

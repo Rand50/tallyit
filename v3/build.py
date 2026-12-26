@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v113-qa-polish-sweep-2026-12-26'
+BUILD = 'v114-p0-scoring-integrity-2026-12-26'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1797,6 +1797,21 @@ if 'id="v113-qa-polish-css"' not in html:
 assert html.count('id="v113-qa-polish-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v113 qa polish ok', len(html))
+# ---- v114 P0 scoring integrity: dock clearance, unconfirmed Log prompt, target-win banner ----
+_v114_css = (V/'v114_p0_scoring.css').read_text()
+_v114_js = (V/'v114_p0_scoring.js').read_text()
+assert 'TallyItV114' in _v114_js and 'You have an unconfirmed score' in _v114_js
+assert not _emoji.search(_v114_css) and not _emoji.search(_v114_js), 'emoji in v114 p0 scoring'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v114_css, flags=re.S)): raise SystemExit('v114_p0_scoring.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v114-p0-scoring-css"' not in html:
+    html = html.replace('</head>', '<style id="v114-p0-scoring-css">\n' + _v114_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v114-p0-scoring">\n' + _v114_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v114-p0-scoring"') == 1 and html.count('id="v114-p0-scoring-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v114 p0 scoring integrity ok', len(html))
+
 
 
 

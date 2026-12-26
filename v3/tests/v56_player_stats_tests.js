@@ -203,18 +203,18 @@ t('multiplayer H2H is W-L-T: you won, they won, or neither', () => {
   const fay = s.headToHead.find((r) => r.userId === 'f');
   assert.ok(ned && fay);
   assert.strictEqual(ned.played, 3);
-  assert.strictEqual(ned.wins, 1);
+  assert.strictEqual(ned.wins, 2);
   assert.strictEqual(ned.losses, 1);
-  assert.strictEqual(ned.ties, 1);
-  assert.strictEqual(fay.wins, 1);
+  assert.strictEqual(ned.ties, 0);
+  assert.strictEqual(fay.wins, 2);
   assert.strictEqual(fay.losses, 1);
-  assert.strictEqual(fay.ties, 1);
-  assert.strictEqual(ned.recordLabel, '1W \u2013 1L \u2013 1T');
-  assert.strictEqual(fay.recordLabel, '1W \u2013 1L \u2013 1T');
+  assert.strictEqual(fay.ties, 0);
+  assert.strictEqual(ned.recordLabel, '2W \u2013 1L');
+  assert.strictEqual(fay.recordLabel, '2W \u2013 1L');
   const catan = ned.byGame.find((g) => g.gameKey === 'catan');
-  assert.strictEqual(catan.wins, 1);
+  assert.strictEqual(catan.wins, 2);
   assert.strictEqual(catan.losses, 1);
-  assert.strictEqual(catan.ties, 1);
+  assert.strictEqual(catan.ties, 0);
 });
 
 t('linked user_id wins over a colliding display name', () => {

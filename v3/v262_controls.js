@@ -40,7 +40,10 @@
   function schedule() { if (!raf) raf = global.requestAnimationFrame ? global.requestAnimationFrame(sync) : global.setTimeout(sync, 16); }
 
   function leave() { if (typeof global.showView === 'function') global.showView('new'); }
-  function log() { if (typeof global.openEndGameModal === 'function') global.openEndGameModal(); }
+  function log() {
+    if (global.TallyItV114 && typeof global.TallyItV114.promptPending === 'function' && global.TallyItV114.promptPending()) return;
+    if (typeof global.openEndGameModal === 'function') global.openEndGameModal();
+  }
   var pendingDeleteId = null;
   function fillDeleteSheet(g, sessionId) {
     var m = byId('v262-del-modal'); if (!g || !m) return false;

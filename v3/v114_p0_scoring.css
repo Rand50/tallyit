@@ -1,0 +1,180 @@
+/* TallyIt v114 P0: scoring integrity — dock clearance, target-win banner, unconfirmed-score sheet.
+   Keyboard clearance stays in ios_kb_clearance.css / .btc-body. */
+
+html.v262-ctl-on {
+  --v114-dock-clear: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 36px);
+}
+
+html.v262-ctl-on body.v262-ctl-body {
+  padding-bottom: var(--v114-dock-clear) !important;
+}
+
+html.v262-ctl-on #view-active.view.active {
+  scroll-padding-bottom: var(--v114-dock-clear);
+}
+
+html.v262-ctl-on body.theme-nertz #nz-shell,
+html.v262-ctl-on body.theme-rummikub #rk-shell,
+html.v262-ctl-on body.theme-hearts #ht-shell,
+html.v262-ctl-on body.theme-ohhell #oh-shell,
+html.v262-ctl-on body.theme-qwirkle #qw-shell,
+html.v262-ctl-on body.theme-flip7 #flip7-board,
+html.v262-ctl-on body.theme-catan #catan-board,
+html.v262-ctl-on body.theme-carcassonne #carc-board,
+html.v262-ctl-on body.theme-seven-wonders #sw-shell,
+html.v262-ctl-on body.theme-spoons #sp-shell,
+html.v262-ctl-on body.theme-euchre #eu-shell,
+html.v262-ctl-on body.theme-wingspan #ws-shell,
+html.v262-ctl-on body.theme-harmonies #hm-shell,
+html.v262-ctl-on body.theme-backgammon #bg-shell,
+html.v262-ctl-on body.theme-tickettoride #ttr-shell,
+html.v262-ctl-on body.theme-terraformingmars #tm-shell,
+html.v262-ctl-on #generic-board {
+  padding-bottom: calc(28px + var(--v114-dock-clear)) !important;
+}
+
+html.v262-ctl-on body.theme-azul .az-body,
+html.v262-ctl-on body.theme-cascadia .ca-body,
+html.v262-ctl-on body.theme-yahtzee #yz-shell,
+html.v262-ctl-on body.theme-liars-dice #ld-shell,
+html.v262-ctl-on body.theme-betweentwocities .b2c-body,
+html.v262-ctl-on body.theme-wyrmspan #wy-shell,
+html.v262-ctl-on body.theme-viticulture #vt-shell,
+html.v262-ctl-on body.theme-libertalia #lb-shell {
+  padding-bottom: var(--v114-dock-clear) !important;
+}
+
+html.v262-ctl-on #nz-confirm,
+html.v262-ctl-on #rk-confirm,
+html.v262-ctl-on #ht-btn-record,
+html.v262-ctl-on #sw-btn-prev,
+html.v262-ctl-on #sw-btn-next,
+html.v262-ctl-on #qw-chip-grid,
+html.v262-ctl-on #qw-btn-add,
+html.v262-ctl-on .az-round-score,
+html.v262-ctl-on #az-round-score,
+html.v262-ctl-on .hm-total,
+html.v262-ctl-on #hm-total {
+  scroll-margin-bottom: var(--v114-dock-clear);
+}
+
+#v114-win {
+  position: relative;
+  z-index: 4;
+  margin: 12px 12px 8px;
+  padding: 14px 14px 12px;
+  border-radius: 16px;
+  background: #162235;
+  color: #f6f1e7;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+#v114-win[hidden] { display: none !important; }
+#v114-win .v114-win-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e6c677;
+}
+#v114-win .v114-win-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+#v114-win .v114-win-acts {
+  display: flex;
+  gap: 8px;
+}
+#v114-win .v114-win-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #1d6f67;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v114-win .v114-win-btn-ghost {
+  background: transparent;
+  color: #f6f1e7;
+  border: 1.5px solid rgba(246, 241, 231, 0.35);
+}
+
+body.v114-target-locked #catan-board .cg-act,
+body.v114-target-locked #catan-plus,
+body.v114-target-locked #catan-minus,
+body.v114-target-locked #nz-confirm,
+body.v114-target-locked #nz-scorer,
+body.v114-target-locked #f7-board,
+body.v114-target-locked #gen-pad,
+body.v114-target-locked #gen-leaderboard .player-row {
+  pointer-events: none;
+  opacity: 0.55;
+}
+body.v114-target-locked #v262-undo,
+body.v114-target-locked #v114-win,
+body.v114-target-locked #v114-win * {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+#v114-pending {
+  position: fixed;
+  inset: 0;
+  z-index: 9300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px calc(var(--tt-sab, 0px) + 12px);
+  box-sizing: border-box;
+}
+#v114-pending[hidden] { display: none !important; }
+#v114-pending .v114-pending-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.62);
+}
+#v114-pending .v114-pending-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  background: #14161b;
+  color: #f2f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+#v114-pending .v114-pending-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+#v114-pending .v114-pending-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b4bac4;
+}
+#v114-pending .v114-pending-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#v114-pending .v114-pending-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v114-pending .v114-pending-add { background: #1d6f67; color: #fff; }
+#v114-pending .v114-pending-discard { background: #3a2a22; color: #ffd2c4; }
+#v114-pending .v114-pending-cancel { background: transparent; color: #f2f3f5; border: 1.5px solid rgba(255,255,255,0.18); }

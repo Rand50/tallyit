@@ -46,27 +46,29 @@ t('guard: refuses without storage, allows first, refuses same target twice, caps
 });
 t('guard: corrupt storage value is treated as empty, never throws', () => { const s = mem(); s.setItem(AU.GUARD_KEY, '{nope'); assert.strictEqual(AU.guardAllows(s, 'x', 5), true); s.setItem(AU.GUARD_KEY, '{"r":7}'); assert.strictEqual(AU.guardAllows(s, 'x', 5), true); });
 
-t('controller: new worker build seen while idle -> exactly one reload, guard recorded', async () => {
+t('controller: new worker build seen while idle -> pending, no automatic reload', async () => {
   const r = rig(); await r.c.check(true);
-  assert.strictEqual(r.log.updates, 1); assert.strictEqual(r.log.reloads, 1); assert.ok(r.store._m[AU.GUARD_KEY].includes(NEW));
-  r.c.tryApply(); r.c.tryApply(); assert.strictEqual(r.log.reloads, 1, 'no second reload');
+  assert.strictEqual(r.log.updates, 1); assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, true);
+  r.c.tryApply(); r.c.tryApply(); assert.strictEqual(r.log.reloads, 0, 'idle never force-reloads');
+  assert.strictEqual(r.c.applyNow(), 'reloaded'); assert.strictEqual(r.log.reloads, 1);
 });
 t('controller: same build -> nothing pending, no reload', async () => { const r = rig({ worker: OLD }); await r.c.check(true); assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, false); });
 t('controller: worker silent (old worker without GET_BUILD) -> no pending from check', async () => { const r = rig({ worker: null }); await r.c.check(true); assert.strictEqual(r.c.state.pending, false); assert.strictEqual(r.log.reloads, 0); });
-t('controller: mid-game defers, keeps polling, reloads once when the player leaves the game', async () => {
+t('controller: mid-game defers and never reloads, even after the player leaves the game', async () => {
   const r = rig({ snap: idle({ view: 'view-active' }) }); await r.c.check(true);
   assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, true); assert.strictEqual(r.log.timers.length, 1);
   assert.strictEqual(r.c.tryApply(), 'deferred:game-in-play');
   r.o.snap = idle({ overlay: true }); assert.strictEqual(r.c.tryApply(), 'deferred:sheet-open');
   r.o.snap = idle({ editing: true }); assert.strictEqual(r.c.tryApply(), 'deferred:typing');
   assert.strictEqual(r.log.reloads, 0);
-  r.o.snap = idle(); r.log.timers[0].f(); assert.strictEqual(r.log.reloads, 1); assert.strictEqual(r.log.timers.length, 0, 'poll stops after reload');
+  r.o.snap = idle(); r.log.timers[0].f(); assert.strictEqual(r.log.reloads, 0, 'leaving the game still does not auto-reload');
+  assert.strictEqual(r.c.state.pending, true);
 });
-t('controller: the same target is never auto reloaded twice (reload loop guard), even across controller instances', async () => {
-  const r = rig(); await r.c.check(true); assert.strictEqual(r.log.reloads, 1);
+t('controller: idle check never auto reloads, even across controller instances', async () => {
+  const r = rig(); await r.c.check(true); assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, true);
   const again = AU.createController({ now: () => r.clock.t + 5000, snapshot: () => idle(), reload: () => { r.log.reloads++; }, storage: r.store, pageBuild: OLD, hadController: true,
     askWorkerBuild: async () => NEW, updateRegistration: async () => {}, setInterval: () => 1, clearInterval: () => {} });
-  await again.check(true); assert.strictEqual(r.log.reloads, 1, 'page still reports OLD (stale) but the guard stops a loop'); assert.strictEqual(again.state.reason, 'guard');
+  await again.check(true); assert.strictEqual(r.log.reloads, 0, 'a second controller still does not auto-reload');
 });
 t('controller: no sessionStorage -> never auto reloads', async () => { const r = rig(); const c = AU.createController({ now: () => 1, snapshot: () => idle(), reload: () => { r.log.reloads++; }, storage: null, pageBuild: OLD, hadController: true,
   askWorkerBuild: async () => NEW, updateRegistration: async () => {}, setInterval: () => 1, clearInterval: () => {} }); await c.check(true); assert.strictEqual(r.log.reloads, 0); });
@@ -79,9 +81,9 @@ t('controller: resume/focus checks are throttled to one per 30s, forced checks a
 t('controller: first install (page had no controller) never reloads', async () => {
   const r = rig(); r.c.state.hadController = false; assert.strictEqual(await r.c.onControllerChange(), 'first-install'); assert.strictEqual(r.log.reloads, 0);
 });
-t('controller: controllerchange with a named build reloads when idle; with a silent worker it still marks pending', async () => {
-  let r = rig(); assert.strictEqual(await r.c.onControllerChange(), 'changed'); assert.strictEqual(r.log.reloads, 1);
-  r = rig({ worker: null }); await r.c.onControllerChange(); assert.strictEqual(r.c.state.target, 'controller-change'); assert.strictEqual(r.log.reloads, 1);
+t('controller: controllerchange with a named build marks pending and never auto-reloads; a silent worker still marks pending', async () => {
+  let r = rig(); assert.strictEqual(await r.c.onControllerChange(), 'changed'); assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, true);
+  r = rig({ worker: null }); await r.c.onControllerChange(); assert.strictEqual(r.c.state.target, 'controller-change'); assert.strictEqual(r.log.reloads, 0); assert.strictEqual(r.c.state.pending, true);
 });
 t('controller: when the page build catches up, a pending update clears and the stamp state reports it', async () => {
   const r = rig({ snap: idle({ overlay: true }) }); await r.c.check(true); assert.strictEqual(r.c.state.pending, true);
