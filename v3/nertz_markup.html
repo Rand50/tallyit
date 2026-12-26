@@ -117,7 +117,7 @@
       <div class="nz-preview-wrap">
         <div class="nz-preview-label">ROUND SCORE (LIVE PREVIEW)</div>
         <div class="nz-preview-val" id="nz-preview" aria-live="polite">+0</div>
-        <button type="button" class="nz-confirm" id="nz-confirm" onclick="nzConfirmRound && nzConfirmRound()">
+        <button type="button" class="nz-confirm" id="nz-confirm" onclick="(window.nzConfirmTap || window.nzConfirmRound) && (window.nzConfirmTap || nzConfirmRound)()">
           <span aria-hidden="true">♠</span>
           <span>CONFIRM</span>
           <span aria-hidden="true">♠</span>

@@ -16,10 +16,10 @@ function t(name, fn) { pending.push([name, fn]); }
 const UX = require('../core_ux.js');
 const AU = require('../auto_update.js');
 
-t('BUILD, CACHE_NAME, and the built page stamp are v113-qa-polish-sweep-2026-12-26', () => {
-  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
-  assert.match(read('game_tracker.html'), /content="v113-qa-polish-sweep-2026-12-26"/);
+t('BUILD, CACHE_NAME, and the built page stamp are v114-p0-scoring-integrity-2026-12-26', () => {
+  assert.match(read('v3/build.py'), /^BUILD = 'v114-p0-scoring-integrity-2026-12-26'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v114-p0-scoring-integrity-2026-12-26'/);
+  assert.match(read('game_tracker.html'), /content="v114-p0-scoring-integrity-2026-12-26"/);
 });
 
 t('× removes a guest from this setup only and keeps the saved recent name', () => {
@@ -148,7 +148,8 @@ t('update pill shows when auto-reload is deferred mid-game, in setup, or by the 
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'game-in-play', dismissed: false }), true);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'game-setup', dismissed: false }), true);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'guard', dismissed: false }), true);
-  assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'idle', dismissed: false }), false);
+  assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'idle', dismissed: false }), true);
+  assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'awaiting-user', dismissed: false }), true);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: false, reason: 'game-in-play', dismissed: false }), false);
   assert.strictEqual(AU.shouldShowUpdatePill({ pending: true, reason: 'game-in-play', dismissed: true }), false);
   assert.strictEqual(AU.updatePillLabel(), 'New version ready');

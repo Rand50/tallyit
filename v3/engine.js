@@ -188,6 +188,7 @@
     try {
       if (global.TallyItLiveTable && typeof TallyItLiveTable.onPersist === 'function') TallyItLiveTable.onPersist(currentGame);
     } catch (_) {}
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
   }
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
@@ -223,6 +224,7 @@
   }
   function customSetScore(idx, score) {
     if (!currentGame || currentGame.type !== 'other' || !currentGame.players[idx]) return false;
+    if (scoringLockedByTarget()) return false;
     const next = Number(score);
     if (!Number.isFinite(next) || currentGame.players[idx].score === next) return false;
     customPushUndo();
@@ -1488,6 +1490,118 @@
     return finished;
   }
 
+  // ---------------- v114 target-score lock + pending confirm helpers ----------------
+  function targetWinInfo() {
+    if (!currentGame || !Array.isArray(currentGame.players) || !currentGame.players.length) return null;
+    const type = currentGame.type;
+    let target = 0;
+    if (type === 'catan') target = Number(currentGame.targetVp || currentGame.target) || 10;
+    else if (type === 'flip7') target = Number(currentGame.target) || 200;
+    else if (type === 'nertz') target = Number(currentGame.target) || 100;
+    else if (type === 'other') target = Number(currentGame.target) || 0;
+    else if (type === 'hearts') target = Number(currentGame.target) || 0;
+    else if (type === 'qwirkle') target = Number((currentGame.qw && currentGame.qw.rules && currentGame.qw.rules.targetScore) || currentGame.target) || 0;
+    else if (type === 'euchre') target = Number((currentGame.eu && currentGame.eu.targetScore) || currentGame.target) || 0;
+    else return null;
+    if (!(target > 0)) return null;
+    const scores = currentGame.players.map((p) => Number(p.score) || 0);
+    let reached = scores.some((s) => s >= target);
+    if (type === 'euchre' && currentGame.eu) {
+      const euScores = currentGame.eu.scores || [0, 0];
+      reached = euScores[0] >= target || euScores[1] >= target || currentGame.eu.winnerTeam != null;
+    }
+    if (type === 'hearts' && currentGame.isGameOver) reached = true;
+    if (type === 'qwirkle' && currentGame.qw && currentGame.qw.isGameOver) reached = true;
+    if (!reached) return { reached: false, target: target, winners: [], names: [] };
+    const low = isLowGame(currentGame);
+    const best = low ? Math.min.apply(null, scores) : Math.max.apply(null, scores);
+    const winners = currentGame.players.filter((p) => (Number(p.score) || 0) === best);
+    return { reached: true, target: target, winners: winners, names: winners.map((p) => p.name), low: low };
+  }
+  function scoringLockedByTarget() {
+    const info = targetWinInfo();
+    if (!info || !info.reached || !currentGame) return false;
+    return currentGame.type === 'catan' || currentGame.type === 'flip7' || currentGame.type === 'nertz' || currentGame.type === 'other';
+  }
+  function f7HasPendingInput() {
+    if (!isFlip7() || scoringPlayer === null || !f7) return false;
+    if (f7.bust) return true;
+    if (f7.mode === 'num') return String(f7.manual || '').length > 0;
+    return !!(f7.numbers.length || f7.mods.length || f7.x2);
+  }
+  function heartsHasPending() {
+    if (!isHt() || !currentGame) return false;
+    if (currentGame.htMoon >= 0) return true;
+    return (currentGame.htDraft || []).some((e) => e && ((Number(e.hearts) || 0) > 0 || e.queenOfSpades || e.jackOfDiamonds));
+  }
+  function ohHasPending() {
+    if (!isOh() || !currentGame) return false;
+    return (currentGame.ohDraft || []).some((e) => e && ((Number(e.bid) || 0) > 0 || (Number(e.tricksWon) || 0) > 0));
+  }
+  function qwHasPending() {
+    if (!isQw() || !currentGame || !currentGame.qwDraft || !currentGame.qwDraftDirty) return false;
+    const d = currentGame.qwDraft;
+    return !!(d.points || d.qwirkles || d.wentOut);
+  }
+  function qwMarkDraftDirty() { if (currentGame) currentGame.qwDraftDirty = true; }
+  function pendingUnconfirmed() {
+    if (!currentGame) return null;
+    if (f7HasPendingInput()) return { game: 'flip7', label: 'Flip 7 round score' };
+    if (isNertz() && nzHasRoundProgress(currentGame)) return { game: 'nertz', label: 'Nertz round score' };
+    if (isRk() && rkHasRoundProgress(currentGame)) return { game: 'rummikub', label: 'Rummikub round score' };
+    if (qwHasPending()) return { game: 'qwirkle', label: 'Qwirkle turn' };
+    if (heartsHasPending()) return { game: 'hearts', label: 'Hearts hand' };
+    if (ohHasPending()) return { game: 'ohhell', label: 'Oh Hell round' };
+    if (currentGame.type === 'other' && scoringPlayer !== null) {
+      const inp = byId('simple-pts');
+      if (inp && String(inp.value || '').trim() !== '' && String(inp.value) !== '0') return { game: 'other', label: 'Custom round score' };
+      if (scoringPlayer !== null && byId('gen-pad') && !byId('gen-pad').classList.contains('hidden')) return { game: 'other', label: 'Custom round score' };
+    }
+    return null;
+  }
+  function commitPendingScore() {
+    const pending = pendingUnconfirmed();
+    if (!pending) return false;
+    if (pending.game === 'flip7') return !!f7Confirm();
+    if (pending.game === 'nertz') {
+      const g = currentGame;
+      const sel = g.nzSel;
+      if (!(g.nzDone || []).includes(sel)) nzConfirmRound();
+      if (nzHasRoundProgress(g) && (g.nzDone || []).length < g.players.length) {
+        g.players.forEach((_, i) => { if (!g.nzDone.includes(i)) { NZL().nzSetDraftDelta(g, i, ((g.nertzDraft || {})[i] || {}).delta || 0); g.nzDone.push(i); } });
+        NZL().nzApplyRound(g); nzResetProgress(); nzCommit(true);
+      }
+      return true;
+    }
+    if (pending.game === 'rummikub') {
+      const g = currentGame;
+      const sel = g.rkSel;
+      if (!(g.rkDone || []).includes(sel)) rkConfirmRound();
+      if (rkHasRoundProgress(g) && (g.rkDone || []).length < g.players.length) {
+        g.players.forEach((_, i) => { if (!g.rkDone.includes(i)) { RKL().rkSetDraftDelta(g, i, (((g.rkDraft || {})[i] || {}).delta) || 0); g.rkDone.push(i); } });
+        RKL().rkApplyRound(g); rkResetProgress(); rkCommit(true);
+      }
+      return true;
+    }
+    if (pending.game === 'qwirkle') return !!QwirkleUI.addTurn();
+    if (pending.game === 'hearts') { const r = HeartsUI.recordHand(); return !!(r && r.ok); }
+    if (pending.game === 'ohhell') { const r = OhHellUI.scoreRound(); return !!(r && r.ok); }
+    if (pending.game === 'other') { commitSimplePoints(); return true; }
+    return false;
+  }
+  function discardPendingScore() {
+    const pending = pendingUnconfirmed();
+    if (!pending) return false;
+    if (pending.game === 'flip7') { f7Close(); return true; }
+    if (pending.game === 'nertz') { NZL().nzClearDraft(currentGame); nzResetProgress(); nzCommit(true); return true; }
+    if (pending.game === 'rummikub') { RKL().rkClearDraft(currentGame); rkResetProgress(); rkCommit(true); return true; }
+    if (pending.game === 'qwirkle') { QwirkleUI.clearTurn(); return true; }
+    if (pending.game === 'hearts') { currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1; htCommit(); return true; }
+    if (pending.game === 'ohhell') { currentGame.ohDraft = currentGame.players.map(() => ({ bid: 0, tricksWon: 0 })); ohCommit(); return true; }
+    if (pending.game === 'other') { closePad(); return true; }
+    return false;
+  }
+
   // ---------------- Active game ----------------
   function renderActive() {
     applyTheme();
@@ -1497,10 +1611,12 @@
       byId('gen-leaderboard').innerHTML = '';
       setHidden(byId('gen-pad'), true); setHidden(byId('gen-undo'), true);
       byId('generic-board').classList.add('is-empty');
+      try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
       return;
     }
     byId('generic-board').classList.remove('is-empty');
     if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
 
@@ -1665,6 +1781,7 @@
   }
   function commitSimplePoints() {
     if (!currentGame || scoringPlayer === null) return;
+    if (scoringLockedByTarget()) return;
     commitRound(onlyFor(scoringPlayer, num('simple-pts')), 'simple');
   }
   function commitGenericDetailed() {
@@ -1744,6 +1861,7 @@
   }
   function f7Select(idx) {
     if (!isFlip7() || !currentGame.players[idx]) return;
+    if (scoringLockedByTarget()) return;
     if (scoringPlayer !== idx || !f7) f7 = { numbers: [], x2: false, mods: [], bust: false, mode: (f7 && f7.mode) || 'cards', manual: '' };
     scoringPlayer = idx;
     renderFlip7();
@@ -1841,6 +1959,7 @@
   function f7Snapshot() { return currentGame.players.map((p) => Number(p.flip7Count) || 0); }
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
+    if (scoringLockedByTarget()) return null;
     const idx = scoringPlayer, c = f7Calc();
     const detail = f7.mode === 'num'
       ? { player: idx, manual: true, value: c.manual, bust: f7.bust, total: c.total, flip7: false }
@@ -1855,7 +1974,11 @@
     renderFlip7();
     return detail;
   }
-  function f7Undo() { const r = undoLastRound(); return r; }
+  function f7Undo() {
+    if (isFlip7() && scoringPlayer !== null && f7) { f7Close(); return { ok: true, pending: true }; }
+    const r = undoLastRound();
+    return r;
+  }
   function f7ToggleSort() { if (!isFlip7()) return; currentGame.f7sort = currentGame.f7sort === 'turn' ? 'score' : 'turn'; persistActive(); renderFlip7(); }
   function f7OpenSheet(kind) {
     if (!isFlip7()) return;
@@ -1952,6 +2075,7 @@
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, prevBd, deltas, detail: detail || null });
     persistActive();
     renderCatan();
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     return true;
   }
   function renderCatan() {
@@ -1983,15 +2107,16 @@
     const idx = scoringPlayer, p = idx === null ? null : currentGame.players[idx];
     byId('adj-val').textContent = p ? String(p.score) : '0';
     byId('pad-player-banner').innerHTML = p ? `Selected: <b>${esc(p.name)}</b>` : 'Selected: —';
-    byId('catan-minus').disabled = !p || p.score <= 0;
-    byId('catan-plus').disabled = !p;
+    const locked = scoringLockedByTarget();
+    byId('catan-minus').disabled = locked || !p || p.score <= 0;
+    byId('catan-plus').disabled = locked || !p;
   }
   function renderCatanActions() {
     const p = scoringPlayer === null ? null : currentGame.players[scoringPlayer];
     byId('score-form').innerHTML = CATAN_CATS.map((c) => {
       const have = p && p.breakdown ? (p.breakdown[c.key] || 0) : 0;
       const held = UNIQUE_CATS.includes(c.key) && have > 0;
-      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP">
+      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${scoringLockedByTarget() ? ' disabled' : ''}>
           <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS[c.key]}" alt="" width="70" height="46" draggable="false">
           <span class="cg-act-txt"><span class="cg-act-title">${c.label}</span><span class="cg-act-vp">+${c.vp} VP${have ? `<span class="cg-act-count">${held ? '· held' : '· ×' + have}</span>` : ''}</span></span>
           <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -2005,11 +2130,13 @@
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
   }
   function catanStep(d) {
+    if (scoringLockedByTarget()) return;
     const idx = cgSelected(); if (idx === null) return;
     const ok = commitCatan((ps) => { ps[idx].score += d; }, 'simple', { player: idx, step: d });
     if (ok) cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val']);
   }
   function catanAction(key) {
+    if (scoringLockedByTarget()) return;
     const c = CATAN_CATS.find((x) => x.key === key); const idx = cgSelected();
     if (!c || idx === null) return;
     const me = currentGame.players[idx];
@@ -2278,7 +2405,7 @@
     }
     nzRenderRoster(lead);
     nzRenderScorer(false);
-    const nzUndoBtn = byId('nz-undo'); if (nzUndoBtn) nzUndoBtn.disabled = !g.rounds.length;
+    const nzUndoBtn = byId('nz-undo'); if (nzUndoBtn) nzUndoBtn.disabled = !(g.rounds.length || nzHasRoundProgress(g));
     byId('nz-add-btn').textContent = teams ? '+ Team' : '+ Add';
     byId('nz-finish').classList.toggle('ready', lead.reachedTarget);
     const rt = byId('nz-rounds-toggle');
@@ -2366,11 +2493,13 @@
   }
   function nzStepNet(step) {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const r = NZL().nzStepDraftDelta(currentGame, currentGame.nzSel, step);
     nzCommit(false); nzRenderScorer(false); return r;
   }
   function nzSetSign(sign) {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, i = g.nzSel, d = g.nertzDraft[i] || { delta: 0 }, input = byId('nz-net-input');
     const mag = Math.abs(Number(d.delta) || 0), want = sign < 0 ? -1 : 1;
     const r = NZL().nzSetDraftDelta(g, i, want * mag);
@@ -2381,6 +2510,7 @@
   }
   function nzSyncPreview() {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, input = byId('nz-net-input');
     const raw = String(input.value || '').replace(/[^0-9+-]/g, '');
     const neg = /^-/.test(raw), digits = raw.replace(/[^0-9]/g, '').slice(0, 4);
@@ -2394,9 +2524,27 @@
     const c = NZL().nzToggleNertzCaller(currentGame, currentGame.nzSel);
     nzCommit(false); return c;
   }
+  function nzHasRoundProgress(g) {
+    if (!g) return false;
+    if (Array.isArray(g.nzDone) && g.nzDone.length) return true;
+    const N = NZL();
+    const sum = N && N.nzGetDraftSummary ? N.nzGetDraftSummary(g) : null;
+    return !!(sum && sum.hasAnyInput);
+  }
+  function nzBlankUnentered(g, sel) {
+    const d = (g.nertzDraft || {})[sel] || {};
+    const input = byId('nz-net-input');
+    const typed = input && String(input.value || '').trim();
+    return !d.touched && !typed;
+  }
   function nzConfirmRound() {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, N = NZL(), n = g.players.length, sel = g.nzSel;
+    if (nzBlankUnentered(g, sel)) {
+      if (typeof global.confirm === 'function' && !global.confirm('Record a blank score as 0 for ' + ((g.players[sel] && g.players[sel].name) || 'this player') + '?')) return null;
+      N.nzSetDraftDelta(g, sel, 0);
+    }
     if (!g.nzDone.includes(sel)) g.nzDone.push(sel);
     let next = -1;
     for (let s = 1; s <= n; s++) { const k = (sel + s) % n; if (!g.nzDone.includes(k)) { next = k; break; } }
@@ -2406,11 +2554,40 @@
     nzResetProgress(); nzCommit(true);
     return round;
   }
+  let nzConfirmLockUntil = 0;
+  function nzConfirmTap() {
+    const now = Date.now();
+    if (now < nzConfirmLockUntil) return null;
+    const r = nzConfirmRound();
+    if (r) nzConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function nzUndo() {
     if (!isNertz()) return null;
-    const r = NZL().nzUndoLastRound(currentGame);
-    const caller = currentGame.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    NZL().nzClearDraft(currentGame); currentGame.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    const g = currentGame, N = NZL();
+    if (nzHasRoundProgress(g)) {
+      const sel = g.nzSel;
+      const d = (g.nertzDraft || {})[sel] || {};
+      if (d.touched && !(g.nzDone || []).includes(sel)) {
+        if (!g.nertzDraft) g.nertzDraft = {};
+        g.nertzDraft[sel] = { delta: 0, touched: false };
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        nzCommit(true);
+        return { ok: true, step: 'draft' };
+      }
+      if (Array.isArray(g.nzDone) && g.nzDone.length) {
+        const last = g.nzDone.pop();
+        g.nzSel = last;
+        nzCommit(true);
+        return { ok: true, step: 'confirm' };
+      }
+      N.nzClearDraft(g);
+      nzCommit(true);
+      return { ok: true, step: 'draft' };
+    }
+    const r = N.nzUndoLastRound(g);
+    const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
+    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -2794,7 +2971,7 @@
     rkRenderRoster();
     rkRenderScorer(false);
     rkRenderCalc();
-    const undo = byId('rk-undo'); if (undo) undo.disabled = !g.rounds.length;
+    const undo = byId('rk-undo'); if (undo) undo.disabled = !(g.rounds.length || rkHasRoundProgress(g));
     const rb = byId('rk-rounds-btn').querySelector('span');
     if (rb) rb.textContent = g.rkLogOpen ? 'Hide' : `Rounds${g.rounds.length ? ' (' + g.rounds.length + ')' : ''}`;
     byId('rk-rounds-btn').setAttribute('aria-expanded', String(!!g.rkLogOpen));
@@ -2893,9 +3070,26 @@
     const r = RKL().rkApplyJokerPenalty(currentGame, currentGame.rkSel);
     persistActive(); rkRenderRoster(); rkRenderScorer(false); return r;
   }
+  function rkHasRoundProgress(g) {
+    if (!g) return false;
+    if (Array.isArray(g.rkDone) && g.rkDone.length) return true;
+    const N = RKL();
+    const sum = N && N.rkGetDraftSummary ? N.rkGetDraftSummary(g) : null;
+    return !!(sum && sum.hasAnyInput);
+  }
+  function rkBlankUnentered(g, sel) {
+    const d = (g.rkDraft || {})[sel] || {};
+    const input = byId('rk-delta-input');
+    const typed = input && String(input.value || '').trim();
+    return !d.touched && !d.jokers && !typed;
+  }
   function rkConfirmRound() {
     if (!isRk()) return null;
     const g = currentGame, N = RKL(), n = g.players.length, sel = g.rkSel;
+    if (rkBlankUnentered(g, sel)) {
+      if (typeof global.confirm === 'function' && !global.confirm('Record a blank score as 0 for ' + ((g.players[sel] && g.players[sel].name) || 'this player') + '?')) return null;
+      N.rkSetDraftDelta(g, sel, 0);
+    }
     if (!g.rkDone.includes(sel)) g.rkDone.push(sel);
     rkCalcOpen = false; rkCalcExpr = ''; rkCalcDone = false;
     let next = -1;
@@ -2906,10 +3100,38 @@
     rkResetProgress(); rkCommit(true);
     return round;
   }
+  let rkConfirmLockUntil = 0;
+  function rkConfirmTap() {
+    const now = Date.now();
+    if (now < rkConfirmLockUntil) return null;
+    const r = rkConfirmRound();
+    if (r) rkConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function rkUndo() {
     if (!isRk()) return null;
-    const r = RKL().rkUndoLastRound(currentGame);
-    RKL().rkClearDraft(currentGame); rkResetProgress(); rkCommit(true); return r;
+    const g = currentGame, N = RKL();
+    if (rkHasRoundProgress(g)) {
+      const sel = g.rkSel;
+      const d = (g.rkDraft || {})[sel] || {};
+      if ((d.touched || d.jokers) && !(g.rkDone || []).includes(sel)) {
+        if (!g.rkDraft) g.rkDraft = {};
+        g.rkDraft[sel] = { delta: 0, jokers: 0, touched: false };
+        rkCommit(true);
+        return { ok: true, step: 'draft' };
+      }
+      if (Array.isArray(g.rkDone) && g.rkDone.length) {
+        const last = g.rkDone.pop();
+        g.rkSel = last;
+        rkCommit(true);
+        return { ok: true, step: 'confirm' };
+      }
+      N.rkClearDraft(g);
+      rkCommit(true);
+      return { ok: true, step: 'draft' };
+    }
+    const r = N.rkUndoLastRound(g);
+    N.rkClearDraft(g); rkResetProgress(); rkCommit(true); return r;
   }
   function rkToggleHistory(force) {
     if (!isRk()) return false;
@@ -3692,6 +3914,10 @@
     },
     undoHand() {
       if (!isHt()) return null; htEnsure();
+      if (heartsHasPending()) {
+        currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1;
+        htCommit(); return { ok: true, pending: true };
+      }
       const res = HTL().undoLastHand(currentGame);
       if (res.ok) { currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1; }
       htCommit(); return res;
@@ -3811,6 +4037,10 @@
     },
     undoRound() {
       if (!isOh()) return null; ohEnsure();
+      if (ohHasPending()) {
+        currentGame.ohDraft = currentGame.players.map(() => ({ bid: 0, tricksWon: 0 }));
+        ohCommit(); return { ok: true, pending: true };
+      }
       const res = OHL().undoLastRound(currentGame);
       ohEnsure(); ohCommit(); return res;
     }
@@ -3910,7 +4140,7 @@
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
-      d.points = Math.min(999, d.points + v); d.picked = v; qwMsg = ''; persistActive(); renderQwirkle();
+      d.points = Math.min(999, d.points + v); d.picked = v; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle();
     },
     addCustom() {
       if (!isQw()) return; const inp = byId('qw-custom-input'); const v = inp ? Number(inp.value) : NaN;
@@ -3918,9 +4148,9 @@
       if (inp) inp.value = '';
       QwirkleUI.addPoints(v); currentGame.qwDraft.picked = null; renderQwirkle();
     },
-    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); qwMsg = ''; persistActive(); renderQwirkle(); },
-    toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMsg = ''; persistActive(); renderQwirkle(); },
-    toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMsg = ''; persistActive(); renderQwirkle(); },
+    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; persistActive(); renderQwirkle(); },
+    toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
+    toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     addTurn() {
       if (!isQw()) return null; const q = qwEnsure(), L = QWL(), d = currentGame.qwDraft;
       let res;
@@ -3929,16 +4159,18 @@
       else res = L.scoreTurn(q, d.idx, d.points, { qwirkles: d.qwirkles, wentOut: d.wentOut, force: true });
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
-      currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); qwMsg = '';
+      currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
       qwCommit();
       if (q.isGameOver) openLogSheet();
       return res;
     },
     undoTurn() {
-      if (!isQw()) return null; const q = qwEnsure(); const res = QWL().undoLastTurn(q);
+      if (!isQw()) return null;
+      if (qwHasPending()) { QwirkleUI.clearTurn(); return { pending: true }; }
+      const q = qwEnsure(); const res = QWL().undoLastTurn(q);
       if (!res.ok) return null;
       const u = res.undone;
-      currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; qwMsg = '';
+      currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; currentGame.qwDraftDirty = false; qwMsg = '';
       qwCommit(); return u;
     },
     editBag() {
@@ -6017,14 +6249,14 @@
       undo: () => mine(type) && run() === true
     });
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
-    reg('flip7', () => currentGame.rounds.length > 0, () => f7Undo() != null);
+    reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0, () => nzUndo() != null);
-    reg('rummikub', () => currentGame.rounds.length > 0, () => rkUndo() != null);
+    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame), () => nzUndo() != null);
+    reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => currentGame.rounds.length > 0, () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length), () => QwirkleUI.undoTurn() != null);
+    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => currentGame.rounds.length > 0 || ohHasPending(), () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => QwirkleUI.undoTurn() != null);
     reg('spoons', () => {
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
@@ -6158,10 +6390,10 @@
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzUndo,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
-    rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
+    rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
@@ -6172,7 +6404,8 @@
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
-      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
+      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive,
+      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 

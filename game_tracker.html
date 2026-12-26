@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v113-qa-polish-sweep-2026-12-26">
+<meta name="score-tracker-build" content="v114-p0-scoring-integrity-2026-12-26">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -30723,9 +30723,199 @@ body.v109-admin-editorial .app-header #btn-activity::before {
 }
 
 </style>
+<style id="v114-p0-scoring-css">
+/* TallyIt v114 P0: scoring integrity — dock clearance, target-win banner, unconfirmed-score sheet.
+   Keyboard clearance stays in ios_kb_clearance.css / .btc-body. */
+
+html.v262-ctl-on {
+  /* Dock top sits ~144px above the viewport bottom (nav + 6px gap + 56px tray).
+     24px of breathing room puts the last scoring control ~168px above the bottom. */
+  --v114-dock-clear: calc(var(--v262-dock-h, 78px) + var(--v262-dock-stack, 82px) + 16px);
+}
+
+html.v262-ctl-on body.v262-ctl-body {
+  padding-bottom: var(--v114-dock-clear) !important;
+}
+
+html.v262-ctl-on #view-active.view.active {
+  scroll-padding-bottom: var(--v114-dock-clear);
+}
+
+html.v262-ctl-on body.theme-cascadia .ca-body,
+html.v262-ctl-on body.theme-yahtzee #yz-shell,
+html.v262-ctl-on body.theme-liars-dice #ld-shell,
+html.v262-ctl-on body.theme-betweentwocities .b2c-body,
+html.v262-ctl-on body.theme-wyrmspan #wy-shell,
+html.v262-ctl-on body.theme-viticulture #vt-shell,
+html.v262-ctl-on body.theme-libertalia #lb-shell,
+html.v262-ctl-on body.theme-harmonies #hm-shell {
+  padding-bottom: var(--v114-dock-clear) !important;
+}
+
+/* Azul's shell already ends above the bottom nav, so the inner scroller only
+   needs the dock tray plus a short margin. The shared dock-clear value also
+   counts the nav stack and overscrolls far enough to clip Round Score. */
+html.v262-ctl-on body.theme-azul .az-body {
+  padding-bottom: calc(var(--v262-dock-h, 78px) + 6px) !important;
+}
+/* Later panorama rules set a viewport-width min-height that beats the short
+   desktop banner height, so the inner scroller collapses and Round Score
+   slides under the hero. Keep the intended short banner from 768px up. */
+@media (min-width: 768px) {
+  html.v262-ctl-on body.theme-azul .az-hero {
+    min-height: calc(188px + var(--tt-sat, 0px));
+    height: calc(188px + var(--tt-sat, 0px));
+  }
+}
+@media (min-width: 1024px) {
+  html.v262-ctl-on body.theme-azul .az-hero {
+    min-height: calc(196px + var(--tt-sat, 0px));
+    height: calc(196px + var(--tt-sat, 0px));
+  }
+}
+
+html.v262-ctl-on #nz-confirm,
+html.v262-ctl-on #rk-confirm,
+html.v262-ctl-on #ht-btn-record,
+html.v262-ctl-on #sw-btn-prev,
+html.v262-ctl-on #sw-btn-next,
+html.v262-ctl-on #qw-chip-grid,
+html.v262-ctl-on #qw-btn-add,
+html.v262-ctl-on .az-round-score,
+html.v262-ctl-on #az-round-score,
+html.v262-ctl-on .hm-total,
+html.v262-ctl-on #hm-total {
+  scroll-margin-bottom: var(--v114-dock-clear);
+}
+
+#v114-win {
+  position: relative;
+  z-index: 4;
+  margin: 10px 0 12px;
+  padding: 14px 14px 12px;
+  box-sizing: border-box;
+  width: 100%;
+  border-radius: 16px;
+  background: #162235;
+  color: #f6f1e7;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+#v114-win[hidden] { display: none !important; }
+#v114-win .v114-win-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e6c677;
+}
+#v114-win .v114-win-title {
+  margin: 0 0 12px;
+  font-size: 18px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+#v114-win .v114-win-acts {
+  display: flex;
+  gap: 8px;
+}
+#v114-win .v114-win-btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: #1d6f67;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v114-win .v114-win-btn-ghost {
+  background: transparent;
+  color: #f6f1e7;
+  border: 1.5px solid rgba(246, 241, 231, 0.35);
+}
+
+body.v114-target-locked #catan-board .cg-act,
+body.v114-target-locked #catan-plus,
+body.v114-target-locked #catan-minus,
+body.v114-target-locked #nz-confirm,
+body.v114-target-locked #nz-scorer,
+body.v114-target-locked #f7-board,
+body.v114-target-locked #gen-pad,
+body.v114-target-locked #gen-leaderboard .player-row {
+  pointer-events: none;
+  opacity: 0.55;
+}
+body.v114-target-locked #v262-undo,
+body.v114-target-locked #v114-win,
+body.v114-target-locked #v114-win * {
+  pointer-events: auto;
+  opacity: 1;
+}
+body.v114-win-on #nz-winner-banner { display: none !important; }
+
+#v114-pending {
+  position: fixed;
+  inset: 0;
+  z-index: 9300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 12px calc(var(--tt-sab, 0px) + 12px);
+  box-sizing: border-box;
+}
+#v114-pending[hidden] { display: none !important; }
+#v114-pending .v114-pending-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.62);
+}
+#v114-pending .v114-pending-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  box-sizing: border-box;
+  background: #14161b;
+  color: #f2f3f5;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+}
+#v114-pending .v114-pending-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 700;
+}
+#v114-pending .v114-pending-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #b4bac4;
+}
+#v114-pending .v114-pending-acts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#v114-pending .v114-pending-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#v114-pending .v114-pending-add { background: #1d6f67; color: #fff; }
+#v114-pending .v114-pending-discard { background: #3a2a22; color: #ffd2c4; }
+#v114-pending .v114-pending-cancel { background: transparent; color: #f2f3f5; border: 1.5px solid rgba(255,255,255,0.18); }
+
+</style>
 </head>
 <body>
-<!-- Build: v113-qa-polish-sweep-2026-12-26 -->
+<!-- Build: v114-p0-scoring-integrity-2026-12-26 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -30850,7 +31040,7 @@ body.v109-admin-editorial .app-header #btn-activity::before {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v113-qa-polish-sweep-2026-12-26</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v114-p0-scoring-integrity-2026-12-26</div>
         </div>
       </div>
     </div>
@@ -31386,7 +31576,7 @@ body.v109-admin-editorial .app-header #btn-activity::before {
       <div class="nz-preview-wrap">
         <div class="nz-preview-label">ROUND SCORE (LIVE PREVIEW)</div>
         <div class="nz-preview-val" id="nz-preview" aria-live="polite">+0</div>
-        <button type="button" class="nz-confirm" id="nz-confirm" onclick="nzConfirmRound && nzConfirmRound()">
+        <button type="button" class="nz-confirm" id="nz-confirm" onclick="(window.nzConfirmTap || window.nzConfirmRound) && (window.nzConfirmTap || nzConfirmRound)()">
           <span aria-hidden="true">♠</span>
           <span>CONFIRM</span>
           <span aria-hidden="true">♠</span>
@@ -31519,7 +31709,7 @@ body.v109-admin-editorial .app-header #btn-activity::before {
         </div>
       </div>
 
-      <button type="button" id="rk-confirm" class="rk-confirm-btn" onclick="window.rkConfirmRound && rkConfirmRound()">Confirm</button>
+      <button type="button" id="rk-confirm" class="rk-confirm-btn" onclick="(window.rkConfirmTap || window.rkConfirmRound) && (window.rkConfirmTap || rkConfirmRound)()">Confirm</button>
     </section>
 
     <div class="rk-footer-row">
@@ -58340,6 +58530,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     try {
       if (global.TallyItLiveTable && typeof TallyItLiveTable.onPersist === 'function') TallyItLiveTable.onPersist(currentGame);
     } catch (_) {}
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
   }
   // Custom (type 'other') can undo before round 1: score edits and player adds
   // are snapshotted even when rounds is still empty. A committed round is one
@@ -58375,6 +58566,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function customSetScore(idx, score) {
     if (!currentGame || currentGame.type !== 'other' || !currentGame.players[idx]) return false;
+    if (scoringLockedByTarget()) return false;
     const next = Number(score);
     if (!Number.isFinite(next) || currentGame.players[idx].score === next) return false;
     customPushUndo();
@@ -59640,6 +59832,118 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return finished;
   }
 
+  // ---------------- v114 target-score lock + pending confirm helpers ----------------
+  function targetWinInfo() {
+    if (!currentGame || !Array.isArray(currentGame.players) || !currentGame.players.length) return null;
+    const type = currentGame.type;
+    let target = 0;
+    if (type === 'catan') target = Number(currentGame.targetVp || currentGame.target) || 10;
+    else if (type === 'flip7') target = Number(currentGame.target) || 200;
+    else if (type === 'nertz') target = Number(currentGame.target) || 100;
+    else if (type === 'other') target = Number(currentGame.target) || 0;
+    else if (type === 'hearts') target = Number(currentGame.target) || 0;
+    else if (type === 'qwirkle') target = Number((currentGame.qw && currentGame.qw.rules && currentGame.qw.rules.targetScore) || currentGame.target) || 0;
+    else if (type === 'euchre') target = Number((currentGame.eu && currentGame.eu.targetScore) || currentGame.target) || 0;
+    else return null;
+    if (!(target > 0)) return null;
+    const scores = currentGame.players.map((p) => Number(p.score) || 0);
+    let reached = scores.some((s) => s >= target);
+    if (type === 'euchre' && currentGame.eu) {
+      const euScores = currentGame.eu.scores || [0, 0];
+      reached = euScores[0] >= target || euScores[1] >= target || currentGame.eu.winnerTeam != null;
+    }
+    if (type === 'hearts' && currentGame.isGameOver) reached = true;
+    if (type === 'qwirkle' && currentGame.qw && currentGame.qw.isGameOver) reached = true;
+    if (!reached) return { reached: false, target: target, winners: [], names: [] };
+    const low = isLowGame(currentGame);
+    const best = low ? Math.min.apply(null, scores) : Math.max.apply(null, scores);
+    const winners = currentGame.players.filter((p) => (Number(p.score) || 0) === best);
+    return { reached: true, target: target, winners: winners, names: winners.map((p) => p.name), low: low };
+  }
+  function scoringLockedByTarget() {
+    const info = targetWinInfo();
+    if (!info || !info.reached || !currentGame) return false;
+    return currentGame.type === 'catan' || currentGame.type === 'flip7' || currentGame.type === 'nertz' || currentGame.type === 'other';
+  }
+  function f7HasPendingInput() {
+    if (!isFlip7() || scoringPlayer === null || !f7) return false;
+    if (f7.bust) return true;
+    if (f7.mode === 'num') return String(f7.manual || '').length > 0;
+    return !!(f7.numbers.length || f7.mods.length || f7.x2);
+  }
+  function heartsHasPending() {
+    if (!isHt() || !currentGame) return false;
+    if (currentGame.htMoon >= 0) return true;
+    return (currentGame.htDraft || []).some((e) => e && ((Number(e.hearts) || 0) > 0 || e.queenOfSpades || e.jackOfDiamonds));
+  }
+  function ohHasPending() {
+    if (!isOh() || !currentGame) return false;
+    return (currentGame.ohDraft || []).some((e) => e && ((Number(e.bid) || 0) > 0 || (Number(e.tricksWon) || 0) > 0));
+  }
+  function qwHasPending() {
+    if (!isQw() || !currentGame || !currentGame.qwDraft || !currentGame.qwDraftDirty) return false;
+    const d = currentGame.qwDraft;
+    return !!(d.points || d.qwirkles || d.wentOut);
+  }
+  function qwMarkDraftDirty() { if (currentGame) currentGame.qwDraftDirty = true; }
+  function pendingUnconfirmed() {
+    if (!currentGame) return null;
+    if (f7HasPendingInput()) return { game: 'flip7', label: 'Flip 7 round score' };
+    if (isNertz() && nzHasRoundProgress(currentGame)) return { game: 'nertz', label: 'Nertz round score' };
+    if (isRk() && rkHasRoundProgress(currentGame)) return { game: 'rummikub', label: 'Rummikub round score' };
+    if (qwHasPending()) return { game: 'qwirkle', label: 'Qwirkle turn' };
+    if (heartsHasPending()) return { game: 'hearts', label: 'Hearts hand' };
+    if (ohHasPending()) return { game: 'ohhell', label: 'Oh Hell round' };
+    if (currentGame.type === 'other' && scoringPlayer !== null) {
+      const inp = byId('simple-pts');
+      if (inp && String(inp.value || '').trim() !== '' && String(inp.value) !== '0') return { game: 'other', label: 'Custom round score' };
+      if (scoringPlayer !== null && byId('gen-pad') && !byId('gen-pad').classList.contains('hidden')) return { game: 'other', label: 'Custom round score' };
+    }
+    return null;
+  }
+  function commitPendingScore() {
+    const pending = pendingUnconfirmed();
+    if (!pending) return false;
+    if (pending.game === 'flip7') return !!f7Confirm();
+    if (pending.game === 'nertz') {
+      const g = currentGame;
+      const sel = g.nzSel;
+      if (!(g.nzDone || []).includes(sel)) nzConfirmRound();
+      if (nzHasRoundProgress(g) && (g.nzDone || []).length < g.players.length) {
+        g.players.forEach((_, i) => { if (!g.nzDone.includes(i)) { NZL().nzSetDraftDelta(g, i, ((g.nertzDraft || {})[i] || {}).delta || 0); g.nzDone.push(i); } });
+        NZL().nzApplyRound(g); nzResetProgress(); nzCommit(true);
+      }
+      return true;
+    }
+    if (pending.game === 'rummikub') {
+      const g = currentGame;
+      const sel = g.rkSel;
+      if (!(g.rkDone || []).includes(sel)) rkConfirmRound();
+      if (rkHasRoundProgress(g) && (g.rkDone || []).length < g.players.length) {
+        g.players.forEach((_, i) => { if (!g.rkDone.includes(i)) { RKL().rkSetDraftDelta(g, i, (((g.rkDraft || {})[i] || {}).delta) || 0); g.rkDone.push(i); } });
+        RKL().rkApplyRound(g); rkResetProgress(); rkCommit(true);
+      }
+      return true;
+    }
+    if (pending.game === 'qwirkle') return !!QwirkleUI.addTurn();
+    if (pending.game === 'hearts') { const r = HeartsUI.recordHand(); return !!(r && r.ok); }
+    if (pending.game === 'ohhell') { const r = OhHellUI.scoreRound(); return !!(r && r.ok); }
+    if (pending.game === 'other') { commitSimplePoints(); return true; }
+    return false;
+  }
+  function discardPendingScore() {
+    const pending = pendingUnconfirmed();
+    if (!pending) return false;
+    if (pending.game === 'flip7') { f7Close(); return true; }
+    if (pending.game === 'nertz') { NZL().nzClearDraft(currentGame); nzResetProgress(); nzCommit(true); return true; }
+    if (pending.game === 'rummikub') { RKL().rkClearDraft(currentGame); rkResetProgress(); rkCommit(true); return true; }
+    if (pending.game === 'qwirkle') { QwirkleUI.clearTurn(); return true; }
+    if (pending.game === 'hearts') { currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1; htCommit(); return true; }
+    if (pending.game === 'ohhell') { currentGame.ohDraft = currentGame.players.map(() => ({ bid: 0, tricksWon: 0 })); ohCommit(); return true; }
+    if (pending.game === 'other') { closePad(); return true; }
+    return false;
+  }
+
   // ---------------- Active game ----------------
   function renderActive() {
     applyTheme();
@@ -59649,10 +59953,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       byId('gen-leaderboard').innerHTML = '';
       setHidden(byId('gen-pad'), true); setHidden(byId('gen-undo'), true);
       byId('generic-board').classList.add('is-empty');
+      try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
       return;
     }
     byId('generic-board').classList.remove('is-empty');
     if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
 
@@ -59817,6 +60123,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function commitSimplePoints() {
     if (!currentGame || scoringPlayer === null) return;
+    if (scoringLockedByTarget()) return;
     commitRound(onlyFor(scoringPlayer, num('simple-pts')), 'simple');
   }
   function commitGenericDetailed() {
@@ -59896,6 +60203,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function f7Select(idx) {
     if (!isFlip7() || !currentGame.players[idx]) return;
+    if (scoringLockedByTarget()) return;
     if (scoringPlayer !== idx || !f7) f7 = { numbers: [], x2: false, mods: [], bust: false, mode: (f7 && f7.mode) || 'cards', manual: '' };
     scoringPlayer = idx;
     renderFlip7();
@@ -59993,6 +60301,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function f7Snapshot() { return currentGame.players.map((p) => Number(p.flip7Count) || 0); }
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
+    if (scoringLockedByTarget()) return null;
     const idx = scoringPlayer, c = f7Calc();
     const detail = f7.mode === 'num'
       ? { player: idx, manual: true, value: c.manual, bust: f7.bust, total: c.total, flip7: false }
@@ -60007,7 +60316,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     renderFlip7();
     return detail;
   }
-  function f7Undo() { const r = undoLastRound(); return r; }
+  function f7Undo() {
+    if (isFlip7() && scoringPlayer !== null && f7) { f7Close(); return { ok: true, pending: true }; }
+    const r = undoLastRound();
+    return r;
+  }
   function f7ToggleSort() { if (!isFlip7()) return; currentGame.f7sort = currentGame.f7sort === 'turn' ? 'score' : 'turn'; persistActive(); renderFlip7(); }
   function f7OpenSheet(kind) {
     if (!isFlip7()) return;
@@ -60104,6 +60417,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, prevBd, deltas, detail: detail || null });
     persistActive();
     renderCatan();
+    try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     return true;
   }
   function renderCatan() {
@@ -60135,15 +60449,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const idx = scoringPlayer, p = idx === null ? null : currentGame.players[idx];
     byId('adj-val').textContent = p ? String(p.score) : '0';
     byId('pad-player-banner').innerHTML = p ? `Selected: <b>${esc(p.name)}</b>` : 'Selected: —';
-    byId('catan-minus').disabled = !p || p.score <= 0;
-    byId('catan-plus').disabled = !p;
+    const locked = scoringLockedByTarget();
+    byId('catan-minus').disabled = locked || !p || p.score <= 0;
+    byId('catan-plus').disabled = locked || !p;
   }
   function renderCatanActions() {
     const p = scoringPlayer === null ? null : currentGame.players[scoringPlayer];
     byId('score-form').innerHTML = CATAN_CATS.map((c) => {
       const have = p && p.breakdown ? (p.breakdown[c.key] || 0) : 0;
       const held = UNIQUE_CATS.includes(c.key) && have > 0;
-      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP">
+      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${scoringLockedByTarget() ? ' disabled' : ''}>
           <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS[c.key]}" alt="" width="70" height="46" draggable="false">
           <span class="cg-act-txt"><span class="cg-act-title">${c.label}</span><span class="cg-act-vp">+${c.vp} VP${have ? `<span class="cg-act-count">${held ? '· held' : '· ×' + have}</span>` : ''}</span></span>
           <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -60157,11 +60472,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     try { if (navigator.vibrate) navigator.vibrate(6); } catch (e) { /* ignore */ }
   }
   function catanStep(d) {
+    if (scoringLockedByTarget()) return;
     const idx = cgSelected(); if (idx === null) return;
     const ok = commitCatan((ps) => { ps[idx].score += d; }, 'simple', { player: idx, step: d });
     if (ok) cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val']);
   }
   function catanAction(key) {
+    if (scoringLockedByTarget()) return;
     const c = CATAN_CATS.find((x) => x.key === key); const idx = cgSelected();
     if (!c || idx === null) return;
     const me = currentGame.players[idx];
@@ -60430,7 +60747,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     nzRenderRoster(lead);
     nzRenderScorer(false);
-    const nzUndoBtn = byId('nz-undo'); if (nzUndoBtn) nzUndoBtn.disabled = !g.rounds.length;
+    const nzUndoBtn = byId('nz-undo'); if (nzUndoBtn) nzUndoBtn.disabled = !(g.rounds.length || nzHasRoundProgress(g));
     byId('nz-add-btn').textContent = teams ? '+ Team' : '+ Add';
     byId('nz-finish').classList.toggle('ready', lead.reachedTarget);
     const rt = byId('nz-rounds-toggle');
@@ -60518,11 +60835,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function nzStepNet(step) {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const r = NZL().nzStepDraftDelta(currentGame, currentGame.nzSel, step);
     nzCommit(false); nzRenderScorer(false); return r;
   }
   function nzSetSign(sign) {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, i = g.nzSel, d = g.nertzDraft[i] || { delta: 0 }, input = byId('nz-net-input');
     const mag = Math.abs(Number(d.delta) || 0), want = sign < 0 ? -1 : 1;
     const r = NZL().nzSetDraftDelta(g, i, want * mag);
@@ -60533,6 +60852,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function nzSyncPreview() {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, input = byId('nz-net-input');
     const raw = String(input.value || '').replace(/[^0-9+-]/g, '');
     const neg = /^-/.test(raw), digits = raw.replace(/[^0-9]/g, '').slice(0, 4);
@@ -60546,9 +60866,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const c = NZL().nzToggleNertzCaller(currentGame, currentGame.nzSel);
     nzCommit(false); return c;
   }
+  function nzHasRoundProgress(g) {
+    if (!g) return false;
+    if (Array.isArray(g.nzDone) && g.nzDone.length) return true;
+    const N = NZL();
+    const sum = N && N.nzGetDraftSummary ? N.nzGetDraftSummary(g) : null;
+    return !!(sum && sum.hasAnyInput);
+  }
+  function nzBlankUnentered(g, sel) {
+    const d = (g.nertzDraft || {})[sel] || {};
+    const input = byId('nz-net-input');
+    const typed = input && String(input.value || '').trim();
+    return !d.touched && !typed;
+  }
   function nzConfirmRound() {
     if (!isNertz()) return null;
+    if (scoringLockedByTarget()) return null;
     const g = currentGame, N = NZL(), n = g.players.length, sel = g.nzSel;
+    if (nzBlankUnentered(g, sel)) {
+      if (typeof global.confirm === 'function' && !global.confirm('Record a blank score as 0 for ' + ((g.players[sel] && g.players[sel].name) || 'this player') + '?')) return null;
+      N.nzSetDraftDelta(g, sel, 0);
+    }
     if (!g.nzDone.includes(sel)) g.nzDone.push(sel);
     let next = -1;
     for (let s = 1; s <= n; s++) { const k = (sel + s) % n; if (!g.nzDone.includes(k)) { next = k; break; } }
@@ -60558,11 +60896,40 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     nzResetProgress(); nzCommit(true);
     return round;
   }
+  let nzConfirmLockUntil = 0;
+  function nzConfirmTap() {
+    const now = Date.now();
+    if (now < nzConfirmLockUntil) return null;
+    const r = nzConfirmRound();
+    if (r) nzConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function nzUndo() {
     if (!isNertz()) return null;
-    const r = NZL().nzUndoLastRound(currentGame);
-    const caller = currentGame.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    NZL().nzClearDraft(currentGame); currentGame.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    const g = currentGame, N = NZL();
+    if (nzHasRoundProgress(g)) {
+      const sel = g.nzSel;
+      const d = (g.nertzDraft || {})[sel] || {};
+      if (d.touched && !(g.nzDone || []).includes(sel)) {
+        if (!g.nertzDraft) g.nertzDraft = {};
+        g.nertzDraft[sel] = { delta: 0, touched: false };
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        nzCommit(true);
+        return { ok: true, step: 'draft' };
+      }
+      if (Array.isArray(g.nzDone) && g.nzDone.length) {
+        const last = g.nzDone.pop();
+        g.nzSel = last;
+        nzCommit(true);
+        return { ok: true, step: 'confirm' };
+      }
+      N.nzClearDraft(g);
+      nzCommit(true);
+      return { ok: true, step: 'draft' };
+    }
+    const r = N.nzUndoLastRound(g);
+    const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
+    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -60946,7 +61313,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rkRenderRoster();
     rkRenderScorer(false);
     rkRenderCalc();
-    const undo = byId('rk-undo'); if (undo) undo.disabled = !g.rounds.length;
+    const undo = byId('rk-undo'); if (undo) undo.disabled = !(g.rounds.length || rkHasRoundProgress(g));
     const rb = byId('rk-rounds-btn').querySelector('span');
     if (rb) rb.textContent = g.rkLogOpen ? 'Hide' : `Rounds${g.rounds.length ? ' (' + g.rounds.length + ')' : ''}`;
     byId('rk-rounds-btn').setAttribute('aria-expanded', String(!!g.rkLogOpen));
@@ -61045,9 +61412,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const r = RKL().rkApplyJokerPenalty(currentGame, currentGame.rkSel);
     persistActive(); rkRenderRoster(); rkRenderScorer(false); return r;
   }
+  function rkHasRoundProgress(g) {
+    if (!g) return false;
+    if (Array.isArray(g.rkDone) && g.rkDone.length) return true;
+    const N = RKL();
+    const sum = N && N.rkGetDraftSummary ? N.rkGetDraftSummary(g) : null;
+    return !!(sum && sum.hasAnyInput);
+  }
+  function rkBlankUnentered(g, sel) {
+    const d = (g.rkDraft || {})[sel] || {};
+    const input = byId('rk-delta-input');
+    const typed = input && String(input.value || '').trim();
+    return !d.touched && !d.jokers && !typed;
+  }
   function rkConfirmRound() {
     if (!isRk()) return null;
     const g = currentGame, N = RKL(), n = g.players.length, sel = g.rkSel;
+    if (rkBlankUnentered(g, sel)) {
+      if (typeof global.confirm === 'function' && !global.confirm('Record a blank score as 0 for ' + ((g.players[sel] && g.players[sel].name) || 'this player') + '?')) return null;
+      N.rkSetDraftDelta(g, sel, 0);
+    }
     if (!g.rkDone.includes(sel)) g.rkDone.push(sel);
     rkCalcOpen = false; rkCalcExpr = ''; rkCalcDone = false;
     let next = -1;
@@ -61058,10 +61442,38 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rkResetProgress(); rkCommit(true);
     return round;
   }
+  let rkConfirmLockUntil = 0;
+  function rkConfirmTap() {
+    const now = Date.now();
+    if (now < rkConfirmLockUntil) return null;
+    const r = rkConfirmRound();
+    if (r) rkConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function rkUndo() {
     if (!isRk()) return null;
-    const r = RKL().rkUndoLastRound(currentGame);
-    RKL().rkClearDraft(currentGame); rkResetProgress(); rkCommit(true); return r;
+    const g = currentGame, N = RKL();
+    if (rkHasRoundProgress(g)) {
+      const sel = g.rkSel;
+      const d = (g.rkDraft || {})[sel] || {};
+      if ((d.touched || d.jokers) && !(g.rkDone || []).includes(sel)) {
+        if (!g.rkDraft) g.rkDraft = {};
+        g.rkDraft[sel] = { delta: 0, jokers: 0, touched: false };
+        rkCommit(true);
+        return { ok: true, step: 'draft' };
+      }
+      if (Array.isArray(g.rkDone) && g.rkDone.length) {
+        const last = g.rkDone.pop();
+        g.rkSel = last;
+        rkCommit(true);
+        return { ok: true, step: 'confirm' };
+      }
+      N.rkClearDraft(g);
+      rkCommit(true);
+      return { ok: true, step: 'draft' };
+    }
+    const r = N.rkUndoLastRound(g);
+    N.rkClearDraft(g); rkResetProgress(); rkCommit(true); return r;
   }
   function rkToggleHistory(force) {
     if (!isRk()) return false;
@@ -61844,6 +62256,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     },
     undoHand() {
       if (!isHt()) return null; htEnsure();
+      if (heartsHasPending()) {
+        currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1;
+        htCommit(); return { ok: true, pending: true };
+      }
       const res = HTL().undoLastHand(currentGame);
       if (res.ok) { currentGame.htDraft = htDraftFresh(); currentGame.htMoon = -1; htSel = -1; }
       htCommit(); return res;
@@ -61963,6 +62379,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     },
     undoRound() {
       if (!isOh()) return null; ohEnsure();
+      if (ohHasPending()) {
+        currentGame.ohDraft = currentGame.players.map(() => ({ bid: 0, tricksWon: 0 }));
+        ohCommit(); return { ok: true, pending: true };
+      }
       const res = OHL().undoLastRound(currentGame);
       ohEnsure(); ohCommit(); return res;
     }
@@ -62062,7 +62482,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
-      d.points = Math.min(999, d.points + v); d.picked = v; qwMsg = ''; persistActive(); renderQwirkle();
+      d.points = Math.min(999, d.points + v); d.picked = v; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle();
     },
     addCustom() {
       if (!isQw()) return; const inp = byId('qw-custom-input'); const v = inp ? Number(inp.value) : NaN;
@@ -62070,9 +62490,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (inp) inp.value = '';
       QwirkleUI.addPoints(v); currentGame.qwDraft.picked = null; renderQwirkle();
     },
-    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); qwMsg = ''; persistActive(); renderQwirkle(); },
-    toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMsg = ''; persistActive(); renderQwirkle(); },
-    toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMsg = ''; persistActive(); renderQwirkle(); },
+    clearTurn() { if (!isQw()) return; qwEnsure(); const d = currentGame.qwDraft; currentGame.qwDraft = qwFreshDraft(d.idx); currentGame.qwDraftDirty = false; qwMsg = ''; persistActive(); renderQwirkle(); },
+    toggleQwirkle() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.qwirkles = (d.qwirkles + 1) % 3; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
+    toggleWentOut() { if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return; const d = currentGame.qwDraft; d.wentOut = !d.wentOut; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle(); },
     addTurn() {
       if (!isQw()) return null; const q = qwEnsure(), L = QWL(), d = currentGame.qwDraft;
       let res;
@@ -62081,16 +62501,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       else res = L.scoreTurn(q, d.idx, d.points, { qwirkles: d.qwirkles, wentOut: d.wentOut, force: true });
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
-      currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); qwMsg = '';
+      currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
       qwCommit();
       if (q.isGameOver) openLogSheet();
       return res;
     },
     undoTurn() {
-      if (!isQw()) return null; const q = qwEnsure(); const res = QWL().undoLastTurn(q);
+      if (!isQw()) return null;
+      if (qwHasPending()) { QwirkleUI.clearTurn(); return { pending: true }; }
+      const q = qwEnsure(); const res = QWL().undoLastTurn(q);
       if (!res.ok) return null;
       const u = res.undone;
-      currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; qwMsg = '';
+      currentGame.qwDraft = { idx: u.playerIdx, points: u.points, qwirkles: u.qwirkles, wentOut: !!u.wentOut, picked: null }; currentGame.qwDraftDirty = false; qwMsg = '';
       qwCommit(); return u;
     },
     editBag() {
@@ -64169,14 +64591,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       undo: () => mine(type) && run() === true
     });
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
-    reg('flip7', () => currentGame.rounds.length > 0, () => f7Undo() != null);
+    reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0, () => nzUndo() != null);
-    reg('rummikub', () => currentGame.rounds.length > 0, () => rkUndo() != null);
+    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame), () => nzUndo() != null);
+    reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => currentGame.rounds.length > 0, () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length), () => QwirkleUI.undoTurn() != null);
+    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => currentGame.rounds.length > 0 || ohHasPending(), () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => QwirkleUI.undoTurn() != null);
     reg('spoons', () => {
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
@@ -64310,10 +64732,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzUndo,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
-    rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
+    rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
     undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
@@ -64324,7 +64746,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     getMyFriendShareUrl, handleScannedFriendQr, consumePendingFriendInvite,
     openMyQrModal, closeMyQrModal, copyFriendInviteLink, shareFriendInviteLink, openScanQrModal, closeScanQrModal, handleScanQrFile, submitScannedFriend,
     ScoreTracker: { GAMES, computeWinner, getSetup: () => ({ game: selectedGame, version: selectedVersion, step: v21Step, mode: v21SetupModeLabel() }), setSetupVersion: (v) => { selectedVersion = v; const sel = byId('version-select'); if (sel && v) sel.value = v; v21UpdateSetupMeta(); }, persistedActive: persistedActiveRaw, listOpenGames, applyDisplayName, applyRematchSetup, getState: () => ({ players: [...players], history: [...history], currentGame, currentView, scoringPlayer, padMode, pendingSync,
-      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive }
+      selfPlayer, selfIncluded, setupFriends: [...setupFriends], setupGroup, historyFilter, social }), persistActive,
+      pendingUnconfirmed, commitPendingScore, discardPendingScore, targetWinInfo, scoringLockedByTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
 
@@ -70987,8 +71410,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
 <!-- v31: auto-update (service worker registration, update check on open and on resume, safe idle reload, build stamp text). Source: v3/auto_update.js -->
 <script id="auto-update">
-/* TallyIt auto-update (v31): the open app checks for a new build when it opens and every time it comes back to the front,
-   and applies it with one automatic reload, but only when it is safe: idle, on a browse screen, no sheet or text box open.
+/* TallyIt auto-update (v31, v114): the open app checks for a new build when it opens and every time it comes back to the front.
+   A new service worker may activate, but the page NEVER force-reloads itself while someone is using it — especially mid-game.
+   The updated build applies on the next natural navigation/reload, or when the player taps Refresh on the update toast.
    Never touches localStorage keys the app owns. Loop guard state lives in sessionStorage under tt_au_guard.
    Pure decision logic (isSafe, guard) is unit-tested in Node (v3/tests/auto_update_tests.js). */
 (function (root, factory) {
@@ -71052,8 +71476,6 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function updatePillRefreshLabel() { return 'Refresh'; }
   function shouldShowUpdatePill(state) {
     if (!state || !state.pending || state.dismissed) return false;
-    const reason = String(state.reason || '');
-    if (!reason || reason === 'idle') return false;
     return true;
   }
 
@@ -71101,13 +71523,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     function tryApply() {
       if (!st.pending || st.reloaded) return 'none';
       const s = isSafe(d.snapshot());
-      st.reason = s.reason;
-      if (!s.safe) { emit(); return 'deferred:' + s.reason; }
-      const t = d.now();
-      if (!guardAllows(d.storage, st.target, t)) { st.reason = 'guard'; emit(); return 'guard'; }
-      try { guardRecord(d.storage, st.target, t); } catch (_) { st.reason = 'guard'; return 'guard'; }
-      st.reloaded = true; stopPoll(); d.reload();
-      return 'reloaded';
+      // v114: never auto-reload. Keep the update pending so the toast can offer an explicit Refresh tap.
+      st.reason = s.safe ? 'awaiting-user' : s.reason;
+      emit();
+      return 'deferred:' + st.reason;
     }
     function applyNow() {
       if (!st.pending || st.reloaded) return 'none';
@@ -71168,7 +71587,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const m = doc.querySelector('meta[name="score-tracker-build"]');
     return m ? m.getAttribute('content') : '';
   }
-  function stampText(build, pending) { return 'Build ' + build + (pending ? '. Update ready: applies when you are idle.' : ''); }
+  function stampText(build, pending) { return 'Build ' + build + (pending ? '. Update ready: tap Refresh.' : ''); }
   function renderStamp(doc, state) {
     const el = doc.getElementById('tt-build-stamp');
     if (el) { el.textContent = stampText(state.build, state.pending); el.setAttribute('data-update', state.pending ? 'ready' : 'none'); }
@@ -75622,7 +76041,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function schedule() { if (!raf) raf = global.requestAnimationFrame ? global.requestAnimationFrame(sync) : global.setTimeout(sync, 16); }
 
   function leave() { if (typeof global.showView === 'function') global.showView('new'); }
-  function log() { if (typeof global.openEndGameModal === 'function') global.openEndGameModal(); }
+  function log() {
+    if (global.TallyItV114 && typeof global.TallyItV114.promptPending === 'function' && global.TallyItV114.promptPending()) return;
+    if (typeof global.openEndGameModal === 'function') global.openEndGameModal();
+  }
   var pendingDeleteId = null;
   function fillDeleteSheet(g, sessionId) {
     var m = byId('v262-del-modal'); if (!g || !m) return false;
@@ -82635,7 +83057,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return Object.assign({}, s, {
         score: row.score != null ? Number(row.score) || 0 : s.score,
         isWinner: win,
-        name: s.name || row.name
+        name: s.name || row.name,
+        place: row.place != null && Number.isFinite(Number(row.place)) ? Number(row.place) : s.place
       });
     });
     return { seats: next, lowWins: !!d.lowWins, winnerNames: d.winnerNames || [], described: d };
@@ -82674,10 +83097,18 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return n ? 'name:' + n : '';
   }
 
-  function h2hResult(me, opp) {
-    if (me.isWinner && !opp.isWinner) return 'W';
-    if (!me.isWinner && opp.isWinner) return 'L';
-    return 'T';
+  function h2hResult(me, opp, lowWins) {
+    const mePlace = me && me.place != null && Number.isFinite(Number(me.place)) ? Number(me.place) : null;
+    const oppPlace = opp && opp.place != null && Number.isFinite(Number(opp.place)) ? Number(opp.place) : null;
+    if (mePlace != null && oppPlace != null) {
+      if (mePlace === oppPlace) return 'T';
+      return mePlace < oppPlace ? 'W' : 'L';
+    }
+    const ms = Number(me && me.score) || 0;
+    const os = Number(opp && opp.score) || 0;
+    if (ms === os) return 'T';
+    if (lowWins) return ms < os ? 'W' : 'L';
+    return ms > os ? 'W' : 'L';
   }
 
   function formatPlayTime(ms) {
@@ -82817,7 +83248,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
         if (opp.name && (!row.name || row.name === 'Player')) row.name = opp.name;
         if (opp.userId && !row.userId) row.userId = opp.userId;
-        const res = h2hResult(g.me, opp);
+        const res = h2hResult(g.me, opp, g.lowWins);
         row.played++;
         if (res === 'W') row.wins++;
         else if (res === 'L') row.losses++;
@@ -82983,7 +83414,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       html += '<p class="ps-rival-h">Shared matches</p><ul class="ps-shared">';
       shared.forEach((g) => {
         const when = g.when ? new Date(g.when).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
-        const tag = g.outcome === 'win' ? 'Win' : g.outcome === 'loss' ? 'Loss' : 'Tie';
+        const opp = (g.seats || []).find((seat) => {
+          if (!seat || seat === g.me) return false;
+          if (r.userId && seat.userId) return String(seat.userId) === String(r.userId);
+          return normName(seat.name) === normName(r.name);
+        });
+        const res = opp ? h2hResult(g.me, opp, g.lowWins) : 'T';
+        const tag = res === 'W' ? 'Win' : res === 'L' ? 'Loss' : 'Tie';
         html += '<li><button type="button" class="ps-shared-btn" data-ps-game="' + esc(g.id || '') + '">'
           + '<span class="ps-shared-g">' + esc(g.gameName) + '</span>'
           + '<span class="ps-shared-r">' + esc(tag) + '</span>'
@@ -88522,6 +88959,182 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   else boot();
   global.TallyItV110Contrast = { sync: syncChrome, setupOn: setupOn, lightCanvas: lightCanvas };
 })(window);
+
+</script>
+<script id="v114-p0-scoring">
+/* TallyIt v114 P0 scoring integrity UI: unconfirmed-score Log prompt, target-win banner.
+   Scoring math stays in engine.js. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  if (!doc) {
+    global.TallyItV114 = { syncWinBanner: function () {}, promptPending: function () { return false; } };
+    return;
+  }
+
+  function byId(id) { return doc.getElementById(id); }
+  function st() {
+    try { return global.ScoreTracker || null; } catch (_) { return null; }
+  }
+  function game() {
+    var S = st();
+    try { return S && S.getState ? S.getState().currentGame : null; } catch (_) { return null; }
+  }
+
+  function ensureWin() {
+    var el = byId('v114-win');
+    if (el) return el;
+    el = doc.createElement('section');
+    el.id = 'v114-win';
+    el.hidden = true;
+    el.setAttribute('role', 'status');
+    el.innerHTML = '<p class="v114-win-kicker">Target reached</p>'
+      + '<p class="v114-win-title" id="v114-win-title"></p>'
+      + '<div class="v114-win-acts">'
+      + '<button type="button" class="v114-win-btn" id="v114-win-log">Log</button>'
+      + '<button type="button" class="v114-win-btn v114-win-btn-ghost" id="v114-win-new">New Game</button>'
+      + '</div>';
+    placeWinBanner(el);
+    byId('v114-win-log').addEventListener('click', function () {
+      if (typeof global.openEndGameModal === 'function') global.openEndGameModal();
+    });
+    byId('v114-win-new').addEventListener('click', function () {
+      if (typeof global.showView === 'function') global.showView('new');
+    });
+    return el;
+  }
+
+  function placeWinBanner(el) {
+    var g = game();
+    var type = g && g.type;
+    var anchor = null;
+    var parent = null;
+    if (type === 'catan') {
+      parent = doc.querySelector('#catan-board');
+      anchor = parent && parent.querySelector('.cg-header');
+    } else if (type === 'flip7') {
+      parent = byId('flip7-board');
+      anchor = parent && (parent.querySelector('.f7-sub') || parent.querySelector('.f7-top'));
+    } else if (type === 'nertz') {
+      parent = doc.querySelector('#nz-shell .nz-frame') || byId('nz-shell');
+      anchor = parent && parent.querySelector('.nz-head');
+    } else if (type === 'other') {
+      parent = byId('generic-board');
+      anchor = parent && parent.querySelector('.active-head');
+    }
+    if (parent && anchor && anchor.parentNode === parent) {
+      if (el.parentNode !== parent || el.previousElementSibling !== anchor) {
+        parent.insertBefore(el, anchor.nextSibling);
+      }
+      return;
+    }
+    var host = byId('view-active') || doc.body;
+    if (el.parentNode !== host) host.appendChild(el);
+  }
+
+  function syncWinBanner() {
+    var S = st();
+    var g = game();
+    var el = ensureWin();
+    placeWinBanner(el);
+    var info = S && typeof S.targetWinInfo === 'function' ? S.targetWinInfo() : null;
+    var locked = S && typeof S.scoringLockedByTarget === 'function' ? S.scoringLockedByTarget() : false;
+    if (doc.body) doc.body.classList.toggle('v114-target-locked', !!locked);
+    if (!g || !info || !info.reached) {
+      el.hidden = true;
+      if (doc.body) doc.body.classList.remove('v114-win-on');
+      return;
+    }
+    if (g.type === 'euchre' || g.type === 'hearts' || g.type === 'qwirkle') {
+      el.hidden = true;
+      if (doc.body) doc.body.classList.remove('v114-win-on');
+      return;
+    }
+    var names = (info.names || []).filter(Boolean);
+    var who = names.length ? names.join(' & ') : 'Winner';
+    var verb = names.length > 1 ? 'tie' : 'wins';
+    byId('v114-win-title').textContent = who + ' ' + verb + ' at the target of ' + info.target + '.';
+    el.hidden = false;
+    if (doc.body) doc.body.classList.add('v114-win-on');
+  }
+
+  function ensurePending() {
+    var el = byId('v114-pending');
+    if (el) return el;
+    el = doc.createElement('div');
+    el.id = 'v114-pending';
+    el.hidden = true;
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    el.setAttribute('aria-labelledby', 'v114-pending-title');
+    el.innerHTML = '<div class="v114-pending-scrim" data-act="cancel"></div>'
+      + '<div class="v114-pending-card">'
+      + '<h3 class="v114-pending-title" id="v114-pending-title">You have an unconfirmed score</h3>'
+      + '<p class="v114-pending-sub" id="v114-pending-sub">Add it to this game, discard it, or cancel and keep scoring.</p>'
+      + '<div class="v114-pending-acts">'
+      + '<button type="button" class="v114-pending-btn v114-pending-add" data-act="add">Add it</button>'
+      + '<button type="button" class="v114-pending-btn v114-pending-discard" data-act="discard">Discard it</button>'
+      + '<button type="button" class="v114-pending-btn v114-pending-cancel" data-act="cancel">Cancel</button>'
+      + '</div></div>';
+    doc.body.appendChild(el);
+    el.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var act = btn.getAttribute('data-act');
+      el.hidden = true;
+      doc.documentElement.classList.remove('v114-pending-open');
+      var S = st();
+      if (act === 'add' && S && S.commitPendingScore) S.commitPendingScore();
+      if (act === 'discard' && S && S.discardPendingScore) S.discardPendingScore();
+      if (act === 'add' || act === 'discard') {
+        if (typeof global.openEndGameModal === 'function') {
+          global.openEndGameModal.__v114skip = true;
+          try { global.openEndGameModal(); } finally { global.openEndGameModal.__v114skip = false; }
+        }
+      }
+    });
+    return el;
+  }
+
+  function promptPending() {
+    var S = st();
+    if (!S || typeof S.pendingUnconfirmed !== 'function') return false;
+    var pending = S.pendingUnconfirmed();
+    if (!pending) return false;
+    var el = ensurePending();
+    var sub = byId('v114-pending-sub');
+    if (sub) sub.textContent = (pending.label ? pending.label + '. ' : '') + 'Add it to this game, discard it, or cancel and keep scoring.';
+    el.hidden = false;
+    doc.documentElement.classList.add('v114-pending-open');
+    return true;
+  }
+
+  function wrapLog() {
+    var orig = global.openEndGameModal;
+    if (typeof orig !== 'function' || orig.__v114) return;
+    var wrapped = function () {
+      if (!wrapped.__v114skip && promptPending()) return false;
+      return orig.apply(this, arguments);
+    };
+    wrapped.__v114 = true;
+    global.openEndGameModal = wrapped;
+  }
+
+  function init() {
+    wrapLog();
+    syncWinBanner();
+  }
+
+  global.TallyItV114 = {
+    syncWinBanner: syncWinBanner,
+    promptPending: promptPending,
+    wrapLog: wrapLog
+  };
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+  else init();
+  global.addEventListener('load', wrapLog);
+})(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
 </body>

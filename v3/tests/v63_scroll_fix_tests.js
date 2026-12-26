@@ -34,11 +34,11 @@ function extractFunction(src, name) {
 
 const SHELL_RULE = 'html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #eu-shell)';
 
-t('service worker cache and BUILD are v113-qa-polish-sweep-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
-  assert.match(read('game_tracker.html'), /content="v113-qa-polish-sweep-2026-12-26"/);
-  assert.match(read('game_tracker.html'), /Build v113-qa-polish-sweep-2026-12-26/);
+t('service worker cache and BUILD are v114-p0-scoring-integrity-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v114-p0-scoring-integrity-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v114-p0-scoring-integrity-2026-12-26'/m);
+  assert.match(read('game_tracker.html'), /content="v114-p0-scoring-integrity-2026-12-26"/);
+  assert.match(read('game_tracker.html'), /Build v114-p0-scoring-integrity-2026-12-26/);
 });
 
 t('timer css caps the four shells only while the timer scrollport is on', () => {

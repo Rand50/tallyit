@@ -135,7 +135,7 @@ t('Personal Bests sort by most played, then highest wins', () => {
   assert.strictEqual(s.byGame[2].gameKey, 'flip7');
 });
 
-t('Head-to-Head W-L-T: win, loss, and neither-winner tie', () => {
+t('Head-to-Head W-L-T: compares each pair by score, so a non-winner is not automatically tied', () => {
   const s = S.computePlayerStats([
     game({
       id: 'm1', endTime: '2026-12-01T12:00:00.000Z',
@@ -154,14 +154,14 @@ t('Head-to-Head W-L-T: win, loss, and neither-winner tie', () => {
   const fay = s.headToHead.find((r) => r.userId === 'f');
   assert.ok(ned && fay);
   assert.strictEqual(ned.played, 3);
-  assert.strictEqual(ned.wins, 1);
+  assert.strictEqual(ned.wins, 2);
   assert.strictEqual(ned.losses, 1);
-  assert.strictEqual(ned.ties, 1);
-  assert.strictEqual(ned.winRate, 33);
-  assert.strictEqual(fay.wins, 1);
+  assert.strictEqual(ned.ties, 0);
+  assert.strictEqual(ned.winRate, 67);
+  assert.strictEqual(fay.wins, 2);
   assert.strictEqual(fay.losses, 1);
-  assert.strictEqual(fay.ties, 1);
-  assert.strictEqual(ned.recordLabel, '1W \u2013 1L \u2013 1T');
+  assert.strictEqual(fay.ties, 0);
+  assert.strictEqual(ned.recordLabel, '2W \u2013 1L');
 });
 
 t('Head-to-Head sorts rivals by games together', () => {
@@ -225,6 +225,22 @@ t('Option B Rivals HTML lists every opponent with W-L-T and win rate', () => {
   assert.match(html, /games together|game together/);
 });
 
+t('expanded rival Shared matches uses the head-to-head result, so an 8-8 tie is Tie', () => {
+  const s = S.computePlayerStats([
+    game({
+      id: 'tie8', type: 'catan', endTime: '2026-12-04T12:00:00.000Z',
+      players: [seat('Rand', ME.id, 8, false), seat('Ned', 'n', 8, false), seat('Fay', 'f', 12, true)]
+    })
+  ], ME);
+  const ned = s.headToHead.find((r) => r.userId === 'n');
+  assert.ok(ned);
+  assert.strictEqual(ned.ties, 1);
+  const html = S.renderRivalsHtml(s, ned.key);
+  assert.match(html, /Shared matches/);
+  assert.match(html, /ps-shared-r">Tie</);
+  assert.doesNotMatch(html, /ps-shared-r">Loss</);
+});
+
 t('empty Stats and Rivals HTML invite the player to log a first game', () => {
   const s = S.computePlayerStats([], ME);
   const stats = S.renderStatsHtml(s);
@@ -248,9 +264,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v113-qa-polish-sweep-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v113-qa-polish-sweep-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v113-qa-polish-sweep-2026-12-26'/m);
+t('BUILD and CACHE_NAME are v114-p0-scoring-integrity-2026-12-26', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v114-p0-scoring-integrity-2026-12-26'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v114-p0-scoring-integrity-2026-12-26'/m);
 });
 
 if (fail) {

@@ -1,5 +1,6 @@
-/* TallyIt auto-update (v31): the open app checks for a new build when it opens and every time it comes back to the front,
-   and applies it with one automatic reload, but only when it is safe: idle, on a browse screen, no sheet or text box open.
+/* TallyIt auto-update (v31, v114): the open app checks for a new build when it opens and every time it comes back to the front.
+   A new service worker may activate, but the page NEVER force-reloads itself while someone is using it — especially mid-game.
+   The updated build applies on the next natural navigation/reload, or when the player taps Refresh on the update toast.
    Never touches localStorage keys the app owns. Loop guard state lives in sessionStorage under tt_au_guard.
    Pure decision logic (isSafe, guard) is unit-tested in Node (v3/tests/auto_update_tests.js). */
 (function (root, factory) {
@@ -63,8 +64,6 @@
   function updatePillRefreshLabel() { return 'Refresh'; }
   function shouldShowUpdatePill(state) {
     if (!state || !state.pending || state.dismissed) return false;
-    const reason = String(state.reason || '');
-    if (!reason || reason === 'idle') return false;
     return true;
   }
 
@@ -112,13 +111,10 @@
     function tryApply() {
       if (!st.pending || st.reloaded) return 'none';
       const s = isSafe(d.snapshot());
-      st.reason = s.reason;
-      if (!s.safe) { emit(); return 'deferred:' + s.reason; }
-      const t = d.now();
-      if (!guardAllows(d.storage, st.target, t)) { st.reason = 'guard'; emit(); return 'guard'; }
-      try { guardRecord(d.storage, st.target, t); } catch (_) { st.reason = 'guard'; return 'guard'; }
-      st.reloaded = true; stopPoll(); d.reload();
-      return 'reloaded';
+      // v114: never auto-reload. Keep the update pending so the toast can offer an explicit Refresh tap.
+      st.reason = s.safe ? 'awaiting-user' : s.reason;
+      emit();
+      return 'deferred:' + st.reason;
     }
     function applyNow() {
       if (!st.pending || st.reloaded) return 'none';
@@ -179,7 +175,7 @@
     const m = doc.querySelector('meta[name="score-tracker-build"]');
     return m ? m.getAttribute('content') : '';
   }
-  function stampText(build, pending) { return 'Build ' + build + (pending ? '. Update ready: applies when you are idle.' : ''); }
+  function stampText(build, pending) { return 'Build ' + build + (pending ? '. Update ready: tap Refresh.' : ''); }
   function renderStamp(doc, state) {
     const el = doc.getElementById('tt-build-stamp');
     if (el) { el.textContent = stampText(state.build, state.pending); el.setAttribute('data-update', state.pending ? 'ready' : 'none'); }
