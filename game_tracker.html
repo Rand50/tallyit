@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v117-nertz-counter-team-edit-2026-12-28">
+<meta name="score-tracker-build" content="v118-look-a11y-2026-12-28">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
-<title>TallyIt — Score Tracker</title>
+<title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- ===================== NEUTRAL (GAME-AGNOSTIC) THEME ===================== -->
 <style id="auto-update-css">
@@ -2351,12 +2351,12 @@ body.theme-catan #catan-board .cg-ribbon span::after { right: -30%; }
 
 
 body.theme-catan #catan-board .cg-leader-card { padding: 2px 10px; }
-body.theme-catan #catan-board .cg-row { display: grid; grid-template-columns: 44px 74px 1fr 40px; align-items: center; column-gap: 8px;
+body.theme-catan #catan-board .cg-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 40px; align-items: center; column-gap: 8px;
   min-height: 52px; padding: 3px 2px; border-bottom: 1px dashed var(--cg-dash); cursor: pointer; border-radius: 4px; transition: background .15s; }
 body.theme-catan #catan-board .cg-row:last-child { border-bottom: none; }
 body.theme-catan #catan-board .cg-row.selected { background: linear-gradient(90deg, rgba(222,170,80,.38), rgba(222,170,80,.12)); box-shadow: inset 3px 0 0 #a5762c; }
 body.theme-catan #catan-board .cg-shield { width: 42px; height: 45px; object-fit: contain; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-body.theme-catan #catan-board .cg-name { font: 400 1.2rem/1.02 var(--cg-display); -webkit-text-stroke: .5px currentColor; color: #3a2410; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-catan #catan-board .cg-name { min-width: 0; font: 400 1.2rem/1.02 var(--cg-display); -webkit-text-stroke: .5px currentColor; color: #3a2410; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.theme-catan #catan-board .cg-name small { display: block; font: 600 .78rem var(--cg-body); -webkit-text-stroke: 0; color: inherit; opacity: .9; margin-top: 1px; }
 body.theme-catan #catan-board .cg-crown { width: 16px; height: 16px; vertical-align: -2px; margin-left: 3px; }
 body.theme-catan #catan-board .cg-stars { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; overflow: hidden; }
@@ -7760,14 +7760,42 @@ body.theme-hearts .ht-row {
   position: relative;
   display: grid;
   grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
   align-items: stretch;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 7px;
   background: var(--ht-card);
   border: 1.25px solid var(--ht-line);
   border-radius: 10px;
   padding: 9px 10px;
   box-shadow: inset 0 0 0 2px var(--ht-card), inset 0 0 0 3px rgba(79, 74, 68, 0.14);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: stretch;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-hearts .ht-row-pick .ht-row-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+body.theme-hearts .ht-row-pick .ht-row-right {
+  grid-column: 2;
+  grid-row: 1 / -1;
+  align-self: center;
 }
 
 body.theme-hearts .ht-row.is-selected {
@@ -7862,6 +7890,10 @@ body.theme-hearts .ht-delta-tag {
 
 
 body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -10236,7 +10268,7 @@ body.theme-backgammon .bg-double-answer .bg-chip {
   font-size: 14px;
 }
 body.theme-backgammon .bg-msg { margin: 0 0 8px; text-align: center; font-size: 14px; color: #f0c9a0; }
-body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: var(--bg-brass); }
+body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: #f6ead4; background: #2a140e; border: 1px solid #8d6a2e; border-radius: 12px; padding: 8px 12px; }
 
 body.theme-backgammon .bg-ledger {
   margin: auto 0 0;
@@ -12765,8 +12797,8 @@ body.theme-cascadia {
   --ca-log: #2f6b45;
   --ca-log-deep: #245536;
   --ca-line: rgba(34, 51, 59, 0.16);
-  --ca-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --ca-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --ca-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--ca-cream);
   background-image: none;
   color: var(--ca-ink);
@@ -12905,8 +12937,8 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat, 0px));
-  padding: calc(10px + var(--tt-sat, 0px)) 16px 10px;
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) 16px 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
 }
@@ -13207,7 +13239,7 @@ body.theme-cascadia {
   --ls-field: #f8f3e6;
   --ls-acc: #2f6b45;
   --ls-acc-ink: #f7fbfc;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-cascadia #ca-shell button:focus-visible,
 body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }
@@ -13283,8 +13315,8 @@ body.theme-azul {
   --az-gold-deep: #e8b858;
   --az-cobalt: #1d4f91;
   --az-line: rgba(74, 35, 18, 0.16);
-  --az-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --az-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --az-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --az-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--az-cream);
   background-image: none;
   color: var(--az-ink);
@@ -13815,7 +13847,7 @@ body.theme-azul {
   --ls-field: #faf2e1;
   --ls-acc: #c84b18;
   --ls-acc-ink: #fff8ea;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-azul #az-shell button:focus-visible,
 body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }
@@ -17470,8 +17502,8 @@ body.theme-libertalia {
   --lb-brass-deep: #8a6414;
   --lb-ivory: #fbf6ea;
   --lb-line: rgba(58, 42, 22, 0.28);
-  --lb-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --lb-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --lb-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--lb-page);
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
   background-repeat: repeat;
@@ -17710,9 +17742,25 @@ body.theme-libertalia .lb-col.is-pick {
 }
 body.theme-libertalia .lb-ledger tbody tr:last-child th,
 body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
-body.theme-libertalia .lb-name { width: 26%; text-align: left; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+}
+@media (max-width: 699px) {
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+    width: 3.7rem;
+    white-space: nowrap;
+  }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
+}
 body.theme-libertalia .lb-name-btn {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0 8px;
   border: 0;
@@ -17739,7 +17787,6 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-total-cell { width: 18%; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -17883,7 +17930,7 @@ body.theme-libertalia {
   --ls-field: #efe0b8;
   --ls-acc: #c4922a;
   --ls-acc-ink: #2a1c0c;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-libertalia #lb-shell button:focus-visible,
 body.theme-libertalia #lb-shell input:focus-visible {
@@ -17919,6 +17966,18 @@ body.theme-libertalia #gf-hist-players { display: none; }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
   body.theme-libertalia .lb-col { min-height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-ledger thead th:first-child,
+  body.theme-libertalia .lb-name {
+    width: 260px;
+    max-width: 260px;
+  }
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell {
+    width: calc((100% - 260px) / 4);
+    white-space: nowrap;
+  }
   body.theme-libertalia .lb-name-btn { font-size: 22px; min-height: 64px; padding: 0 14px; }
   body.theme-libertalia .lb-cell { min-height: 64px; font-size: 24px; }
   body.theme-libertalia .lb-doubloon { width: 52px; height: 52px; font-size: 20px; }
@@ -21203,8 +21262,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8c7054;
   --st-chip-bg: #f8f0df;
   --st-chip-text: #382515;
-  --st-font-display: Georgia, "Palatino Linotype", Palatino, serif;
-  --st-font-body: Georgia, "Iowan Old Style", Palatino, serif;
+  --st-font-display: "Fraunces", Georgia, "Palatino Linotype", Palatino, serif;
+  --st-font-body: "Fraunces", Georgia, "Iowan Old Style", Palatino, serif;
   background-size: auto, 720px auto;
 }
 
@@ -21388,7 +21447,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a7166;
   --st-chip-bg: #f2ece0;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21416,7 +21475,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6e756c;
   --st-chip-bg: #edf1ec;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21499,8 +21558,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8d7b68;
   --st-chip-bg: #24160f;
   --st-chip-text: #f4efe6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-spoons {
   background-size: cover;
@@ -21532,7 +21591,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #3a2418;
   --st-chip-text: #f6ead4;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
@@ -21588,7 +21647,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #f7edd4;
   --st-chip-text: #2c2116;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-tickettoride .v21-setup-head { gap: 6px; }
@@ -21641,8 +21700,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #b8a48a;
   --st-chip-bg: #2a1a12;
   --st-chip-text: #f7f1e6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-terraformingmars .v21-setup-head { gap: 6px; }
 #setup-screen.setup-theme-terraformingmars .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
@@ -21706,8 +21765,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a7b68;
   --st-chip-bg: #fffaf1;
   --st-chip-text: #1c2430;
-  --st-font-display: Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-euchre .card,
 #setup-screen.setup-theme-euchre .v23-setup-card {
@@ -21726,7 +21785,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
 #setup-screen.setup-theme-euchre .eu-setup-pairs {
   margin: 0 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
   color: #1a2744;
@@ -21794,7 +21853,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1E3338;
   --st-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-wingspan #ws-setup { margin: 12px 0 4px; }
 #setup-screen.setup-theme-wingspan #ws-setup[hidden] { display: none; }
@@ -21842,8 +21901,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A7E84;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1A3340;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #hm-setup { display: none; }
 #setup-screen.setup-theme-harmonies #hm-setup { display: block; margin: 14px 0 2px; }
@@ -21910,8 +21969,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fff8ea;
   --st-chip-text: #4a2312;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-liarsdice {
@@ -21938,8 +21997,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5844;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #172A40;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-cascadia {
@@ -21966,8 +22025,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a7e84;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #22333b;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen[class*="setup-theme-"] .v61-game-options {
@@ -22008,8 +22067,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A5840;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #2A2118;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22036,8 +22095,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5840;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-betweentwocastles,
 #setup-screen.setup-theme-betweentwocastles .card,
@@ -22123,8 +22182,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2a1a12;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22152,8 +22211,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a4a30;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #3a2414;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #vt-setup { display: none; }
 #setup-screen.setup-theme-viticulture #vt-setup { display: block; margin: 14px 0 2px; }
@@ -22224,8 +22283,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a684c;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22253,8 +22312,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6b5330;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #3a2a16;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 </style>
@@ -23711,10 +23770,10 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="flip7"] { --v27-cs: #f5f1e4; --v27-cs2: #ebe3cc; --v27-ct: #223266; --v27-cm: #5a6690; --v27-cb: rgba(34, 50, 102, 0.16); --v27-cw: #e0a800; --v27-cwi: #1f1300; }
 .v27-hl-card[data-game="7wonders"] { --v27-cs: #f8f0df; --v27-cs2: #e8d8b7; --v27-ct: #382515; --v27-cm: #84684c; --v27-cb: rgba(56, 37, 21, 0.16); --v27-cw: #b8841e; --v27-cwi: #1f1300; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="carcassonne"] { --v27-cs: #faf3e0; --v27-cs2: #efe4c6; --v27-ct: #23160a; --v27-cm: #6c5537; --v27-cb: rgba(35, 22, 10, 0.16); --v27-cw: #b8862a; --v27-cwi: #1f1300; }
-.v27-hl-card[data-game="catan"] { --v27-cs: #f4e6c4; --v27-cs2: #e6d2a3; --v27-ct: #3b2814; --v27-cm: #6a4d2a; --v27-cb: rgba(59, 40, 20, 0.2); --v27-cw: #c99a3e; --v27-cwi: #1f1300; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="catan"] { --v27-cs: #f4e6c4; --v27-cs2: #e6d2a3; --v27-ct: #3b2814; --v27-cm: #6a4d2a; --v27-cb: rgba(59, 40, 20, 0.2); --v27-cw: #c99a3e; --v27-cwi: #1f1300; --v27-ch: 'Marcellus', 'Cinzel', 'Crimson Text', Georgia, serif; }
 .v27-hl-card[data-game="ohhell"] { --v27-cs: #fcf9f3; --v27-cs2: #efe8da; --v27-ct: #1f1c18; --v27-cm: #555a53; --v27-cb: rgba(62, 77, 68, 0.2); --v27-cw: #9a7b1c; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="hearts"] { --v27-cs: #fcf9f3; --v27-cs2: #efe7da; --v27-ct: #1f1c18; --v27-cm: #5c554c; --v27-cb: rgba(79, 74, 68, 0.2); --v27-cw: #9a1b22; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
-.v27-hl-card[data-game="nertz"] { --v27-cs: #0c1d36; --v27-cs2: #12284a; --v27-ct: #faf3e1; --v27-cm: #b9ad8f; --v27-cb: rgba(230, 198, 119, 0.24); --v27-cw: #e6c677; --v27-cwi: #0f1b2d; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="nertz"] { --v27-cs: #0c1d36; --v27-cs2: #12284a; --v27-ct: #faf3e1; --v27-cm: #b9ad8f; --v27-cb: rgba(230, 198, 119, 0.24); --v27-cw: #e6c677; --v27-cwi: #0f1b2d; --v27-ch: 'Cinzel', 'EB Garamond', Georgia, serif; }
 .v27-hl-card[data-game="rummikub"] { --v27-cs: #faf6ec; --v27-cs2: #efe7d5; --v27-ct: #0f1f3d; --v27-cm: #55637c; --v27-cb: rgba(15, 31, 61, 0.14); --v27-cw: #df6d10; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="qwirkle"] { --v27-cs: #ffffff; --v27-cs2: #fbf6ea; --v27-ct: #0e1a3a; --v27-cm: #5b6480; --v27-cb: rgba(14, 26, 58, 0.12); --v27-cw: #f47a13; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="spoons"] { --v27-cs: #1a100c; --v27-cs2: #24160f; --v27-ct: #f4efe6; --v27-cm: #cbbba6; --v27-cb: rgba(196, 120, 58, 0.35); --v27-cw: #c4783a; --v27-cwi: #1a100c; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
@@ -23724,15 +23783,15 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -24597,13 +24656,13 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 
 /* ---------- theme tokens: colour, type, texture only (values = the game's History-detail palette) ---------- */
 body.theme-catan { --ls-surf: #f4e6c4; --ls-ink: #3b2814; --ls-muted: #6a4d2a; --ls-line: rgba(59,40,20,.22); --ls-field: #fffaf0; --ls-acc: #8a3418; --ls-acc-ink: #fff4dc;
-  --ls-head-font: Georgia, 'Times New Roman', serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
+  --ls-head-font: 'Marcellus', 'Cinzel', 'Crimson Text', Georgia, serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
 body.theme-flip7 { --ls-surf: #f5f1e4; --ls-ink: #223266; --ls-muted: #5a6690; --ls-line: rgba(34,50,102,.18); --ls-field: #ffffff; --ls-acc: #c41e8d; --ls-acc-ink: #ffffff; }
 body.theme-seven-wonders { --ls-surf: #f8f0df; --ls-ink: #382515; --ls-muted: #7a5e42; --ls-line: rgba(56,37,21,.18); --ls-field: #fffaf0; --ls-acc: #9e4822; --ls-acc-ink: #fff7ea; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-carcassonne { --ls-surf: #faf3e0; --ls-ink: #23160a; --ls-muted: #6c5537; --ls-line: rgba(35,22,10,.18); --ls-field: #fffaf0; --ls-acc: #4f371c; --ls-acc-ink: #faf3e0; }
 body.theme-ohhell { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #555a53; --ls-line: rgba(62,77,68,.2); --ls-field: #ffffff; --ls-acc: #115539; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-hearts { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #5c554c; --ls-line: rgba(79,74,68,.2); --ls-field: #ffffff; --ls-acc: #9a1b22; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
-body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: Georgia, 'Times New Roman', serif; }
+body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: 'Cinzel', 'EB Garamond', Georgia, serif; }
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
@@ -26821,8 +26880,34 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 
 </style>
 <style id="live-table-css">
-/* TallyIt v101 Live Table Option A. Warm cream host sheet, teal guest board.
-   Navy ink #12233d, gold CTA, 44px taps, no blur, no emoji. */
+/* TallyIt Live Table. Host sheet and joined viewer pick up the current game
+   through data-game tokens. Custom / unknown uses Warm Editorial Tabletop.
+   44px taps, no blur, no emoji, no box art. */
+
+.lt-sheet,
+.lt-guest,
+body.lt-guest-on {
+  --lt-page: #F6F2EA;
+  --lt-surf: #FBF8F3;
+  --lt-field: #ffffff;
+  --lt-ink: #1A1816;
+  --lt-page-ink: #1A1816;
+  --lt-qr: #1A1816;
+  --lt-muted: #5E564B;
+  --lt-line: #E5DEC9;
+  --lt-acc: #1A1816;
+  --lt-acc-ink: #FBF8F3;
+  --lt-score: #1A1816;
+  --lt-lead: #1A1816;
+  --lt-chip: #E5DEC9;
+  --lt-track: #E5DEC9;
+  --lt-bar: #5E564B;
+  --lt-flash: #F6F2EA;
+  --lt-live: #1F6B3A;
+  --lt-head: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif;
+  --lt-body: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --lt-art: none;
+}
 
 .lt-sheet[hidden],
 .lt-guest[hidden],
@@ -26842,29 +26927,48 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(18, 35, 61, 0.46);
+  background: rgba(26, 24, 22, 0.46);
   padding: 0;
   box-sizing: border-box;
+  font-family: var(--lt-body);
 }
 .lt-sheet-card {
+  position: relative;
   width: 100%;
   max-width: 440px;
   max-height: calc(100% - var(--tt-sat, 0px));
   overflow: auto;
-  background: #fdf8ec;
-  color: #12233d;
-  border: 2px solid #12233d;
+  background: var(--lt-surf);
+  color: var(--lt-ink);
+  border: 2px solid var(--lt-line);
   border-bottom: 0;
   border-radius: 24px 24px 0 0;
   padding: 10px 20px calc(18px + var(--tt-sab, 0px));
   box-sizing: border-box;
+}
+.lt-sheet.lt-has-art .lt-sheet-card {
+  padding-top: 84px;
+}
+.lt-sheet.lt-has-art .lt-sheet-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 72px;
+  background-image: var(--lt-art);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  border-radius: 22px 22px 0 0;
+  pointer-events: none;
 }
 .lt-grab {
   width: 44px;
   height: 5px;
   margin: 4px auto 10px;
   border-radius: 999px;
-  background: #c9c1ae;
+  background: var(--lt-line);
 }
 .lt-sheet-head {
   position: relative;
@@ -26873,18 +26977,19 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 }
 .lt-sheet-head h2 {
   margin: 0;
+  font-family: var(--lt-head);
   font-size: 22px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-ink);
   line-height: 1.15;
 }
 .lt-help {
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.4;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-icon-btn {
   position: absolute;
@@ -26896,7 +27001,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   min-height: 44px;
   border: 0;
   background: transparent;
-  color: #12233d;
+  color: var(--lt-ink);
   font-size: 28px;
   line-height: 1;
   cursor: pointer;
@@ -26905,23 +27010,23 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   display: flex;
   justify-content: center;
   background: #ffffff;
-  border: 2px solid #12233d;
+  border: 2px solid var(--lt-line);
   border-radius: 18px;
   padding: 12px;
   margin: 12px auto;
   width: min(100%, 228px);
   box-sizing: border-box;
-  box-shadow: 0 6px 16px rgba(18, 35, 61, 0.12);
 }
 .lt-qr svg { width: 100%; height: auto; display: block; }
 .lt-code {
   margin: 4px 0 0;
   text-align: center;
+  font-family: var(--lt-head);
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-code-cap {
   margin: 6px 0 12px;
@@ -26930,7 +27035,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #3d5270;
+  color: var(--lt-muted);
 }
 .lt-linkbar {
   display: flex;
@@ -26938,8 +27043,8 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   gap: 8px;
   min-height: 48px;
   padding: 4px 4px 4px 14px;
-  background: #ffffff;
-  border: 2px solid #12233d;
+  background: var(--lt-field);
+  border: 2px solid var(--lt-line);
   border-radius: 14px;
   box-sizing: border-box;
 }
@@ -26949,7 +27054,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   margin: 0;
   font-size: 14px;
   font-weight: 600;
-  color: #12233d;
+  color: var(--lt-ink);
   overflow-wrap: anywhere;
 }
 .lt-copy {
@@ -26958,8 +27063,8 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   min-width: 72px;
   border: 0;
   border-radius: 10px;
-  background: #1d63dc;
-  color: #ffffff;
+  background: var(--lt-acc);
+  color: var(--lt-acc-ink);
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
@@ -26971,10 +27076,10 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   width: 100%;
   min-height: 48px;
   margin-top: 12px;
-  border: 2px solid #12233d;
+  border: 2px solid var(--lt-line);
   border-radius: 14px;
-  background: #f5c542;
-  color: #12233d;
+  background: var(--lt-acc);
+  color: var(--lt-acc-ink);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -26991,14 +27096,14 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-status::before {
   content: '';
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #1f9d57;
+  background: var(--lt-live);
 }
 .lt-host-end,
 .lt-host-done {
@@ -27007,10 +27112,10 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   justify-content: center;
   width: 100%;
   min-height: 44px;
-  border: 2px solid #12233d;
+  border: 2px solid var(--lt-line);
   border-radius: 12px;
   background: transparent;
-  color: #12233d;
+  color: var(--lt-ink);
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
@@ -27020,17 +27125,17 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   margin: 8px 0 0;
   text-align: center;
   font-size: 14px;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-host-loading,
 .lt-host-error {
   margin: 16px 0 8px;
   padding: 20px 16px;
   text-align: center;
-  background: #ffffff;
-  border: 2px solid #12233d;
+  background: var(--lt-field);
+  border: 2px solid var(--lt-line);
   border-radius: 16px;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-host-loading-msg,
 .lt-host-error-msg {
@@ -27038,7 +27143,7 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   font-size: 16px;
   font-weight: 700;
   line-height: 1.4;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-host-retry {
   display: flex;
@@ -27047,10 +27152,10 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
   width: 100%;
   min-height: 48px;
   margin-top: 16px;
-  border: 2px solid #12233d;
+  border: 2px solid var(--lt-line);
   border-radius: 14px;
-  background: #f5c542;
-  color: #12233d;
+  background: var(--lt-acc);
+  color: var(--lt-acc-ink);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -27059,22 +27164,35 @@ html.tt-sheet-open .tt-extras-wrap { visibility: hidden !important; pointer-even
 }
 
 body.lt-guest-on {
-  background: #2fb3ac;
+  background: var(--lt-page);
+  color: var(--lt-page-ink);
 }
 .lt-guest {
   min-height: 100dvh;
   box-sizing: border-box;
-  padding: calc(16px + var(--tt-sat, 0px)) 16px calc(24px + var(--tt-sab, 0px));
-  background-color: #2fb3ac;
-  background-image:
-    radial-gradient(120% 40% at 50% -8%, rgba(255, 255, 255, 0.22), transparent 60%),
-    repeating-linear-gradient(-18deg, rgba(18, 35, 61, 0.05) 0 10px, transparent 10px 22px);
-  color: #12233d;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+  padding: 0 16px calc(24px + var(--tt-sab, 0px));
+  background-color: var(--lt-page);
+  color: var(--lt-page-ink);
+  font-family: var(--lt-body);
+}
+.lt-guest-art {
+  height: calc(96px + var(--tt-sat, 0px));
+  margin: 0 -16px 12px;
+  background-color: var(--lt-page);
+  background-image: var(--lt-art);
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+.lt-guest[data-game="flip7"] .lt-guest-art {
+  height: calc(56px + var(--tt-sat, 0px));
+  background-color: #3aa9a6;
+  background-image: none;
 }
 .lt-guest-wrap {
   width: min(100%, 680px);
   margin: 0 auto;
+  padding-top: 4px;
 }
 .lt-guest-head {
   display: flex;
@@ -27092,7 +27210,7 @@ body.lt-guest-on {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #12233d;
+  background: var(--lt-ink);
   position: relative;
   flex: 0 0 auto;
 }
@@ -27100,15 +27218,16 @@ body.lt-guest-on {
 .lt-mark::after {
   content: '';
   position: absolute;
-  background: #fdf8ec;
+  background: var(--lt-surf);
 }
-.lt-mark::before { left: 12px; top: 10px; width: 3px; height: 24px; box-shadow: 8px 0 0 #fdf8ec, 16px 0 0 #fdf8ec; }
+.lt-mark::before { left: 12px; top: 10px; width: 3px; height: 24px; box-shadow: 8px 0 0 var(--lt-surf), 16px 0 0 var(--lt-surf); }
 .lt-mark::after { left: 10px; top: 26px; width: 24px; height: 3px; transform: rotate(-28deg); }
 .lt-brand {
   margin: 0;
+  font-family: var(--lt-head);
   font-size: 18px;
   font-weight: 800;
-  color: #12233d;
+  color: var(--lt-page-ink);
 }
 .lt-pill[hidden],
 .lt-round[hidden] { display: none !important; }
@@ -27121,9 +27240,9 @@ body.lt-guest-on {
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  background: #ffffff;
-  color: #12233d;
-  border: 2px solid #12233d;
+  background: var(--lt-surf);
+  color: var(--lt-ink);
+  border: 2px solid var(--lt-line);
 }
 .lt-pill.is-live::before {
   content: '';
@@ -27131,13 +27250,13 @@ body.lt-guest-on {
   height: 8px;
   margin-right: 6px;
   border-radius: 50%;
-  background: #1f9d57;
+  background: var(--lt-live);
   animation: lt-pulse 1.4s ease-in-out infinite;
 }
 .lt-pill.is-final {
-  background: #12233d;
-  color: #f5c542;
-  border-color: #12233d;
+  background: var(--lt-ink);
+  color: var(--lt-surf);
+  border-color: var(--lt-ink);
 }
 .lt-kicker {
   margin: 0 0 6px;
@@ -27145,15 +27264,16 @@ body.lt-guest-on {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-page-ink);
 }
 .lt-hero {
   margin: 0;
+  font-family: var(--lt-head);
   font-size: 32px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-page-ink);
   line-height: 1.05;
 }
 .lt-round {
@@ -27162,7 +27282,7 @@ body.lt-guest-on {
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-page-ink);
 }
 .lt-frost {
   display: flex;
@@ -27171,9 +27291,10 @@ body.lt-guest-on {
   align-items: center;
   margin: 0 0 14px;
   padding: 10px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.28);
-  color: #12233d;
+  border-radius: 12px;
+  background: var(--lt-surf);
+  border: 1px solid var(--lt-line);
+  color: var(--lt-ink);
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -27194,9 +27315,9 @@ body.lt-guest-on {
   padding: 12px;
   margin-bottom: 10px;
   border-radius: 16px;
-  background: #fdf8ec;
-  border: 2px solid #12233d;
-  color: #12233d;
+  background: var(--lt-surf);
+  border: 2px solid var(--lt-line);
+  color: var(--lt-ink);
 }
 .lt-row.is-changed { animation: lt-flash 400ms ease; }
 .lt-place {
@@ -27208,41 +27329,43 @@ body.lt-guest-on {
   align-items: center;
   justify-content: center;
   font-weight: 800;
-  color: #12233d;
-  background: #efe6d2;
-  border: 2px solid #12233d;
+  color: var(--lt-ink);
+  background: var(--lt-chip);
+  border: 2px solid var(--lt-line);
 }
 .lt-row.is-lead .lt-place {
-  background: #f5c542;
+  background: var(--lt-acc);
+  color: var(--lt-acc-ink);
+  border-color: var(--lt-acc);
 }
-.lt-name { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; color: #12233d; }
+.lt-name { font-size: 16px; font-weight: 800; overflow-wrap: anywhere; color: var(--lt-ink); }
 .lt-score {
   font-size: 22px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: #1652b8;
+  color: var(--lt-score);
 }
-.lt-row.is-lead .lt-score { color: #c8235a; }
+.lt-row.is-lead .lt-score { color: var(--lt-lead); }
 .lt-bar {
   grid-column: 2 / span 2;
   height: 8px;
   border-radius: 999px;
-  background: #e6dcc6;
+  background: var(--lt-track);
   overflow: hidden;
 }
 .lt-bar > span {
   display: block;
   height: 100%;
-  background: #9bb0c9;
+  background: var(--lt-bar);
 }
-.lt-row.is-lead .lt-bar > span { background: #c8235a; }
+.lt-row.is-lead .lt-bar > span { background: var(--lt-lead); }
 .lt-info {
   margin-top: 6px;
   padding: 16px;
   border-radius: 16px;
-  background: #fdf8ec;
-  border: 2px solid #12233d;
-  color: #12233d;
+  background: var(--lt-surf);
+  border: 2px solid var(--lt-line);
+  color: var(--lt-ink);
 }
 .lt-info h2 {
   margin: 0 0 6px;
@@ -27263,10 +27386,10 @@ body.lt-guest-on {
   gap: 8px;
   width: 100%;
   min-height: 48px;
-  border: 2px solid #12233d;
+  border: 2px solid var(--lt-line);
   border-radius: 14px;
-  background: #f5c542;
-  color: #12233d;
+  background: var(--lt-acc);
+  color: var(--lt-acc-ink);
   font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -27281,7 +27404,7 @@ body.lt-guest-on {
   margin: 8px 0 0;
   font-size: 13px;
   font-weight: 600;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-foot {
   margin: 16px 0 0;
@@ -27290,23 +27413,23 @@ body.lt-guest-on {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #12233d;
+  color: var(--lt-page-ink);
 }
 .lt-error {
   margin: 32px auto 0;
   padding: 20px 16px;
   max-width: 440px;
   text-align: center;
-  background: #fdf8ec;
-  border: 2px solid #12233d;
+  background: var(--lt-surf);
+  border: 2px solid var(--lt-line);
   border-radius: 16px;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-error h1 {
   font-size: 18px;
   line-height: 1.35;
   margin: 0 0 16px;
-  color: #12233d;
+  color: var(--lt-ink);
 }
 .lt-error .lt-save {
   display: inline-flex;
@@ -27320,28 +27443,21 @@ body.lt-guest-on {
   50% { opacity: 0.35; }
 }
 @keyframes lt-flash {
-  from { background: #fff3c4; }
-  to { background: #fdf8ec; }
+  from { background: var(--lt-flash); }
+  to { background: var(--lt-surf); }
 }
 .lt-row.lt-skel .lt-place,
 .lt-skel-bar,
 .lt-skel-pill,
 .lt-row.lt-skel .lt-bar > span {
-  background: linear-gradient(90deg, #efe6d2 0%, #f7f0de 50%, #efe6d2 100%);
-  background-size: 200% 100%;
-  animation: lt-skel 1.2s ease-in-out infinite;
+  background: var(--lt-chip);
 }
 .lt-skel-bar { display: block; width: 46%; height: 14px; border-radius: 999px; }
 .lt-skel-pill { display: block; width: 36px; height: 22px; border-radius: 999px; }
 .lt-row.lt-skel .lt-bar > span { width: 42% !important; }
-@keyframes lt-skel { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .lt-pill.is-live::before,
-  .lt-row.is-changed,
-  .lt-row.lt-skel .lt-place,
-  .lt-skel-bar,
-  .lt-skel-pill,
-  .lt-row.lt-skel .lt-bar > span { animation: none; }
+  .lt-row.is-changed { animation: none; }
 }
 @media (min-width: 700px) {
   .lt-sheet {
@@ -27349,11 +27465,191 @@ body.lt-guest-on {
     padding: 24px;
   }
   .lt-sheet-card {
-    border-bottom: 2px solid #12233d;
+    border-bottom: 2px solid var(--lt-line);
     border-radius: 24px;
     max-height: calc(100% - 48px);
   }
   .lt-hero { font-size: 40px; }
+}
+
+/* Per-game tokens. Selectors stay on Live Table surfaces only. */
+.lt-sheet[data-game="catan"], .lt-guest[data-game="catan"], body.lt-guest-on[data-game="catan"] {
+  --lt-page: #24160b; --lt-surf: #f4e6c4; --lt-field: #fffaf0; --lt-ink: #3b2814; --lt-page-ink: #f0cf7a; --lt-muted: #6a4d2a;
+  --lt-line: #9e8156; --lt-acc: #8a3418; --lt-acc-ink: #fff4dc; --lt-score: #6b4a16; --lt-lead: #8a3418;
+  --lt-chip: #e6d2a3; --lt-track: #e6d2a3; --lt-bar: #6a4d2a; --lt-flash: #f0cf7a;
+  --lt-head: "Marcellus", "Cinzel", Georgia, serif; --lt-body: "Crimson Text", Georgia, serif;
+  --lt-art: url("assets/catan/wood-bg.svg");
+}
+.lt-sheet[data-game="nertz"], .lt-guest[data-game="nertz"], body.lt-guest-on[data-game="nertz"] {
+  --lt-page: #071222; --lt-surf: #0c1d36; --lt-field: #081529; --lt-ink: #faf3e1; --lt-page-ink: #faf3e1; --lt-qr: #0f1b2d; --lt-muted: #e6c677;
+  --lt-line: #b08837; --lt-acc: #e6c677; --lt-acc-ink: #0f1b2d; --lt-score: #f5df9c; --lt-lead: #f5df9c;
+  --lt-chip: #12284a; --lt-track: #12284a; --lt-bar: #e6c677; --lt-flash: #12284a;
+  --lt-head: "Cinzel", "EB Garamond", Georgia, serif; --lt-body: "EB Garamond", Georgia, serif;
+}
+.lt-sheet[data-game="flip7"], .lt-guest[data-game="flip7"], body.lt-guest-on[data-game="flip7"] {
+  --lt-page: #f5f1e4; --lt-surf: #fffdf6; --lt-field: #ffffff; --lt-ink: #223266; --lt-page-ink: #223266; --lt-muted: #2e3c7e;
+  --lt-line: #223266; --lt-acc: #223266; --lt-acc-ink: #f5f1e4; --lt-score: #223266; --lt-lead: #9a146c;
+  --lt-chip: #f1ece0; --lt-track: #f1ece0; --lt-bar: #1875d1; --lt-flash: #ffc815;
+  --lt-head: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; --lt-body: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+}
+.lt-sheet[data-game="azul"], .lt-guest[data-game="azul"], body.lt-guest-on[data-game="azul"] {
+  --lt-page: #f6ebcf; --lt-surf: #fff8ea; --lt-field: #faf2e1; --lt-ink: #4a2312; --lt-muted: #6a3b24;
+  --lt-line: #c84b18; --lt-acc: #1d4f91; --lt-acc-ink: #fff8ea; --lt-score: #1d4f91; --lt-lead: #bf4414;
+  --lt-chip: #f6ebcf; --lt-track: #f6ebcf; --lt-bar: #1d4f91; --lt-flash: #f2c66d;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/azul/azul-panorama.jpg");
+}
+.lt-sheet[data-game="euchre"], .lt-guest[data-game="euchre"], body.lt-guest-on[data-game="euchre"] {
+  --lt-page: #0e4a34; --lt-surf: #143322; --lt-field: #0e2418; --lt-ink: #f7f1e4; --lt-page-ink: #f7f1e4; --lt-qr: #0e2418; --lt-muted: #c9d4c8;
+  --lt-line: #c6a15a; --lt-acc: #c6a15a; --lt-acc-ink: #1c140e; --lt-score: #f7f1e4; --lt-lead: #c6a15a;
+  --lt-chip: #0e2418; --lt-track: #0e2418; --lt-bar: #c6a15a; --lt-flash: #1a3d72;
+  --lt-head: Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/euchre/euchre-bowers-header.jpg");
+}
+.lt-sheet[data-game="cascadia"], .lt-guest[data-game="cascadia"], body.lt-guest-on[data-game="cascadia"] {
+  --lt-page: #f5eee0; --lt-surf: #fffaf0; --lt-field: #f8f3e6; --lt-ink: #22333b; --lt-muted: #4d5d64;
+  --lt-line: #175c6e; --lt-acc: #175c6e; --lt-acc-ink: #ffffff; --lt-score: #175c6e; --lt-lead: #2f6b45;
+  --lt-chip: #f5eee0; --lt-track: #f5eee0; --lt-bar: #175c6e; --lt-flash: #f8f3e6;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/cascadia/cascadia-panorama.jpg");
+}
+.lt-sheet[data-game="libertalia"], .lt-guest[data-game="libertalia"], body.lt-guest-on[data-game="libertalia"] {
+  --lt-page: #dcc48a; --lt-surf: #f6e7c4; --lt-field: #fffaf0; --lt-ink: #3a2a16; --lt-muted: #6b5330;
+  --lt-line: #8a6414; --lt-acc: #8a6414; --lt-acc-ink: #fffaf0; --lt-score: #3a2a16; --lt-lead: #8a6414;
+  --lt-chip: #e8d3a4; --lt-track: #e8d3a4; --lt-bar: #8a6414; --lt-flash: #f3e4bf;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/libertalia/libertalia-header-a.jpg");
+}
+.lt-sheet[data-game="carcassonne"], .lt-guest[data-game="carcassonne"], body.lt-guest-on[data-game="carcassonne"] {
+  --lt-page: #faf3e0; --lt-surf: #fffaf0; --lt-field: #faf3e0; --lt-ink: #23160a; --lt-muted: #4f371c;
+  --lt-line: #4f371c; --lt-acc: #4f371c; --lt-acc-ink: #faf3e0; --lt-score: #23160a; --lt-lead: #4f371c;
+  --lt-chip: #efe4c6; --lt-track: #efe4c6; --lt-bar: #4f371c; --lt-flash: #faf3e0;
+  --lt-head: "Cinzel", "EB Garamond", Georgia, serif; --lt-body: "EB Garamond", Georgia, serif;
+  --lt-art: url("assets/carcassonne/meadow-bg.svg");
+}
+.lt-sheet[data-game="hearts"], .lt-guest[data-game="hearts"], body.lt-guest-on[data-game="hearts"] {
+  --lt-page: #fcf9f3; --lt-surf: #fffdf8; --lt-field: #ffffff; --lt-ink: #1f1c18; --lt-muted: #5c554c;
+  --lt-line: #9a1b22; --lt-acc: #9a1b22; --lt-acc-ink: #ffffff; --lt-score: #1f1c18; --lt-lead: #9a1b22;
+  --lt-chip: #efe7da; --lt-track: #efe7da; --lt-bar: #9a1b22; --lt-flash: #fff7f5;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="ohhell"], .lt-guest[data-game="ohhell"], body.lt-guest-on[data-game="ohhell"] {
+  --lt-page: #fcf9f3; --lt-surf: #fffdf8; --lt-field: #ffffff; --lt-ink: #1f1c18; --lt-muted: #555a53;
+  --lt-line: #115539; --lt-acc: #115539; --lt-acc-ink: #ffffff; --lt-score: #1f1c18; --lt-lead: #115539;
+  --lt-chip: #efe8da; --lt-track: #efe8da; --lt-bar: #115539; --lt-flash: #fcf9f3;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="spoons"], .lt-guest[data-game="spoons"], body.lt-guest-on[data-game="spoons"] {
+  --lt-page: #1a100c; --lt-surf: #24160f; --lt-field: #140c09; --lt-ink: #f4efe6; --lt-page-ink: #f4efe6; --lt-qr: #1a100c; --lt-muted: #cbbba6;
+  --lt-line: #c4783a; --lt-acc: #c4783a; --lt-acc-ink: #1a100c; --lt-score: #f4efe6; --lt-lead: #e0a060;
+  --lt-chip: #140c09; --lt-track: #140c09; --lt-bar: #c4783a; --lt-flash: #24160f;
+  --lt-head: "Avenir Next", "Figtree", "Segoe UI", sans-serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="backgammon"], .lt-guest[data-game="backgammon"], body.lt-guest-on[data-game="backgammon"] {
+  --lt-page: #2a1810; --lt-surf: #3b2216; --lt-field: #2a1810; --lt-ink: #f6ead4; --lt-page-ink: #f6ead4; --lt-qr: #2a1810; --lt-muted: #d8c4a4;
+  --lt-line: #c4a15a; --lt-acc: #c4a15a; --lt-acc-ink: #2a1810; --lt-score: #f6ead4; --lt-lead: #c4a15a;
+  --lt-chip: #2a1810; --lt-track: #2a1810; --lt-bar: #c4a15a; --lt-flash: #4a2418;
+  --lt-head: Palatino, Georgia, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/backgammon/board.jpg");
+}
+.lt-sheet[data-game="wingspan"], .lt-guest[data-game="wingspan"], body.lt-guest-on[data-game="wingspan"] {
+  --lt-page: #FAF8F3; --lt-surf: #FFFDF8; --lt-field: #FAF8F3; --lt-ink: #1E3338; --lt-muted: #4E646A;
+  --lt-line: #3B6D78; --lt-acc: #3B6D78; --lt-acc-ink: #F7FBFC; --lt-score: #1E3338; --lt-lead: #3B6D78;
+  --lt-chip: #F4F0E6; --lt-track: #F4F0E6; --lt-bar: #3B6D78; --lt-flash: #FAF8F3;
+  --lt-head: "EB Garamond", Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="harmonies"], .lt-guest[data-game="harmonies"], body.lt-guest-on[data-game="harmonies"] {
+  --lt-page: #FBF6EA; --lt-surf: #FFFDF8; --lt-field: #FBF6EA; --lt-ink: #1A3340; --lt-muted: #4E646A;
+  --lt-line: #1C5C68; --lt-acc: #1C5C68; --lt-acc-ink: #F7FBFC; --lt-score: #1A3340; --lt-lead: #1C5C68;
+  --lt-chip: #F4EBD4; --lt-track: #F4EBD4; --lt-bar: #1C5C68; --lt-flash: #FBF6EA;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="yahtzee"], .lt-guest[data-game="yahtzee"], body.lt-guest-on[data-game="yahtzee"] {
+  --lt-page: #fff6e8; --lt-surf: #fffdf8; --lt-field: #ffffff; --lt-ink: #2a1a12; --lt-muted: #6a4330;
+  --lt-line: #e31c23; --lt-acc: #e31c23; --lt-acc-ink: #ffffff; --lt-score: #2a1a12; --lt-lead: #e31c23;
+  --lt-chip: #fff1d6; --lt-track: #fff1d6; --lt-bar: #e31c23; --lt-flash: #fff6e8;
+  --lt-head: "Avenir Next", "Figtree", "Segoe UI", sans-serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/yahtzee/yahtzee-header.jpg");
+}
+.lt-sheet[data-game="liarsdice"], .lt-guest[data-game="liarsdice"], body.lt-guest-on[data-game="liarsdice"] {
+  --lt-page: #efe4d0; --lt-surf: #f7efe1; --lt-field: #fff8f4; --lt-ink: #172A40; --lt-muted: #5c4c3a;
+  --lt-line: #B83227; --lt-acc: #B83227; --lt-acc-ink: #ffffff; --lt-score: #172A40; --lt-lead: #B83227;
+  --lt-chip: #efe4d0; --lt-track: #efe4d0; --lt-bar: #B83227; --lt-flash: #f7efe1;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/liars-dice/liars-dice-header.jpg");
+}
+.lt-sheet[data-game="7wonders"], .lt-guest[data-game="7wonders"], body.lt-guest-on[data-game="7wonders"] {
+  --lt-page: #f8f0df; --lt-surf: #fffaf0; --lt-field: #f8f0df; --lt-ink: #382515; --lt-muted: #7a5e42;
+  --lt-line: #9e4822; --lt-acc: #9e4822; --lt-acc-ink: #fff7ea; --lt-score: #382515; --lt-lead: #9e4822;
+  --lt-chip: #e8d8b7; --lt-track: #e8d8b7; --lt-bar: #9e4822; --lt-flash: #f8f0df;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/7wonders/7wonders-banner-panorama.jpg");
+}
+.lt-sheet[data-game="rummikub"], .lt-guest[data-game="rummikub"], body.lt-guest-on[data-game="rummikub"] {
+  --lt-page: #faf6ec; --lt-surf: #ffffff; --lt-field: #faf6ec; --lt-ink: #0f1f3d; --lt-muted: #55637c;
+  --lt-line: #13469e; --lt-acc: #13469e; --lt-acc-ink: #ffffff; --lt-score: #0f1f3d; --lt-lead: #df6d10;
+  --lt-chip: #efe7d5; --lt-track: #efe7d5; --lt-bar: #13469e; --lt-flash: #faf6ec;
+  --lt-head: "Figtree", "Segoe UI", sans-serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="qwirkle"], .lt-guest[data-game="qwirkle"], body.lt-guest-on[data-game="qwirkle"] {
+  --lt-page: #ffffff; --lt-surf: #fbf6ea; --lt-field: #ffffff; --lt-ink: #0e1a3a; --lt-muted: #5b6480;
+  --lt-line: #0e1a3a; --lt-acc: #0e1a3a; --lt-acc-ink: #ffffff; --lt-score: #0e1a3a; --lt-lead: #0e1a3a;
+  --lt-chip: #fbf6ea; --lt-track: #fbf6ea; --lt-bar: #0e1a3a; --lt-flash: #fbf6ea;
+  --lt-head: "Figtree", "Segoe UI", sans-serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="aeonsend"], .lt-guest[data-game="aeonsend"], body.lt-guest-on[data-game="aeonsend"] {
+  --lt-page: #1b1713; --lt-surf: #241e18; --lt-field: #1b1713; --lt-ink: #f3e9da; --lt-page-ink: #f3e9da; --lt-qr: #1d1206; --lt-muted: #c9b9a2;
+  --lt-line: #ffc45c; --lt-acc: #ffc45c; --lt-acc-ink: #1d1206; --lt-score: #f3e9da; --lt-lead: #ffc45c;
+  --lt-chip: #1b1713; --lt-track: #1b1713; --lt-bar: #ffc45c; --lt-flash: #241e18;
+  --lt-head: "Cinzel", Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="tickettoride"], .lt-guest[data-game="tickettoride"], body.lt-guest-on[data-game="tickettoride"] {
+  --lt-page: #2a1810; --lt-surf: #3a2418; --lt-field: #1a100c; --lt-ink: #f6ead4; --lt-page-ink: #f6ead4; --lt-qr: #1a100c; --lt-muted: #d8c4a4;
+  --lt-line: #d4b06a; --lt-acc: #d4b06a; --lt-acc-ink: #1a100c; --lt-score: #f6ead4; --lt-lead: #d4b06a;
+  --lt-chip: #1a100c; --lt-track: #1a100c; --lt-bar: #d4b06a; --lt-flash: #3a2418;
+  --lt-head: Palatino, Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="terraformingmars"], .lt-guest[data-game="terraformingmars"], body.lt-guest-on[data-game="terraformingmars"] {
+  --lt-page: #24160f; --lt-surf: #2a1a12; --lt-field: #140c09; --lt-ink: #f7f1e6; --lt-page-ink: #f7f1e6; --lt-qr: #140c09; --lt-muted: #d8c4a8;
+  --lt-line: #e0b15a; --lt-acc: #e0b15a; --lt-acc-ink: #1a100c; --lt-score: #f7f1e6; --lt-lead: #e0b15a;
+  --lt-chip: #140c09; --lt-track: #140c09; --lt-bar: #e0b15a; --lt-flash: #2a1a12;
+  --lt-head: "Figtree", "Segoe UI", sans-serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+}
+.lt-sheet[data-game="betweentwocities"], .lt-guest[data-game="betweentwocities"], body.lt-guest-on[data-game="betweentwocities"] {
+  --lt-page: #f6efe0; --lt-surf: #fbf6ea; --lt-field: #f7f1e4; --lt-ink: #2c2418; --lt-muted: #6a5840;
+  --lt-line: #2f5a38; --lt-acc: #2f5a38; --lt-acc-ink: #f7f1e4; --lt-score: #2c2418; --lt-lead: #2f5a38;
+  --lt-chip: #efe4cc; --lt-track: #efe4cc; --lt-bar: #2f5a38; --lt-flash: #f6efe0;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/betweentwocities/b2c-header-a.jpg");
+}
+.lt-sheet[data-game="betweentwocastles"], .lt-guest[data-game="betweentwocastles"], body.lt-guest-on[data-game="betweentwocastles"] {
+  --lt-page: #f3ead6; --lt-surf: #fbf6ea; --lt-field: #f6efe0; --lt-ink: #2c2418; --lt-muted: #6a5840;
+  --lt-line: #1d4f9c; --lt-acc: #1d4f9c; --lt-acc-ink: #ffffff; --lt-score: #2c2418; --lt-lead: #1d4f9c;
+  --lt-chip: #efe4cc; --lt-track: #efe4cc; --lt-bar: #1d4f9c; --lt-flash: #f6efe0;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/betweentwocastles/b2castles-header-a.jpg");
+}
+.lt-sheet[data-game="wyrmspan"], .lt-guest[data-game="wyrmspan"], body.lt-guest-on[data-game="wyrmspan"] {
+  --lt-page: #f3e6cc; --lt-surf: #fbf6ec; --lt-field: #fff8ea; --lt-ink: #2a2118; --lt-muted: #6a5840;
+  --lt-line: #8a5a12; --lt-acc: #8a5a12; --lt-acc-ink: #fff8ea; --lt-score: #2a2118; --lt-lead: #8a5a12;
+  --lt-chip: #f2ece0; --lt-track: #f2ece0; --lt-bar: #8a5a12; --lt-flash: #f7f3ea;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/wyrmspan/wyrmspan-header-a.jpg");
+}
+.lt-sheet[data-game="viticulture"], .lt-guest[data-game="viticulture"], body.lt-guest-on[data-game="viticulture"] {
+  --lt-page: #f3e6cc; --lt-surf: #fbf6ea; --lt-field: #fff8ea; --lt-ink: #3a2414; --lt-muted: #6a4a30;
+  --lt-line: #7a1f2b; --lt-acc: #7a1f2b; --lt-acc-ink: #fff8ea; --lt-score: #3a2414; --lt-lead: #7a1f2b;
+  --lt-chip: #f3e6cc; --lt-track: #f3e6cc; --lt-bar: #7a1f2b; --lt-flash: #f6efe0;
+  --lt-head: Georgia, serif; --lt-body: "Figtree", "Segoe UI", sans-serif;
+  --lt-art: url("assets/viticulture/viticulture-header-a.jpg");
+}
+.lt-sheet[data-game="other"], .lt-guest[data-game="other"], body.lt-guest-on[data-game="other"] {
+  --lt-page: #F6F2EA; --lt-surf: #FBF8F3; --lt-field: #ffffff; --lt-ink: #1A1816; --lt-muted: #5E564B;
+  --lt-line: #E5DEC9; --lt-acc: #1A1816; --lt-acc-ink: #FBF8F3; --lt-score: #1A1816; --lt-lead: #1A1816;
+  --lt-chip: #E5DEC9; --lt-track: #E5DEC9; --lt-bar: #5E564B; --lt-flash: #F6F2EA;
+  --lt-head: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif;
+  --lt-body: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --lt-art: none;
 }
 
 </style>
@@ -31188,9 +31484,131 @@ body.v20-tab-play .home-resume-cta {
 .v117-setup-edit-teams[hidden] { display: none !important; }
 
 </style>
+<style id="v118-look-a11y-css">
+/* TallyIt v118 — Look, Accessibility & Checks.
+   Name width, contrast, Cascadia content start, feed/Hearts a11y.
+   No full-width status band, no blur, no emoji. */
+
+/* 25. Catan names use leftover row width; stars size to their icons. */
+body.theme-catan #catan-board .cg-row {
+  grid-template-columns: 44px minmax(0, 1fr) auto 40px;
+}
+body.theme-catan #catan-board .cg-name { min-width: 0; }
+
+/* 25. Libertalia names use leftover width and ellipsize; Voyage and Total stay on screen. */
+body.theme-libertalia .lb-ledger { table-layout: fixed; width: 100%; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+body.theme-libertalia .lb-name-btn {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 699px) {
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+    width: 3.7rem;
+    white-space: nowrap;
+  }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
+}
+@media (min-width: 700px) {
+  body.theme-libertalia .lb-ledger thead th:first-child,
+  body.theme-libertalia .lb-name {
+    width: 260px;
+    max-width: 260px;
+  }
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell {
+    width: calc((100% - 260px) / 4);
+    white-space: nowrap;
+  }
+}
+
+/* 27. Flip 7 log warn: darker ink on the cream sheet. Score colors stay as on main. */
+body.theme-flip7 #v21-end-game-modal .v21-log-zero-warn,
+body.theme-flip7 .v21-log-zero-warn {
+  color: #223266;
+  background: #f5f1e4;
+  border-color: rgba(34, 50, 102, 0.35);
+}
+
+/* 27. Backgammon win line: ivory on a wood chip so board art cannot wash it out. */
+body.theme-backgammon .bg-over {
+  color: #f6ead4;
+  background: #2a140e;
+  border: 1px solid #8d6a2e;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+/* 28. Cascadia: keep panorama at y=0; start copy below the floating buttons. */
+body.theme-cascadia .ca-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+
+/* 29. Hearts row pick stays a sibling of the steppers. Layout matches main:
+   name on line 1, stepper + Q + Points on line 2, moon wraps to line 3. */
+body.theme-hearts .ht-row {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 7px;
+}
+body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-hearts .ht-row-pick .ht-row-right {
+  align-self: center;
+}
+body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+}
+
+/* 29. Feed open control looks like the card body; reactions stay outside it. */
+.v30-fd-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.v30-fd-card { cursor: default; }
+
+</style>
 </head>
 <body>
-<!-- Build: v117-nertz-counter-team-edit-2026-12-28 -->
+<!-- Build: v118-look-a11y-2026-12-28 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31319,7 +31737,7 @@ body.v20-tab-play .home-resume-cta {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v117-nertz-counter-team-edit-2026-12-28</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v118-look-a11y-2026-12-28</div>
         </div>
       </div>
     </div>
@@ -33177,7 +33595,7 @@ body.v20-tab-play .home-resume-cta {
   <header class="eu-parlor">
     <div class="eu-crest">
       <h1 class="eu-title">EUCHRE</h1>
-      <p class="eu-sub" id="eu-hand-label">EUCHRE SCORE TRACKER · HAND 1 · RACE TO 10</p>
+      <p class="eu-sub" id="eu-hand-label">EUCHRE · HAND 1 · RACE TO 10</p>
     </div>
   </header>
 
@@ -33217,12 +33635,12 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Wingspan Three Habitats Board: only visible with body.theme-wingspan -->
-<div id="ws-shell" class="ws-shell" aria-label="Wingspan score tracker">
+<div id="ws-shell" class="ws-shell" aria-label="Wingspan">
   <img class="ws-bird" src="assets/wingspan/wingspan-bluebird.png" alt="" width="520" height="438" decoding="async" draggable="false" aria-hidden="true">
 
   <header class="ws-head">
     <h1 class="ws-brand">TallyIt</h1>
-    <p class="ws-kicker">Wingspan Score Tracker</p>
+    <p class="ws-kicker">Wingspan</p>
   </header>
 
   <div class="ws-board" id="ws-board" role="tablist" aria-label="Players"></div>
@@ -33235,7 +33653,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Harmonies painted landscape bands: only visible with body.theme-harmonies -->
-<div id="hm-shell" class="hm-shell" aria-label="Harmonies score tracker">
+<div id="hm-shell" class="hm-shell" aria-label="Harmonies">
   <div class="hm-clouds" aria-hidden="true">
     <svg viewBox="0 0 400 72" preserveAspectRatio="none">
       <ellipse cx="62" cy="26" rx="48" ry="15" fill="rgba(255,255,255,0.78)"/>
@@ -33247,7 +33665,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
   <header class="hm-head">
     <h1 class="hm-brand">TallyIt</h1>
-    <p class="hm-kicker">· Harmonies Score Tracker ·</p>
+    <p class="hm-kicker">· Harmonies ·</p>
   </header>
 
   <div class="hm-board" id="hm-board" role="tablist" aria-label="Players"></div>
@@ -33259,7 +33677,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Cascadia Pacific Northwest Field Journal: only visible with body.theme-cascadia -->
-<div id="ca-shell" class="ca-shell" aria-label="Cascadia score tracker">
+<div id="ca-shell" class="ca-shell" aria-label="Cascadia">
   <div class="ca-flora ca-flora-left" aria-hidden="true"></div>
   <div class="ca-flora ca-flora-right" aria-hidden="true"></div>
   <header class="ca-hero">
@@ -33287,7 +33705,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Azul Sintra Terracotta & Cobalt Mosaic: only visible with body.theme-azul -->
-<div id="az-shell" class="az-shell" aria-label="Azul score tracker">
+<div id="az-shell" class="az-shell" aria-label="Azul">
   <header class="az-hero">
     <div class="az-safe" aria-hidden="true"></div>
     <div class="az-panorama" aria-hidden="true"></div>
@@ -33364,7 +33782,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Yahtzee Bright Pop Family Tabletop: only visible with body.theme-yahtzee -->
-<div id="yz-shell" class="yz-shell" aria-label="Yahtzee score tracker">
+<div id="yz-shell" class="yz-shell" aria-label="Yahtzee">
   <header class="yz-hero">
     <div class="yz-panorama" aria-hidden="true"></div>
     <h1 class="yz-brand">TallyIt</h1>
@@ -33462,7 +33880,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Between Two Castles Sunlit Bavarian Alps: only visible with body.theme-betweentwocastles -->
-<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles score tracker">
+<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles">
   <header class="btc-hero">
     <div class="btc-panorama" aria-hidden="true"></div>
     <h1 class="btc-brand">TallyIt</h1>
@@ -33527,7 +33945,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
 </div>
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
-<div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities score tracker">
+<div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities">
   <header class="b2c-hero">
     <div class="b2c-panorama" aria-hidden="true"></div>
     <h1 class="b2c-brand">TallyIt</h1>
@@ -33553,7 +33971,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
 </div>
     <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
-<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">
+<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan">
   <header class="wy-hero">
     <div class="wy-panorama" aria-hidden="true"></div>
     <h1 class="wy-brand">TallyIt</h1>
@@ -33602,7 +34020,7 @@ body.v20-tab-play .home-resume-cta {
   <p class="wy-msg" id="wy-msg" hidden></p>
 </div>
     <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
-<div id="vt-shell" class="vt-shell" aria-label="Viticulture score tracker">
+<div id="vt-shell" class="vt-shell" aria-label="Viticulture">
   <header class="vt-hero">
     <div class="vt-panorama" aria-hidden="true"></div>
     <h1 class="vt-brand">TallyIt</h1>
@@ -33635,7 +34053,7 @@ body.v20-tab-play .home-resume-cta {
   <p class="vt-msg" id="vt-msg" hidden></p>
 </div>
     <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
-<div id="lb-shell" class="lb-shell" aria-label="Libertalia score tracker">
+<div id="lb-shell" class="lb-shell" aria-label="Libertalia">
   <header class="lb-hero">
     <div class="lb-panorama" aria-hidden="true"></div>
     <h1 class="lb-brand">TallyIt</h1>
@@ -33700,7 +34118,7 @@ body.v20-tab-play .home-resume-cta {
 
       <header class="cg-frame cg-header">
         <div class="cg-parch cg-header-card">
-          <h1 class="cg-title" id="catan-title">Score Tracker</h1>
+          <h1 class="cg-title" id="catan-title">Catan</h1>
           <div class="cg-divider" aria-hidden="true"><span></span><i></i><span></span></div>
           <p class="cg-sub" id="catan-sub">FIRST TO 10 VICTORY POINTS</p>
         </div>
@@ -33925,9 +34343,7 @@ body.v20-tab-play .home-resume-cta {
     <button type="button" class="soc-state-retry" onclick="window.refreshFriendsScreen ? refreshFriendsScreen() : (window.refreshSocial && refreshSocial(true))">Retry</button>
   </div>
 
-  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status">
-    <strong>Local demo mode</strong> — friends, groups and shared history are saved on this device until the Supabase social migration is applied.
-  </div>
+  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status"></div>
 
   <!-- Your Profile + QR Actions Card -->
   <div class="card soc-profile-card">
@@ -34126,7 +34542,7 @@ body.v20-tab-play .home-resume-cta {
       <span id="soc-qr-handle" class="soc-qr-handle-text">@player</span>
       <span id="soc-qr-code-text" class="soc-qr-code-sub">—</span>
     </div>
-    <p class="soc-qr-hint">Have a friend scan this with their camera or inside Score Tracker.</p>
+    <p class="soc-qr-hint">Have a friend scan this with their camera or inside TallyIt.</p>
 
     <div class="soc-qr-btn-row">
       <button type="button" id="btn-qr-copy-link" class="soc-qr-btn primary" onclick="window.copyFriendInviteLink && copyFriendInviteLink()">
@@ -47160,7 +47576,7 @@ window.SocialUI = (function () {
     var s = state();
     if (!A || !s || !doc) return;
     var label = $('eu-hand-label');
-    if (label) label.textContent = 'EUCHRE SCORE TRACKER · HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
+    if (label) label.textContent = 'EUCHRE · HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
     [0, 1].forEach(function (team) {
       var name = $('eu-team-' + team + '-name');
       if (name) name.textContent = A.teamLabel(s, team);
@@ -50334,6 +50750,7 @@ window.SocialUI = (function () {
   var doc = global.document;
   var selected = 0;
   var openKey = null;
+  var sheetFocus = null;
 
   function api() { return global.YahtzeeLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -50504,6 +50921,23 @@ window.SocialUI = (function () {
     openKey = null;
     var sheet = $('yz-sheet');
     if (sheet) sheet.hidden = true;
+    var back = sheetFocus; sheetFocus = null;
+    if (back && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch (_) { try { back.focus(); } catch (__) {} }
+    }
+  }
+
+  function sheetOpen() {
+    var sheet = $('yz-sheet');
+    return !!(sheet && !sheet.hidden);
+  }
+
+  function onSheetKey(e) {
+    if (!sheetOpen()) return;
+    var sheet = $('yz-sheet');
+    var V = global.TallyItV118;
+    if (V && typeof V.sheetKeydown === 'function') { V.sheetKeydown(e, sheet, closeSheet); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
   }
 
   function openScore(key) {
@@ -50550,7 +50984,12 @@ window.SocialUI = (function () {
         chips.appendChild(b);
       });
     }
-    if (sheet) sheet.hidden = false;
+    if (sheet) {
+      sheet.hidden = false;
+      if (!sheetFocus) sheetFocus = doc.activeElement;
+      var closeBtn = $('yz-sheet-close');
+      if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); } }
+    }
   }
 
   function bindOnce() {
@@ -50580,6 +51019,7 @@ window.SocialUI = (function () {
     var scrim = $('yz-sheet-scrim');
     if (close) close.addEventListener('click', closeSheet);
     if (scrim) scrim.addEventListener('click', closeSheet);
+    doc.addEventListener('keydown', onSheetKey);
     var clear = $('yz-sheet-clear');
     if (clear) clear.addEventListener('click', function () {
       var A = api(); var s = state(); if (!A || !s || !openKey) return;
@@ -61584,7 +62024,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function renderCatan() {
     const t = currentGame.targetVp || 10;
-    byId('catan-title').textContent = 'Score Tracker';
+    byId('catan-title').textContent = 'Catan';
     byId('catan-sub').textContent = `FIRST TO ${t} VICTORY POINTS`;
     cgSelected();
     renderCatanLeaderboard();
@@ -63403,19 +63843,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (rows) rows.innerHTML = g.players.map((p, i) => {
       const e = d[i], sel = i === htSel, isMoon = moon === i;
       const delta = proj[i];
-      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}" onclick="HeartsUI.selectPlayer(${i})" role="button" aria-pressed="${sel}">
-        <div class="ht-row-left">
-          <div class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
+      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}">
+        <button type="button" class="ht-row-pick" onclick="HeartsUI.selectPlayer(${i})" aria-pressed="${sel}" aria-label="Select ${esc(p.name)}">
+          <span class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
             <span class="ht-name-wrap"><span class="ht-player-name">${esc(p.name)}</span>${best !== null && scores[i] === best ? '<span class="ht-leader-tag">Leader</span>' : ''}</span>
-            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</div>
-          <div class="ht-controls">
+            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</span>
+          <span class="ht-row-right"><span class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></span></span>
+        </button>
+        <div class="ht-controls">
             <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<span class="ht-step-val" data-hearts="${e.hearts}">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</span>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
             <button type="button" class="ht-chip-btn ht-chip-qs${e.queenOfSpades ? ' active' : ''}" aria-pressed="${!!e.queenOfSpades}" onclick="event.stopPropagation();HeartsUI.toggleQueen(${i})">Q${V23_SVG.spade(e.queenOfSpades ? '#FFFFFF' : HT_INK).replace('<svg ', '<svg style="width:10px;height:10px" ')} +13</button>
             ${rules.jackOfDiamonds ? `<button type="button" class="ht-chip-btn ht-chip-jd${e.jackOfDiamonds ? ' active' : ''}" aria-pressed="${!!e.jackOfDiamonds}" onclick="event.stopPropagation();HeartsUI.toggleJack(${i})">J${V23_SVG.diamond(e.jackOfDiamonds ? '#FFFFFF' : HT_CRIMSON).replace('<svg ', '<svg style="width:10px;height:10px" ')} &minus;10</button>` : ''}
             <button type="button" class="ht-chip-btn ht-chip-moon${isMoon ? ' active' : ''}" aria-pressed="${isMoon}" aria-label="Shoot the Moon for ${esc(p.name)}" onclick="event.stopPropagation();HeartsUI.setMoon(${i})">${V23_SVG.moon(isMoon ? '#F8E6C2' : HT_INK).replace('<svg ', '<svg style="width:11px;height:11px" ')}</button>
-          </div>
         </div>
-        <div class="ht-row-right"><div class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></div></div>
       </div>`;
     }).join('');
     const selP = htSel >= 0 ? g.players[htSel] : null;
@@ -65396,7 +65836,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function renderSocial() {
     const view = byId('view-social'); if (!view) return;
     const api = SAPI(), ui = SUI();
-    setHidden(byId('soc-demo-banner'), !(api && api.isMigrationReady() === false));
+    setHidden(byId('soc-demo-banner'), true);
     const prof = social.profile || {};
     const name = prof.display_name || (selfPlayer && selfPlayer.name) || (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '') || '';
     paintDisplayName(name);
@@ -65599,7 +66039,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (navigator.share) {
       const prof = social.profile || {};
       try {
-        await navigator.share({ title: 'Add me on Score Tracker', text: 'Add me as a friend on Score Tracker' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
+        await navigator.share({ title: 'Add me on TallyIt', text: 'Add me as a friend on TallyIt' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
         qrMsg('soc-qr-msg', 'Shared.', 'success');
         return true;
       } catch (e) {
@@ -65628,7 +66068,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       qrMsg('soc-scan-msg', formatFriendActionMsg(r, r.identifier || raw), 'success');
       setTimeout(() => { if (!scanBusy) closeScanQrModal(); }, 1200);
     } else {
-      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a Score Tracker friend link.', 'error');
+      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a TallyIt friend link.', 'error');
       showScanFallback(true);
     }
     return r;
@@ -78861,7 +79301,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (sb && /^Custom rules \u00b7 /.test(sb.textContent)) sb.textContent = sb.textContent.replace(/^Custom rules \u00b7 /, '');
     }
     // UI-016: the Catan banner names the game, not the product
-    var ct = byId('catan-title'); if (ct && ct.textContent === 'Score Tracker') ct.textContent = 'Catan';
+    var ct = byId('catan-title'); if (ct && (ct.textContent === 'Score Tracker' || !ct.textContent)) ct.textContent = 'Catan';
   }
 
   // ---------------- Setup (QA-021, UI-014) ----------------
@@ -79403,7 +79843,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   // ---------------- entry points ----------------
   function paintEntries() {
-    var show = st.access === 'allowed' || st.access === 'check_failed';
+    var V = global.TallyItV118;
+    var shell = $('app-shell');
+    var signedIn = st.access === 'allowed' || st.access === 'admin' || st.access === 'check_failed' || (st.access === 'unknown' && shell && !shell.hidden);
+    var show = V && typeof V.deleteAccountVisible === 'function'
+      ? V.deleteAccountVisible({ signedIn: signedIn, access: st.access })
+      : (st.access === 'allowed' || st.access === 'check_failed' || (st.access === 'unknown' && signedIn));
     entries().forEach(function (b) {
       b.hidden = !show;
       b.disabled = !!st.unavailable;
@@ -80778,6 +81223,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return html.replace('<article class="v27-hl-card"', '<article class="v27-hl-card v30-fd-card" data-fd-played="' + (x.i_played ? '1' : '') + '" data-fd-mine="' + (isMine(x) ? '1' : '') + '"');
     }).join('');
   }
+  function neutralizeFeedCards(list) {
+    $$('.v30-fd-card', list).forEach((c) => {
+      if (c.querySelector(':scope > .v30-fd-open')) return;
+      const label = c.getAttribute('aria-label') || 'Open details';
+      c.removeAttribute('role');
+      c.removeAttribute('tabindex');
+      c.removeAttribute('aria-label');
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v30-fd-open';
+      btn.setAttribute('aria-label', label);
+      while (c.firstChild) btn.appendChild(c.firstChild);
+      c.appendChild(btn);
+    });
+  }
   function decorateCards(list, games, offline) {
     const v = V();
     $$('.v30-fd-card', list).forEach((c, i) => {
@@ -80802,6 +81262,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const has = note && th ? 'Has a note and photo. ' : note ? 'Has a note. ' : th ? 'Has a photo. ' : '';
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
+    neutralizeFeedCards(list);
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
     const Sh = global.TallyItV42Sharing; if (Sh && typeof Sh.decorateFeed === 'function') { try { Sh.decorateFeed(list, games); } catch (_) {} }
     const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
@@ -80861,7 +81322,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (card.getAttribute('data-fd-mine') === '1' || card.getAttribute('data-fd-played') === '1') { // your History entry when you posted it or played
       const E = ENG(); try { const e = (E && E.entries ? E.entries() : []).find((x) => String(x.sharedGameId || '') === id || String(x.id) === id); if (e) target = e.id; } catch (_) {}
     }
-    D.open(target, { returnFocus: card });
+    D.open(target, { returnFocus: card.querySelector('.v30-fd-open') || card });
   }
   function onClick(e) {
     const t = e.target.closest && e.target.closest('#soc-tab-feed, #soc-tab-friends, #soc-tab-groups');
@@ -80881,7 +81342,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('v30-fd-card')) { e.preventDefault(); openCard(e.target); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('v30-fd-card') || e.target.classList.contains('v30-fd-open'))) { e.preventDefault(); openCard(e.target.closest('.v30-fd-card') || e.target); }
   }
   function onSocialShown() {
     touched = false;
@@ -83624,6 +84085,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     try { return rpcResult(await c.rpc(name, args)); } catch (e) { return { ok: false, error: (e && e.message) || 'offline', retry: true }; }
   }
   async function probe() {
+    if (!user()) { AV = null; return false; }
     if (AV !== null) return AV;
     if (probing) return probing;
     probing = (async () => {
@@ -88368,6 +88830,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return 'live-table-' + String(roomId || '');
   }
 
+  const THEME_KEYS = {
+    flip7: 1, '7wonders': 1, carcassonne: 1, catan: 1, ohhell: 1, hearts: 1, nertz: 1, rummikub: 1,
+    qwirkle: 1, spoons: 1, aeonsend: 1, backgammon: 1, tickettoride: 1, terraformingmars: 1, euchre: 1,
+    wingspan: 1, harmonies: 1, cascadia: 1, azul: 1, yahtzee: 1, liarsdice: 1, betweentwocities: 1,
+    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, other: 1
+  };
+
+  function themeKey(raw) {
+    let k = String(raw || '').trim().toLowerCase();
+    if (k === 'liars-dice' || k === 'liar\'sdice') k = 'liarsdice';
+    if (k === 'custom' || k === 'custom game') k = 'other';
+    return THEME_KEYS[k] ? k : 'other';
+  }
+
+  function applyLiveTheme(el, raw) {
+    if (!el) return 'other';
+    const key = themeKey(raw);
+    el.setAttribute('data-game', key);
+    try {
+      const art = (global.getComputedStyle(el).getPropertyValue('--lt-art') || '').trim();
+      el.classList.toggle('lt-has-art', !!(art && art !== 'none'));
+    } catch (_) {}
+    return key;
+  }
+
   function stripPii(value) {
     if (Array.isArray(value)) return value.map(stripPii);
     if (!value || typeof value !== 'object') return value;
@@ -88506,7 +88993,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const PURE = {
     ALPHABET, CODE_RE, STORE_KEY, PENDING_SAVE_KEY, JOIN_ORIGIN, DEBOUNCE_MS, POLL_MS, PII_KEYS,
     normalizeCode, isValidCode, joinCodeFromUrl, hasJoinParam, joinUrl, displayCode, displayLink, channelName,
-    stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers
+    stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers,
+    themeKey, applyLiveTheme
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -88568,6 +89056,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.id = 'lt-host-sheet';
     el.className = 'lt-sheet';
     el.hidden = true;
+    el.setAttribute('data-game', 'other');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'lt-host-title');
@@ -88622,6 +89111,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function showHostSheet() {
     const sheet = ensureHostSheet();
+    const g = currentGame();
+    applyLiveTheme(sheet, g && g.type);
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
     return sheet;
@@ -88642,7 +89133,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (codeEl) codeEl.textContent = displayCode(host.code);
     if (linkEl) linkEl.textContent = displayLink(host.code);
     if (qr) {
-      try { qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url, { fg: '#12233d', bg: '#ffffff', ariaLabel: 'Live table QR code' }) : ''; }
+      try {
+        const qrInk = (sheet && (getComputedStyle(sheet).getPropertyValue('--lt-qr').trim() || getComputedStyle(sheet).getPropertyValue('--lt-ink').trim())) || '#1A1816';
+        qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url, { fg: qrInk, bg: '#ffffff', ariaLabel: 'Live table QR code' }) : '';
+      }
       catch (_) { qr.innerHTML = ''; }
     }
     if (status) {
@@ -88864,7 +89358,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.id = 'lt-guest';
     el.className = 'lt-guest';
     el.hidden = true;
+    el.setAttribute('data-game', 'other');
     el.innerHTML =
+      '<div class="lt-guest-art" aria-hidden="true"></div>' +
       '<div class="lt-guest-wrap">' +
         '<header class="lt-guest-head">' +
           '<div class="lt-brand-row">' +
@@ -88916,6 +89412,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = ensureGuest();
     g.hidden = false;
     doc.body.classList.add('lt-guest-on');
+    applyLiveTheme(g, g.getAttribute('data-game') || 'other');
+    applyLiveTheme(doc.body, g.getAttribute('data-game') || 'other');
   }
 
   function paintGuest(payload) {
@@ -88938,6 +89436,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const pillOn = byId('lt-guest-pill');
     if (pillOn) pillOn.hidden = false;
     const snap = sanitizeSnapshot(payload.snapshot || payload);
+    const gameId = snap.gameType || payload.game_type || payload.gameType || '';
+    applyLiveTheme(byId('lt-guest'), gameId);
+    applyLiveTheme(doc.body, gameId);
     const ended = (payload.status || snap.status) === 'ended';
     const kicker = byId('lt-guest-kicker');
     const hero = byId('lt-guest-hero');
@@ -89115,6 +89616,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         login.style.display = 'flex';
       }
       doc.body.classList.remove('lt-guest-on');
+      doc.body.removeAttribute('data-game');
       return;
     }
     saveHistoryLocal(rec);
@@ -91283,6 +91785,61 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   global.TallyItV117Teams = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="v118-look-a11y">
+/* TallyIt v118 — Look, Accessibility & Checks.
+   Shared helpers: delete-account visibility, Yahtzee sheet Escape/focus trap.
+   No emoji, no blur. */
+(function (global) {
+  'use strict';
+
+  function deleteAccountVisible(opts) {
+    opts = opts || {};
+    if (!opts.signedIn) return false;
+    if (opts.reason === 'admin' || opts.access === 'admin') return false;
+    if (opts.reason === 'not_signed_in' || opts.access === 'signed_out') return false;
+    if (opts.access === 'none') return false;
+    return true;
+  }
+
+  function focusables(root) {
+    if (!root || !root.querySelectorAll) return [];
+    return Array.prototype.slice.call(root.querySelectorAll(
+      'button:not([disabled]):not([hidden]), [href], input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function (el) {
+      if (el.closest && el.closest('[hidden]')) return false;
+      return el.offsetParent !== null || el === (root.ownerDocument && root.ownerDocument.activeElement);
+    });
+  }
+
+  function trapTab(e, root) {
+    if (!e || e.key !== 'Tab' || !root) return false;
+    var f = focusables(root);
+    if (!f.length) return false;
+    var first = f[0], last = f[f.length - 1];
+    var active = root.ownerDocument && root.ownerDocument.activeElement;
+    if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); return true; }
+    if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); return true; }
+    return false;
+  }
+
+  function sheetKeydown(e, sheet, closeFn) {
+    if (!e || !sheet || sheet.hidden) return false;
+    if (e.key === 'Escape') { e.preventDefault(); if (typeof closeFn === 'function') closeFn(); return true; }
+    if (e.key === 'Tab') return trapTab(e, sheet);
+    return false;
+  }
+
+  var api = {
+    deleteAccountVisible: deleteAccountVisible,
+    focusables: focusables,
+    trapTab: trapTab,
+    sheetKeydown: sheetKeydown
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TallyItV118 = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

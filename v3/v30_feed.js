@@ -280,6 +280,21 @@
       return html.replace('<article class="v27-hl-card"', '<article class="v27-hl-card v30-fd-card" data-fd-played="' + (x.i_played ? '1' : '') + '" data-fd-mine="' + (isMine(x) ? '1' : '') + '"');
     }).join('');
   }
+  function neutralizeFeedCards(list) {
+    $$('.v30-fd-card', list).forEach((c) => {
+      if (c.querySelector(':scope > .v30-fd-open')) return;
+      const label = c.getAttribute('aria-label') || 'Open details';
+      c.removeAttribute('role');
+      c.removeAttribute('tabindex');
+      c.removeAttribute('aria-label');
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v30-fd-open';
+      btn.setAttribute('aria-label', label);
+      while (c.firstChild) btn.appendChild(c.firstChild);
+      c.appendChild(btn);
+    });
+  }
   function decorateCards(list, games, offline) {
     const v = V();
     $$('.v30-fd-card', list).forEach((c, i) => {
@@ -304,6 +319,7 @@
       const has = note && th ? 'Has a note and photo. ' : note ? 'Has a note. ' : th ? 'Has a photo. ' : '';
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
+    neutralizeFeedCards(list);
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
     const Sh = global.TallyItV42Sharing; if (Sh && typeof Sh.decorateFeed === 'function') { try { Sh.decorateFeed(list, games); } catch (_) {} }
     const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
@@ -363,7 +379,7 @@
     if (card.getAttribute('data-fd-mine') === '1' || card.getAttribute('data-fd-played') === '1') { // your History entry when you posted it or played
       const E = ENG(); try { const e = (E && E.entries ? E.entries() : []).find((x) => String(x.sharedGameId || '') === id || String(x.id) === id); if (e) target = e.id; } catch (_) {}
     }
-    D.open(target, { returnFocus: card });
+    D.open(target, { returnFocus: card.querySelector('.v30-fd-open') || card });
   }
   function onClick(e) {
     const t = e.target.closest && e.target.closest('#soc-tab-feed, #soc-tab-friends, #soc-tab-groups');
@@ -383,7 +399,7 @@
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('v30-fd-card')) { e.preventDefault(); openCard(e.target); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('v30-fd-card') || e.target.classList.contains('v30-fd-open'))) { e.preventDefault(); openCard(e.target.closest('.v30-fd-card') || e.target); }
   }
   function onSocialShown() {
     touched = false;

@@ -574,7 +574,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
       fonts: [...v.querySelectorAll('*')].filter((e) => /Cinzel|Crimson|Marcellus|Garamond|Barlow/.test(getComputedStyle(e).fontFamily)).length,
       navLabels: [...document.querySelectorAll('.bottom-nav button')].filter((x) => getComputedStyle(x).display !== 'none').map((x) => x.textContent.trim()) }; });
   check('social: Friends tab active in v24.2 4-tab nav (Play/Tracker/Friends/History, no Home, no Exit)', socLook.active && socLook.navActive && JSON.stringify(socLook.navLabels) === JSON.stringify(['Play', 'Tracker', 'Friends', 'History']), socLook.navLabels);
-  check('social: local demo banner shown only while migration is not applied', socLook.banner && /Local demo mode/.test(socLook.bannerText) && /Supabase social migration/.test(socLook.bannerText), socLook.bannerText);
+  check('social: local demo banner stays hidden (internal migration copy is not shown)', !socLook.banner && !/Local demo mode/.test(socLook.bannerText || ''), socLook.bannerText);
   check('social: profile shows display name + RAND-#### friend code', socLook.name === 'Rand' && /^RAND-\d{4}$/.test(socLook.code), socLook);
   check('social: neutral obsidian/brass shell palette (no cyan, no Catan/Flip 7/Carcassonne bleed)', /212, 168, 83/.test(socLook.cardImg) && /20, 22, 27/.test(socLook.cardImg) && !/34, 211, 238/.test(socLook.cardImg) && socLook.friendsCardBg === 'rgb(20, 22, 27)' && socLook.bodyBg === 'rgb(12, 13, 16)' && !/theme-/.test(socLook.cls) && socLook.tabColor === 'rgb(12, 13, 16)', socLook);
   check('social: no medieval/Flip 7 fonts inside #view-social', socLook.fonts === 0 && neutral(await theme(A)), socLook.fonts);
@@ -1537,7 +1537,7 @@ const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (t.bodyBg
     await V.evaluate(() => { navigator.share = async (d) => { window.__shared = d; }; });
     await V.click('#btn-qr-share'); await vs(200);
     const shared = await V.evaluate(() => window.__shared);
-    check('v17 My QR: Share uses navigator.share({ title: "Add me on Score Tracker", url })', shared && shared.title === 'Add me on Score Tracker' && shared.url === qr.url, shared);
+    check('v17 My QR: Share uses navigator.share({ title: "Add me on TallyIt", url })', shared && shared.title === 'Add me on TallyIt' && shared.url === qr.url, shared);
     await V.click('#soc-qr-modal .soc-qr-close'); await vs(200);
     check('v17 My QR: close hides the modal', await V.evaluate(() => document.getElementById('soc-qr-modal').hidden));
     // 9) Scan QR modal: fallback, paste, camera

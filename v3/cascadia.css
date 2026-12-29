@@ -13,8 +13,8 @@ body.theme-cascadia {
   --ca-log: #2f6b45;
   --ca-log-deep: #245536;
   --ca-line: rgba(34, 51, 59, 0.16);
-  --ca-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --ca-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --ca-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--ca-cream);
   background-image: none;
   color: var(--ca-ink);
@@ -153,8 +153,8 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat, 0px));
-  padding: calc(10px + var(--tt-sat, 0px)) 16px 10px;
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) 16px 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
 }
@@ -455,7 +455,7 @@ body.theme-cascadia {
   --ls-field: #f8f3e6;
   --ls-acc: #2f6b45;
   --ls-acc-ink: #f7fbfc;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-cascadia #ca-shell button:focus-visible,
 body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }

@@ -12,8 +12,8 @@ body.theme-azul {
   --az-gold-deep: #e8b858;
   --az-cobalt: #1d4f91;
   --az-line: rgba(74, 35, 18, 0.16);
-  --az-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --az-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --az-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --az-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--az-cream);
   background-image: none;
   color: var(--az-ink);
@@ -544,7 +544,7 @@ body.theme-azul {
   --ls-field: #faf2e1;
   --ls-acc: #c84b18;
   --ls-acc-ink: #fff8ea;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-azul #az-shell button:focus-visible,
 body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }

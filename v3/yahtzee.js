@@ -4,6 +4,7 @@
   var doc = global.document;
   var selected = 0;
   var openKey = null;
+  var sheetFocus = null;
 
   function api() { return global.YahtzeeLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -174,6 +175,23 @@
     openKey = null;
     var sheet = $('yz-sheet');
     if (sheet) sheet.hidden = true;
+    var back = sheetFocus; sheetFocus = null;
+    if (back && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch (_) { try { back.focus(); } catch (__) {} }
+    }
+  }
+
+  function sheetOpen() {
+    var sheet = $('yz-sheet');
+    return !!(sheet && !sheet.hidden);
+  }
+
+  function onSheetKey(e) {
+    if (!sheetOpen()) return;
+    var sheet = $('yz-sheet');
+    var V = global.TallyItV118;
+    if (V && typeof V.sheetKeydown === 'function') { V.sheetKeydown(e, sheet, closeSheet); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
   }
 
   function openScore(key) {
@@ -220,7 +238,12 @@
         chips.appendChild(b);
       });
     }
-    if (sheet) sheet.hidden = false;
+    if (sheet) {
+      sheet.hidden = false;
+      if (!sheetFocus) sheetFocus = doc.activeElement;
+      var closeBtn = $('yz-sheet-close');
+      if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); } }
+    }
   }
 
   function bindOnce() {
@@ -250,6 +273,7 @@
     var scrim = $('yz-sheet-scrim');
     if (close) close.addEventListener('click', closeSheet);
     if (scrim) scrim.addEventListener('click', closeSheet);
+    doc.addEventListener('keydown', onSheetKey);
     var clear = $('yz-sheet-clear');
     if (clear) clear.addEventListener('click', function () {
       var A = api(); var s = state(); if (!A || !s || !openKey) return;

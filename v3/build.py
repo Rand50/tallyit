@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v117-nertz-counter-team-edit-2026-12-28'
+BUILD = 'v118-look-a11y-2026-12-28'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1838,6 +1838,20 @@ if 'id="v117-team-edit-css"' not in html:
 assert html.count('id="v117-team-edit"') == 1 and html.count('id="v117-team-edit-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v117 nertz counter team edit ok', len(html))
+# ---- v118 Look, Accessibility & Checks ----
+_v118_css = (V/'v118_look_a11y.css').read_text()
+_v118_js = (V/'v118_look_a11y.js').read_text()
+assert 'TallyItV118' in _v118_js and 'deleteAccountVisible' in _v118_js
+assert not _emoji.search(_v118_css) and not _emoji.search(_v118_js), 'emoji in v118 look a11y'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v118_css, flags=re.S)): raise SystemExit('v118_look_a11y.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v118-look-a11y-css"' not in html:
+    html = html.replace('</head>', '<style id="v118-look-a11y-css">\n' + _v118_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v118-look-a11y">\n' + _v118_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v118-look-a11y"') == 1 and html.count('id="v118-look-a11y-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v118 look a11y ok', len(html))
 
 
 

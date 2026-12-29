@@ -1,0 +1,119 @@
+/* TallyIt v118 — Look, Accessibility & Checks.
+   Name width, contrast, Cascadia content start, feed/Hearts a11y.
+   No full-width status band, no blur, no emoji. */
+
+/* 25. Catan names use leftover row width; stars size to their icons. */
+body.theme-catan #catan-board .cg-row {
+  grid-template-columns: 44px minmax(0, 1fr) auto 40px;
+}
+body.theme-catan #catan-board .cg-name { min-width: 0; }
+
+/* 25. Libertalia names use leftover width and ellipsize; Voyage and Total stay on screen. */
+body.theme-libertalia .lb-ledger { table-layout: fixed; width: 100%; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+body.theme-libertalia .lb-name-btn {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 699px) {
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+    width: 3.7rem;
+    white-space: nowrap;
+  }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
+}
+@media (min-width: 700px) {
+  body.theme-libertalia .lb-ledger thead th:first-child,
+  body.theme-libertalia .lb-name {
+    width: 260px;
+    max-width: 260px;
+  }
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell {
+    width: calc((100% - 260px) / 4);
+    white-space: nowrap;
+  }
+}
+
+/* 27. Flip 7 log warn: darker ink on the cream sheet. Score colors stay as on main. */
+body.theme-flip7 #v21-end-game-modal .v21-log-zero-warn,
+body.theme-flip7 .v21-log-zero-warn {
+  color: #223266;
+  background: #f5f1e4;
+  border-color: rgba(34, 50, 102, 0.35);
+}
+
+/* 27. Backgammon win line: ivory on a wood chip so board art cannot wash it out. */
+body.theme-backgammon .bg-over {
+  color: #f6ead4;
+  background: #2a140e;
+  border: 1px solid #8d6a2e;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+/* 28. Cascadia: keep panorama at y=0; start copy below the floating buttons. */
+body.theme-cascadia .ca-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+
+/* 29. Hearts row pick stays a sibling of the steppers. Layout matches main:
+   name on line 1, stepper + Q + Points on line 2, moon wraps to line 3. */
+body.theme-hearts .ht-row {
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 7px;
+}
+body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-hearts .ht-row-pick .ht-row-right {
+  align-self: center;
+}
+body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
+}
+
+/* 29. Feed open control looks like the card body; reactions stay outside it. */
+.v30-fd-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.v30-fd-card { cursor: default; }

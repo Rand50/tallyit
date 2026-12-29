@@ -78,7 +78,7 @@
       if (sb && /^Custom rules \u00b7 /.test(sb.textContent)) sb.textContent = sb.textContent.replace(/^Custom rules \u00b7 /, '');
     }
     // UI-016: the Catan banner names the game, not the product
-    var ct = byId('catan-title'); if (ct && ct.textContent === 'Score Tracker') ct.textContent = 'Catan';
+    var ct = byId('catan-title'); if (ct && (ct.textContent === 'Score Tracker' || !ct.textContent)) ct.textContent = 'Catan';
   }
 
   // ---------------- Setup (QA-021, UI-014) ----------------

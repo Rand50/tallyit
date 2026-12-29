@@ -38,7 +38,12 @@
 
   // ---------------- entry points ----------------
   function paintEntries() {
-    var show = st.access === 'allowed' || st.access === 'check_failed';
+    var V = global.TallyItV118;
+    var shell = $('app-shell');
+    var signedIn = st.access === 'allowed' || st.access === 'admin' || st.access === 'check_failed' || (st.access === 'unknown' && shell && !shell.hidden);
+    var show = V && typeof V.deleteAccountVisible === 'function'
+      ? V.deleteAccountVisible({ signedIn: signedIn, access: st.access })
+      : (st.access === 'allowed' || st.access === 'check_failed' || (st.access === 'unknown' && signedIn));
     entries().forEach(function (b) {
       b.hidden = !show;
       b.disabled = !!st.unavailable;

@@ -421,8 +421,8 @@
   --st-input-placeholder: #8c7054;
   --st-chip-bg: #f8f0df;
   --st-chip-text: #382515;
-  --st-font-display: Georgia, "Palatino Linotype", Palatino, serif;
-  --st-font-body: Georgia, "Iowan Old Style", Palatino, serif;
+  --st-font-display: "Fraunces", Georgia, "Palatino Linotype", Palatino, serif;
+  --st-font-body: "Fraunces", Georgia, "Iowan Old Style", Palatino, serif;
   background-size: auto, 720px auto;
 }
 
@@ -606,7 +606,7 @@
   --st-input-placeholder: #7a7166;
   --st-chip-bg: #f2ece0;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -634,7 +634,7 @@
   --st-input-placeholder: #6e756c;
   --st-chip-bg: #edf1ec;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -717,8 +717,8 @@
   --st-input-placeholder: #8d7b68;
   --st-chip-bg: #24160f;
   --st-chip-text: #f4efe6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-spoons {
   background-size: cover;
@@ -750,7 +750,7 @@
   --st-chip-bg: #3a2418;
   --st-chip-text: #f6ead4;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 /* Palatino at 19px cuts "Backgammon" to "Backga..." beside Change Game on a 402px phone. */
 #setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
@@ -806,7 +806,7 @@
   --st-chip-bg: #f7edd4;
   --st-chip-text: #2c2116;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 /* "Ticket to Ride" is wider than Backgammon; keep it fully visible beside Change Game on a 402px phone. */
 #setup-screen.setup-theme-tickettoride .v21-setup-head { gap: 6px; }
@@ -859,8 +859,8 @@
   --st-input-placeholder: #b8a48a;
   --st-chip-bg: #2a1a12;
   --st-chip-text: #f7f1e6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-terraformingmars .v21-setup-head { gap: 6px; }
 #setup-screen.setup-theme-terraformingmars .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
@@ -924,8 +924,8 @@
   --st-input-placeholder: #8a7b68;
   --st-chip-bg: #fffaf1;
   --st-chip-text: #1c2430;
-  --st-font-display: Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-euchre .card,
 #setup-screen.setup-theme-euchre .v23-setup-card {
@@ -944,7 +944,7 @@
 #setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
 #setup-screen.setup-theme-euchre .eu-setup-pairs {
   margin: 0 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
   color: #1a2744;
@@ -1012,7 +1012,7 @@
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1E3338;
   --st-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-wingspan #ws-setup { margin: 12px 0 4px; }
 #setup-screen.setup-theme-wingspan #ws-setup[hidden] { display: none; }
@@ -1060,8 +1060,8 @@
   --st-input-placeholder: #6A7E84;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1A3340;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #hm-setup { display: none; }
 #setup-screen.setup-theme-harmonies #hm-setup { display: block; margin: 14px 0 2px; }
@@ -1128,8 +1128,8 @@
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fff8ea;
   --st-chip-text: #4a2312;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-liarsdice {
@@ -1156,8 +1156,8 @@
   --st-input-placeholder: #6a5844;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #172A40;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-cascadia {
@@ -1184,8 +1184,8 @@
   --st-input-placeholder: #6a7e84;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #22333b;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen[class*="setup-theme-"] .v61-game-options {
@@ -1226,8 +1226,8 @@
   --st-input-placeholder: #6A5840;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #2A2118;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 /* 20. BETWEEN TWO CASTLES — Sunlit Bavarian Alps */
@@ -1254,8 +1254,8 @@
   --st-input-placeholder: #6a5840;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-betweentwocastles,
 #setup-screen.setup-theme-betweentwocastles .card,
@@ -1341,8 +1341,8 @@
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2a1a12;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 /* 21. VITICULTURE — Sunlit Tuscan Hills & Vintage Label */
@@ -1370,8 +1370,8 @@
   --st-input-placeholder: #6a4a30;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #3a2414;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #vt-setup { display: none; }
 #setup-screen.setup-theme-viticulture #vt-setup { display: block; margin: 14px 0 2px; }
@@ -1442,8 +1442,8 @@
   --st-input-placeholder: #7a684c;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 /* 21. LIBERTALIA — Golden-Hour Ocean & Nautical Chart */
@@ -1471,6 +1471,6 @@
   --st-input-placeholder: #6b5330;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #3a2a16;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }

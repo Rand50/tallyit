@@ -29,9 +29,7 @@
     <button type="button" class="soc-state-retry" onclick="window.refreshFriendsScreen ? refreshFriendsScreen() : (window.refreshSocial && refreshSocial(true))">Retry</button>
   </div>
 
-  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status">
-    <strong>Local demo mode</strong> — friends, groups and shared history are saved on this device until the Supabase social migration is applied.
-  </div>
+  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status"></div>
 
   <!-- Your Profile + QR Actions Card -->
   <div class="card soc-profile-card">
@@ -190,7 +188,7 @@
       <span id="soc-qr-handle" class="soc-qr-handle-text">@player</span>
       <span id="soc-qr-code-text" class="soc-qr-code-sub">—</span>
     </div>
-    <p class="soc-qr-hint">Have a friend scan this with their camera or inside Score Tracker.</p>
+    <p class="soc-qr-hint">Have a friend scan this with their camera or inside TallyIt.</p>
 
     <div class="soc-qr-btn-row">
       <button type="button" id="btn-qr-copy-link" class="soc-qr-btn primary" onclick="window.copyFriendInviteLink && copyFriendInviteLink()">
