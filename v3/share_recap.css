@@ -94,3 +94,49 @@
   .v58-recap-frame { max-width: 100%; }
   .v58-recap-actions { margin-top: 22px; }
 }
+
+/* Nertz Game logged sheet: parlor navy, gold/ivory controls. Other games stay on the shared sheet. */
+.v58-recap-sheet[data-game="nertz"],
+.v58-recap-sheet[data-game="nertz"] .v58-recap-scrim,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"],
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-scrim {
+  background-color: #071222 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 8%, rgba(30, 62, 112, 0.48), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(16, 36, 68, 0.52), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d6b365' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4C37 14 44 20 56 32 44 44 37 50 32 60 27 50 20 44 8 32 20 20 27 14 32 4z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l12 12M64 0L52 12M0 64l12-12M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E") !important;
+  color: #faf3e1;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-title,
+.v58-recap-sheet[data-game="nertz"] .v58-recap-x,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-title,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-x {
+  color: #faf3e1;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-check {
+  background: #e6c677;
+  color: #0f1b2d;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn {
+  color: #faf3e1;
+  border-color: rgba(230, 198, 119, 0.55);
+  background: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn-primary,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn-primary {
+  background: #e6c677;
+  color: #0f1b2d;
+  border-color: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn-cream,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn-cream {
+  background: #faf3e1;
+  color: #0f1b2d;
+  border-color: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn:focus-visible,
+.v58-recap-sheet[data-game="nertz"] .v58-recap-x:focus-visible {
+  outline: 2px solid #e6c677;
+  outline-offset: 2px;
+}

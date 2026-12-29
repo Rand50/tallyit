@@ -26574,6 +26574,52 @@ html.tt-gt-on #view-active.view.active > :is(#ws-shell, #ttr-shell, #tm-shell, #
   .v58-recap-actions { margin-top: 22px; }
 }
 
+/* Nertz Game logged sheet: parlor navy, gold/ivory controls. Other games stay on the shared sheet. */
+.v58-recap-sheet[data-game="nertz"],
+.v58-recap-sheet[data-game="nertz"] .v58-recap-scrim,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"],
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-scrim {
+  background-color: #071222 !important;
+  background-image:
+    radial-gradient(ellipse at 50% 8%, rgba(30, 62, 112, 0.48), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(16, 36, 68, 0.52), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23d6b365' stroke-opacity='0.06' stroke-width='1'%3E%3Cpath d='M32 4C37 14 44 20 56 32 44 44 37 50 32 60 27 50 20 44 8 32 20 20 27 14 32 4z'/%3E%3Ccircle cx='32' cy='32' r='6'/%3E%3Cpath d='M0 0l12 12M64 0L52 12M0 64l12-12M64 64L52 52'/%3E%3C/g%3E%3C/svg%3E") !important;
+  color: #faf3e1;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-title,
+.v58-recap-sheet[data-game="nertz"] .v58-recap-x,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-title,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-x {
+  color: #faf3e1;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-check {
+  background: #e6c677;
+  color: #0f1b2d;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn {
+  color: #faf3e1;
+  border-color: rgba(230, 198, 119, 0.55);
+  background: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn-primary,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn-primary {
+  background: #e6c677;
+  color: #0f1b2d;
+  border-color: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn-cream,
+body.v106-editorial-tab .v58-recap-sheet[data-game="nertz"] .v58-recap-btn-cream {
+  background: #faf3e1;
+  color: #0f1b2d;
+  border-color: transparent;
+}
+.v58-recap-sheet[data-game="nertz"] .v58-recap-btn:focus-visible,
+.v58-recap-sheet[data-game="nertz"] .v58-recap-x:focus-visible {
+  outline: 2px solid #e6c677;
+  outline-offset: 2px;
+}
+
 </style>
 <style id="ios-keyboard-css">
 /* Phone keyboard: take fixed bottom chrome out of the compositing
@@ -87500,31 +87546,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return w;
   }
 
+  const NZ_IVORY = '#faf3e1';
+  const NZ_GOLD = '#e6c677';
+  const NZ_MUTED = '#d8cba8';
+
   function drawNertzParlorBanner(ctx, bannerH) {
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, CARD_W, bannerH);
+    ctx.rect(0, 0, CARD_W, CARD_H);
     ctx.clip();
     ctx.fillStyle = '#071222';
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    const topGlow = ctx.createRadialGradient(CARD_W / 2, bannerH * 0.08, 20, CARD_W / 2, bannerH * 0.08, CARD_W * 0.62);
+    const topGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H * 0.08, 20, CARD_W / 2, CARD_H * 0.08, CARD_W * 0.62);
     topGlow.addColorStop(0, 'rgba(30, 62, 112, 0.48)');
     topGlow.addColorStop(1, 'rgba(30, 62, 112, 0)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    const botGlow = ctx.createRadialGradient(CARD_W / 2, bannerH, 20, CARD_W / 2, bannerH, CARD_W * 0.7);
+    const botGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H, 20, CARD_W / 2, CARD_H, CARD_W * 0.7);
     botGlow.addColorStop(0, 'rgba(16, 36, 68, 0.52)');
     botGlow.addColorStop(1, 'rgba(16, 36, 68, 0)');
     ctx.fillStyle = botGlow;
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
     // Same damask lattice as the Nertz scoring header (--nz-damask).
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.10)';
     ctx.lineWidth = 1.4;
     const step = 64;
-    for (let y = -step; y < bannerH + step; y += step) {
+    for (let y = -step; y < CARD_H + step; y += step) {
       for (let x = -step; x < CARD_W + step; x += step) {
         ctx.beginPath();
         ctx.moveTo(x + 32, y + 4);
@@ -87539,12 +87589,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     }
 
+    // nertzBodyWash: keep the parlor pattern, calm the text bands.
+    ctx.fillStyle = 'rgba(7, 18, 34, 0.62)';
+    ctx.fillRect(0, bannerH, CARD_W, CARD_H - bannerH);
+
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.62)';
     ctx.lineWidth = 3;
-    ctx.strokeRect(18, 18, CARD_W - 36, bannerH - 36);
+    ctx.strokeRect(18, 18, CARD_W - 36, CARD_H - 36);
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.28)';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(26, 26, CARD_W - 52, bannerH - 52);
+    ctx.strokeRect(26, 26, CARD_W - 52, CARD_H - 52);
 
     const fanY = Math.round(bannerH * 0.58);
     const cards = [
@@ -87591,12 +87645,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
     const CREAM = '#faf6ee';
     const NAVY_INK = '#152238';
-    const SCORE = theme.score || '#1d4ed8';
+    const nertz = r.gameKey === 'nertz';
+    const SCORE = nertz ? NZ_GOLD : (theme.score || '#1d4ed8');
+    const BODY_INK = nertz ? NZ_IVORY : NAVY_INK;
+    const BODY_MUTED = nertz ? NZ_MUTED : '#5c5346';
+    const BODY_LINE = nertz ? 'rgba(214,179,101,0.28)' : 'rgba(21,34,56,0.12)';
+    const BODY_LINE_SOFT = nertz ? 'rgba(214,179,101,0.18)' : 'rgba(21,34,56,0.10)';
     const bannerH = Math.round(CARD_H * 0.48);
     const spotH = Math.round(CARD_H * 0.28);
     const standH = CARD_H - bannerH - spotH;
 
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = nertz ? '#071222' : CREAM;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
     if (r.gameKey === 'nertz') {
@@ -87645,10 +87704,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     drawCrown(ctx, medalX - 22, medalY - 22, 44, '#b8860b');
 
     const textX = 196;
-    ctx.fillStyle = '#8a5a12';
+    ctx.fillStyle = nertz ? NZ_GOLD : '#8a5a12';
     ctx.font = '700 22px ' + FONT;
     ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
-    ctx.fillStyle = NAVY_INK;
+    ctx.fillStyle = BODY_INK;
     const nameMax = 480;
     ctx.font = '800 70px ' + FONT;
     const nameFits = measureCondensed(ctx, spot.name) <= nameMax;
@@ -87661,7 +87720,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       nameLines.forEach((line, i) => ctx.fillText(fitText(ctx, line, nameMax), textX, medalY - 16 + i * 32));
       nameBottom = medalY - 16 + (nameLines.length - 1) * 32;
     }
-    ctx.fillStyle = '#5c5346';
+    ctx.fillStyle = BODY_MUTED;
     const rosterSpot = rosterText(spot.roster);
     let spotLineY = nameBottom + 36;
     if (rosterSpot) {
@@ -87681,14 +87740,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       ctx.font = '800 108px ' + FONT;
       const sc = String(spot.score);
       fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
-      ctx.fillStyle = '#5c5346';
+      ctx.fillStyle = BODY_MUTED;
       ctx.font = '700 22px ' + FONT;
       const unit = spot.unit || 'POINTS';
       ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
     }
 
     const standTop = bannerH + spotH;
-    ctx.strokeStyle = 'rgba(21,34,56,0.12)';
+    ctx.strokeStyle = BODY_LINE;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(48, standTop);
@@ -87708,7 +87767,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       rows.forEach((row, i) => {
         const x = padX + i * colW;
         if (i > 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, bodyTop + 8);
@@ -87733,12 +87792,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         const stackH = rankH + 10 + nameH + rosterH + badgeH + scoreLead + scoreH;
         let y = bodyTop + Math.max(8, Math.round((bodyH - stackH) / 2));
         if (showBadge || rLines.length > 1) y = Math.max(bodyTop + 6, y - 8);
-        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.fillStyle = win ? SCORE : BODY_MUTED;
         ctx.font = '700 24px ' + FONT;
         const rank = row.placeLabel;
         ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, y + 20);
         y += rankH + 10;
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.fillStyle = win ? SCORE : BODY_INK;
         ctx.font = '700 30px ' + FONT;
         nameLines.forEach((line) => {
           const nm = fitText(ctx, line, colW - 16);
@@ -87746,7 +87805,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           y += 28;
         });
         if (rLines.length) {
-          ctx.fillStyle = '#5c5346';
+          ctx.fillStyle = BODY_MUTED;
           ctx.font = '600 20px ' + FONT;
           y += 8;
           rLines.forEach((line) => {
@@ -87762,7 +87821,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         }
         if (hasScore) {
           y += scoreLead;
-          ctx.fillStyle = win ? SCORE : NAVY_INK;
+          ctx.fillStyle = win ? SCORE : BODY_INK;
           ctx.font = '800 46px ' + FONT;
           const sc = String(row.score);
           ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, y + 38);
@@ -87777,7 +87836,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         const x = padX + col * colW;
         const ry = bodyTop + line * rowH;
         if (col === 1) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, ry + 6);
@@ -87785,17 +87844,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           ctx.stroke();
         }
         if (line > 0 && col === 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.beginPath();
           ctx.moveTo(padX, ry);
           ctx.lineTo(CARD_W - padX, ry);
           ctx.stroke();
         }
         const win = !!row.isWinner;
-        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.fillStyle = win ? SCORE : BODY_MUTED;
         ctx.font = '700 22px ' + FONT;
         ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.fillStyle = win ? SCORE : BODY_INK;
         ctx.font = '700 24px ' + FONT;
         const scoreReserve = 78;
         const badgeReserve = (r.gameKey === 'nertz' && row.nertzCalls) ? 62 : 0;
@@ -87809,7 +87868,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           ty += 22;
         });
         if (roster) {
-          ctx.fillStyle = '#5c5346';
+          ctx.fillStyle = BODY_MUTED;
           ctx.font = '600 16px ' + FONT;
           ctx.fillText(fitText(ctx, roster, nameMax), x + 72, ty);
         }
@@ -87817,7 +87876,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           drawNertzCountBadge(ctx, x + colW - scoreReserve - 8, ry + rowH / 2 - 14, row.nertzCalls, 'right');
         }
         if (row.score !== '' && row.score != null) {
-          ctx.fillStyle = win ? SCORE : NAVY_INK;
+          ctx.fillStyle = win ? SCORE : BODY_INK;
           ctx.font = '800 32px ' + FONT;
           const sc = String(row.score);
           ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
@@ -88002,6 +88061,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (title) title.textContent = titleText || 'Share Recap';
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
+    root.setAttribute('data-game', recap.gameKey || 'other');
     root.classList.toggle('is-logged', titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }

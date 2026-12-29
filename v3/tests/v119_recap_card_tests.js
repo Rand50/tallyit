@@ -66,10 +66,35 @@ t('Nertz recap banner uses the scoring-header parlor artwork, not box art', () =
   assert.ok(R.contrastRatio('#faf6ee', '#071222') >= 4.5);
 });
 
-t('Nertz parlor banner clips the damask pattern to the banner rectangle', () => {
+t('Nertz parlor background covers the whole card and clips to the card bounds', () => {
   const js = read('v3/share_recap.js');
   const fn = js.slice(js.indexOf('function drawNertzParlorBanner'), js.indexOf('function rosterText'));
-  assert.match(fn, /ctx\.save\(\);\s*ctx\.beginPath\(\);\s*ctx\.rect\(0,\s*0,\s*CARD_W,\s*bannerH\);\s*ctx\.clip\(\);/);
+  assert.match(fn, /ctx\.save\(\);\s*ctx\.beginPath\(\);\s*ctx\.rect\(0,\s*0,\s*CARD_W,\s*CARD_H\);\s*ctx\.clip\(\);/);
+  assert.match(fn, /fillRect\(0,\s*0,\s*CARD_W,\s*CARD_H\)/);
+  assert.match(js, /nertzBodyWash|rgba\(7,\s*18,\s*34/);
+});
+
+t('Nertz recap body uses ivory and gold on navy, and gold scores pass AA', () => {
+  const js = read('v3/share_recap.js');
+  assert.match(js, /NZ_IVORY\s*=\s*'#faf3e1'/);
+  assert.match(js, /NZ_GOLD\s*=\s*'#e6c677'/);
+  assert.ok(R.contrastRatio('#e6c677', '#071222') >= 4.5);
+  assert.ok(R.contrastRatio('#faf3e1', '#071222') >= 4.5);
+  assert.ok(R.contrastRatio('#d8cba8', '#071222') >= 4.5);
+  assert.strictEqual(R.themeOf('flip7').score, '#1d4ed8');
+  assert.strictEqual(R.themeOf('euchre').score, '#f5b800');
+});
+
+t('Nertz Game logged sheet uses the parlor backdrop and gold/ivory controls', () => {
+  const css = read('v3/share_recap.css');
+  const js = read('v3/share_recap.js');
+  assert.match(js, /data-game/);
+  assert.match(css, /\.v58-recap-sheet\[data-game="nertz"\]/);
+  assert.match(css, /#071222/);
+  assert.match(css, /#e6c677/);
+  assert.match(css, /#faf3e1/);
+  assert.ok(R.contrastRatio('#faf3e1', '#071222') >= 4.5);
+  assert.ok(R.contrastRatio('#0f1b2d', '#e6c677') >= 4.5);
 });
 
 t('Nertz Teams column stack keeps at least 14px between the call badge and the score', () => {

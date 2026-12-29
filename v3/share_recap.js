@@ -979,31 +979,35 @@
     return w;
   }
 
+  const NZ_IVORY = '#faf3e1';
+  const NZ_GOLD = '#e6c677';
+  const NZ_MUTED = '#d8cba8';
+
   function drawNertzParlorBanner(ctx, bannerH) {
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, CARD_W, bannerH);
+    ctx.rect(0, 0, CARD_W, CARD_H);
     ctx.clip();
     ctx.fillStyle = '#071222';
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    const topGlow = ctx.createRadialGradient(CARD_W / 2, bannerH * 0.08, 20, CARD_W / 2, bannerH * 0.08, CARD_W * 0.62);
+    const topGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H * 0.08, 20, CARD_W / 2, CARD_H * 0.08, CARD_W * 0.62);
     topGlow.addColorStop(0, 'rgba(30, 62, 112, 0.48)');
     topGlow.addColorStop(1, 'rgba(30, 62, 112, 0)');
     ctx.fillStyle = topGlow;
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    const botGlow = ctx.createRadialGradient(CARD_W / 2, bannerH, 20, CARD_W / 2, bannerH, CARD_W * 0.7);
+    const botGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H, 20, CARD_W / 2, CARD_H, CARD_W * 0.7);
     botGlow.addColorStop(0, 'rgba(16, 36, 68, 0.52)');
     botGlow.addColorStop(1, 'rgba(16, 36, 68, 0)');
     ctx.fillStyle = botGlow;
-    ctx.fillRect(0, 0, CARD_W, bannerH);
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
 
     // Same damask lattice as the Nertz scoring header (--nz-damask).
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.10)';
     ctx.lineWidth = 1.4;
     const step = 64;
-    for (let y = -step; y < bannerH + step; y += step) {
+    for (let y = -step; y < CARD_H + step; y += step) {
       for (let x = -step; x < CARD_W + step; x += step) {
         ctx.beginPath();
         ctx.moveTo(x + 32, y + 4);
@@ -1018,12 +1022,16 @@
       }
     }
 
+    // nertzBodyWash: keep the parlor pattern, calm the text bands.
+    ctx.fillStyle = 'rgba(7, 18, 34, 0.62)';
+    ctx.fillRect(0, bannerH, CARD_W, CARD_H - bannerH);
+
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.62)';
     ctx.lineWidth = 3;
-    ctx.strokeRect(18, 18, CARD_W - 36, bannerH - 36);
+    ctx.strokeRect(18, 18, CARD_W - 36, CARD_H - 36);
     ctx.strokeStyle = 'rgba(214, 179, 101, 0.28)';
     ctx.lineWidth = 1.5;
-    ctx.strokeRect(26, 26, CARD_W - 52, bannerH - 52);
+    ctx.strokeRect(26, 26, CARD_W - 52, CARD_H - 52);
 
     const fanY = Math.round(bannerH * 0.58);
     const cards = [
@@ -1070,12 +1078,17 @@
 
     const CREAM = '#faf6ee';
     const NAVY_INK = '#152238';
-    const SCORE = theme.score || '#1d4ed8';
+    const nertz = r.gameKey === 'nertz';
+    const SCORE = nertz ? NZ_GOLD : (theme.score || '#1d4ed8');
+    const BODY_INK = nertz ? NZ_IVORY : NAVY_INK;
+    const BODY_MUTED = nertz ? NZ_MUTED : '#5c5346';
+    const BODY_LINE = nertz ? 'rgba(214,179,101,0.28)' : 'rgba(21,34,56,0.12)';
+    const BODY_LINE_SOFT = nertz ? 'rgba(214,179,101,0.18)' : 'rgba(21,34,56,0.10)';
     const bannerH = Math.round(CARD_H * 0.48);
     const spotH = Math.round(CARD_H * 0.28);
     const standH = CARD_H - bannerH - spotH;
 
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = nertz ? '#071222' : CREAM;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
     if (r.gameKey === 'nertz') {
@@ -1124,10 +1137,10 @@
     drawCrown(ctx, medalX - 22, medalY - 22, 44, '#b8860b');
 
     const textX = 196;
-    ctx.fillStyle = '#8a5a12';
+    ctx.fillStyle = nertz ? NZ_GOLD : '#8a5a12';
     ctx.font = '700 22px ' + FONT;
     ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
-    ctx.fillStyle = NAVY_INK;
+    ctx.fillStyle = BODY_INK;
     const nameMax = 480;
     ctx.font = '800 70px ' + FONT;
     const nameFits = measureCondensed(ctx, spot.name) <= nameMax;
@@ -1140,7 +1153,7 @@
       nameLines.forEach((line, i) => ctx.fillText(fitText(ctx, line, nameMax), textX, medalY - 16 + i * 32));
       nameBottom = medalY - 16 + (nameLines.length - 1) * 32;
     }
-    ctx.fillStyle = '#5c5346';
+    ctx.fillStyle = BODY_MUTED;
     const rosterSpot = rosterText(spot.roster);
     let spotLineY = nameBottom + 36;
     if (rosterSpot) {
@@ -1160,14 +1173,14 @@
       ctx.font = '800 108px ' + FONT;
       const sc = String(spot.score);
       fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
-      ctx.fillStyle = '#5c5346';
+      ctx.fillStyle = BODY_MUTED;
       ctx.font = '700 22px ' + FONT;
       const unit = spot.unit || 'POINTS';
       ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
     }
 
     const standTop = bannerH + spotH;
-    ctx.strokeStyle = 'rgba(21,34,56,0.12)';
+    ctx.strokeStyle = BODY_LINE;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(48, standTop);
@@ -1187,7 +1200,7 @@
       rows.forEach((row, i) => {
         const x = padX + i * colW;
         if (i > 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, bodyTop + 8);
@@ -1212,12 +1225,12 @@
         const stackH = rankH + 10 + nameH + rosterH + badgeH + scoreLead + scoreH;
         let y = bodyTop + Math.max(8, Math.round((bodyH - stackH) / 2));
         if (showBadge || rLines.length > 1) y = Math.max(bodyTop + 6, y - 8);
-        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.fillStyle = win ? SCORE : BODY_MUTED;
         ctx.font = '700 24px ' + FONT;
         const rank = row.placeLabel;
         ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, y + 20);
         y += rankH + 10;
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.fillStyle = win ? SCORE : BODY_INK;
         ctx.font = '700 30px ' + FONT;
         nameLines.forEach((line) => {
           const nm = fitText(ctx, line, colW - 16);
@@ -1225,7 +1238,7 @@
           y += 28;
         });
         if (rLines.length) {
-          ctx.fillStyle = '#5c5346';
+          ctx.fillStyle = BODY_MUTED;
           ctx.font = '600 20px ' + FONT;
           y += 8;
           rLines.forEach((line) => {
@@ -1241,7 +1254,7 @@
         }
         if (hasScore) {
           y += scoreLead;
-          ctx.fillStyle = win ? SCORE : NAVY_INK;
+          ctx.fillStyle = win ? SCORE : BODY_INK;
           ctx.font = '800 46px ' + FONT;
           const sc = String(row.score);
           ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, y + 38);
@@ -1256,7 +1269,7 @@
         const x = padX + col * colW;
         const ry = bodyTop + line * rowH;
         if (col === 1) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, ry + 6);
@@ -1264,17 +1277,17 @@
           ctx.stroke();
         }
         if (line > 0 && col === 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.beginPath();
           ctx.moveTo(padX, ry);
           ctx.lineTo(CARD_W - padX, ry);
           ctx.stroke();
         }
         const win = !!row.isWinner;
-        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.fillStyle = win ? SCORE : BODY_MUTED;
         ctx.font = '700 22px ' + FONT;
         ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
+        ctx.fillStyle = win ? SCORE : BODY_INK;
         ctx.font = '700 24px ' + FONT;
         const scoreReserve = 78;
         const badgeReserve = (r.gameKey === 'nertz' && row.nertzCalls) ? 62 : 0;
@@ -1288,7 +1301,7 @@
           ty += 22;
         });
         if (roster) {
-          ctx.fillStyle = '#5c5346';
+          ctx.fillStyle = BODY_MUTED;
           ctx.font = '600 16px ' + FONT;
           ctx.fillText(fitText(ctx, roster, nameMax), x + 72, ty);
         }
@@ -1296,7 +1309,7 @@
           drawNertzCountBadge(ctx, x + colW - scoreReserve - 8, ry + rowH / 2 - 14, row.nertzCalls, 'right');
         }
         if (row.score !== '' && row.score != null) {
-          ctx.fillStyle = win ? SCORE : NAVY_INK;
+          ctx.fillStyle = win ? SCORE : BODY_INK;
           ctx.font = '800 32px ' + FONT;
           const sc = String(row.score);
           ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
@@ -1481,6 +1494,7 @@
     if (title) title.textContent = titleText || 'Share Recap';
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
+    root.setAttribute('data-game', recap.gameKey || 'other');
     root.classList.toggle('is-logged', titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
