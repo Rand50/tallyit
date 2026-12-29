@@ -75,22 +75,14 @@ t('#27 Flip 7 warn uses darker ink; score colors stay the main Flip 7 blue and b
   assert.match(css, /\.bg-over[\s\S]*color:\s*#f6ead4/);
 });
 
-t('#28 scrolled header backing is a button-group chip on Nertz, Backgammon, Spoons, and Cascadia only', () => {
+t('#28 top buttons get no scrolled backing; Cascadia content still starts below the buttons', () => {
   const css = read('v3/v118_look_a11y.css');
   const js = read('v3/v118_look_a11y.js');
-  assert.match(css, /body\.tt-hdr-scrolled\.theme-nertz \.app-header \.app-header-actions/);
-  assert.match(css, /body\.tt-hdr-scrolled\.theme-backgammon \.app-header \.app-header-actions/);
-  assert.match(css, /body\.tt-hdr-scrolled\.theme-spoons \.app-header \.app-header-actions/);
-  assert.match(css, /body\.tt-hdr-scrolled\.theme-cascadia \.app-header \.app-header-actions/);
-  assert.doesNotMatch(css, /body\.tt-hdr-scrolled \.app-header \.app-header-actions/);
-  assert.doesNotMatch(css, /body\.tt-hdr-scrolled \.app-header \{[^}]*width:\s*100%/);
+  assert.doesNotMatch(css, /tt-hdr-scrolled/);
+  assert.doesNotMatch(js, /tt-hdr-scrolled/);
+  assert.doesNotMatch(css, /app-header-actions/);
   assert.match(css, /theme-cascadia \.ca-hero[\s\S]*--tt-sat-c/);
-  assert.match(js, /theme-nertz/);
-  assert.match(js, /theme-backgammon/);
-  assert.match(js, /theme-spoons/);
-  assert.match(js, /theme-cascadia/);
-  assert.doesNotMatch(js, /theme-flip7|theme-catan|theme-hearts|theme-carcassonne/);
-  assert.doesNotMatch(js, /tt-extras-header-overlay/);
+  assert.match(read('v3/cascadia.css'), /\.ca-panorama \{[\s\S]*?top:\s*0;/);
 });
 
 t('#29 Yahtzee sheet helper closes on Escape and traps Tab', () => {

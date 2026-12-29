@@ -161,6 +161,33 @@ t('host sheet source wraps live controls and exposes a retry error state', () =>
   assert.match(css, /\.lt-host-error\[hidden\]/);
 });
 
+t('themeKey maps known games and falls back to Warm Editorial other', () => {
+  assert.strictEqual(LT.themeKey('catan'), 'catan');
+  assert.strictEqual(LT.themeKey('Nertz'), 'nertz');
+  assert.strictEqual(LT.themeKey('liars-dice'), 'liarsdice');
+  assert.strictEqual(LT.themeKey('custom'), 'other');
+  assert.strictEqual(LT.themeKey(''), 'other');
+  assert.strictEqual(LT.themeKey('not-a-game'), 'other');
+  const src = fs.readFileSync(path.join(__dirname, '..', 'live_table.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'live_table.css'), 'utf8');
+  assert.match(src, /applyLiveTheme/);
+  assert.match(src, /payload\.game_type/);
+  assert.match(css, /data-game="catan"/);
+  assert.match(css, /data-game="nertz"/);
+  assert.match(css, /data-game="flip7"/);
+  assert.match(css, /data-game="azul"/);
+  assert.match(css, /data-game="euchre"/);
+  assert.match(css, /data-game="other"/);
+  assert.match(css, /--lt-page:\s*#F6F2EA/);
+  assert.match(css, /Fraunces/);
+  assert.match(css, /--lt-qr:\s*#0f1b2d/);
+  assert.match(css, /\.lt-sheet\.lt-has-art \.lt-sheet-card/);
+  assert.match(css, /\.lt-sheet\.lt-has-art \.lt-sheet-card::before/);
+  assert.match(src, /--lt-qr/);
+  assert.match(src, /lt-has-art/);
+  assert.doesNotMatch(css, /box-art|box_art|_tile\.webp/);
+});
+
 t('historyRecordFromSnapshot writes a local History row without PII', () => {
   const snap = LT.buildSnapshot(rec('catan'), RT.describeRecord);
   const row = LT.historyRecordFromSnapshot(snap, 'K7MP2Q');

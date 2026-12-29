@@ -1,6 +1,6 @@
 /* TallyIt v118 — Look, Accessibility & Checks.
-   Shared helpers: delete-account visibility, Yahtzee sheet Escape/focus trap,
-   header-button backing after scroll. No emoji, no blur. */
+   Shared helpers: delete-account visibility, Yahtzee sheet Escape/focus trap.
+   No emoji, no blur. */
 (function (global) {
   'use strict';
 
@@ -49,45 +49,4 @@
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.TallyItV118 = api;
-
-  var doc = global.document;
-  if (!doc || !doc.addEventListener) return;
-
-  var SCROLL_GAMES = {
-    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1
-  };
-
-  function gameNeedsScrollBacking() {
-    var body = doc.body; if (!body) return false;
-    var list = body.classList;
-    for (var i = 0; i < list.length; i++) if (SCROLL_GAMES[list[i]]) return true;
-    return false;
-  }
-
-  function scrolledY() {
-    var y = global.scrollY || doc.documentElement.scrollTop || 0;
-    var view = doc.getElementById('view-active');
-    if (view && view.scrollTop > y) y = view.scrollTop;
-    var shells = doc.querySelectorAll('#ca-shell, #bg-shell, #sp-shell, #nz-shell, .ca-body, .bg-board');
-    for (var i = 0; i < shells.length; i++) if (shells[i].scrollTop > y) y = shells[i].scrollTop;
-    return y;
-  }
-
-  function syncScrollClass() {
-    var body = doc.body; if (!body) return;
-    var on = gameNeedsScrollBacking() && scrolledY() > 2;
-    body.classList.toggle('tt-hdr-scrolled', on);
-  }
-
-  function bindScroll() {
-    syncScrollClass();
-    global.addEventListener('scroll', syncScrollClass, { passive: true, capture: true });
-    doc.addEventListener('scroll', syncScrollClass, { passive: true, capture: true });
-    if (global.MutationObserver) {
-      new MutationObserver(syncScrollClass).observe(doc.body, { attributes: true, attributeFilter: ['class'] });
-    }
-  }
-
-  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bindScroll, { once: true });
-  else bindScroll();
 })(typeof window !== 'undefined' ? window : globalThis);

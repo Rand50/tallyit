@@ -60,6 +60,31 @@
     return 'live-table-' + String(roomId || '');
   }
 
+  const THEME_KEYS = {
+    flip7: 1, '7wonders': 1, carcassonne: 1, catan: 1, ohhell: 1, hearts: 1, nertz: 1, rummikub: 1,
+    qwirkle: 1, spoons: 1, aeonsend: 1, backgammon: 1, tickettoride: 1, terraformingmars: 1, euchre: 1,
+    wingspan: 1, harmonies: 1, cascadia: 1, azul: 1, yahtzee: 1, liarsdice: 1, betweentwocities: 1,
+    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, other: 1
+  };
+
+  function themeKey(raw) {
+    let k = String(raw || '').trim().toLowerCase();
+    if (k === 'liars-dice' || k === 'liar\'sdice') k = 'liarsdice';
+    if (k === 'custom' || k === 'custom game') k = 'other';
+    return THEME_KEYS[k] ? k : 'other';
+  }
+
+  function applyLiveTheme(el, raw) {
+    if (!el) return 'other';
+    const key = themeKey(raw);
+    el.setAttribute('data-game', key);
+    try {
+      const art = (global.getComputedStyle(el).getPropertyValue('--lt-art') || '').trim();
+      el.classList.toggle('lt-has-art', !!(art && art !== 'none'));
+    } catch (_) {}
+    return key;
+  }
+
   function stripPii(value) {
     if (Array.isArray(value)) return value.map(stripPii);
     if (!value || typeof value !== 'object') return value;
@@ -198,7 +223,8 @@
   const PURE = {
     ALPHABET, CODE_RE, STORE_KEY, PENDING_SAVE_KEY, JOIN_ORIGIN, DEBOUNCE_MS, POLL_MS, PII_KEYS,
     normalizeCode, isValidCode, joinCodeFromUrl, hasJoinParam, joinUrl, displayCode, displayLink, channelName,
-    stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers
+    stripPii, buildSnapshot, sanitizeSnapshot, snapshotHasPii, historyRecordFromSnapshot, rankedPlayers,
+    themeKey, applyLiveTheme
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
@@ -260,6 +286,7 @@
     el.id = 'lt-host-sheet';
     el.className = 'lt-sheet';
     el.hidden = true;
+    el.setAttribute('data-game', 'other');
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-modal', 'true');
     el.setAttribute('aria-labelledby', 'lt-host-title');
@@ -314,6 +341,8 @@
 
   function showHostSheet() {
     const sheet = ensureHostSheet();
+    const g = currentGame();
+    applyLiveTheme(sheet, g && g.type);
     sheet.hidden = false;
     doc.documentElement.classList.add('tt-sheet-open');
     return sheet;
@@ -334,7 +363,10 @@
     if (codeEl) codeEl.textContent = displayCode(host.code);
     if (linkEl) linkEl.textContent = displayLink(host.code);
     if (qr) {
-      try { qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url, { fg: '#12233d', bg: '#ffffff', ariaLabel: 'Live table QR code' }) : ''; }
+      try {
+        const qrInk = (sheet && (getComputedStyle(sheet).getPropertyValue('--lt-qr').trim() || getComputedStyle(sheet).getPropertyValue('--lt-ink').trim())) || '#1A1816';
+        qr.innerHTML = global.ScoreQR ? ScoreQR.renderSvg(url, { fg: qrInk, bg: '#ffffff', ariaLabel: 'Live table QR code' }) : '';
+      }
       catch (_) { qr.innerHTML = ''; }
     }
     if (status) {
@@ -556,7 +588,9 @@
     el.id = 'lt-guest';
     el.className = 'lt-guest';
     el.hidden = true;
+    el.setAttribute('data-game', 'other');
     el.innerHTML =
+      '<div class="lt-guest-art" aria-hidden="true"></div>' +
       '<div class="lt-guest-wrap">' +
         '<header class="lt-guest-head">' +
           '<div class="lt-brand-row">' +
@@ -608,6 +642,8 @@
     const g = ensureGuest();
     g.hidden = false;
     doc.body.classList.add('lt-guest-on');
+    applyLiveTheme(g, g.getAttribute('data-game') || 'other');
+    applyLiveTheme(doc.body, g.getAttribute('data-game') || 'other');
   }
 
   function paintGuest(payload) {
@@ -630,6 +666,9 @@
     const pillOn = byId('lt-guest-pill');
     if (pillOn) pillOn.hidden = false;
     const snap = sanitizeSnapshot(payload.snapshot || payload);
+    const gameId = snap.gameType || payload.game_type || payload.gameType || '';
+    applyLiveTheme(byId('lt-guest'), gameId);
+    applyLiveTheme(doc.body, gameId);
     const ended = (payload.status || snap.status) === 'ended';
     const kicker = byId('lt-guest-kicker');
     const hero = byId('lt-guest-hero');
@@ -807,6 +846,7 @@
         login.style.display = 'flex';
       }
       doc.body.classList.remove('lt-guest-on');
+      doc.body.removeAttribute('data-game');
       return;
     }
     saveHistoryLocal(rec);
