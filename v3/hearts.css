@@ -382,6 +382,7 @@ body.theme-hearts .ht-row-pick .ht-row-head {
 body.theme-hearts .ht-row-pick .ht-row-right {
   grid-column: 2;
   grid-row: 1 / -1;
+  align-self: center;
 }
 
 body.theme-hearts .ht-row.is-selected {

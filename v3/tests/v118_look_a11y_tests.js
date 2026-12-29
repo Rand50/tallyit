@@ -40,7 +40,7 @@ t('#25 Catan name column is flexible and Libertalia name is not capped at 26%', 
   assert.match(lb, /table-layout:\s*fixed/);
   assert.match(lb, /\.lb-name \{[\s\S]*min-width:\s*0/);
   assert.match(lb, /text-overflow:\s*ellipsis/);
-  assert.match(lb, /width:\s*4\.15rem/);
+  assert.match(lb, /width:\s*3\.7rem/);
   assert.match(lb, /\.lb-total-cell \{ width:\s*3\.25rem/);
   assert.doesNotMatch(lb, /nth-child\(n\+2\)[^{]*\{[^}]*width:\s*1%/);
 });
@@ -128,6 +128,7 @@ t('#29 Hearts rows and Feed cards have no nested interactive parents', () => {
   const hearts = read('v3/hearts.css') + read('v3/v118_look_a11y.css');
   assert.match(hearts, /\.ht-row \{[\s\S]*grid-template-columns:\s*1fr auto/);
   assert.match(hearts, /grid-template-columns:\s*subgrid/);
+  assert.match(hearts, /\.ht-row-pick \.ht-row-right \{[\s\S]*align-self:\s*center/);
   assert.match(hearts, /\.ht-controls \{[\s\S]*grid-column:\s*1/);
   const feed = read('v3/v30_feed.js');
   assert.match(feed, /v30-fd-open/);
