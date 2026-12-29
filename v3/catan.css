@@ -111,6 +111,7 @@ body.theme-catan #catan-board .cg-act-chev { display: flex; align-items: center;
 body.theme-catan #catan-board .cg-act-chev svg { width: 12px; height: 18px; }
 body.theme-catan #catan-board .cg-act-count { font: 600 .72rem var(--cg-body); color: #6a4d2a; margin-left: 6px; }
 body.theme-catan #catan-board .cg-act.held { background-image: linear-gradient(90deg, rgba(222,170,80,.25), transparent), var(--cg-parch-bg); }
+body.theme-catan #catan-board .cg-act-upgrade:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---- footer ---- */
 body.theme-catan #catan-board .cg-footer { padding: 5px; }

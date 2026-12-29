@@ -525,8 +525,27 @@
     const team = p.members && p.members.length;
     return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${p.members.map((m) => `<span class="v26-hist-member">${esc(m.name)}${linkBadge(m.name, m.userId)}</span>`).join('')}</span>` : ''}`;
   }
+  function teamStandingsRows(model) {
+    const players = (model && model.players) || [];
+    if (players.some((p) => p.members && p.members.length)) return players;
+    if (model.gameKey !== 'euchre' && !players.some((p) => p.team === 0 || p.team === 1)) return players;
+    const groups = [[], []];
+    players.forEach((p, i) => {
+      const team = p.team === 0 || p.team === 1 ? p.team : (i < 2 ? 0 : 1);
+      groups[team].push(p);
+    });
+    return groups.filter((g) => g.length).map((members, i) => ({
+      index: i,
+      name: 'Team ' + (i + 1),
+      members: members.map((m) => ({ name: m.name, userId: m.userId })),
+      score: members[0].score,
+      place: members[0].place,
+      isWinner: members[0].isWinner,
+      team: i
+    }));
+  }
   function standings(model) {
-    const rows = model.players.slice().sort((a, b) => a.place - b.place || a.index - b.index);
+    const rows = teamStandingsRows(model).slice().sort((a, b) => a.place - b.place || a.index - b.index);
     const tied = {};
     rows.forEach((r) => {
       const key = r.place;

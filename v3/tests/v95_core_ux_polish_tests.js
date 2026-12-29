@@ -16,10 +16,10 @@ function t(name, fn) { pending.push([name, fn]); }
 const UX = require('../core_ux.js');
 const AU = require('../auto_update.js');
 
-t('BUILD, CACHE_NAME, and the built page stamp are v119-recap-card-2026-12-29', () => {
-  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
-  assert.match(read('game_tracker.html'), /content="v119-recap-card-2026-12-29"/);
+t('BUILD, CACHE_NAME, and the built page stamp are v120-optional-fixes-2026-12-29', () => {
+  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
+  assert.match(read('game_tracker.html'), /content="v120-optional-fixes-2026-12-29"/);
 });
 
 t('× removes a guest from this setup only and keeps the saved recent name', () => {
@@ -45,7 +45,7 @@ t('engine × on a setup chip no longer splices the saved players list', () => {
   assert.ok(/function forgetSavedPlayer/.test(eng), 'saved names can still be forgotten separately');
 });
 
-t("Last night's crew is the most recent logged game's players in order", () => {
+t("Last crew is the most recent logged game's players in order", () => {
   const history = [
     { type: 'flip7', endTime: '2026-12-24T22:00:00.000Z', players: [{ name: 'Rand' }, { name: 'Audrey' }, { name: 'Mom' }, { name: 'Dad' }] },
     { type: 'catan', endTime: '2026-12-20T20:00:00.000Z', players: [{ name: 'Kit' }, { name: 'Sam' }] }
@@ -53,7 +53,7 @@ t("Last night's crew is the most recent logged game's players in order", () => {
   assert.deepStrictEqual(UX.lastNightCrew(history), ['Rand', 'Audrey', 'Mom', 'Dad']);
 });
 
-t("Last night's crew flattens team seats and keeps first-seen order", () => {
+t("Last crew flattens team seats and keeps first-seen order", () => {
   const history = [{
     type: 'nertz',
     players: [
@@ -64,23 +64,23 @@ t("Last night's crew flattens team seats and keeps first-seen order", () => {
   assert.deepStrictEqual(UX.lastNightCrew(history), ['Rand', 'Audrey', 'Mom', 'Dad']);
 });
 
-t("Last night's crew chip is hidden with 0 logged games", () => {
+t("Last crew chip is hidden with 0 logged games", () => {
   const view = UX.lastNightCrewView({ history: [], currentNames: [] });
   assert.strictEqual(view.show, false);
   assert.deepStrictEqual(view.names, []);
 });
 
-t("Last night's crew chip is hidden when every crew name is already in setup", () => {
+t("Last crew chip is hidden when every crew name is already in setup", () => {
   const history = [{ players: [{ name: 'Rand' }, { name: 'Audrey' }] }];
   const view = UX.lastNightCrewView({ history: history, currentNames: ['Audrey', 'Rand'] });
   assert.strictEqual(view.show, false);
 });
 
-t("Last night's crew chip shows names and Add all fills missing seats up to max", () => {
+t("Last crew chip shows names and Add all fills missing seats up to max", () => {
   const history = [{ players: [{ name: 'Rand' }, { name: 'Audrey' }, { name: 'Mom' }, { name: 'Dad' }] }];
   const view = UX.lastNightCrewView({ history: history, currentNames: ['Rand'] });
   assert.strictEqual(view.show, true);
-  assert.strictEqual(view.label, "LAST NIGHT'S CREW · 1 TAP");
+  assert.strictEqual(view.label, 'LAST CREW · 1 TAP');
   assert.strictEqual(view.subtitle, 'Rand, Audrey, Mom, Dad');
   assert.strictEqual(view.action, 'Add all');
   const filled = UX.fillLastNightCrew({
@@ -211,7 +211,7 @@ t('fresh Game Setup unseats saved guests so crew and + Name pills can show', () 
 
 t('setup extras CSS uses the approved teal crew card and dashed recent pills', () => {
   const css = read('v3/core_ux.js');
-  assert.ok(/LAST NIGHT'S CREW/.test(css) || /LAST NIGHT/.test(read('v3/core_ux.js')));
+  assert.ok(/LAST CREW/.test(css) || /LAST CREW/.test(read('v3/core_ux.js')));
   assert.ok(/#e6f3f0/.test(css));
   assert.ok(/#1d6f67/.test(css));
   assert.ok(/dashed/.test(css));

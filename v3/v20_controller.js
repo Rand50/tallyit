@@ -79,7 +79,7 @@
     const bar = $('v20-variation-bar'), pill = $('var-pop-pill'), txt = $('var-pop-text');
     if (!bar) return;
     const list = merged || [];
-    show(bar, list.length > 0);
+    show(bar, list.length > 0 && setupGame !== 'carcassonne');
     if (!list.length || !txt) return;
     const top = list[0], total = list.reduce((a, v) => a + v.playCount, 0), curKey = currentVariationKey();
     const isTop = total >= POP_FLOOR && top.isMostPopular && top.key === curKey;

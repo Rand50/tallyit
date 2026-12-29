@@ -54,7 +54,9 @@ html.tt-sheet-open .bottom-nav *, html.tt-sheet-open #v262-ctl * { visibility: h
    The dock slot is the only Undo (Scoring's TallyDockUndo); the 12 old per-game Undo buttons are removed from the markup. */
 #v262-ctl .v262-ctl-in { width: min(calc(100% - 24px), 400px) !important; gap: 2px !important; }
 #v262-ctl .v262-btn { flex: 1 1 0 !important; min-width: 44px !important; padding: 0 6px !important; gap: 5px !important; }
-#v262-ctl .v262-log { flex: 1.15 1 0 !important; }
+#v262-ctl .v262-log { flex: 1.85 1 0 !important; padding: 0 4px !important; }
+#v262-ctl .v262-log .v262-ico { display: none; }
+#v262-ctl .v262-log .v262-lbl { white-space: nowrap; font-size: 15px; }
 #v262-ctl .v262-undo:disabled { opacity: .42; cursor: default; }
 #v262-ctl .v262-undo:disabled:active { opacity: .42; }
 /* Spoons: Round History takes the row the old Undo pill shared (QA-020) */

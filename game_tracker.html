@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v119-recap-card-2026-12-29">
+<meta name="score-tracker-build" content="v120-optional-fixes-2026-12-29">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -72,6 +72,7 @@ body:not(:has(#app-shell[hidden])) { padding-bottom: calc(var(--tt-nav-h, 64px) 
   background: linear-gradient(145deg, var(--accent), var(--accent-dim)); box-shadow: 0 6px 18px rgba(34,211,238,0.3); user-select: none; }
 .auth-title { margin: 0; text-align: center; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.4px; color: var(--text); }
 .auth-subtitle { margin: 0.35rem 0 1.4rem; text-align: center; font-size: 0.74rem; font-weight: 600; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+.auth-signin-need { margin: 12px 0 0; text-align: center; font-size: 14px; line-height: 1.4; color: var(--muted); }
 .auth-btn { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem 1rem; border-radius: 12px; font: 600 0.98rem var(--font); cursor: pointer; transition: transform .08s ease, filter .15s ease, opacity .15s ease; }
 .auth-btn:active:not(:disabled) { transform: translateY(1px); }
 .auth-btn:disabled { opacity: .6; cursor: not-allowed; }
@@ -2402,6 +2403,7 @@ body.theme-catan #catan-board .cg-act-chev { display: flex; align-items: center;
 body.theme-catan #catan-board .cg-act-chev svg { width: 12px; height: 18px; }
 body.theme-catan #catan-board .cg-act-count { font: 600 .72rem var(--cg-body); color: #6a4d2a; margin-left: 6px; }
 body.theme-catan #catan-board .cg-act.held { background-image: linear-gradient(90deg, rgba(222,170,80,.25), transparent), var(--cg-parch-bg); }
+body.theme-catan #catan-board .cg-act-upgrade:disabled { opacity: .45; cursor: not-allowed; }
 
 
 body.theme-catan #catan-board .cg-footer { padding: 5px; }
@@ -5328,13 +5330,21 @@ body.theme-rummikub .rk-mode-btn {
   border: none;
   background: transparent;
   color: rgba(226, 238, 255, 0.72);
-  padding: 0.3rem 0.62rem;
+  padding: 0.3rem 0.5rem;
   border-radius: 999px;
   font: 700 0.72rem var(--rk-font);
   letter-spacing: 0.01em;
   white-space: nowrap;
   transition: background .15s ease, color .15s ease, box-shadow .15s ease;
 }
+body.theme-rummikub .rk-low-note {
+  margin: 0;
+  text-align: right;
+  font: 700 0.78rem var(--rk-font);
+  letter-spacing: 0.04em;
+  color: #f4e7c3;
+}
+body.theme-rummikub #rk-shell[data-mode="classic"] .rk-low-note { display: none; }
 
 body.theme-rummikub .rk-mode-btn.active {
   background: var(--rk-ivory);
@@ -12937,7 +12947,7 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  min-height: calc(178px + var(--tt-sat-c, var(--tt-sat, 0px)));
   padding: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) 16px 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
@@ -12966,6 +12976,17 @@ body.theme-cascadia .ca-brand {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: #163844;
+}
+body.theme-cascadia .ca-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--ca-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: #163844;
 }
 
@@ -13479,6 +13500,17 @@ body.theme-azul .az-brand {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: #4a2312;
+}
+body.theme-azul .az-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 8px 16px 4px;
+  text-align: center;
+  font-family: var(--az-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: #4a2312;
 }
 
@@ -14049,7 +14081,7 @@ body.theme-yahtzee .yz-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat, 0px));
+  min-height: calc(178px + var(--tt-sat, 0px));
   padding: calc(52px + var(--tt-sat, 0px)) 16px 10px;
   overflow: hidden;
   background: #e31c23;
@@ -14083,6 +14115,18 @@ body.theme-yahtzee .yz-brand {
   -webkit-text-stroke: 1.5px #6a1014;
   paint-order: stroke fill;
   text-shadow: 0 1px 0 #4a0c10, 0 2px 0 #4a0c10, 0 3px 10px rgba(42, 8, 10, 0.72);
+}
+body.theme-yahtzee .yz-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--yz-sans);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ffffff;
+  text-shadow: 0 1px 0 #4a0c10, 0 2px 8px rgba(42, 8, 10, 0.72);
 }
 
 body.theme-yahtzee .yz-standings,
@@ -14748,7 +14792,7 @@ body.theme-liars-dice .liars-dice-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(32vw + var(--tt-sat, 0px) + 20px);
+  min-height: calc(32vw + var(--tt-sat, 0px) + 42px);
   padding: calc(4px + var(--tt-sat, 0px)) 16px 8px;
   overflow: hidden;
   background: #1a120c;
@@ -14779,6 +14823,18 @@ body.theme-liars-dice .liars-dice-brand {
   line-height: 1;
   color: #f7f1e4;
   text-shadow: 0 1px 2px rgba(12, 8, 4, 0.72), 0 8px 18px rgba(12, 8, 4, 0.38);
+}
+body.theme-liars-dice .liars-dice-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--ld-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f7f1e4;
+  text-shadow: 0 1px 2px rgba(12, 8, 4, 0.72);
 }
 
 body.theme-liars-dice .liars-dice-bar,
@@ -16006,7 +16062,7 @@ body.theme-betweentwocities .b2c-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(148px + var(--tt-sat, 0px));
+  min-height: calc(170px + var(--tt-sat, 0px));
   padding: calc(10px + var(--tt-sat, 0px)) 16px 12px;
   overflow: hidden;
   background: #7eafd4;
@@ -16038,6 +16094,18 @@ body.theme-betweentwocities .b2c-brand {
   line-height: 1;
   color: #fffaf0;
   text-shadow: 0 1px 2px rgba(28, 20, 10, 0.78), 0 6px 16px rgba(28, 20, 10, 0.42);
+}
+body.theme-betweentwocities .b2c-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: left;
+  font-family: var(--b2c-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #fffaf0;
+  text-shadow: 0 1px 2px rgba(28, 20, 10, 0.78);
 }
 
 body.theme-betweentwocities .b2c-score-strip,
@@ -20190,23 +20258,45 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   color: var(--v22-muted);
 }
 
+.v22-search-empty-acts {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+}
+.v22-search-empty-acts .v22-custom-shortcut-btn,
+.v22-search-empty-acts .v22-req-shortcut-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 8px;
+  font-size: 13px;
+}
+.v22-custom-shortcut-btn,
 .v22-req-shortcut-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 8px 15px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(180deg, var(--v22-brass-hi) 0%, var(--v22-brass) 100%);
-  color: var(--v22-bg);
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
+}
+.v22-custom-shortcut-btn {
+  border: 1px solid var(--v22-brass-border);
+  background: var(--v22-surface);
+  color: var(--v22-text);
+}
+.v22-req-shortcut-btn {
+  border: none;
+  background: linear-gradient(180deg, var(--v22-brass-hi) 0%, var(--v22-brass) 100%);
+  color: var(--v22-bg);
 }
 
 .v22-req-shortcut-btn svg {
@@ -22980,6 +23070,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 .v26-hist-st-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
 .v26-hist-pname { font-weight: 700; overflow-wrap: anywhere; }
 .v26-hist-members { color: var(--v26-muted); font-size: 0.78rem; overflow-wrap: anywhere; font-weight: 500; }
+.v26-hist-pname { overflow-wrap: anywhere; }
 .v26-hist-st-right { flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; }
 .v26-hist-score { font: 800 1.2rem/1.1 var(--v26-head-font); font-variant-numeric: tabular-nums; }
 .v26-hist-ord { color: var(--v26-muted); font-size: 0.72rem; }
@@ -23688,10 +23779,13 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-dt { flex: 0 0 auto; align-self: flex-start; margin-top: 2px; color: var(--v27-cm); font-size: 0.8rem; white-space: nowrap; }
 .v27-hl-sts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
 .v27-hl-st { display: flex; align-items: center; gap: 10px; min-height: 34px; min-width: 0; }
+.v27-hl-who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v27-hl-members { display: block; min-width: 0; color: var(--v27-cm); font-size: 12px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .v27-hl-place { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--v27-cs2); font-weight: 800; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .v27-hl-st.is-winner .v27-hl-place { background: var(--v27-cw); color: var(--v27-cwi); }
 .v27-hl-st.is-winner .v27-hl-place .v27-hl-ic { width: 15px; height: 15px; }
 .v27-hl-pname { flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 0.96rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v27-hl-who .v27-hl-pname { flex: none; }
 .v27-hl-st.is-winner .v27-hl-pname { font-weight: 800; }
 .v27-hl-score { flex: 0 0 auto; font: 800 1.08rem/1 var(--v27-ch); font-variant-numeric: tabular-nums; }
 .v27-hl-out { flex: 0 0 auto; color: var(--v27-cm); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }
@@ -23961,7 +24055,9 @@ html.tt-sheet-open .bottom-nav *, html.tt-sheet-open #v262-ctl * { visibility: h
    The dock slot is the only Undo (Scoring's TallyDockUndo); the 12 old per-game Undo buttons are removed from the markup. */
 #v262-ctl .v262-ctl-in { width: min(calc(100% - 24px), 400px) !important; gap: 2px !important; }
 #v262-ctl .v262-btn { flex: 1 1 0 !important; min-width: 44px !important; padding: 0 6px !important; gap: 5px !important; }
-#v262-ctl .v262-log { flex: 1.15 1 0 !important; }
+#v262-ctl .v262-log { flex: 1.85 1 0 !important; padding: 0 4px !important; }
+#v262-ctl .v262-log .v262-ico { display: none; }
+#v262-ctl .v262-log .v262-lbl { white-space: nowrap; font-size: 15px; }
 #v262-ctl .v262-undo:disabled { opacity: .42; cursor: default; }
 #v262-ctl .v262-undo:disabled:active { opacity: .42; }
 /* Spoons: Round History takes the row the old Undo pill shared (QA-020) */
@@ -31663,7 +31759,7 @@ body.theme-hearts .ht-controls {
 </style>
 </head>
 <body>
-<!-- Build: v119-recap-card-2026-12-29 -->
+<!-- Build: v120-optional-fixes-2026-12-29 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31682,6 +31778,7 @@ body.theme-hearts .ht-controls {
       </svg>
       <span>Continue with Google</span>
     </button>
+    <p class="auth-signin-need">Sign in to start a game and keep your scores.</p>
     <div class="auth-divider"><span>or</span></div>
     <form id="magic-link-form" novalidate>
       <label class="auth-label" for="email">Sign in by email</label>
@@ -31705,9 +31802,9 @@ body.theme-hearts .ht-controls {
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
       <span class="v262-lbl">Pause</span>
     </button>
-    <button type="button" id="v262-log" class="v262-btn v262-log" aria-label="Log game to History" onclick="window.TallyItV262 && TallyItV262.log()">
+    <button type="button" id="v262-log" class="v262-btn v262-log" aria-label="Finish and save this game to History" onclick="window.TallyItV262 && TallyItV262.log()">
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      <span class="v262-lbl">Log</span>
+      <span class="v262-lbl">Finish and save</span>
     </button>
     <button type="button" id="v262-delete" class="v262-btn v262-delete" aria-label="Delete this game without saving" onclick="window.TallyItV262 && TallyItV262.askDelete()">
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
@@ -31792,7 +31889,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v119-recap-card-2026-12-29</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v120-optional-fixes-2026-12-29</div>
         </div>
       </div>
     </div>
@@ -31895,14 +31992,19 @@ body.theme-hearts .ht-controls {
 <div id="v22-game-search-empty" class="v22-search-empty hidden" hidden role="status" aria-live="polite">
   <p class="v22-search-empty-title">No games match "<span id="v22-game-search-query"></span>"</p>
   <p class="v22-search-empty-sub">Want us to add it to TallyIt?</p>
-  <button type="button" id="btn-v22-request-from-search" class="v22-req-shortcut-btn" onclick="window.v22RequestSearchedGame && v22RequestSearchedGame()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"/>
-      <line x1="12" y1="8" x2="12" y2="16"/>
-      <line x1="8" y1="12" x2="16" y2="12"/>
-    </svg>
-    <span>Request this game</span>
-  </button>
+  <div class="v22-search-empty-acts">
+    <button type="button" id="btn-v22-custom-from-search" class="v22-custom-shortcut-btn" onclick="window.v22ScoreSearchedWithCustom && v22ScoreSearchedWithCustom()">
+      <span>Score it with Custom</span>
+    </button>
+    <button type="button" id="btn-v22-request-from-search" class="v22-req-shortcut-btn" onclick="window.v22RequestSearchedGame && v22RequestSearchedGame()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="12" y1="8" x2="12" y2="16"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      <span>Request this game</span>
+    </button>
+  </div>
 </div>
       <div class="game-grid" id="game-grid"></div>
 <div id="v20-request-game-slot" class="v20-req-slot">
@@ -32363,10 +32465,11 @@ body.theme-hearts .ht-controls {
       <div class="rk-top-bar">
         <h1 class="rk-wordmark">RUMMIKUB</h1>
         <div class="rk-mode-pill" role="tablist" aria-label="Rummikub scoring mode">
-          <button type="button" id="rk-mode-up" class="rk-mode-btn" role="tab" aria-selected="false" onclick="window.rkSetMode && rkSetMode('up')">Points Up</button>
+          <button type="button" id="rk-mode-up" class="rk-mode-btn" role="tab" aria-selected="false" aria-label="Points Up, lowest wins" onclick="window.rkSetMode && rkSetMode('up')">Points Up</button>
           <button type="button" id="rk-mode-classic" class="rk-mode-btn active" role="tab" aria-selected="true" onclick="window.rkSetMode && rkSetMode('classic')">Classic +/−</button>
         </div>
       </div>
+      <p class="rk-low-note" id="rk-low-note">Lowest wins</p>
 
       <div class="rk-header-row">
         <div class="rk-tiles-strip" aria-hidden="true">
@@ -33657,7 +33760,7 @@ body.theme-hearts .ht-controls {
   <section class="eu-win" id="eu-win" hidden>
     <p class="eu-win-text" id="eu-win-text"></p>
     <div class="eu-win-acts">
-      <button type="button" class="eu-win-btn" id="eu-btn-log">Log</button>
+      <button type="button" class="eu-win-btn" id="eu-btn-log">Finish and save</button>
       <button type="button" class="eu-win-btn eu-win-btn-ghost" id="eu-btn-new">New Game</button>
     </div>
   </section>
@@ -33738,9 +33841,9 @@ body.theme-hearts .ht-controls {
   <header class="ca-hero">
     <div class="ca-panorama" aria-hidden="true"></div>
     <h1 class="ca-brand">TallyIt</h1>
+    <p class="ca-game-name">Cascadia</p>
   </header>
   <div class="ca-standings" id="ca-standings" role="tablist" aria-label="Standings"></div>
-  <div class="ca-tabs" id="ca-tabs" role="tablist" aria-label="Players"></div>
   <div class="ca-ledger">
     <section class="ca-section" aria-labelledby="ca-wildlife-h">
       <h2 class="ca-section-h" id="ca-wildlife-h">Wildlife</h2>
@@ -33767,8 +33870,8 @@ body.theme-hearts .ht-controls {
     <h1 class="az-brand">TallyIt</h1>
   </header>
   <div class="az-body">
+  <p class="az-game-name">Azul</p>
   <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
-  <div class="az-tabs" id="az-tabs" role="tablist" aria-label="Players"></div>
   <div class="az-ledger">
     <section class="az-section az-round" aria-labelledby="az-round-h">
       <div class="az-round-bar">
@@ -33841,6 +33944,7 @@ body.theme-hearts .ht-controls {
   <header class="yz-hero">
     <div class="yz-panorama" aria-hidden="true"></div>
     <h1 class="yz-brand">TallyIt</h1>
+    <p class="yz-game-name">Yahtzee</p>
   </header>
   <div class="yz-standings" id="yz-standings" role="tablist" aria-label="Standings"></div>
   <div class="yz-switch">
@@ -33917,6 +34021,7 @@ body.theme-hearts .ht-controls {
   <header class="liars-dice-hero">
     <div class="liars-dice-panorama" aria-hidden="true"></div>
     <h1 class="liars-dice-brand">TallyIt</h1>
+    <p class="liars-dice-game-name">Liar's Dice</p>
   </header>
   <div class="liars-dice-bar" id="ld-bar">
     <span class="liars-dice-compass" aria-hidden="true">
@@ -34004,6 +34109,7 @@ body.theme-hearts .ht-controls {
   <header class="b2c-hero">
     <div class="b2c-panorama" aria-hidden="true"></div>
     <h1 class="b2c-brand">TallyIt</h1>
+    <p class="b2c-game-name">Between Two Cities</p>
   </header>
   <div class="b2c-body">
   <div class="b2c-score-strip" id="b2c-score-strip" aria-label="Lower city scores"></div>
@@ -34686,7 +34792,7 @@ body.theme-hearts .ht-controls {
             <span>Name of Game</span>
             <span class="v20-label-opt">Required</span>
           </label>
-          <input type="text" id="req-game-name" class="v20-input" placeholder="e.g. Azul, Wingspan, Splendor" maxlength="100" required autocomplete="off">
+          <input type="text" id="req-game-name" class="v20-input" placeholder="e.g. Splendor, Dominion, Codenames" maxlength="100" required autocomplete="off">
         </div>
 
         <div class="v20-field">
@@ -39229,9 +39335,9 @@ window.SocialUI = (function () {
   function castlePreviewItems(state, L) {
     if (!state) return [];
     if (state.twoPlayer) {
-      return (state.players || []).map((p) => nameOf(p) + ' · Castle A & Castle B');
+      return (state.players || []).map((p, i) => nameOf(p) + ' · Castle ' + (i * 2 + 1) + ' & Castle ' + (i * 2 + 2));
     }
-    return (state.castles || []).map((_, i) => L.castleBuilders(state, i));
+    return (state.castles || []).map((_, i) => L.castleLabel(state, i) + ' · ' + L.castleBuilders(state, i));
   }
 
   function cityPreviewItems(state) {
@@ -45571,7 +45677,7 @@ window.SocialUI = (function () {
     $('bg-prompt').hidden = !!s.over;
     var over = $('bg-over');
     over.hidden = !s.over;
-    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Log the game from the dock.';
+    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish and save the game from the dock.';
     renderHistory(s);
   }
 
@@ -47563,10 +47669,21 @@ window.SocialUI = (function () {
     return { ok: true, record: record, error: null };
   }
 
+  function newGameSameCrew(state) {
+    if (!state || !Array.isArray(state.players) || state.players.length !== 4) {
+      return { ok: false, state: state, error: 'Euchre needs the same four players.' };
+    }
+    return createGame(state.players, {
+      id: null,
+      startTime: new Date().toISOString(),
+      targetScore: state.targetScore
+    });
+  }
+
   const api = {
     GAME_KEY, TARGETS, POINTS,
     createGame, teamLabel, scoreHand,
-    canUndo, undo, finish
+    canUndo, undo, finish, newGameSameCrew
   };
   global.EuchreLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -47679,6 +47796,12 @@ window.SocialUI = (function () {
     });
     var newBtn = $('eu-btn-new');
     if (newBtn) newBtn.addEventListener('click', function () {
+      var A = api();
+      var s = state();
+      if (A && s && typeof A.newGameSameCrew === 'function') {
+        apply(A.newGameSameCrew(s));
+        return;
+      }
       if (global.showView) global.showView('new');
     });
   }
@@ -49482,21 +49605,6 @@ window.SocialUI = (function () {
     });
   }
 
-  function renderTabs(s) {
-    var box = $('ca-tabs'); if (!box) return;
-    box.textContent = '';
-    s.players.forEach(function (p, i) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ca-tab' + (selected === i ? ' is-pick' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
-      btn.textContent = p.name;
-      btn.addEventListener('click', function () { pickSeat(i); });
-      box.appendChild(btn);
-    });
-  }
-
   function iconEl(key) {
     var img = doc.createElement('img');
     img.className = 'ca-ico';
@@ -49609,7 +49717,6 @@ window.SocialUI = (function () {
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
-    renderTabs(s);
     renderLedger(s, A);
   }
 
@@ -50200,21 +50307,6 @@ window.SocialUI = (function () {
     });
   }
 
-  function renderTabs(s) {
-    var box = $('az-tabs'); if (!box) return;
-    box.textContent = '';
-    s.players.forEach(function (p, i) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'az-tab' + (selected === i ? ' is-pick' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
-      btn.textContent = p.name;
-      btn.addEventListener('click', function () { pickSeat(i); });
-      box.appendChild(btn);
-    });
-  }
-
   function signed(n) {
     if (n > 0) return '+' + n;
     return String(n);
@@ -50362,7 +50454,6 @@ window.SocialUI = (function () {
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
-    renderTabs(s);
     renderRound(s, A);
     renderBonuses(s, A);
   }
@@ -52243,10 +52334,10 @@ window.SocialUI = (function () {
   function makeCastles(players, twoPlayer) {
     if (twoPlayer) {
       return [
-        { id: 'p1a', label: players[0].name + ' Castle A', playerIndexes: [0], scores: emptyScores(), total: 0 },
-        { id: 'p1b', label: players[0].name + ' Castle B', playerIndexes: [0], scores: emptyScores(), total: 0 },
-        { id: 'p2a', label: players[1].name + ' Castle A', playerIndexes: [1], scores: emptyScores(), total: 0 },
-        { id: 'p2b', label: players[1].name + ' Castle B', playerIndexes: [1], scores: emptyScores(), total: 0 }
+        { id: 'p1a', label: players[0].name + ' Castle 1', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p1b', label: players[0].name + ' Castle 2', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p2a', label: players[1].name + ' Castle 3', playerIndexes: [1], scores: emptyScores(), total: 0 },
+        { id: 'p2b', label: players[1].name + ' Castle 4', playerIndexes: [1], scores: emptyScores(), total: 0 }
       ];
     }
     const n = players.length;
@@ -59423,7 +59514,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);
 
-/* TallyIt v95 core usage polish: last night's crew, saved recent names,
+/* TallyIt v95 core usage polish: last crew, saved recent names,
    non-destructive setup removal, and + Name pills. Pure helpers export for Node. */
 (function (global) {
   'use strict';
@@ -59487,7 +59578,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       show: show,
       names: names,
       missing: missing,
-      label: "LAST NIGHT'S CREW · 1 TAP",
+      label: 'LAST CREW · 1 TAP',
       subtitle: names.join(', '),
       action: 'Add all'
     };
@@ -59811,7 +59902,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     { id: '7wonders', name: '7 Wonders', img: 'assets/games/7wonders.svg', art: 'assets/games/7wonders.svg', icon: '7', minPlayers: 3, maxPlayers: 7, defaultPlayers: 4,
       theme: 'theme-seven-wonders', versions: ['Base Game', 'With Leaders', 'With Cities', 'With Armada'], target: () => null, detailedLabel: 'Categories' },
     { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C', minPlayers: 2,
-      versions: ['Classic (current scoring)', 'Older edition (small cities)', 'With Inns & Cathedrals', 'With other expansions'],
+      versions: ['Classic (current scoring)'],
       target: () => null, detailedLabel: 'Features' },
     { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢', minPlayers: 2,
       versions: ['Base (to 10 VP)', 'Cities & Knights (to 13 VP)', 'Seafarers (to 12 VP)', '5-6 Player (to 10 VP)'],
@@ -62112,15 +62203,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function renderCatanActions() {
     const p = scoringPlayer === null ? null : currentGame.players[scoringPlayer];
-    byId('score-form').innerHTML = CATAN_CATS.map((c) => {
+    const locked = scoringLockedByTarget();
+    const rows = CATAN_CATS.map((c) => {
       const have = p && p.breakdown ? (p.breakdown[c.key] || 0) : 0;
       const held = UNIQUE_CATS.includes(c.key) && have > 0;
-      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${scoringLockedByTarget() ? ' disabled' : ''}>
+      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${locked ? ' disabled' : ''}>
           <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS[c.key]}" alt="" width="70" height="46" draggable="false">
           <span class="cg-act-txt"><span class="cg-act-title">${c.label}</span><span class="cg-act-vp">+${c.vp} VP${have ? `<span class="cg-act-count">${held ? '· held' : '· ×' + have}</span>` : ''}</span></span>
           <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>`;
-    }).join('');
+    });
+    const settlements = p && p.breakdown ? (p.breakdown.settlements || 0) : 0;
+    const cities = p && p.breakdown ? (p.breakdown.cities || 0) : 0;
+    const canUpgrade = !locked && settlements > 0 && cities < 4;
+    rows.push(`<button type="button" class="cg-act cg-act-upgrade" data-cat="upgrade" onclick="catanUpgradeCity()" aria-label="Upgrade to city: swap a settlement for a city and add 1 VP"${canUpgrade ? '' : ' disabled'}>
+          <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS.cities}" alt="" width="70" height="46" draggable="false">
+          <span class="cg-act-txt"><span class="cg-act-title">Upgrade to city</span><span class="cg-act-vp">+1 VP · settlement to city</span></span>
+          <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>`);
+    byId('score-form').innerHTML = rows.join('');
   }
   function selectCatanPlayer(idx) {
     if (!isCatan() || !currentGame.players[idx]) return;
@@ -62175,6 +62276,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!ok) return;
     cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', `.cg-act[data-cat="${key}"]`].concat(from !== null ? [`.cg-vp[data-vp="${from}"]`] : []));
     cgToast(`+${c.vp} VP ${me.name} · ${c.label}${from !== null ? ` (from ${currentGame.players[from].name})` : ''}`);
+  }
+  function catanUpgradeCity() {
+    if (scoringLockedByTarget()) return;
+    const idx = cgSelected(); if (idx === null) return;
+    const me = currentGame.players[idx];
+    const bd = { ...emptyBreakdown(), ...(me.breakdown || {}) };
+    if ((bd.settlements || 0) < 1) { cgToast(`${me.name} has no settlement to upgrade`); return; }
+    if ((bd.cities || 0) >= 4) { cgToast(`${me.name} already has 4 cities`); return; }
+    const ok = commitCatan((ps) => {
+      ps[idx].breakdown.settlements = (ps[idx].breakdown.settlements || 0) - 1;
+      ps[idx].breakdown.cities = (ps[idx].breakdown.cities || 0) + 1;
+      ps[idx].score += 1;
+    }, 'detailed', { player: idx, breakdown: { settlements: -1, cities: 1 }, upgrade: true });
+    if (!ok) return;
+    cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', '.cg-act[data-cat="upgrade"]', '.cg-act[data-cat="settlements"]', '.cg-act[data-cat="cities"]']);
+    cgToast(`+1 VP ${me.name} · Upgrade to city`);
   }
   function resetCatanScores() {
     if (!isCatan() || !currentGame.players.some((p) => p.score || Object.values(p.breakdown || {}).some(Boolean))) { cgToast('Scores are already 0'); return; }
@@ -63031,6 +63148,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = rkEnsure(), up = rkUp();
     const shell = byId('rk-shell'); shell.dataset.mode = up ? 'up' : 'classic';
     [['up', up], ['classic', !up]].forEach(([k, on]) => { const b = byId('rk-mode-' + k); b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+    const lowNote = byId('rk-low-note'); if (lowNote) lowNote.hidden = !up;
     byId('rk-round-pill').textContent = 'Round ' + (g.rounds.length + 1);
     byId('rk-joker-label').textContent = up ? 'Joker +30' : 'Joker −30';
     byId('rk-joker-btn').setAttribute('aria-label', up ? 'Joker penalty: add 30 points' : 'Joker penalty: subtract 30 points');
@@ -66514,7 +66632,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
-    selectCatanPlayer, catanStep, catanAction, resetCatanScores,
+    selectCatanPlayer, catanStep, catanAction, catanUpgradeCity, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
@@ -67616,84 +67734,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     // -----------------------------------------------------------------------
     // 4. CARCASSONNE
     // -----------------------------------------------------------------------
-    carcassonne: [
-      {
-        key: 'classic',
-        versionLabel: 'Classic (current scoring)',
-        name: 'Classic (Current Edition)',
-        tagline: 'Modern 3rd-edition scoring — 2-tile cities score 4 pts, farms score 3 pts per city.',
-        isDefault: true,
-        aliases: ['Classic', 'Classic (current scoring)', 'Standard', 'Current Edition'],
-        differences: [
-          'Completed 2-tile cities score 4 points (2 per tile + 2 per pennant).',
-          'Farms score 3 points per completed city touching that field at game end.',
-          'Includes the River & Abbot mini-expansions in modern box printings.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 5,
-          notes: 'Current official scoring rules.'
-        }
-      },
-      {
-        key: 'older_edition',
-        versionLabel: 'Older edition (small cities)',
-        name: '1st Edition (Small Cities)',
-        tagline: 'Original 2000 rules where 2-tile cities score 2 points instead of 4.',
-        isDefault: false,
-        aliases: ['Older edition (small cities)', '1st Edition', 'Small Cities'],
-        differences: [
-          'Completed 2-tile cities without a pennant score 2 points instead of 4.',
-          'Farms score 3 points per city (or 4 per city in the earliest 2000 printing).',
-          'Rewards building larger multi-tile cities rather than quick 2-tile caps.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 5,
-          notes: '2-tile cities score 2 pts.'
-        }
-      },
-      {
-        key: 'inns_cathedrals',
-        versionLabel: 'With Inns & Cathedrals',
-        name: 'Inns & Cathedrals',
-        tagline: 'Higher stakes on roads and cities, Big Meeple, and support for a 6th player.',
-        isDefault: false,
-        aliases: ['With Inns & Cathedrals', 'Inns & Cathedrals'],
-        differences: [
-          'Completed roads with an Inn score 2 pts/tile (0 if unfinished at game end).',
-          'Completed cities with a Cathedral score 3 pts/tile & pennant (0 if unfinished).',
-          'Adds the Big Meeple (worth 2 meeples for majority) and supports up to 6 players.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 6,
-          notes: 'Supports up to 6 players; Inns & Cathedrals multipliers.'
-        }
-      },
-      {
-        key: 'other_expansions',
-        versionLabel: 'With other expansions',
-        name: 'Multi-Expansion',
-        tagline: 'Traders & Builders, Princess & Dragon, or custom expansion mixes.',
-        isDefault: false,
-        aliases: ['With other expansions', 'Other Expansions'],
-        differences: [
-          'Adds trade goods bonuses (10 pts per majority in Wine, Grain, Cloth).',
-          'Supports extra features like Builders, Pigs (+1 per city on farms), or Towers.',
-          'Track bonus points cleanly in the Feature pad.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 6,
-          notes: 'Flexible feature scoring for expansion mixes.'
-        }
-      }
-    ],
+    // Final-total scoring only: Setup has no version or house-rule picker.
+    // The game key stays so saved History records still resolve as Carcassonne.
+    carcassonne: [],
+
 
     // -----------------------------------------------------------------------
     // 5. OH HELL
@@ -68903,7 +68947,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const bar = $('v20-variation-bar'), pill = $('var-pop-pill'), txt = $('var-pop-text');
     if (!bar) return;
     const list = merged || [];
-    show(bar, list.length > 0);
+    show(bar, list.length > 0 && setupGame !== 'carcassonne');
     if (!list.length || !txt) return;
     const top = list[0], total = list.reduce((a, v) => a + v.playCount, 0), curKey = currentVariationKey();
     const isTop = total >= POP_FLOOR && top.isMostPopular && top.key === curKey;
@@ -69559,32 +69603,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     ],
 
-    carcassonne: [
-      {
-        key: 'smallCityTwoPts', label: 'Small Cities = 2 pts', type: 'boolean',
-        defaultValue: false,
-        hint: '1st-edition rule: 2-tile completed cities score 2 pts instead of 4.',
-        diff: (v) => v ? '2-tile cities score 2 points (1st-edition rule).' : '2-tile cities score 4 points.'
-      },
-      {
-        key: 'innsAndCathedrals', label: 'Inns & Cathedrals', type: 'boolean',
-        defaultValue: false,
-        hint: 'Enables Inn road (2 pts/tile) & Cathedral city (3 pts/tile) scoring.',
-        diff: (v) => v ? 'Inns & Cathedrals scoring enabled.' : 'Inns & Cathedrals off.'
-      },
-      {
-        key: 'farmerFourPts', label: 'Farms = 4 pts / City', type: 'boolean',
-        defaultValue: false,
-        hint: 'Classic 2000 rule: farms score 4 pts per city instead of 3.',
-        diff: (v) => v ? 'Farms score 4 points per completed city (instead of 3).' : 'Farms score 3 points per city.'
-      },
-      {
-        key: 'lowWins', label: 'Lowest Score Wins', type: 'boolean',
-        defaultValue: false,
-        hint: 'Reverse scoring — lowest total wins.',
-        diff: (v) => v ? 'Lowest score wins (instead of highest).' : 'Highest score wins.'
-      }
-    ],
+    carcassonne: [],
 
     rummikub: [
       {
@@ -71210,6 +71229,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (typeof global.openRequestGameModal === 'function') global.openRequestGameModal();
     const n = $('req-game-name'); if (n) n.value = q;
   }
+  function v22ScoreSearchedWithCustom() {
+    if (typeof global.selectGame === 'function') global.selectGame('other');
+    else if (global.ScoreTracker && typeof ScoreTracker.selectGame === 'function') ScoreTracker.selectGame('other');
+  }
 
   // ================================================================ 2. Player Search (Friends + History)
   let friendsQuery = '', historyQuery = '';
@@ -71526,6 +71549,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     hr.version = version;
     loadCommunity(gk);
+    const wrap = $('v22-house-rules-wrap');
+    const schema = HR() ? HR().getRuleSchema(gk) : [];
+    show(wrap, !!(schema && schema.length) && gk !== 'carcassonne');
     if (hr.open) renderDrawer(); else renderDiffs();
   }
   // Called by engine.startGame(): the overrides to apply to the new session (null = official rules untouched)
@@ -71659,12 +71685,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 
-  const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
+  const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22ScoreSearchedWithCustom, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, refreshBuiltNotifications, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation,
     submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame, setRule,
     _state: () => ({ gameQuery, friendsQuery, historyQuery, built: built.slice(), hr: { ...hr, rules: { ...(hr.rules || {}) } }, community: { ...community }, adminRows: adminRows.slice(), user }) };
   global.TallyItV22 = api;
-  Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
+  Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22ScoreSearchedWithCustom, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation });
 })(window);
 
@@ -76372,8 +76398,27 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const team = p.members && p.members.length;
     return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${p.members.map((m) => `<span class="v26-hist-member">${esc(m.name)}${linkBadge(m.name, m.userId)}</span>`).join('')}</span>` : ''}`;
   }
+  function teamStandingsRows(model) {
+    const players = (model && model.players) || [];
+    if (players.some((p) => p.members && p.members.length)) return players;
+    if (model.gameKey !== 'euchre' && !players.some((p) => p.team === 0 || p.team === 1)) return players;
+    const groups = [[], []];
+    players.forEach((p, i) => {
+      const team = p.team === 0 || p.team === 1 ? p.team : (i < 2 ? 0 : 1);
+      groups[team].push(p);
+    });
+    return groups.filter((g) => g.length).map((members, i) => ({
+      index: i,
+      name: 'Team ' + (i + 1),
+      members: members.map((m) => ({ name: m.name, userId: m.userId })),
+      score: members[0].score,
+      place: members[0].place,
+      isWinner: members[0].isWinner,
+      team: i
+    }));
+  }
   function standings(model) {
-    const rows = model.players.slice().sort((a, b) => a.place - b.place || a.index - b.index);
+    const rows = teamStandingsRows(model).slice().sort((a, b) => a.place - b.place || a.index - b.index);
     const tied = {};
     rows.forEach((r) => {
       const key = r.place;
@@ -78158,12 +78203,38 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   // ---------------- rendering ----------------
   const MAX_ROWS = 4;
+  function memberNames(p) {
+    return (p && Array.isArray(p.members) ? p.members : []).map((m) => (m && (m.name || m.display_name)) || '').filter(Boolean);
+  }
+  function teamRows(model, rec, gk) {
+    const players = (model && model.players) || [];
+    if (players.some((p) => memberNames(p).length)) return players;
+    const src = (rec && rec.players) || [];
+    const euchre = gk === 'euchre' || src.some((p) => p && (p.team === 0 || p.team === 1));
+    if (!euchre) return players;
+    const groups = [[], []];
+    (src.length ? src : players).forEach((p, i) => {
+      const team = p && (p.team === 0 || p.team === 1) ? p.team : (i < 2 ? 0 : 1);
+      groups[team].push(p);
+    });
+    return groups.filter((g) => g.length).map((members, i) => {
+      const hit = players.find((p) => p && p.team === i) || members[0] || {};
+      return {
+        index: i,
+        name: 'Team ' + (i + 1),
+        members: members.map((m) => ({ name: (m && (m.name || m.display_name)) || '' })).filter((m) => m.name),
+        score: Number(hit.score != null ? hit.score : members[0] && members[0].score) || 0,
+        place: hit.place || members[0] && members[0].place || (i + 1),
+        isWinner: !!(hit.isWinner || (members[0] && members[0].isWinner))
+      };
+    });
+  }
   function cardHtml(g, now) {
     const gk = gameKeyOf(g), meta = metaOf(gk), m = modelOf(g) || fallbackModel(g, gk);
     const name = (m && m.gameName) || meta.name;
     const ver = variationOf(g, m);
     const t = whenOf(g);
-    const rows = (m.players || []).slice().sort((a, b) => (a.place - b.place) || (a.index - b.index));
+    const rows = teamRows(m, g, gk).slice().sort((a, b) => (a.place - b.place) || (a.index - b.index));
     const shown = rows.slice(0, MAX_ROWS), extra = rows.length - shown.length;
     const spoons = gk === 'spoons';
     const li = shown.map((p) => {
@@ -78171,7 +78242,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ? `<span class="v27-hl-out">${p.isWinner ? 'Winner' : p.eliminatedRound != null ? 'Out in round ' + esc(p.eliminatedRound) : 'Still in'}</span>`
         : `<span class="v27-hl-score">${esc(minus(p.score))}</span>`;
       const disc = p.isWinner ? IC.crown : esc(p.place);
-      return `<li class="v27-hl-st${p.isWinner ? ' is-winner' : ''}"><span class="v27-hl-place" aria-label="${p.isWinner ? 'Winner' : 'Place ' + esc(p.place)}">${disc}</span><span class="v27-hl-pname">${esc(p.name)}</span>${right}</li>`;
+      const names = memberNames(p);
+      const who = `<span class="v27-hl-who"><span class="v27-hl-pname">${esc(p.name)}</span>${names.length ? `<span class="v27-hl-members">${esc(names.join(' · '))}</span>` : ''}</span>`;
+      return `<li class="v27-hl-st${p.isWinner ? ' is-winner' : ''}"><span class="v27-hl-place" aria-label="${p.isWinner ? 'Winner' : 'Place ' + esc(p.place)}">${disc}</span>${who}${right}</li>`;
     }).join('');
     // same rule as the classic list: "Shared by" only when another player created the game (never on my own games)
     const me = (() => { const E = ENG(); try { return (E && E.user && E.user()) || null; } catch (_) { return null; } })();
@@ -79376,6 +79449,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     var meta = byId('v21-cta-meta'); if (meta && /\s\u00b7 Custom rules$/.test(meta.textContent)) meta.textContent = meta.textContent.replace(/\s\u00b7 Custom rules$/, '');
     var art = byId('v23-hero-art'), head = doc.querySelector('#v21-setup-header .v21-setup-head');
     if (art && head && art.parentNode !== head) { art.classList.add('tt-head-art'); head.insertBefore(art, head.firstChild); }
+    var setup = doc.getElementById('setup-screen');
+    var opts = byId('v61-game-options');
+    if (opts && setup) {
+      var carc = setup.classList.contains('setup-theme-carcassonne');
+      opts.hidden = carc;
+      if (carc) opts.open = false;
+    }
   }
 
   // ---------------- Log sheet A title ----------------
@@ -81656,7 +81736,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function ctrVal(c) { if (!c) return 0; if (c.nest) return (X.nest || []).reduce(function (a, r) { return a + r.minions.length; }, 0); return +X.counters[c.key] || 0; }
   function heroUI() {
     var c = ctrDef(), k = c && c.key, v = ctrVal(c), N = X.nemesis.name, hp = X.nemesis.hp, max = X.nemesis.hpMax || X.nemesis.hpStart, res = result();
-    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p><p class="ae-hint">Tap Log below to record it. Undo reopens the game.</p>' : '';
+    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p><p class="ae-hint">Tap Finish and save below to record it. Undo reopens the game.</p>' : '';
     c = c || {};
     var ctr = k ? '<div class="ae-ctr" role="group" aria-label="' + esc(c.label) + '"><p><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></p><div class="ae-ctr-row">' +
           btn(I.minus, c.label + ' minus 1', 'ae-b-ic', 'ctr', ' data-d="-1"' + (v <= 0 || res ? ' disabled' : '')) + '<output class="ae-ctr-n" aria-live="polite">' + v + '</output>' +
@@ -87046,9 +87126,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     spoons: { banner: '#c4783a', wave: '#9a5424', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'spoons' },
     aeonsend: { banner: '#3a2e24', wave: '#241e18', ink: '#faf6ee', muted: '#d8c4a8', accent: '#ffc45c', score: '#f5b800', scrim: '#1b1713', motif: 'rift' },
     backgammon: { banner: '#c4a15a', wave: '#9a7840', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'points' },
-    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#143328', motif: 'rails' },
+    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#8a5a12', scrim: '#143328', motif: 'rails' },
     terraformingmars: { banner: '#e07a3c', wave: '#c45a24', ink: '#152238', muted: '#3a2014', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'hexes' },
-    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#143322', motif: 'tricks' },
+    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#8a5a12', scrim: '#143322', motif: 'tricks' },
     wingspan: { banner: '#4aa3b0', wave: '#2f7d8a', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3338', motif: 'wings' },
     harmonies: { banner: '#3aa0ae', wave: '#247888', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#163840', motif: 'habitats' },
     cascadia: { banner: '#4caf6a', wave: '#2f8a4c', ink: '#152238', muted: '#1a3320', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3320', motif: 'habitats' },
@@ -87060,7 +87140,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
-    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#f5b800', scrim: '#1a2744', motif: 'marks' }
+    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 
   function themeOf(gk) {
@@ -91332,7 +91412,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     el.innerHTML = '<p class="v114-win-kicker">Target reached</p>'
       + '<p class="v114-win-title" id="v114-win-title"></p>'
       + '<div class="v114-win-acts">'
-      + '<button type="button" class="v114-win-btn" id="v114-win-log">Log</button>'
+      + '<button type="button" class="v114-win-btn" id="v114-win-log">Finish and save</button>'
       + '<button type="button" class="v114-win-btn v114-win-btn-ghost" id="v114-win-new">New Game</button>'
       + '</div>';
     placeWinBanner(el);

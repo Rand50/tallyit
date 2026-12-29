@@ -98,6 +98,13 @@
     var meta = byId('v21-cta-meta'); if (meta && /\s\u00b7 Custom rules$/.test(meta.textContent)) meta.textContent = meta.textContent.replace(/\s\u00b7 Custom rules$/, '');
     var art = byId('v23-hero-art'), head = doc.querySelector('#v21-setup-header .v21-setup-head');
     if (art && head && art.parentNode !== head) { art.classList.add('tt-head-art'); head.insertBefore(art, head.firstChild); }
+    var setup = doc.getElementById('setup-screen');
+    var opts = byId('v61-game-options');
+    if (opts && setup) {
+      var carc = setup.classList.contains('setup-theme-carcassonne');
+      opts.hidden = carc;
+      if (carc) opts.open = false;
+    }
   }
 
   // ---------------- Log sheet A title ----------------

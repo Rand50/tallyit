@@ -178,6 +178,17 @@ body.theme-azul .az-brand {
   line-height: 1;
   color: #4a2312;
 }
+body.theme-azul .az-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 8px 16px 4px;
+  text-align: center;
+  font-family: var(--az-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #4a2312;
+}
 
 body.theme-azul .az-standings,
 body.theme-azul .az-tabs,

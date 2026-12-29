@@ -8,7 +8,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const BUILD = 'v119-recap-card-2026-12-29';
+const BUILD = 'v120-optional-fixes-2026-12-29';
 
 const R = require('../share_recap.js');
 const RT = require('../v26_record_tools.js');
@@ -82,7 +82,7 @@ t('Nertz recap body uses ivory and gold on navy, and gold scores pass AA', () =>
   assert.ok(R.contrastRatio('#faf3e1', '#071222') >= 4.5);
   assert.ok(R.contrastRatio('#d8cba8', '#071222') >= 4.5);
   assert.strictEqual(R.themeOf('flip7').score, '#1d4ed8');
-  assert.strictEqual(R.themeOf('euchre').score, '#f5b800');
+  assert.strictEqual(R.themeOf('euchre').score, '#8a5a12');
 });
 
 t('Nertz Game logged sheet uses the parlor backdrop and gold/ivory controls', () => {

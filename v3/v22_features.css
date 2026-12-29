@@ -130,23 +130,45 @@
   color: var(--v22-muted);
 }
 
+.v22-search-empty-acts {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  gap: 8px;
+}
+.v22-search-empty-acts .v22-custom-shortcut-btn,
+.v22-search-empty-acts .v22-req-shortcut-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 8px 8px;
+  font-size: 13px;
+}
+.v22-custom-shortcut-btn,
 .v22-req-shortcut-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
+  min-height: 44px;
+  min-width: 44px;
   padding: 8px 15px;
-  border-radius: 10px;
-  border: none;
-  background: linear-gradient(180deg, var(--v22-brass-hi) 0%, var(--v22-brass) 100%);
-  color: var(--v22-bg);
+  border-radius: 12px;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
+}
+.v22-custom-shortcut-btn {
+  border: 1px solid var(--v22-brass-border);
+  background: var(--v22-surface);
+  color: var(--v22-text);
+}
+.v22-req-shortcut-btn {
+  border: none;
+  background: linear-gradient(180deg, var(--v22-brass-hi) 0%, var(--v22-brass) 100%);
+  color: var(--v22-bg);
 }
 
 .v22-req-shortcut-btn svg {

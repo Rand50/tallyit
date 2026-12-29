@@ -328,84 +328,10 @@
     // -----------------------------------------------------------------------
     // 4. CARCASSONNE
     // -----------------------------------------------------------------------
-    carcassonne: [
-      {
-        key: 'classic',
-        versionLabel: 'Classic (current scoring)',
-        name: 'Classic (Current Edition)',
-        tagline: 'Modern 3rd-edition scoring — 2-tile cities score 4 pts, farms score 3 pts per city.',
-        isDefault: true,
-        aliases: ['Classic', 'Classic (current scoring)', 'Standard', 'Current Edition'],
-        differences: [
-          'Completed 2-tile cities score 4 points (2 per tile + 2 per pennant).',
-          'Farms score 3 points per completed city touching that field at game end.',
-          'Includes the River & Abbot mini-expansions in modern box printings.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 5,
-          notes: 'Current official scoring rules.'
-        }
-      },
-      {
-        key: 'older_edition',
-        versionLabel: 'Older edition (small cities)',
-        name: '1st Edition (Small Cities)',
-        tagline: 'Original 2000 rules where 2-tile cities score 2 points instead of 4.',
-        isDefault: false,
-        aliases: ['Older edition (small cities)', '1st Edition', 'Small Cities'],
-        differences: [
-          'Completed 2-tile cities without a pennant score 2 points instead of 4.',
-          'Farms score 3 points per city (or 4 per city in the earliest 2000 printing).',
-          'Rewards building larger multi-tile cities rather than quick 2-tile caps.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 5,
-          notes: '2-tile cities score 2 pts.'
-        }
-      },
-      {
-        key: 'inns_cathedrals',
-        versionLabel: 'With Inns & Cathedrals',
-        name: 'Inns & Cathedrals',
-        tagline: 'Higher stakes on roads and cities, Big Meeple, and support for a 6th player.',
-        isDefault: false,
-        aliases: ['With Inns & Cathedrals', 'Inns & Cathedrals'],
-        differences: [
-          'Completed roads with an Inn score 2 pts/tile (0 if unfinished at game end).',
-          'Completed cities with a Cathedral score 3 pts/tile & pennant (0 if unfinished).',
-          'Adds the Big Meeple (worth 2 meeples for majority) and supports up to 6 players.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 6,
-          notes: 'Supports up to 6 players; Inns & Cathedrals multipliers.'
-        }
-      },
-      {
-        key: 'other_expansions',
-        versionLabel: 'With other expansions',
-        name: 'Multi-Expansion',
-        tagline: 'Traders & Builders, Princess & Dragon, or custom expansion mixes.',
-        isDefault: false,
-        aliases: ['With other expansions', 'Other Expansions'],
-        differences: [
-          'Adds trade goods bonuses (10 pts per majority in Wine, Grain, Cloth).',
-          'Supports extra features like Builders, Pigs (+1 per city on farms), or Towers.',
-          'Track bonus points cleanly in the Feature pad.'
-        ],
-        scoringOverrides: {
-          targetScore: null,
-          playersMin: 2,
-          playersMax: 6,
-          notes: 'Flexible feature scoring for expansion mixes.'
-        }
-      }
-    ],
+    // Final-total scoring only: Setup has no version or house-rule picker.
+    // The game key stays so saved History records still resolve as Carcassonne.
+    carcassonne: [],
+
 
     // -----------------------------------------------------------------------
     // 5. OH HELL

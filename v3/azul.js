@@ -73,21 +73,6 @@
     });
   }
 
-  function renderTabs(s) {
-    var box = $('az-tabs'); if (!box) return;
-    box.textContent = '';
-    s.players.forEach(function (p, i) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'az-tab' + (selected === i ? ' is-pick' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
-      btn.textContent = p.name;
-      btn.addEventListener('click', function () { pickSeat(i); });
-      box.appendChild(btn);
-    });
-  }
-
   function signed(n) {
     if (n > 0) return '+' + n;
     return String(n);
@@ -235,7 +220,6 @@
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
-    renderTabs(s);
     renderRound(s, A);
     renderBonuses(s, A);
   }

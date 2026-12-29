@@ -21,14 +21,19 @@
 <div id="v22-game-search-empty" class="v22-search-empty hidden" hidden role="status" aria-live="polite">
   <p class="v22-search-empty-title">No games match "<span id="v22-game-search-query"></span>"</p>
   <p class="v22-search-empty-sub">Want us to add it to TallyIt?</p>
-  <button type="button" id="btn-v22-request-from-search" class="v22-req-shortcut-btn" onclick="window.v22RequestSearchedGame && v22RequestSearchedGame()">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="9"/>
-      <line x1="12" y1="8" x2="12" y2="16"/>
-      <line x1="8" y1="12" x2="16" y2="12"/>
-    </svg>
-    <span>Request this game</span>
-  </button>
+  <div class="v22-search-empty-acts">
+    <button type="button" id="btn-v22-custom-from-search" class="v22-custom-shortcut-btn" onclick="window.v22ScoreSearchedWithCustom && v22ScoreSearchedWithCustom()">
+      <span>Score it with Custom</span>
+    </button>
+    <button type="button" id="btn-v22-request-from-search" class="v22-req-shortcut-btn" onclick="window.v22RequestSearchedGame && v22RequestSearchedGame()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="9"/>
+        <line x1="12" y1="8" x2="12" y2="16"/>
+        <line x1="8" y1="12" x2="16" y2="12"/>
+      </svg>
+      <span>Request this game</span>
+    </button>
+  </div>
 </div>
 <!-- V22_GAME_SEARCH_END -->
 

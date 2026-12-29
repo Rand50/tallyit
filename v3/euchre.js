@@ -103,6 +103,12 @@
     });
     var newBtn = $('eu-btn-new');
     if (newBtn) newBtn.addEventListener('click', function () {
+      var A = api();
+      var s = state();
+      if (A && s && typeof A.newGameSameCrew === 'function') {
+        apply(A.newGameSameCrew(s));
+        return;
+      }
       if (global.showView) global.showView('new');
     });
   }

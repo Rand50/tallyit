@@ -209,32 +209,7 @@
       }
     ],
 
-    carcassonne: [
-      {
-        key: 'smallCityTwoPts', label: 'Small Cities = 2 pts', type: 'boolean',
-        defaultValue: false,
-        hint: '1st-edition rule: 2-tile completed cities score 2 pts instead of 4.',
-        diff: (v) => v ? '2-tile cities score 2 points (1st-edition rule).' : '2-tile cities score 4 points.'
-      },
-      {
-        key: 'innsAndCathedrals', label: 'Inns & Cathedrals', type: 'boolean',
-        defaultValue: false,
-        hint: 'Enables Inn road (2 pts/tile) & Cathedral city (3 pts/tile) scoring.',
-        diff: (v) => v ? 'Inns & Cathedrals scoring enabled.' : 'Inns & Cathedrals off.'
-      },
-      {
-        key: 'farmerFourPts', label: 'Farms = 4 pts / City', type: 'boolean',
-        defaultValue: false,
-        hint: 'Classic 2000 rule: farms score 4 pts per city instead of 3.',
-        diff: (v) => v ? 'Farms score 4 points per completed city (instead of 3).' : 'Farms score 3 points per city.'
-      },
-      {
-        key: 'lowWins', label: 'Lowest Score Wins', type: 'boolean',
-        defaultValue: false,
-        hint: 'Reverse scoring — lowest total wins.',
-        diff: (v) => v ? 'Lowest score wins (instead of highest).' : 'Highest score wins.'
-      }
-    ],
+    carcassonne: [],
 
     rummikub: [
       {

@@ -181,10 +181,10 @@
   function makeCastles(players, twoPlayer) {
     if (twoPlayer) {
       return [
-        { id: 'p1a', label: players[0].name + ' Castle A', playerIndexes: [0], scores: emptyScores(), total: 0 },
-        { id: 'p1b', label: players[0].name + ' Castle B', playerIndexes: [0], scores: emptyScores(), total: 0 },
-        { id: 'p2a', label: players[1].name + ' Castle A', playerIndexes: [1], scores: emptyScores(), total: 0 },
-        { id: 'p2b', label: players[1].name + ' Castle B', playerIndexes: [1], scores: emptyScores(), total: 0 }
+        { id: 'p1a', label: players[0].name + ' Castle 1', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p1b', label: players[0].name + ' Castle 2', playerIndexes: [0], scores: emptyScores(), total: 0 },
+        { id: 'p2a', label: players[1].name + ' Castle 3', playerIndexes: [1], scores: emptyScores(), total: 0 },
+        { id: 'p2b', label: players[1].name + ' Castle 4', playerIndexes: [1], scores: emptyScores(), total: 0 }
       ];
     }
     const n = players.length;

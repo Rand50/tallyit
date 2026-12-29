@@ -68,7 +68,7 @@ t('2-player variant builds four solo castles', () => {
   assert.strictEqual(s.twoPlayer, true);
   assert.strictEqual(s.castles.length, 4);
   assert.deepStrictEqual(s.castles.map((c) => c.label), [
-    'Rand Castle A', 'Rand Castle B', 'Audrey Castle A', 'Audrey Castle B'
+    'Rand Castle 1', 'Rand Castle 2', 'Audrey Castle 3', 'Audrey Castle 4'
   ]);
   assert.deepStrictEqual(BTC.playerCastles(s, 0), { left: 0, right: 1 });
   assert.deepStrictEqual(BTC.playerCastles(s, 1), { left: 2, right: 3 });
@@ -368,10 +368,10 @@ t('markup, safe-area, and cache stay scoped to Between Two Castles', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="btc-shell"|__BTC_MARKUP__/);
   assert.match(read('sw.js'), /b2castles-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

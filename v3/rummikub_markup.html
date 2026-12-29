@@ -12,10 +12,11 @@
       <div class="rk-top-bar">
         <h1 class="rk-wordmark">RUMMIKUB</h1>
         <div class="rk-mode-pill" role="tablist" aria-label="Rummikub scoring mode">
-          <button type="button" id="rk-mode-up" class="rk-mode-btn" role="tab" aria-selected="false" onclick="window.rkSetMode && rkSetMode('up')">Points Up</button>
+          <button type="button" id="rk-mode-up" class="rk-mode-btn" role="tab" aria-selected="false" aria-label="Points Up, lowest wins" onclick="window.rkSetMode && rkSetMode('up')">Points Up</button>
           <button type="button" id="rk-mode-classic" class="rk-mode-btn active" role="tab" aria-selected="true" onclick="window.rkSetMode && rkSetMode('classic')">Classic +/−</button>
         </div>
       </div>
+      <p class="rk-low-note" id="rk-low-note">Lowest wins</p>
 
       <div class="rk-header-row">
         <div class="rk-tiles-strip" aria-hidden="true">

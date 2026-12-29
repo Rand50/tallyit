@@ -9,7 +9,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v119-recap-card-2026-12-29';
+const BUILD = 'v120-optional-fixes-2026-12-29';
 
 let pass = 0, fail = 0;
 function t(name, fn) {
