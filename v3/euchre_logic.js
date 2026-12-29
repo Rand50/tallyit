@@ -173,10 +173,21 @@
     return { ok: true, record: record, error: null };
   }
 
+  function newGameSameCrew(state) {
+    if (!state || !Array.isArray(state.players) || state.players.length !== 4) {
+      return { ok: false, state: state, error: 'Euchre needs the same four players.' };
+    }
+    return createGame(state.players, {
+      id: null,
+      startTime: new Date().toISOString(),
+      targetScore: state.targetScore
+    });
+  }
+
   const api = {
     GAME_KEY, TARGETS, POINTS,
     createGame, teamLabel, scoreHand,
-    canUndo, undo, finish
+    canUndo, undo, finish, newGameSameCrew
   };
   global.EuchreLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

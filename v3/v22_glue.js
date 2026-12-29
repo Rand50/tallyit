@@ -37,6 +37,19 @@
     if (typeof global.openRequestGameModal === 'function') global.openRequestGameModal();
     const n = $('req-game-name'); if (n) n.value = q;
   }
+  function v22ScoreSearchedWithCustom() {
+    const q = gameQuery.trim();
+    if (typeof global.selectGame === 'function') global.selectGame('other');
+    else if (global.ScoreTracker && typeof ScoreTracker.selectGame === 'function') ScoreTracker.selectGame('other');
+    const fill = () => {
+      const wrap = $('setup-custom-name-wrap'), inp = $('setup-custom-name');
+      if (wrap) wrap.hidden = false;
+      if (inp) inp.value = q;
+    };
+    fill();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(fill);
+    else setTimeout(fill, 0);
+  }
 
   // ================================================================ 2. Player Search (Friends + History)
   let friendsQuery = '', historyQuery = '';
@@ -353,6 +366,9 @@
     }
     hr.version = version;
     loadCommunity(gk);
+    const wrap = $('v22-house-rules-wrap');
+    const schema = HR() ? HR().getRuleSchema(gk) : [];
+    show(wrap, !!(schema && schema.length) && gk !== 'carcassonne');
     if (hr.open) renderDrawer(); else renderDiffs();
   }
   // Called by engine.startGame(): the overrides to apply to the new session (null = official rules untouched)
@@ -486,11 +502,11 @@
   }
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init, { once: true }); else init();
 
-  const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
+  const api = { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22ScoreSearchedWithCustom, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, refreshBuiltNotifications, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation,
     submitGameRequest: v22SubmitGameRequest, getStartOverrides, augmentVariations, isCustomVariation, selectedKey, renderAdminCommunity, moderate, isGuest, matchLiveGame, setRule,
     _state: () => ({ gameQuery, friendsQuery, historyQuery, built: built.slice(), hr: { ...hr, rules: { ...(hr.rules || {}) } }, community: { ...community }, adminRows: adminRows.slice(), user }) };
   global.TallyItV22 = api;
-  Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
+  Object.assign(global, { v22FilterGames, v22ClearGameSearch, v22RequestSearchedGame, v22ScoreSearchedWithCustom, v22FilterFriends, v22ClearFriendsSearch, v22FilterHistory, v22ClearHistorySearch,
     v22PlayBuiltGame, v22DismissBuiltBanner, v22ToggleHouseRules, v22SaveHouseRulesLocal, v22PublishHouseRules, v22SelectCustomVariation });
 })(window);

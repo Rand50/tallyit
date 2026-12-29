@@ -56,7 +56,7 @@ t('Log sheet zero-score check is true only when every player is still at 0', () 
     players: [{ name: 'Rand', score: 0 }, { name: 'Audrey', score: 0 }]
   });
   assert.strictEqual(F.allPlayerScoresZero(zeros), true);
-  assert.strictEqual(F.ZERO_SCORE_WARN, 'No scores entered yet — are you sure you want to log this game?');
+  assert.strictEqual(F.ZERO_SCORE_WARN, 'No scores entered yet — are you sure you want to save this game?');
   const mixed = F.playerScoreRows({
     players: [{ name: 'Rand', score: 0 }, { name: 'Audrey', score: 2 }]
   });

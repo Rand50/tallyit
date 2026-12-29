@@ -245,7 +245,7 @@ t('empty Stats and Rivals HTML invite the player to log a first game', () => {
   const s = S.computePlayerStats([], ME);
   const stats = S.renderStatsHtml(s);
   const rivals = S.renderRivalsHtml(s);
-  const copy = /Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records/;
+  const copy = /Save your first game to unlock win streaks, Personal Bests, and Head-to-Head records/;
   assert.match(stats, copy);
   assert.match(rivals, copy);
   assert.match(stats, /data-ps="play"/);
@@ -264,9 +264,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v119-recap-card-2026-12-29', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
+t('BUILD and CACHE_NAME are v120-optional-fixes-2026-12-29', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
 });
 
 if (fail) {

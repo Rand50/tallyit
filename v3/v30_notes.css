@@ -24,6 +24,7 @@
 .v30-ls .v21-modal-head { margin-bottom: 14px; }
 .v30-ls .v21-modal-title { font: 700 18px/1.2 var(--ls-head-font); color: var(--ls-ink); }
 .v30-ls .v21-modal-sub { font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); }
+.v30-ls .v21-log-zero-warn { color: var(--ls-ink); background: color-mix(in srgb, var(--ls-ink) 10%, var(--ls-surf)); border-color: var(--ls-line); }
 .v30-ls .v21-modal-close { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--ls-line); background: transparent; color: var(--ls-ink); }
 .v30-ls .v21-modal-close svg { width: 18px; height: 18px; }
 

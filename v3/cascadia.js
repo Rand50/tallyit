@@ -72,21 +72,6 @@
     });
   }
 
-  function renderTabs(s) {
-    var box = $('ca-tabs'); if (!box) return;
-    box.textContent = '';
-    s.players.forEach(function (p, i) {
-      var btn = doc.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ca-tab' + (selected === i ? ' is-pick' : '');
-      btn.setAttribute('role', 'tab');
-      btn.setAttribute('aria-selected', selected === i ? 'true' : 'false');
-      btn.textContent = p.name;
-      btn.addEventListener('click', function () { pickSeat(i); });
-      box.appendChild(btn);
-    });
-  }
-
   function iconEl(key) {
     var img = doc.createElement('img');
     img.className = 'ca-ico';
@@ -199,7 +184,6 @@
     if (selected < 0 || selected >= s.players.length) selected = 0;
     showMsg('');
     renderStandings(s, A);
-    renderTabs(s);
     renderLedger(s, A);
   }
 

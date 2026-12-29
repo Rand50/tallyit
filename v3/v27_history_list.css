@@ -93,10 +93,13 @@
 .v27-hl-dt { flex: 0 0 auto; align-self: flex-start; margin-top: 2px; color: var(--v27-cm); font-size: 0.8rem; white-space: nowrap; }
 .v27-hl-sts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 2px; }
 .v27-hl-st { display: flex; align-items: center; gap: 10px; min-height: 34px; min-width: 0; }
+.v27-hl-who { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v27-hl-members { display: block; min-width: 0; color: var(--v27-cm); font-size: 12px; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere; }
 .v27-hl-place { flex: 0 0 26px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--v27-cs2); font-weight: 800; font-size: 0.82rem; font-variant-numeric: tabular-nums; }
 .v27-hl-st.is-winner .v27-hl-place { background: var(--v27-cw); color: var(--v27-cwi); }
 .v27-hl-st.is-winner .v27-hl-place .v27-hl-ic { width: 15px; height: 15px; }
 .v27-hl-pname { flex: 1 1 auto; min-width: 0; font-weight: 600; font-size: 0.96rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v27-hl-who .v27-hl-pname { flex: none; }
 .v27-hl-st.is-winner .v27-hl-pname { font-weight: 800; }
 .v27-hl-score { flex: 0 0 auto; font: 800 1.08rem/1 var(--v27-ch); font-variant-numeric: tabular-nums; }
 .v27-hl-out { flex: 0 0 auto; color: var(--v27-cm); font-size: 0.82rem; font-weight: 700; white-space: nowrap; }

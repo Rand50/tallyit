@@ -46,9 +46,9 @@
   function statusText(j) {
     if (!j) return '';
     const what = j.noteHadPhoto ? 'the note and photo weren\u2019t saved' : 'the note wasn\u2019t saved';
-    if (j.noteFail && j.failed) return 'Logged, but not posted, and ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters.';
-    if (j.noteFail) return (j.posted ? 'Logged and posted' : 'Logged') + ', but ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters; edit it from History.';
-    return 'Logged, but not posted. Post it from History when you\u2019re back online.';
+    if (j.noteFail && j.failed) return 'Saved, but not posted, and ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters.';
+    if (j.noteFail) return (j.posted ? 'Saved and posted' : 'Saved') + ', but ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters; edit it from History.';
+    return 'Saved, but not posted. Post it from History when you\u2019re back online.';
   }
   // ---- image encoding contract: ONE place (Backend v30 G1, backend/v30-game-notes eb77681) ----
   // iOS Safari's canvas.toBlob('image/webp') answers null or a PNG. encodeBlob tries WebP, then JPEG, and reports the blob's ACTUAL type;
@@ -140,7 +140,7 @@
   const HINT = 'Friends see players, scores, note & photo. Otherwise saved to History only.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
-  const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
+  const POST_FAILED = 'Saved, but not posted. Post it from History when you\u2019re back online.';
   const PH = {
     catan: 'Longest Road swings, the 7 that never came', qwirkle: 'Best line of the game, the Qwirkle nobody saw coming', hearts: 'Who shot the moon, who kept the queen',
     flip7: 'Who busted, who flipped seven', '7wonders': 'Which wonders, who went science', carcassonne: 'Biggest city, the farmer fight', ohhell: 'The bids nobody made',

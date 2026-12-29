@@ -12,16 +12,16 @@ Contents: [1 Shared components](#1-shared-components) · [1.13 Live Table](#113-
 
 Every game uses these components as they are. A theme may reskin them (section 4). It may not rebuild, move, or resize them.
 
-### 1.1 Dock: Undo | Leave | Log | Delete
+### 1.1 Dock: Undo | Pause | Finish | Delete
 
 <img src="design-guide/iphone-402-catan-score.svg" width="300" alt="Catan score screen on iPhone 402: blur line, dock, nav">
 
 | Spec | Value (source) |
 | --- | --- |
 | Markup | `#v262-ctl` > `.v262-ctl-in` > 4 × `.v262-btn` (`v3/v262_controls_markup.html`), `role="toolbar"` |
-| Slot order | **Undo, Leave, Log, Delete**, left to right, on every game, including Custom and Spoons. Undo is the leftmost slot. |
+| Slot order | **Undo, Pause, Finish, Delete**, left to right, on every game, including Custom and Spoons. Undo is the leftmost slot. |
 | Tray | `width: min(calc(100% - 24px), 400px)`, height 56px, padding 4px, gap 2px, 2px frame, radius 16px. Centred. Measured: 378px wide on iPhone 402, 400px from iPad up. |
-| Buttons | height 44px, radius 12px, `font: 600 15px/1` system stack. Undo, Leave and Delete are `flex: 1`; Log is `flex: 1.15` and filled with the accent. Measured on iPhone 402: 87 / 87 / 98 / 87 px. |
+| Buttons | height 44px, radius 12px, `font: 600 15px/1` system stack. Undo, Pause and Delete share the remaining width; Finish is slightly wider (`flex: 1.15`) and filled with the accent so the check and the 15px label fit on one line down to 375px. |
 | Icons | 16px, 24-unit viewBox, 1.75px stroke, round caps |
 | Position | Bottom edge 6px above the nav: `--v262-dock-stack: calc(var(--tt-nav-h) + var(--tt-sab))` |
 | Undo | The only Undo on the screen. The 12 old per-game Undo ids are gone. The button is `disabled` (opacity .42) until `TallyDockUndo.canUndo(gameKey)` returns true. |
@@ -67,7 +67,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 <img src="design-guide/iphone-402-log-sheet.svg" width="300" alt="Log sheet on iPhone 402: dock and nav hidden">
 
-- `#v21-end-game-modal`. Title: **"Log &lt;Game&gt; to History?"**. Subline: the player count.
+- `#v21-end-game-modal`. Title: **"Finish and save &lt;Game&gt;?"**. Subline: the player count.
 - Exactly three actions:
   - **Players only**, the primary button and the default. It logs the game privately (players only). It calls `window.TallyLogSheet.logGame()`. When v30 is not live the same button still reads **Log game**.
   - **Share with friends**, the secondary button, the same height, to the left of Players only in one row of two equal halves. It logs the game and posts it to friends: friends of every player in the game can see it, unless a player turns **Share with my friends** off. It calls `window.TallyLogSheet.logGame({ posted: true })`. Below the row, one hint line: "Share with friends: friends see date, players, scores, note and photo. Players only stays in History." It is hidden when the user is signed out (or v30 is not live), and Players only / Log game then fills the row.
@@ -212,7 +212,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 | Colour: surfaces, ink, rules, accent and danger, through the component variables (`--v262-surf`, `--v262-fg`, `--v262-frame`, `--v262-acc`, `--v262-acc-ink`, `--v262-acc-frame`, `--v262-danger`; `--tt-nav-bg`, `--tt-nav-fg`, `--tt-nav-line`, `--tt-nav-dot`; `--tt-dlg-acc`, `--tt-dlg-acc-ink`; `--st-sticky-bg`) | Layout: the dock and nav position, the Ready bar offset, the Setup structure. Column width follows `--tt-col`. |
 | Type: the game's own typeface for its screens and for `--tt-nav-font` | Component structure: dock slots, nav tabs, sheet actions, the Log sheet's actions (Share with friends | Players only, Keep playing) |
 | Art: official or approved box art, backgrounds running edge to edge | Tap sizes: the 44px floor, the 56px dock and 44px slots, the 48px nav tabs |
-| Texture: a material behind a surface if text stays at 4.5:1. Today only Catan uses one: wood under a 92% wash, via `--v262-mat`. | Order and labels: Undo / Leave / Log / Delete; Play / Tracker / Friends / History; "Share with friends" / "Players only" / "Keep playing" |
+| Texture: a material behind a surface if text stays at 4.5:1. Today only Catan uses one: wood under a 92% wash, via `--v262-mat`. | Order and labels: Undo / Pause / Finish / Delete; Play / Tracker / Friends / History; "Share with friends" / "Players only" / "Keep playing" |
 | Its own radii and spacing *inside* its score card | Actions: no added, removed or renamed dock or Log-sheet actions |
 | | Safe-area behaviour: `--tt-sat`, `--tt-sab`, `--tt-sat-c`, the 112px line, edge-to-edge backgrounds, no status-bar band |
 | | Blur, emoji, decorative chips, sideways scroll (section 3) |
@@ -227,7 +227,7 @@ Source: `docs/research/ai_slop_ui.md` §4. A rule fails if you cannot point to e
 1. **Every visible element must have a job you can say in one sentence** (complete a task, show status, create hierarchy, or express a named part of the product's personality). No element stays only because it made the screen look more complete.
 2. **No decorative effect unless it marks real state or sits over content that needs it.** No gradient, glow, coloured shadow, left-border stripe, pill badge, chip, sparkle, or frosted glass "for polish." A badge is allowed when it reports something true (for example, a saved game that was edited). A stripe is allowed when it means error, selected, or active.
 3. **No blur or translucency that softens text or controls**, especially in sticky headers, tab bars, and toolbars on an iPhone. Use a solid surface unless something meaningful is actually visible behind the bar.
-4. **Every game must offer the same way out and the same way to save.** Leave, Log, Save, Delete, and Back must be present when they apply, labelled the same way, and sit in the same region of the screen from game to game. A missing Leave or Log on one title is a fail.
+4. **Every game must offer the same way out and the same way to save.** Pause, Finish, Delete, and Back must be present when they apply, labelled the same way, and sit in the same region of the screen from game to game. A missing Pause or Finish on one title is a fail.
 5. **Shared components must come from one system.** Headers, buttons, tabs, cards, type sizes, font weights, greys, radii, icon sizes, and spacing must repeat from a short scale. No one-off grey, no type sizes one or two pixels apart, no new corner radius for a single screen.
 6. **One thing on each screen must lead.** If you squint or blur the screenshot, the primary information and the primary action still stand out. Equal-weight cards, equal padding on every block, or several accent colours fighting for attention is a fail.
 7. **No card inside a card unless the inner object is distinct** (selectable, tappable as a unit, or a record of its own). Prefer spacing or a single divider to a second box.
@@ -265,7 +265,7 @@ Use the device harness (`pwtest/device262.js` or the newest `deviceNN.js`, via `
 - 3x sharpness (screenshot width = viewport × scale)
 - no status-bar band and no blur
 - every control at least 44px
-- the dock reads Undo | Leave | Log | Delete, with Undo disabled at start and no second Undo on screen
+- the dock reads Undo | Pause | Finish | Delete, with Undo disabled at start and no second Undo on screen
 - the nav reads Play / Tracker / Friends / History
 - on iPhone, every control at or below 112px (inclusive)
 - with a sheet open, the dock and nav are hidden

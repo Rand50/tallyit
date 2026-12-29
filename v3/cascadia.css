@@ -153,7 +153,7 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  min-height: calc(178px + var(--tt-sat-c, var(--tt-sat, 0px)));
   padding: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) 16px 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
@@ -182,6 +182,17 @@ body.theme-cascadia .ca-brand {
   font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1;
+  color: #163844;
+}
+body.theme-cascadia .ca-game-name {
+  position: relative;
+  z-index: 1;
+  margin: 6px 0 0;
+  text-align: center;
+  font-family: var(--ca-serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   color: #163844;
 }
 

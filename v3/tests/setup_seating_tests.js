@@ -23,9 +23,9 @@ function namesOf(list) {
 
 function castlePairsFromState(state) {
   if (state.twoPlayer) {
-    return state.players.map((p) => p.name + ' · Castle A & Castle B');
+    return state.players.map((p, i) => p.name + ' · Castle ' + (i * 2 + 1) + ' & Castle ' + (i * 2 + 2));
   }
-  return state.castles.map((c) => BTC.castleBuilders(state, state.castles.indexOf(c)));
+  return state.castles.map((c, i) => BTC.castleLabel(state, i) + ' · ' + BTC.castleBuilders(state, i));
 }
 
 function cityPairsFromState(state) {
@@ -102,7 +102,7 @@ t('reordered names change the previewed pairs 1-for-1 with scoring init', () => 
   assert.deepStrictEqual(S.previewTeams('betweentwocastles', names).items, castlePairsFromState(castles.state));
   assert.deepStrictEqual(S.previewTeams('betweentwocities', names).items, cityPairsFromState(cities.state));
   assert.deepStrictEqual(S.previewTeams('betweentwocastles', names).items, [
-    'Sam & Rand', 'Rand & Mia', 'Mia & Audrey', 'Audrey & Sam'
+    'Castle 1 · Sam & Rand', 'Castle 2 · Rand & Mia', 'Castle 3 · Mia & Audrey', 'Castle 4 · Audrey & Sam'
   ]);
 });
 
@@ -176,9 +176,9 @@ t('markup keeps friend search input outside the player list so reorder can prese
   assert.ok(searchAt > previewAt, 'friend search stays below the seating preview');
 });
 
-t('cache version is v119-recap-card-2026-12-29', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
+t('cache version is v120-optional-fixes-2026-12-29', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

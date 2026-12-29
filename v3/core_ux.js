@@ -1,4 +1,4 @@
-/* TallyIt v95 core usage polish: last night's crew, saved recent names,
+/* TallyIt v95 core usage polish: last crew, saved recent names,
    non-destructive setup removal, and + Name pills. Pure helpers export for Node. */
 (function (global) {
   'use strict';
@@ -62,7 +62,7 @@
       show: show,
       names: names,
       missing: missing,
-      label: "LAST NIGHT'S CREW · 1 TAP",
+      label: 'LAST CREW · 1 TAP',
       subtitle: names.join(', '),
       action: 'Add all'
     };

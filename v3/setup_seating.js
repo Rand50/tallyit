@@ -92,9 +92,9 @@
   function castlePreviewItems(state, L) {
     if (!state) return [];
     if (state.twoPlayer) {
-      return (state.players || []).map((p) => nameOf(p) + ' · Castle A & Castle B');
+      return (state.players || []).map((p, i) => nameOf(p) + ' · Castle ' + (i * 2 + 1) + ' & Castle ' + (i * 2 + 2));
     }
-    return (state.castles || []).map((_, i) => L.castleBuilders(state, i));
+    return (state.castles || []).map((_, i) => L.castleLabel(state, i) + ' · ' + L.castleBuilders(state, i));
   }
 
   function cityPreviewItems(state) {

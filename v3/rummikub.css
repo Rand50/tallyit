@@ -120,13 +120,21 @@ body.theme-rummikub .rk-mode-btn {
   border: none;
   background: transparent;
   color: rgba(226, 238, 255, 0.72);
-  padding: 0.3rem 0.62rem;
+  padding: 0.3rem 0.5rem;
   border-radius: 999px;
   font: 700 0.72rem var(--rk-font);
   letter-spacing: 0.01em;
   white-space: nowrap;
   transition: background .15s ease, color .15s ease, box-shadow .15s ease;
 }
+body.theme-rummikub .rk-low-note {
+  margin: 0;
+  text-align: right;
+  font: 700 0.78rem var(--rk-font);
+  letter-spacing: 0.04em;
+  color: #f4e7c3;
+}
+body.theme-rummikub #rk-shell[data-mode="classic"] .rk-low-note { display: none; }
 
 body.theme-rummikub .rk-mode-btn.active {
   background: var(--rk-ivory);

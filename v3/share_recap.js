@@ -479,9 +479,9 @@
     spoons: { banner: '#c4783a', wave: '#9a5424', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'spoons' },
     aeonsend: { banner: '#3a2e24', wave: '#241e18', ink: '#faf6ee', muted: '#d8c4a8', accent: '#ffc45c', score: '#f5b800', scrim: '#1b1713', motif: 'rift' },
     backgammon: { banner: '#c4a15a', wave: '#9a7840', ink: '#152238', muted: '#3a2a18', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'points' },
-    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#143328', motif: 'rails' },
+    tickettoride: { banner: '#347553', wave: '#24583c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#8a5a12', scrim: '#143328', motif: 'rails' },
     terraformingmars: { banner: '#e07a3c', wave: '#c45a24', ink: '#152238', muted: '#3a2014', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'hexes' },
-    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#143322', motif: 'tricks' },
+    euchre: { banner: '#2b7f4b', wave: '#1f6a3c', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#8a5a12', scrim: '#143322', motif: 'tricks' },
     wingspan: { banner: '#4aa3b0', wave: '#2f7d8a', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3338', motif: 'wings' },
     harmonies: { banner: '#3aa0ae', wave: '#247888', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#163840', motif: 'habitats' },
     cascadia: { banner: '#4caf6a', wave: '#2f8a4c', ink: '#152238', muted: '#1a3320', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#1a3320', motif: 'habitats' },
@@ -493,7 +493,7 @@
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
-    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#f5b800', scrim: '#1a2744', motif: 'marks' }
+    other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 
   function themeOf(gk) {
@@ -1528,7 +1528,7 @@
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
     root.setAttribute('data-game', recap.gameKey || 'other');
-    root.classList.toggle('is-logged', titleText === 'Game logged');
+    root.classList.toggle('is-logged', titleText === 'Game saved' || titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
   }
@@ -1542,7 +1542,7 @@
 
   async function openLoggedSheet(rec) {
     pendingRecord = clone(rec) || rec || null;
-    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game logged');
+    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game saved');
   }
 
   async function shareImage() {

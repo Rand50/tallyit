@@ -51,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           shopt -s nullglob
-          files=(tests/*.test.js v3/tests/*.js)
+          files=(tests/*.test.js tests/*_tests.js tests/safeupdate_scan.js v3/tests/*.js)
           if [ ${#files[@]} -eq 0 ]; then
             echo "no unit tests found"
             exit 1

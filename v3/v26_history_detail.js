@@ -113,7 +113,14 @@
     rec.endTime = payload.endTime || game.played_at || (base && base.endTime) || game.created_at || null;
     if (!Array.isArray(rec.rounds) || !rec.rounds.length) rec.rounds = Array.isArray(game.rounds) ? game.rounds : (rec.rounds || []);
     if (!Array.isArray(rec.players) || !rec.players.length) {
-      rec.players = (game.players || []).map((p) => ({ name: p.name || p.display_name, score: num(p.score), userId: p.user_id || null, isWinner: !!p.is_winner }));
+      rec.players = (game.players || []).map((p) => {
+        const row = { name: p.name || p.display_name, score: num(p.score), userId: p.user_id || null, isWinner: !!p.is_winner };
+        if (Array.isArray(p.members) && p.members.length) row.members = p.members;
+        if (p.team_id || p.teamId) row.team_id = p.team_id || p.teamId;
+        if (p.meta) row.meta = p.meta;
+        if (p.team === 0 || p.team === 1) row.team = p.team;
+        return row;
+      });
     }
     if (game.winner != null) rec.winner = game.winner;
     rec.created_by = game.created_by || rec.created_by || rec.createdBy || null;
@@ -491,9 +498,12 @@
   }
   function winnerBanner(model) {
     if (!model.winnerNames || !model.winnerNames.length) return `<div class="v26-hist-winner v26-hist-winner-none">No winner recorded</div>`;
-    const tied = model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1;
-    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (model.winnerNames.length > 1 ? 'Winners' : 'Winner');
-    return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
+    const grouped = teamStandingsRows(model);
+    const groupedWinners = grouped.filter((p) => p.isWinner).map((p) => p.name);
+    const winnerText = groupedWinners.length ? groupedWinners.join(', ') : model.winner;
+    const tied = groupedWinners.length > 1 || (model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1);
+    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (groupedWinners.length > 1 || model.winnerNames.length > 1 ? 'Winners' : 'Winner');
+    return `<div class="v26-hist-winner" data-winner="${esc(winnerText)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(winnerText)}</div></div></div>`;
   }
   // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
   function aeOutcome(rec) {
@@ -523,10 +533,40 @@
   const linkBadge = (name, userId) => { const l = LINKS[String(name || '').trim().toLowerCase()] || (userId ? 'Linked' : ''); return l ? `<span class="v26-hist-link" title="Linked account">${IC.link}<span>${esc(l)}</span></span>` : ''; };
   function playerLabel(p) {
     const team = p.members && p.members.length;
-    return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${p.members.map((m) => `<span class="v26-hist-member">${esc(m.name)}${linkBadge(m.name, m.userId)}</span>`).join('')}</span>` : ''}`;
+    return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${esc(p.members.map((m) => m.name).filter(Boolean).join(' · '))}</span>` : ''}`;
+  }
+  function teamKeyOf(p) {
+    if (!p) return null;
+    if (p.teamId || p.team_id) return 'id:' + String(p.teamId || p.team_id);
+    if (p.teamName) return 'name:' + String(p.teamName);
+    if (p.meta && p.meta.team_id) return 'id:' + String(p.meta.team_id);
+    if (p.meta && p.meta.team_name) return 'name:' + String(p.meta.team_name);
+    if (p.team === 0 || p.team === 1) return 'n:' + p.team;
+    return null;
+  }
+  function teamStandingsRows(model) {
+    const players = (model && model.players) || [];
+    if (players.some((p) => p.members && p.members.length)) return players;
+    const keyed = players.some((p) => teamKeyOf(p));
+    if (!keyed && model.gameKey !== 'euchre') return players;
+    const groups = new Map();
+    players.forEach((p, i) => {
+      const key = teamKeyOf(p) || (model.gameKey === 'euchre' ? 'n:' + (i < 2 ? 0 : 1) : 'solo:' + i);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
+    });
+    return [...groups.values()].map((members, i) => ({
+      index: i,
+      name: members[0].teamName || (members[0].meta && members[0].meta.team_name) || ('Team ' + (i + 1)),
+      members: members.map((m) => ({ name: m.name, userId: m.userId })),
+      score: members[0].score,
+      place: members[0].place,
+      isWinner: members[0].isWinner,
+      team: i
+    }));
   }
   function standings(model) {
-    const rows = model.players.slice().sort((a, b) => a.place - b.place || a.index - b.index);
+    const rows = teamStandingsRows(model).slice().sort((a, b) => a.place - b.place || a.index - b.index);
     const tied = {};
     rows.forEach((r) => {
       const key = r.place;

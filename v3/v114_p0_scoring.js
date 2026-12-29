@@ -27,7 +27,7 @@
     el.innerHTML = '<p class="v114-win-kicker">Target reached</p>'
       + '<p class="v114-win-title" id="v114-win-title"></p>'
       + '<div class="v114-win-acts">'
-      + '<button type="button" class="v114-win-btn" id="v114-win-log">Log</button>'
+      + '<button type="button" class="v114-win-btn" id="v114-win-log">Finish and save</button>'
       + '<button type="button" class="v114-win-btn v114-win-btn-ghost" id="v114-win-new">New Game</button>'
       + '</div>';
     placeWinBanner(el);

@@ -13,7 +13,7 @@
     { id: '7wonders', name: '7 Wonders', img: 'assets/games/7wonders.svg', art: 'assets/games/7wonders.svg', icon: '7', minPlayers: 3, maxPlayers: 7, defaultPlayers: 4,
       theme: 'theme-seven-wonders', versions: ['Base Game', 'With Leaders', 'With Cities', 'With Armada'], target: () => null, detailedLabel: 'Categories' },
     { id: 'carcassonne', name: 'Carcassonne', img: 'assets/games/carcassonne.svg', icon: 'C', minPlayers: 2,
-      versions: ['Classic (current scoring)', 'Older edition (small cities)', 'With Inns & Cathedrals', 'With other expansions'],
+      versions: ['Classic (current scoring)'],
       target: () => null, detailedLabel: 'Features' },
     { id: 'catan', name: 'Catan', img: 'assets/games/catan.svg', icon: '⬢', minPlayers: 2,
       versions: ['Base (to 10 VP)', 'Cities & Knights (to 13 VP)', 'Seafarers (to 12 VP)', '5-6 Player (to 10 VP)'],
@@ -636,7 +636,7 @@
   { const v25ShowViewCore = showView; showView = function showView(v) { return v25Fx(() => v25ShowViewCore(v)); }; }
 
   // ---------------- Home ----------------
-  function gameLabel(g) { return gameById(g.type).name; }
+  function gameLabel(g) { return (g && g.gameName) || gameById(g.type).name; }
   function resumeMeta(g) {
     if (!g) return 'Resume Active Game';
     const n = (g.players || []).length, teams = g.type === 'nertz' && g.nertzMode === 'teams';
@@ -747,6 +747,8 @@
     setHidden(byId('v21-setup-step'), !setup);
     ['v21-setup-header', 'v21-setup-spacer', 'v21-sticky-cta'].forEach((id) => setHidden(byId(id), !setup));
     const nm = byId('v21-setup-game-name'); if (nm) nm.textContent = gameById(selectedGame).name;
+    const customWrap = byId('setup-custom-name-wrap');
+    if (customWrap) customWrap.hidden = selectedGame !== 'other';
     v23ApplySetupTheme(setup);
     v21UpdateSetupMeta();
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
@@ -1278,7 +1280,11 @@
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
-    if (g.id === 'other') { currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = []; }
+    if (g.id === 'other') {
+      currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
+      const customName = ((byId('setup-custom-name') || {}).value || '').trim();
+      if (customName) currentGame.gameName = customName.slice(0, 80);
+    }
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1810,7 +1816,7 @@
   // ----- Generic (neutral) games -----
   function renderGeneric() {
     const g = gameById(currentGame.type);
-    byId('gen-title').textContent = g.name;
+    byId('gen-title').textContent = currentGame.gameName || g.name;
     const t = currentGame.target;
     const low = isLowGame(currentGame);
     byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${customRoundLabel()}`].filter(Boolean).join(' · ');
@@ -2314,15 +2320,25 @@
   }
   function renderCatanActions() {
     const p = scoringPlayer === null ? null : currentGame.players[scoringPlayer];
-    byId('score-form').innerHTML = CATAN_CATS.map((c) => {
+    const locked = scoringLockedByTarget();
+    const rows = CATAN_CATS.map((c) => {
       const have = p && p.breakdown ? (p.breakdown[c.key] || 0) : 0;
       const held = UNIQUE_CATS.includes(c.key) && have > 0;
-      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${scoringLockedByTarget() ? ' disabled' : ''}>
+      return `<button type="button" class="cg-act${held ? ' held' : ''}" data-cat="${c.key}" onclick="catanAction('${c.key}')" aria-label="${c.label}: add ${c.vp} VP"${locked ? ' disabled' : ''}>
           <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS[c.key]}" alt="" width="70" height="46" draggable="false">
           <span class="cg-act-txt"><span class="cg-act-title">${c.label}</span><span class="cg-act-vp">+${c.vp} VP${have ? `<span class="cg-act-count">${held ? '· held' : '· ×' + have}</span>` : ''}</span></span>
           <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </button>`;
-    }).join('');
+    });
+    const settlements = p && p.breakdown ? (p.breakdown.settlements || 0) : 0;
+    const cities = p && p.breakdown ? (p.breakdown.cities || 0) : 0;
+    const canUpgrade = !locked && settlements > 0 && cities < 4;
+    rows.push(`<button type="button" class="cg-act cg-act-upgrade" data-cat="upgrade" onclick="catanUpgradeCity()" aria-label="Upgrade to city: swap a settlement for a city and add 1 VP"${canUpgrade ? '' : ' disabled'}>
+          <img class="cg-act-ic" src="${CG_ASSET}${CG_ICONS.cities}" alt="" width="70" height="46" draggable="false">
+          <span class="cg-act-txt"><span class="cg-act-title">Upgrade to city</span><span class="cg-act-vp">+1 VP · settlement to city</span></span>
+          <span class="cg-act-chev" aria-hidden="true"><svg viewBox="0 0 12 18"><path d="M2.5 2.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </button>`);
+    byId('score-form').innerHTML = rows.join('');
   }
   function selectCatanPlayer(idx) {
     if (!isCatan() || !currentGame.players[idx]) return;
@@ -2377,6 +2393,22 @@
     if (!ok) return;
     cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', `.cg-act[data-cat="${key}"]`].concat(from !== null ? [`.cg-vp[data-vp="${from}"]`] : []));
     cgToast(`+${c.vp} VP ${me.name} · ${c.label}${from !== null ? ` (from ${currentGame.players[from].name})` : ''}`);
+  }
+  function catanUpgradeCity() {
+    if (scoringLockedByTarget()) return;
+    const idx = cgSelected(); if (idx === null) return;
+    const me = currentGame.players[idx];
+    const bd = { ...emptyBreakdown(), ...(me.breakdown || {}) };
+    if ((bd.settlements || 0) < 1) { cgToast(`${me.name} has no settlement to upgrade`); return; }
+    if ((bd.cities || 0) >= 4) { cgToast(`${me.name} already has 4 cities`); return; }
+    const ok = commitCatan((ps) => {
+      ps[idx].breakdown.settlements = (ps[idx].breakdown.settlements || 0) - 1;
+      ps[idx].breakdown.cities = (ps[idx].breakdown.cities || 0) + 1;
+      ps[idx].score += 1;
+    }, 'detailed', { player: idx, breakdown: { settlements: -1, cities: 1 }, upgrade: true });
+    if (!ok) return;
+    cgFeedback([`.cg-vp[data-vp="${idx}"]`, '#adj-val', '.cg-act[data-cat="upgrade"]', '.cg-act[data-cat="settlements"]', '.cg-act[data-cat="cities"]']);
+    cgToast(`+1 VP ${me.name} · Upgrade to city`);
   }
   function resetCatanScores() {
     if (!isCatan() || !currentGame.players.some((p) => p.score || Object.values(p.breakdown || {}).some(Boolean))) { cgToast('Scores are already 0'); return; }
@@ -3233,6 +3265,7 @@
     const g = rkEnsure(), up = rkUp();
     const shell = byId('rk-shell'); shell.dataset.mode = up ? 'up' : 'classic';
     [['up', up], ['classic', !up]].forEach(([k, on]) => { const b = byId('rk-mode-' + k); b.classList.toggle('active', on); b.setAttribute('aria-selected', String(on)); });
+    const lowNote = byId('rk-low-note'); if (lowNote) lowNote.hidden = !up;
     byId('rk-round-pill').textContent = 'Round ' + (g.rounds.length + 1);
     byId('rk-joker-label').textContent = up ? 'Joker +30' : 'Joker −30';
     byId('rk-joker-btn').setAttribute('aria-label', up ? 'Joker penalty: add 30 points' : 'Joker penalty: subtract 30 points');
@@ -6716,7 +6749,7 @@
     ftuCancelPausedPrompt: closePausedGamePrompt,
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
-    selectCatanPlayer, catanStep, catanAction, resetCatanScores,
+    selectCatanPlayer, catanStep, catanAction, catanUpgradeCity, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,

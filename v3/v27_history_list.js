@@ -183,12 +183,38 @@
 
   // ---------------- rendering ----------------
   const MAX_ROWS = 4;
+  function memberNames(p) {
+    return (p && Array.isArray(p.members) ? p.members : []).map((m) => (m && (m.name || m.display_name)) || '').filter(Boolean);
+  }
+  function teamRows(model, rec, gk) {
+    const players = (model && model.players) || [];
+    if (players.some((p) => memberNames(p).length)) return players;
+    const src = (rec && rec.players) || [];
+    const euchre = gk === 'euchre' || src.some((p) => p && (p.team === 0 || p.team === 1));
+    if (!euchre) return players;
+    const groups = [[], []];
+    (src.length ? src : players).forEach((p, i) => {
+      const team = p && (p.team === 0 || p.team === 1) ? p.team : (i < 2 ? 0 : 1);
+      groups[team].push(p);
+    });
+    return groups.filter((g) => g.length).map((members, i) => {
+      const hit = players.find((p) => p && p.team === i) || members[0] || {};
+      return {
+        index: i,
+        name: 'Team ' + (i + 1),
+        members: members.map((m) => ({ name: (m && (m.name || m.display_name)) || '' })).filter((m) => m.name),
+        score: Number(hit.score != null ? hit.score : members[0] && members[0].score) || 0,
+        place: hit.place || members[0] && members[0].place || (i + 1),
+        isWinner: !!(hit.isWinner || (members[0] && members[0].isWinner))
+      };
+    });
+  }
   function cardHtml(g, now) {
     const gk = gameKeyOf(g), meta = metaOf(gk), m = modelOf(g) || fallbackModel(g, gk);
     const name = (m && m.gameName) || meta.name;
     const ver = variationOf(g, m);
     const t = whenOf(g);
-    const rows = (m.players || []).slice().sort((a, b) => (a.place - b.place) || (a.index - b.index));
+    const rows = teamRows(m, g, gk).slice().sort((a, b) => (a.place - b.place) || (a.index - b.index));
     const shown = rows.slice(0, MAX_ROWS), extra = rows.length - shown.length;
     const spoons = gk === 'spoons';
     const li = shown.map((p) => {
@@ -196,7 +222,9 @@
         ? `<span class="v27-hl-out">${p.isWinner ? 'Winner' : p.eliminatedRound != null ? 'Out in round ' + esc(p.eliminatedRound) : 'Still in'}</span>`
         : `<span class="v27-hl-score">${esc(minus(p.score))}</span>`;
       const disc = p.isWinner ? IC.crown : esc(p.place);
-      return `<li class="v27-hl-st${p.isWinner ? ' is-winner' : ''}"><span class="v27-hl-place" aria-label="${p.isWinner ? 'Winner' : 'Place ' + esc(p.place)}">${disc}</span><span class="v27-hl-pname">${esc(p.name)}</span>${right}</li>`;
+      const names = memberNames(p);
+      const who = `<span class="v27-hl-who"><span class="v27-hl-pname">${esc(p.name)}</span>${names.length ? `<span class="v27-hl-members">${esc(names.join(' · '))}</span>` : ''}</span>`;
+      return `<li class="v27-hl-st${p.isWinner ? ' is-winner' : ''}"><span class="v27-hl-place" aria-label="${p.isWinner ? 'Winner' : 'Place ' + esc(p.place)}">${disc}</span>${who}${right}</li>`;
     }).join('');
     // same rule as the classic list: "Shared by" only when another player created the game (never on my own games)
     const me = (() => { const E = ENG(); try { return (E && E.user && E.user()) || null; } catch (_) { return null; } })();

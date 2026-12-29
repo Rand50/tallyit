@@ -144,7 +144,7 @@
     $('bg-prompt').hidden = !!s.over;
     var over = $('bg-over');
     over.hidden = !s.over;
-    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Log the game from the dock.';
+    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish the game from the dock.';
     renderHistory(s);
   }
 
