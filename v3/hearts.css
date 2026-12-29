@@ -346,9 +346,11 @@ body.theme-hearts .ht-player-rows {
 body.theme-hearts .ht-row {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
   align-items: stretch;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 7px;
   background: var(--ht-card);
   border: 1.25px solid var(--ht-line);
   border-radius: 10px;
@@ -357,11 +359,13 @@ body.theme-hearts .ht-row {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   align-items: stretch;
-  gap: 8px;
-  width: 100%;
+  width: auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -370,6 +374,14 @@ body.theme-hearts .ht-row-pick {
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+body.theme-hearts .ht-row-pick .ht-row-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+body.theme-hearts .ht-row-pick .ht-row-right {
+  grid-column: 2;
+  grid-row: 1 / -1;
 }
 
 body.theme-hearts .ht-row.is-selected {
@@ -464,6 +476,10 @@ body.theme-hearts .ht-delta-tag {
 
 /* Inline Hand Entry Controls (Hearts 0-13 stepper + Q-Spades + optional J-Diamonds + Moon) */
 body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;

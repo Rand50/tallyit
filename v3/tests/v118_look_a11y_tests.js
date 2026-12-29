@@ -37,8 +37,12 @@ t('#25 Catan name column is flexible and Libertalia name is not capped at 26%', 
   assert.match(catan, /grid-template-columns:\s*44px minmax\(0,\s*1fr\) auto 40px/);
   assert.doesNotMatch(read('v3/v118_look_a11y.css'), /grid-template-columns:\s*44px 74px 1fr 40px/);
   const lb = read('v3/libertalia.css') + read('v3/v118_look_a11y.css');
-  assert.match(read('v3/v118_look_a11y.css'), /\.lb-name \{ width:\s*auto; \}/);
+  assert.match(lb, /table-layout:\s*fixed/);
+  assert.match(lb, /\.lb-name \{[\s\S]*min-width:\s*0/);
   assert.match(lb, /text-overflow:\s*ellipsis/);
+  assert.match(lb, /width:\s*4\.15rem/);
+  assert.match(lb, /\.lb-total-cell \{ width:\s*3\.25rem/);
+  assert.doesNotMatch(lb, /nth-child\(n\+2\)[^{]*\{[^}]*width:\s*1%/);
 });
 
 t('#26 Catan/Nertz History and Azul/Cascadia/Libertalia use loaded fonts', () => {
@@ -48,18 +52,20 @@ t('#26 Catan/Nertz History and Azul/Cascadia/Libertalia use loaded fonts', () =>
   assert.match(hist, /data-game="azul"[^}]*Fraunces/);
   assert.match(hist, /data-game="cascadia"[^}]*Fraunces/);
   assert.match(hist, /data-game="libertalia"[^}]*Fraunces/);
-  assert.match(read('v3/azul.css'), /Fraunces/);
+  assert.match(read('v3/azul.css'), /--az-serif:\s*"Fraunces", Georgia/);
   assert.match(read('v3/azul.css'), /Figtree/);
-  assert.match(read('v3/cascadia.css'), /Fraunces/);
+  assert.match(read('v3/cascadia.css'), /--ca-serif:\s*"Fraunces", Georgia/);
   assert.match(read('v3/cascadia.css'), /Figtree/);
-  assert.match(read('v3/libertalia.css'), /Fraunces/);
+  assert.match(read('v3/libertalia.css'), /--lb-serif:\s*"Fraunces", Georgia/);
   assert.match(read('v3/libertalia.css'), /Figtree/);
+  assert.doesNotMatch(read('v3/azul.css') + read('v3/cascadia.css') + read('v3/libertalia.css'), /Georgia,\s*"Fraunces"/);
   const setup = read('v3/v23_setup_themes.css');
-  assert.match(setup, /setup-theme-azul[\s\S]*Fraunces/);
-  assert.match(setup, /setup-theme-cascadia[\s\S]*Fraunces/);
-  assert.match(setup, /setup-theme-libertalia[\s\S]*Fraunces/);
+  assert.match(setup, /setup-theme-azul[\s\S]*"Fraunces", Georgia/);
+  assert.match(setup, /setup-theme-cascadia[\s\S]*"Fraunces", Georgia/);
+  assert.match(setup, /setup-theme-libertalia[\s\S]*"Fraunces", Georgia/);
+  assert.doesNotMatch(setup, /Georgia,\s*"Fraunces"/);
   const fonts = read('v3/shell.html');
-  assert.match(fonts, /family=Fraunces/);
+  assert.match(fonts, /family=Fraunces:[^"']*700/);
   assert.match(fonts, /family=Figtree/);
   assert.match(fonts, /family=Marcellus/);
   assert.match(fonts, /family=Cinzel/);
@@ -119,6 +125,10 @@ t('#29 Hearts rows and Feed cards have no nested interactive parents', () => {
   const engine = read('v3/engine.js');
   assert.match(engine, /ht-row-pick/);
   assert.doesNotMatch(engine, /class="ht-row[^"]*"[^>]*role="button"/);
+  const hearts = read('v3/hearts.css') + read('v3/v118_look_a11y.css');
+  assert.match(hearts, /\.ht-row \{[\s\S]*grid-template-columns:\s*1fr auto/);
+  assert.match(hearts, /grid-template-columns:\s*subgrid/);
+  assert.match(hearts, /\.ht-controls \{[\s\S]*grid-column:\s*1/);
   const feed = read('v3/v30_feed.js');
   assert.match(feed, /v30-fd-open/);
   assert.match(feed, /removeAttribute\('role'\)/);

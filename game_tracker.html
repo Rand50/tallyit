@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
 <!-- ===================== NEUTRAL (GAME-AGNOSTIC) THEME ===================== -->
 <style id="auto-update-css">
@@ -7759,9 +7759,11 @@ body.theme-hearts .ht-player-rows {
 body.theme-hearts .ht-row {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
   align-items: stretch;
-  gap: 8px;
+  column-gap: 8px;
+  row-gap: 7px;
   background: var(--ht-card);
   border: 1.25px solid var(--ht-line);
   border-radius: 10px;
@@ -7770,11 +7772,13 @@ body.theme-hearts .ht-row {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   align-items: stretch;
-  gap: 8px;
-  width: 100%;
+  width: auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -7783,6 +7787,14 @@ body.theme-hearts .ht-row-pick {
   font: inherit;
   text-align: left;
   cursor: pointer;
+}
+body.theme-hearts .ht-row-pick .ht-row-head {
+  grid-column: 1;
+  grid-row: 1;
+}
+body.theme-hearts .ht-row-pick .ht-row-right {
+  grid-column: 2;
+  grid-row: 1 / -1;
 }
 
 body.theme-hearts .ht-row.is-selected {
@@ -7877,6 +7889,10 @@ body.theme-hearts .ht-delta-tag {
 
 
 body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -12780,7 +12796,7 @@ body.theme-cascadia {
   --ca-log: #2f6b45;
   --ca-log-deep: #245536;
   --ca-line: rgba(34, 51, 59, 0.16);
-  --ca-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --ca-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--ca-cream);
   background-image: none;
@@ -13222,7 +13238,7 @@ body.theme-cascadia {
   --ls-field: #f8f3e6;
   --ls-acc: #2f6b45;
   --ls-acc-ink: #f7fbfc;
-  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-cascadia #ca-shell button:focus-visible,
 body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }
@@ -13298,7 +13314,7 @@ body.theme-azul {
   --az-gold-deep: #e8b858;
   --az-cobalt: #1d4f91;
   --az-line: rgba(74, 35, 18, 0.16);
-  --az-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --az-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --az-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--az-cream);
   background-image: none;
@@ -13830,7 +13846,7 @@ body.theme-azul {
   --ls-field: #faf2e1;
   --ls-acc: #c84b18;
   --ls-acc-ink: #fff8ea;
-  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-azul #az-shell button:focus-visible,
 body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }
@@ -17485,7 +17501,7 @@ body.theme-libertalia {
   --lb-brass-deep: #8a6414;
   --lb-ivory: #fbf6ea;
   --lb-line: rgba(58, 42, 22, 0.28);
-  --lb-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --lb-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--lb-page);
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
@@ -17691,7 +17707,7 @@ body.theme-libertalia .lb-ledger-wrap {
 body.theme-libertalia .lb-ledger {
   width: 100%;
   border-collapse: collapse;
-  table-layout: auto;
+  table-layout: fixed;
 }
 body.theme-libertalia .lb-ledger th,
 body.theme-libertalia .lb-ledger td {
@@ -17725,11 +17741,21 @@ body.theme-libertalia .lb-col.is-pick {
 }
 body.theme-libertalia .lb-ledger tbody tr:last-child th,
 body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
-body.theme-libertalia .lb-name { width: auto; text-align: left; }
-body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
-body.theme-libertalia .lb-ledger tbody td:nth-child(n+2) { width: 1%; white-space: nowrap; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+}
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+  width: 4.15rem;
+  white-space: nowrap;
+}
 body.theme-libertalia .lb-name-btn {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0 8px;
   border: 0;
@@ -17756,7 +17782,8 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-total-cell { width: 1%; }
+body.theme-libertalia .lb-ledger thead th:last-child,
+body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -17900,7 +17927,7 @@ body.theme-libertalia {
   --ls-field: #efe0b8;
   --ls-acc: #c4922a;
   --ls-acc-ink: #2a1c0c;
-  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-libertalia #lb-shell button:focus-visible,
 body.theme-libertalia #lb-shell input:focus-visible {
@@ -17936,6 +17963,10 @@ body.theme-libertalia #gf-hist-players { display: none; }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
   body.theme-libertalia .lb-col { min-height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) { width: 5.4rem; }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 4.2rem; }
   body.theme-libertalia .lb-name-btn { font-size: 22px; min-height: 64px; padding: 0 14px; }
   body.theme-libertalia .lb-cell { min-height: 64px; font-size: 24px; }
   body.theme-libertalia .lb-doubloon { width: 52px; height: 52px; font-size: 20px; }
@@ -21220,8 +21251,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8c7054;
   --st-chip-bg: #f8f0df;
   --st-chip-text: #382515;
-  --st-font-display: Georgia, "Fraunces", "Palatino Linotype", Palatino, serif;
-  --st-font-body: Georgia, "Fraunces", "Iowan Old Style", Palatino, serif;
+  --st-font-display: "Fraunces", Georgia, "Palatino Linotype", Palatino, serif;
+  --st-font-body: "Fraunces", Georgia, "Iowan Old Style", Palatino, serif;
   background-size: auto, 720px auto;
 }
 
@@ -21405,7 +21436,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a7166;
   --st-chip-bg: #f2ece0;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21433,7 +21464,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6e756c;
   --st-chip-bg: #edf1ec;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21723,7 +21754,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a7b68;
   --st-chip-bg: #fffaf1;
   --st-chip-text: #1c2430;
-  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
+  --st-font-display: "Fraunces", Georgia, "Times New Roman", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-euchre .card,
@@ -21743,7 +21774,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
 #setup-screen.setup-theme-euchre .eu-setup-pairs {
   margin: 0 0 10px;
-  font-family: Georgia, "Fraunces", "Times New Roman", serif;
+  font-family: "Fraunces", Georgia, "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
   color: #1a2744;
@@ -21859,7 +21890,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A7E84;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1A3340;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #hm-setup { display: none; }
@@ -21927,7 +21958,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fff8ea;
   --st-chip-text: #4a2312;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21955,7 +21986,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5844;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #172A40;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21983,7 +22014,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a7e84;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #22333b;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -22025,7 +22056,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A5840;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #2A2118;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -22053,7 +22084,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5840;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-betweentwocastles,
@@ -22169,7 +22200,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a4a30;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #3a2414;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #vt-setup { display: none; }
@@ -22241,7 +22272,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a684c;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -22270,7 +22301,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6b5330;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #3a2a16;
-  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
@@ -23741,15 +23772,15 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
-.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
+.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
+.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: "Fraunces", Georgia, "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -27452,9 +27483,9 @@ body.lt-guest-on {
 }
 .lt-sheet[data-game="azul"], .lt-guest[data-game="azul"], body.lt-guest-on[data-game="azul"] {
   --lt-page: #f6ebcf; --lt-surf: #fff8ea; --lt-field: #faf2e1; --lt-ink: #4a2312; --lt-muted: #6a3b24;
-  --lt-line: #c84b18; --lt-acc: #1d4f91; --lt-acc-ink: #fff8ea; --lt-score: #1d4f91; --lt-lead: #c84b18;
+  --lt-line: #c84b18; --lt-acc: #1d4f91; --lt-acc-ink: #fff8ea; --lt-score: #1d4f91; --lt-lead: #bf4414;
   --lt-chip: #f6ebcf; --lt-track: #f6ebcf; --lt-bar: #1d4f91; --lt-flash: #f2c66d;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/azul/azul-panorama.jpg");
 }
 .lt-sheet[data-game="euchre"], .lt-guest[data-game="euchre"], body.lt-guest-on[data-game="euchre"] {
@@ -27468,14 +27499,14 @@ body.lt-guest-on {
   --lt-page: #f5eee0; --lt-surf: #fffaf0; --lt-field: #f8f3e6; --lt-ink: #22333b; --lt-muted: #4d5d64;
   --lt-line: #175c6e; --lt-acc: #175c6e; --lt-acc-ink: #ffffff; --lt-score: #175c6e; --lt-lead: #2f6b45;
   --lt-chip: #f5eee0; --lt-track: #f5eee0; --lt-bar: #175c6e; --lt-flash: #f8f3e6;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/cascadia/cascadia-panorama.jpg");
 }
 .lt-sheet[data-game="libertalia"], .lt-guest[data-game="libertalia"], body.lt-guest-on[data-game="libertalia"] {
   --lt-page: #dcc48a; --lt-surf: #f6e7c4; --lt-field: #fffaf0; --lt-ink: #3a2a16; --lt-muted: #6b5330;
   --lt-line: #8a6414; --lt-acc: #8a6414; --lt-acc-ink: #fffaf0; --lt-score: #3a2a16; --lt-lead: #8a6414;
   --lt-chip: #e8d3a4; --lt-track: #e8d3a4; --lt-bar: #8a6414; --lt-flash: #f3e4bf;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/libertalia/libertalia-header-a.jpg");
 }
 .lt-sheet[data-game="carcassonne"], .lt-guest[data-game="carcassonne"], body.lt-guest-on[data-game="carcassonne"] {
@@ -31453,12 +31484,27 @@ body.theme-catan #catan-board .cg-row {
 }
 body.theme-catan #catan-board .cg-name { min-width: 0; }
 
-/* 25. Libertalia names take remaining table width; voyage/total stay compact. */
-body.theme-libertalia .lb-ledger { table-layout: auto; }
-body.theme-libertalia .lb-name { width: auto; }
-body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
-body.theme-libertalia .lb-ledger tbody td:nth-child(n+2),
-body.theme-libertalia .lb-total-cell { width: 1%; white-space: nowrap; }
+/* 25. Libertalia names use leftover width and ellipsize; Voyage and Total stay on screen. */
+body.theme-libertalia .lb-ledger { table-layout: fixed; width: 100%; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+}
+body.theme-libertalia .lb-name-btn {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+  width: 4.15rem;
+  white-space: nowrap;
+}
+body.theme-libertalia .lb-ledger thead th:last-child,
+body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
 
 /* 27. Flip 7 log warn: darker ink on the cream sheet. Score colors stay as on main. */
 body.theme-flip7 #v21-end-game-modal .v21-log-zero-warn,
@@ -31483,13 +31529,21 @@ body.theme-cascadia .ca-hero {
   padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px)));
 }
 
-/* 29. Hearts row pick is a sibling of the steppers, not a parent. */
-body.theme-hearts .ht-row-pick {
-  display: grid;
+/* 29. Hearts row pick stays a sibling of the steppers. Layout matches main:
+   name on line 1, stepper + Q + Points on line 2, moon wraps to line 3. */
+body.theme-hearts .ht-row {
   grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto;
+  column-gap: 8px;
+  row-gap: 7px;
+}
+body.theme-hearts .ht-row-pick {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
   align-items: stretch;
-  gap: 8px;
-  width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
@@ -31499,8 +31553,11 @@ body.theme-hearts .ht-row-pick {
   text-align: left;
   cursor: pointer;
 }
-body.theme-hearts .ht-row {
-  grid-template-columns: 1fr;
+body.theme-hearts .ht-controls {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 1;
 }
 
 /* 29. Feed open control looks like the card body; reactions stay outside it. */

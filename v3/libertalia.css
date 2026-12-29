@@ -11,7 +11,7 @@ body.theme-libertalia {
   --lb-brass-deep: #8a6414;
   --lb-ivory: #fbf6ea;
   --lb-line: rgba(58, 42, 22, 0.28);
-  --lb-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --lb-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--lb-page);
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
@@ -217,7 +217,7 @@ body.theme-libertalia .lb-ledger-wrap {
 body.theme-libertalia .lb-ledger {
   width: 100%;
   border-collapse: collapse;
-  table-layout: auto;
+  table-layout: fixed;
 }
 body.theme-libertalia .lb-ledger th,
 body.theme-libertalia .lb-ledger td {
@@ -251,11 +251,21 @@ body.theme-libertalia .lb-col.is-pick {
 }
 body.theme-libertalia .lb-ledger tbody tr:last-child th,
 body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
-body.theme-libertalia .lb-name { width: auto; text-align: left; }
-body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
-body.theme-libertalia .lb-ledger tbody td:nth-child(n+2) { width: 1%; white-space: nowrap; }
+body.theme-libertalia .lb-name {
+  width: auto;
+  min-width: 0;
+  overflow: hidden;
+  text-align: left;
+}
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+  width: 4.15rem;
+  white-space: nowrap;
+}
 body.theme-libertalia .lb-name-btn {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 0 8px;
   border: 0;
@@ -282,7 +292,8 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-total-cell { width: 1%; }
+body.theme-libertalia .lb-ledger thead th:last-child,
+body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -426,7 +437,7 @@ body.theme-libertalia {
   --ls-field: #efe0b8;
   --ls-acc: #c4922a;
   --ls-acc-ink: #2a1c0c;
-  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-libertalia #lb-shell button:focus-visible,
 body.theme-libertalia #lb-shell input:focus-visible {
@@ -462,6 +473,10 @@ body.theme-libertalia #gf-hist-players { display: none; }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
   body.theme-libertalia .lb-col { min-height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) { width: 5.4rem; }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 4.2rem; }
   body.theme-libertalia .lb-name-btn { font-size: 22px; min-height: 64px; padding: 0 14px; }
   body.theme-libertalia .lb-cell { min-height: 64px; font-size: 24px; }
   body.theme-libertalia .lb-doubloon { width: 52px; height: 52px; font-size: 20px; }

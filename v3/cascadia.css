@@ -13,7 +13,7 @@ body.theme-cascadia {
   --ca-log: #2f6b45;
   --ca-log-deep: #245536;
   --ca-line: rgba(34, 51, 59, 0.16);
-  --ca-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-serif: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
   --ca-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--ca-cream);
   background-image: none;
@@ -455,7 +455,7 @@ body.theme-cascadia {
   --ls-field: #f8f3e6;
   --ls-acc: #2f6b45;
   --ls-acc-ink: #f7fbfc;
-  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
+  --ls-head-font: "Fraunces", Georgia, "Times New Roman", serif;
 }
 body.theme-cascadia #ca-shell button:focus-visible,
 body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }

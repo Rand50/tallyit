@@ -612,9 +612,9 @@ body.lt-guest-on {
 }
 .lt-sheet[data-game="azul"], .lt-guest[data-game="azul"], body.lt-guest-on[data-game="azul"] {
   --lt-page: #f6ebcf; --lt-surf: #fff8ea; --lt-field: #faf2e1; --lt-ink: #4a2312; --lt-muted: #6a3b24;
-  --lt-line: #c84b18; --lt-acc: #1d4f91; --lt-acc-ink: #fff8ea; --lt-score: #1d4f91; --lt-lead: #c84b18;
+  --lt-line: #c84b18; --lt-acc: #1d4f91; --lt-acc-ink: #fff8ea; --lt-score: #1d4f91; --lt-lead: #bf4414;
   --lt-chip: #f6ebcf; --lt-track: #f6ebcf; --lt-bar: #1d4f91; --lt-flash: #f2c66d;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/azul/azul-panorama.jpg");
 }
 .lt-sheet[data-game="euchre"], .lt-guest[data-game="euchre"], body.lt-guest-on[data-game="euchre"] {
@@ -628,14 +628,14 @@ body.lt-guest-on {
   --lt-page: #f5eee0; --lt-surf: #fffaf0; --lt-field: #f8f3e6; --lt-ink: #22333b; --lt-muted: #4d5d64;
   --lt-line: #175c6e; --lt-acc: #175c6e; --lt-acc-ink: #ffffff; --lt-score: #175c6e; --lt-lead: #2f6b45;
   --lt-chip: #f5eee0; --lt-track: #f5eee0; --lt-bar: #175c6e; --lt-flash: #f8f3e6;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/cascadia/cascadia-panorama.jpg");
 }
 .lt-sheet[data-game="libertalia"], .lt-guest[data-game="libertalia"], body.lt-guest-on[data-game="libertalia"] {
   --lt-page: #dcc48a; --lt-surf: #f6e7c4; --lt-field: #fffaf0; --lt-ink: #3a2a16; --lt-muted: #6b5330;
   --lt-line: #8a6414; --lt-acc: #8a6414; --lt-acc-ink: #fffaf0; --lt-score: #3a2a16; --lt-lead: #8a6414;
   --lt-chip: #e8d3a4; --lt-track: #e8d3a4; --lt-bar: #8a6414; --lt-flash: #f3e4bf;
-  --lt-head: Georgia, "Fraunces", Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
+  --lt-head: "Fraunces", Georgia, Palatino, serif; --lt-body: "Avenir Next", "Figtree", "Segoe UI", sans-serif;
   --lt-art: url("assets/libertalia/libertalia-header-a.jpg");
 }
 .lt-sheet[data-game="carcassonne"], .lt-guest[data-game="carcassonne"], body.lt-guest-on[data-game="carcassonne"] {
