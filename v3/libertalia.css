@@ -257,10 +257,14 @@ body.theme-libertalia .lb-name {
   overflow: hidden;
   text-align: left;
 }
-body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
-body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
-  width: 3.7rem;
-  white-space: nowrap;
+@media (max-width: 699px) {
+  body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) {
+    width: 3.7rem;
+    white-space: nowrap;
+  }
+  body.theme-libertalia .lb-ledger thead th:last-child,
+  body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
 }
 body.theme-libertalia .lb-name-btn {
   width: 100%;
@@ -292,8 +296,6 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-ledger thead th:last-child,
-body.theme-libertalia .lb-total-cell { width: 3.25rem; white-space: nowrap; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -473,10 +475,18 @@ body.theme-libertalia #gf-hist-players { display: none; }
   body.theme-libertalia .lb-chart { width: 240px; height: 240px; right: 8px; bottom: 24px; }
   body.theme-libertalia .lb-ledger thead th { height: 52px; font-size: 15px; }
   body.theme-libertalia .lb-col { min-height: 52px; font-size: 15px; }
+  body.theme-libertalia .lb-ledger thead th:first-child,
+  body.theme-libertalia .lb-name {
+    width: 260px;
+    max-width: 260px;
+  }
   body.theme-libertalia .lb-ledger thead th:nth-child(n+2):nth-child(-n+4),
-  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4) { width: 5.4rem; }
+  body.theme-libertalia .lb-ledger tbody td:nth-child(n+2):nth-child(-n+4),
   body.theme-libertalia .lb-ledger thead th:last-child,
-  body.theme-libertalia .lb-total-cell { width: 4.2rem; }
+  body.theme-libertalia .lb-total-cell {
+    width: calc((100% - 260px) / 4);
+    white-space: nowrap;
+  }
   body.theme-libertalia .lb-name-btn { font-size: 22px; min-height: 64px; padding: 0 14px; }
   body.theme-libertalia .lb-cell { min-height: 64px; font-size: 24px; }
   body.theme-libertalia .lb-doubloon { width: 52px; height: 52px; font-size: 20px; }

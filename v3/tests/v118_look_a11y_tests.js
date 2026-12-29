@@ -43,6 +43,11 @@ t('#25 Catan name column is flexible and Libertalia name is not capped at 26%', 
   assert.match(lb, /width:\s*3\.7rem/);
   assert.match(lb, /\.lb-total-cell \{ width:\s*3\.25rem/);
   assert.doesNotMatch(lb, /nth-child\(n\+2\)[^{]*\{[^}]*width:\s*1%/);
+  const v118 = read('v3/v118_look_a11y.css');
+  assert.match(v118, /@media \(max-width:\s*699px\)[\s\S]*width:\s*3\.7rem/);
+  assert.doesNotMatch(v118.replace(/@media \(max-width:\s*699px\)\s*\{[\s\S]*?\n\}/, ''), /width:\s*3\.7rem/);
+  assert.match(v118, /@media \(min-width:\s*700px\)[\s\S]*max-width:\s*260px/);
+  assert.match(read('v3/libertalia.css'), /@media \(min-width:\s*700px\)[\s\S]*max-width:\s*260px/);
 });
 
 t('#26 Catan/Nertz History and Azul/Cascadia/Libertalia use loaded fonts', () => {
