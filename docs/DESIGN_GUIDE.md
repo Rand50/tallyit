@@ -4,7 +4,7 @@ Read this whenever you add a game or touch shared chrome. Every number here come
 
 **The core rule:** every element needs a reason to exist and a reason for where it sits. A game's personality (official art, its own palette) is a valid reason.
 
-Contents: [1 Shared components](#1-shared-components) · [2 Safe area](#2-safe-area-and-the-112px-line) · [3 Global bans](#3-global-bans) · [4 Themes](#4-what-a-theme-may-and-may-not-change) · [5 Anti-slop checklist](#5-anti-slop-checklist-20-rules) · [6 Device sweep](#6-device-sweep) · [7 Adding a game](#7-adding-a-new-game-checklist) · [8 Known issues](#8-known-issues)
+Contents: [1 Shared components](#1-shared-components) · [1.13 Live Table](#113-live-table-matches-the-current-game) · [2 Safe area](#2-safe-area-and-the-112px-line) · [3 Global bans](#3-global-bans) · [4 Themes](#4-what-a-theme-may-and-may-not-change) · [5 Anti-slop checklist](#5-anti-slop-checklist-20-rules) · [6 Device sweep](#6-device-sweep) · [7 Adding a game](#7-adding-a-new-game-checklist) · [8 Known issues](#8-known-issues)
 
 ---
 
@@ -144,6 +144,22 @@ Every game uses these components as they are. A theme may reskin them (section 4
 - **Log / History / Feed:** if the timer was used, the Log sheet shows `Game duration: 42m` with Clear. `duration_seconds` is stored on the local history record and in `games.payload` / `payload.meta`. History list, History detail, and Feed cards show a quiet duration label only when that value is present.
 - Hidden while a sheet is open. 44px taps, solid dock colours, no blur, no emoji.
 
+### 1.13 Live Table matches the current game
+
+- The Live Table host sheet (**Extras > Live Table**) and the joined viewer (`?join=CODE`) must match the current game's aesthetic through that game's `data-game` Live Table theme tokens: palette, fonts, surfaces, and the game's original non-IP header art. Never use box art on Live Table. Box art stays on Play picker tiles only.
+- Custom and unknown games fall back to Warm Editorial Tabletop (`#F6F2EA` / `#FBF8F3` / `#E5DEC9` / `#1A1816` + Fraunces).
+- Text on every themed variant meets WCAG AA (at least 4.5:1 for body text). The Join a Live Table input stays keyboard-safe: the sheet lifts above the iOS keyboard so the field stays visible.
+- Tokens live in `v3/live_table.css`. Defaults sit on `.lt-sheet, .lt-guest, body.lt-guest-on`. Each game adds one block:
+
+```css
+.lt-sheet[data-game="<key>"], .lt-guest[data-game="<key>"], body.lt-guest-on[data-game="<key>"] {
+  --lt-page: …; --lt-surf: …; --lt-ink: …; --lt-page-ink: …;
+  --lt-head: …; --lt-body: …; --lt-art: url("assets/…"); /* or none */
+}
+```
+
+  Use the same `<key>` as `game.type`. `v3/live_table.js` (`themeKey`) sets `data-game` on the host sheet, the guest viewer, and `body.lt-guest-on`. A new key also needs a line in `THEME_KEYS` in that file. `--lt-art` is the game's original header or table texture, never `*-box-art` or a Play tile image. `--lt-page-ink` is the text colour on `--lt-page`; `--lt-qr` is the QR foreground on white.
+
 ---
 
 ## 2. Safe area and the 112px line
@@ -279,6 +295,7 @@ Use with the tallyit-add-game skill and `docs/TEAM.md` → *Adding a game*.
 - [ ] The Play tile uses official or approved art. The 6-column desktop grid still holds (§1.8).
 - [ ] Accent text is at least 4.5:1 in Setup and scoring (rule 13).
 - [ ] One line in `GAMES` in `v3/v38_feedback.js` (name + Log-sheet palette) so the Feedback button and sheet wear the game's colours (§1.11).
+- [ ] Add the game's Live Table theme tokens and screenshot the host + joined viewer on phone/iPad/desktop (§1.13).
 - [ ] Device sweep at all four sizes (§6). Anti-slop pass or fail for each rule (§5). Screenshots attached to the report.
 - [ ] Rand approves the look before release. Only Release & QA merges, bumps `BUILD` and `CACHE_NAME`, and deploys.
 
