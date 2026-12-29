@@ -149,13 +149,13 @@
 
 /* ---------- theme tokens: colour, type, texture only (values = the game's History-detail palette) ---------- */
 body.theme-catan { --ls-surf: #f4e6c4; --ls-ink: #3b2814; --ls-muted: #6a4d2a; --ls-line: rgba(59,40,20,.22); --ls-field: #fffaf0; --ls-acc: #8a3418; --ls-acc-ink: #fff4dc;
-  --ls-head-font: Georgia, 'Times New Roman', serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
+  --ls-head-font: 'Marcellus', 'Cinzel', 'Crimson Text', Georgia, serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
 body.theme-flip7 { --ls-surf: #f5f1e4; --ls-ink: #223266; --ls-muted: #5a6690; --ls-line: rgba(34,50,102,.18); --ls-field: #ffffff; --ls-acc: #c41e8d; --ls-acc-ink: #ffffff; }
 body.theme-seven-wonders { --ls-surf: #f8f0df; --ls-ink: #382515; --ls-muted: #7a5e42; --ls-line: rgba(56,37,21,.18); --ls-field: #fffaf0; --ls-acc: #9e4822; --ls-acc-ink: #fff7ea; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-carcassonne { --ls-surf: #faf3e0; --ls-ink: #23160a; --ls-muted: #6c5537; --ls-line: rgba(35,22,10,.18); --ls-field: #fffaf0; --ls-acc: #4f371c; --ls-acc-ink: #faf3e0; }
 body.theme-ohhell { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #555a53; --ls-line: rgba(62,77,68,.2); --ls-field: #ffffff; --ls-acc: #115539; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-hearts { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #5c554c; --ls-line: rgba(79,74,68,.2); --ls-field: #ffffff; --ls-acc: #9a1b22; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
-body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: Georgia, 'Times New Roman', serif; }
+body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: 'Cinzel', 'EB Garamond', Georgia, serif; }
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }

@@ -1,7 +1,7 @@
 /* Flip 7 theme: coastal teal + cream cards + indigo ink. Every rule is scoped to body.theme-flip7. */
 body.theme-flip7 {
   --f7-ink: #223266; --f7-ink2: #2e3c7e; --f7-cream: #f1ece0; --f7-tile: #f5f1e4; --f7-gold: #ffc815; --f7-gold2: #ffd000;
-  --f7-berry: #d9269e; --f7-blue: #1875d1; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
+  --f7-berry: #9a146c; --f7-blue: #155a9e; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
   --f7-caps: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   background: linear-gradient(170deg, #52c6c0 0%, #3aa9a6 100%) fixed; background-color: #3aa9a6; color: var(--f7-ink);
   font-family: var(--f7-caps);

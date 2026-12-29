@@ -81,6 +81,7 @@
     try { return rpcResult(await c.rpc(name, args)); } catch (e) { return { ok: false, error: (e && e.message) || 'offline', retry: true }; }
   }
   async function probe() {
+    if (!user()) { AV = null; return false; }
     if (AV !== null) return AV;
     if (probing) return probing;
     probing = (async () => {

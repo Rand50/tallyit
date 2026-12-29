@@ -2281,7 +2281,7 @@
   }
   function renderCatan() {
     const t = currentGame.targetVp || 10;
-    byId('catan-title').textContent = 'Score Tracker';
+    byId('catan-title').textContent = 'Catan';
     byId('catan-sub').textContent = `FIRST TO ${t} VICTORY POINTS`;
     cgSelected();
     renderCatanLeaderboard();
@@ -4100,19 +4100,19 @@
     if (rows) rows.innerHTML = g.players.map((p, i) => {
       const e = d[i], sel = i === htSel, isMoon = moon === i;
       const delta = proj[i];
-      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}" onclick="HeartsUI.selectPlayer(${i})" role="button" aria-pressed="${sel}">
-        <div class="ht-row-left">
-          <div class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
+      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}">
+        <button type="button" class="ht-row-pick" onclick="HeartsUI.selectPlayer(${i})" aria-pressed="${sel}" aria-label="Select ${esc(p.name)}">
+          <span class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
             <span class="ht-name-wrap"><span class="ht-player-name">${esc(p.name)}</span>${best !== null && scores[i] === best ? '<span class="ht-leader-tag">Leader</span>' : ''}</span>
-            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</div>
-          <div class="ht-controls">
+            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</span>
+          <span class="ht-row-right"><span class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></span></span>
+        </button>
+        <div class="ht-controls">
             <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<span class="ht-step-val" data-hearts="${e.hearts}">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</span>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
             <button type="button" class="ht-chip-btn ht-chip-qs${e.queenOfSpades ? ' active' : ''}" aria-pressed="${!!e.queenOfSpades}" onclick="event.stopPropagation();HeartsUI.toggleQueen(${i})">Q${V23_SVG.spade(e.queenOfSpades ? '#FFFFFF' : HT_INK).replace('<svg ', '<svg style="width:10px;height:10px" ')} +13</button>
             ${rules.jackOfDiamonds ? `<button type="button" class="ht-chip-btn ht-chip-jd${e.jackOfDiamonds ? ' active' : ''}" aria-pressed="${!!e.jackOfDiamonds}" onclick="event.stopPropagation();HeartsUI.toggleJack(${i})">J${V23_SVG.diamond(e.jackOfDiamonds ? '#FFFFFF' : HT_CRIMSON).replace('<svg ', '<svg style="width:10px;height:10px" ')} &minus;10</button>` : ''}
             <button type="button" class="ht-chip-btn ht-chip-moon${isMoon ? ' active' : ''}" aria-pressed="${isMoon}" aria-label="Shoot the Moon for ${esc(p.name)}" onclick="event.stopPropagation();HeartsUI.setMoon(${i})">${V23_SVG.moon(isMoon ? '#F8E6C2' : HT_INK).replace('<svg ', '<svg style="width:11px;height:11px" ')}</button>
-          </div>
         </div>
-        <div class="ht-row-right"><div class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></div></div>
       </div>`;
     }).join('');
     const selP = htSel >= 0 ? g.players[htSel] : null;
@@ -6093,7 +6093,7 @@
   function renderSocial() {
     const view = byId('view-social'); if (!view) return;
     const api = SAPI(), ui = SUI();
-    setHidden(byId('soc-demo-banner'), !(api && api.isMigrationReady() === false));
+    setHidden(byId('soc-demo-banner'), true);
     const prof = social.profile || {};
     const name = prof.display_name || (selfPlayer && selfPlayer.name) || (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '') || '';
     paintDisplayName(name);
@@ -6296,7 +6296,7 @@
     if (navigator.share) {
       const prof = social.profile || {};
       try {
-        await navigator.share({ title: 'Add me on Score Tracker', text: 'Add me as a friend on Score Tracker' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
+        await navigator.share({ title: 'Add me on TallyIt', text: 'Add me as a friend on TallyIt' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
         qrMsg('soc-qr-msg', 'Shared.', 'success');
         return true;
       } catch (e) {
@@ -6325,7 +6325,7 @@
       qrMsg('soc-scan-msg', formatFriendActionMsg(r, r.identifier || raw), 'success');
       setTimeout(() => { if (!scanBusy) closeScanQrModal(); }, 1200);
     } else {
-      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a Score Tracker friend link.', 'error');
+      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a TallyIt friend link.', 'error');
       showScanFallback(true);
     }
     return r;

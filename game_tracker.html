@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v117-nertz-counter-team-edit-2026-12-28">
+<meta name="score-tracker-build" content="v118-look-a11y-2026-12-28">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
-<title>TallyIt — Score Tracker</title>
+<title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="manifest.json">
@@ -2351,12 +2351,12 @@ body.theme-catan #catan-board .cg-ribbon span::after { right: -30%; }
 
 
 body.theme-catan #catan-board .cg-leader-card { padding: 2px 10px; }
-body.theme-catan #catan-board .cg-row { display: grid; grid-template-columns: 44px 74px 1fr 40px; align-items: center; column-gap: 8px;
+body.theme-catan #catan-board .cg-row { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 40px; align-items: center; column-gap: 8px;
   min-height: 52px; padding: 3px 2px; border-bottom: 1px dashed var(--cg-dash); cursor: pointer; border-radius: 4px; transition: background .15s; }
 body.theme-catan #catan-board .cg-row:last-child { border-bottom: none; }
 body.theme-catan #catan-board .cg-row.selected { background: linear-gradient(90deg, rgba(222,170,80,.38), rgba(222,170,80,.12)); box-shadow: inset 3px 0 0 #a5762c; }
 body.theme-catan #catan-board .cg-shield { width: 42px; height: 45px; object-fit: contain; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.35)); }
-body.theme-catan #catan-board .cg-name { font: 400 1.2rem/1.02 var(--cg-display); -webkit-text-stroke: .5px currentColor; color: #3a2410; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+body.theme-catan #catan-board .cg-name { min-width: 0; font: 400 1.2rem/1.02 var(--cg-display); -webkit-text-stroke: .5px currentColor; color: #3a2410; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 body.theme-catan #catan-board .cg-name small { display: block; font: 600 .78rem var(--cg-body); -webkit-text-stroke: 0; color: inherit; opacity: .9; margin-top: 1px; }
 body.theme-catan #catan-board .cg-crown { width: 16px; height: 16px; vertical-align: -2px; margin-left: 3px; }
 body.theme-catan #catan-board .cg-stars { display: flex; flex-wrap: nowrap; gap: 3px; align-items: center; overflow: hidden; }
@@ -2481,7 +2481,7 @@ body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 32
 
 body.theme-flip7 {
   --f7-ink: #223266; --f7-ink2: #2e3c7e; --f7-cream: #f1ece0; --f7-tile: #f5f1e4; --f7-gold: #ffc815; --f7-gold2: #ffd000;
-  --f7-berry: #d9269e; --f7-blue: #1875d1; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
+  --f7-berry: #9a146c; --f7-blue: #155a9e; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
   --f7-caps: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   background: linear-gradient(170deg, #52c6c0 0%, #3aa9a6 100%) fixed; background-color: #3aa9a6; color: var(--f7-ink);
   font-family: var(--f7-caps);
@@ -7759,7 +7759,7 @@ body.theme-hearts .ht-player-rows {
 body.theme-hearts .ht-row {
   position: relative;
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   align-items: stretch;
   gap: 8px;
   background: var(--ht-card);
@@ -7768,6 +7768,21 @@ body.theme-hearts .ht-row {
   padding: 9px 10px;
   box-shadow: inset 0 0 0 2px var(--ht-card), inset 0 0 0 3px rgba(79, 74, 68, 0.14);
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+body.theme-hearts .ht-row-pick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 body.theme-hearts .ht-row.is-selected {
@@ -10236,7 +10251,7 @@ body.theme-backgammon .bg-double-answer .bg-chip {
   font-size: 14px;
 }
 body.theme-backgammon .bg-msg { margin: 0 0 8px; text-align: center; font-size: 14px; color: #f0c9a0; }
-body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: var(--bg-brass); }
+body.theme-backgammon .bg-over { margin: 0 0 10px; text-align: center; font-family: var(--bg-serif); font-size: 16px; font-weight: 700; color: #f6ead4; background: #2a140e; border: 1px solid #8d6a2e; border-radius: 12px; padding: 8px 12px; }
 
 body.theme-backgammon .bg-ledger {
   margin: auto 0 0;
@@ -12765,8 +12780,8 @@ body.theme-cascadia {
   --ca-log: #2f6b45;
   --ca-log-deep: #245536;
   --ca-line: rgba(34, 51, 59, 0.16);
-  --ca-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --ca-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --ca-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --ca-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--ca-cream);
   background-image: none;
   color: var(--ca-ink);
@@ -12905,8 +12920,8 @@ body.theme-cascadia .ca-hero {
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: calc(156px + var(--tt-sat, 0px));
-  padding: calc(10px + var(--tt-sat, 0px)) 16px 10px;
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) 16px 10px;
   overflow: hidden;
   background: linear-gradient(180deg, #e7f1f6 0%, #f4efe0 100%);
 }
@@ -13207,7 +13222,7 @@ body.theme-cascadia {
   --ls-field: #f8f3e6;
   --ls-acc: #2f6b45;
   --ls-acc-ink: #f7fbfc;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
 }
 body.theme-cascadia #ca-shell button:focus-visible,
 body.theme-cascadia #ca-shell input:focus-visible { outline: 2px solid var(--ca-teal); outline-offset: 2px; }
@@ -13283,8 +13298,8 @@ body.theme-azul {
   --az-gold-deep: #e8b858;
   --az-cobalt: #1d4f91;
   --az-line: rgba(74, 35, 18, 0.16);
-  --az-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --az-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --az-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --az-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--az-cream);
   background-image: none;
   color: var(--az-ink);
@@ -13815,7 +13830,7 @@ body.theme-azul {
   --ls-field: #faf2e1;
   --ls-acc: #c84b18;
   --ls-acc-ink: #fff8ea;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
 }
 body.theme-azul #az-shell button:focus-visible,
 body.theme-azul #az-shell input:focus-visible { outline: 2px solid var(--az-terra); outline-offset: 2px; }
@@ -17470,8 +17485,8 @@ body.theme-libertalia {
   --lb-brass-deep: #8a6414;
   --lb-ivory: #fbf6ea;
   --lb-line: rgba(58, 42, 22, 0.28);
-  --lb-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --lb-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --lb-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--lb-page);
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
   background-repeat: repeat;
@@ -17676,7 +17691,7 @@ body.theme-libertalia .lb-ledger-wrap {
 body.theme-libertalia .lb-ledger {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: auto;
 }
 body.theme-libertalia .lb-ledger th,
 body.theme-libertalia .lb-ledger td {
@@ -17710,7 +17725,9 @@ body.theme-libertalia .lb-col.is-pick {
 }
 body.theme-libertalia .lb-ledger tbody tr:last-child th,
 body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
-body.theme-libertalia .lb-name { width: 26%; text-align: left; }
+body.theme-libertalia .lb-name { width: auto; text-align: left; }
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2) { width: 1%; white-space: nowrap; }
 body.theme-libertalia .lb-name-btn {
   width: 100%;
   min-height: 44px;
@@ -17739,7 +17756,7 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-total-cell { width: 18%; }
+body.theme-libertalia .lb-total-cell { width: 1%; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -17883,7 +17900,7 @@ body.theme-libertalia {
   --ls-field: #efe0b8;
   --ls-acc: #c4922a;
   --ls-acc-ink: #2a1c0c;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
 }
 body.theme-libertalia #lb-shell button:focus-visible,
 body.theme-libertalia #lb-shell input:focus-visible {
@@ -21203,8 +21220,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8c7054;
   --st-chip-bg: #f8f0df;
   --st-chip-text: #382515;
-  --st-font-display: Georgia, "Palatino Linotype", Palatino, serif;
-  --st-font-body: Georgia, "Iowan Old Style", Palatino, serif;
+  --st-font-display: Georgia, "Fraunces", "Palatino Linotype", Palatino, serif;
+  --st-font-body: Georgia, "Fraunces", "Iowan Old Style", Palatino, serif;
   background-size: auto, 720px auto;
 }
 
@@ -21388,7 +21405,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a7166;
   --st-chip-bg: #f2ece0;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21416,7 +21433,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6e756c;
   --st-chip-bg: #edf1ec;
   --st-chip-text: #1f1c18;
-  --st-font-display: Georgia, "Times New Roman", serif;
+  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
   --st-font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -21499,8 +21516,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8d7b68;
   --st-chip-bg: #24160f;
   --st-chip-text: #f4efe6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-spoons {
   background-size: cover;
@@ -21532,7 +21549,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #3a2418;
   --st-chip-text: #f6ead4;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-backgammon .v21-setup-head { gap: 8px; }
@@ -21588,7 +21605,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #f7edd4;
   --st-chip-text: #2c2116;
   --st-font-display: "Palatino Linotype", Palatino, Georgia, serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-tickettoride .v21-setup-head { gap: 6px; }
@@ -21641,8 +21658,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #b8a48a;
   --st-chip-bg: #2a1a12;
   --st-chip-text: #f7f1e6;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-terraformingmars .v21-setup-head { gap: 6px; }
 #setup-screen.setup-theme-terraformingmars .v21-setup-game-name { font-size: 15px; letter-spacing: 0; }
@@ -21706,8 +21723,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a7b68;
   --st-chip-bg: #fffaf1;
   --st-chip-text: #1c2430;
-  --st-font-display: Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Times New Roman", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-euchre .card,
 #setup-screen.setup-theme-euchre .v23-setup-card {
@@ -21726,7 +21743,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
 #setup-screen.setup-theme-euchre #eu-setup[hidden] { display: none; }
 #setup-screen.setup-theme-euchre .eu-setup-pairs {
   margin: 0 0 10px;
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: Georgia, "Fraunces", "Times New Roman", serif;
   font-size: 18px;
   font-weight: 700;
   color: #1a2744;
@@ -21794,7 +21811,7 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1E3338;
   --st-font-display: "EB Garamond", Georgia, "Times New Roman", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-wingspan #ws-setup { margin: 12px 0 4px; }
 #setup-screen.setup-theme-wingspan #ws-setup[hidden] { display: none; }
@@ -21842,8 +21859,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A7E84;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #1A3340;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #hm-setup { display: none; }
 #setup-screen.setup-theme-harmonies #hm-setup { display: block; margin: 14px 0 2px; }
@@ -21910,8 +21927,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fff8ea;
   --st-chip-text: #4a2312;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-liarsdice {
@@ -21938,8 +21955,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5844;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #172A40;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen.setup-theme-cascadia {
@@ -21966,8 +21983,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a7e84;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #22333b;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 #setup-screen[class*="setup-theme-"] .v61-game-options {
@@ -22008,8 +22025,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6A5840;
   --st-chip-bg: #FFFDF8;
   --st-chip-text: #2A2118;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22036,8 +22053,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a5840;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen.setup-theme-betweentwocastles,
 #setup-screen.setup-theme-betweentwocastles .card,
@@ -22123,8 +22140,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #8a5a40;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2a1a12;
-  --st-font-display: "Avenir Next", "Segoe UI", Roboto, sans-serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22152,8 +22169,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6a4a30;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #3a2414;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 #setup-screen #vt-setup { display: none; }
 #setup-screen.setup-theme-viticulture #vt-setup { display: block; margin: 14px 0 2px; }
@@ -22224,8 +22241,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #7a684c;
   --st-chip-bg: #fffdf8;
   --st-chip-text: #2c2418;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 
@@ -22253,8 +22270,8 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-input-placeholder: #6b5330;
   --st-chip-bg: #fffaf0;
   --st-chip-text: #3a2a16;
-  --st-font-display: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
-  --st-font-body: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --st-font-display: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", serif;
+  --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
 </style>
@@ -23711,10 +23728,10 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="flip7"] { --v27-cs: #f5f1e4; --v27-cs2: #ebe3cc; --v27-ct: #223266; --v27-cm: #5a6690; --v27-cb: rgba(34, 50, 102, 0.16); --v27-cw: #e0a800; --v27-cwi: #1f1300; }
 .v27-hl-card[data-game="7wonders"] { --v27-cs: #f8f0df; --v27-cs2: #e8d8b7; --v27-ct: #382515; --v27-cm: #84684c; --v27-cb: rgba(56, 37, 21, 0.16); --v27-cw: #b8841e; --v27-cwi: #1f1300; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="carcassonne"] { --v27-cs: #faf3e0; --v27-cs2: #efe4c6; --v27-ct: #23160a; --v27-cm: #6c5537; --v27-cb: rgba(35, 22, 10, 0.16); --v27-cw: #b8862a; --v27-cwi: #1f1300; }
-.v27-hl-card[data-game="catan"] { --v27-cs: #f4e6c4; --v27-cs2: #e6d2a3; --v27-ct: #3b2814; --v27-cm: #6a4d2a; --v27-cb: rgba(59, 40, 20, 0.2); --v27-cw: #c99a3e; --v27-cwi: #1f1300; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="catan"] { --v27-cs: #f4e6c4; --v27-cs2: #e6d2a3; --v27-ct: #3b2814; --v27-cm: #6a4d2a; --v27-cb: rgba(59, 40, 20, 0.2); --v27-cw: #c99a3e; --v27-cwi: #1f1300; --v27-ch: 'Marcellus', 'Cinzel', 'Crimson Text', Georgia, serif; }
 .v27-hl-card[data-game="ohhell"] { --v27-cs: #fcf9f3; --v27-cs2: #efe8da; --v27-ct: #1f1c18; --v27-cm: #555a53; --v27-cb: rgba(62, 77, 68, 0.2); --v27-cw: #9a7b1c; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="hearts"] { --v27-cs: #fcf9f3; --v27-cs2: #efe7da; --v27-ct: #1f1c18; --v27-cm: #5c554c; --v27-cb: rgba(79, 74, 68, 0.2); --v27-cw: #9a1b22; --v27-cwi: #ffffff; --v27-ch: Georgia, 'Times New Roman', serif; }
-.v27-hl-card[data-game="nertz"] { --v27-cs: #0c1d36; --v27-cs2: #12284a; --v27-ct: #faf3e1; --v27-cm: #b9ad8f; --v27-cb: rgba(230, 198, 119, 0.24); --v27-cw: #e6c677; --v27-cwi: #0f1b2d; --v27-ch: Georgia, 'Times New Roman', serif; }
+.v27-hl-card[data-game="nertz"] { --v27-cs: #0c1d36; --v27-cs2: #12284a; --v27-ct: #faf3e1; --v27-cm: #b9ad8f; --v27-cb: rgba(230, 198, 119, 0.24); --v27-cw: #e6c677; --v27-cwi: #0f1b2d; --v27-ch: 'Cinzel', 'EB Garamond', Georgia, serif; }
 .v27-hl-card[data-game="rummikub"] { --v27-cs: #faf6ec; --v27-cs2: #efe7d5; --v27-ct: #0f1f3d; --v27-cm: #55637c; --v27-cb: rgba(15, 31, 61, 0.14); --v27-cw: #df6d10; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="qwirkle"] { --v27-cs: #ffffff; --v27-cs2: #fbf6ea; --v27-ct: #0e1a3a; --v27-cm: #5b6480; --v27-cb: rgba(14, 26, 58, 0.12); --v27-cw: #f47a13; --v27-cwi: #ffffff; }
 .v27-hl-card[data-game="spoons"] { --v27-cs: #1a100c; --v27-cs2: #24160f; --v27-ct: #f4efe6; --v27-cm: #cbbba6; --v27-cb: rgba(196, 120, 58, 0.35); --v27-cw: #c4783a; --v27-cwi: #1a100c; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
@@ -23724,15 +23741,15 @@ html.v262-ctl-on #gen-leave { display: none !important; }
 .v27-hl-card[data-game="euchre"] { --v27-cs: #143322; --v27-cs2: #0f281b; --v27-ct: #f7f1e4; --v27-cm: #c9d4c8; --v27-cb: rgba(247, 241, 228, 0.2); --v27-cw: #f7f1e4; --v27-cwi: #143322; --v27-ch: Georgia, 'Times New Roman', serif; }
 .v27-hl-card[data-game="wingspan"] { --v27-cs: #FAF8F3; --v27-cs2: #F4F0E6; --v27-ct: #1E3338; --v27-cm: #4E646A; --v27-cb: rgba(59, 109, 120, 0.2); --v27-cw: #3B6D78; --v27-cwi: #F7FBFC; --v27-ch: "EB Garamond", Georgia, serif; }
 .v27-hl-card[data-game="harmonies"] { --v27-cs: #FBF6EA; --v27-cs2: #F4EBD4; --v27-ct: #1A3340; --v27-cm: #4E646A; --v27-cb: rgba(28, 92, 104, 0.2); --v27-cw: #1C5C68; --v27-cwi: #F7FBFC; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="cascadia"] { --v27-cs: #f8f3e6; --v27-cs2: #f5eee0; --v27-ct: #22333b; --v27-cm: #4d5d64; --v27-cb: rgba(23, 92, 110, 0.2); --v27-cw: #175c6e; --v27-cwi: #ffffff; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
+.v27-hl-card[data-game="azul"] { --v27-cs: #faf2e1; --v27-cs2: #f6ebcf; --v27-ct: #4a2312; --v27-cm: #6a3b24; --v27-cb: rgba(74, 35, 18, 0.2); --v27-cw: #c84b18; --v27-cwi: #ffffff; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
 .v27-hl-card[data-game="yahtzee"] { --v27-cs: #fff6e8; --v27-cs2: #fff1d6; --v27-ct: #2a1a12; --v27-cm: #6a4330; --v27-cb: rgba(42, 26, 18, 0.18); --v27-cw: #e31c23; --v27-cwi: #ffffff; --v27-ch: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
 .v27-hl-card[data-game="liarsdice"] { --v27-cs: #f7efe1; --v27-cs2: #efe4d0; --v27-ct: #172A40; --v27-cm: #5c4c3a; --v27-cb: rgba(23, 42, 64, 0.2); --v27-cw: #B83227; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocastles"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #1d4f9c; --v27-cwi: #ffffff; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="betweentwocities"] { --v27-cs: #f6efe0; --v27-cs2: #efe4cc; --v27-ct: #2c2418; --v27-cm: #6a5840; --v27-cb: rgba(44, 36, 24, 0.18); --v27-cw: #2f5a38; --v27-cwi: #f7f1e4; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="wyrmspan"] { --v27-cs: #F7F3EA; --v27-cs2: #F2ECE0; --v27-ct: #2A2118; --v27-cm: #6A5840; --v27-cb: rgba(42, 33, 24, 0.16); --v27-cw: #C88A2E; --v27-cwi: #FFF8EA; --v27-ch: Georgia, "Times New Roman", serif; }
 .v27-hl-card[data-game="viticulture"] { --v27-cs: #f6efe0; --v27-cs2: #f3e6cc; --v27-ct: #3a2414; --v27-cm: #6a4a30; --v27-cb: rgba(90, 48, 28, 0.22); --v27-cw: #7a1f2b; --v27-cwi: #fff8ea; --v27-ch: Georgia, "Times New Roman", serif; }
-.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Times New Roman", serif; }
+.v27-hl-card[data-game="libertalia"] { --v27-cs: #f6e7c4; --v27-cs2: #e8d3a4; --v27-ct: #3a2a16; --v27-cm: #6b5330; --v27-cb: rgba(58, 42, 22, 0.2); --v27-cw: #8a6414; --v27-cwi: #fffaf0; --v27-ch: Georgia, "Fraunces", "Times New Roman", serif; }
 
 
 body.theme-flip7 .v26-hist-sheet { --v27-del: #ff8a80; --v27-dice: #a2a5b2; --v27-link: #ed83ca; }
@@ -24597,13 +24614,13 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 
 /* ---------- theme tokens: colour, type, texture only (values = the game's History-detail palette) ---------- */
 body.theme-catan { --ls-surf: #f4e6c4; --ls-ink: #3b2814; --ls-muted: #6a4d2a; --ls-line: rgba(59,40,20,.22); --ls-field: #fffaf0; --ls-acc: #8a3418; --ls-acc-ink: #fff4dc;
-  --ls-head-font: Georgia, 'Times New Roman', serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
+  --ls-head-font: 'Marcellus', 'Cinzel', 'Crimson Text', Georgia, serif; --ls-mat: linear-gradient(rgba(244,230,196,.85), rgba(244,230,196,.85)), var(--cg-parch-bg, none); }
 body.theme-flip7 { --ls-surf: #f5f1e4; --ls-ink: #223266; --ls-muted: #5a6690; --ls-line: rgba(34,50,102,.18); --ls-field: #ffffff; --ls-acc: #c41e8d; --ls-acc-ink: #ffffff; }
 body.theme-seven-wonders { --ls-surf: #f8f0df; --ls-ink: #382515; --ls-muted: #7a5e42; --ls-line: rgba(56,37,21,.18); --ls-field: #fffaf0; --ls-acc: #9e4822; --ls-acc-ink: #fff7ea; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-carcassonne { --ls-surf: #faf3e0; --ls-ink: #23160a; --ls-muted: #6c5537; --ls-line: rgba(35,22,10,.18); --ls-field: #fffaf0; --ls-acc: #4f371c; --ls-acc-ink: #faf3e0; }
 body.theme-ohhell { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #555a53; --ls-line: rgba(62,77,68,.2); --ls-field: #ffffff; --ls-acc: #115539; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
 body.theme-hearts { --ls-surf: #fcf9f3; --ls-ink: #1f1c18; --ls-muted: #5c554c; --ls-line: rgba(79,74,68,.2); --ls-field: #ffffff; --ls-acc: #9a1b22; --ls-acc-ink: #ffffff; --ls-head-font: Georgia, 'Times New Roman', serif; }
-body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: Georgia, 'Times New Roman', serif; }
+body.theme-nertz { --ls-surf: #0c1d36; --ls-ink: #faf3e1; --ls-muted: #b9ad8f; --ls-line: rgba(230,198,119,.22); --ls-field: #081529; --ls-acc: #e6c677; --ls-acc-ink: #0f1b2d; --ls-head-font: 'Cinzel', 'EB Garamond', Georgia, serif; }
 body.theme-rummikub { --ls-surf: #faf6ec; --ls-ink: #0f1f3d; --ls-muted: #55637c; --ls-line: rgba(15,31,61,.16); --ls-field: #ffffff; --ls-acc: #13469e; --ls-acc-ink: #ffffff; }
 body.theme-qwirkle { --ls-surf: #ffffff; --ls-ink: #0e1a3a; --ls-muted: #5b6480; --ls-line: rgba(14,26,58,.14); --ls-field: #ffffff; --ls-acc: #7b4fd6; --ls-acc-ink: #ffffff; }
 body.theme-spoons { --ls-surf: #1a100c; --ls-ink: #f4efe6; --ls-muted: #cbbba6; --ls-line: rgba(196,120,58,.35); --ls-field: #120b08; --ls-acc: #c4783a; --ls-acc-ink: #1a100c; --ls-head-font: "Avenir Next", "Segoe UI", Roboto, sans-serif; }
@@ -31188,9 +31205,112 @@ body.v20-tab-play .home-resume-cta {
 .v117-setup-edit-teams[hidden] { display: none !important; }
 
 </style>
+<style id="v118-look-a11y-css">
+/* TallyIt v118 — Look, Accessibility & Checks.
+   Name width, contrast, scrolled header-button backing, feed/Hearts a11y.
+   No full-width status band, no blur, no emoji. */
+
+/* 25. Catan names use leftover row width; stars size to their icons. */
+body.theme-catan #catan-board .cg-row {
+  grid-template-columns: 44px minmax(0, 1fr) auto 40px;
+}
+body.theme-catan #catan-board .cg-name { min-width: 0; }
+
+/* 25. Libertalia names take remaining table width; voyage/total stay compact. */
+body.theme-libertalia .lb-ledger { table-layout: auto; }
+body.theme-libertalia .lb-name { width: auto; }
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2),
+body.theme-libertalia .lb-total-cell { width: 1%; white-space: nowrap; }
+
+/* 27. Flip 7 log warn on cream sheet; darker score blue on cream and gold. */
+body.theme-flip7 #v21-end-game-modal .v21-log-zero-warn,
+body.theme-flip7 .v21-log-zero-warn {
+  color: #223266;
+  background: #f5f1e4;
+  border-color: rgba(34, 50, 102, 0.35);
+}
+body.theme-flip7 .f7-score { color: #155a9e; }
+body.theme-flip7 .f7-score.won { color: #9a146c; }
+
+/* 27. Backgammon win line: ivory on a wood chip so board art cannot wash it out. */
+body.theme-backgammon .bg-over {
+  color: #f6ead4;
+  background: #2a140e;
+  border: 1px solid #8d6a2e;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+/* 28. Cascadia: keep panorama at y=0; start copy below the floating buttons. */
+body.theme-cascadia .ca-hero {
+  min-height: calc(156px + var(--tt-sat-c, var(--tt-sat, 0px)));
+  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px)));
+}
+
+/* 28. After scroll, only the button group gets an opaque chip. Scroll 0 stays unchanged. */
+body.tt-hdr-scrolled .app-header .app-header-actions {
+  background: var(--tt-hdr-face, #14161b);
+  border: 1px solid var(--tt-hdr-line, rgba(255, 255, 255, 0.16));
+  border-radius: 12px;
+  padding: 4px;
+}
+body.tt-hdr-scrolled.theme-backgammon .app-header .app-header-actions {
+  background: #2a1810;
+  border-color: #8d6a2e;
+}
+body.tt-hdr-scrolled.theme-spoons .app-header .app-header-actions {
+  background: #1a100c;
+  border-color: rgba(196, 120, 58, 0.45);
+}
+body.tt-hdr-scrolled.theme-nertz .app-header .app-header-actions {
+  background: #081529;
+  border-color: rgba(214, 179, 101, 0.45);
+}
+body.tt-hdr-scrolled.theme-cascadia .app-header .app-header-actions {
+  background: #fffaf0;
+  border-color: rgba(34, 51, 59, 0.22);
+}
+
+/* 29. Hearts row pick is a sibling of the steppers, not a parent. */
+body.theme-hearts .ht-row-pick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: stretch;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+body.theme-hearts .ht-row {
+  grid-template-columns: 1fr;
+}
+
+/* 29. Feed open control looks like the card body; reactions stay outside it. */
+.v30-fd-open {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+.v30-fd-card { cursor: default; }
+
+</style>
 </head>
 <body>
-<!-- Build: v117-nertz-counter-team-edit-2026-12-28 -->
+<!-- Build: v118-look-a11y-2026-12-28 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31319,7 +31439,7 @@ body.v20-tab-play .home-resume-cta {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v117-nertz-counter-team-edit-2026-12-28</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v118-look-a11y-2026-12-28</div>
         </div>
       </div>
     </div>
@@ -33177,7 +33297,7 @@ body.v20-tab-play .home-resume-cta {
   <header class="eu-parlor">
     <div class="eu-crest">
       <h1 class="eu-title">EUCHRE</h1>
-      <p class="eu-sub" id="eu-hand-label">EUCHRE SCORE TRACKER · HAND 1 · RACE TO 10</p>
+      <p class="eu-sub" id="eu-hand-label">EUCHRE · HAND 1 · RACE TO 10</p>
     </div>
   </header>
 
@@ -33217,12 +33337,12 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Wingspan Three Habitats Board: only visible with body.theme-wingspan -->
-<div id="ws-shell" class="ws-shell" aria-label="Wingspan score tracker">
+<div id="ws-shell" class="ws-shell" aria-label="Wingspan">
   <img class="ws-bird" src="assets/wingspan/wingspan-bluebird.png" alt="" width="520" height="438" decoding="async" draggable="false" aria-hidden="true">
 
   <header class="ws-head">
     <h1 class="ws-brand">TallyIt</h1>
-    <p class="ws-kicker">Wingspan Score Tracker</p>
+    <p class="ws-kicker">Wingspan</p>
   </header>
 
   <div class="ws-board" id="ws-board" role="tablist" aria-label="Players"></div>
@@ -33235,7 +33355,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Harmonies painted landscape bands: only visible with body.theme-harmonies -->
-<div id="hm-shell" class="hm-shell" aria-label="Harmonies score tracker">
+<div id="hm-shell" class="hm-shell" aria-label="Harmonies">
   <div class="hm-clouds" aria-hidden="true">
     <svg viewBox="0 0 400 72" preserveAspectRatio="none">
       <ellipse cx="62" cy="26" rx="48" ry="15" fill="rgba(255,255,255,0.78)"/>
@@ -33247,7 +33367,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
   <header class="hm-head">
     <h1 class="hm-brand">TallyIt</h1>
-    <p class="hm-kicker">· Harmonies Score Tracker ·</p>
+    <p class="hm-kicker">· Harmonies ·</p>
   </header>
 
   <div class="hm-board" id="hm-board" role="tablist" aria-label="Players"></div>
@@ -33259,7 +33379,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Cascadia Pacific Northwest Field Journal: only visible with body.theme-cascadia -->
-<div id="ca-shell" class="ca-shell" aria-label="Cascadia score tracker">
+<div id="ca-shell" class="ca-shell" aria-label="Cascadia">
   <div class="ca-flora ca-flora-left" aria-hidden="true"></div>
   <div class="ca-flora ca-flora-right" aria-hidden="true"></div>
   <header class="ca-hero">
@@ -33287,7 +33407,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Azul Sintra Terracotta & Cobalt Mosaic: only visible with body.theme-azul -->
-<div id="az-shell" class="az-shell" aria-label="Azul score tracker">
+<div id="az-shell" class="az-shell" aria-label="Azul">
   <header class="az-hero">
     <div class="az-safe" aria-hidden="true"></div>
     <div class="az-panorama" aria-hidden="true"></div>
@@ -33364,7 +33484,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Yahtzee Bright Pop Family Tabletop: only visible with body.theme-yahtzee -->
-<div id="yz-shell" class="yz-shell" aria-label="Yahtzee score tracker">
+<div id="yz-shell" class="yz-shell" aria-label="Yahtzee">
   <header class="yz-hero">
     <div class="yz-panorama" aria-hidden="true"></div>
     <h1 class="yz-brand">TallyIt</h1>
@@ -33462,7 +33582,7 @@ body.v20-tab-play .home-resume-cta {
 </div>
 
     <!-- Between Two Castles Sunlit Bavarian Alps: only visible with body.theme-betweentwocastles -->
-<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles score tracker">
+<div id="btc-shell" class="btc-shell" aria-label="Between Two Castles">
   <header class="btc-hero">
     <div class="btc-panorama" aria-hidden="true"></div>
     <h1 class="btc-brand">TallyIt</h1>
@@ -33527,7 +33647,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
 </div>
     <!-- Between Two Cities Sunlit Master Planner: only visible with body.theme-betweentwocities -->
-<div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities score tracker">
+<div id="b2c-shell" class="b2c-shell" aria-label="Between Two Cities">
   <header class="b2c-hero">
     <div class="b2c-panorama" aria-hidden="true"></div>
     <h1 class="b2c-brand">TallyIt</h1>
@@ -33553,7 +33673,7 @@ body.v20-tab-play .home-resume-cta {
   </div>
 </div>
     <!-- Wyrmspan Sunlit Crystal Grotto: only visible with body.theme-wyrmspan -->
-<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan score tracker">
+<div id="wy-shell" class="wy-shell" aria-label="Wyrmspan">
   <header class="wy-hero">
     <div class="wy-panorama" aria-hidden="true"></div>
     <h1 class="wy-brand">TallyIt</h1>
@@ -33602,7 +33722,7 @@ body.v20-tab-play .home-resume-cta {
   <p class="wy-msg" id="wy-msg" hidden></p>
 </div>
     <!-- Viticulture Sunlit Tuscan Hills: only visible with body.theme-viticulture -->
-<div id="vt-shell" class="vt-shell" aria-label="Viticulture score tracker">
+<div id="vt-shell" class="vt-shell" aria-label="Viticulture">
   <header class="vt-hero">
     <div class="vt-panorama" aria-hidden="true"></div>
     <h1 class="vt-brand">TallyIt</h1>
@@ -33635,7 +33755,7 @@ body.v20-tab-play .home-resume-cta {
   <p class="vt-msg" id="vt-msg" hidden></p>
 </div>
     <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
-<div id="lb-shell" class="lb-shell" aria-label="Libertalia score tracker">
+<div id="lb-shell" class="lb-shell" aria-label="Libertalia">
   <header class="lb-hero">
     <div class="lb-panorama" aria-hidden="true"></div>
     <h1 class="lb-brand">TallyIt</h1>
@@ -33700,7 +33820,7 @@ body.v20-tab-play .home-resume-cta {
 
       <header class="cg-frame cg-header">
         <div class="cg-parch cg-header-card">
-          <h1 class="cg-title" id="catan-title">Score Tracker</h1>
+          <h1 class="cg-title" id="catan-title">Catan</h1>
           <div class="cg-divider" aria-hidden="true"><span></span><i></i><span></span></div>
           <p class="cg-sub" id="catan-sub">FIRST TO 10 VICTORY POINTS</p>
         </div>
@@ -33925,9 +34045,7 @@ body.v20-tab-play .home-resume-cta {
     <button type="button" class="soc-state-retry" onclick="window.refreshFriendsScreen ? refreshFriendsScreen() : (window.refreshSocial && refreshSocial(true))">Retry</button>
   </div>
 
-  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status">
-    <strong>Local demo mode</strong> — friends, groups and shared history are saved on this device until the Supabase social migration is applied.
-  </div>
+  <div id="soc-demo-banner" class="soc-demo-banner hidden" hidden role="status"></div>
 
   <!-- Your Profile + QR Actions Card -->
   <div class="card soc-profile-card">
@@ -34126,7 +34244,7 @@ body.v20-tab-play .home-resume-cta {
       <span id="soc-qr-handle" class="soc-qr-handle-text">@player</span>
       <span id="soc-qr-code-text" class="soc-qr-code-sub">—</span>
     </div>
-    <p class="soc-qr-hint">Have a friend scan this with their camera or inside Score Tracker.</p>
+    <p class="soc-qr-hint">Have a friend scan this with their camera or inside TallyIt.</p>
 
     <div class="soc-qr-btn-row">
       <button type="button" id="btn-qr-copy-link" class="soc-qr-btn primary" onclick="window.copyFriendInviteLink && copyFriendInviteLink()">
@@ -47160,7 +47278,7 @@ window.SocialUI = (function () {
     var s = state();
     if (!A || !s || !doc) return;
     var label = $('eu-hand-label');
-    if (label) label.textContent = 'EUCHRE SCORE TRACKER · HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
+    if (label) label.textContent = 'EUCHRE · HAND ' + s.hand + ' · RACE TO ' + s.targetScore;
     [0, 1].forEach(function (team) {
       var name = $('eu-team-' + team + '-name');
       if (name) name.textContent = A.teamLabel(s, team);
@@ -50334,6 +50452,7 @@ window.SocialUI = (function () {
   var doc = global.document;
   var selected = 0;
   var openKey = null;
+  var sheetFocus = null;
 
   function api() { return global.YahtzeeLogic || null; }
   function eng() { return global.ScoreTracker || null; }
@@ -50504,6 +50623,23 @@ window.SocialUI = (function () {
     openKey = null;
     var sheet = $('yz-sheet');
     if (sheet) sheet.hidden = true;
+    var back = sheetFocus; sheetFocus = null;
+    if (back && typeof back.focus === 'function') {
+      try { back.focus({ preventScroll: true }); } catch (_) { try { back.focus(); } catch (__) {} }
+    }
+  }
+
+  function sheetOpen() {
+    var sheet = $('yz-sheet');
+    return !!(sheet && !sheet.hidden);
+  }
+
+  function onSheetKey(e) {
+    if (!sheetOpen()) return;
+    var sheet = $('yz-sheet');
+    var V = global.TallyItV118;
+    if (V && typeof V.sheetKeydown === 'function') { V.sheetKeydown(e, sheet, closeSheet); return; }
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
   }
 
   function openScore(key) {
@@ -50550,7 +50686,12 @@ window.SocialUI = (function () {
         chips.appendChild(b);
       });
     }
-    if (sheet) sheet.hidden = false;
+    if (sheet) {
+      sheet.hidden = false;
+      if (!sheetFocus) sheetFocus = doc.activeElement;
+      var closeBtn = $('yz-sheet-close');
+      if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (_) { closeBtn.focus(); } }
+    }
   }
 
   function bindOnce() {
@@ -50580,6 +50721,7 @@ window.SocialUI = (function () {
     var scrim = $('yz-sheet-scrim');
     if (close) close.addEventListener('click', closeSheet);
     if (scrim) scrim.addEventListener('click', closeSheet);
+    doc.addEventListener('keydown', onSheetKey);
     var clear = $('yz-sheet-clear');
     if (clear) clear.addEventListener('click', function () {
       var A = api(); var s = state(); if (!A || !s || !openKey) return;
@@ -61584,7 +61726,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function renderCatan() {
     const t = currentGame.targetVp || 10;
-    byId('catan-title').textContent = 'Score Tracker';
+    byId('catan-title').textContent = 'Catan';
     byId('catan-sub').textContent = `FIRST TO ${t} VICTORY POINTS`;
     cgSelected();
     renderCatanLeaderboard();
@@ -63403,19 +63545,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (rows) rows.innerHTML = g.players.map((p, i) => {
       const e = d[i], sel = i === htSel, isMoon = moon === i;
       const delta = proj[i];
-      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}" onclick="HeartsUI.selectPlayer(${i})" role="button" aria-pressed="${sel}">
-        <div class="ht-row-left">
-          <div class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
+      return `<div class="ht-row${sel ? ' is-selected' : ''}${isMoon ? ' is-moon' : ''}" data-player-idx="${i}">
+        <button type="button" class="ht-row-pick" onclick="HeartsUI.selectPlayer(${i})" aria-pressed="${sel}" aria-label="Select ${esc(p.name)}">
+          <span class="ht-row-head"><span class="ht-suit-badge">${V23_SVG.heart(i % 2 ? HT_INK : HT_CRIMSON)}<span class="ht-suit-lines"></span></span>
             <span class="ht-name-wrap"><span class="ht-player-name">${esc(p.name)}</span>${best !== null && scores[i] === best ? '<span class="ht-leader-tag">Leader</span>' : ''}</span>
-            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</div>
-          <div class="ht-controls">
+            ${delta ? `<span class="ht-delta-tag">${signed(delta)}</span>` : ''}</span>
+          <span class="ht-row-right"><span class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></span></span>
+        </button>
+        <div class="ht-controls">
             <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<span class="ht-step-val" data-hearts="${e.hearts}">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</span>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
             <button type="button" class="ht-chip-btn ht-chip-qs${e.queenOfSpades ? ' active' : ''}" aria-pressed="${!!e.queenOfSpades}" onclick="event.stopPropagation();HeartsUI.toggleQueen(${i})">Q${V23_SVG.spade(e.queenOfSpades ? '#FFFFFF' : HT_INK).replace('<svg ', '<svg style="width:10px;height:10px" ')} +13</button>
             ${rules.jackOfDiamonds ? `<button type="button" class="ht-chip-btn ht-chip-jd${e.jackOfDiamonds ? ' active' : ''}" aria-pressed="${!!e.jackOfDiamonds}" onclick="event.stopPropagation();HeartsUI.toggleJack(${i})">J${V23_SVG.diamond(e.jackOfDiamonds ? '#FFFFFF' : HT_CRIMSON).replace('<svg ', '<svg style="width:10px;height:10px" ')} &minus;10</button>` : ''}
             <button type="button" class="ht-chip-btn ht-chip-moon${isMoon ? ' active' : ''}" aria-pressed="${isMoon}" aria-label="Shoot the Moon for ${esc(p.name)}" onclick="event.stopPropagation();HeartsUI.setMoon(${i})">${V23_SVG.moon(isMoon ? '#F8E6C2' : HT_INK).replace('<svg ', '<svg style="width:11px;height:11px" ')}</button>
-          </div>
         </div>
-        <div class="ht-row-right"><div class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></div></div>
       </div>`;
     }).join('');
     const selP = htSel >= 0 ? g.players[htSel] : null;
@@ -65396,7 +65538,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function renderSocial() {
     const view = byId('view-social'); if (!view) return;
     const api = SAPI(), ui = SUI();
-    setHidden(byId('soc-demo-banner'), !(api && api.isMigrationReady() === false));
+    setHidden(byId('soc-demo-banner'), true);
     const prof = social.profile || {};
     const name = prof.display_name || (selfPlayer && selfPlayer.name) || (api && api.getLocalDisplayName ? api.getLocalDisplayName() : '') || '';
     paintDisplayName(name);
@@ -65599,7 +65741,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (navigator.share) {
       const prof = social.profile || {};
       try {
-        await navigator.share({ title: 'Add me on Score Tracker', text: 'Add me as a friend on Score Tracker' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
+        await navigator.share({ title: 'Add me on TallyIt', text: 'Add me as a friend on TallyIt' + (prof.friend_code ? ' (code ' + prof.friend_code + ')' : '') + '.', url });
         qrMsg('soc-qr-msg', 'Shared.', 'success');
         return true;
       } catch (e) {
@@ -65628,7 +65770,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       qrMsg('soc-scan-msg', formatFriendActionMsg(r, r.identifier || raw), 'success');
       setTimeout(() => { if (!scanBusy) closeScanQrModal(); }, 1200);
     } else {
-      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a Score Tracker friend link.', 'error');
+      qrMsg('soc-scan-msg', (r && r.error) || 'That QR code is not a TallyIt friend link.', 'error');
       showScanFallback(true);
     }
     return r;
@@ -78861,7 +79003,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (sb && /^Custom rules \u00b7 /.test(sb.textContent)) sb.textContent = sb.textContent.replace(/^Custom rules \u00b7 /, '');
     }
     // UI-016: the Catan banner names the game, not the product
-    var ct = byId('catan-title'); if (ct && ct.textContent === 'Score Tracker') ct.textContent = 'Catan';
+    var ct = byId('catan-title'); if (ct && (ct.textContent === 'Score Tracker' || !ct.textContent)) ct.textContent = 'Catan';
   }
 
   // ---------------- Setup (QA-021, UI-014) ----------------
@@ -79403,7 +79545,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   // ---------------- entry points ----------------
   function paintEntries() {
-    var show = st.access === 'allowed' || st.access === 'check_failed';
+    var V = global.TallyItV118;
+    var shell = $('app-shell');
+    var signedIn = st.access === 'allowed' || st.access === 'admin' || st.access === 'check_failed' || (st.access === 'unknown' && shell && !shell.hidden);
+    var show = V && typeof V.deleteAccountVisible === 'function'
+      ? V.deleteAccountVisible({ signedIn: signedIn, access: st.access })
+      : (st.access === 'allowed' || st.access === 'check_failed' || (st.access === 'unknown' && signedIn));
     entries().forEach(function (b) {
       b.hidden = !show;
       b.disabled = !!st.unavailable;
@@ -80778,6 +80925,21 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return html.replace('<article class="v27-hl-card"', '<article class="v27-hl-card v30-fd-card" data-fd-played="' + (x.i_played ? '1' : '') + '" data-fd-mine="' + (isMine(x) ? '1' : '') + '"');
     }).join('');
   }
+  function neutralizeFeedCards(list) {
+    $$('.v30-fd-card', list).forEach((c) => {
+      if (c.querySelector(':scope > .v30-fd-open')) return;
+      const label = c.getAttribute('aria-label') || 'Open details';
+      c.removeAttribute('role');
+      c.removeAttribute('tabindex');
+      c.removeAttribute('aria-label');
+      const btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'v30-fd-open';
+      btn.setAttribute('aria-label', label);
+      while (c.firstChild) btn.appendChild(c.firstChild);
+      c.appendChild(btn);
+    });
+  }
   function decorateCards(list, games, offline) {
     const v = V();
     $$('.v30-fd-card', list).forEach((c, i) => {
@@ -80802,6 +80964,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const has = note && th ? 'Has a note and photo. ' : note ? 'Has a note. ' : th ? 'Has a photo. ' : '';
       c.setAttribute('aria-label', (mine ? 'You posted ' : by + ' posted ') + core.replace(/\.$/, '') + (via ? ', with your friend ' + via : '') + '. ' + has + (x.i_played && !mine ? 'You played. ' : '') + 'Open details');
     });
+    neutralizeFeedCards(list);
     const X = global.TallyItV40FeedInteractions; if (X && typeof X.decorateFeed === 'function') { try { X.decorateFeed(list, games, offline); } catch (_) {} }
     const Sh = global.TallyItV42Sharing; if (Sh && typeof Sh.decorateFeed === 'function') { try { Sh.decorateFeed(list, games); } catch (_) {} }
     const CL = global.TallyItCatanLogged; if (CL && typeof CL.decorateCards === 'function') { try { CL.decorateCards(list); } catch (_) {} }
@@ -80861,7 +81024,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (card.getAttribute('data-fd-mine') === '1' || card.getAttribute('data-fd-played') === '1') { // your History entry when you posted it or played
       const E = ENG(); try { const e = (E && E.entries ? E.entries() : []).find((x) => String(x.sharedGameId || '') === id || String(x.id) === id); if (e) target = e.id; } catch (_) {}
     }
-    D.open(target, { returnFocus: card });
+    D.open(target, { returnFocus: card.querySelector('.v30-fd-open') || card });
   }
   function onClick(e) {
     const t = e.target.closest && e.target.closest('#soc-tab-feed, #soc-tab-friends, #soc-tab-groups');
@@ -80881,7 +81044,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const c = e.target.closest('.v30-fd-card'); if (c) openCard(c);
   }
   function onKey(e) {
-    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('v30-fd-card')) { e.preventDefault(); openCard(e.target); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && (e.target.classList.contains('v30-fd-card') || e.target.classList.contains('v30-fd-open'))) { e.preventDefault(); openCard(e.target.closest('.v30-fd-card') || e.target); }
   }
   function onSocialShown() {
     touched = false;
@@ -83624,6 +83787,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     try { return rpcResult(await c.rpc(name, args)); } catch (e) { return { ok: false, error: (e && e.message) || 'offline', retry: true }; }
   }
   async function probe() {
+    if (!user()) { AV = null; return false; }
     if (AV !== null) return AV;
     if (probing) return probing;
     probing = (async () => {
@@ -91283,6 +91447,107 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   global.TallyItV117Teams = api;
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="v118-look-a11y">
+/* TallyIt v118 — Look, Accessibility & Checks.
+   Shared helpers: delete-account visibility, Yahtzee sheet Escape/focus trap,
+   header-button backing after scroll. No emoji, no blur. */
+(function (global) {
+  'use strict';
+
+  function deleteAccountVisible(opts) {
+    opts = opts || {};
+    if (!opts.signedIn) return false;
+    if (opts.reason === 'admin' || opts.access === 'admin') return false;
+    if (opts.reason === 'not_signed_in' || opts.access === 'signed_out') return false;
+    if (opts.access === 'none') return false;
+    return true;
+  }
+
+  function focusables(root) {
+    if (!root || !root.querySelectorAll) return [];
+    return Array.prototype.slice.call(root.querySelectorAll(
+      'button:not([disabled]):not([hidden]), [href], input:not([disabled]):not([hidden]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )).filter(function (el) {
+      if (el.closest && el.closest('[hidden]')) return false;
+      return el.offsetParent !== null || el === (root.ownerDocument && root.ownerDocument.activeElement);
+    });
+  }
+
+  function trapTab(e, root) {
+    if (!e || e.key !== 'Tab' || !root) return false;
+    var f = focusables(root);
+    if (!f.length) return false;
+    var first = f[0], last = f[f.length - 1];
+    var active = root.ownerDocument && root.ownerDocument.activeElement;
+    if (e.shiftKey && active === first) { e.preventDefault(); last.focus(); return true; }
+    if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); return true; }
+    return false;
+  }
+
+  function sheetKeydown(e, sheet, closeFn) {
+    if (!e || !sheet || sheet.hidden) return false;
+    if (e.key === 'Escape') { e.preventDefault(); if (typeof closeFn === 'function') closeFn(); return true; }
+    if (e.key === 'Tab') return trapTab(e, sheet);
+    return false;
+  }
+
+  var api = {
+    deleteAccountVisible: deleteAccountVisible,
+    focusables: focusables,
+    trapTab: trapTab,
+    sheetKeydown: sheetKeydown
+  };
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  global.TallyItV118 = api;
+
+  var doc = global.document;
+  if (!doc || !doc.addEventListener) return;
+
+  var SCROLL_GAMES = {
+    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1,
+    'theme-flip7': 1, 'theme-carcassonne': 1, 'theme-hearts': 1, 'theme-ohhell': 1,
+    'theme-rummikub': 1, 'theme-qwirkle': 1, 'theme-wingspan': 1, 'theme-harmonies': 1,
+    'theme-tickettoride': 1, 'theme-terraformingmars': 1, 'theme-aeonsend': 1, 'theme-catan': 1,
+    'theme-euchre': 1, 'theme-yahtzee': 1, 'theme-liars-dice': 1, 'theme-seven-wonders': 1
+  };
+
+  function gameNeedsScrollBacking() {
+    var body = doc.body; if (!body) return false;
+    if (body.classList.contains('tt-extras-header-overlay')) return true;
+    var list = body.classList;
+    for (var i = 0; i < list.length; i++) if (SCROLL_GAMES[list[i]]) return true;
+    return false;
+  }
+
+  function scrolledY() {
+    var y = global.scrollY || doc.documentElement.scrollTop || 0;
+    var view = doc.getElementById('view-active');
+    if (view && view.scrollTop > y) y = view.scrollTop;
+    var shells = doc.querySelectorAll('#ca-shell, #bg-shell, #sp-shell, #nz-shell, .ca-body, .bg-board');
+    for (var i = 0; i < shells.length; i++) if (shells[i].scrollTop > y) y = shells[i].scrollTop;
+    return y;
+  }
+
+  function syncScrollClass() {
+    var body = doc.body; if (!body) return;
+    var on = gameNeedsScrollBacking() && scrolledY() > 2;
+    body.classList.toggle('tt-hdr-scrolled', on);
+  }
+
+  function bindScroll() {
+    syncScrollClass();
+    global.addEventListener('scroll', syncScrollClass, { passive: true, capture: true });
+    doc.addEventListener('scroll', syncScrollClass, { passive: true, capture: true });
+    if (global.MutationObserver) {
+      new MutationObserver(syncScrollClass).observe(doc.body, { attributes: true, attributeFilter: ['class'] });
+    }
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bindScroll, { once: true });
+  else bindScroll();
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

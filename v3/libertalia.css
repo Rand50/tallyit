@@ -11,8 +11,8 @@ body.theme-libertalia {
   --lb-brass-deep: #8a6414;
   --lb-ivory: #fbf6ea;
   --lb-line: rgba(58, 42, 22, 0.28);
-  --lb-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
-  --lb-sans: "Avenir Next", "Segoe UI", Roboto, sans-serif;
+  --lb-serif: Georgia, "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --lb-sans: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
   background-color: var(--lb-page);
   background-image: url("assets/libertalia/libertalia-parchment.jpg");
   background-repeat: repeat;
@@ -217,7 +217,7 @@ body.theme-libertalia .lb-ledger-wrap {
 body.theme-libertalia .lb-ledger {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: auto;
 }
 body.theme-libertalia .lb-ledger th,
 body.theme-libertalia .lb-ledger td {
@@ -251,7 +251,9 @@ body.theme-libertalia .lb-col.is-pick {
 }
 body.theme-libertalia .lb-ledger tbody tr:last-child th,
 body.theme-libertalia .lb-ledger tbody tr:last-child td { border-bottom: 0; }
-body.theme-libertalia .lb-name { width: 26%; text-align: left; }
+body.theme-libertalia .lb-name { width: auto; text-align: left; }
+body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
+body.theme-libertalia .lb-ledger tbody td:nth-child(n+2) { width: 1%; white-space: nowrap; }
 body.theme-libertalia .lb-name-btn {
   width: 100%;
   min-height: 44px;
@@ -280,7 +282,7 @@ body.theme-libertalia .lb-cell {
 body.theme-libertalia .lb-cell.is-pick {
   background: rgba(196, 146, 42, 0.18);
 }
-body.theme-libertalia .lb-total-cell { width: 18%; }
+body.theme-libertalia .lb-total-cell { width: 1%; }
 body.theme-libertalia .lb-doubloon {
   display: inline-flex;
   align-items: center;
@@ -424,7 +426,7 @@ body.theme-libertalia {
   --ls-field: #efe0b8;
   --ls-acc: #c4922a;
   --ls-acc-ink: #2a1c0c;
-  --ls-head-font: Georgia, "Times New Roman", serif;
+  --ls-head-font: Georgia, "Fraunces", "Times New Roman", serif;
 }
 body.theme-libertalia #lb-shell button:focus-visible,
 body.theme-libertalia #lb-shell input:focus-visible {

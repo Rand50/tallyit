@@ -275,7 +275,8 @@ t('tracker markup, icons, and iPhone scroll lock stay scoped to Harmonies', () =
   assert.match(ui, /preventScroll:\s*true/);
   assert.match(ui, /M3 19 L9 7/);
   assert.match(ui, /HarmoniesEngineSync/);
-  assert.match(markup, /Harmonies Score Tracker/);
+  assert.match(markup, /Harmonies/);
+  assert.doesNotMatch(markup, /Score Tracker/);
   assert.match(css, /harmonies-band-forest-peaks\.webp/);
   assert.match(css, /harmonies-band-fields-village\.webp/);
   assert.match(css, /harmonies-band-river-wildlife\.webp/);
@@ -283,7 +284,7 @@ t('tracker markup, icons, and iPhone scroll lock stay scoped to Harmonies', () =
   assert.match(shell, /id="hm-setup"/);
   assert.match(shell, /id="hm-spirit-toggle"/);
   assert.match(read('sw.js'), /harmonies-box-flat\.webp/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v117-nertz-counter-team-edit-2026-12-28'/);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v118-look-a11y-2026-12-28'/);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
