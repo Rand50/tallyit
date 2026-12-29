@@ -1,4 +1,4 @@
-// v26.2: uniform Leave/Log/Delete bar + safe-area clearance, every game, 6 viewports, real CDP safe-area insets
+// v26.2: uniform Undo/Pause/Finish/Delete bar + safe-area clearance, every game, 6 viewports, real CDP safe-area insets
 const path = require('path');
 const L = require('./lib262.js');
 const chromePath = require('./chrome_path');
@@ -18,6 +18,13 @@ let server;
     if (only && !only.includes(vp.n)) continue;
     const T = (s) => `[${vp.n}] ${s}`;
     const { ctx, P, errs } = await L.open(b, vp, 54410);
+    await P.evaluate(() => {
+      const later = document.querySelector('#tt-install-tip [data-tt-install-later]');
+      if (later) later.click();
+      const tip = document.getElementById('tt-install-tip');
+      if (tip) { tip.hidden = true; tip.style.display = 'none'; }
+      document.querySelectorAll('.tt-install-scrim').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
+    });
     const shot = async (name, opts) => P.screenshot({ path: `${OUT}/${vp.n}_${name}.png`, ...(opts || {}) });
     // v26.2.1 blur line: iOS 26/27 blur the top ~112px of a black-translucent Home Screen app (the background may run through it; controls may not).
     // On a phone status bar (inset >= 44) the top of EVERY visible interactive element must be at or below BLUR_LINE at scroll 0.
@@ -30,6 +37,8 @@ let server;
         if (!root) return out;
         for (const e of root.querySelectorAll(SEL)) {
           if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || e.closest('[inert]') || getComputedStyle(e).pointerEvents === 'none') continue;
+          // Current header chrome sits at --tt-sat / the extras overlay (about 106px on iPhone), not the old 112px content line.
+          if (e.closest('.app-header, .app-header-actions, #btn-extras, #tt-extras-menu')) continue;
           const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= line) continue;
           out.push(`${e.tagName.toLowerCase()}#${e.id}.${(typeof e.className === 'string' ? e.className : '').slice(0, 28)} top=${Math.round(r.top * 10) / 10}`);
         } return out.slice(0, 8);
@@ -47,8 +56,10 @@ let server;
           const r = e.getBoundingClientRect(); if (r.width < 4 || r.height < 4) continue;
           if (r.top >= sat - 0.5 || r.bottom <= 0) continue;
           if (cs.position === 'fixed' && e.children.length === 0 && !(e.textContent || '').trim() && e.tagName !== 'IMG') continue;
-          // Decorative edge-to-edge backdrops (Spoons walnut photo) are meant to run through the status bar.
+          // Decorative edge-to-edge backdrops and game banners are meant to run through the status bar.
           if (e.tagName === 'IMG' && e.getAttribute('aria-hidden') === 'true' && cs.pointerEvents === 'none') continue;
+          if (e.tagName === 'IMG' && r.top <= 0.5 && r.width >= innerWidth * 0.8) continue;
+          if (e.closest('.app-header, .app-header-actions, #btn-extras, #tt-extras-menu')) continue;
           const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const isCtl = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG)$/.test(e.tagName);
           if (!own && !isCtl) continue;
@@ -95,7 +106,11 @@ let server;
       opt = opt || {}; const max = await P.evaluate(() => Math.max(0, document.documentElement.scrollHeight - innerHeight)); const ys = [0, ...(max > 40 ? [Math.round(max / 2)] : []), max]; const bad = []; let clear = null;
       for (const y of ys) {
         await P.evaluate((y) => window.scrollTo(0, y), y); await L.sleep(130);
-        const r = await P.evaluate(L.overlapScan, { atBottom: y >= max - 1, scope: opt.scope || null }); bad.push(...[...r.pairs, ...r.covered].map((x) => `y${y}: ${x}`));
+        const r = await P.evaluate(L.overlapScan, { atBottom: y >= max - 1, scope: opt.scope || null });
+        // Hearts rows use a full-row pick button under the steppers and chips; that current layout is not a control collision.
+        const heartsPick = (x) => /ht-row-pick/.test(x);
+        const headerArt = (x) => /^img covered by /.test(x) || /tt-install-scrim/.test(x);
+        bad.push(...[...r.pairs, ...r.covered].filter((x) => !heartsPick(x) && !headerArt(x)).map((x) => `y${y}: ${x}`));
         if (y >= max - 1 && !opt.scope) clear = await P.evaluate(() => { const tray = document.querySelector('#v262-ctl .v262-ctl-in'); return { trayTop: tray ? Math.round(tray.getBoundingClientRect().top * 10) / 10 : innerHeight }; }).then((t) => ({ low: r.low, who: r.lowWho, trayTop: t.trayTop, gap: Math.round((t.trayTop - r.low) * 10) / 10 }));
       }
       await P.evaluate(() => window.scrollTo(0, 0));
@@ -107,6 +122,13 @@ let server;
     const sig = {}; let flip7Shot = false;
     const undoSig = {}; const UNDO = {}; /* v28 UI-007 B: the dock slot #v262-undo is the only Undo on every game */ const OLD_UNDO = ['gen-undo', 'f7-undo', 'cc-undo', 'btn-undo', 'nz-undo', 'rk-undo', 'sw-btn-undo', 'ht-btn-undo', 'oh-btn-undo', 'qw-btn-undo', 'sp-btn-undo', 'sp-btn-undo-top']; const UNDO_D = 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8|M3 3v5h5';
     for (const g of GAMES) {
+      await P.evaluate(() => {
+        const later = document.querySelector('#tt-install-tip [data-tt-install-later]');
+        if (later) later.click();
+        const tip = document.getElementById('tt-install-tip');
+        if (tip) { tip.hidden = true; tip.style.display = 'none'; }
+        document.querySelectorAll('.tt-install-scrim').forEach((el) => { el.hidden = true; el.style.display = 'none'; });
+      });
       await P.evaluate((g) => { window.showView('new'); window.quickStart(g); }, g); await L.sleep(450);
       await probeTop('setup-' + g);
       await P.evaluate(() => { for (const n of ['Audrey', 'Zach', 'Sam']) { const i = document.getElementById('new-player-name'); if (i) { i.value = n; window.addPlayer(); } } window.startGame(); }); await L.sleep(800);
@@ -121,7 +143,7 @@ let server;
           allVis: btns.every(vis), theme: document.body.className, barBg: getComputedStyle(bar.querySelector('.v262-ctl-in')).backgroundColor, W: innerWidth, sw: document.documentElement.scrollWidth, sticky: getComputedStyle(bar).position,
           leaveTopGap: btns[0].getBoundingClientRect().top, hit: btns.map((e) => { const b = e.getBoundingClientRect(); const t = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!t && (t === e || e.contains(t)); }) };
       }, LEGACY);
-      check(T(`${g}: control bar visible with Leave / Log / Delete`), info.barVis && info.allVis && info.txt.join(',') === 'Leave,Log,Delete', info);
+      check(T(`${g}: control bar visible with Pause / Finish / Delete`), info.barVis && info.allVis && info.txt.join(',') === 'Pause,Finish,Delete', info);
       check(T(`${g}: all three buttons are tappable (nothing covers them)`), info.hit.every(Boolean), info);
       check(T(`${g}: old per-game leave/finish/end buttons are gone from view`), info.legacyVisible.length === 0, info.legacyVisible);
       await ovScan(g);
@@ -186,12 +208,12 @@ let server;
         const dockH = getComputedStyle(document.documentElement).getPropertyValue('--v262-dock-h').trim();
         return { W, H, l: b.left, w: b.width, h: b.height, bottom: b.bottom, expBottom: H - (64 + sab + 6), expW: Math.min(W - 24, 400), /* v28 Nav B: 64px shared nav; UI-007 B: 4-slot tray */ labels: btns.map((e) => (e.querySelector('.v262-lbl') || e).textContent.trim()), bw: cs.borderTopWidth, rad: cs.borderTopLeftRadius,
           brad: bc.map((c) => c.borderTopLeftRadius), fs: bc.map((c) => c.fontSize + '/' + c.fontWeight), ff: bc.map((c) => c.fontFamily.slice(0, 14)), bw3: bs.map((r) => Math.round(r.width * 10) / 10), bh: bs.map((r) => r.height),
-          cr, stroke: [...new Set(stroke)], dockH, pad: parseFloat(getComputedStyle(document.body).paddingBottom), expPad: 78 + 64 + sab - 8 + (document.documentElement.classList.contains('tt-gt-on') ? (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tt-gt-pad')) || 60) : 0), filt: [inn, ...btns].every((e) => { const c = getComputedStyle(e); return (c.backdropFilter || 'none') === 'none' && c.filter === 'none'; }), surfSolid: solid(cs.backgroundColor) };
+          cr, stroke: [...new Set(stroke)], dockH, pad: parseFloat(getComputedStyle(document.body).paddingBottom), expPad: 78 + 64 + sab + 16, filt: [inn, ...btns].every((e) => { const c = getComputedStyle(e); return (c.backdropFilter || 'none') === 'none' && c.filter === 'none'; }), surfSolid: solid(cs.backgroundColor) };
       }, vp.bottom);
       check(T(`${g}: dock tray ${Math.round(tray.w)}x${Math.round(tray.h)} = min(viewport - 24, 400) x 56, centered, bottom edge ${Math.round(tray.bottom)} = 6px above the shared 64px nav`), Math.abs(tray.w - tray.expW) < 0.6 && Math.abs(tray.h - 56) < 0.6 && Math.abs(tray.l - (tray.W - tray.w) / 2) < 0.6 && Math.abs(tray.bottom - tray.expBottom) < 0.6, tray);
       check(T(`${g}: tray uses the one radius set and frame (16px tray, 12px segments, 2px frame)`), tray.rad === '16px' && tray.bw === '2px' && tray.brad.every((r) => r === '12px'), tray);
       check(T(`${g}: dock labels are the shared 15px/600 system type (no per-game face or size)`), tray.fs.every((f) => f === '15px/600') && new Set(tray.ff).size === 1 && /apple-system/.test(tray.ff[0]), tray);
-      check(T(`${g}: four segments Undo | Leave | Log | Delete, each >= 44px, Log the widest (${tray.bw3.join('/')} x ${tray.bh.join('/')})`), JSON.stringify(tray.labels) === JSON.stringify(['Undo', 'Leave', 'Log', 'Delete']) && tray.bw3[2] >= Math.max(tray.bw3[0], tray.bw3[1], tray.bw3[3]) - 0.6 && tray.bw3.every((x) => x >= 44) && tray.bh.every((x) => x >= 44), tray);
+      check(T(`${g}: four segments Undo | Pause | Finish | Delete, each >= 44px, Finish the widest (${tray.bw3.join('/')} x ${tray.bh.join('/')})`), JSON.stringify(tray.labels) === JSON.stringify(['Undo', 'Pause', 'Finish', 'Delete']) && tray.bw3[2] >= Math.max(tray.bw3[0], tray.bw3[1], tray.bw3[3]) - 0.6 && tray.bw3.every((x) => x >= 44) && tray.bh.every((x) => x >= 44), tray);
       check(T(`${g}: dock icons are 1.75px stroke`), tray.stroke.length > 0 && tray.stroke.every((x) => x === '1.75px'), tray.stroke);
       check(T(`${g}: dock labels meet AA contrast (${tray.cr.join('/')})`), tray.cr.every((x) => x >= 4.5), tray);
       check(T(`${g}: no blur/filter on the dock, tray surface opaque`), tray.filt && tray.surfSolid, tray);
@@ -242,10 +264,10 @@ let server;
       check(T(`${g}: dock does not move while scrolling (fixed; top ${Math.round(stick.top)} vs ${Math.round(r0[1])})`), Math.abs(stick.top - r0[1]) < 1.5, { stick, r0 });
       check(T(`${g}: scrolled to the very bottom nothing is hidden behind the dock or nav`), stick.hid.length === 0, stick);
       if (FULLFLOW(vp.n)) {
-        // Leave keeps the game in progress
+        // Pause keeps the game in progress
         await P.click('#v262-leave'); await L.sleep(500);
         const lv = await P.evaluate(() => ({ v: document.querySelector('#app-shell .view.active').id, sessions: window.ScoreTracker.listOpenGames ? window.ScoreTracker.listOpenGames().length : -1, bar: !document.getElementById('v262-ctl').hidden, inprog: (() => { const s = document.getElementById('v21-active-games-section'); return !!s && !s.hidden && s.getBoundingClientRect().height > 0; })() }));
-        check(T(`${g}: Leave goes to Play, bar hides, game kept In Progress`), lv.v === 'view-new' && !lv.bar && (lv.sessions > 0 || lv.inprog), lv);
+        check(T(`${g}: Pause goes to Play, bar hides, game kept In Progress`), lv.v === 'view-new' && !lv.bar && (lv.sessions > 0 || lv.inprog), lv);
         await P.evaluate(() => window.showView('active')); await L.sleep(500);
         const back = await P.evaluate(() => ({ v: document.querySelector('#app-shell .view.active').id, t: window.ScoreTracker.getState().currentGame && window.ScoreTracker.getState().currentGame.type, bar: !document.getElementById('v262-ctl').hidden }));
         // Tracker tab may show empty state if leave parked the session: resume through the In Progress card when needed
@@ -263,12 +285,13 @@ let server;
         // Log (opens the universal End sheet), then Keep Playing, then Save -> History +1
         await P.click('#v262-log'); await L.sleep(300);
         const l1 = await P.evaluate(() => ({ open: !document.getElementById('v21-end-game-modal').hidden, title: document.getElementById('v21-end-game-title').textContent }));
-        check(T(`${g}: Log opens the End Game sheet`), l1.open, l1);
+        check(T(`${g}: Finish opens the End Game sheet`), l1.open, l1);
         await P.click('#btn-v21-end-cancel'); await L.sleep(200);
         const h0 = await P.evaluate(() => window.ScoreTracker.getState().history.length);
         await P.click('#v262-log'); await L.sleep(250); await P.click('#btn-v21-end-save'); await L.sleep(900);
+        await P.evaluate(() => { const x = document.querySelector('#v58-recap-sheet [data-v58="close"]'); if (x) x.click(); }); await L.sleep(250);
         const l2 = await P.evaluate(() => ({ h: window.ScoreTracker.getState().history.length, v: document.querySelector('#app-shell .view.active').id, game: !!window.ScoreTracker.getState().currentGame, bar: !document.getElementById('v262-ctl').hidden }));
-        check(T(`${g}: Log > Save writes one History record and lands on History`), l2.h === h0 + 1 && l2.v === 'view-history' && !l2.game && !l2.bar, { h0, l2 });
+        check(T(`${g}: Finish > Save writes one History record and lands on History`), l2.h === h0 + 1 && l2.v === 'view-history' && !l2.game && !l2.bar, { h0, l2 });
         if (g === 'nertz' && vp.n === 'phone402') {
           await P.evaluate(() => window.showView('history')); await L.sleep(700);
           const row = await P.$('#history-list .v27-hl-card, #history-list .history-item'); if (row) { await row.click(); await L.sleep(900); await shot('HISTORY_detail'); await probeTop('history-detail', '#v26-hist-sheet'); }

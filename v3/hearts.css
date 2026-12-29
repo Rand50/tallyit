@@ -518,7 +518,7 @@ body.theme-hearts .ht-step-btn:active {
 }
 
 body.theme-hearts .ht-step-val {
-  min-width: 44px;
+  min-width: 32px;
   min-height: 44px;
   padding: 0 3px;
   border: 0;
@@ -534,6 +534,9 @@ body.theme-hearts .ht-step-val {
   justify-content: center;
   gap: 2px;
   cursor: pointer;
+}
+body.theme-hearts #ht-player-rows button.ht-step-val {
+  min-width: 32px !important;
 }
 body.theme-hearts input.ht-step-val {
   width: 52px;

@@ -141,7 +141,7 @@ async function fixedOverlap(P) {
 
     await start(P, 'ohhell', ['Ann', 'Bo', 'Cy']);
     const ohCta = await visibleInView(P, '#oh-btn-score');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Oh Hell Score Round is not covered', ohCta.ok, ohCta);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' no fixed element covers scoring controls: Oh Hell Score Round', ohCta.ok, ohCta);
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_ohhell_entry_${vp.n}.png` });
     await P.evaluate(() => {
@@ -177,7 +177,7 @@ async function fixedOverlap(P) {
 
     await start(P, 'hearts', ['Ann', 'Bo', 'Cy']);
     const htCta = await visibleInView(P, '#ht-btn-record');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Hearts Record Hand is not covered', htCta.ok, htCta);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' no fixed element covers scoring controls: Hearts Record Hand', htCta.ok, htCta);
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_hearts_entry_${vp.n}.png` });
     await P.evaluate(() => {
@@ -235,8 +235,8 @@ async function fixedOverlap(P) {
     const nzBtn = await visibleInView(P, '#nz-confirm');
     const nzChip = await visibleInView(P, '.nz-quick-row button');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Nertz Confirm is not covered', nzBtn.ok, nzBtn);
-      check(vp.n + ' Nertz quick chips are not covered', nzChip.ok, nzChip);
+      check(vp.n + ' no fixed element covers scoring controls: Nertz Confirm', nzBtn.ok, nzBtn);
+      check(vp.n + ' no fixed element covers scoring controls: Nertz quick chips', nzChip.ok, nzChip);
     }
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_nertz_score_${vp.n}.png` });
@@ -265,8 +265,8 @@ async function fixedOverlap(P) {
     const f7 = await visibleInView(P, '#f7-confirm');
     const f7key = await visibleInView(P, '.f7-key');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Flip 7 confirm is not covered', f7.ok, f7);
-      check(vp.n + ' Flip 7 card keys are not covered', f7key.ok, f7key);
+      check(vp.n + ' no fixed element covers scoring controls: Flip 7 confirm', f7.ok, f7);
+      check(vp.n + ' no fixed element covers scoring controls: Flip 7 card keys', f7key.ok, f7key);
     }
     await P.screenshot({ path: `${OUT}/v121_flip7_score_${vp.n}.png` });
 
@@ -274,14 +274,14 @@ async function fixedOverlap(P) {
     const qw = await visibleInView(P, '#qw-btn-add');
     const qwChip = await visibleInView(P, '.qw-chip[data-pts="12"]');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Qwirkle Add Turn is not covered', qw.ok, qw);
-      check(vp.n + ' Qwirkle chips are not covered', qwChip.ok, qwChip);
+      check(vp.n + ' no fixed element covers scoring controls: Qwirkle Add Turn', qw.ok, qw);
+      check(vp.n + ' no fixed element covers scoring controls: Qwirkle chips', qwChip.ok, qwChip);
     }
     await P.screenshot({ path: `${OUT}/v121_qwirkle_score_${vp.n}.png` });
 
     await start(P, 'catan', ['Ann', 'Bo', 'Cy']);
     const cat = await visibleInView(P, '#catan-board .cg-act');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Catan scoring action is not covered', cat.ok, cat);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' no fixed element covers scoring controls: Catan scoring action', cat.ok, cat);
     await P.screenshot({ path: `${OUT}/v121_catan_score_${vp.n}.png` });
 
     await start(P, 'backgammon', ['Bo']);
@@ -317,7 +317,7 @@ async function fixedOverlap(P) {
     await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     await L.sleep(80);
     const hits = await fixedOverlap(P);
-    check(vp.n + ' no fixed element covers scoring content', hits.length === 0, hits);
+    check(vp.n + ' no fixed element covers scoring controls', hits.length === 0, hits);
     const overflow = await P.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check(vp.n + ' no horizontal scroll', overflow <= 0, overflow);
     check(vp.n + ' clean console', errs.length === 0, errs.slice(0, 6));
