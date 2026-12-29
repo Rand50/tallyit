@@ -44,7 +44,7 @@
 }
 #v121-round-sheet .v121-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(148px, auto);
   gap: 8px;
   align-items: center;
   margin: 0 0 8px;
@@ -65,12 +65,27 @@
   min-height: 44px;
   border-radius: 12px;
   border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
-  background: var(--v121-field, #0c0d10);
-  color: inherit;
+  background-color: var(--v121-field, #0c0d10);
+  color: var(--v121-ink, #f1f5f9);
   font-size: 16px;
   font-weight: 600;
   text-align: center;
   box-sizing: border-box;
+}
+#v121-round-sheet select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 148px !important;
+  max-width: 100%;
+  padding: 0 32px 0 12px;
+  text-align: left;
+  background-color: var(--v121-field, #0c0d10);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--v121-ink, #f1f5f9);
 }
 #v121-round-sheet .v121-check {
   min-height: 44px;

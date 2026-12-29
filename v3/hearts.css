@@ -531,9 +531,16 @@ body.theme-hearts .ht-step-val {
   color: var(--ht-crimson);
   display: inline-flex;
   align-items: center;
-  cursor: pointer;
   justify-content: center;
   gap: 2px;
+  cursor: pointer;
+}
+body.theme-hearts input.ht-step-val {
+  width: 52px;
+  border: 1.5px solid var(--ht-crimson);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 body.theme-hearts .ht-step-val svg {
@@ -967,36 +974,3 @@ body.theme-hearts .bottom-nav #nav-active {
 body.theme-hearts .bottom-nav #nav-social {
   display: flex !important;
 }
-
-/* v121: keep Record Hand on the first iPhone screen */
-body.theme-hearts .ht-card-emblem,
-body.theme-hearts .ht-bottom-ornament,
-body.theme-hearts .ht-corner-pips { display: none; }
-body.theme-hearts #ht-shell { padding-top: calc(8px + var(--tt-sat-c)); }
-body.theme-hearts .ht-ledger-frame { padding: 8px 10px 10px; }
-body.theme-hearts .ht-header { margin-bottom: 6px; }
-body.theme-hearts .ht-meta-grid { margin-bottom: 6px; }
-body.theme-hearts .ht-specials { margin-bottom: 8px; grid-template-columns: 1fr; }
-body.theme-hearts .ht-cta-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 28px), 400px);
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-  margin: 0;
-  padding: 6px 0;
-  background: var(--ht-paper);
-}
-body.theme-hearts #ht-shell { padding-bottom: 88px; }
-body.theme-hearts .ht-row { padding: 4px 6px; row-gap: 4px; }
-body.theme-hearts .ht-header { padding: 0 28px 4px; }
-body.theme-hearts .ht-ornament-rule, body.theme-hearts .ht-title-pip { display: none; }
-body.theme-hearts .ht-special-card { padding: 4px 8px; }
-body.theme-hearts .ht-specials { margin-bottom: 6px; }
-body.theme-hearts .ht-player-rows { gap: 4px; margin-bottom: 6px; }
-body.theme-hearts .ht-controls { gap: 4px; flex-wrap: wrap; }
-body.theme-hearts .ht-row { grid-template-columns: minmax(0, 1fr); }
-body.theme-hearts .ht-row-right { grid-column: 1; justify-self: end; min-width: 0; padding-left: 0; gap: 4px; }
-body.theme-hearts .ht-pts-box { min-width: 52px; padding: 4px 6px; }
-body.theme-hearts .ht-ledger-frame { overflow-x: hidden; }

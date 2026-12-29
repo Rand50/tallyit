@@ -2474,14 +2474,6 @@ body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 32
   body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 3px; }
   body.theme-catan #catan-board .cg-act-ic { height: 40px; }
   body.theme-catan #catan-board .cg-act-title { font-size: 18px; }
-  body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 2px; }
-  body.theme-catan #catan-board .cg-vp { font-size: 26px; }
-  body.theme-catan #catan-board .cg-title { font-size: 24px; }
-  body.theme-catan #catan-board .cg-header-card { padding: 2px 8px 2px; }
-  body.theme-catan #catan-board .cg-adjust-card { padding: 0 8px 0; }
-  body.theme-catan #catan-board .cg-frame { margin: 0 0 2px; }
-  body.theme-catan #catan-board { padding-top: calc(2px + var(--tt-sat-c)); }
-  body.theme-catan #catan-board .cg-adjust-title { display: none; }
 }
 
 </style>
@@ -2504,7 +2496,7 @@ body.theme-flip7 #flip7-board button, body.theme-flip7 #flip7-board [role="butto
   touch-action: manipulation; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: pointer; }
 
 
-body.theme-flip7 .f7-top { display: flex; align-items: center; justify-content: space-between; padding: calc(.35rem + var(--tt-sat-c)) 0 .25rem; }
+body.theme-flip7 .f7-top { display: flex; align-items: center; justify-content: space-between; padding: calc(.75rem + var(--tt-sat-c)) 0 .55rem; }
 body.theme-flip7 .f7-top-l, body.theme-flip7 .f7-top-r { display: flex; align-items: center; gap: .5rem; }
 body.theme-flip7 .f7-circ { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; padding: 0;
   background: rgba(255,255,255,0.45); border: 1.5px solid rgba(34,50,102,0.22); color: var(--f7-ink); box-shadow: 0 2px 6px rgba(20,60,70,.12); transition: transform .08s; }
@@ -2625,39 +2617,6 @@ body.theme-flip7 .bottom-nav #nav-active { display: flex; }
 
 
 body.theme-flip7 #app-shell > .bottom-nav { padding-left: .35rem; padding-right: .35rem; }
-body.theme-flip7 .f7-key { height: 44px; }
-body.theme-flip7 .f7-num { height: 44px; }
-body.theme-flip7 .f7-drawer { margin-top: .45rem; gap: .4rem; }
-body.theme-flip7 .f7-pad { padding: 6px; }
-body.theme-flip7 .f7-preview { padding: .3rem .55rem; }
-body.theme-flip7 .f7-pv-cards { min-height: 24px; margin-top: .2rem; }
-body.theme-flip7 .f7-board.scoring { gap: .2rem; }
-body.theme-flip7 .f7-sub { margin: .1rem .15rem .25rem; }
-body.theme-flip7 .f7-hint { margin-top: .3rem; }
-body.theme-flip7 .f7-top { padding-bottom: .25rem; }
-body.theme-flip7 .f7-board.scoring .f7-row { min-height: 44px; }
-body.theme-flip7 .f7-pv-total { font-size: 32px; }
-body.theme-flip7 .f7-key { height: 44px; }
-body.theme-flip7 .f7-drawer { margin-top: .15rem; }
-body.theme-flip7 .f7-pad-head { margin-bottom: 6px; }
-body.theme-flip7 .f7-board { gap: .28rem; }
-body.theme-flip7 #flip7-board { padding-bottom: 8px; }
-@media (max-width: 699px) {
-  body.theme-flip7 #flip7-board .f7-drawer:not([hidden]) {
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    width: min(calc(100% - 24px), 400px);
-    bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-    z-index: 30;
-    margin: 0;
-  }
-  body.theme-flip7 #flip7-board:has(.f7-drawer:not([hidden])) { padding-bottom: 280px; }
-  body.theme-flip7 #flip7-board .f7-drawer:not([hidden]) .f7-preview { padding: .25rem .5rem; }
-  body.theme-flip7 #flip7-board .f7-drawer:not([hidden]) .f7-pv-total { font-size: 28px; }
-  body.theme-flip7 #flip7-board .f7-drawer:not([hidden]) .f7-grid { gap: 6px; }
-  body.theme-flip7 #flip7-board .f7-drawer:not([hidden]) .f7-key { height: 44px; }
-}
 
 </style>
 
@@ -5248,58 +5207,6 @@ body.theme-nertz .nz-sub-line .nz-called-badge { margin-left: 0; flex-shrink: 0;
 body.theme-nertz .nz-hist-row.is-nertz-caller { color: var(--nz-gold-hi); }
 body.theme-nertz .nz-hist-row .nz-nertz-badge { margin-left: 6px; vertical-align: 1px; }
 body.theme-nertz #nz-shell .nz-net-input { font-size: 28px !important; letter-spacing: 0.5px; }
-body.theme-nertz .nz-fan-wrap { height: 28px; }
-body.theme-nertz .nz-fan-svg { height: 28px; width: 140px; }
-body.theme-nertz .nz-head { padding: 0 4px 6px; }
-body.theme-nertz .nz-roster { gap: 6px; margin: 4px 0 8px; }
-body.theme-nertz .nz-row { padding: 4px 10px 4px 6px; }
-body.theme-nertz .nz-scorer { padding: 8px 10px 10px; }
-body.theme-nertz .nz-scorer-head { margin-bottom: 6px; }
-body.theme-nertz .nz-fan-wrap { display: none; }
-body.theme-nertz .nz-row { min-height: 44px; }
-body.theme-nertz .nz-quick-row { margin: 4px 0; }
-body.theme-nertz .nz-got-nertz { min-height: 44px; }
-body.theme-nertz .nz-preview-wrap { margin-top: 4px; }
-body.theme-nertz .nz-title { font-size: 1.35rem; }
-body.theme-nertz .nz-head { padding-bottom: 2px; }
-body.theme-nertz #nz-confirm {
-  position: fixed;
-  left: 14px;
-  right: 14px;
-  width: auto;
-  max-width: 400px;
-  margin: 0 auto;
-  transform: none;
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-}
-body.theme-nertz #nz-shell { padding-top: 48px; padding-bottom: 96px; }
-body.theme-nertz .nz-title-row { margin: 0; }
-body.theme-nertz .nz-mode-bar { margin: 4px 0 2px; }
-body.theme-nertz .nz-preview-label,
-body.theme-nertz .nz-preview-val { display: none; }
-body.theme-nertz .nz-hint { display: none; }
-body.theme-nertz .nz-preview-wrap { margin: 0; padding: 0; min-height: 0; }
-body.theme-nertz #nz-confirm { bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 12px); transform: none; }
-body.theme-nertz .nz-scorer { margin-bottom: 8px; }
-body.theme-nertz .nz-quick-row { margin: 2px 0; }
-@media (max-width: 699px) {
-  body.theme-nertz .nz-scorer {
-    position: fixed;
-    left: 12px;
-    right: 12px;
-    width: auto;
-    max-width: 430px;
-    margin: 0 auto;
-    transform: none;
-    bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 68px);
-    z-index: 29;
-    padding: 6px 8px 8px;
-  }
-  body.theme-nertz #nz-shell { padding-bottom: 280px; scroll-padding-bottom: 280px; scroll-padding-top: 72px; }
-  body.theme-nertz .nz-scorer-head { margin-bottom: 4px; }
-  body.theme-nertz .nz-net-input { min-height: 44px; }
-}
 
 </style>
 
@@ -8055,9 +7962,16 @@ body.theme-hearts .ht-step-val {
   color: var(--ht-crimson);
   display: inline-flex;
   align-items: center;
-  cursor: pointer;
   justify-content: center;
   gap: 2px;
+  cursor: pointer;
+}
+body.theme-hearts input.ht-step-val {
+  width: 52px;
+  border: 1.5px solid var(--ht-crimson);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 body.theme-hearts .ht-step-val svg {
@@ -8490,39 +8404,6 @@ body.theme-hearts .bottom-nav #nav-active {
 body.theme-hearts .bottom-nav #nav-social {
   display: flex !important;
 }
-
-
-body.theme-hearts .ht-card-emblem,
-body.theme-hearts .ht-bottom-ornament,
-body.theme-hearts .ht-corner-pips { display: none; }
-body.theme-hearts #ht-shell { padding-top: calc(8px + var(--tt-sat-c)); }
-body.theme-hearts .ht-ledger-frame { padding: 8px 10px 10px; }
-body.theme-hearts .ht-header { margin-bottom: 6px; }
-body.theme-hearts .ht-meta-grid { margin-bottom: 6px; }
-body.theme-hearts .ht-specials { margin-bottom: 8px; grid-template-columns: 1fr; }
-body.theme-hearts .ht-cta-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 28px), 400px);
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-  margin: 0;
-  padding: 6px 0;
-  background: var(--ht-paper);
-}
-body.theme-hearts #ht-shell { padding-bottom: 88px; }
-body.theme-hearts .ht-row { padding: 4px 6px; row-gap: 4px; }
-body.theme-hearts .ht-header { padding: 0 28px 4px; }
-body.theme-hearts .ht-ornament-rule, body.theme-hearts .ht-title-pip { display: none; }
-body.theme-hearts .ht-special-card { padding: 4px 8px; }
-body.theme-hearts .ht-specials { margin-bottom: 6px; }
-body.theme-hearts .ht-player-rows { gap: 4px; margin-bottom: 6px; }
-body.theme-hearts .ht-controls { gap: 4px; flex-wrap: wrap; }
-body.theme-hearts .ht-row { grid-template-columns: minmax(0, 1fr); }
-body.theme-hearts .ht-row-right { grid-column: 1; justify-self: end; min-width: 0; padding-left: 0; gap: 4px; }
-body.theme-hearts .ht-pts-box { min-width: 52px; padding: 4px 6px; }
-body.theme-hearts .ht-ledger-frame { overflow-x: hidden; }
 
 </style>
 
@@ -9047,7 +8928,7 @@ body.theme-ohhell .oh-step-btn:active {
 body.theme-ohhell .oh-step-val {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 2px;
   border: 0;
   border-bottom: 1.5px dashed rgba(17, 85, 57, 0.45);
   background: transparent;
@@ -9432,46 +9313,6 @@ body.theme-ohhell .bottom-nav #nav-social {
   display: flex !important;
 }
 
-
-body.theme-ohhell .oh-card-emblem,
-body.theme-ohhell .oh-bottom-ornament,
-body.theme-ohhell .oh-corner-pips { display: none; }
-body.theme-ohhell #oh-shell { padding-top: calc(8px + var(--tt-sat-c)); }
-body.theme-ohhell .oh-ledger-frame { padding: 8px 10px 10px; }
-body.theme-ohhell .oh-header { margin-bottom: 6px; }
-body.theme-ohhell .oh-meta-grid { margin-bottom: 6px; }
-body.theme-ohhell .oh-meta-box { min-height: 44px; padding: 6px; }
-body.theme-ohhell .oh-specials { margin-bottom: 8px; grid-template-columns: 1fr; }
-body.theme-ohhell .oh-cta-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 28px), 400px);
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-  margin: 0;
-  padding: 6px 0;
-  background: var(--oh-paper);
-}
-body.theme-ohhell #oh-shell { padding-bottom: 88px; }
-body.theme-ohhell .oh-row { min-height: 0; }
-body.theme-ohhell .oh-controls { margin-top: 0; }
-body.theme-ohhell .oh-row { padding: 4px 6px; }
-body.theme-ohhell .oh-header { padding: 0 28px 4px; }
-body.theme-ohhell .oh-ornament-rule, body.theme-ohhell .oh-title-pip { display: none; }
-body.theme-ohhell .oh-row { grid-template-columns: 1fr auto; }
-body.theme-ohhell .oh-row-left { flex-direction: column; align-items: stretch; gap: 4px; }
-body.theme-ohhell .oh-controls { flex-wrap: nowrap; width: 100%; }
-body.theme-ohhell .oh-stepper-group { flex: 1 1 0; justify-content: center; }
-body.theme-ohhell .oh-row-right { grid-column: 2; grid-row: 1; }
-body.theme-ohhell .oh-special-card { padding: 4px 8px; }
-body.theme-ohhell .oh-specials { margin-bottom: 6px; }
-body.theme-ohhell .oh-player-rows { gap: 4px; margin-bottom: 6px; }
-body.theme-ohhell .oh-row { grid-template-columns: minmax(0, 1fr) auto; }
-body.theme-ohhell .oh-row-right { min-width: 0; padding-left: 4px; gap: 4px; }
-body.theme-ohhell .oh-pts-box { min-width: 52px; padding: 4px 4px; }
-body.theme-ohhell .oh-ledger-frame { overflow-x: hidden; }
-
 </style>
 
 <!-- ===================== v24 QWIRKLE (Bright Playful Tile Grid; strictly scoped to body.theme-qwirkle) ===================== -->
@@ -9672,41 +9513,6 @@ body.theme-qwirkle .bottom-nav button.active { color: var(--qw-navy); }
 body.theme-qwirkle .bottom-nav #nav-new { display: flex; } 
 body.theme-qwirkle .bottom-nav #nav-active { display: flex; }
 body.theme-qwirkle .bottom-nav #nav-social { display: flex !important; }
-body.theme-qwirkle .qw-tile-strip { margin-bottom: 8px; }
-body.theme-qwirkle .qw-player-cards { margin-bottom: 8px; }
-body.theme-qwirkle .qw-pcard { padding: 6px 4px; }
-body.theme-qwirkle .qw-points-panel { padding: 8px 10px 10px; }
-body.theme-qwirkle .qw-chip { aspect-ratio: 1 / 0.58; min-height: 44px; }
-body.theme-qwirkle .qw-bonus { min-height: 44px; }
-body.theme-qwirkle .qw-cta-wrap { margin-top: 8px; }
-body.theme-qwirkle .qw-cta-btn { min-height: 48px; }
-body.theme-qwirkle .qw-tile-strip { display: none; }
-body.theme-qwirkle #qw-shell { padding-top: calc(8px + var(--tt-sat-c)); }
-body.theme-qwirkle .qw-custom-row { margin-bottom: 6px; }
-body.theme-qwirkle .qw-chip-grid { gap: 5px; margin-bottom: 6px; }
-body.theme-qwirkle .qw-header { margin-bottom: 6px; }
-body.theme-qwirkle .qw-pcard { padding: 4px; }
-body.theme-qwirkle .qw-ptotal { font-size: 24px; }
-body.theme-qwirkle .qw-points-panel { padding: 6px 8px 8px; }
-body.theme-qwirkle .qw-cta-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 28px), 400px);
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-  margin: 0;
-  padding: 4px 0;
-  background: var(--qw-panel);
-}
-body.theme-qwirkle #qw-shell { padding-bottom: 72px; }
-body.theme-qwirkle .qw-ptile { width: 28px; height: 28px; }
-body.theme-qwirkle .qw-ptile svg { width: 18px; height: 18px; }
-body.theme-qwirkle .qw-pdelta { display: none; }
-body.theme-qwirkle .qw-title { font-size: 1.7rem; }
-body.theme-qwirkle .qw-panel-head { margin-bottom: 6px; }
-body.theme-qwirkle .qw-turn-total { margin-bottom: 6px; }
-body.theme-qwirkle .qw-chip { min-height: 44px; aspect-ratio: auto; height: 44px; }
 
 </style>
 
@@ -9848,7 +9654,7 @@ body.theme-spoons .sp-tray-copper {
 }
 body.theme-spoons .sp-tray-inner {
   position: relative;
-  min-height: 72px;
+  min-height: clamp(188px, 50vw, 252px);
   padding: 12px 12px 8px;
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
   background-color: #120c09;
@@ -9871,7 +9677,7 @@ body.theme-spoons .sp-center-label {
 }
 body.theme-spoons .sp-tableau {
   position: relative;
-  height: clamp(88px, 24vw, 120px);
+  height: clamp(150px, 42vw, 200px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -9918,7 +9724,7 @@ body.theme-spoons .sp-fan-spoon {
   left: calc(50% + var(--sp-x, 0px));
   bottom: 4px;
   width: auto;
-  height: clamp(64px, 18vw, 88px);
+  height: clamp(108px, 30vw, 148px);
   transform-origin: 50% 86%;
   transform: translateX(-50%) rotate(var(--sp-rot, 0deg));
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
@@ -9985,8 +9791,8 @@ body.theme-spoons .sp-row {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 2px 6px;
+  min-height: 52px;
+  padding: 4px 6px;
   border-top: 1px solid rgba(196, 140, 84, 0.28);
 }
 body.theme-spoons .sp-row:first-child { border-top: 0; }
@@ -10055,10 +9861,10 @@ body.theme-spoons .sp-h-empty { padding: 12px 8px; color: var(--sp-ivory-dim); f
 
 
 body.theme-spoons .sp-actions,
+body.theme-spoons .sp-history,
 body.theme-spoons .sp-finish { display: none; }
 body.theme-spoons .sp-history[hidden] { display: none; }
 body.theme-spoons .sp-row.is-out { cursor: pointer; }
-body.theme-spoons .sp-h-row { min-height: 44px; cursor: pointer; }
 body.theme-spoons .sp-pill-btn,
 body.theme-spoons .sp-finish {
   min-height: 44px;
@@ -10152,7 +9958,7 @@ body.theme-backgammon .bg-ico { width: 16px; height: 16px; flex: 0 0 auto; fill:
 body.theme-backgammon .bg-topbar {
   position: relative;
   width: 100%;
-  padding: calc(4px + var(--tt-sat-c, 12px)) 4px 2px;
+  padding: calc(8px + var(--tt-sat-c, 12px)) 4px 6px;
   background: none;
   border: 0;
   box-shadow: none;
@@ -10195,9 +10001,9 @@ body.theme-backgammon .bg-board {
   margin: 0 auto;
   aspect-ratio: 720 / 1180;
   height: auto;
-  max-height: calc(100svh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 8px);
+  max-height: calc(100svh - var(--tt-sat-c, 12px) - var(--v262-dock-h, 78px) - var(--v262-dock-stack, 116px) - 72px);
   min-height: 0;
-  padding: clamp(36px, 10vw, 72px) clamp(16px, 5vw, 36px) clamp(10px, 2.4vw, 18px);
+  padding: clamp(64px, 16vw, 108px) clamp(22px, 6.4vw, 48px) clamp(16px, 3.6vw, 26px);
   overflow: hidden;
   border-radius: 8px;
   background: #2a140e;
@@ -10219,7 +10025,7 @@ body.theme-backgammon .bg-plaques {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin: 0 0 6px;
+  margin: 0 0 10px;
 }
 body.theme-backgammon .bg-plaque {
   position: relative;
@@ -10227,7 +10033,7 @@ body.theme-backgammon .bg-plaque {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  min-height: 48px;
+  min-height: 92px;
   padding: 10px 8px 8px;
   border-radius: 12px;
   cursor: pointer;
@@ -10473,9 +10279,9 @@ body.theme-backgammon .bg-chip {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  min-height: 44px;
+  min-height: 58px;
   min-width: 0;
-  padding: 2px 2px;
+  padding: 6px 2px;
   font-family: var(--bg-serif);
   font-size: 12px;
   font-weight: 700;
@@ -10542,7 +10348,6 @@ body.theme-backgammon .bg-ledger-list {
 body.theme-backgammon .bg-ledger-list li {
   flex: 1 0 64px;
   min-width: 64px;
-  min-height: 44px;
   padding: 2px 6px 0;
   cursor: pointer;
   border-left: 1px solid rgba(90, 50, 24, 0.28);
@@ -32080,7 +31885,7 @@ body.theme-hearts .ht-controls {
 }
 #v121-round-sheet .v121-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(148px, auto);
   gap: 8px;
   align-items: center;
   margin: 0 0 8px;
@@ -32101,12 +31906,27 @@ body.theme-hearts .ht-controls {
   min-height: 44px;
   border-radius: 12px;
   border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
-  background: var(--v121-field, #0c0d10);
-  color: inherit;
+  background-color: var(--v121-field, #0c0d10);
+  color: var(--v121-ink, #f1f5f9);
   font-size: 16px;
   font-weight: 600;
   text-align: center;
   box-sizing: border-box;
+}
+#v121-round-sheet select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 148px !important;
+  max-width: 100%;
+  padding: 0 32px 0 12px;
+  text-align: left;
+  background-color: var(--v121-field, #0c0d10);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--v121-ink, #f1f5f9);
 }
 #v121-round-sheet .v121-check {
   min-height: 44px;
@@ -45908,7 +45728,13 @@ window.SocialUI = (function () {
 
   function knockOut(id) {
     var A = api(); if (!A) return;
-    try { lastOutId = id; A.knockOut(id); showMsg(''); }
+    try {
+      lastOutId = id; A.knockOut(id); showMsg('');
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
+    }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
   function undo() {
@@ -46191,6 +46017,7 @@ window.SocialUI = (function () {
       const cube = d.cube != null ? d.cube : next.cube.value;
       applyPoints(next, idx, kind, cube);
     }
+    next.cube = clone(snap.cube);
     next._v121EditUndo = snap;
     return ok(next);
   }
@@ -46467,6 +46294,10 @@ window.SocialUI = (function () {
       if (selected < 0) { showMsg('Tap the player who won this game.'); return; }
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
     });
   }
 
@@ -48591,6 +48422,10 @@ window.SocialUI = (function () {
       btn.addEventListener('click', function () {
         var s = state(); if (!s) return;
         apply(api().scoreHand(s, Number(btn.getAttribute('data-team')), Number(btn.getAttribute('data-points'))));
+        try {
+          const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+          if (st && st.currentGame) delete st.currentGame._v121EditPending;
+        } catch (_) {}
       });
     });
     var logBtn = $('eu-btn-log');
@@ -62121,10 +61956,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     persistActive();
     renderActive();
-    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer);
+    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) {
+      openPad(scoringPlayer);
+      const pts = byId('simple-pts');
+      if (pts) { try { pts.focus(); pts.select(); } catch (_) {} }
+    }
+  }
+  function clearV121EditPending() {
+    if (currentGame) delete currentGame._v121EditPending;
   }
   function undoLastRound() {
-    if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
+    if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
     if (isCarc()) return carcUndo();
     if (isNertz()) return nzUndo();
     if (isRk()) return rkUndo();
@@ -63535,6 +63377,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (next >= 0) { g.nzSel = next; nzCommit(true); return { next }; }
     if (!N.nzGetDraftSummary(g).hasAnyInput) N.nzSetDraftDelta(g, sel, (g.nertzDraft[sel] || {}).delta || 0);
     const round = N.nzApplyRound(g);
+    clearV121EditPending();
     nzResetProgress(); nzCommit(true);
     return round;
   }
@@ -64110,6 +63953,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (next >= 0) { g.rkSel = next; rkCommit(true); return { next }; }
     if (!N.rkGetDraftSummary(g).hasAnyInput) N.rkSetDraftDelta(g, sel, ((g.rkDraft || {})[sel] || {}).delta || 0);
     const round = N.rkApplyRound(g);
+    clearV121EditPending();
     rkResetProgress(); rkCommit(true);
     return round;
   }
@@ -64939,6 +64783,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         else { htForceArmed = false; renderHearts(); htMsg(res.error || 'Could not record that hand.'); }
         return res;
       }
+      clearV121EditPending();
       g.htDraft = htDraftFresh(); g.htMoon = -1; htSel = -1; htForceArmed = false;
       persistActive(); renderHearts();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
@@ -65091,6 +64936,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const g = currentGame, tr = ohTrumpNow();
       const res = OHL().scoreRound(g, g.ohDraft.map((e) => ({ bid: e.bid, tricksWon: e.tricksWon })), { trump: tr.key });
       if (!res.ok) { ohForceMsg = res.error || 'Could not score that round.'; renderOhHell(); return res; }
+      clearV121EditPending();
       ohForceMsg = ''; ohEnsure(); persistActive(); renderOhHell();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
       return res;
@@ -65230,6 +65076,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       // Went Out always ends the game here: the bag counter is a manual aid, so a table that says it is out wins the +6
       else res = L.scoreTurn(q, d.idx, d.points, { qwirkles: d.qwirkles, wentOut: d.wentOut, force: true });
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
+      clearV121EditPending();
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
       currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
       qwClearCustomInput();
@@ -67366,22 +67213,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
-    reg('rummikub', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
+    reg('nertz', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
+    reg('rummikub', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!(currentGame && currentGame._v121EditUndo) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(currentGame && currentGame._v121EditUndo) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
+    reg('hearts', () => !!(currentGame && currentGame._v121EditPending) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(currentGame && currentGame._v121EditPending) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
     reg('spoons', () => {
-      if (currentGame && currentGame._v121EditUndo) return true;
+      if (currentGame && currentGame._v121EditPending) return true;
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       return !!(global.SpoonsUI && global.SpoonsUI.undo() === true);
     });
-    reg('backgammon', () => !!(currentGame && currentGame._v121EditUndo) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+    reg('backgammon', () => !!(currentGame && currentGame._v121EditPending) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!BGL() || !currentGame || !currentGame.bg) return false;
       const r = BGL().undo(currentGame.bg);
       if (!r || !r.ok) return false;
@@ -67402,8 +67249,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       tmApply(r.state);
       return true;
     });
-    reg('euchre', () => !!(currentGame && currentGame._v121EditUndo) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+    reg('euchre', () => !!(currentGame && currentGame._v121EditPending) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!EUL() || !currentGame || !currentGame.eu) return false;
       const r = EUL().undo(currentGame.eu);
       if (!r || !r.ok) return false;
@@ -93445,7 +93292,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (err) { err.hidden = false; err.textContent = (res && res.error) || 'Could not save that edit.'; }
       return;
     }
-    g._v121EditUndo = true;
+    g._v121EditPending = true;
     close();
     rerender();
     var crossed = !!(g.isGameOver || (g.bg && g.bg.over) || (g.eu && g.eu.over) || (g.qw && g.qw.isGameOver) || (g.spoons && g.spoons.isGameOver));
@@ -93491,7 +93338,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function undoEdit() {
     var g = game();
-    if (!g || !g._v121EditUndo) return false;
+    if (!g || !g._v121EditPending) return false;
     var ok = false;
     try {
       if (g.type === 'ohhell') ok = global.TallyItOhHell.undoRoundEdit(g).ok;
@@ -93516,7 +93363,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       }
     } catch (_) { ok = false; }
     if (ok) {
-      delete g._v121EditUndo;
+      delete g._v121EditPending;
       rerender();
     }
     return ok;

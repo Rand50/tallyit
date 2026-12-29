@@ -177,6 +177,10 @@
       if (selected < 0) { showMsg('Tap the player who won this game.'); return; }
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
     });
   }
 

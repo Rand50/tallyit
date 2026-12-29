@@ -1429,10 +1429,17 @@
     }
     persistActive();
     renderActive();
-    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer);
+    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) {
+      openPad(scoringPlayer);
+      const pts = byId('simple-pts');
+      if (pts) { try { pts.focus(); pts.select(); } catch (_) {} }
+    }
+  }
+  function clearV121EditPending() {
+    if (currentGame) delete currentGame._v121EditPending;
   }
   function undoLastRound() {
-    if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
+    if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
     if (isCarc()) return carcUndo();
     if (isNertz()) return nzUndo();
     if (isRk()) return rkUndo();
@@ -2843,6 +2850,7 @@
     if (next >= 0) { g.nzSel = next; nzCommit(true); return { next }; }
     if (!N.nzGetDraftSummary(g).hasAnyInput) N.nzSetDraftDelta(g, sel, (g.nertzDraft[sel] || {}).delta || 0);
     const round = N.nzApplyRound(g);
+    clearV121EditPending();
     nzResetProgress(); nzCommit(true);
     return round;
   }
@@ -3418,6 +3426,7 @@
     if (next >= 0) { g.rkSel = next; rkCommit(true); return { next }; }
     if (!N.rkGetDraftSummary(g).hasAnyInput) N.rkSetDraftDelta(g, sel, ((g.rkDraft || {})[sel] || {}).delta || 0);
     const round = N.rkApplyRound(g);
+    clearV121EditPending();
     rkResetProgress(); rkCommit(true);
     return round;
   }
@@ -4247,6 +4256,7 @@
         else { htForceArmed = false; renderHearts(); htMsg(res.error || 'Could not record that hand.'); }
         return res;
       }
+      clearV121EditPending();
       g.htDraft = htDraftFresh(); g.htMoon = -1; htSel = -1; htForceArmed = false;
       persistActive(); renderHearts();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
@@ -4399,6 +4409,7 @@
       const g = currentGame, tr = ohTrumpNow();
       const res = OHL().scoreRound(g, g.ohDraft.map((e) => ({ bid: e.bid, tricksWon: e.tricksWon })), { trump: tr.key });
       if (!res.ok) { ohForceMsg = res.error || 'Could not score that round.'; renderOhHell(); return res; }
+      clearV121EditPending();
       ohForceMsg = ''; ohEnsure(); persistActive(); renderOhHell();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
       return res;
@@ -4538,6 +4549,7 @@
       // Went Out always ends the game here: the bag counter is a manual aid, so a table that says it is out wins the +6
       else res = L.scoreTurn(q, d.idx, d.points, { qwirkles: d.qwirkles, wentOut: d.wentOut, force: true });
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
+      clearV121EditPending();
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
       currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
       qwClearCustomInput();
@@ -6674,22 +6686,22 @@
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
-    reg('rummikub', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
+    reg('nertz', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
+    reg('rummikub', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!(currentGame && currentGame._v121EditUndo) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(currentGame && currentGame._v121EditUndo) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
+    reg('hearts', () => !!(currentGame && currentGame._v121EditPending) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(currentGame && currentGame._v121EditPending) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
     reg('spoons', () => {
-      if (currentGame && currentGame._v121EditUndo) return true;
+      if (currentGame && currentGame._v121EditPending) return true;
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
     }, () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       return !!(global.SpoonsUI && global.SpoonsUI.undo() === true);
     });
-    reg('backgammon', () => !!(currentGame && currentGame._v121EditUndo) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+    reg('backgammon', () => !!(currentGame && currentGame._v121EditPending) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!BGL() || !currentGame || !currentGame.bg) return false;
       const r = BGL().undo(currentGame.bg);
       if (!r || !r.ok) return false;
@@ -6710,8 +6722,8 @@
       tmApply(r.state);
       return true;
     });
-    reg('euchre', () => !!(currentGame && currentGame._v121EditUndo) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
-      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+    reg('euchre', () => !!(currentGame && currentGame._v121EditPending) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!EUL() || !currentGame || !currentGame.eu) return false;
       const r = EUL().undo(currentGame.eu);
       if (!r || !r.ok) return false;

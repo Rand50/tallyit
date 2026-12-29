@@ -97,8 +97,38 @@ async function visibleInView(P, sel) {
     const r = el.getBoundingClientRect();
     const dock = document.getElementById('v262-ctl');
     const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
-    return { ok: r.top >= 0 && r.bottom <= dockTop + 1 && r.height > 0, top: r.top, bottom: r.bottom, dockTop, vh: innerHeight };
+    const covered = r.bottom > dockTop + 1 && r.top < dockTop;
+    return { ok: r.height > 0 && !covered, top: r.top, bottom: r.bottom, dockTop, vh: innerHeight, needsScroll: r.bottom > dockTop + 1 || r.top < 0 };
   }, sel);
+}
+
+async function fixedOverlap(P) {
+  return P.evaluate(() => {
+    const fixed = [...document.querySelectorAll('body *')].filter((el) => {
+      const cs = getComputedStyle(el);
+      if (cs.position !== 'fixed' && cs.position !== 'sticky') return false;
+      if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) return false;
+      if (cs.pointerEvents === 'none') return false;
+      if (el.classList.contains('tm-backdrop') || el.classList.contains('sp-backdrop') || el.id === 'v262-ctl') return false;
+      const r = el.getBoundingClientRect();
+      return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight;
+    });
+    const content = [...document.querySelectorAll('#view-active button, #view-active input, #view-active [role=button], #oh-shell .oh-row, #ht-shell .ht-row, #nz-shell .nz-row, #qw-shell .qw-chip, #qw-shell .qw-bonus, #catan-board .cg-act, #bg-chips, #sp-list .sp-row')];
+    const hits = [];
+    for (const f of fixed) {
+      if (f.id === 'v121-round-sheet' || f.closest('#v121-round-sheet')) continue;
+      const fr = f.getBoundingClientRect();
+      for (const c of content) {
+        if (f.contains(c) || c.contains(f)) continue;
+        const cr = c.getBoundingClientRect();
+        if (cr.width < 2 || cr.height < 2) continue;
+        const w = Math.min(fr.right, cr.right) - Math.max(fr.left, cr.left);
+        const h = Math.min(fr.bottom, cr.bottom) - Math.max(fr.top, cr.top);
+        if (w > 2 && h > 2) hits.push((f.id || f.className) + ' x ' + (c.id || c.className));
+      }
+    }
+    return hits.slice(0, 8);
+  });
 }
 
 (async () => {
@@ -111,7 +141,7 @@ async function visibleInView(P, sel) {
 
     await start(P, 'ohhell', ['Ann', 'Bo', 'Cy']);
     const ohCta = await visibleInView(P, '#oh-btn-score');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Oh Hell Score Round on screen', ohCta.ok, ohCta);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Oh Hell Score Round is not covered', ohCta.ok, ohCta);
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_ohhell_entry_${vp.n}.png` });
     await P.evaluate(() => {
@@ -147,7 +177,7 @@ async function visibleInView(P, sel) {
 
     await start(P, 'hearts', ['Ann', 'Bo', 'Cy']);
     const htCta = await visibleInView(P, '#ht-btn-record');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Hearts Record Hand on screen', htCta.ok, htCta);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Hearts Record Hand is not covered', htCta.ok, htCta);
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_hearts_entry_${vp.n}.png` });
     await P.evaluate(() => {
@@ -205,8 +235,8 @@ async function visibleInView(P, sel) {
     const nzBtn = await visibleInView(P, '#nz-confirm');
     const nzChip = await visibleInView(P, '.nz-quick-row button');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Nertz Confirm on screen', nzBtn.ok, nzBtn);
-      check(vp.n + ' Nertz quick chips on screen', nzChip.ok, nzChip);
+      check(vp.n + ' Nertz Confirm is not covered', nzBtn.ok, nzBtn);
+      check(vp.n + ' Nertz quick chips are not covered', nzChip.ok, nzChip);
     }
     await P.evaluate(() => window.scrollTo(0, 0));
     await P.screenshot({ path: `${OUT}/v121_nertz_score_${vp.n}.png` });
@@ -222,8 +252,12 @@ async function visibleInView(P, sel) {
     await P.fill('#simple-pts', '7');
     await P.click('#commit-simple');
     await L.sleep(200);
-    const next = await P.evaluate(() => window.ScoreTracker.getState().scoringPlayer);
-    check(vp.n + ' Custom advances after Add', next === 1, next);
+    const next = await P.evaluate(() => ({
+      scoring: window.ScoreTracker.getState().scoringPlayer,
+      active: document.activeElement && document.activeElement.id
+    }));
+    check(vp.n + ' Custom advances after Add', next.scoring === 1, next);
+    check(vp.n + ' Custom focuses #simple-pts after Add', next.active === 'simple-pts', next);
 
     await start(P, 'flip7', ['Ann', 'Bo', 'Cy']);
     await P.evaluate(() => window.f7Select(0));
@@ -231,8 +265,8 @@ async function visibleInView(P, sel) {
     const f7 = await visibleInView(P, '#f7-confirm');
     const f7key = await visibleInView(P, '.f7-key');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Flip 7 confirm on screen', f7.ok, f7);
-      check(vp.n + ' Flip 7 card keys on screen', f7key.ok, f7key);
+      check(vp.n + ' Flip 7 confirm is not covered', f7.ok, f7);
+      check(vp.n + ' Flip 7 card keys are not covered', f7key.ok, f7key);
     }
     await P.screenshot({ path: `${OUT}/v121_flip7_score_${vp.n}.png` });
 
@@ -240,21 +274,25 @@ async function visibleInView(P, sel) {
     const qw = await visibleInView(P, '#qw-btn-add');
     const qwChip = await visibleInView(P, '.qw-chip[data-pts="12"]');
     if (vp.n === '402' || vp.n === '375') {
-      check(vp.n + ' Qwirkle Add Turn on screen', qw.ok, qw);
-      check(vp.n + ' Qwirkle chips on screen', qwChip.ok, qwChip);
+      check(vp.n + ' Qwirkle Add Turn is not covered', qw.ok, qw);
+      check(vp.n + ' Qwirkle chips are not covered', qwChip.ok, qwChip);
     }
     await P.screenshot({ path: `${OUT}/v121_qwirkle_score_${vp.n}.png` });
 
     await start(P, 'catan', ['Ann', 'Bo', 'Cy']);
     const cat = await visibleInView(P, '#catan-board .cg-act');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Catan scoring action on screen', cat.ok, cat);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Catan scoring action is not covered', cat.ok, cat);
     await P.screenshot({ path: `${OUT}/v121_catan_score_${vp.n}.png` });
 
     await start(P, 'backgammon', ['Bo']);
+    await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await L.sleep(80);
     const bg = await visibleInView(P, '#bg-chips');
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Backgammon chips on screen', bg.ok, bg);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Backgammon chips clear the dock', bg.ok && bg.bottom <= bg.dockTop - 2, bg);
 
     await start(P, 'spoons', ['Ann', 'Bo', 'Cy']);
+    await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await L.sleep(80);
     const sp = await P.evaluate(() => {
       const rows = [...document.querySelectorAll('#sp-list .sp-row, #sp-list button')];
       const last = rows[rows.length - 1];
@@ -276,6 +314,10 @@ async function visibleInView(P, sel) {
     check(vp.n + ' TM tap-to-type hint', /Tap any number to type/.test(tmHint), tmHint);
     await P.screenshot({ path: `${OUT}/v121_tm_hint_${vp.n}.png` });
 
+    await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await L.sleep(80);
+    const hits = await fixedOverlap(P);
+    check(vp.n + ' no fixed element covers scoring content', hits.length === 0, hits);
     const overflow = await P.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     check(vp.n + ' no horizontal scroll', overflow <= 0, overflow);
     check(vp.n + ' clean console', errs.length === 0, errs.slice(0, 6));

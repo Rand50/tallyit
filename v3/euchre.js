@@ -102,6 +102,10 @@
       btn.addEventListener('click', function () {
         var s = state(); if (!s) return;
         apply(api().scoreHand(s, Number(btn.getAttribute('data-team')), Number(btn.getAttribute('data-points'))));
+        try {
+          const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+          if (st && st.currentGame) delete st.currentGame._v121EditPending;
+        } catch (_) {}
       });
     });
     var logBtn = $('eu-btn-log');

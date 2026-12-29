@@ -132,6 +132,8 @@ let server;
       if (g === 'other') {
         const hook = await P.evaluate(() => !!(window.TallyDockUndo && window.TallyDockUndo.canUndo));
         await P.locator('.player-row').first().click(); await L.sleep(250); await P.fill('#simple-pts', '5'); await P.click('#commit-simple'); await L.sleep(350);
+        // v121 focuses #simple-pts after Add so the next seat can type immediately; blur it so the dock is visible again (keyboard rule hides the tray while a field is focused).
+        await P.evaluate(() => { const el = document.getElementById('simple-pts'); if (el) el.blur(); }); await L.sleep(200);
         const gu = await P.evaluate(() => { const e = document.getElementById('v262-undo'); return { dis: e.disabled, score: window.ScoreTracker.getState().currentGame.players.map((p) => p.score) }; });
         if (hook) {
           check(T('other: dock Undo is enabled after round 1'), !gu.dis, gu);

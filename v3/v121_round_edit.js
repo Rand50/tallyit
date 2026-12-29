@@ -229,7 +229,7 @@
       if (err) { err.hidden = false; err.textContent = (res && res.error) || 'Could not save that edit.'; }
       return;
     }
-    g._v121EditUndo = true;
+    g._v121EditPending = true;
     close();
     rerender();
     var crossed = !!(g.isGameOver || (g.bg && g.bg.over) || (g.eu && g.eu.over) || (g.qw && g.qw.isGameOver) || (g.spoons && g.spoons.isGameOver));
@@ -275,7 +275,7 @@
 
   function undoEdit() {
     var g = game();
-    if (!g || !g._v121EditUndo) return false;
+    if (!g || !g._v121EditPending) return false;
     var ok = false;
     try {
       if (g.type === 'ohhell') ok = global.TallyItOhHell.undoRoundEdit(g).ok;
@@ -300,7 +300,7 @@
       }
     } catch (_) { ok = false; }
     if (ok) {
-      delete g._v121EditUndo;
+      delete g._v121EditPending;
       rerender();
     }
     return ok;

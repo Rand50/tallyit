@@ -201,38 +201,3 @@ body.theme-qwirkle .bottom-nav button.active { color: var(--qw-navy); }
 body.theme-qwirkle .bottom-nav #nav-new { display: flex; } /* v24.2: Play/Tracker/Friends/History everywhere */
 body.theme-qwirkle .bottom-nav #nav-active { display: flex; }
 body.theme-qwirkle .bottom-nav #nav-social { display: flex !important; }
-body.theme-qwirkle .qw-tile-strip { margin-bottom: 8px; }
-body.theme-qwirkle .qw-player-cards { margin-bottom: 8px; }
-body.theme-qwirkle .qw-pcard { padding: 6px 4px; }
-body.theme-qwirkle .qw-points-panel { padding: 8px 10px 10px; }
-body.theme-qwirkle .qw-chip { aspect-ratio: 1 / 0.58; min-height: 44px; }
-body.theme-qwirkle .qw-bonus { min-height: 44px; }
-body.theme-qwirkle .qw-cta-wrap { margin-top: 8px; }
-body.theme-qwirkle .qw-cta-btn { min-height: 48px; }
-body.theme-qwirkle .qw-tile-strip { display: none; }
-body.theme-qwirkle #qw-shell { padding-top: calc(8px + var(--tt-sat-c)); }
-body.theme-qwirkle .qw-custom-row { margin-bottom: 6px; }
-body.theme-qwirkle .qw-chip-grid { gap: 5px; margin-bottom: 6px; }
-body.theme-qwirkle .qw-header { margin-bottom: 6px; }
-body.theme-qwirkle .qw-pcard { padding: 4px; }
-body.theme-qwirkle .qw-ptotal { font-size: 24px; }
-body.theme-qwirkle .qw-points-panel { padding: 6px 8px 8px; }
-body.theme-qwirkle .qw-cta-wrap {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(calc(100% - 28px), 400px);
-  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
-  z-index: 30;
-  margin: 0;
-  padding: 4px 0;
-  background: var(--qw-panel);
-}
-body.theme-qwirkle #qw-shell { padding-bottom: 72px; }
-body.theme-qwirkle .qw-ptile { width: 28px; height: 28px; }
-body.theme-qwirkle .qw-ptile svg { width: 18px; height: 18px; }
-body.theme-qwirkle .qw-pdelta { display: none; }
-body.theme-qwirkle .qw-title { font-size: 1.7rem; }
-body.theme-qwirkle .qw-panel-head { margin-bottom: 6px; }
-body.theme-qwirkle .qw-turn-total { margin-bottom: 6px; }
-body.theme-qwirkle .qw-chip { min-height: 44px; aspect-ratio: auto; height: 44px; }

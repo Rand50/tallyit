@@ -204,9 +204,11 @@ t('history rows in play are tappable for edit', () => {
   assert.match(read('v3/v121_round_edit.js'), /sp-row\.is-out/);
   assert.match(read('v3/euchre.js'), /eu-recent-hand/);
   assert.match(read('v3/spoons.js'), /dataset\.round/);
-  assert.match(eng, /reg\('spoons'[\s\S]{0,280}_v121EditUndo/);
-  assert.match(eng, /reg\('backgammon'[\s\S]{0,220}_v121EditUndo/);
-  assert.match(eng, /reg\('euchre'[\s\S]{0,220}_v121EditUndo/);
+  assert.match(eng, /reg\('spoons'[\s\S]{0,280}_v121EditPending/);
+  assert.match(eng, /reg\('backgammon'[\s\S]{0,220}_v121EditPending/);
+  assert.match(eng, /reg\('euchre'[\s\S]{0,220}_v121EditPending/);
+  assert.doesNotMatch(read('v3/v121_round_edit.js'), /_v121EditUndo\s*=\s*true/);
+  assert.match(read('v3/v121_round_edit.js'), /_v121EditPending\s*=\s*true/);
 });
 
 t('Oh Hell and Hearts values are tap-to-type', () => {
@@ -258,6 +260,103 @@ t('no header backing plate was added', () => {
   const css = read('v3/v121_round_edit.css') + read('v3/v118_look_a11y.css');
   assert.doesNotMatch(css, /tt-hdr-scrolled/);
   assert.doesNotMatch(read('v3/v121_round_edit.css'), /app-header-actions/);
+});
+
+t('dock Undo after an edit reverts the edit and keeps later rounds', () => {
+  const oh = OH.initState(['Ann', 'Bo', 'Cy', 'Dee']);
+  assert.ok(OH.scoreRound(oh, [
+    { bid: 3, tricksWon: 3 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 3 }
+  ]).ok);
+  assert.ok(OH.scoreRound(oh, [
+    { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 3 }, { bid: 2, tricksWon: 2 }
+  ]).ok);
+  assert.ok(OH.scoreRound(oh, [
+    { bid: 1, tricksWon: 2 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 2 }
+  ]).ok);
+  const ohBeforeEdit = oh.players.map((p) => p.score);
+  const ohRounds = oh.rounds.length;
+  assert.ok(OH.editRound(oh, 0, [
+    { bid: 2, tricksWon: 2 }, { bid: 3, tricksWon: 3 }, { bid: 2, tricksWon: 2 }, { bid: 2, tricksWon: 3 }
+  ]).ok);
+  assert.strictEqual(typeof oh._v121EditUndo, 'object');
+  assert.notDeepStrictEqual(oh.players.map((p) => p.score), ohBeforeEdit);
+  assert.ok(OH.undoRoundEdit(oh).ok);
+  assert.strictEqual(oh.rounds.length, ohRounds);
+  assert.deepStrictEqual(oh.players.map((p) => p.score), ohBeforeEdit);
+
+  const ht = HT.initState(['Ann', 'Bo', 'Cy', 'Dee'], { target: 100 });
+  const hand = (hearts, queen) => hearts.map((h, i) => ({ hearts: h, queenOfSpades: queen === i }));
+  assert.ok(HT.scoreHand(ht, hand([4, 3, 3, 3], 0)).ok);
+  assert.ok(HT.scoreHand(ht, hand([0, 5, 4, 4], 1)).ok);
+  assert.ok(HT.scoreHand(ht, hand([3, 3, 3, 4], 2)).ok);
+  const htBefore = ht.players.map((p) => p.score);
+  const htHands = ht.hands.length;
+  assert.ok(HT.editRound(ht, 0, hand([1, 4, 4, 4], 0)).ok);
+  assert.strictEqual(typeof ht._v121EditUndo, 'object');
+  assert.ok(HT.undoRoundEdit(ht).ok);
+  assert.strictEqual(ht.hands.length, htHands);
+  assert.deepStrictEqual(ht.players.map((p) => p.score), htBefore);
+
+  const nz = NZ.nzNormalize({ type: 'nertz', players: [{ name: 'Ann', score: 0 }, { name: 'Bo', score: 0 }], nertzMode: 'solo' });
+  NZ.nzSetDraftDelta(nz, 0, 10); NZ.nzSetDraftDelta(nz, 1, 4); NZ.nzApplyRound(nz);
+  NZ.nzSetDraftDelta(nz, 0, 3); NZ.nzSetDraftDelta(nz, 1, 8); NZ.nzApplyRound(nz);
+  NZ.nzSetDraftDelta(nz, 0, 2); NZ.nzSetDraftDelta(nz, 1, 1); NZ.nzApplyRound(nz);
+  const nzBefore = nz.players.map((p) => p.score);
+  assert.ok(NZ.editRound(nz, 0, [{ delta: 1 }, { delta: 1 }]).ok);
+  assert.strictEqual(typeof nz._v121EditUndo, 'object');
+  assert.ok(NZ.undoRoundEdit(nz).ok);
+  assert.strictEqual(nz.rounds.length, 3);
+  assert.deepStrictEqual(nz.players.map((p) => p.score), nzBefore);
+
+  const rk = RK.rkNormalize({ type: 'rummikub', players: [{ name: 'Ann', score: 0 }, { name: 'Bo', score: 0 }], rkScoringMode: 'classic' });
+  RK.rkSetDraftDelta(rk, 0, 10); RK.rkSetDraftDelta(rk, 1, -10); RK.rkApplyRound(rk);
+  RK.rkSetDraftDelta(rk, 0, 4); RK.rkSetDraftDelta(rk, 1, -4); RK.rkApplyRound(rk);
+  RK.rkSetDraftDelta(rk, 0, 2); RK.rkSetDraftDelta(rk, 1, -2); RK.rkApplyRound(rk);
+  const rkBefore = rk.players.map((p) => p.score);
+  assert.ok(RK.editRound(rk, 0, [{ delta: 1 }, { delta: -1 }]).ok);
+  assert.strictEqual(typeof rk._v121EditUndo, 'object');
+  assert.ok(RK.undoRoundEdit(rk).ok);
+  assert.strictEqual(rk.rounds.length, 3);
+  assert.deepStrictEqual(rk.players.map((p) => p.score), rkBefore);
+});
+
+t('Backgammon edit keeps the live doubled cube', () => {
+  let bg = BG.createGame(['Audrey', 'Rand'], { target: 7, doublingCube: true }).state;
+  let rec = BG.recordWin(bg, 0, 'single');
+  assert.ok(rec.ok, rec.error);
+  bg = rec.state;
+  rec = BG.offerDouble(bg, 0);
+  assert.ok(rec.ok, rec.error);
+  rec = BG.takeDouble(rec.state);
+  assert.ok(rec.ok, rec.error);
+  bg = rec.state;
+  assert.strictEqual(bg.cube.value, 2);
+  assert.strictEqual(bg.cube.owner, 1);
+  const edited = BG.editRound(bg, 0, { winnerIndex: 1, winType: 'single' });
+  assert.ok(edited.ok, edited.error);
+  assert.strictEqual(edited.state.cube.value, 2);
+  assert.strictEqual(edited.state.cube.owner, 1);
+  assert.strictEqual(edited.state.cube.offered, null);
+});
+
+t('edit sheet selects are themed and wide enough for names', () => {
+  const css = read('v3/v121_round_edit.css');
+  assert.match(css, /appearance:\s*none/);
+  assert.match(css, /-webkit-appearance:\s*none/);
+  assert.match(css, /min-width:\s*148px\s*!important/);
+  assert.match(css, /background-color:\s*var\(--v121-field/);
+});
+
+t('v121 scoring controls stay in normal flow and decorative art is restored', () => {
+  assert.doesNotMatch(read('v3/ohhell.css'), /oh-cta-wrap[\s\S]{0,180}position:\s*fixed/);
+  assert.doesNotMatch(read('v3/hearts.css'), /ht-cta-wrap[\s\S]{0,180}position:\s*fixed/);
+  assert.doesNotMatch(read('v3/qwirkle.css'), /qw-cta-wrap[\s\S]{0,180}position:\s*fixed/);
+  assert.doesNotMatch(read('v3/nertz.css'), /#nz-confirm[\s\S]{0,120}position:\s*fixed/);
+  assert.doesNotMatch(read('v3/ohhell.css'), /oh-ornament-rule,\s*body\.theme-ohhell \.oh-title-pip \{ display: none/);
+  assert.doesNotMatch(read('v3/hearts.css'), /ht-card-emblem[\s\S]{0,80}display:\s*none/);
+  assert.doesNotMatch(read('v3/nertz.css'), /nz-fan-wrap \{ display: none/);
+  assert.doesNotMatch(read('v3/qwirkle.css'), /qw-tile-strip \{ display: none/);
+  assert.match(read('v3/engine.js'), /simple-pts[\s\S]{0,80}focus/);
 });
 
 t('DECISIONS.md records v121', () => {

@@ -256,6 +256,7 @@
       const cube = d.cube != null ? d.cube : next.cube.value;
       applyPoints(next, idx, kind, cube);
     }
+    next.cube = clone(snap.cube);
     next._v121EditUndo = snap;
     return ok(next);
   }

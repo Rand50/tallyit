@@ -195,7 +195,13 @@
 
   function knockOut(id) {
     var A = api(); if (!A) return;
-    try { lastOutId = id; A.knockOut(id); showMsg(''); }
+    try {
+      lastOutId = id; A.knockOut(id); showMsg('');
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
+    }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
   function undo() {
