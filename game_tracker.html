@@ -87502,6 +87502,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function drawNertzParlorBanner(ctx, bannerH) {
     ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, CARD_W, bannerH);
+    ctx.clip();
     ctx.fillStyle = '#071222';
     ctx.fillRect(0, 0, CARD_W, bannerH);
 
@@ -87713,39 +87716,56 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           ctx.stroke();
         }
         const win = !!row.isWinner;
-        const mid = bodyTop + bodyH / 2;
+        const badgeScoreGap = 14;
+        ctx.font = '700 30px ' + FONT;
+        const nameLines = wrapLines(ctx, row.name, colW - 16, 2);
+        const roster = rosterText(row.roster);
+        ctx.font = '600 20px ' + FONT;
+        const rLines = roster ? wrapLines(ctx, roster, colW - 16, 2) : [];
+        const showBadge = r.gameKey === 'nertz' && row.nertzCalls;
+        const hasScore = row.score !== '' && row.score != null;
+        const rankH = 24;
+        const nameH = nameLines.length * 28;
+        const rosterH = rLines.length ? 8 + rLines.length * 22 : 0;
+        const badgeH = showBadge ? 6 + 28 : 0;
+        const scoreH = hasScore ? 46 : 0;
+        const scoreLead = hasScore ? (showBadge ? badgeScoreGap : 10) : 0;
+        const stackH = rankH + 10 + nameH + rosterH + badgeH + scoreLead + scoreH;
+        let y = bodyTop + Math.max(8, Math.round((bodyH - stackH) / 2));
+        if (showBadge || rLines.length > 1) y = Math.max(bodyTop + 6, y - 8);
         ctx.fillStyle = win ? SCORE : '#5c5346';
         ctx.font = '700 24px ' + FONT;
         const rank = row.placeLabel;
-        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
+        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, y + 20);
+        y += rankH + 10;
         ctx.fillStyle = win ? SCORE : NAVY_INK;
         ctx.font = '700 30px ' + FONT;
-        const nameLines = wrapLines(ctx, row.name, colW - 16, 2);
-        nameLines.forEach((line, li) => {
+        nameLines.forEach((line) => {
           const nm = fitText(ctx, line, colW - 16);
-          ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid - 8 + li * 28);
+          ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, y + 24);
+          y += 28;
         });
-        const roster = rosterText(row.roster);
-        let afterName = mid - 8 + nameLines.length * 28;
-        if (roster) {
+        if (rLines.length) {
           ctx.fillStyle = '#5c5346';
           ctx.font = '600 20px ' + FONT;
-          const rLines = wrapLines(ctx, roster, colW - 16, 2);
-          rLines.forEach((line, li) => {
+          y += 8;
+          rLines.forEach((line) => {
             const txt = fitText(ctx, line, colW - 16);
-            ctx.fillText(txt, x + colW / 2 - ctx.measureText(txt).width / 2, afterName + 8 + li * 22);
+            ctx.fillText(txt, x + colW / 2 - ctx.measureText(txt).width / 2, y + 16);
+            y += 22;
           });
-          afterName += 8 + rLines.length * 22;
         }
-        if (r.gameKey === 'nertz' && row.nertzCalls) {
-          drawNertzCountBadge(ctx, x + colW / 2, afterName + 6, row.nertzCalls, 'center');
-          afterName += 36;
+        if (showBadge) {
+          y += 6;
+          drawNertzCountBadge(ctx, x + colW / 2, y, row.nertzCalls, 'center');
+          y += 28;
         }
-        if (row.score !== '' && row.score != null) {
+        if (hasScore) {
+          y += scoreLead;
           ctx.fillStyle = win ? SCORE : NAVY_INK;
           ctx.font = '800 46px ' + FONT;
           const sc = String(row.score);
-          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, Math.min(bodyTop + bodyH - 8, afterName + 42));
+          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, y + 38);
         }
       });
     } else {

@@ -66,6 +66,18 @@ t('Nertz recap banner uses the scoring-header parlor artwork, not box art', () =
   assert.ok(R.contrastRatio('#faf6ee', '#071222') >= 4.5);
 });
 
+t('Nertz parlor banner clips the damask pattern to the banner rectangle', () => {
+  const js = read('v3/share_recap.js');
+  const fn = js.slice(js.indexOf('function drawNertzParlorBanner'), js.indexOf('function rosterText'));
+  assert.match(fn, /ctx\.save\(\);\s*ctx\.beginPath\(\);\s*ctx\.rect\(0,\s*0,\s*CARD_W,\s*bannerH\);\s*ctx\.clip\(\);/);
+});
+
+t('Nertz Teams column stack keeps at least 14px between the call badge and the score', () => {
+  const js = read('v3/share_recap.js');
+  assert.doesNotMatch(js, /Math\.min\(bodyTop \+ bodyH - 8, afterName \+ 42\)/);
+  assert.match(js, /badgeScoreGap\s*=\s*14/);
+});
+
 t('Nertz recap keeps call counts on standings and hides a zero count', () => {
   const rec = R.normalizeRecap(nertzTeams());
   assert.strictEqual(rec.standings[0].nertzCalls, 3);
