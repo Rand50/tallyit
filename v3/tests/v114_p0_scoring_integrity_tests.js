@@ -10,7 +10,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v120-optional-fixes-2026-12-29';
+const BUILD = 'v121-flow-round-edit-2026-12-29';
 
 let pass = 0, fail = 0;
 function t(name, fn) {
@@ -290,10 +290,12 @@ t('P0-4: pending Flip 7 / Nertz / Qwirkle / Hearts / Rummikub scores are detecte
   assert.strictEqual(ST.getState().currentGame.players[0].score, 8);
 
   begin('qwirkle', ['Ann', 'Bo']);
-  global.QwirkleUI.addPoints(6);
+  global.QwirkleUI.toggleQwirkle();
   assert.ok(ST.pendingUnconfirmed());
   ST.discardPendingScore();
   assert.ok(!ST.pendingUnconfirmed());
+  global.QwirkleUI.addPoints(6);
+  assert.strictEqual(ST.getState().currentGame.qw.players[0].score, 6);
 
   begin('hearts', ['Ann', 'Bo', 'Cy']);
   global.HeartsUI.stepHearts(0, 1);

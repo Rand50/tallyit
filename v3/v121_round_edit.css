@@ -1,0 +1,124 @@
+/* v121 mid-game round edit sheet. Theme tokens come from data-game.
+   Positioned from window.visualViewport; never pinned under the keyboard. */
+#v121-round-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--v121-vv-top, 0px);
+  height: var(--v121-vv-height, var(--tt-vv-height, 100vh));
+  bottom: auto;
+  z-index: 130;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgba(8, 10, 14, 0.55);
+  font-family: var(--v121-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+}
+#v121-round-sheet[hidden] { display: none !important; }
+#v121-round-sheet .v121-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--v121-surf, #151c2c);
+  color: var(--v121-ink, #f1f5f9);
+  border: 1px solid var(--v121-line, rgba(255, 255, 255, 0.12));
+  border-radius: 16px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+#v121-round-sheet .v121-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#v121-round-sheet .v121-body {
+  overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+#v121-round-sheet .v121-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+#v121-round-sheet .v121-name {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#v121-round-sheet .v121-fields {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#v121-round-sheet input[type="number"],
+#v121-round-sheet select {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
+  background: var(--v121-field, #0c0d10);
+  color: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  box-sizing: border-box;
+}
+#v121-round-sheet .v121-check {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#v121-round-sheet .v121-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+#v121-round-sheet .v121-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+#v121-round-sheet .v121-save {
+  background: var(--v121-acc, #22d3ee);
+  color: var(--v121-acc-ink, #082026);
+  border-color: transparent;
+}
+#v121-round-sheet .v121-err {
+  margin: 0 0 8px;
+  color: #fca5a5;
+  font-size: 14px;
+  font-weight: 600;
+}
+#v121-round-sheet[data-game="ohhell"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #3E4D44; --v121-field: #FCF9F3; --v121-acc: #115539; --v121-acc-ink: #FCF7EE; --v121-font: Georgia, serif; }
+#v121-round-sheet[data-game="hearts"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #4F4A44; --v121-field: #FCF9F3; --v121-acc: #9A1B22; --v121-acc-ink: #FFFFFF; --v121-font: Georgia, serif; }
+#v121-round-sheet[data-game="nertz"] { --v121-surf: #0c1d36; --v121-ink: #f5df9c; --v121-line: rgba(214, 179, 101, 0.62); --v121-field: #071222; --v121-acc: #e6c677; --v121-acc-ink: #0f1b2d; }
+#v121-round-sheet[data-game="rummikub"] { --v121-surf: #f4efe4; --v121-ink: #1b2a4a; --v121-line: #8aa0c2; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
+#v121-round-sheet[data-game="qwirkle"] { --v121-surf: #fffdf8; --v121-ink: #1b2a4a; --v121-line: #c9b48a; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
+#v121-round-sheet[data-game="spoons"] { --v121-surf: #2a1a12; --v121-ink: #f6ead4; --v121-line: #c48c54; --v121-field: #120c09; --v121-acc: #c48c54; --v121-acc-ink: #1a100c; }
+#v121-round-sheet[data-game="backgammon"] { --v121-surf: #3a2418; --v121-ink: #f6ead4; --v121-line: #c4a46a; --v121-field: #2a140e; --v121-acc: #c4a46a; --v121-acc-ink: #2a140e; }
+#v121-round-sheet[data-game="euchre"] { --v121-surf: #123524; --v121-ink: #f4efe4; --v121-line: #d4c48a; --v121-field: #0c2418; --v121-acc: #d4c48a; --v121-acc-ink: #123524; }
+
+.oh-history-item, .ht-history-item, .qw-history-item, .rk-history-row, .nz-hist-round, .bg-ledger li, .sp-h-row, .eu-recent-hand {
+  cursor: pointer;
+}
+.oh-step-val, .ht-step-val {
+  cursor: pointer;
+}

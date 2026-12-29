@@ -9,7 +9,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v120-optional-fixes-2026-12-29';
+const BUILD = 'v121-flow-round-edit-2026-12-29';
 
 let pass = 0, fail = 0;
 function t(name, fn) {
@@ -486,7 +486,6 @@ t('#10 Custom score input clears on undo, player switch, and a new game', () => 
   begin('qwirkle', ['Ann', 'Bo']);
   document.getElementById('qw-custom-input').value = '7';
   global.QwirkleUI.addPoints(3);
-  global.QwirkleUI.addTurn();
   document.getElementById('qw-custom-input').value = '9';
   global.QwirkleUI.undoTurn();
   assert.strictEqual(document.getElementById('qw-custom-input').value, '');
@@ -518,11 +517,10 @@ t('#13 the same player cannot score twice in Round 1', () => {
   global.f7Toggle('n', 5);
   global.f7Confirm();
   assert.strictEqual(game().players[0].score, 5);
+  assert.strictEqual(ST.getState().scoringPlayer, 1, 'confirm auto-advances to the next player');
+  global.f7Close();
   global.f7Select(0);
-  global.f7Toggle('n', 8);
-  const again = global.f7Confirm();
-  assert.ok(!again, 'second score in the same round is refused');
-  assert.strictEqual(game().players[0].score, 5);
+  assert.strictEqual(ST.getState().scoringPlayer, null, 'player 0 cannot be selected again in round 1');
   global.f7Select(1);
   global.f7Toggle('n', 4);
   global.f7Confirm();

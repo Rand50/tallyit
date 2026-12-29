@@ -183,4 +183,12 @@ body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 32
   body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 3px; }
   body.theme-catan #catan-board .cg-act-ic { height: 40px; }
   body.theme-catan #catan-board .cg-act-title { font-size: 18px; }
+  body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 2px; }
+  body.theme-catan #catan-board .cg-vp { font-size: 26px; }
+  body.theme-catan #catan-board .cg-title { font-size: 24px; }
+  body.theme-catan #catan-board .cg-header-card { padding: 2px 8px 2px; }
+  body.theme-catan #catan-board .cg-adjust-card { padding: 0 8px 0; }
+  body.theme-catan #catan-board .cg-frame { margin: 0 0 2px; }
+  body.theme-catan #catan-board { padding-top: calc(2px + var(--tt-sat-c)); }
+  body.theme-catan #catan-board .cg-adjust-title { display: none; }
 }

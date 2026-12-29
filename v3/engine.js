@@ -1305,6 +1305,7 @@
     }
     if (v22o && g.id === 'rummikub' && v22o.scoringMode && RKL()) { currentGame.rkScoringMode = v22o.scoringMode === 'classic' ? 'classic' : 'points_up'; RKL().rkNormalize(currentGame); }
     scoringPlayer = null; padMode = 'simple'; f7 = null;
+    if (currentGame && currentGame.type === 'other') scoringPlayer = 0;
     currentGame.v20Recorded = true;
     if (SESS()) SESS().createSession(currentGame);
     rematchRoster = null;
@@ -1421,11 +1422,17 @@
     }
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, deltas: currentGame.players.map((p, i) => p.score - prev[i]), detail: detail || null });
     if (currentGame.type === 'other') customNoteRoundScore(scoredIdx);
-    scoringPlayer = null;
+    if (currentGame.type === 'other' && currentGame.players.length) {
+      scoringPlayer = ((scoredIdx == null ? 0 : scoredIdx) + 1) % currentGame.players.length;
+    } else {
+      scoringPlayer = null;
+    }
     persistActive();
     renderActive();
+    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer);
   }
   function undoLastRound() {
+    if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
     if (isCarc()) return carcUndo();
     if (isNertz()) return nzUndo();
     if (isRk()) return rkUndo();
@@ -1808,7 +1815,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
     try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
@@ -2129,7 +2136,7 @@
             <button type="button" class="f7-tog" id="f7-mode" onclick="f7SetMode('${cards ? 'num' : 'cards'}')">${cards ? '123' : 'CARDS'}</button>
             <button type="button" class="f7-tog bust${f7.bust ? ' on' : ''}" id="f7-bust" aria-pressed="${f7.bust}" onclick="f7Toggle('bust')">BUST</button>
           </div>
-          <button type="button" class="f7-ok" id="f7-confirm" aria-label="Confirm round score" onclick="f7Confirm()">${f7Check}</button>
+          <button type="button" class="f7-ok" id="f7-confirm" aria-label="Confirm round score" onclick="(window.f7ConfirmTap || f7Confirm)()">${f7Check}</button>
         </div>
         ${grid}
       </div>`;
@@ -2163,6 +2170,14 @@
   }
   function f7Close() { scoringPlayer = null; f7 = null; renderFlip7(); }
   function f7Snapshot() { return currentGame.players.map((p) => Number(p.flip7Count) || 0); }
+  let f7ConfirmLockUntil = 0;
+  function f7ConfirmTap() {
+    const now = Date.now();
+    if (now < f7ConfirmLockUntil) return null;
+    const r = f7Confirm();
+    if (r) f7ConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
     if (scoringLockedByTarget()) return null;
@@ -2179,10 +2194,15 @@
     scoringPlayer = null; f7 = null;
     persistActive(); saveCache();
     renderFlip7();
+    const n = currentGame.players.length;
+    for (let s = 1; s <= n; s++) {
+      const k = (idx + s) % n;
+      if (!f7PlayerScoredThisRound(k)) { f7Select(k); break; }
+    }
     return detail;
   }
   function f7Undo() {
-    if (isFlip7() && scoringPlayer !== null && f7) { f7Close(); return { ok: true, pending: true }; }
+    if (isFlip7() && f7HasPendingInput()) { f7Close(); return { ok: true, pending: true }; }
     const r = undoLastRound();
     return r;
   }
@@ -2742,7 +2762,7 @@
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
       const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round">Round ${k + 1}</div>` + entries.map((e) =>
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
         `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
@@ -3320,7 +3340,7 @@
     if (!g.rkLogOpen) return;
     list.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
       const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, delta: (r.deltas || [])[i] || 0, jokers: 0 }));
-      return `<div class="rk-history-row" data-round="${k + 1}"><strong>Round ${k + 1}</strong><span>${entries.map((e) =>
+      return `<div class="rk-history-row" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}"><strong>Round ${k + 1}</strong><span>${entries.map((e) =>
         `${esc(e.name)} <b>${rkMinus(signed(Number(e.delta) || 0))}</b>${e.jokers ? ` <span class="small">J×${e.jokers}</span>` : ''}`).join(' · ')}</span></div>`;
     }).join('') : '<p class="rk-history-empty">No rounds recorded yet.</p>';
   }
@@ -4141,7 +4161,7 @@
           <span class="ht-row-right"><span class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></span></span>
         </button>
         <div class="ht-controls">
-            <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<span class="ht-step-val" data-hearts="${e.hearts}">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</span>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
+            <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<button type="button" class="ht-step-val" data-hearts="${e.hearts}" onclick="event.stopPropagation();HeartsUI.tapType(${i})" aria-label="Hearts ${e.hearts} for ${esc(p.name)}, tap to type">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</button>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
             <button type="button" class="ht-chip-btn ht-chip-qs${e.queenOfSpades ? ' active' : ''}" aria-pressed="${!!e.queenOfSpades}" onclick="event.stopPropagation();HeartsUI.toggleQueen(${i})">Q${V23_SVG.spade(e.queenOfSpades ? '#FFFFFF' : HT_INK).replace('<svg ', '<svg style="width:10px;height:10px" ')} +13</button>
             ${rules.jackOfDiamonds ? `<button type="button" class="ht-chip-btn ht-chip-jd${e.jackOfDiamonds ? ' active' : ''}" aria-pressed="${!!e.jackOfDiamonds}" onclick="event.stopPropagation();HeartsUI.toggleJack(${i})">J${V23_SVG.diamond(e.jackOfDiamonds ? '#FFFFFF' : HT_CRIMSON).replace('<svg ', '<svg style="width:10px;height:10px" ')} &minus;10</button>` : ''}
             <button type="button" class="ht-chip-btn ht-chip-moon${isMoon ? ' active' : ''}" aria-pressed="${isMoon}" aria-label="Shoot the Moon for ${esc(p.name)}" onclick="event.stopPropagation();HeartsUI.setMoon(${i})">${V23_SVG.moon(isMoon ? '#F8E6C2' : HT_INK).replace('<svg ', '<svg style="width:11px;height:11px" ')}</button>
@@ -4159,7 +4179,7 @@
     const rb = byId('ht-btn-record'); if (rb) rb.disabled = !!g.isGameOver;
     set('ht-history-count', hands.length + (hands.length === 1 ? ' hand' : ' hands'));
     const hl = byId('ht-history-list');
-    if (hl) hl.innerHTML = hands.length ? hands.slice().reverse().map((h) => `<div class="ht-history-item" data-hand="${h.handNumber}"><span style="flex:0 0 auto;font-weight:700">Hand ${h.handNumber} &middot; ${esc(h.passLabel || '')}${h.shooterIdx >= 0 ? ' &middot; Moon' : ''}</span>
+    if (hl) hl.innerHTML = hands.length ? hands.slice().reverse().map((h) => `<div class="ht-history-item" data-hand="${h.handNumber}" role="button" tabindex="0" aria-label="Edit hand ${h.handNumber}"><span style="flex:0 0 auto;font-weight:700">Hand ${h.handNumber} &middot; ${esc(h.passLabel || '')}${h.shooterIdx >= 0 ? ' &middot; Moon' : ''}</span>
         <span style="min-width:0;text-align:right;overflow-wrap:anywhere">${g.players.map((p, i) => esc(p.name) + ' ' + signed((h.deltas || [])[i] || 0)).join(', ')}</span></div>`).join('')
       : '<div class="ht-history-empty">No hands recorded yet.</div>';
     if (!htForceArmed) htMsg('');
@@ -4172,6 +4192,25 @@
       if (!isHt() || !currentGame.players[i]) return; htEnsure();
       const e = currentGame.htDraft[i]; e.hearts = Math.max(0, Math.min(13, (e.hearts || 0) + (dir < 0 ? -1 : 1)));
       htSel = i; htCommit();
+    },
+    tapType(i) {
+      if (!isHt() || !currentGame.players[i]) return; htEnsure();
+      const btn = document.querySelector('#ht-player-rows .ht-row[data-player-idx="' + i + '"] .ht-step-val');
+      if (!btn) return;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.inputMode = 'numeric'; inp.className = 'ht-step-val';
+      inp.min = '0'; inp.max = '13';
+      inp.value = String(currentGame.htDraft[i].hearts || 0);
+      inp.setAttribute('aria-label', 'Hearts for ' + currentGame.players[i].name);
+      const commit = () => {
+        const n = Math.trunc(Number(inp.value));
+        if (Number.isFinite(n)) currentGame.htDraft[i].hearts = Math.max(0, Math.min(13, n));
+        htSel = i; htCommit();
+      };
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); commit(); } if (ev.key === 'Escape') { ev.preventDefault(); renderHearts(); } });
+      inp.addEventListener('blur', commit);
+      btn.replaceWith(inp);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
     },
     toggleQueen(i) {
       if (!isHt() || !currentGame.players[i]) return; htEnsure();
@@ -4292,8 +4331,8 @@
             <span class="oh-name-wrap"><span class="oh-player-name">${esc(p.name)}</span>${isDealer ? '<span class="oh-dealer-pill">Dealer</span>' : ''}</span>
             ${over || !complete ? (best !== null && scores[i] === best && over ? '<span class="oh-exact-pill">Winner</span>' : '') : exact ? `<span class="oh-exact-pill">Exact +${pts}</span>` : `<span class="oh-miss-pill">Miss${pts ? ' +' + pts : ''}</span>`}</div>
           <div class="oh-controls">
-            <div class="oh-stepper-group" data-kind="bid"><span class="oh-stepper-lbl">Bid</span>${step(i, 'bid', -1, 'Lower bid for ' + esc(p.name))}<span class="oh-step-val">${e.bid}</span>${step(i, 'bid', 1, 'Raise bid for ' + esc(p.name))}</div>
-            <div class="oh-stepper-group" data-kind="tricks"><span class="oh-stepper-lbl">Won</span>${step(i, 'tricksWon', -1, 'Fewer tricks for ' + esc(p.name))}<span class="oh-step-val">${e.tricksWon}</span>${step(i, 'tricksWon', 1, 'More tricks for ' + esc(p.name))}</div>
+            <div class="oh-stepper-group" data-kind="bid"><span class="oh-stepper-lbl">Bid</span>${step(i, 'bid', -1, 'Lower bid for ' + esc(p.name))}<button type="button" class="oh-step-val" onclick="OhHellUI.tapType(${i},'bid')" aria-label="Bid ${e.bid} for ${esc(p.name)}, tap to type">${e.bid}</button>${step(i, 'bid', 1, 'Raise bid for ' + esc(p.name))}</div>
+            <div class="oh-stepper-group" data-kind="tricks"><span class="oh-stepper-lbl">Won</span>${step(i, 'tricksWon', -1, 'Fewer tricks for ' + esc(p.name))}<button type="button" class="oh-step-val" onclick="OhHellUI.tapType(${i},'tricksWon')" aria-label="Tricks ${e.tricksWon} for ${esc(p.name)}, tap to type">${e.tricksWon}</button>${step(i, 'tricksWon', 1, 'More tricks for ' + esc(p.name))}</div>
           </div>
         </div>
         <div class="oh-row-right"><div class="oh-pts-box"><span class="oh-pts-num">${scores[i]}</span><span class="oh-pts-lbl">Points</span></div></div>
@@ -4308,7 +4347,7 @@
     const btn = byId('oh-btn-score'); if (btn) btn.disabled = over;
     set('oh-history-count', g.rounds.length + (g.rounds.length === 1 ? ' round' : ' rounds'));
     const hl = byId('oh-history-list');
-    if (hl) hl.innerHTML = g.rounds.length ? g.rounds.slice().reverse().map((r) => `<div class="oh-history-item" data-round="${r.roundNumber}"><span style="flex:0 0 auto;font-weight:700">R${r.roundNumber} &middot; ${r.cardsDealt} card${r.cardsDealt === 1 ? '' : 's'}</span>
+    if (hl) hl.innerHTML = g.rounds.length ? g.rounds.slice().reverse().map((r) => `<div class="oh-history-item" data-round="${r.roundNumber}" role="button" tabindex="0" aria-label="Edit round ${r.roundNumber}"><span style="flex:0 0 auto;font-weight:700">R${r.roundNumber} &middot; ${r.cardsDealt} card${r.cardsDealt === 1 ? '' : 's'}</span>
         <span style="min-width:0;text-align:right;overflow-wrap:anywhere">${g.players.map((p, i) => { const e = (r.entries || [])[i] || {}; return esc(p.name) + ' ' + (e.bid ?? '-') + '/' + (e.tricksWon ?? '-') + ' ' + signed((r.deltas || [])[i] || 0); }).join(', ')}</span></div>`).join('')
       : '<div class="oh-history-empty">No rounds recorded yet.</div>';
     ohMsg(ohForceMsg);
@@ -4321,6 +4360,26 @@
       const cards = currentGame.currentCards || 1, e = currentGame.ohDraft[i], k = key === 'bid' ? 'bid' : 'tricksWon';
       e[k] = Math.max(0, Math.min(cards, (Number(e[k]) || 0) + (dir < 0 ? -1 : 1)));
       ohCommit();
+    },
+    tapType(i, key) {
+      if (!isOh() || !currentGame.players[i] || currentGame.isGameOver) return;
+      ohEnsure();
+      const cards = currentGame.currentCards || 1, k = key === 'bid' ? 'bid' : 'tricksWon';
+      const btn = document.querySelector('#oh-player-rows .oh-row[data-player-idx="' + i + '"] .oh-stepper-group[data-kind="' + (k === 'bid' ? 'bid' : 'tricks') + '"] .oh-step-val');
+      if (!btn) return;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.inputMode = 'numeric'; inp.className = 'oh-step-val';
+      inp.value = String(currentGame.ohDraft[i][k] || 0);
+      inp.setAttribute('aria-label', (k === 'bid' ? 'Bid' : 'Tricks') + ' for ' + currentGame.players[i].name);
+      const commit = () => {
+        const n = Math.trunc(Number(inp.value));
+        if (Number.isFinite(n)) currentGame.ohDraft[i][k] = Math.max(0, Math.min(cards, n));
+        ohCommit();
+      };
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); commit(); } if (ev.key === 'Escape') { ev.preventDefault(); renderOhHell(); } });
+      inp.addEventListener('blur', commit);
+      btn.replaceWith(inp);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
     },
     cycleTrump() {
       if (!isOh() || currentGame.isGameOver) return null; ohEnsure();
@@ -4429,7 +4488,7 @@
     const hist = QWL().getHistory(q);
     set('qw-history-count', hist.length + (hist.length === 1 ? ' turn' : ' turns'));
     const hl = byId('qw-history-list');
-    if (hl) hl.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<div class="qw-history-item" data-turn="${h.turn}">
+    if (hl) hl.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<div class="qw-history-item" data-turn="${h.turn}" role="button" tabindex="0" aria-label="Edit turn ${h.turn}">
         <span class="qw-h-turn">T${h.turn}</span> <strong class="qw-h-name">${esc(h.playerName)}</strong>
         <span class="qw-h-pts">${h.total > 0 ? '+' + h.total : (h.note ? esc(h.note) : '0')}</span>
         ${h.qwirkles ? `<span class="qw-h-tag">${h.qwirkles > 1 ? h.qwirkles + ' Qwirkles' : 'Qwirkle'}</span>` : ''}${h.wentOut ? '<span class="qw-h-tag">Went Out</span>' : ''}
@@ -4450,7 +4509,9 @@
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
+      const single = !d.points && !d.qwirkles && !d.wentOut;
       d.points = Math.min(999, d.points + v); d.picked = v; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle();
+      if (single) QwirkleUI.addTurn();
     },
     addCustom() {
       if (!isQw()) return; const inp = byId('qw-custom-input'); const v = inp ? Number(inp.value) : NaN;
@@ -6613,17 +6674,22 @@
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => nzUndo() != null);
-    reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
+    reg('nertz', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
+    reg('rummikub', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => currentGame.rounds.length > 0 || ohHasPending(), () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => QwirkleUI.undoTurn() != null);
+    reg('hearts', () => !!(currentGame && currentGame._v121EditUndo) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => !!(currentGame && currentGame._v121EditUndo) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(currentGame && currentGame._v121EditUndo) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
     reg('spoons', () => {
+      if (currentGame && currentGame._v121EditUndo) return true;
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
-    }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
-    reg('backgammon', () => !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+    }, () => {
+      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+      return !!(global.SpoonsUI && global.SpoonsUI.undo() === true);
+    });
+    reg('backgammon', () => !!(currentGame && currentGame._v121EditUndo) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!BGL() || !currentGame || !currentGame.bg) return false;
       const r = BGL().undo(currentGame.bg);
       if (!r || !r.ok) return false;
@@ -6644,7 +6710,8 @@
       tmApply(r.state);
       return true;
     });
-    reg('euchre', () => !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+    reg('euchre', () => !!(currentGame && currentGame._v121EditUndo) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+      if (currentGame && currentGame._v121EditUndo && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!EUL() || !currentGame || !currentGame.eu) return false;
       const r = EUL().undo(currentGame.eu);
       if (!r || !r.ok) return false;
@@ -6750,7 +6817,7 @@
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, catanUpgradeCity, resetCatanScores,
-    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
+    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7ConfirmTap, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
@@ -6758,7 +6825,7 @@
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
-    undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
+    undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, renderActive, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace, selectDiceRoll, stepDiceRoll, toggleDicePrevList, setCustomDieType, setLiarsDiceCount,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, moveSetupPlayer, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,

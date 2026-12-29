@@ -951,3 +951,55 @@ body.theme-nertz .nz-sub-line .nz-called-badge { margin-left: 0; flex-shrink: 0;
 body.theme-nertz .nz-hist-row.is-nertz-caller { color: var(--nz-gold-hi); }
 body.theme-nertz .nz-hist-row .nz-nertz-badge { margin-left: 6px; vertical-align: 1px; }
 body.theme-nertz #nz-shell .nz-net-input { font-size: 28px !important; letter-spacing: 0.5px; }
+body.theme-nertz .nz-fan-wrap { height: 28px; }
+body.theme-nertz .nz-fan-svg { height: 28px; width: 140px; }
+body.theme-nertz .nz-head { padding: 0 4px 6px; }
+body.theme-nertz .nz-roster { gap: 6px; margin: 4px 0 8px; }
+body.theme-nertz .nz-row { padding: 4px 10px 4px 6px; }
+body.theme-nertz .nz-scorer { padding: 8px 10px 10px; }
+body.theme-nertz .nz-scorer-head { margin-bottom: 6px; }
+body.theme-nertz .nz-fan-wrap { display: none; }
+body.theme-nertz .nz-row { min-height: 44px; }
+body.theme-nertz .nz-quick-row { margin: 4px 0; }
+body.theme-nertz .nz-got-nertz { min-height: 44px; }
+body.theme-nertz .nz-preview-wrap { margin-top: 4px; }
+body.theme-nertz .nz-title { font-size: 1.35rem; }
+body.theme-nertz .nz-head { padding-bottom: 2px; }
+body.theme-nertz #nz-confirm {
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  width: auto;
+  max-width: 400px;
+  margin: 0 auto;
+  transform: none;
+  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
+  z-index: 30;
+}
+body.theme-nertz #nz-shell { padding-top: 48px; padding-bottom: 96px; }
+body.theme-nertz .nz-title-row { margin: 0; }
+body.theme-nertz .nz-mode-bar { margin: 4px 0 2px; }
+body.theme-nertz .nz-preview-label,
+body.theme-nertz .nz-preview-val { display: none; }
+body.theme-nertz .nz-hint { display: none; }
+body.theme-nertz .nz-preview-wrap { margin: 0; padding: 0; min-height: 0; }
+body.theme-nertz #nz-confirm { bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 12px); transform: none; }
+body.theme-nertz .nz-scorer { margin-bottom: 8px; }
+body.theme-nertz .nz-quick-row { margin: 2px 0; }
+@media (max-width: 699px) {
+  body.theme-nertz .nz-scorer {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: 430px;
+    margin: 0 auto;
+    transform: none;
+    bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 68px);
+    z-index: 29;
+    padding: 6px 8px 8px;
+  }
+  body.theme-nertz #nz-shell { padding-bottom: 280px; scroll-padding-bottom: 280px; scroll-padding-top: 72px; }
+  body.theme-nertz .nz-scorer-head { margin-bottom: 4px; }
+  body.theme-nertz .nz-net-input { min-height: 44px; }
+}

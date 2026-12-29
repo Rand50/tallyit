@@ -364,11 +364,19 @@ body.theme-cascadia .ca-step {
   cursor: pointer;
   touch-action: manipulation;
 }
+body.theme-cascadia .ca-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(30, 51, 40, 0.72);
+}
 body.theme-cascadia .ca-val {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 4px 2px;
   border: 0;
+  border-bottom: 1.5px dashed rgba(40, 90, 80, 0.55);
   background: transparent;
   color: inherit;
   font-family: var(--ca-serif);

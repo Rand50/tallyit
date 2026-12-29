@@ -519,12 +519,25 @@ body.theme-ohhell .oh-step-btn:active {
 }
 
 body.theme-ohhell .oh-step-val {
-  min-width: 18px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(17, 85, 57, 0.45);
+  background: transparent;
   text-align: center;
   font-family: var(--oh-serif);
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--oh-emerald-deep);
+  cursor: pointer;
+}
+body.theme-ohhell input.oh-step-val {
+  width: 52px;
+  border: 1.5px solid var(--oh-emerald);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 /* Right Side: Vertical Divider + Emerald POINTS Box */
@@ -893,3 +906,43 @@ body.theme-ohhell .bottom-nav #nav-active {
 body.theme-ohhell .bottom-nav #nav-social {
   display: flex !important;
 }
+
+/* v121: keep Score Round on the first iPhone screen */
+body.theme-ohhell .oh-card-emblem,
+body.theme-ohhell .oh-bottom-ornament,
+body.theme-ohhell .oh-corner-pips { display: none; }
+body.theme-ohhell #oh-shell { padding-top: calc(8px + var(--tt-sat-c)); }
+body.theme-ohhell .oh-ledger-frame { padding: 8px 10px 10px; }
+body.theme-ohhell .oh-header { margin-bottom: 6px; }
+body.theme-ohhell .oh-meta-grid { margin-bottom: 6px; }
+body.theme-ohhell .oh-meta-box { min-height: 44px; padding: 6px; }
+body.theme-ohhell .oh-specials { margin-bottom: 8px; grid-template-columns: 1fr; }
+body.theme-ohhell .oh-cta-wrap {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 28px), 400px);
+  bottom: calc(var(--v262-dock-stack, 82px) + var(--v262-dock-h, 78px) + 8px);
+  z-index: 30;
+  margin: 0;
+  padding: 6px 0;
+  background: var(--oh-paper);
+}
+body.theme-ohhell #oh-shell { padding-bottom: 88px; }
+body.theme-ohhell .oh-row { min-height: 0; }
+body.theme-ohhell .oh-controls { margin-top: 0; }
+body.theme-ohhell .oh-row { padding: 4px 6px; }
+body.theme-ohhell .oh-header { padding: 0 28px 4px; }
+body.theme-ohhell .oh-ornament-rule, body.theme-ohhell .oh-title-pip { display: none; }
+body.theme-ohhell .oh-row { grid-template-columns: 1fr auto; }
+body.theme-ohhell .oh-row-left { flex-direction: column; align-items: stretch; gap: 4px; }
+body.theme-ohhell .oh-controls { flex-wrap: nowrap; width: 100%; }
+body.theme-ohhell .oh-stepper-group { flex: 1 1 0; justify-content: center; }
+body.theme-ohhell .oh-row-right { grid-column: 2; grid-row: 1; }
+body.theme-ohhell .oh-special-card { padding: 4px 8px; }
+body.theme-ohhell .oh-specials { margin-bottom: 6px; }
+body.theme-ohhell .oh-player-rows { gap: 4px; margin-bottom: 6px; }
+body.theme-ohhell .oh-row { grid-template-columns: minmax(0, 1fr) auto; }
+body.theme-ohhell .oh-row-right { min-width: 0; padding-left: 4px; gap: 4px; }
+body.theme-ohhell .oh-pts-box { min-width: 52px; padding: 4px 4px; }
+body.theme-ohhell .oh-ledger-frame { overflow-x: hidden; }

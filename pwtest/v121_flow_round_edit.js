@@ -1,0 +1,290 @@
+// v121 flow + round-edit screenshots and fold checks.
+// ROOT=<repo> PORT=<port> OUT=<dir> node v121_flow_round_edit.js
+const path = require('path');
+const L = require('./lib262.js');
+const chromePath = require('./chrome_path');
+
+const ROOT = process.env.ROOT || path.join(__dirname, '..');
+const PORT = Number(process.env.PORT || 54950);
+const OUT = process.env.OUT || '/opt/cursor/artifacts';
+L.fs.mkdirSync(OUT, { recursive: true });
+
+const VPS = [
+  { n: '402', w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34 },
+  { n: '375', w: 375, h: 667, s: 2, m: true, top: 20, bottom: 0 },
+  { n: 'ipad', w: 820, h: 1180, s: 2, m: true, top: 24, bottom: 20 },
+  { n: 'desk', w: 1440, h: 900, s: 1, m: false, top: 0, bottom: 0 }
+];
+
+const results = [];
+let failed = 0;
+const check = (n, c, x) => {
+  results.push((c ? 'PASS ' : 'FAIL ') + n + (!c && x !== undefined ? ' :: ' + JSON.stringify(x).slice(0, 500) : ''));
+  if (!c) failed++;
+  console.log((c ? 'PASS ' : 'FAIL ') + n);
+};
+
+async function start(P, type, names) {
+  await P.evaluate(() => { try { if (window.discardGame) window.discardGame(); } catch (_) {} window.showView('new'); });
+  await L.sleep(200);
+  await P.evaluate((t) => { window.selectGame(t); }, type);
+  await L.sleep(300);
+  const started = await P.evaluate((ns) => {
+    ns.forEach((n) => {
+      const i = document.getElementById('new-player-name');
+      if (i) { i.value = n; window.addPlayer(); }
+    });
+    const g = window.startGame();
+    return !!(g && g.type);
+  }, names);
+  if (!started) throw new Error('startGame failed for ' + type);
+  await L.sleep(500);
+}
+
+async function showKeyboard(P, sel) {
+  await P.focus(sel);
+  await P.evaluate(() => {
+    const vv = window.visualViewport;
+    if (vv) {
+      Object.defineProperty(vv, 'height', { configurable: true, get: () => 480 });
+      Object.defineProperty(vv, 'offsetTop', { configurable: true, get: () => 0 });
+      vv.dispatchEvent(new Event('resize'));
+    }
+    let kb = document.getElementById('v121-kb-sim');
+    if (!kb) {
+      kb = document.createElement('div');
+      kb.id = 'v121-kb-sim';
+      kb.setAttribute('aria-hidden', 'true');
+      kb.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:394px;background:#d1d5db;z-index:120;pointer-events:none;';
+      document.body.appendChild(kb);
+    }
+    window.TallyItRoundEdit.placeSheet();
+  });
+  await L.sleep(150);
+}
+
+async function hideKeyboard(P) {
+  await P.evaluate(() => {
+    const kb = document.getElementById('v121-kb-sim');
+    if (kb) kb.remove();
+    const vv = window.visualViewport;
+    if (vv) {
+      try { delete vv.height; delete vv.offsetTop; } catch (_) {}
+      vv.dispatchEvent(new Event('resize'));
+    }
+  });
+}
+
+async function keyboardClear(P, sel) {
+  return P.evaluate((s) => {
+    const save = document.querySelector('#v121-round-sheet .v121-save');
+    const cancel = document.querySelector('#v121-round-sheet .v121-cancel');
+    const inp = document.querySelector(s);
+    const sheet = document.getElementById('v121-round-sheet');
+    const sr = save.getBoundingClientRect(), cr = cancel.getBoundingClientRect(), ir = inp.getBoundingClientRect();
+    const limit = 480;
+    return {
+      ok: sr.bottom <= limit && cr.bottom <= limit && ir.bottom <= limit && sheet.style.bottom === 'auto',
+      saveBottom: sr.bottom, cancelBottom: cr.bottom, inpBottom: ir.bottom, sheetBottom: sheet.style.bottom
+    };
+  }, sel);
+}
+
+async function visibleInView(P, sel) {
+  return P.evaluate((s) => {
+    const el = document.querySelector(s);
+    if (!el) return { ok: false, reason: 'missing' };
+    const r = el.getBoundingClientRect();
+    const dock = document.getElementById('v262-ctl');
+    const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
+    return { ok: r.top >= 0 && r.bottom <= dockTop + 1 && r.height > 0, top: r.top, bottom: r.bottom, dockTop, vh: innerHeight };
+  }, sel);
+}
+
+(async () => {
+  const srv = L.serve(ROOT, PORT);
+  const b = await L.chromium.launch({ executablePath: chromePath(), args: ['--no-sandbox', '--hide-scrollbars'] });
+
+  for (const vp of VPS) {
+    const { ctx, P, errs } = await L.open(b, vp, PORT);
+    await P.evaluate(() => { const tip = document.getElementById('tt-install-tip'); if (tip) tip.hidden = true; });
+
+    await start(P, 'ohhell', ['Ann', 'Bo', 'Cy']);
+    const ohCta = await visibleInView(P, '#oh-btn-score');
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Oh Hell Score Round on screen', ohCta.ok, ohCta);
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await P.screenshot({ path: `${OUT}/v121_ohhell_entry_${vp.n}.png` });
+    await P.evaluate(() => {
+      window.OhHellUI.tapType(0, 'bid');
+    });
+    await L.sleep(100);
+
+    await P.evaluate(() => {
+      const g = window.ScoreTracker.getState().currentGame;
+      const cards = g.currentCards;
+      window.TallyItOhHell.scoreRound(g, g.players.map((_, i) => ({ bid: 0, tricksWon: i === 0 ? cards : 0 })));
+      window.renderOhHell();
+    });
+    await P.evaluate(() => { const d = document.getElementById('oh-history-drawer'); if (d) d.open = true; });
+    await L.sleep(150);
+    await P.click('.oh-history-item');
+    await L.sleep(250);
+    const ohSheet = await P.evaluate(() => {
+      const s = document.getElementById('v121-round-sheet');
+      return s && !s.hidden;
+    });
+    check(vp.n + ' Oh Hell edit sheet opens', ohSheet);
+    if (vp.n === '402') {
+      await showKeyboard(P, '#v121-oh-bid-0');
+      const kb = await keyboardClear(P, '#v121-oh-bid-0');
+      check('402 Oh Hell edit sheet keyboard keeps Save visible', kb.ok, kb);
+      await P.screenshot({ path: `${OUT}/v121_edit_ohhell_402_keyboard.png` });
+      await hideKeyboard(P);
+    } else {
+      await P.screenshot({ path: `${OUT}/v121_edit_ohhell_${vp.n}.png` });
+    }
+    await P.evaluate(() => window.TallyItRoundEdit.close());
+
+    await start(P, 'hearts', ['Ann', 'Bo', 'Cy']);
+    const htCta = await visibleInView(P, '#ht-btn-record');
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Hearts Record Hand on screen', htCta.ok, htCta);
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await P.screenshot({ path: `${OUT}/v121_hearts_entry_${vp.n}.png` });
+    await P.evaluate(() => {
+      const g = window.ScoreTracker.getState().currentGame;
+      if (!g) return;
+      const hearts = g.players.map((_, i) => ({ hearts: i === 0 ? 13 : 0, queenOfSpades: i === 0 }));
+      window.TallyItHearts.scoreHand(g, hearts, { allowNon26: true });
+      window.renderHearts();
+      const d = document.getElementById('ht-history-drawer'); if (d) d.open = true;
+    });
+    await P.click('.ht-history-item');
+    await L.sleep(200);
+    check(vp.n + ' Hearts edit sheet opens', await P.evaluate(() => { const s = document.getElementById('v121-round-sheet'); return s && !s.hidden; }));
+    if (vp.n === '402') {
+      await showKeyboard(P, '#v121-ht-hearts-0');
+      const kb = await keyboardClear(P, '#v121-ht-hearts-0');
+      check('402 Hearts edit sheet keyboard keeps Save visible', kb.ok, kb);
+      await P.screenshot({ path: `${OUT}/v121_edit_hearts_402_keyboard.png` });
+      await hideKeyboard(P);
+    }
+    await P.screenshot({ path: `${OUT}/v121_edit_hearts_${vp.n}.png` });
+    await P.evaluate(() => window.TallyItRoundEdit.close());
+
+    await start(P, 'nertz', ['Ann', 'Bo', 'Cy']);
+    await P.evaluate(() => {
+      const g = window.ScoreTracker.getState().currentGame;
+      g.players.forEach((_, i) => {
+        window.NertzLogic.nzSetDraftDelta(window.ScoreTracker.getState().currentGame, i, i === 0 ? 10 : 4);
+        window.nzConfirmRound();
+      });
+      window.nzToggleHistory();
+    });
+    await L.sleep(200);
+    await P.evaluate(() => {
+      const el = document.querySelector('.nz-hist-round');
+      const header = document.querySelector('.app-header-actions');
+      if (!el) return;
+      const top = header ? header.getBoundingClientRect().bottom + 8 : 80;
+      const r = el.getBoundingClientRect();
+      window.scrollBy(0, r.top - top);
+    });
+    await L.sleep(120);
+    await P.click('.nz-hist-round');
+    await L.sleep(200);
+    check(vp.n + ' Nertz edit sheet opens', await P.evaluate(() => { const s = document.getElementById('v121-round-sheet'); return s && !s.hidden; }));
+    if (vp.n === '402') {
+      await showKeyboard(P, '#v121-delta-0');
+      const kb = await keyboardClear(P, '#v121-delta-0');
+      check('402 Nertz edit sheet keyboard keeps Save visible', kb.ok, kb);
+      await P.screenshot({ path: `${OUT}/v121_edit_nertz_402_keyboard.png` });
+      await hideKeyboard(P);
+    }
+    await P.screenshot({ path: `${OUT}/v121_edit_nertz_${vp.n}.png` });
+    await P.evaluate(() => window.TallyItRoundEdit.close());
+    const nzBtn = await visibleInView(P, '#nz-confirm');
+    const nzChip = await visibleInView(P, '.nz-quick-row button');
+    if (vp.n === '402' || vp.n === '375') {
+      check(vp.n + ' Nertz Confirm on screen', nzBtn.ok, nzBtn);
+      check(vp.n + ' Nertz quick chips on screen', nzChip.ok, nzChip);
+    }
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await P.screenshot({ path: `${OUT}/v121_nertz_score_${vp.n}.png` });
+
+    await start(P, 'other', ['Ann', 'Bo', 'Cy']);
+    const custom = await P.evaluate(() => ({
+      scoring: window.ScoreTracker.getState().scoringPlayer,
+      pad: !document.getElementById('gen-pad').hidden,
+      who: (document.getElementById('gen-pad').innerText || '').slice(0, 80)
+    }));
+    check(vp.n + ' Custom preselects seat 1', custom.scoring === 0 && custom.pad, custom);
+    await P.screenshot({ path: `${OUT}/v121_custom_flow_${vp.n}.png` });
+    await P.fill('#simple-pts', '7');
+    await P.click('#commit-simple');
+    await L.sleep(200);
+    const next = await P.evaluate(() => window.ScoreTracker.getState().scoringPlayer);
+    check(vp.n + ' Custom advances after Add', next === 1, next);
+
+    await start(P, 'flip7', ['Ann', 'Bo', 'Cy']);
+    await P.evaluate(() => window.f7Select(0));
+    await L.sleep(200);
+    const f7 = await visibleInView(P, '#f7-confirm');
+    const f7key = await visibleInView(P, '.f7-key');
+    if (vp.n === '402' || vp.n === '375') {
+      check(vp.n + ' Flip 7 confirm on screen', f7.ok, f7);
+      check(vp.n + ' Flip 7 card keys on screen', f7key.ok, f7key);
+    }
+    await P.screenshot({ path: `${OUT}/v121_flip7_score_${vp.n}.png` });
+
+    await start(P, 'qwirkle', ['Ann', 'Bo', 'Cy']);
+    const qw = await visibleInView(P, '#qw-btn-add');
+    const qwChip = await visibleInView(P, '.qw-chip[data-pts="12"]');
+    if (vp.n === '402' || vp.n === '375') {
+      check(vp.n + ' Qwirkle Add Turn on screen', qw.ok, qw);
+      check(vp.n + ' Qwirkle chips on screen', qwChip.ok, qwChip);
+    }
+    await P.screenshot({ path: `${OUT}/v121_qwirkle_score_${vp.n}.png` });
+
+    await start(P, 'catan', ['Ann', 'Bo', 'Cy']);
+    const cat = await visibleInView(P, '#catan-board .cg-act');
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Catan scoring action on screen', cat.ok, cat);
+    await P.screenshot({ path: `${OUT}/v121_catan_score_${vp.n}.png` });
+
+    await start(P, 'backgammon', ['Bo']);
+    const bg = await visibleInView(P, '#bg-chips');
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Backgammon chips on screen', bg.ok, bg);
+
+    await start(P, 'spoons', ['Ann', 'Bo', 'Cy']);
+    const sp = await P.evaluate(() => {
+      const rows = [...document.querySelectorAll('#sp-list .sp-row, #sp-list button')];
+      const last = rows[rows.length - 1];
+      if (!last) return { ok: false };
+      const r = last.getBoundingClientRect();
+      const dock = document.getElementById('v262-ctl');
+      const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
+      return { ok: r.bottom <= dockTop + 2, bottom: r.bottom, dockTop };
+    });
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Spoons scoring rows on screen', sp.ok, sp);
+
+    await start(P, 'azul', ['Ann', 'Bo']);
+    const azHint = await P.evaluate(() => (document.getElementById('az-type-hint') || {}).textContent || '');
+    check(vp.n + ' Azul tap-to-type hint', /Tap any number to type/.test(azHint), azHint);
+    await P.screenshot({ path: `${OUT}/v121_azul_hint_${vp.n}.png` });
+
+    await start(P, 'terraformingmars', ['Ann', 'Bo']);
+    const tmHint = await P.evaluate(() => (document.getElementById('tm-type-hint') || {}).textContent || '');
+    check(vp.n + ' TM tap-to-type hint', /Tap any number to type/.test(tmHint), tmHint);
+    await P.screenshot({ path: `${OUT}/v121_tm_hint_${vp.n}.png` });
+
+    const overflow = await P.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    check(vp.n + ' no horizontal scroll', overflow <= 0, overflow);
+    check(vp.n + ' clean console', errs.length === 0, errs.slice(0, 6));
+    await ctx.close();
+  }
+
+  await b.close();
+  srv.close();
+  console.log(results.join('\n'));
+  console.log(failed ? failed + ' failed' : 'all passed');
+  process.exit(failed ? 1 : 0);
+})().catch((e) => { console.error(e); process.exit(1); });

@@ -103,6 +103,25 @@
     return finalize(s);
   }
 
+  function editRound(state, index, who) {
+    if (!state || !Array.isArray(state.eliminations)) throw new Error('No rounds');
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.eliminations.length) throw new Error('No such round');
+    const snap = clone(state);
+    const order = state.eliminations.map((e, k) => (k === i ? who : e.playerIndex));
+    let next = initState(state.players);
+    for (let k = 0; k < order.length; k++) {
+      next = eliminate(next, order[k]);
+    }
+    next._v121EditUndo = snap;
+    return next;
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) throw new Error('Nothing to undo');
+    return clone(state._v121EditUndo);
+  }
+
   // Placement: active players share 1st while game runs (rank = 1 for all active);
   // eliminated players ranked by reverse elimination order.
   function getStandings(state) {
@@ -250,7 +269,7 @@
 
   const api = {
     GAME_KEY, MIN_PLAYERS,
-    initState, eliminate, undoLastElimination,
+    initState, eliminate, undoLastElimination, editRound, undoRoundEdit,
     getActivePlayers, isActive, canEliminate, canUndo,
     getStandings, getStats, getHistory, toGameRecord,
     // stateful UI contract

@@ -100,6 +100,40 @@
     return ok(next);
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.history)) return fail(state, 'No hands recorded.');
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.history.length) return fail(state, 'No such hand.');
+    const snap = clone(state);
+    const hands = state.history.map((h, k) => {
+      if (k !== i) return h;
+      const team = patch && patch.scoringTeam != null ? (patch.scoringTeam === 1 ? 1 : 0) : h.scoringTeam;
+      const pts = patch && patch.points != null ? int(patch.points) : h.points;
+      return { ...h, scoringTeam: team, points: POINTS.includes(pts) ? pts : h.points };
+    });
+    const next = clone(state);
+    next.scores = [0, 0];
+    next.history = [];
+    next.hand = 1;
+    next.winnerTeam = null;
+    next.over = false;
+    next.undoStack = state.undoStack || [];
+    hands.forEach((h) => {
+      next.scores[h.scoringTeam] += h.points;
+      next.history.push({ hand: next.hand, points: h.points, scoringTeam: h.scoringTeam, scores: next.scores.slice() });
+      next.hand += 1;
+    });
+    applyScores(next);
+    detectWinner(next);
+    next._v121EditUndo = snap;
+    return ok(next);
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return fail(state, 'Nothing to undo.');
+    return ok(clone(state._v121EditUndo));
+  }
+
   function canUndo(state) {
     return !!(state && Array.isArray(state.undoStack) && state.undoStack.length);
   }
@@ -187,7 +221,8 @@
   const api = {
     GAME_KEY, TARGETS, POINTS,
     createGame, teamLabel, scoreHand,
-    canUndo, undo, finish, newGameSameCrew
+    canUndo, undo, finish, newGameSameCrew,
+    editRound, undoRoundEdit
   };
   global.EuchreLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

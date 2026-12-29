@@ -344,8 +344,15 @@ body.theme-wyrmspan .wy-edit input {
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+body.theme-wyrmspan .wy-type-hint {
+  margin: 2px 4px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(42, 33, 24, 0.72);
+}
 body.theme-wyrmspan .wy-val {
-  border-bottom: 1px dashed rgba(42, 33, 24, 0.28);
+  border-bottom: 1.5px dashed rgba(42, 33, 24, 0.55);
   cursor: pointer;
 }
 body.theme-wyrmspan .wy-edit input {

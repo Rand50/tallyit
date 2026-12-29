@@ -278,6 +278,57 @@
     return { ok: true, undone, state };
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.history)) return { ok: false, error: 'No turns.' };
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.history.length) return { ok: false, error: 'No such turn.' };
+    const snap = clone(state);
+    const turns = state.history.map((h) => ({
+      playerIdx: h.playerIdx,
+      points: h.points,
+      qwirkles: h.qwirkles,
+      wentOut: !!h.wentOut,
+      note: h.note,
+      tilesDrawn: h.tilesDrawn
+    }));
+    const p = patch || {};
+    turns[i] = {
+      ...turns[i],
+      points: p.points != null ? p.points : turns[i].points,
+      qwirkles: p.qwirkles != null ? p.qwirkles : turns[i].qwirkles,
+      wentOut: p.wentOut != null ? !!p.wentOut : turns[i].wentOut
+    };
+    const fresh = initState({
+      players: snap.players.map((pl) => ({ name: pl.name, userId: pl.userId, isSelf: pl.isSelf })),
+      houseRules: snap.houseRules,
+      startingPlayer: snap.startingPlayer,
+      tilesInBag: snap.rules && snap.rules.trackBag ? (snap.history[0] && snap.history[0]._snapshot ? snap.history[0]._snapshot.tilesInBag : snap.tilesInBag) : snap.tilesInBag
+    });
+    for (let k = 0; k < turns.length; k++) {
+      const t = turns[k];
+      const res = t.points || t.qwirkles || t.wentOut
+        ? scoreTurn(fresh, t.playerIdx, t.points, { qwirkles: t.qwirkles, wentOut: t.wentOut, force: true, tilesDrawn: t.tilesDrawn, note: t.note })
+        : passTurn(fresh, t.playerIdx, { note: t.note });
+      if (!res || !res.ok) {
+        Object.keys(state).forEach((key) => { delete state[key]; });
+        Object.assign(state, snap);
+        return res || { ok: false, error: 'Could not replay that turn.' };
+      }
+    }
+    Object.keys(state).forEach((key) => { if (!(key in fresh) && key !== '_v121EditUndo') delete state[key]; });
+    Object.assign(state, fresh);
+    state._v121EditUndo = snap;
+    return { ok: true, state };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false };
+    const snap = state._v121EditUndo;
+    Object.keys(state).forEach((key) => { delete state[key]; });
+    Object.assign(state, snap);
+    return { ok: true, state };
+  }
+
   function getHistory(state) {
     return (state && state.history ? state.history : []).map((h) => {
       const c = { ...h };
@@ -346,6 +397,8 @@
     passTurn,
     endGame,
     undoLastTurn,
+    editRound,
+    undoRoundEdit,
     getHistory,
     getStandings,
     getStats,

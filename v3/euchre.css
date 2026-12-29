@@ -316,6 +316,16 @@ body.theme-euchre .eu-recent {
   text-align: center;
   line-height: 1.35;
 }
+body.theme-euchre .eu-recent-hand {
+  min-height: 44px;
+  margin: 0 4px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
 body.theme-euchre .eu-recent[hidden],
 body.theme-euchre .eu-win[hidden],
 body.theme-euchre .eu-msg[hidden] { display: none; }

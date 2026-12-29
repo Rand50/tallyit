@@ -380,7 +380,6 @@ t('ohhell: one scored round undoes to zero', () => {
 t('qwirkle: one turn undoes to the opening scores', () => {
   roundTrip('qwirkle', () => {
     global.QwirkleUI.addPoints(5);
-    global.QwirkleUI.addTurn();
   });
 });
 
@@ -494,8 +493,8 @@ t('Qwirkle Went Out opens the log sheet; Keep playing does not roll the turn bac
   let opens = 0;
   const orig = global.openEndGameModal;
   global.openEndGameModal = function () { opens++; return orig.apply(this, arguments); };
-  global.QwirkleUI.addPoints(6);
   global.QwirkleUI.toggleWentOut();
+  global.QwirkleUI.addPoints(6);
   const res = global.QwirkleUI.addTurn();
   global.openEndGameModal = orig;
   assert.strictEqual(opens, 1);

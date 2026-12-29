@@ -134,7 +134,7 @@ body.theme-spoons .sp-tray-copper {
 }
 body.theme-spoons .sp-tray-inner {
   position: relative;
-  min-height: clamp(188px, 50vw, 252px);
+  min-height: 72px;
   padding: 12px 12px 8px;
   clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
   background-color: #120c09;
@@ -157,7 +157,7 @@ body.theme-spoons .sp-center-label {
 }
 body.theme-spoons .sp-tableau {
   position: relative;
-  height: clamp(150px, 42vw, 200px);
+  height: clamp(88px, 24vw, 120px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -204,7 +204,7 @@ body.theme-spoons .sp-fan-spoon {
   left: calc(50% + var(--sp-x, 0px));
   bottom: 4px;
   width: auto;
-  height: clamp(108px, 30vw, 148px);
+  height: clamp(64px, 18vw, 88px);
   transform-origin: 50% 86%;
   transform: translateX(-50%) rotate(var(--sp-rot, 0deg));
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
@@ -271,8 +271,8 @@ body.theme-spoons .sp-row {
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  min-height: 52px;
-  padding: 4px 6px;
+  min-height: 44px;
+  padding: 2px 6px;
   border-top: 1px solid rgba(196, 140, 84, 0.28);
 }
 body.theme-spoons .sp-row:first-child { border-top: 0; }
@@ -341,9 +341,10 @@ body.theme-spoons .sp-h-empty { padding: 12px 8px; color: var(--sp-ivory-dim); f
 
 /* History / finish stay in the DOM for the engine; the dock owns Leave / Log. */
 body.theme-spoons .sp-actions,
-body.theme-spoons .sp-history,
 body.theme-spoons .sp-finish { display: none; }
 body.theme-spoons .sp-history[hidden] { display: none; }
+body.theme-spoons .sp-row.is-out { cursor: pointer; }
+body.theme-spoons .sp-h-row { min-height: 44px; cursor: pointer; }
 body.theme-spoons .sp-pill-btn,
 body.theme-spoons .sp-finish {
   min-height: 44px;

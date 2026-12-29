@@ -83,6 +83,10 @@
     s.rounds.forEach(function (r, k) {
       var d = r.detail || {};
       var li = doc.createElement('li');
+      li.dataset.idx = String(k);
+      li.setAttribute('role', 'button');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('aria-label', 'Edit game ' + (k + 1));
       var num = doc.createElement('span'); num.className = 'bg-ledger-n';
       num.textContent = (k + 1) + '.';
       var who = doc.createElement('span'); who.className = 'bg-ledger-who';
