@@ -1140,7 +1140,8 @@
     const gate = setupGate();
     if (!gate.startEnabled) { alert(gate.label); return null; }
     const lim = (V116() && V116().playerLimits) ? V116().playerLimits(gameById(selectedGame)) : { min: gameById(selectedGame).minPlayers || 0, max: gameById(selectedGame).maxPlayers || 0 };
-    const gMax = lim.max, gMin = lim.min;
+    let gMax = lim.max, gMin = lim.min;
+    if (selectedGame === 'backgammon' && backgammonSetupMode() === 'teams') { gMin = 3; gMax = 12; }
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
     if (selectedGame === 'backgammon') {
@@ -2668,20 +2669,14 @@
       const partnerTxt = teams ? `<span class="nz-partners">${(p.partners || []).length ? esc(p.partners.map((pt) => pt.name).join(' & ')) : 'No partners yet — tap + Manage Teams'}</span>` : '';
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
       const calls = Math.max(0, Number(p.nertzCalls) || 0);
-      const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
-          <span class="nz-nertz-count-lbl">Nertz</span>
-          <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
-          <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
-          <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
-        </div>`;
+      const callBadge = calls ? `<span class="nz-nertz-count-badge" aria-label="Called Nertz ${calls} time${calls === 1 ? '' : 's'}">♠ ${calls}</span>` : '';
       return `<div class="nz-row${sel ? ' selected' : ''}${isLead ? ' leader' : ''}${r.calledNertz ? ' is-nertz-caller' : ''}${g.nzDone.includes(i) ? ' done' : ''}${nzPopIdx === i ? ' picker-open' : ''}" data-idx="${i}" data-name="${esc(p.name)}" role="option" aria-selected="${sel}" tabindex="0"
           onclick="nzUiSelect(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nzUiSelect(${i})}">
         <button type="button" class="nz-deck-btn" data-deck="${c.key}" aria-haspopup="menu" aria-expanded="${nzPopIdx === i}" aria-label="${esc(p.name)} deck back: ${esc(c.label)}. Tap to pick" onclick="nzUiToggleDeckPop(${i}, event)">${nzDeckSvg}<span class="nz-deck-caret" aria-hidden="true">▾</span></button>
         ${pop}
         <div class="nz-info">
-          <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
+          <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${callBadge}${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
-          ${counter}
         </div>
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
@@ -2805,13 +2800,6 @@
     if (now < nzConfirmLockUntil) return null;
     const r = nzConfirmRound();
     if (r) nzConfirmLockUntil = Date.now() + 500;
-    return r;
-  }
-  function nzUiBumpNertzCall(idx, delta, e) {
-    if (e && e.stopPropagation) e.stopPropagation();
-    if (!isNertz()) return null;
-    const r = NZL().nzBumpNertzCall(currentGame, idx, delta);
-    nzCommit(true);
     return r;
   }
   function nzHasSideUndo(g) {
@@ -6731,7 +6719,7 @@
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo, nzUiBumpNertzCall,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,

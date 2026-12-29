@@ -56,38 +56,6 @@ t('BUILD, CACHE_NAME, and the built page stamp are ' + BUILD, () => {
 });
 
 // ---- Feature 1: Nertz-call counter ----
-t('manual +1 increments a solo player Nertz-call count', () => {
-  const g = nertzSolo();
-  assert.strictEqual(g.players[0].nertzCalls, 0);
-  const r = NZ.nzBumpNertzCall(g, 0, 1);
-  assert.ok(r && r.ok !== false);
-  assert.strictEqual(g.players[0].nertzCalls, 1);
-  assert.strictEqual(g.players[1].nertzCalls, 0);
-});
-
-t('manual minus corrects a Nertz-call count and never goes below zero', () => {
-  const g = nertzSolo();
-  NZ.nzBumpNertzCall(g, 0, 1);
-  NZ.nzBumpNertzCall(g, 0, 1);
-  NZ.nzBumpNertzCall(g, 0, -1);
-  assert.strictEqual(g.players[0].nertzCalls, 1);
-  NZ.nzBumpNertzCall(g, 0, -1);
-  NZ.nzBumpNertzCall(g, 0, -1);
-  assert.strictEqual(g.players[0].nertzCalls, 0);
-});
-
-t('Undo reverts the last Nertz-call increment as a single step', () => {
-  const g = nertzSolo();
-  NZ.nzBumpNertzCall(g, 1, 1);
-  NZ.nzBumpNertzCall(g, 1, 1);
-  assert.strictEqual(g.players[1].nertzCalls, 2);
-  const undone = NZ.nzUndoSideAction(g);
-  assert.ok(undone);
-  assert.strictEqual(g.players[1].nertzCalls, 1);
-  NZ.nzUndoSideAction(g);
-  assert.strictEqual(g.players[1].nertzCalls, 0);
-});
-
 t('recording a round with Got Nertz increments that competitor once', () => {
   const g = nertzSolo();
   NZ.nzSetDraftDelta(g, 0, 12);
@@ -98,19 +66,24 @@ t('recording a round with Got Nertz increments that competitor once', () => {
   assert.strictEqual(g.players[1].nertzCalls, 0);
 });
 
-t('manual +1 plus Got Nertz on the same round does not double count', () => {
+t('undoing a Got Nertz round reverts the call count', () => {
   const g = nertzSolo();
-  NZ.nzBumpNertzCall(g, 0, 1);
-  NZ.nzSetDraftDelta(g, 0, 8);
-  NZ.nzSetDraftDelta(g, 1, 2);
+  NZ.nzSetDraftDelta(g, 0, 12);
+  NZ.nzSetDraftDelta(g, 1, -4);
   NZ.nzToggleNertzCaller(g, 0);
   NZ.nzApplyRound(g);
   assert.strictEqual(g.players[0].nertzCalls, 1);
+  NZ.nzUndoLastRound(g);
+  assert.strictEqual(g.players[0].nertzCalls, 0);
+  assert.strictEqual(g.players[1].nertzCalls, 0);
 });
 
 t('Nertz-call counts persist through JSON resume mid-round', () => {
   const g = nertzTeams();
-  NZ.nzBumpNertzCall(g, 0, 1);
+  NZ.nzSetDraftDelta(g, 0, 9);
+  NZ.nzSetDraftDelta(g, 1, 2);
+  NZ.nzToggleNertzCaller(g, 0);
+  NZ.nzApplyRound(g);
   NZ.nzSetDraftDelta(g, 0, 5);
   NZ.nzToggleNertzCaller(g, 1);
   const resumed = JSON.parse(JSON.stringify(g));
@@ -122,7 +95,6 @@ t('Nertz-call counts persist through JSON resume mid-round', () => {
 
 t('History finish keeps Nertz-call counts on players and teams', () => {
   const g = nertzTeams();
-  NZ.nzBumpNertzCall(g, 0, 1);
   NZ.nzSetDraftDelta(g, 0, 20);
   NZ.nzSetDraftDelta(g, 1, 3);
   NZ.nzToggleNertzCaller(g, 0);
@@ -136,9 +108,13 @@ t('History finish keeps Nertz-call counts on players and teams', () => {
 
 t('History detail model exposes Nertz-call counts', () => {
   const g = nertzSolo(['Ann', 'Bo']);
-  NZ.nzBumpNertzCall(g, 0, 2);
   NZ.nzSetDraftDelta(g, 0, 10);
   NZ.nzSetDraftDelta(g, 1, 4);
+  NZ.nzToggleNertzCaller(g, 0);
+  NZ.nzApplyRound(g);
+  NZ.nzSetDraftDelta(g, 0, 6);
+  NZ.nzSetDraftDelta(g, 1, 1);
+  NZ.nzToggleNertzCaller(g, 0);
   NZ.nzApplyRound(g);
   const fin = NZ.nzPrepareFinish(g);
   fin.type = 'nertz';
@@ -147,15 +123,16 @@ t('History detail model exposes Nertz-call counts', () => {
   assert.strictEqual(model.players[1].nertzCalls, 0);
 });
 
-t('Nertz scoring UI source shows a compact counter with +1 next to each row', () => {
+t('Nertz scoring UI shows a read-only call badge and no manual counter controls', () => {
   const eng = read('v3/engine.js');
   const css = read('v3/nertz.css');
-  assert.match(eng, /nz-nertz-count/);
-  assert.match(eng, /nz-nertz-count-lbl/);
-  assert.match(eng, /nzBumpNertzCall|nzUiBumpNertzCall/);
-  assert.match(css, /body\.theme-nertz \.nz-nertz-count/);
-  assert.match(css, /body\.theme-nertz\.tt-extras-header-overlay \.app-header/);
-  assert.match(read('v3/engine.js'), /nzHasSideUndo|nertzSideUndo/);
+  assert.match(eng, /nz-nertz-count-badge/);
+  assert.match(eng, /Called Nertz/);
+  assert.doesNotMatch(eng, /nzUiBumpNertzCall/);
+  assert.doesNotMatch(eng, /nz-nertz-plus/);
+  assert.doesNotMatch(css, /nz-nertz-plus/);
+  assert.doesNotMatch(css, /tt-extras-header-overlay \.app-header/);
+  assert.match(css, /body\.theme-nertz \.nz-nertz-count-badge/);
 });
 
 // ---- Feature 2: edit teams ----
@@ -409,6 +386,32 @@ t('Euchre History 7-1 is a partnership win, not a tie; 5-5 is a tie', () => {
   tied = EU.scoreHand(tied, 1, 1).state;
   const tiedModel = RT.describeRecord(EU.finish(tied).record);
   assert.strictEqual(tiedModel.winnersTied, true);
+});
+
+t('Backgammon Teams pending assigns both sides even before Setup paints sideOf', () => {
+  const src = read('v3/backgammon.js');
+  assert.match(src, /i % 2 === 0 \? 'ivory' : 'obsidian'/);
+  assert.match(src, /v21RefreshSetupMeta/);
+  assert.match(read('v3/engine.js'), /backgammonSetupMode\(\) === 'teams'/);
+  assert.match(read('v3/v117_team_edit.css'), /setup-theme-backgammon \.v117-setup-edit-teams/);
+});
+
+t('History standings mark a tie only when two teams share a place', () => {
+  const hist = read('v3/v26_history_detail.js');
+  assert.match(hist, /placeTied/);
+  assert.match(hist, /info\.teams\.size > 1/);
+  let s = EU.createGame(['Rand', 'Audrey', 'Alex', 'Sam']).state;
+  s = EU.scoreHand(s, 0, 4).state;
+  s = EU.scoreHand(s, 0, 2).state;
+  s = EU.scoreHand(s, 0, 1).state;
+  s = EU.scoreHand(s, 1, 1).state;
+  const model = RT.describeRecord(EU.finish(s).record);
+  const first = model.players.filter((p) => p.place === 1);
+  const second = model.players.filter((p) => p.place === 2);
+  assert.strictEqual(first.length, 2);
+  assert.strictEqual(new Set(first.map((p) => p.team)).size, 1);
+  assert.strictEqual(second.length, 2);
+  assert.strictEqual(new Set(second.map((p) => p.team)).size, 1);
 });
 
 t('Nertz, Ticket to Ride, and Backgammon team History ties only when scores are equal', () => {

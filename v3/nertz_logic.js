@@ -648,14 +648,12 @@
     const deltas = summary.rows.map((r) => r.delta);
     const callerIdx = summary.callerIdx;
 
-    const skipCallerInc = callerIdx != null && game.nertzManualCallIdx === callerIdx;
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx && !skipCallerInc) {
+      if (idx === callerIdx) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
-    game.nertzManualCallIdx = null;
 
     const round = {
       ts: new Date().toISOString(),

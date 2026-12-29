@@ -127,5 +127,18 @@
   display: block;
   width: calc(100% - 24px);
   margin: 8px 12px 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  background: var(--surface2, #1e293b);
+  color: var(--text, #f1f5f9);
+  text-align: center;
+}
+#setup-screen.setup-theme-backgammon .v117-setup-edit-teams,
+#setup-screen.setup-theme-tickettoride .v117-setup-edit-teams,
+#setup-screen.setup-theme-euchre .v117-setup-edit-teams,
+#setup-screen.setup-theme-nertz .v117-setup-edit-teams {
+  background: var(--st-surface, #2f1c14);
+  border: 1.5px solid var(--st-surface-border, rgba(196, 161, 90, 0.4));
+  color: var(--st-text, #f6ead4);
+  font-weight: 700;
 }
 .v117-setup-edit-teams[hidden] { display: none !important; }

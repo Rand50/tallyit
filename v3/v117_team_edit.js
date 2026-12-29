@@ -670,7 +670,7 @@
     const scr = byId('setup-screen');
     if (scr) {
       const mo = new MutationObserver(() => ensureSetupButton());
-      mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+      mo.observe(scr, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
       const chips = byId('player-chips');
       if (chips) mo.observe(chips, { childList: true, subtree: true });
     }

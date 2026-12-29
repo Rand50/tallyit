@@ -203,8 +203,10 @@
       return { ok: true, mode: 'solo', sides: list };
     }
     var ivory = [], obsidian = [];
-    list.forEach(function (p) {
-      var side = sideOf[String(p.name || '').toLowerCase()] || 'ivory';
+    list.forEach(function (p, i) {
+      var key = String((p && p.name) || p || '').toLowerCase();
+      var side = sideOf[key];
+      if (side !== 'ivory' && side !== 'obsidian') side = (i % 2 === 0 ? 'ivory' : 'obsidian');
       (side === 'obsidian' ? obsidian : ivory).push(p);
     });
     if (!ivory.length || !obsidian.length) return { ok: false, error: 'Put at least one player on Ivory and one on Obsidian.' };
@@ -250,7 +252,12 @@
       b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
       b.dataset.mode = pair[0];
       b.textContent = pair[1];
-      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      b.addEventListener('click', function () {
+        setupMode = pair[0];
+        renderSetup();
+        try { if (eng() && eng().v21RefreshSetupMeta) eng().v21RefreshSetupMeta(); } catch (_) {}
+        try { if (typeof global.v21RefreshSetupMeta === 'function') global.v21RefreshSetupMeta(); } catch (_) {}
+      });
       modes.appendChild(b);
     });
     box.appendChild(modes);

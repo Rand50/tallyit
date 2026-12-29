@@ -527,7 +527,22 @@
   }
   function standings(model) {
     const rows = model.players.slice().sort((a, b) => a.place - b.place || a.index - b.index);
-    const tied = {}; rows.forEach((r) => { tied[r.place] = (tied[r.place] || 0) + 1; });
+    const tied = {};
+    rows.forEach((r) => {
+      const key = r.place;
+      if (!tied[key]) tied[key] = { rows: 0, teams: new Set() };
+      tied[key].rows += 1;
+      if (r.team === 0 || r.team === 1) tied[key].teams.add('t' + r.team);
+      else if (r.members && r.members.length) tied[key].teams.add('row' + r.index);
+      else tied[key].teams.add('p' + r.index);
+    });
+    const teamHistory = model.gameKey === 'euchre' || model.players.some((p) => (p.members && p.members.length) || p.team === 0 || p.team === 1);
+    const placeTied = (place) => {
+      const info = tied[place];
+      if (!info) return false;
+      if (teamHistory) return info.teams.size > 1;
+      return info.rows > 1;
+    };
     const unit = model.gameKey === 'spoons' ? '' : (model.lowWins ? 'Lowest score wins' : '');
     return `<section class="v26-hist-sec" aria-label="Final standings">
       <div class="v26-hist-sec-h"><h3>Final standings</h3>${unit ? `<span class="v26-hist-hint">${unit}</span>` : ''}</div>
@@ -536,9 +551,9 @@
           ? (p.eliminatedRound != null ? `<span class="v26-hist-out">Out in round ${p.eliminatedRound}</span>` : `<span class="v26-hist-alive">${p.isWinner ? 'Winner' : 'Still in'}</span>`)
           : `<span class="v26-hist-score">${esc(p.score)}</span>`;
         return `<li class="v26-hist-st${p.isWinner ? ' is-winner' : ''}" data-player="${p.index}" data-place="${p.place}">
-          <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${tied[p.place] > 1 ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
+          <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${placeTied(p.place) ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
           <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === 'nertz' && p.nertzCalls ? `<span class="v26-hist-members">Nertz ×${esc(p.nertzCalls)}</span>` : ''}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
-          <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${tied[p.place] > 1 ? ' (tie)' : ''}</span></span>
+          <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${placeTied(p.place) ? ' (tie)' : ''}</span></span>
         </li>`;
       }).join('')}</ol>
     </section>`;

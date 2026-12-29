@@ -997,6 +997,7 @@
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
       if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
     const placeMap = {};

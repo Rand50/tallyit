@@ -4483,7 +4483,7 @@ body.theme-nertz .nz-row {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 6px 14px 6px 7px;
+  padding: 7px 14px 7px 7px;
   border-radius: 11px;
   background: linear-gradient(180deg, var(--nz-ivory) 0%, var(--nz-ivory2) 100%);
   border: 1.5px solid #c9a14a;
@@ -4650,6 +4650,7 @@ body.theme-nertz .nz-name-row {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 body.theme-nertz .nz-name {
   font: 600 1.45rem/1.1 var(--nz-body);
@@ -4657,6 +4658,22 @@ body.theme-nertz .nz-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+}
+body.theme-nertz .nz-nertz-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  border: 1px solid #9c7224;
+  color: #091426;
+  font: 700 0.66rem/1.1 var(--nz-serif);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 250, 224, 0.75);
 }
 body.theme-nertz .nz-crown {
   font-size: 0.9rem;
@@ -4689,54 +4706,6 @@ body.theme-nertz .nz-score {
   min-width: 44px;
   text-align: right;
 }
-body.theme-nertz .nz-nertz-count {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  margin-top: 4px;
-  width: max-content;
-  max-width: 100%;
-}
-body.theme-nertz .nz-nertz-count-lbl {
-  font: 700 0.68rem/1 var(--nz-serif);
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: #6b4e16;
-}
-body.theme-nertz .nz-nertz-count-val {
-  min-width: 1.2em;
-  text-align: center;
-  font: 700 0.92rem/1 var(--nz-serif);
-  color: #5a3d0c;
-  font-variant-numeric: tabular-nums;
-}
-body.theme-nertz .nz-nertz-plus,
-body.theme-nertz .nz-nertz-minus {
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid #9c7224;
-  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
-  color: #091426;
-  font: 700 0.82rem/1 var(--nz-serif);
-}
-body.theme-nertz .nz-nertz-minus {
-  background: #f4ead0;
-  color: #5a3d0c;
-}
-
-body.theme-nertz.tt-extras-header-overlay .app-header {
-  background: #071222;
-  padding-bottom: 8px;
-}
-body.theme-nertz.tt-extras-header-overlay #view-active.view.active {
-  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
-}
-
 
 body.theme-nertz .nz-scorer {
   position: relative;
@@ -31202,6 +31171,19 @@ body.v20-tab-play .home-resume-cta {
   display: block;
   width: calc(100% - 24px);
   margin: 8px 12px 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  background: var(--surface2, #1e293b);
+  color: var(--text, #f1f5f9);
+  text-align: center;
+}
+#setup-screen.setup-theme-backgammon .v117-setup-edit-teams,
+#setup-screen.setup-theme-tickettoride .v117-setup-edit-teams,
+#setup-screen.setup-theme-euchre .v117-setup-edit-teams,
+#setup-screen.setup-theme-nertz .v117-setup-edit-teams {
+  background: var(--st-surface, #2f1c14);
+  border: 1.5px solid var(--st-surface-border, rgba(196, 161, 90, 0.4));
+  color: var(--st-text, #f6ead4);
+  font-weight: 700;
 }
 .v117-setup-edit-teams[hidden] { display: none !important; }
 
@@ -39499,14 +39481,12 @@ window.SocialUI = (function () {
     const deltas = summary.rows.map((r) => r.delta);
     const callerIdx = summary.callerIdx;
 
-    const skipCallerInc = callerIdx != null && game.nertzManualCallIdx === callerIdx;
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx && !skipCallerInc) {
+      if (idx === callerIdx) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
-    game.nertzManualCallIdx = null;
 
     const round = {
       ts: new Date().toISOString(),
@@ -45179,8 +45159,10 @@ window.SocialUI = (function () {
       return { ok: true, mode: 'solo', sides: list };
     }
     var ivory = [], obsidian = [];
-    list.forEach(function (p) {
-      var side = sideOf[String(p.name || '').toLowerCase()] || 'ivory';
+    list.forEach(function (p, i) {
+      var key = String((p && p.name) || p || '').toLowerCase();
+      var side = sideOf[key];
+      if (side !== 'ivory' && side !== 'obsidian') side = (i % 2 === 0 ? 'ivory' : 'obsidian');
       (side === 'obsidian' ? obsidian : ivory).push(p);
     });
     if (!ivory.length || !obsidian.length) return { ok: false, error: 'Put at least one player on Ivory and one on Obsidian.' };
@@ -45226,7 +45208,12 @@ window.SocialUI = (function () {
       b.setAttribute('aria-checked', setupMode === pair[0] ? 'true' : 'false');
       b.dataset.mode = pair[0];
       b.textContent = pair[1];
-      b.addEventListener('click', function () { setupMode = pair[0]; renderSetup(); });
+      b.addEventListener('click', function () {
+        setupMode = pair[0];
+        renderSetup();
+        try { if (eng() && eng().v21RefreshSetupMeta) eng().v21RefreshSetupMeta(); } catch (_) {}
+        try { if (typeof global.v21RefreshSetupMeta === 'function') global.v21RefreshSetupMeta(); } catch (_) {}
+      });
       modes.appendChild(b);
     });
     box.appendChild(modes);
@@ -60456,7 +60443,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const gate = setupGate();
     if (!gate.startEnabled) { alert(gate.label); return null; }
     const lim = (V116() && V116().playerLimits) ? V116().playerLimits(gameById(selectedGame)) : { min: gameById(selectedGame).minPlayers || 0, max: gameById(selectedGame).maxPlayers || 0 };
-    const gMax = lim.max, gMin = lim.min;
+    let gMax = lim.max, gMin = lim.min;
+    if (selectedGame === 'backgammon' && backgammonSetupMode() === 'teams') { gMin = 3; gMax = 12; }
     if (gMin && chosen.length < gMin) { alert(`${gameById(selectedGame).name} needs at least ${gMin} players — add ${gMin - chosen.length} more to start.`); return null; }
     if (gMax && chosen.length > gMax) { alert(`${gameById(selectedGame).name} supports up to ${gMax} players — deselect ${chosen.length - gMax} to start.`); return null; }
     if (selectedGame === 'backgammon') {
@@ -61984,20 +61972,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const partnerTxt = teams ? `<span class="nz-partners">${(p.partners || []).length ? esc(p.partners.map((pt) => pt.name).join(' & ')) : 'No partners yet — tap + Manage Teams'}</span>` : '';
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
       const calls = Math.max(0, Number(p.nertzCalls) || 0);
-      const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
-          <span class="nz-nertz-count-lbl">Nertz</span>
-          <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
-          <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
-          <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
-        </div>`;
+      const callBadge = calls ? `<span class="nz-nertz-count-badge" aria-label="Called Nertz ${calls} time${calls === 1 ? '' : 's'}">♠ ${calls}</span>` : '';
       return `<div class="nz-row${sel ? ' selected' : ''}${isLead ? ' leader' : ''}${r.calledNertz ? ' is-nertz-caller' : ''}${g.nzDone.includes(i) ? ' done' : ''}${nzPopIdx === i ? ' picker-open' : ''}" data-idx="${i}" data-name="${esc(p.name)}" role="option" aria-selected="${sel}" tabindex="0"
           onclick="nzUiSelect(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nzUiSelect(${i})}">
         <button type="button" class="nz-deck-btn" data-deck="${c.key}" aria-haspopup="menu" aria-expanded="${nzPopIdx === i}" aria-label="${esc(p.name)} deck back: ${esc(c.label)}. Tap to pick" onclick="nzUiToggleDeckPop(${i}, event)">${nzDeckSvg}<span class="nz-deck-caret" aria-hidden="true">▾</span></button>
         ${pop}
         <div class="nz-info">
-          <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
+          <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${callBadge}${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
-          ${counter}
         </div>
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
@@ -62121,13 +62103,6 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (now < nzConfirmLockUntil) return null;
     const r = nzConfirmRound();
     if (r) nzConfirmLockUntil = Date.now() + 500;
-    return r;
-  }
-  function nzUiBumpNertzCall(idx, delta, e) {
-    if (e && e.stopPropagation) e.stopPropagation();
-    if (!isNertz()) return null;
-    const r = NZL().nzBumpNertzCall(currentGame, idx, delta);
-    nzCommit(true);
     return r;
   }
   function nzHasSideUndo(g) {
@@ -66047,7 +66022,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo, nzUiBumpNertzCall,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
@@ -74065,6 +74040,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
       if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
     const placeMap = {};
@@ -75903,7 +75879,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function standings(model) {
     const rows = model.players.slice().sort((a, b) => a.place - b.place || a.index - b.index);
-    const tied = {}; rows.forEach((r) => { tied[r.place] = (tied[r.place] || 0) + 1; });
+    const tied = {};
+    rows.forEach((r) => {
+      const key = r.place;
+      if (!tied[key]) tied[key] = { rows: 0, teams: new Set() };
+      tied[key].rows += 1;
+      if (r.team === 0 || r.team === 1) tied[key].teams.add('t' + r.team);
+      else if (r.members && r.members.length) tied[key].teams.add('row' + r.index);
+      else tied[key].teams.add('p' + r.index);
+    });
+    const teamHistory = model.gameKey === 'euchre' || model.players.some((p) => (p.members && p.members.length) || p.team === 0 || p.team === 1);
+    const placeTied = (place) => {
+      const info = tied[place];
+      if (!info) return false;
+      if (teamHistory) return info.teams.size > 1;
+      return info.rows > 1;
+    };
     const unit = model.gameKey === 'spoons' ? '' : (model.lowWins ? 'Lowest score wins' : '');
     return `<section class="v26-hist-sec" aria-label="Final standings">
       <div class="v26-hist-sec-h"><h3>Final standings</h3>${unit ? `<span class="v26-hist-hint">${unit}</span>` : ''}</div>
@@ -75912,9 +75903,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           ? (p.eliminatedRound != null ? `<span class="v26-hist-out">Out in round ${p.eliminatedRound}</span>` : `<span class="v26-hist-alive">${p.isWinner ? 'Winner' : 'Still in'}</span>`)
           : `<span class="v26-hist-score">${esc(p.score)}</span>`;
         return `<li class="v26-hist-st${p.isWinner ? ' is-winner' : ''}" data-player="${p.index}" data-place="${p.place}">
-          <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${tied[p.place] > 1 ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
+          <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${placeTied(p.place) ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
           <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === 'nertz' && p.nertzCalls ? `<span class="v26-hist-members">Nertz ×${esc(p.nertzCalls)}</span>` : ''}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
-          <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${tied[p.place] > 1 ? ' (tie)' : ''}</span></span>
+          <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${placeTied(p.place) ? ' (tie)' : ''}</span></span>
         </li>`;
       }).join('')}</ol>
     </section>`;
@@ -91280,7 +91271,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const scr = byId('setup-screen');
     if (scr) {
       const mo = new MutationObserver(() => ensureSetupButton());
-      mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+      mo.observe(scr, { attributes: true, attributeFilter: ['class'], childList: true, subtree: true });
       const chips = byId('player-chips');
       if (chips) mo.observe(chips, { childList: true, subtree: true });
     }
