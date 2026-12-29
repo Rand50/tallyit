@@ -24060,18 +24060,8 @@ html.tt-sheet-open .bottom-nav *, html.tt-sheet-open #v262-ctl * { visibility: h
    The dock slot is the only Undo (Scoring's TallyDockUndo); the 12 old per-game Undo buttons are removed from the markup. */
 #v262-ctl .v262-ctl-in { width: min(calc(100% - 24px), 400px) !important; gap: 2px !important; }
 #v262-ctl .v262-btn { flex: 1 1 0 !important; min-width: 44px !important; padding: 0 6px !important; gap: 5px !important; }
-#v262-ctl .v262-log { flex: 1.85 1 0 !important; padding: 0 4px !important; }
+#v262-ctl .v262-log { flex: 1.15 1 0 !important; padding: 0 6px !important; gap: 4px !important; }
 #v262-ctl .v262-log .v262-lbl { white-space: nowrap; font-size: 15px; }
-/* Phone: keep the check and "Finish and save" inside the slot at 15px. iPad/desktop stay unchanged. */
-@media (max-width: 699px) {
-  #v262-ctl .v262-btn { padding: 0 3px !important; gap: 3px !important; }
-  #v262-ctl .v262-log { flex: 2.05 1 0 !important; padding: 0 1px !important; gap: 3px !important; }
-}
-@media (max-width: 399px) {
-  /* Icon + label cannot both fit at 15px without crowding Pause and Delete. */
-  #v262-ctl .v262-log .v262-ico { display: none !important; }
-  #v262-ctl .v262-log { flex: 1.84 1 0 !important; padding: 0 !important; gap: 0 !important; }
-}
 #v262-ctl .v262-undo:disabled { opacity: .42; cursor: default; }
 #v262-ctl .v262-undo:disabled:active { opacity: .42; }
 /* Spoons: Round History takes the row the old Undo pill shared (QA-020) */
@@ -31819,7 +31809,7 @@ body.theme-hearts .ht-controls {
     </button>
     <button type="button" id="v262-log" class="v262-btn v262-log" aria-label="Finish and save this game to History" onclick="window.TallyItV262 && TallyItV262.log()">
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-      <span class="v262-lbl">Finish and save</span>
+      <span class="v262-lbl">Finish</span>
     </button>
     <button type="button" id="v262-delete" class="v262-btn v262-delete" aria-label="Delete this game without saving" onclick="window.TallyItV262 && TallyItV262.askDelete()">
       <svg class="v262-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
@@ -45696,7 +45686,7 @@ window.SocialUI = (function () {
     $('bg-prompt').hidden = !!s.over;
     var over = $('bg-over');
     over.hidden = !s.over;
-    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish and save the game from the dock.';
+    if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish the game from the dock.';
     renderHistory(s);
   }
 
@@ -81797,7 +81787,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function ctrVal(c) { if (!c) return 0; if (c.nest) return (X.nest || []).reduce(function (a, r) { return a + r.minions.length; }, 0); return +X.counters[c.key] || 0; }
   function heroUI() {
     var c = ctrDef(), k = c && c.key, v = ctrVal(c), N = X.nemesis.name, hp = X.nemesis.hp, max = X.nemesis.hpMax || X.nemesis.hpStart, res = result();
-    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p><p class="ae-hint">Tap Finish and save below to record it. Undo reopens the game.</p>' : '';
+    var banner = res ? '<p class="ae-banner ' + (res.result === 'players' ? 'ae-win' : 'ae-lose') + '" role="status"><b>' + (res.result === 'players' ? 'Victory' : 'Defeat') + '</b><span>' + esc(reasonText(res, N)) + '</span></p><p class="ae-hint">Tap Finish below to record it. Undo reopens the game.</p>' : '';
     c = c || {};
     var ctr = k ? '<div class="ae-ctr" role="group" aria-label="' + esc(c.label) + '"><p><b>' + esc(c.label) + '</b><span>' + esc(c.note) + '</span></p><div class="ae-ctr-row">' +
           btn(I.minus, c.label + ' minus 1', 'ae-b-ic', 'ctr', ' data-d="-1"' + (v <= 0 || res ? ' disabled' : '')) + '<output class="ae-ctr-n" aria-live="polite">' + v + '</output>' +

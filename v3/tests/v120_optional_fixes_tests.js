@@ -31,16 +31,17 @@ t('BUILD, CACHE_NAME, and the built page stamp are ' + BUILD, () => {
   assert.match(read('game_tracker.html'), new RegExp('Build ' + BUILD));
 });
 
-t('S2 dock, Euchre win bar, and target-win banner say Finish and save', () => {
+t('S2 dock says Finish; Euchre win bar and target-win banner say Finish and save', () => {
   const dock = read('v3/v262_controls_markup.html');
-  assert.match(dock, /<span class="v262-lbl">Finish and save<\/span>/);
+  assert.match(dock, /<span class="v262-lbl">Finish<\/span>/);
+  assert.doesNotMatch(dock, /<span class="v262-lbl">Finish and save<\/span>/);
   assert.doesNotMatch(dock, /<span class="v262-lbl">Log<\/span>/);
   assert.match(dock, /aria-label="Finish and save this game to History"/);
   assert.match(read('v3/euchre_markup.html'), /id="eu-btn-log">Finish and save</);
   assert.match(read('v3/v114_p0_scoring.js'), /id="v114-win-log">Finish and save</);
-  assert.match(read('v3/aeonsend_ui.js'), /Tap Finish and save below/);
-  assert.match(read('v3/backgammon.js'), /Finish and save the game from the dock/);
-  assert.match(read('docs/DESIGN_GUIDE.md'), /Finish and save/);
+  assert.match(read('v3/aeonsend_ui.js'), /Tap Finish below/);
+  assert.match(read('v3/backgammon.js'), /Finish the game from the dock/);
+  assert.match(read('docs/DESIGN_GUIDE.md'), /Undo \| Pause \| Finish \| Delete/);
 });
 
 t('S2 save sheet and save-game copy say Finish and save, not Log', () => {
@@ -55,8 +56,8 @@ t('S2 save sheet and save-game copy say Finish and save, not Log', () => {
   assert.match(read('v3/share_recap.js'), /Game saved/);
   assert.match(read('v3/player_stats.js'), /Save your first game/);
   assert.match(read('v3/v30_notes.css'), /\.v30-ls \.v21-log-zero-warn[\s\S]*color:\s*var\(--ls-ink/);
-  assert.match(read('v3/v28_sweep.css'), /@media \(max-width:\s*699px\)[\s\S]*#v262-ctl \.v262-log[\s\S]*padding:\s*0 1px[\s\S]*gap:\s*3px/);
-  assert.match(read('v3/v28_sweep.css'), /@media \(max-width:\s*399px\)[\s\S]*#v262-ctl \.v262-log \.v262-ico[\s\S]*display:\s*none/);
+  assert.match(read('v3/v28_sweep.css'), /#v262-ctl \.v262-log \{ flex: 1\.15 1 0 !important; padding: 0 6px !important; gap: 4px !important; \}/);
+  assert.doesNotMatch(read('v3/v28_sweep.css'), /v262-log \.v262-ico[\s\S]*display:\s*none/);
 });
 
 t('S5 Rummikub Points Up is labeled Lowest wins', () => {
