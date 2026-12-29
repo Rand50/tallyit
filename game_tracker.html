@@ -2481,7 +2481,7 @@ body.theme-catan #app-shell > .bottom-nav { padding-left: max(6px, calc(50% - 32
 
 body.theme-flip7 {
   --f7-ink: #223266; --f7-ink2: #2e3c7e; --f7-cream: #f1ece0; --f7-tile: #f5f1e4; --f7-gold: #ffc815; --f7-gold2: #ffd000;
-  --f7-berry: #9a146c; --f7-blue: #155a9e; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
+  --f7-berry: #d9269e; --f7-blue: #1875d1; --f7-coral: #f97316; --f7-coral2: #ff6b35; --f7-terra: #c84b31;
   --f7-caps: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
   background: linear-gradient(170deg, #52c6c0 0%, #3aa9a6 100%) fixed; background-color: #3aa9a6; color: var(--f7-ink);
   font-family: var(--f7-caps);
@@ -31223,15 +31223,13 @@ body.theme-libertalia .lb-ledger thead th:nth-child(n+2),
 body.theme-libertalia .lb-ledger tbody td:nth-child(n+2),
 body.theme-libertalia .lb-total-cell { width: 1%; white-space: nowrap; }
 
-/* 27. Flip 7 log warn on cream sheet; darker score blue on cream and gold. */
+/* 27. Flip 7 log warn: darker ink on the cream sheet. Score colors stay as on main. */
 body.theme-flip7 #v21-end-game-modal .v21-log-zero-warn,
 body.theme-flip7 .v21-log-zero-warn {
   color: #223266;
   background: #f5f1e4;
   border-color: rgba(34, 50, 102, 0.35);
 }
-body.theme-flip7 .f7-score { color: #155a9e; }
-body.theme-flip7 .f7-score.won { color: #9a146c; }
 
 /* 27. Backgammon win line: ivory on a wood chip so board art cannot wash it out. */
 body.theme-backgammon .bg-over {
@@ -31248,28 +31246,29 @@ body.theme-cascadia .ca-hero {
   padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px)));
 }
 
-/* 28. After scroll, only the button group gets an opaque chip. Scroll 0 stays unchanged. */
-body.tt-hdr-scrolled .app-header .app-header-actions {
-  background: var(--tt-hdr-face, #14161b);
-  border: 1px solid var(--tt-hdr-line, rgba(255, 255, 255, 0.16));
+/* 28. After scroll, only Nertz, Backgammon, Spoons, and Cascadia get a button-group chip. */
+body.tt-hdr-scrolled.theme-backgammon .app-header .app-header-actions,
+body.tt-hdr-scrolled.theme-spoons .app-header .app-header-actions,
+body.tt-hdr-scrolled.theme-nertz .app-header .app-header-actions,
+body.tt-hdr-scrolled.theme-cascadia .app-header .app-header-actions {
   border-radius: 12px;
   padding: 4px;
 }
 body.tt-hdr-scrolled.theme-backgammon .app-header .app-header-actions {
   background: #2a1810;
-  border-color: #8d6a2e;
+  border: 1px solid #8d6a2e;
 }
 body.tt-hdr-scrolled.theme-spoons .app-header .app-header-actions {
   background: #1a100c;
-  border-color: rgba(196, 120, 58, 0.45);
+  border: 1px solid rgba(196, 120, 58, 0.45);
 }
 body.tt-hdr-scrolled.theme-nertz .app-header .app-header-actions {
   background: #081529;
-  border-color: rgba(214, 179, 101, 0.45);
+  border: 1px solid rgba(214, 179, 101, 0.45);
 }
 body.tt-hdr-scrolled.theme-cascadia .app-header .app-header-actions {
   background: #fffaf0;
-  border-color: rgba(34, 51, 59, 0.22);
+  border: 1px solid rgba(34, 51, 59, 0.22);
 }
 
 /* 29. Hearts row pick is a sibling of the steppers, not a parent. */
@@ -91507,16 +91506,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (!doc || !doc.addEventListener) return;
 
   var SCROLL_GAMES = {
-    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1,
-    'theme-flip7': 1, 'theme-carcassonne': 1, 'theme-hearts': 1, 'theme-ohhell': 1,
-    'theme-rummikub': 1, 'theme-qwirkle': 1, 'theme-wingspan': 1, 'theme-harmonies': 1,
-    'theme-tickettoride': 1, 'theme-terraformingmars': 1, 'theme-aeonsend': 1, 'theme-catan': 1,
-    'theme-euchre': 1, 'theme-yahtzee': 1, 'theme-liars-dice': 1, 'theme-seven-wonders': 1
+    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1
   };
 
   function gameNeedsScrollBacking() {
     var body = doc.body; if (!body) return false;
-    if (body.classList.contains('tt-extras-header-overlay')) return true;
     var list = body.classList;
     for (var i = 0; i < list.length; i++) if (SCROLL_GAMES[list[i]]) return true;
     return false;

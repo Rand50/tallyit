@@ -54,16 +54,11 @@
   if (!doc || !doc.addEventListener) return;
 
   var SCROLL_GAMES = {
-    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1,
-    'theme-flip7': 1, 'theme-carcassonne': 1, 'theme-hearts': 1, 'theme-ohhell': 1,
-    'theme-rummikub': 1, 'theme-qwirkle': 1, 'theme-wingspan': 1, 'theme-harmonies': 1,
-    'theme-tickettoride': 1, 'theme-terraformingmars': 1, 'theme-aeonsend': 1, 'theme-catan': 1,
-    'theme-euchre': 1, 'theme-yahtzee': 1, 'theme-liars-dice': 1, 'theme-seven-wonders': 1
+    'theme-backgammon': 1, 'theme-spoons': 1, 'theme-nertz': 1, 'theme-cascadia': 1
   };
 
   function gameNeedsScrollBacking() {
     var body = doc.body; if (!body) return false;
-    if (body.classList.contains('tt-extras-header-overlay')) return true;
     var list = body.classList;
     for (var i = 0; i < list.length; i++) if (SCROLL_GAMES[list[i]]) return true;
     return false;

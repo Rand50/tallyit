@@ -65,19 +65,32 @@ t('#26 Catan/Nertz History and Azul/Cascadia/Libertalia use loaded fonts', () =>
   assert.match(fonts, /family=Cinzel/);
 });
 
-t('#27 Flip 7 warn/score and Backgammon win message use higher-contrast palette colors', () => {
+t('#27 Flip 7 warn uses darker ink; score colors stay the main Flip 7 blue and berry', () => {
   const css = read('v3/v118_look_a11y.css');
+  const flip = read('v3/flip7.css');
   assert.match(css, /\.v21-log-zero-warn[\s\S]*color:\s*#223266/);
-  assert.match(css, /\.f7-score \{ color:\s*#155a9e/);
+  assert.doesNotMatch(css, /#155a9e|#9a146c/);
+  assert.match(flip, /--f7-berry:\s*#d9269e/);
+  assert.match(flip, /--f7-blue:\s*#1875d1/);
   assert.match(css, /\.bg-over[\s\S]*color:\s*#f6ead4/);
 });
 
-t('#28 scrolled header backing is a button-group chip, not a full-width band', () => {
+t('#28 scrolled header backing is a button-group chip on Nertz, Backgammon, Spoons, and Cascadia only', () => {
   const css = read('v3/v118_look_a11y.css');
-  assert.match(css, /body\.tt-hdr-scrolled \.app-header \.app-header-actions/);
+  const js = read('v3/v118_look_a11y.js');
+  assert.match(css, /body\.tt-hdr-scrolled\.theme-nertz \.app-header \.app-header-actions/);
+  assert.match(css, /body\.tt-hdr-scrolled\.theme-backgammon \.app-header \.app-header-actions/);
+  assert.match(css, /body\.tt-hdr-scrolled\.theme-spoons \.app-header \.app-header-actions/);
+  assert.match(css, /body\.tt-hdr-scrolled\.theme-cascadia \.app-header \.app-header-actions/);
+  assert.doesNotMatch(css, /body\.tt-hdr-scrolled \.app-header \.app-header-actions/);
   assert.doesNotMatch(css, /body\.tt-hdr-scrolled \.app-header \{[^}]*width:\s*100%/);
   assert.match(css, /theme-cascadia \.ca-hero[\s\S]*--tt-sat-c/);
-  assert.match(read('v3/v118_look_a11y.js'), /tt-hdr-scrolled/);
+  assert.match(js, /theme-nertz/);
+  assert.match(js, /theme-backgammon/);
+  assert.match(js, /theme-spoons/);
+  assert.match(js, /theme-cascadia/);
+  assert.doesNotMatch(js, /theme-flip7|theme-catan|theme-hearts|theme-carcassonne/);
+  assert.doesNotMatch(js, /tt-extras-header-overlay/);
 });
 
 t('#29 Yahtzee sheet helper closes on Escape and traps Tab', () => {
