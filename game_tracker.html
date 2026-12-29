@@ -24062,6 +24062,16 @@ html.tt-sheet-open .bottom-nav *, html.tt-sheet-open #v262-ctl * { visibility: h
 #v262-ctl .v262-btn { flex: 1 1 0 !important; min-width: 44px !important; padding: 0 6px !important; gap: 5px !important; }
 #v262-ctl .v262-log { flex: 1.85 1 0 !important; padding: 0 4px !important; }
 #v262-ctl .v262-log .v262-lbl { white-space: nowrap; font-size: 15px; }
+/* Phone: keep the check and "Finish and save" inside the slot at 15px. iPad/desktop stay unchanged. */
+@media (max-width: 699px) {
+  #v262-ctl .v262-btn { padding: 0 3px !important; gap: 3px !important; }
+  #v262-ctl .v262-log { flex: 2.05 1 0 !important; padding: 0 1px !important; gap: 3px !important; }
+}
+@media (max-width: 399px) {
+  /* Icon + label cannot both fit at 15px without crowding Pause and Delete. */
+  #v262-ctl .v262-log .v262-ico { display: none !important; }
+  #v262-ctl .v262-log { flex: 1.84 1 0 !important; padding: 0 !important; gap: 0 !important; }
+}
 #v262-ctl .v262-undo:disabled { opacity: .42; cursor: default; }
 #v262-ctl .v262-undo:disabled:active { opacity: .42; }
 /* Spoons: Round History takes the row the old Undo pill shared (QA-020) */

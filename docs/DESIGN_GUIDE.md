@@ -21,7 +21,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 | Markup | `#v262-ctl` > `.v262-ctl-in` > 4 × `.v262-btn` (`v3/v262_controls_markup.html`), `role="toolbar"` |
 | Slot order | **Undo, Pause, Finish and save, Delete**, left to right, on every game, including Custom and Spoons. Undo is the leftmost slot. |
 | Tray | `width: min(calc(100% - 24px), 400px)`, height 56px, padding 4px, gap 2px, 2px frame, radius 16px. Centred. Measured: 378px wide on iPhone 402, 400px from iPad up. |
-| Buttons | height 44px, radius 12px, `font: 600 15px/1` system stack. Undo, Pause and Delete share the remaining width; Finish and save is wider (`flex: 1.85`) and filled with the accent so the label fits on iPhone 402 without wrapping. |
+| Buttons | height 44px, radius 12px, `font: 600 15px/1` system stack. Undo, Pause and Delete share the remaining width; Finish and save is wider (`flex: 1.85` from iPad up; `2.05` on phones) and filled with the accent so the check and label fit on one line at 15px on iPhone 402. Below 400px the check hides and the label stays 15px on one line. |
 | Icons | 16px, 24-unit viewBox, 1.75px stroke, round caps |
 | Position | Bottom edge 6px above the nav: `--v262-dock-stack: calc(var(--tt-nav-h) + var(--tt-sab))` |
 | Undo | The only Undo on the screen. The 12 old per-game Undo ids are gone. The button is `disabled` (opacity .42) until `TallyDockUndo.canUndo(gameKey)` returns true. |

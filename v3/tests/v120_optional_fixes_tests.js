@@ -55,6 +55,8 @@ t('S2 save sheet and save-game copy say Finish and save, not Log', () => {
   assert.match(read('v3/share_recap.js'), /Game saved/);
   assert.match(read('v3/player_stats.js'), /Save your first game/);
   assert.match(read('v3/v30_notes.css'), /\.v30-ls \.v21-log-zero-warn[\s\S]*color:\s*var\(--ls-ink/);
+  assert.match(read('v3/v28_sweep.css'), /@media \(max-width:\s*699px\)[\s\S]*#v262-ctl \.v262-log[\s\S]*padding:\s*0 1px[\s\S]*gap:\s*3px/);
+  assert.match(read('v3/v28_sweep.css'), /@media \(max-width:\s*399px\)[\s\S]*#v262-ctl \.v262-log \.v262-ico[\s\S]*display:\s*none/);
 });
 
 t('S5 Rummikub Points Up is labeled Lowest wins', () => {
