@@ -140,6 +140,53 @@
     return 'Player ' + (i + 1);
   }
 
+  function rosterOf(p) {
+    const src = (p && Array.isArray(p.members) && p.members.length) ? p.members
+      : (p && Array.isArray(p.partners) && p.partners.length) ? p.partners
+      : (p && Array.isArray(p.roster) && p.roster.length) ? p.roster
+      : [];
+    return src.map((m) => str(m && (m.name || m.display_name || m))).filter(Boolean);
+  }
+
+  function nertzCallsOf(p) {
+    if (!p) return 0;
+    const meta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+    return Math.max(0, num(p.nertzCalls != null ? p.nertzCalls : (p.nertz_calls != null ? p.nertz_calls : meta.nertz_calls)));
+  }
+
+  function decorateStanding(row, src, gk) {
+    const roster = rosterOf(src);
+    if (roster.length) row.roster = roster;
+    if (gk === 'nertz') row.nertzCalls = nertzCallsOf(src);
+    if (src && (src.team === 0 || src.team === 1)) row.team = src.team;
+    return row;
+  }
+
+  function groupEuchreStandings(rows) {
+    if (!rows || !rows.some((r) => r.team === 0 || r.team === 1)) return rows;
+    const groups = { 0: [], 1: [] };
+    rows.forEach((r) => {
+      const team = r.team === 1 ? 1 : 0;
+      groups[team].push(r);
+    });
+    const out = [0, 1].map((team) => {
+      const members = groups[team];
+      const first = members[0] || {};
+      const roster = members.map((m) => str(m.name)).filter(Boolean);
+      return {
+        name: 'Team ' + (team + 1),
+        score: first.score,
+        place: first.place,
+        isWinner: members.some((m) => m.isWinner),
+        index: team,
+        roster: roster,
+        team: team
+      };
+    }).filter((r) => r.roster.length);
+    out.sort((a, b) => a.place - b.place || a.index - b.index);
+    return out.length ? out : rows;
+  }
+
   function lowWinsOf(rec, gk) {
     if (rec && rec.lowWins === true) return true;
     if (rec && rec.lowWins === false) return false;
@@ -167,15 +214,16 @@
       if (global.TallyItRecordTools && TallyItRecordTools.describeRecord) {
         const model = TallyItRecordTools.describeRecord(rec);
         if (model && Array.isArray(model.players) && model.players.length) {
+          const gk = gameKeyOf(rec);
           return {
             model: model,
-            rows: model.players.map((p) => ({
+            rows: model.players.map((p, i) => decorateStanding({
               name: str(p.name),
               score: p.score,
               place: num(p.place) || 0,
               isWinner: !!p.isWinner,
               index: p.index
-            }))
+            }, Object.assign({}, (rec.players && rec.players[p.index != null ? p.index : i]) || {}, p), gk))
           };
         }
       }
@@ -200,17 +248,18 @@
     }
     const described = describePlayers(rec);
     if (described) {
-      return described.rows.slice().sort((a, b) => a.place - b.place || a.index - b.index);
+      const rows = described.rows.slice().sort((a, b) => a.place - b.place || a.index - b.index);
+      return gk === 'euchre' ? groupEuchreStandings(rows) : rows;
     }
     const players = Array.isArray(rec.players) ? rec.players : [];
     const low = lowWinsOf(rec, gk);
-    const rows = players.map((p, i) => ({
+    const rows = players.map((p, i) => decorateStanding({
       name: playerName(p, i),
       score: gk === 'spoons' ? (p.eliminatedRound != null ? p.eliminatedRound : '') : num(p.score),
       raw: num(p.score),
       index: i,
       eliminatedRound: p.eliminatedRound
-    }));
+    }, p, gk));
     if (gk === 'spoons') {
       const winner = str(rec.winner);
       rows.sort((a, b) => {
@@ -233,7 +282,7 @@
       r.isWinner = place === 1;
     });
     rows.forEach((r) => { delete r.raw; });
-    return rows;
+    return gk === 'euchre' ? groupEuchreStandings(rows) : rows;
   }
 
   function diceCounts(stats) {
@@ -366,13 +415,18 @@
         ? 'Won by ' + r.margin + ' VP'
         : 'Won by ' + r.margin + (r.margin === 1 ? ' point' : ' points');
     }
+    const winners = (r.standings || []).filter((row) => row.isWinner);
+    const roster = (!r.tied && winners[0] && Array.isArray(winners[0].roster)) ? winners[0].roster.slice() : [];
+    const nertzCalls = (!r.tied && winners[0] && r.gameKey === 'nertz') ? Math.max(0, num(winners[0].nertzCalls)) : 0;
     return {
       eyebrow: names.length ? 'Winner' : 'Result',
       name: names.join(' & ') || 'NO WINNER RECORDED',
       marginLabel: marginLabel,
       score: r.winnerScore,
       unit: unit,
-      tied: !!r.tied
+      tied: !!r.tied,
+      roster: roster,
+      nertzCalls: nertzCalls
     };
   }
 
@@ -388,7 +442,9 @@
       placeLabel: ordinal(row.place),
       name: row.name,
       score: row.score,
-      isWinner: !!row.isWinner
+      isWinner: !!row.isWinner,
+      roster: Array.isArray(row.roster) ? row.roster.slice() : [],
+      nertzCalls: Math.max(0, num(row.nertzCalls))
     }));
     const mode = rows.length >= 5 ? 'grid' : 'columns';
     return { mode: mode, columns: mode === 'grid' ? 2 : Math.max(rows.length, 1), rows: rows };
@@ -417,7 +473,7 @@
     catan: { banner: '#e08a42', wave: '#c46a28', ink: '#152238', muted: '#3a2414', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3d2416', motif: 'hexes' },
     ohhell: { banner: '#2f9a68', wave: '#1f7a50', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#143328', motif: 'tricks' },
     hearts: { banner: '#bf3f4b', wave: '#9a303a', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a141c', motif: 'hearts' },
-    nertz: { banner: '#163056', wave: '#0c1d36', ink: '#faf6ee', muted: '#d8cba8', accent: '#e6c677', score: '#f5b800', scrim: '#0c1d36', motif: 'piles' },
+    nertz: { banner: '#071222', wave: '#0c1d36', ink: '#faf6ee', muted: '#d8cba8', accent: '#e6c677', score: '#f5b800', scrim: '#0c1d36', motif: 'parlor' },
     rummikub: { banner: '#3268be', wave: '#2458b0', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#142848', motif: 'tiles' },
     qwirkle: { banner: '#765abe', wave: '#5a4298', ink: '#faf6ee', muted: '#faf6ee', accent: '#f5e6b8', score: '#f5b800', scrim: '#241848', motif: 'tiles' },
     spoons: { banner: '#c4783a', wave: '#9a5424', ink: '#152238', muted: '#152238', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#2a1810', motif: 'spoons' },
@@ -498,7 +554,7 @@
     CARD_W, CARD_H, SITE,
     normalizeRecap, rankedStandings, diceSummary, formatSummary,
     sanitizeFilename, filenameFor, noteSnippet, formatDuration, formatDate, gameKeyOf,
-    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio
+    spotlightOf, standingsLayout, scoreUnit, themeOf, contrastRatio, rosterOf, nertzCallsOf
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
 
@@ -583,11 +639,12 @@
     const lines = [];
     let cur = '';
     words.forEach((w) => {
-      const next = cur ? cur + ' ' + w : w;
+      const piece = ctx.measureText(w).width <= maxW ? w : fitText(ctx, w, maxW);
+      const next = cur ? cur + ' ' + piece : piece;
       if (ctx.measureText(next).width <= maxW) cur = next;
       else {
         if (cur) lines.push(cur);
-        cur = w;
+        cur = piece;
       }
     });
     if (cur) lines.push(cur);
@@ -864,6 +921,150 @@
     ctx.restore();
   }
 
+  function drawSpade(ctx, x, y, s, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(s / 24, s / 24);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(12, 3);
+    ctx.bezierCurveTo(12, 3, 4, 11, 4, 15.2);
+    ctx.bezierCurveTo(4, 18.2, 6.4, 20, 9, 20);
+    ctx.bezierCurveTo(10.4, 20, 11.4, 19.3, 12, 18.4);
+    ctx.bezierCurveTo(12.6, 19.3, 13.6, 20, 15, 20);
+    ctx.bezierCurveTo(17.6, 20, 20, 18.2, 20, 15.2);
+    ctx.bezierCurveTo(20, 11, 12, 3, 12, 3);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(12, 17.6);
+    ctx.lineTo(9.2, 22.2);
+    ctx.lineTo(14.8, 22.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function nertzBadgeWidth(ctx, n) {
+    ctx.save();
+    ctx.font = '700 18px ' + FONT;
+    const w = 16 + 16 + ctx.measureText(String(n)).width + 14;
+    ctx.restore();
+    return Math.max(52, w);
+  }
+
+  function drawNertzCountBadge(ctx, x, y, n, align) {
+    const count = Math.max(0, Math.floor(num(n)));
+    if (!count) return 0;
+    const w = nertzBadgeWidth(ctx, count);
+    const h = 28;
+    const left = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+    const top = y;
+    ctx.save();
+    roundRect(ctx, left, top, w, h, 14);
+    const g = ctx.createLinearGradient(left, top, left, top + h);
+    g.addColorStop(0, '#efd282');
+    g.addColorStop(1, '#c89c42');
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.strokeStyle = '#9c7224';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    drawSpade(ctx, left + 8, top + 4, 18, '#091426');
+    ctx.fillStyle = '#091426';
+    ctx.font = '700 18px ' + FONT;
+    ctx.textAlign = 'left';
+    ctx.fillText(String(count), left + 28, top + 20);
+    ctx.restore();
+    return w;
+  }
+
+  const NZ_IVORY = '#faf3e1';
+  const NZ_GOLD = '#e6c677';
+  const NZ_MUTED = '#d8cba8';
+
+  function drawNertzParlorBanner(ctx, bannerH) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, CARD_W, CARD_H);
+    ctx.clip();
+    ctx.fillStyle = '#071222';
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+    const topGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H * 0.08, 20, CARD_W / 2, CARD_H * 0.08, CARD_W * 0.62);
+    topGlow.addColorStop(0, 'rgba(30, 62, 112, 0.48)');
+    topGlow.addColorStop(1, 'rgba(30, 62, 112, 0)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+    const botGlow = ctx.createRadialGradient(CARD_W / 2, CARD_H, 20, CARD_W / 2, CARD_H, CARD_W * 0.7);
+    botGlow.addColorStop(0, 'rgba(16, 36, 68, 0.52)');
+    botGlow.addColorStop(1, 'rgba(16, 36, 68, 0)');
+    ctx.fillStyle = botGlow;
+    ctx.fillRect(0, 0, CARD_W, CARD_H);
+
+    // Same damask lattice as the Nertz scoring header (--nz-damask).
+    ctx.strokeStyle = 'rgba(214, 179, 101, 0.10)';
+    ctx.lineWidth = 1.4;
+    const step = 64;
+    for (let y = -step; y < CARD_H + step; y += step) {
+      for (let x = -step; x < CARD_W + step; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x + 32, y + 4);
+        ctx.lineTo(x + 56, y + 32);
+        ctx.lineTo(x + 32, y + 60);
+        ctx.lineTo(x + 8, y + 32);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x + 32, y + 32, 6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
+
+    // nertzBodyWash: keep the parlor pattern, calm the text bands.
+    ctx.fillStyle = 'rgba(7, 18, 34, 0.62)';
+    ctx.fillRect(0, bannerH, CARD_W, CARD_H - bannerH);
+
+    ctx.strokeStyle = 'rgba(214, 179, 101, 0.62)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(18, 18, CARD_W - 36, CARD_H - 36);
+    ctx.strokeStyle = 'rgba(214, 179, 101, 0.28)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(26, 26, CARD_W - 52, CARD_H - 52);
+
+    const fanY = Math.round(bannerH * 0.58);
+    const cards = [
+      { x: 250, rot: -0.42 },
+      { x: 355, rot: -0.21 },
+      { x: 460, rot: 0 },
+      { x: 565, rot: 0.21 },
+      { x: 670, rot: 0.42 }
+    ];
+    cards.forEach((c) => {
+      ctx.save();
+      ctx.translate(c.x + 80, fanY + 110);
+      ctx.rotate(c.rot);
+      roundRect(ctx, -80, -110, 160, 220, 16);
+      ctx.fillStyle = '#0d2242';
+      ctx.fill();
+      ctx.strokeStyle = '#e6c677';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      roundRect(ctx, -64, -94, 128, 188, 10);
+      ctx.strokeStyle = 'rgba(230, 198, 119, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.restore();
+    });
+    drawSpade(ctx, CARD_W / 2 - 36, fanY + 28, 72, '#e6c677');
+    ctx.restore();
+  }
+
+  function rosterText(roster) {
+    return (roster || []).filter(Boolean).join(' · ');
+  }
+
   function renderCard(recap, canvas) {
     const r = recap && recap.standings ? recap : normalizeRecap(recap);
     const theme = themeOf(r.gameKey);
@@ -877,26 +1078,35 @@
 
     const CREAM = '#faf6ee';
     const NAVY_INK = '#152238';
-    const SCORE = theme.score || '#1d4ed8';
+    const nertz = r.gameKey === 'nertz';
+    const SCORE = nertz ? NZ_GOLD : (theme.score || '#1d4ed8');
+    const BODY_INK = nertz ? NZ_IVORY : NAVY_INK;
+    const BODY_MUTED = nertz ? NZ_MUTED : '#5c5346';
+    const BODY_LINE = nertz ? 'rgba(214,179,101,0.28)' : 'rgba(21,34,56,0.12)';
+    const BODY_LINE_SOFT = nertz ? 'rgba(214,179,101,0.18)' : 'rgba(21,34,56,0.10)';
     const bannerH = Math.round(CARD_H * 0.48);
     const spotH = Math.round(CARD_H * 0.28);
     const standH = CARD_H - bannerH - spotH;
 
-    ctx.fillStyle = CREAM;
+    ctx.fillStyle = nertz ? '#071222' : CREAM;
     ctx.fillRect(0, 0, CARD_W, CARD_H);
 
-    ctx.fillStyle = theme.banner;
-    ctx.fillRect(0, 0, CARD_W, bannerH);
-    ctx.fillStyle = theme.wave || theme.banner;
-    ctx.beginPath();
-    ctx.moveTo(0, bannerH - 54);
-    ctx.quadraticCurveTo(CARD_W * 0.28, bannerH - 92, CARD_W * 0.55, bannerH - 48);
-    ctx.quadraticCurveTo(CARD_W * 0.8, bannerH - 8, CARD_W, bannerH - 42);
-    ctx.lineTo(CARD_W, bannerH);
-    ctx.lineTo(0, bannerH);
-    ctx.closePath();
-    ctx.fill();
-    drawMotif(ctx, theme.motif, theme);
+    if (r.gameKey === 'nertz') {
+      drawNertzParlorBanner(ctx, bannerH);
+    } else {
+      ctx.fillStyle = theme.banner;
+      ctx.fillRect(0, 0, CARD_W, bannerH);
+      ctx.fillStyle = theme.wave || theme.banner;
+      ctx.beginPath();
+      ctx.moveTo(0, bannerH - 54);
+      ctx.quadraticCurveTo(CARD_W * 0.28, bannerH - 92, CARD_W * 0.55, bannerH - 48);
+      ctx.quadraticCurveTo(CARD_W * 0.8, bannerH - 8, CARD_W, bannerH - 42);
+      ctx.lineTo(CARD_W, bannerH);
+      ctx.lineTo(0, bannerH);
+      ctx.closePath();
+      ctx.fill();
+      drawMotif(ctx, theme.motif, theme);
+    }
 
     ctx.fillStyle = theme.ink;
     ctx.font = '800 80px ' + FONT;
@@ -927,29 +1137,50 @@
     drawCrown(ctx, medalX - 22, medalY - 22, 44, '#b8860b');
 
     const textX = 196;
-    ctx.fillStyle = '#8a5a12';
+    ctx.fillStyle = nertz ? NZ_GOLD : '#8a5a12';
     ctx.font = '700 22px ' + FONT;
     ctx.fillText(spot.eyebrow || 'Winner', textX, medalY - 46);
-    ctx.fillStyle = NAVY_INK;
+    ctx.fillStyle = BODY_INK;
+    const nameMax = 480;
     ctx.font = '800 70px ' + FONT;
-    fillCondensed(ctx, fitCondensed(ctx, spot.name, 480), textX, medalY + 14, 'left');
-    ctx.fillStyle = '#5c5346';
+    const nameFits = measureCondensed(ctx, spot.name) <= nameMax;
+    let nameBottom = medalY + 14;
+    if (nameFits) {
+      fillCondensed(ctx, spot.name, textX, medalY + 14, 'left');
+    } else {
+      ctx.font = '800 34px ' + FONT;
+      const nameLines = wrapLines(ctx, spot.name, nameMax, 2);
+      nameLines.forEach((line, i) => ctx.fillText(fitText(ctx, line, nameMax), textX, medalY - 16 + i * 32));
+      nameBottom = medalY - 16 + (nameLines.length - 1) * 32;
+    }
+    ctx.fillStyle = BODY_MUTED;
+    const rosterSpot = rosterText(spot.roster);
+    let spotLineY = nameBottom + 36;
+    if (rosterSpot) {
+      ctx.font = '600 22px ' + FONT;
+      const rosterLines = wrapLines(ctx, rosterSpot, nameMax, 2);
+      rosterLines.forEach((line, i) => ctx.fillText(fitText(ctx, line, nameMax), textX, nameBottom + 28 + i * 24));
+      spotLineY = nameBottom + 28 + rosterLines.length * 24 + 10;
+    }
     ctx.font = '600 26px ' + FONT;
-    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, medalY + 58);
+    if (spot.marginLabel) ctx.fillText(spot.marginLabel, textX, spotLineY);
+    if (r.gameKey === 'nertz' && spot.nertzCalls) {
+      drawNertzCountBadge(ctx, textX, spotLineY + 12, spot.nertzCalls, 'left');
+    }
 
     if (spot.score !== '' && spot.score != null) {
       ctx.fillStyle = SCORE;
       ctx.font = '800 108px ' + FONT;
       const sc = String(spot.score);
       fillCondensed(ctx, sc, CARD_W - 64, medalY + 12, 'right');
-      ctx.fillStyle = '#5c5346';
+      ctx.fillStyle = BODY_MUTED;
       ctx.font = '700 22px ' + FONT;
       const unit = spot.unit || 'POINTS';
       ctx.fillText(unit, CARD_W - 64 - ctx.measureText(unit).width, medalY + 48);
     }
 
     const standTop = bannerH + spotH;
-    ctx.strokeStyle = 'rgba(21,34,56,0.12)';
+    ctx.strokeStyle = BODY_LINE;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(48, standTop);
@@ -969,7 +1200,7 @@
       rows.forEach((row, i) => {
         const x = padX + i * colW;
         if (i > 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, bodyTop + 8);
@@ -977,19 +1208,89 @@
           ctx.stroke();
         }
         const win = !!row.isWinner;
-        const mid = bodyTop + bodyH / 2;
-        ctx.fillStyle = win ? SCORE : '#5c5346';
-        ctx.font = '700 24px ' + FONT;
-        const rank = row.placeLabel;
-        ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
-        ctx.font = '700 30px ' + FONT;
-        const nm = fitText(ctx, row.name, colW - 16);
-        ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid + 4);
-        if (row.score !== '' && row.score != null) {
-          ctx.font = '800 46px ' + FONT;
-          const sc = String(row.score);
-          ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, mid + 58);
+        if (r.gameKey === 'nertz') {
+          const badgeScoreGap = 14;
+          ctx.font = '700 30px ' + FONT;
+          const nameLines = wrapLines(ctx, row.name, colW - 16, 2);
+          const roster = rosterText(row.roster);
+          ctx.font = '600 20px ' + FONT;
+          const rLines = roster ? wrapLines(ctx, roster, colW - 16, 2) : [];
+          const showBadge = row.nertzCalls;
+          const hasScore = row.score !== '' && row.score != null;
+          const rankH = 24;
+          const nameH = nameLines.length * 28;
+          const rosterH = rLines.length ? 8 + rLines.length * 22 : 0;
+          const badgeH = showBadge ? 6 + 28 : 0;
+          const scoreH = hasScore ? 46 : 0;
+          const scoreLead = hasScore ? (showBadge ? badgeScoreGap : 10) : 0;
+          const stackH = rankH + 10 + nameH + rosterH + badgeH + scoreLead + scoreH;
+          let y = bodyTop + Math.max(8, Math.round((bodyH - stackH) / 2));
+          if (showBadge || rLines.length > 1) y = Math.max(bodyTop + 6, y - 8);
+          ctx.fillStyle = win ? SCORE : BODY_MUTED;
+          ctx.font = '700 24px ' + FONT;
+          const rank = row.placeLabel;
+          ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, y + 20);
+          y += rankH + 10;
+          ctx.fillStyle = win ? SCORE : BODY_INK;
+          ctx.font = '700 30px ' + FONT;
+          nameLines.forEach((line) => {
+            const nm = fitText(ctx, line, colW - 16);
+            ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, y + 24);
+            y += 28;
+          });
+          if (rLines.length) {
+            ctx.fillStyle = BODY_MUTED;
+            ctx.font = '600 20px ' + FONT;
+            y += 8;
+            rLines.forEach((line) => {
+              const txt = fitText(ctx, line, colW - 16);
+              ctx.fillText(txt, x + colW / 2 - ctx.measureText(txt).width / 2, y + 16);
+              y += 22;
+            });
+          }
+          if (showBadge) {
+            y += 6;
+            drawNertzCountBadge(ctx, x + colW / 2, y, row.nertzCalls, 'center');
+            y += 28;
+          }
+          if (hasScore) {
+            y += scoreLead;
+            ctx.fillStyle = win ? SCORE : BODY_INK;
+            ctx.font = '800 46px ' + FONT;
+            const sc = String(row.score);
+            ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, y + 38);
+          }
+        } else {
+          const mid = bodyTop + bodyH / 2;
+          ctx.fillStyle = win ? SCORE : '#5c5346';
+          ctx.font = '700 24px ' + FONT;
+          const rank = row.placeLabel;
+          ctx.fillText(rank, x + colW / 2 - ctx.measureText(rank).width / 2, mid - 42);
+          ctx.fillStyle = win ? SCORE : NAVY_INK;
+          ctx.font = '700 30px ' + FONT;
+          const nameLines = wrapLines(ctx, row.name, colW - 16, 2);
+          nameLines.forEach((line, li) => {
+            const nm = fitText(ctx, line, colW - 16);
+            ctx.fillText(nm, x + colW / 2 - ctx.measureText(nm).width / 2, mid - 8 + li * 28);
+          });
+          const roster = rosterText(row.roster);
+          let afterName = mid - 8 + nameLines.length * 28;
+          if (roster) {
+            ctx.fillStyle = '#5c5346';
+            ctx.font = '600 20px ' + FONT;
+            const rLines = wrapLines(ctx, roster, colW - 16, 2);
+            rLines.forEach((line, li) => {
+              const txt = fitText(ctx, line, colW - 16);
+              ctx.fillText(txt, x + colW / 2 - ctx.measureText(txt).width / 2, afterName + 8 + li * 22);
+            });
+            afterName += 8 + rLines.length * 22;
+          }
+          if (row.score !== '' && row.score != null) {
+            ctx.fillStyle = win ? SCORE : NAVY_INK;
+            ctx.font = '800 46px ' + FONT;
+            const sc = String(row.score);
+            ctx.fillText(sc, x + colW / 2 - ctx.measureText(sc).width / 2, Math.min(bodyTop + bodyH - 8, afterName + 42));
+          }
         }
       });
     } else {
@@ -1001,7 +1302,7 @@
         const x = padX + col * colW;
         const ry = bodyTop + line * rowH;
         if (col === 1) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.moveTo(x, ry + 6);
@@ -1009,20 +1310,39 @@
           ctx.stroke();
         }
         if (line > 0 && col === 0) {
-          ctx.strokeStyle = 'rgba(21,34,56,0.10)';
+          ctx.strokeStyle = BODY_LINE_SOFT;
           ctx.beginPath();
           ctx.moveTo(padX, ry);
           ctx.lineTo(CARD_W - padX, ry);
           ctx.stroke();
         }
         const win = !!row.isWinner;
-        ctx.fillStyle = win ? SCORE : '#5c5346';
+        ctx.fillStyle = win ? SCORE : BODY_MUTED;
         ctx.font = '700 22px ' + FONT;
         ctx.fillText(row.placeLabel, x + 16, ry + rowH / 2 + 8);
-        ctx.fillStyle = win ? SCORE : NAVY_INK;
-        ctx.font = '700 28px ' + FONT;
-        ctx.fillText(fitText(ctx, row.name, colW - 160), x + 72, ry + rowH / 2 + 9);
+        ctx.fillStyle = win ? SCORE : BODY_INK;
+        ctx.font = '700 24px ' + FONT;
+        const scoreReserve = 78;
+        const badgeReserve = (r.gameKey === 'nertz' && row.nertzCalls) ? 62 : 0;
+        const nameMax = Math.max(80, colW - 72 - 18 - scoreReserve - badgeReserve);
+        const roster = rosterText(row.roster);
+        const nameLines = wrapLines(ctx, row.name, nameMax, 2);
+        const blockH = (nameLines.length + (roster ? 1 : 0)) * 22;
+        let ty = ry + Math.max(20, rowH / 2 - blockH / 2 + 16);
+        nameLines.forEach((line) => {
+          ctx.fillText(fitText(ctx, line, nameMax), x + 72, ty);
+          ty += 22;
+        });
+        if (roster) {
+          ctx.fillStyle = BODY_MUTED;
+          ctx.font = '600 16px ' + FONT;
+          ctx.fillText(fitText(ctx, roster, nameMax), x + 72, ty);
+        }
+        if (r.gameKey === 'nertz' && row.nertzCalls) {
+          drawNertzCountBadge(ctx, x + colW - scoreReserve - 8, ry + rowH / 2 - 14, row.nertzCalls, 'right');
+        }
         if (row.score !== '' && row.score != null) {
+          ctx.fillStyle = win ? SCORE : BODY_INK;
           ctx.font = '800 32px ' + FONT;
           const sc = String(row.score);
           ctx.fillText(sc, x + colW - 16 - ctx.measureText(sc).width, ry + rowH / 2 + 10);
@@ -1143,7 +1463,9 @@
       + '<button type="button" class="v58-recap-x" data-v58="close" aria-label="Close recap">' + IC_CLOSE + '</button>'
       + '</div>'
       + '<div class="v58-recap-body">'
+      + '<div class="v58-recap-frame">'
       + '<img class="v58-recap-preview" alt="Game recap card preview" width="1080" height="1350">'
+      + '</div>'
       + '</div>'
       + '<div class="v58-recap-actions">'
       + '<button type="button" class="v58-recap-btn v58-recap-btn-primary" data-v58="share">' + IC_SHARE + '<span>Share Image</span></button>'
@@ -1205,6 +1527,7 @@
     if (title) title.textContent = titleText || 'Share Recap';
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
+    root.setAttribute('data-game', recap.gameKey || 'other');
     root.classList.toggle('is-logged', titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }

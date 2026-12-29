@@ -176,9 +176,9 @@ t('markup keeps friend search input outside the player list so reorder can prese
   assert.ok(searchAt > previewAt, 'friend search stays below the seating preview');
 });
 
-t('cache version is v118-look-a11y-2026-12-28', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v118-look-a11y-2026-12-28'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v118-look-a11y-2026-12-28'/m);
+t('cache version is v119-recap-card-2026-12-29', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v119-recap-card-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v119-recap-card-2026-12-29'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');
