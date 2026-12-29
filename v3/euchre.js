@@ -139,8 +139,9 @@
     var names = setupPlayers();
     var pair = doc.createElement('p');
     pair.className = 'eu-setup-pairs';
-    var t1 = names.length >= 2 ? names[0] + ' & ' + names[1] : 'Team 1';
-    var t2 = names.length >= 4 ? names[2] + ' & ' + names[3] : 'Team 2';
+    var shown = orderedSides(names.map(function (n) { return { name: n }; })).map(function (p) { return p.name || p; });
+    var t1 = shown.length >= 2 ? shown[0] + ' & ' + shown[1] : 'Team 1';
+    var t2 = shown.length >= 4 ? shown[2] + ' & ' + shown[3] : 'Team 2';
     pair.textContent = t1 + '  vs  ' + t2;
     box.appendChild(pair);
 
@@ -180,9 +181,35 @@
   }
 
   global.EuchreUI = { render: render };
+  var setupTeams = null;
+  function setTeams(teams) {
+    setupTeams = Array.isArray(teams) ? teams : null;
+    renderSetup();
+  }
+  function orderedSides(chosen) {
+    var list = Array.isArray(chosen) ? chosen.slice() : [];
+    if (!setupTeams || setupTeams.length !== 2) return list;
+    var byName = {};
+    list.forEach(function (p) { byName[String((p && p.name) || p || '').toLowerCase()] = p; });
+    var ordered = [];
+    setupTeams.forEach(function (tm) {
+      (tm.players || []).forEach(function (p) {
+        var hit = byName[String(p.name || '').toLowerCase()];
+        if (hit) ordered.push(hit);
+      });
+    });
+    return ordered.length === list.length ? ordered : list;
+  }
+
   global.EuchreSetup = {
-    pending: pending,
+    pending: function (chosen) {
+      var base = pending(chosen);
+      if (!base.ok) return base;
+      base.sides = orderedSides(chosen);
+      return base;
+    },
     render: renderSetup,
-    target: function () { return setupTarget; }
+    target: function () { return setupTarget; },
+    setTeams: setTeams
   };
 })(typeof window !== 'undefined' ? window : globalThis);

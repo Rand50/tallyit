@@ -396,6 +396,7 @@ body.theme-nertz .nz-name-row {
   display: flex;
   align-items: center;
   gap: 6px;
+  min-width: 0;
 }
 body.theme-nertz .nz-name {
   font: 600 1.45rem/1.1 var(--nz-body);
@@ -403,6 +404,22 @@ body.theme-nertz .nz-name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  min-width: 0;
+}
+body.theme-nertz .nz-nertz-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  border: 1px solid #9c7224;
+  color: #091426;
+  font: 700 0.66rem/1.1 var(--nz-serif);
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 250, 224, 0.75);
 }
 body.theme-nertz .nz-crown {
   font-size: 0.9rem;
@@ -435,7 +452,6 @@ body.theme-nertz .nz-score {
   min-width: 44px;
   text-align: right;
 }
-
 /* ---- Round Scoring Panel ---- */
 body.theme-nertz .nz-scorer {
   position: relative;

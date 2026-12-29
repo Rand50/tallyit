@@ -1,0 +1,144 @@
+/* TallyIt v117 Edit teams sheet. Theme-neutral, matching shared app sheets.
+   Positioned from window.visualViewport; top offset uses --tt-sat-c. */
+.v117-team-sheet {
+  --v117-bg: var(--bg, #0b1220);
+  --v117-surface: var(--surface, #151c2c);
+  --v117-surface2: var(--surface2, #1e293b);
+  --v117-text: var(--text, #f1f5f9);
+  --v117-muted: var(--muted, #94a3b8);
+  --v117-border: var(--border, rgba(255, 255, 255, 0.08));
+  --v117-accent: var(--accent, #22d3ee);
+  --v117-font: var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--v117-vv-top, 0px);
+  height: var(--v117-vv-height, var(--tt-vv-height, 100vh));
+  z-index: 120;
+  background: rgba(8, 10, 14, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: var(--v117-font);
+}
+.v117-team-sheet[hidden] { display: none !important; }
+.v117-team-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--v117-surface);
+  color: var(--v117-text);
+  border: 1px solid var(--v117-border);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+.v117-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex: 0 0 auto;
+}
+.v117-team-head h3 {
+  margin: 0;
+  font: 700 1.06rem/1.25 var(--v117-font);
+}
+.v117-team-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.v117-team-done,
+.v117-team-acts button,
+.v117-setup-edit-teams {
+  font: 700 0.92rem/1 var(--v117-font);
+  border-radius: 12px;
+  border: 1px solid var(--v117-border);
+  background: var(--v117-surface2);
+  color: var(--v117-text);
+  padding: 0 12px;
+  min-height: 44px;
+}
+.v117-team-error {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  font-size: 0.88rem;
+}
+.v117-team-block {
+  padding: 10px 0;
+  border-top: 1px solid var(--v117-border);
+}
+.v117-team-block:first-of-type { border-top: 0; padding-top: 2px; }
+.v117-team-block h4 {
+  margin: 0 0 6px;
+  font: 700 0.95rem/1.2 var(--v117-font);
+}
+.v117-team-rename {
+  display: block;
+  font: 600 0.82rem/1.2 var(--v117-font);
+  color: var(--v117-muted);
+  margin-bottom: 6px;
+}
+.v117-team-name {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v117-border);
+  background: var(--v117-bg);
+  color: var(--v117-text);
+  font: 500 16px/1.2 var(--v117-font);
+  box-sizing: border-box;
+}
+.v117-team-players { list-style: none; margin: 0; padding: 0; }
+.v117-team-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 0;
+  border-top: 1px solid var(--v117-border);
+}
+.v117-team-player.is-picked { color: var(--v117-accent); }
+.v117-team-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.v117-team-done {
+  width: 100%;
+  margin-top: 10px;
+  flex: 0 0 auto;
+  background: var(--v117-accent);
+  border-color: transparent;
+  color: #04212a;
+}
+.v117-setup-edit-teams {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.14));
+  background: var(--surface2, #1e293b);
+  color: var(--text, #f1f5f9);
+  text-align: center;
+}
+#setup-screen.setup-theme-backgammon .v117-setup-edit-teams,
+#setup-screen.setup-theme-tickettoride .v117-setup-edit-teams,
+#setup-screen.setup-theme-euchre .v117-setup-edit-teams,
+#setup-screen.setup-theme-nertz .v117-setup-edit-teams {
+  background: var(--st-surface, #2f1c14);
+  border: 1.5px solid var(--st-surface-border, rgba(196, 161, 90, 0.4));
+  color: var(--st-text, #f6ead4);
+  font-weight: 700;
+}
+.v117-setup-edit-teams[hidden] { display: none !important; }

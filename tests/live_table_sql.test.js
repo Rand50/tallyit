@@ -121,9 +121,9 @@ t('v44 fix calls extensions.gen_random_bytes and renames colliding locals to v_c
   assert.doesNotMatch(sqlFix, /declare[\s\S]*\n\s+code text/);
 });
 
-t('BUILD and CACHE_NAME are v116-setup-nav-2026-12-26', () => {
-  assert.match(build, /^BUILD = 'v116-setup-nav-2026-12-26'/m);
-  assert.match(sw, /const CACHE_NAME = 'v116-setup-nav-2026-12-26'/);
+t('BUILD and CACHE_NAME are v117-nertz-counter-team-edit-2026-12-28', () => {
+  assert.match(build, /^BUILD = 'v117-nertz-counter-team-edit-2026-12-28'/m);
+  assert.match(sw, /const CACHE_NAME = 'v117-nertz-counter-team-edit-2026-12-28'/);
 });
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');

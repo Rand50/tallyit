@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v116-setup-nav-2026-12-26'
+BUILD = 'v117-nertz-counter-team-edit-2026-12-28'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1824,6 +1824,20 @@ assert html.count('id="v116-setup-nav-css"') == 1
 assert 'id="setup-dup-name-hint"' in html and 'id="btn-menu-install"' in html
 (D/'game_tracker.html').write_text(html)
 print('v116 setup nav ok', len(html))
+# ---- v117 Nertz-call counter + edit teams ----
+_v117_css = (V/'v117_team_edit.css').read_text()
+_v117_js = (V/'v117_team_edit.js').read_text()
+assert 'TallyItV117Teams' in _v117_js and 'Edit teams' in _v117_js
+assert not _emoji.search(_v117_css) and not _emoji.search(_v117_js), 'emoji in v117 team edit'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v117_css, flags=re.S)): raise SystemExit('v117_team_edit.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v117-team-edit-css"' not in html:
+    html = html.replace('</head>', '<style id="v117-team-edit-css">\n' + _v117_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v117-team-edit">\n' + _v117_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v117-team-edit"') == 1 and html.count('id="v117-team-edit-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v117 nertz counter team edit ok', len(html))
 
 
 

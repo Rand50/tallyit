@@ -139,6 +139,7 @@
       } else {
         seats.push({
           index: idx, memberIndex: -1, team: false,
+          teamNo: p.team === 0 || p.team === 1 ? p.team : (p.teamNo === 0 || p.teamNo === 1 ? p.teamNo : null),
           name: nameOf(p),
           userId: userIdOf(p),
           score: Number(p.score) || 0,
@@ -230,6 +231,7 @@
     if (a === b) return true;
     if (coop) return true;
     if (a.team && b.team && a.index === b.index) return true;
+    if (a.teamNo != null && b.teamNo != null && Number(a.teamNo) === Number(b.teamNo)) return true;
     return false;
   }
 

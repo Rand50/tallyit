@@ -996,6 +996,8 @@
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
+      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
     const placeMap = {};
@@ -1013,6 +1015,7 @@
         ? winnerText.split(',').map((s) => s.trim()).filter(Boolean)
         : outRows.filter((r) => r.isWinner).map((r) => r.name);
     }
+    const winnersTiedFinal = gk === 'euchre' ? winnerNames.length > 2 : winnerNames.length > 1;
 
     return {
       gameKey: gk,
@@ -1032,6 +1035,7 @@
       categories,
       totals: outRows.map((r) => r.score),
       winnerNames,
+      winnersTied: winnersTiedFinal,
       winner: winnerText || winnerNames.join(', '),
       edited: rec.meta && rec.meta.edited ? clone(rec.meta.edited) : null,
       extra,

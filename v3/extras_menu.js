@@ -421,7 +421,9 @@
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="timer-reset">Reset</button>' +
         '</div>' +
       '</div>';
-    if (tools.length) {
+    const teamApi = global.TallyItV117Teams;
+    const canEditTeams = !!(teamApi && typeof teamApi.supportsTeamEdit === 'function' && g && teamApi.supportsTeamEdit(g));
+    if (tools.length || canEditTeams) {
       html += '<div class="tt-ex-sec tt-ex-tools">' +
         '<div class="tt-ex-kicker">Game Tools · ' + gameDisplayName(type) + '</div>';
       tools.forEach((tool) => {
@@ -430,6 +432,12 @@
           (tool.hint ? '<span class="tt-ex-tool-hint">' + tool.hint + '</span>' : '') +
           '</button>';
       });
+      if (canEditTeams) {
+        html += '<button type="button" class="tt-ex-tool" data-ex="tool" data-tool="edit-teams">' +
+          '<span class="tt-ex-tool-lbl">Edit teams</span>' +
+          '<span class="tt-ex-tool-hint">Move, swap, or rename</span>' +
+          '</button>';
+      }
       html += '</div>';
     }
     menu.innerHTML = html;
@@ -495,6 +503,10 @@
       if (id === 'catan-board') {
         close();
         if (global.TallyItV27CatanBoard && typeof TallyItV27CatanBoard.open === 'function') TallyItV27CatanBoard.open('tracker');
+      }
+      if (id === 'edit-teams') {
+        close();
+        if (global.TallyItV117Teams && typeof TallyItV117Teams.open === 'function') TallyItV117Teams.open(current());
       }
     }
   }
