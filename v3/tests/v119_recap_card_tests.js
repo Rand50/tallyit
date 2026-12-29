@@ -99,8 +99,30 @@ t('Nertz Game logged sheet uses the parlor backdrop and gold/ivory controls', ()
 
 t('Nertz Teams column stack keeps at least 14px between the call badge and the score', () => {
   const js = read('v3/share_recap.js');
-  assert.doesNotMatch(js, /Math\.min\(bodyTop \+ bodyH - 8, afterName \+ 42\)/);
-  assert.match(js, /badgeScoreGap\s*=\s*14/);
+  const cols = js.slice(js.indexOf("if (layout.mode === 'columns')"), js.indexOf('const colW = innerW / 2;'));
+  const nertzAt = cols.indexOf("if (r.gameKey === 'nertz')");
+  assert.ok(nertzAt >= 0, 'column layout gates the new stack on nertz');
+  const elseAt = cols.indexOf('} else {', nertzAt);
+  const nertzBranch = cols.slice(nertzAt, elseAt);
+  assert.match(nertzBranch, /badgeScoreGap\s*=\s*14/);
+  assert.doesNotMatch(nertzBranch, /Math\.min\(bodyTop \+ bodyH - 8, afterName \+ 42\)/);
+});
+
+t('non-Nertz column recaps keep the 082098a mid layout and score clamp', () => {
+  const js = read('v3/share_recap.js');
+  const cols = js.slice(js.indexOf("if (layout.mode === 'columns')"), js.indexOf('const colW = innerW / 2;'));
+  assert.match(cols, /r\.gameKey === 'nertz'/);
+  assert.match(cols, /const mid = bodyTop \+ bodyH \/ 2/);
+  assert.match(cols, /mid - 42/);
+  assert.match(cols, /mid - 8 \+ li \* 28/);
+  assert.match(cols, /Math\.min\(bodyTop \+ bodyH - 8, afterName \+ 42\)/);
+  const nertzAt = cols.indexOf("if (r.gameKey === 'nertz')");
+  const elseAt = cols.indexOf('} else {', nertzAt);
+  assert.ok(nertzAt >= 0 && elseAt > nertzAt, 'nertz stack is branched');
+  const other = cols.slice(elseAt);
+  assert.match(other, /const mid = bodyTop \+ bodyH \/ 2/);
+  assert.doesNotMatch(other, /badgeScoreGap/);
+  assert.doesNotMatch(other, /stackH/);
 });
 
 t('Nertz recap keeps call counts on standings and hides a zero count', () => {
