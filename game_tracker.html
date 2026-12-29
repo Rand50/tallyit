@@ -13505,12 +13505,13 @@ body.theme-azul .az-brand {
 body.theme-azul .az-game-name {
   position: relative;
   z-index: 1;
-  margin: 8px 16px 4px;
+  margin: 4px 0 0;
   text-align: center;
   font-family: var(--az-serif);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 0.04em;
+  line-height: 1.1;
   color: #4a2312;
 }
 
@@ -20074,6 +20075,10 @@ html.v20-standalone .app-header .v20-fs-wrap, html.v20-standalone #btn-fullscree
   line-height: 1.4;
 }
 .v21-log-zero-warn[hidden] { display: none !important; }
+.setup-custom-name-wrap { margin: 12px 0 4px; }
+.setup-custom-name-wrap[hidden] { display: none !important; }
+.setup-custom-name-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.setup-custom-name { width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; font-size: 16px; }
 
 .ftu-paused-modal {
   position: fixed;
@@ -24056,7 +24061,6 @@ html.tt-sheet-open .bottom-nav *, html.tt-sheet-open #v262-ctl * { visibility: h
 #v262-ctl .v262-ctl-in { width: min(calc(100% - 24px), 400px) !important; gap: 2px !important; }
 #v262-ctl .v262-btn { flex: 1 1 0 !important; min-width: 44px !important; padding: 0 6px !important; gap: 5px !important; }
 #v262-ctl .v262-log { flex: 1.85 1 0 !important; padding: 0 4px !important; }
-#v262-ctl .v262-log .v262-ico { display: none; }
 #v262-ctl .v262-log .v262-lbl { white-space: nowrap; font-size: 15px; }
 #v262-ctl .v262-undo:disabled { opacity: .42; cursor: default; }
 #v262-ctl .v262-undo:disabled:active { opacity: .42; }
@@ -24627,6 +24631,7 @@ html.ad-lock, html.ad-lock body { overflow: hidden; }
 .v30-ls .v21-modal-head { margin-bottom: 14px; }
 .v30-ls .v21-modal-title { font: 700 18px/1.2 var(--ls-head-font); color: var(--ls-ink); }
 .v30-ls .v21-modal-sub { font: 400 12px/1.35 var(--ls-body-font); color: var(--ls-muted); }
+.v30-ls .v21-log-zero-warn { color: var(--ls-ink); background: color-mix(in srgb, var(--ls-ink) 10%, var(--ls-surf)); border-color: var(--ls-line); }
 .v30-ls .v21-modal-close { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--ls-line); background: transparent; color: var(--ls-ink); }
 .v30-ls .v21-modal-close svg { width: 18px; height: 18px; }
 
@@ -32048,6 +32053,10 @@ body.theme-hearts .ht-controls {
           <div id="v23-hero-sub" class="small"></div>
         </div>
       </div>
+      <div id="setup-custom-name-wrap" class="setup-custom-name-wrap" hidden>
+        <label class="setup-custom-name-label" for="setup-custom-name">Game name</label>
+        <input id="setup-custom-name" class="setup-custom-name" type="text" maxlength="80" placeholder="e.g. Splendor" autocomplete="off">
+      </div>
       <div id="setup-players-section">
         <h3 style="margin-top:1.1rem">Players</h3>
         <p id="setup-seating-hint" class="setup-seating-hint" hidden>Match this order to seats around the table.</p>
@@ -33868,9 +33877,9 @@ body.theme-hearts .ht-controls {
     <div class="az-safe" aria-hidden="true"></div>
     <div class="az-panorama" aria-hidden="true"></div>
     <h1 class="az-brand">TallyIt</h1>
+    <p class="az-game-name">Azul</p>
   </header>
   <div class="az-body">
-  <p class="az-game-name">Azul</p>
   <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
   <div class="az-ledger">
     <section class="az-section az-round" aria-labelledby="az-round-h">
@@ -34875,7 +34884,7 @@ body.theme-hearts .ht-controls {
     <div class="v21-modal-handle" aria-hidden="true"></div>
     <header class="v21-modal-head">
       <div>
-        <h3 id="v21-end-game-title" class="v21-modal-title">Log this game to History?</h3>
+        <h3 id="v21-end-game-title" class="v21-modal-title">Finish and save this game?</h3>
         <p id="v21-end-game-sub" class="v21-modal-sub"></p>
       </div>
       <button type="button" class="v21-modal-close" aria-label="Close" onclick="window.closeEndGameModal && closeEndGameModal()">
@@ -34884,7 +34893,7 @@ body.theme-hearts .ht-controls {
     </header>
 
     <div id="v21-log-scores" class="v21-log-scores" hidden></div>
-    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to log this game?</p>
+    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to save this game?</p>
 
     <div class="v21-sheet-actions">
       <button type="button" id="btn-v21-end-save" class="v21-sheet-btn is-primary" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.logGame() : (window.v21ConfirmSaveAndFinish && v21ConfirmSaveAndFinish())">
@@ -59001,7 +59010,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to log this game?';
+  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to save this game?';
   const SIGNIN_HELPER = "We'll email you a link — no password needed.";
   const EMPTY_NAME_HINT = 'Type a name first';
   const ADD_PLAYER_LABEL = 'Add a player';
@@ -60525,7 +60534,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   { const v25ShowViewCore = showView; showView = function showView(v) { return v25Fx(() => v25ShowViewCore(v)); }; }
 
   // ---------------- Home ----------------
-  function gameLabel(g) { return gameById(g.type).name; }
+  function gameLabel(g) { return (g && g.gameName) || gameById(g.type).name; }
   function resumeMeta(g) {
     if (!g) return 'Resume Active Game';
     const n = (g.players || []).length, teams = g.type === 'nertz' && g.nertzMode === 'teams';
@@ -60636,6 +60645,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setHidden(byId('v21-setup-step'), !setup);
     ['v21-setup-header', 'v21-setup-spacer', 'v21-sticky-cta'].forEach((id) => setHidden(byId(id), !setup));
     const nm = byId('v21-setup-game-name'); if (nm) nm.textContent = gameById(selectedGame).name;
+    const customWrap = byId('setup-custom-name-wrap');
+    if (customWrap) customWrap.hidden = selectedGame !== 'other';
     v23ApplySetupTheme(setup);
     v21UpdateSetupMeta();
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
@@ -61167,7 +61178,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
-    if (g.id === 'other') { currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = []; }
+    if (g.id === 'other') {
+      currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
+      const customName = ((byId('setup-custom-name') || {}).value || '').trim();
+      if (customName) currentGame.gameName = customName.slice(0, 80);
+    }
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -61699,7 +61714,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // ----- Generic (neutral) games -----
   function renderGeneric() {
     const g = gameById(currentGame.type);
-    byId('gen-title').textContent = g.name;
+    byId('gen-title').textContent = currentGame.gameName || g.name;
     const t = currentGame.target;
     const low = isLowGame(currentGame);
     byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${customRoundLabel()}`].filter(Boolean).join(' · ');
@@ -68092,7 +68107,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         tagline: 'Money session with no match target.',
         isDefault: false,
         aliases: ['Unlimited', 'Money'],
-        differences: ['No match target. Log the session when you stop.'],
+        differences: ['No match target. Save the session when you stop.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
       }
     ],
@@ -71230,8 +71245,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const n = $('req-game-name'); if (n) n.value = q;
   }
   function v22ScoreSearchedWithCustom() {
+    const q = gameQuery.trim();
     if (typeof global.selectGame === 'function') global.selectGame('other');
     else if (global.ScoreTracker && typeof ScoreTracker.selectGame === 'function') ScoreTracker.selectGame('other');
+    const fill = () => {
+      const wrap = $('setup-custom-name-wrap'), inp = $('setup-custom-name');
+      if (wrap) wrap.hidden = false;
+      if (inp) inp.value = q;
+    };
+    fill();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(fill);
+    else setTimeout(fill, 0);
   }
 
   // ================================================================ 2. Player Search (Friends + History)
@@ -74556,6 +74580,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const o = { index: i, name: playerName(rec, p), userId: playerUserId(p), isGuest: !playerUserId(p) && !(p.members && p.members.some((m) => m.userId)),
         score: gk === 'spoons' ? r.score : scores[i], place: r.place, isWinner: r.isWinner };
       if (Array.isArray(p.members) && p.members.length) o.members = p.members.map((m) => ({ name: m.name, userId: m.userId || m.user_id || null }));
+      const pMeta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+      const teamId = p.team_id || p.teamId || pMeta.team_id || null;
+      if (teamId) o.teamId = teamId;
+      if (pMeta.team_name || p.teamName) o.teamName = pMeta.team_name || p.teamName;
+      if (pMeta && Object.keys(pMeta).length) o.meta = pMeta;
       if (gk === 'spoons') o.eliminatedRound = r.eliminatedRound;
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
@@ -75986,7 +76015,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rec.endTime = payload.endTime || game.played_at || (base && base.endTime) || game.created_at || null;
     if (!Array.isArray(rec.rounds) || !rec.rounds.length) rec.rounds = Array.isArray(game.rounds) ? game.rounds : (rec.rounds || []);
     if (!Array.isArray(rec.players) || !rec.players.length) {
-      rec.players = (game.players || []).map((p) => ({ name: p.name || p.display_name, score: num(p.score), userId: p.user_id || null, isWinner: !!p.is_winner }));
+      rec.players = (game.players || []).map((p) => {
+        const row = { name: p.name || p.display_name, score: num(p.score), userId: p.user_id || null, isWinner: !!p.is_winner };
+        if (Array.isArray(p.members) && p.members.length) row.members = p.members;
+        if (p.team_id || p.teamId) row.team_id = p.team_id || p.teamId;
+        if (p.meta) row.meta = p.meta;
+        if (p.team === 0 || p.team === 1) row.team = p.team;
+        return row;
+      });
     }
     if (game.winner != null) rec.winner = game.winner;
     rec.created_by = game.created_by || rec.created_by || rec.createdBy || null;
@@ -76364,9 +76400,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function winnerBanner(model) {
     if (!model.winnerNames || !model.winnerNames.length) return `<div class="v26-hist-winner v26-hist-winner-none">No winner recorded</div>`;
-    const tied = model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1;
-    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (model.winnerNames.length > 1 ? 'Winners' : 'Winner');
-    return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
+    const grouped = teamStandingsRows(model);
+    const groupedWinners = grouped.filter((p) => p.isWinner).map((p) => p.name);
+    const winnerText = groupedWinners.length ? groupedWinners.join(', ') : model.winner;
+    const tied = groupedWinners.length > 1 || (model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1);
+    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (groupedWinners.length > 1 || model.winnerNames.length > 1 ? 'Winners' : 'Winner');
+    return `<div class="v26-hist-winner" data-winner="${esc(winnerText)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(winnerText)}</div></div></div>`;
   }
   // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
   function aeOutcome(rec) {
@@ -76396,20 +76435,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const linkBadge = (name, userId) => { const l = LINKS[String(name || '').trim().toLowerCase()] || (userId ? 'Linked' : ''); return l ? `<span class="v26-hist-link" title="Linked account">${IC.link}<span>${esc(l)}</span></span>` : ''; };
   function playerLabel(p) {
     const team = p.members && p.members.length;
-    return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${p.members.map((m) => `<span class="v26-hist-member">${esc(m.name)}${linkBadge(m.name, m.userId)}</span>`).join('')}</span>` : ''}`;
+    return `<span class="v26-hist-pname">${esc(p.name)}${team ? '' : linkBadge(p.name, p.userId)}</span>${team ? `<span class="v26-hist-members">${esc(p.members.map((m) => m.name).filter(Boolean).join(' · '))}</span>` : ''}`;
+  }
+  function teamKeyOf(p) {
+    if (!p) return null;
+    if (p.teamId || p.team_id) return 'id:' + String(p.teamId || p.team_id);
+    if (p.teamName) return 'name:' + String(p.teamName);
+    if (p.meta && p.meta.team_id) return 'id:' + String(p.meta.team_id);
+    if (p.meta && p.meta.team_name) return 'name:' + String(p.meta.team_name);
+    if (p.team === 0 || p.team === 1) return 'n:' + p.team;
+    return null;
   }
   function teamStandingsRows(model) {
     const players = (model && model.players) || [];
     if (players.some((p) => p.members && p.members.length)) return players;
-    if (model.gameKey !== 'euchre' && !players.some((p) => p.team === 0 || p.team === 1)) return players;
-    const groups = [[], []];
+    const keyed = players.some((p) => teamKeyOf(p));
+    if (!keyed && model.gameKey !== 'euchre') return players;
+    const groups = new Map();
     players.forEach((p, i) => {
-      const team = p.team === 0 || p.team === 1 ? p.team : (i < 2 ? 0 : 1);
-      groups[team].push(p);
+      const key = teamKeyOf(p) || (model.gameKey === 'euchre' ? 'n:' + (i < 2 ? 0 : 1) : 'solo:' + i);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(p);
     });
-    return groups.filter((g) => g.length).map((members, i) => ({
+    return [...groups.values()].map((members, i) => ({
       index: i,
-      name: 'Team ' + (i + 1),
+      name: members[0].teamName || (members[0].meta && members[0].meta.team_name) || ('Team ' + (i + 1)),
       members: members.map((m) => ({ name: m.name, userId: m.userId })),
       score: members[0].score,
       place: members[0].place,
@@ -79369,6 +79419,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function cur() { var s = st(); return s && s.currentGame ? s.currentGame : null; }
   function activeView() { var v = doc.querySelector('#app-shell .view.active'); return v ? v.id : ''; }
   function gameName(g) {
+    if (g && g.gameName) return g.gameName;
     var games = (global.ScoreTracker && global.ScoreTracker.GAMES) || [];
     for (var i = 0; i < games.length; i++) if (games[i].id === g.type) return games[i].name;
     return g && g.type === 'other' ? 'Custom game' : 'Game';
@@ -79425,7 +79476,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     root.classList.toggle('tt-custom-score', on);
     if (on) {
       var t = byId('gen-title'), sb = byId('gen-sub');
-      if (t && t.textContent === 'Custom') t.textContent = 'Custom game';
+      if (t && (t.textContent === 'Custom' || t.textContent === 'Custom game')) t.textContent = (g && g.gameName) || 'Custom game';
       if (sb && /^Custom rules \u00b7 /.test(sb.textContent)) sb.textContent = sb.textContent.replace(/^Custom rules \u00b7 /, '');
     }
     // UI-016: the Catan banner names the game, not the product
@@ -79461,7 +79512,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   // ---------------- Log sheet A title ----------------
   function wrapLogSheet() {
     var o = global.openEndGameModal; if (typeof o !== 'function' || o.__v28) return;
-    var w = function () { var r = o.apply(this, arguments); var g = cur(), t = byId('v21-end-game-title'); if (g && t) t.textContent = 'Log ' + gameName(g) + ' to History?'; return r; };
+    var w = function () { var r = o.apply(this, arguments); var g = cur(), t = byId('v21-end-game-title'); if (g && t) t.textContent = 'Finish and save ' + gameName(g) + '?'; return r; };
     w.__v28 = true; global.openEndGameModal = w;
   }
 
@@ -80308,9 +80359,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function statusText(j) {
     if (!j) return '';
     const what = j.noteHadPhoto ? 'the note and photo weren\u2019t saved' : 'the note wasn\u2019t saved';
-    if (j.noteFail && j.failed) return 'Logged, but not posted, and ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters.';
-    if (j.noteFail) return (j.posted ? 'Logged and posted' : 'Logged') + ', but ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters; edit it from History.';
-    return 'Logged, but not posted. Post it from History when you\u2019re back online.';
+    if (j.noteFail && j.failed) return 'Saved, but not posted, and ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters.';
+    if (j.noteFail) return (j.posted ? 'Saved and posted' : 'Saved') + ', but ' + what + '. Notes can be up to ' + NOTE_MAX + ' characters; edit it from History.';
+    return 'Saved, but not posted. Post it from History when you\u2019re back online.';
   }
   // ---- image encoding contract: ONE place (Backend v30 G1, backend/v30-game-notes eb77681) ----
   // iOS Safari's canvas.toBlob('image/webp') answers null or a PNG. encodeBlob tries WebP, then JPEG, and reports the blob's ACTUAL type;
@@ -80402,7 +80453,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const HINT = 'Friends see players, scores, note & photo. Otherwise saved to History only.';
   const POSTED_SUB = 'Friends of every player see the date, players, scores, note and photo.';
   const PRIVATE_SUB = 'Only the players can see this game.';
-  const POST_FAILED = 'Logged, but not posted. Post it from History when you\u2019re back online.';
+  const POST_FAILED = 'Saved, but not posted. Post it from History when you\u2019re back online.';
   const PH = {
     catan: 'Longest Road swings, the 7 that never came', qwirkle: 'Best line of the game, the Qwirkle nobody saw coming', hearts: 'Who shot the moon, who kept the queen',
     flip7: 'Who busted, who flipped seven', '7wonders': 'Which wonders, who went science', carcassonne: 'Biggest city, the farmer fight', ohhell: 'The bids nobody made',
@@ -85313,8 +85364,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function renderEmptyHtml() {
     return '<div class="ps-empty" role="status">'
-      + '<p class="ps-empty-t">No logged games yet</p>'
-      + '<p class="ps-empty-s">Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
+      + '<p class="ps-empty-t">No saved games yet</p>'
+      + '<p class="ps-empty-s">Save your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
       + '<button type="button" class="ps-empty-go" data-ps="play">Play</button>'
       + '</div>';
   }
@@ -88175,7 +88226,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
     root.setAttribute('data-game', recap.gameKey || 'other');
-    root.classList.toggle('is-logged', titleText === 'Game logged');
+    root.classList.toggle('is-logged', titleText === 'Game saved' || titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
   }
@@ -88189,7 +88240,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   async function openLoggedSheet(rec) {
     pendingRecord = clone(rec) || rec || null;
-    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game logged');
+    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game saved');
   }
 
   async function shareImage() {

@@ -3,7 +3,7 @@
 (function (global) {
   'use strict';
 
-  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to log this game?';
+  const ZERO_SCORE_WARN = 'No scores entered yet — are you sure you want to save this game?';
   const SIGNIN_HELPER = "We'll email you a link — no password needed.";
   const EMPTY_NAME_HINT = 'Type a name first';
   const ADD_PLAYER_LABEL = 'Add a player';

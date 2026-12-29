@@ -1528,7 +1528,7 @@
     const theme = themeOf(recap.gameKey);
     root.style.setProperty('--v58-scrim', theme.scrim || '#113b3c');
     root.setAttribute('data-game', recap.gameKey || 'other');
-    root.classList.toggle('is-logged', titleText === 'Game logged');
+    root.classList.toggle('is-logged', titleText === 'Game saved' || titleText === 'Game logged');
     root.hidden = false;
     if (title) { try { title.focus({ preventScroll: true }); } catch (_) { title.focus(); } }
   }
@@ -1542,7 +1542,7 @@
 
   async function openLoggedSheet(rec) {
     pendingRecord = clone(rec) || rec || null;
-    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game logged');
+    await presentSheet(normalizeRecap(pendingRecord || {}), 'Game saved');
   }
 
   async function shareImage() {

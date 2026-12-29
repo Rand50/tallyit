@@ -38,8 +38,17 @@
     const n = $('req-game-name'); if (n) n.value = q;
   }
   function v22ScoreSearchedWithCustom() {
+    const q = gameQuery.trim();
     if (typeof global.selectGame === 'function') global.selectGame('other');
     else if (global.ScoreTracker && typeof ScoreTracker.selectGame === 'function') ScoreTracker.selectGame('other');
+    const fill = () => {
+      const wrap = $('setup-custom-name-wrap'), inp = $('setup-custom-name');
+      if (wrap) wrap.hidden = false;
+      if (inp) inp.value = q;
+    };
+    fill();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(fill);
+    else setTimeout(fill, 0);
   }
 
   // ================================================================ 2. Player Search (Friends + History)

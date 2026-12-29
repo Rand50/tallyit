@@ -18,6 +18,7 @@
   function cur() { var s = st(); return s && s.currentGame ? s.currentGame : null; }
   function activeView() { var v = doc.querySelector('#app-shell .view.active'); return v ? v.id : ''; }
   function gameName(g) {
+    if (g && g.gameName) return g.gameName;
     var games = (global.ScoreTracker && global.ScoreTracker.GAMES) || [];
     for (var i = 0; i < games.length; i++) if (games[i].id === g.type) return games[i].name;
     return g && g.type === 'other' ? 'Custom game' : 'Game';
@@ -74,7 +75,7 @@
     root.classList.toggle('tt-custom-score', on);
     if (on) {
       var t = byId('gen-title'), sb = byId('gen-sub');
-      if (t && t.textContent === 'Custom') t.textContent = 'Custom game';
+      if (t && (t.textContent === 'Custom' || t.textContent === 'Custom game')) t.textContent = (g && g.gameName) || 'Custom game';
       if (sb && /^Custom rules \u00b7 /.test(sb.textContent)) sb.textContent = sb.textContent.replace(/^Custom rules \u00b7 /, '');
     }
     // UI-016: the Catan banner names the game, not the product
@@ -110,7 +111,7 @@
   // ---------------- Log sheet A title ----------------
   function wrapLogSheet() {
     var o = global.openEndGameModal; if (typeof o !== 'function' || o.__v28) return;
-    var w = function () { var r = o.apply(this, arguments); var g = cur(), t = byId('v21-end-game-title'); if (g && t) t.textContent = 'Log ' + gameName(g) + ' to History?'; return r; };
+    var w = function () { var r = o.apply(this, arguments); var g = cur(), t = byId('v21-end-game-title'); if (g && t) t.textContent = 'Finish and save ' + gameName(g) + '?'; return r; };
     w.__v28 = true; global.openEndGameModal = w;
   }
 

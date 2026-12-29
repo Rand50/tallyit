@@ -137,7 +137,7 @@ async function openSetup(P, game) {
       });
       check(vp.n + ' ' + game.id + ' fresh setup seats only the signed-in player', opened.youSeated && !opened.momSeated && opened.chips.length === 1, opened);
       check(vp.n + ' ' + game.id + ' + Name pill appears for Mom on open', opened.pills.some((t) => /\+\s*Mom/.test(t)), opened);
-      check(vp.n + ' ' + game.id + " Last night's crew card is visible on open", !opened.crewHidden && /LAST NIGHT'S CREW/.test(opened.crewText) && /Add all/.test(opened.crewText), opened);
+      check(vp.n + ' ' + game.id + ' Last crew card is visible on open', !opened.crewHidden && /LAST CREW/.test(opened.crewText) && /Add all/.test(opened.crewText), opened);
       check(vp.n + ' ' + game.id + ' setup has 0 horizontal overflow', opened.overflow <= 0, opened);
       check(vp.n + ' ' + game.id + ' sticky Ready bar does not cover helper or Game options', !opened.hintOverlap && !opened.optOverlap, opened);
 
@@ -272,7 +272,7 @@ async function openSetup(P, game) {
         sat: getComputedStyle(document.documentElement).getPropertyValue('--tt-sat').trim()
       };
     });
-    check(vp.n + ' Game logged sheet shows Play again with this crew', recap.open && recap.title === 'Game logged' && recap.again && recap.againH >= 44, recap);
+    check(vp.n + ' Game saved sheet shows Play again with this crew', recap.open && recap.title === 'Game saved' && recap.again && recap.againH >= 44, recap);
     check(vp.n + ' poster-to-button spacing stays about 22px', recap.gap >= 20 && recap.gap <= 24, recap);
     check(vp.n + ' recap has 0 horizontal overflow', recap.overflow <= 0, recap);
     if (vp.n === 'phone-pwa') check(vp.n + ' PWA --tt-sat is 62px', recap.sat === '62px', recap);

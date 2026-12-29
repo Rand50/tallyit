@@ -74,7 +74,7 @@
     <div class="v21-modal-handle" aria-hidden="true"></div>
     <header class="v21-modal-head">
       <div>
-        <h3 id="v21-end-game-title" class="v21-modal-title">Log this game to History?</h3>
+        <h3 id="v21-end-game-title" class="v21-modal-title">Finish and save this game?</h3>
         <p id="v21-end-game-sub" class="v21-modal-sub"></p>
       </div>
       <button type="button" class="v21-modal-close" aria-label="Close" onclick="window.closeEndGameModal && closeEndGameModal()">
@@ -83,7 +83,7 @@
     </header>
 
     <div id="v21-log-scores" class="v21-log-scores" hidden></div>
-    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to log this game?</p>
+    <p id="v21-log-zero-warn" class="v21-log-zero-warn" role="status" hidden>No scores entered yet — are you sure you want to save this game?</p>
 
     <div class="v21-sheet-actions">
       <button type="button" id="btn-v21-end-save" class="v21-sheet-btn is-primary" onclick="window.TallyItV28Hooks ? TallyItV28Hooks.logGame() : (window.v21ConfirmSaveAndFinish && v21ConfirmSaveAndFinish())">

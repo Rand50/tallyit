@@ -463,8 +463,8 @@
 
   function renderEmptyHtml() {
     return '<div class="ps-empty" role="status">'
-      + '<p class="ps-empty-t">No logged games yet</p>'
-      + '<p class="ps-empty-s">Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
+      + '<p class="ps-empty-t">No saved games yet</p>'
+      + '<p class="ps-empty-s">Save your first game to unlock win streaks, Personal Bests, and Head-to-Head records</p>'
       + '<button type="button" class="ps-empty-go" data-ps="play">Play</button>'
       + '</div>';
   }

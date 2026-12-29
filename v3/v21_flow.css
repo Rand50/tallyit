@@ -705,6 +705,10 @@
   line-height: 1.4;
 }
 .v21-log-zero-warn[hidden] { display: none !important; }
+.setup-custom-name-wrap { margin: 12px 0 4px; }
+.setup-custom-name-wrap[hidden] { display: none !important; }
+.setup-custom-name-label { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.setup-custom-name { width: 100%; min-height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 12px; font-size: 16px; }
 
 .ftu-paused-modal {
   position: fixed;

@@ -245,7 +245,7 @@ t('empty Stats and Rivals HTML invite the player to log a first game', () => {
   const s = S.computePlayerStats([], ME);
   const stats = S.renderStatsHtml(s);
   const rivals = S.renderRivalsHtml(s);
-  const copy = /Log your first game to unlock win streaks, Personal Bests, and Head-to-Head records/;
+  const copy = /Save your first game to unlock win streaks, Personal Bests, and Head-to-Head records/;
   assert.match(stats, copy);
   assert.match(rivals, copy);
   assert.match(stats, /data-ps="play"/);

@@ -636,7 +636,7 @@
   { const v25ShowViewCore = showView; showView = function showView(v) { return v25Fx(() => v25ShowViewCore(v)); }; }
 
   // ---------------- Home ----------------
-  function gameLabel(g) { return gameById(g.type).name; }
+  function gameLabel(g) { return (g && g.gameName) || gameById(g.type).name; }
   function resumeMeta(g) {
     if (!g) return 'Resume Active Game';
     const n = (g.players || []).length, teams = g.type === 'nertz' && g.nertzMode === 'teams';
@@ -747,6 +747,8 @@
     setHidden(byId('v21-setup-step'), !setup);
     ['v21-setup-header', 'v21-setup-spacer', 'v21-sticky-cta'].forEach((id) => setHidden(byId(id), !setup));
     const nm = byId('v21-setup-game-name'); if (nm) nm.textContent = gameById(selectedGame).name;
+    const customWrap = byId('setup-custom-name-wrap');
+    if (customWrap) customWrap.hidden = selectedGame !== 'other';
     v23ApplySetupTheme(setup);
     v21UpdateSetupMeta();
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
@@ -1278,7 +1280,11 @@
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
-    if (g.id === 'other') { currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = []; }
+    if (g.id === 'other') {
+      currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
+      const customName = ((byId('setup-custom-name') || {}).value || '').trim();
+      if (customName) currentGame.gameName = customName.slice(0, 80);
+    }
     if (g.id === 'aeonsend') {
       const picks = aeonsEndPicks(chosen, version);
       if (!AEL() || !picks) { alert('Pick a mage for each player and a nemesis before starting.'); currentGame = null; return null; }
@@ -1810,7 +1816,7 @@
   // ----- Generic (neutral) games -----
   function renderGeneric() {
     const g = gameById(currentGame.type);
-    byId('gen-title').textContent = g.name;
+    byId('gen-title').textContent = currentGame.gameName || g.name;
     const t = currentGame.target;
     const low = isLowGame(currentGame);
     byId('gen-sub').textContent = [currentGame.version, t ? (low ? `Ends at ${t} · lowest wins` : `First to ${t}`) : (typeof currentGame.lowWins === 'boolean' && low !== !!g.low ? (low ? 'Lowest wins' : 'Highest wins') : ''), `Round ${customRoundLabel()}`].filter(Boolean).join(' · ');

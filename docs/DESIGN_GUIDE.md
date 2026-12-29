@@ -67,7 +67,7 @@ Every game uses these components as they are. A theme may reskin them (section 4
 
 <img src="design-guide/iphone-402-log-sheet.svg" width="300" alt="Log sheet on iPhone 402: dock and nav hidden">
 
-- `#v21-end-game-modal`. Title: **"Log &lt;Game&gt; to History?"**. Subline: the player count.
+- `#v21-end-game-modal`. Title: **"Finish and save &lt;Game&gt;?"**. Subline: the player count.
 - Exactly three actions:
   - **Players only**, the primary button and the default. It logs the game privately (players only). It calls `window.TallyLogSheet.logGame()`. When v30 is not live the same button still reads **Log game**.
   - **Share with friends**, the secondary button, the same height, to the left of Players only in one row of two equal halves. It logs the game and posts it to friends: friends of every player in the game can see it, unless a player turns **Share with my friends** off. It calls `window.TallyLogSheet.logGame({ posted: true })`. Below the row, one hint line: "Share with friends: friends see date, players, scores, note and photo. Players only stays in History." It is hidden when the user is signed out (or v30 is not live), and Players only / Log game then fills the row.

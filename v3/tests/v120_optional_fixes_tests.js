@@ -43,6 +43,20 @@ t('S2 dock, Euchre win bar, and target-win banner say Finish and save', () => {
   assert.match(read('docs/DESIGN_GUIDE.md'), /Finish and save/);
 });
 
+t('S2 save sheet and save-game copy say Finish and save, not Log', () => {
+  assert.match(read('v3/v28_sweep.js'), /Finish and save ' \+ gameName\(g\) \+ '\?'/);
+  assert.doesNotMatch(read('v3/v28_sweep.js'), /Log ' \+ gameName\(g\) \+ ' to History\?'/);
+  assert.match(read('v3/v21_flow_markup.html'), /Finish and save this game\?/);
+  assert.match(read('v3/ftu_simplicity.js'), /save this game/);
+  assert.doesNotMatch(read('v3/ftu_simplicity.js'), /log this game/);
+  assert.doesNotMatch(read('v3/v21_flow_markup.html'), /log this game/);
+  assert.match(read('v3/v30_notes.js'), /Saved, but not posted/);
+  assert.doesNotMatch(read('v3/v30_notes.js'), /Logged, but not posted/);
+  assert.match(read('v3/share_recap.js'), /Game saved/);
+  assert.match(read('v3/player_stats.js'), /Save your first game/);
+  assert.match(read('v3/v30_notes.css'), /\.v30-ls \.v21-log-zero-warn[\s\S]*color:\s*var\(--ls-ink/);
+});
+
 t('S5 Rummikub Points Up is labeled Lowest wins', () => {
   const markup = read('v3/rummikub_markup.html');
   assert.match(markup, /Points Up/);
@@ -76,6 +90,9 @@ t('S7 empty Play search offers Score it with Custom beside Request this game', (
   assert.match(markup, /Request this game/);
   assert.match(read('v3/v22_glue.js'), /v22ScoreSearchedWithCustom|Score it with Custom/);
   assert.match(read('v3/v22_glue.js'), /selectGame\(['"]other['"]\)|selectGameNow\(['"]other['"]\)/);
+  assert.match(read('v3/shell.html'), /id="setup-custom-name"/);
+  assert.match(read('v3/v22_glue.js'), /setup-custom-name/);
+  assert.match(read('v3/engine.js'), /setup-custom-name|customGameName|gameName/);
 });
 
 t("S8 Last crew replaces Last night's crew", () => {
@@ -117,6 +134,28 @@ t('S11 History list markup can show team member names under the team label', () 
   assert.match(css, /overflow-wrap:\s*anywhere|text-overflow:\s*ellipsis/);
   const detail = read('v3/v26_history_detail.js');
   assert.match(detail, /v26-hist-members/);
+  assert.match(detail, /join\(' \\u00b7 '\)|join\(' · '\)/);
+  assert.match(detail, /team_id|teamKey|meta\.team/);
+  const ttr = RT.describeRecord({
+    type: 'tickettoride',
+    meta: { mode: 'teams' },
+    players: [
+      { name: 'Red Line', score: 40, members: [{ name: 'Rand' }, { name: 'Kim' }] },
+      { name: 'Blue Line', score: 22, members: [{ name: 'Alex' }, { name: 'Sam' }] }
+    ]
+  });
+  assert.strictEqual(ttr.players[0].members.length, 2);
+  const expanded = RT.describeRecord({
+    type: 'nertz',
+    meta: { mode: 'teams' },
+    players: [
+      { name: 'Rand', score: 40, meta: { team_id: 't1', team_name: 'Team 1', nertz_mode: 'teams' } },
+      { name: 'Ned', score: 40, meta: { team_id: 't1', team_name: 'Team 1', nertz_mode: 'teams' } },
+      { name: 'Fay', score: 25, meta: { team_id: 't2', team_name: 'Team 2', nertz_mode: 'teams' } },
+      { name: 'Sam', score: 25, meta: { team_id: 't2', team_name: 'Team 2', nertz_mode: 'teams' } }
+    ]
+  });
+  assert.ok(expanded.players[0].teamId || expanded.players[0].team_id || (expanded.players[0].meta && expanded.players[0].meta.team_id));
 });
 
 t('S12 Euchre New Game keeps the same players and teams', () => {
@@ -155,6 +194,11 @@ t('S13 Yahtzee, Azul, Cascadia, Liar\'s Dice, and Between Two Cities show the ga
   assert.match(read('v3/cascadia_markup.html'), /ca-game-name[^>]*>Cascadia</);
   assert.match(read('v3/liars_dice_markup.html'), /liars-dice-game-name[^>]*>Liar(?:'|&#39;)s Dice</);
   assert.match(read('v3/betweentwocities_markup.html'), /b2c-game-name[^>]*>Between Two Cities</);
+  const azul = read('v3/azul_markup.html');
+  const heroAt = azul.indexOf('az-hero');
+  const nameAt = azul.indexOf('az-game-name');
+  const bodyAt = azul.indexOf('az-body');
+  assert.ok(heroAt >= 0 && nameAt > heroAt && nameAt < bodyAt, 'Azul name sits in the header under the wordmark');
 });
 
 t('S14 Request-a-game placeholders are catalog-absent popular games', () => {

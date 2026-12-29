@@ -992,6 +992,11 @@
       const o = { index: i, name: playerName(rec, p), userId: playerUserId(p), isGuest: !playerUserId(p) && !(p.members && p.members.some((m) => m.userId)),
         score: gk === 'spoons' ? r.score : scores[i], place: r.place, isWinner: r.isWinner };
       if (Array.isArray(p.members) && p.members.length) o.members = p.members.map((m) => ({ name: m.name, userId: m.userId || m.user_id || null }));
+      const pMeta = (p.meta && typeof p.meta === 'object') ? p.meta : {};
+      const teamId = p.team_id || p.teamId || pMeta.team_id || null;
+      if (teamId) o.teamId = teamId;
+      if (pMeta.team_name || p.teamName) o.teamName = pMeta.team_name || p.teamName;
+      if (pMeta && Object.keys(pMeta).length) o.meta = pMeta;
       if (gk === 'spoons') o.eliminatedRound = r.eliminatedRound;
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }

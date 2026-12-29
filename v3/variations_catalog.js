@@ -686,7 +686,7 @@
         tagline: 'Money session with no match target.',
         isDefault: false,
         aliases: ['Unlimited', 'Money'],
-        differences: ['No match target. Log the session when you stop.'],
+        differences: ['No match target. Save the session when you stop.'],
         scoringOverrides: { targetScore: null, playersMin: 2, playersMax: 2, lowWins: false, notes: 'Unlimited / money play.' }
       }
     ],
