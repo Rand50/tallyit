@@ -386,6 +386,14 @@
     sheet.style.top = vp.offsetTop + 'px';
     sheet.style.height = Math.max(240, vp.height) + 'px';
     sheet.style.bottom = 'auto';
+    const active = doc.activeElement;
+    if (active && sheet.contains(active) && typeof active.scrollIntoView === 'function') {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
+    const done = sheet.querySelector('.v117-team-done');
+    if (done && typeof done.scrollIntoView === 'function' && active && sheet.contains(active)) {
+      try { done.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
   }
 
   function ensureSheet() {
@@ -400,6 +408,7 @@
     sheet.setAttribute('aria-label', 'Edit teams');
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    sheet.addEventListener('focusin', () => { placeSheet(); });
     return sheet;
   }
 
@@ -439,10 +448,9 @@
     const teams = getTeams(game);
     const errId = 'v117-team-error';
     let html = '<div class="v117-team-card">' +
-      '<div class="v117-team-head"><h3>Edit teams</h3>' +
-      '<button type="button" class="v117-team-close" data-act="close" aria-label="Close">Close</button></div>' +
-      '<p class="v117-team-note">Move a player, swap two players, or rename a team. Scores stay with the team.</p>' +
-      '<p class="v117-team-error" id="' + errId + '" hidden></p>';
+      '<div class="v117-team-head"><h3>Edit teams</h3></div>' +
+      '<p class="v117-team-error" id="' + errId + '" hidden></p>' +
+      '<div class="v117-team-scroll">';
     teams.forEach((tm) => {
       html += '<section class="v117-team-block" data-team="' + tm.index + '">';
       if (tm.rename) {
@@ -468,7 +476,7 @@
       });
       html += '</ul></section>';
     });
-    html += '<button type="button" class="v117-team-done" data-act="close">Done</button></div>';
+    html += '</div><button type="button" class="v117-team-done" data-act="close">Done</button></div>';
     sheet.innerHTML = html;
     sheet.hidden = false;
     placeSheet();

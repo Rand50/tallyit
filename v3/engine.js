@@ -2669,6 +2669,7 @@
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
       const calls = Math.max(0, Number(p.nertzCalls) || 0);
       const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
+          <span class="nz-nertz-count-lbl">Nertz</span>
           <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
           <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
           <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
@@ -2680,8 +2681,8 @@
         <div class="nz-info">
           <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
+          ${counter}
         </div>
-        ${counter}
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
     }).join('');

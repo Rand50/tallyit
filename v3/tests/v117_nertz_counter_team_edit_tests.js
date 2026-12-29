@@ -151,8 +151,10 @@ t('Nertz scoring UI source shows a compact counter with +1 next to each row', ()
   const eng = read('v3/engine.js');
   const css = read('v3/nertz.css');
   assert.match(eng, /nz-nertz-count/);
+  assert.match(eng, /nz-nertz-count-lbl/);
   assert.match(eng, /nzBumpNertzCall|nzUiBumpNertzCall/);
   assert.match(css, /body\.theme-nertz \.nz-nertz-count/);
+  assert.match(css, /body\.theme-nertz\.tt-extras-header-overlay \.app-header/);
   assert.match(read('v3/engine.js'), /nzHasSideUndo|nertzSideUndo/);
 });
 
@@ -383,6 +385,67 @@ t('Nertz Manage Teams remains available and team sheet is not pinned only to the
   assert.match(read('v3/nertz_markup.html'), /nz-manage-teams/);
   const css = read('v3/v117_team_edit.css');
   assert.match(css, /visualViewport|--tt-vv-height|--v117-vv/);
+  assert.match(css, /--tt-sat-c/);
+  assert.match(css, /var\(--font/);
+  assert.doesNotMatch(read('v3/v117_team_edit.js'), /v117-team-close/);
+  assert.doesNotMatch(read('v3/v117_team_edit.js'), /Move a player, swap two players/);
+});
+
+t('Euchre History 7-1 is a partnership win, not a tie; 5-5 is a tie', () => {
+  let s = EU.createGame(['Rand', 'Audrey', 'Alex', 'Sam']).state;
+  s = EU.scoreHand(s, 0, 4).state;
+  s = EU.scoreHand(s, 0, 2).state;
+  s = EU.scoreHand(s, 0, 1).state;
+  s = EU.scoreHand(s, 1, 1).state;
+  const fin = EU.finish(s).record;
+  const model = RT.describeRecord(fin);
+  assert.deepStrictEqual(model.winnerNames.slice().sort(), ['Audrey', 'Rand']);
+  assert.strictEqual(model.winnersTied, false);
+  assert.strictEqual(model.players.find((p) => p.name === 'Alex').isWinner, false);
+  let tied = EU.createGame(['Rand', 'Audrey', 'Alex', 'Sam']).state;
+  tied = EU.scoreHand(tied, 0, 4).state;
+  tied = EU.scoreHand(tied, 1, 4).state;
+  tied = EU.scoreHand(tied, 0, 1).state;
+  tied = EU.scoreHand(tied, 1, 1).state;
+  const tiedModel = RT.describeRecord(EU.finish(tied).record);
+  assert.strictEqual(tiedModel.winnersTied, true);
+});
+
+t('Nertz, Ticket to Ride, and Backgammon team History ties only when scores are equal', () => {
+  const NZ = require('../nertz_logic.js');
+  const g = { type: 'nertz', nertzMode: 'teams', players: [] };
+  NZ.nzNormalize(g);
+  NZ.nzSetMode(g, 'teams', { force: true });
+  g.players = [];
+  NZ.nzAddTeam(g, 'Team 1', [{ name: 'Ann' }, { name: 'Bo' }]);
+  NZ.nzAddTeam(g, 'Team 2', [{ name: 'Cy' }, { name: 'Di' }]);
+  NZ.nzNormalize(g);
+  g.players[0].score = 40;
+  g.players[1].score = 12;
+  const nertzFin = NZ.nzPrepareFinish(g);
+  nertzFin.type = 'nertz';
+  const nertzModel = RT.describeRecord(nertzFin);
+  assert.strictEqual(nertzModel.winnersTied, false);
+
+  const ttr = TTR.createGame([
+    { name: 'Red Line', members: [{ name: 'Ann' }, { name: 'Bo' }] },
+    { name: 'Blue Line', members: [{ name: 'Cy' }, { name: 'Di' }] }
+  ], { mode: 'teams' }).state;
+  ttr.players[0].score = 55;
+  ttr.players[1].score = 41;
+  const ttrFin = TTR.finish(ttr, { force: true }).record;
+  ttrFin.type = 'tickettoride';
+  assert.strictEqual(RT.describeRecord(ttrFin).winnersTied, false);
+
+  const bg = BG.createGame([
+    { name: 'Ivory', members: [{ name: 'Ann' }, { name: 'Bo' }] },
+    { name: 'Obsidian', members: [{ name: 'Cy' }] }
+  ], { mode: 'teams' }).state;
+  bg.players[0].score = 3;
+  bg.players[1].score = 1;
+  const bgFin = BG.finish(bg, { force: true }).record;
+  bgFin.type = 'backgammon';
+  assert.strictEqual(RT.describeRecord(bgFin).winnersTied, false);
 });
 
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');

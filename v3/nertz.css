@@ -229,7 +229,7 @@ body.theme-nertz .nz-row {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 7px 14px 7px 7px;
+  padding: 6px 14px 6px 7px;
   border-radius: 11px;
   background: linear-gradient(180deg, var(--nz-ivory) 0%, var(--nz-ivory2) 100%);
   border: 1.5px solid #c9a14a;
@@ -436,36 +436,51 @@ body.theme-nertz .nz-score {
   text-align: right;
 }
 body.theme-nertz .nz-nertz-count {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  flex-shrink: 0;
-  padding: 2px 3px;
-  border-radius: 999px;
-  background: rgba(15, 27, 45, 0.08);
-  border: 1px solid rgba(176, 136, 55, 0.45);
+  justify-content: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  width: max-content;
+  max-width: 100%;
+}
+body.theme-nertz .nz-nertz-count-lbl {
+  font: 700 0.68rem/1 var(--nz-serif);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6b4e16;
 }
 body.theme-nertz .nz-nertz-count-val {
-  min-width: 1.1em;
+  min-width: 1.2em;
   text-align: center;
-  font: 700 0.78rem/1 var(--nz-serif);
+  font: 700 0.92rem/1 var(--nz-serif);
   color: #5a3d0c;
   font-variant-numeric: tabular-nums;
 }
 body.theme-nertz .nz-nertz-plus,
 body.theme-nertz .nz-nertz-minus {
-  width: 22px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid #9c7224;
   background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
   color: #091426;
-  font: 700 0.68rem/1 var(--nz-serif);
+  font: 700 0.82rem/1 var(--nz-serif);
 }
 body.theme-nertz .nz-nertz-minus {
   background: #f4ead0;
   color: #5a3d0c;
+}
+/* Opaque Nertz band so roster cards scroll under Extras / Bell / menu, not through them. */
+body.theme-nertz.tt-extras-header-overlay .app-header {
+  background: #071222;
+  padding-bottom: 8px;
+}
+body.theme-nertz.tt-extras-header-overlay #view-active.view.active {
+  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
 }
 
 /* ---- Round Scoring Panel ---- */

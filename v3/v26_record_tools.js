@@ -1014,6 +1014,7 @@
         ? winnerText.split(',').map((s) => s.trim()).filter(Boolean)
         : outRows.filter((r) => r.isWinner).map((r) => r.name);
     }
+    const winnersTiedFinal = gk === 'euchre' ? winnerNames.length > 2 : winnerNames.length > 1;
 
     return {
       gameKey: gk,
@@ -1033,6 +1034,7 @@
       categories,
       totals: outRows.map((r) => r.score),
       winnerNames,
+      winnersTied: winnersTiedFinal,
       winner: winnerText || winnerNames.join(', '),
       edited: rec.meta && rec.meta.edited ? clone(rec.meta.edited) : null,
       extra,

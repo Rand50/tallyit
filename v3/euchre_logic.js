@@ -119,9 +119,13 @@
 
   function finish(state) {
     if (!state || state.type !== GAME_KEY) return { ok: false, record: null, error: 'No Euchre game is open.' };
-    const winnerTeam = state.winnerTeam;
+    const s0 = Number(state.scores[0]) || 0;
+    const s1 = Number(state.scores[1]) || 0;
+    const winnerTeam = state.winnerTeam != null
+      ? state.winnerTeam
+      : (s0 === s1 ? null : (s0 > s1 ? 0 : 1));
     const winners = winnerTeam == null
-      ? []
+      ? (s0 === s1 && s0 > 0 ? state.players.map((p) => p.name) : [])
       : state.players.filter((p) => p.team === winnerTeam).map((p) => p.name);
     const record = {
       id: state.id,
@@ -141,7 +145,7 @@
           score: state.scores[team],
           team: team,
           place: winnerTeam == null ? 1 : (team === winnerTeam ? 1 : 2),
-          isWinner: winnerTeam != null && team === winnerTeam
+          isWinner: winnerTeam == null ? (s0 === s1 && s0 > 0) : team === winnerTeam
         };
         if (p.userId) row.userId = p.userId;
         if (p.isSelf) row.isSelf = true;

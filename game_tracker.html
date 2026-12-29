@@ -4483,7 +4483,7 @@ body.theme-nertz .nz-row {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 7px 14px 7px 7px;
+  padding: 6px 14px 6px 7px;
   border-radius: 11px;
   background: linear-gradient(180deg, var(--nz-ivory) 0%, var(--nz-ivory2) 100%);
   border: 1.5px solid #c9a14a;
@@ -4690,36 +4690,51 @@ body.theme-nertz .nz-score {
   text-align: right;
 }
 body.theme-nertz .nz-nertz-count {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 3px;
-  flex-shrink: 0;
-  padding: 2px 3px;
-  border-radius: 999px;
-  background: rgba(15, 27, 45, 0.08);
-  border: 1px solid rgba(176, 136, 55, 0.45);
+  justify-content: flex-start;
+  gap: 6px;
+  margin-top: 4px;
+  width: max-content;
+  max-width: 100%;
+}
+body.theme-nertz .nz-nertz-count-lbl {
+  font: 700 0.68rem/1 var(--nz-serif);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: #6b4e16;
 }
 body.theme-nertz .nz-nertz-count-val {
-  min-width: 1.1em;
+  min-width: 1.2em;
   text-align: center;
-  font: 700 0.78rem/1 var(--nz-serif);
+  font: 700 0.92rem/1 var(--nz-serif);
   color: #5a3d0c;
   font-variant-numeric: tabular-nums;
 }
 body.theme-nertz .nz-nertz-plus,
 body.theme-nertz .nz-nertz-minus {
-  width: 22px;
-  height: 22px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0;
   border-radius: 50%;
   border: 1px solid #9c7224;
   background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
   color: #091426;
-  font: 700 0.68rem/1 var(--nz-serif);
+  font: 700 0.82rem/1 var(--nz-serif);
 }
 body.theme-nertz .nz-nertz-minus {
   background: #f4ead0;
   color: #5a3d0c;
+}
+
+body.theme-nertz.tt-extras-header-overlay .app-header {
+  background: #071222;
+  padding-bottom: 8px;
+}
+body.theme-nertz.tt-extras-header-overlay #view-active.view.active {
+  padding-top: calc(56px + var(--tt-sat-c, var(--tt-sat, 0px))) !important;
 }
 
 
@@ -31058,9 +31073,17 @@ body.v20-tab-play .home-resume-cta {
 
 </style>
 <style id="v117-team-edit-css">
-/* TallyIt v117 Edit teams sheet. Shared overlay; does not restyle game boards.
-   Positioned from window.visualViewport so the iOS keyboard cannot cover inputs. */
+/* TallyIt v117 Edit teams sheet. Theme-neutral, matching shared app sheets.
+   Positioned from window.visualViewport; top offset uses --tt-sat-c. */
 .v117-team-sheet {
+  --v117-bg: var(--bg, #0b1220);
+  --v117-surface: var(--surface, #151c2c);
+  --v117-surface2: var(--surface2, #1e293b);
+  --v117-text: var(--text, #f1f5f9);
+  --v117-muted: var(--muted, #94a3b8);
+  --v117-border: var(--border, rgba(255, 255, 255, 0.08));
+  --v117-accent: var(--accent, #22d3ee);
+  --v117-font: var(--font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
   position: fixed;
   left: 0;
   right: 0;
@@ -31071,21 +31094,25 @@ body.v20-tab-play .home-resume-cta {
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: 12px;
-  overflow: auto;
+  padding: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 12px;
+  overflow: hidden;
   box-sizing: border-box;
+  font-family: var(--v117-font);
 }
 .v117-team-sheet[hidden] { display: none !important; }
 .v117-team-card {
   width: 100%;
   max-width: 440px;
-  margin-top: 8px;
-  background: #f7f1e6;
-  color: #1c1915;
-  border: 1px solid #c4b49a;
-  border-radius: 14px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--v117-surface);
+  color: var(--v117-text);
+  border: 1px solid var(--v117-border);
+  border-radius: 16px;
   padding: 14px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
 }
 .v117-team-head {
   display: flex;
@@ -31093,48 +31120,62 @@ body.v20-tab-play .home-resume-cta {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 8px;
+  flex: 0 0 auto;
 }
 .v117-team-head h3 {
   margin: 0;
-  font: 700 1.05rem/1.2 Georgia, serif;
+  font: 700 1.06rem/1.25 var(--v117-font);
 }
-.v117-team-close,
+.v117-team-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
 .v117-team-done,
 .v117-team-acts button,
 .v117-setup-edit-teams {
-  font: 600 0.82rem/1.2 system-ui, sans-serif;
-  border-radius: 8px;
-  border: 1px solid #b9a88a;
-  background: #fffaf1;
-  color: #1c1915;
-  padding: 6px 10px;
+  font: 700 0.92rem/1 var(--v117-font);
+  border-radius: 12px;
+  border: 1px solid var(--v117-border);
+  background: var(--v117-surface2);
+  color: var(--v117-text);
+  padding: 0 12px;
+  min-height: 44px;
 }
-.v117-team-note { margin: 0 0 8px; font-size: 0.88rem; color: #5c5348; }
 .v117-team-error {
   margin: 0 0 8px;
   padding: 8px 10px;
-  border-radius: 8px;
-  background: #f8e4e0;
-  color: #8a1f1f;
+  border-radius: 10px;
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
   font-size: 0.88rem;
 }
 .v117-team-block {
-  border: 1px solid #ddd0ba;
-  border-radius: 10px;
-  padding: 8px;
-  margin: 0 0 8px;
-  background: #fffdf8;
+  padding: 10px 0;
+  border-top: 1px solid var(--v117-border);
 }
-.v117-team-block h4 { margin: 0 0 6px; font-size: 0.95rem; }
-.v117-team-rename { display: block; font-size: 0.82rem; margin-bottom: 6px; }
+.v117-team-block:first-of-type { border-top: 0; padding-top: 2px; }
+.v117-team-block h4 {
+  margin: 0 0 6px;
+  font: 700 0.95rem/1.2 var(--v117-font);
+}
+.v117-team-rename {
+  display: block;
+  font: 600 0.82rem/1.2 var(--v117-font);
+  color: var(--v117-muted);
+  margin-bottom: 6px;
+}
 .v117-team-name {
   display: block;
   width: 100%;
   margin-top: 4px;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid #c4b49a;
-  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--v117-border);
+  background: var(--v117-bg);
+  color: var(--v117-text);
+  font: 500 16px/1.2 var(--v117-font);
   box-sizing: border-box;
 }
 .v117-team-players { list-style: none; margin: 0; padding: 0; }
@@ -31144,12 +31185,19 @@ body.v20-tab-play .home-resume-cta {
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  padding: 6px 0;
-  border-top: 1px solid #eee4d4;
+  padding: 8px 0;
+  border-top: 1px solid var(--v117-border);
 }
-.v117-team-player.is-picked { background: #f3ead7; }
-.v117-team-acts { display: flex; flex-wrap: wrap; gap: 4px; }
-.v117-team-done { width: 100%; margin-top: 6px; }
+.v117-team-player.is-picked { color: var(--v117-accent); }
+.v117-team-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.v117-team-done {
+  width: 100%;
+  margin-top: 10px;
+  flex: 0 0 auto;
+  background: var(--v117-accent);
+  border-color: transparent;
+  color: #04212a;
+}
 .v117-setup-edit-teams {
   display: block;
   width: calc(100% - 24px);
@@ -47003,9 +47051,13 @@ window.SocialUI = (function () {
 
   function finish(state) {
     if (!state || state.type !== GAME_KEY) return { ok: false, record: null, error: 'No Euchre game is open.' };
-    const winnerTeam = state.winnerTeam;
+    const s0 = Number(state.scores[0]) || 0;
+    const s1 = Number(state.scores[1]) || 0;
+    const winnerTeam = state.winnerTeam != null
+      ? state.winnerTeam
+      : (s0 === s1 ? null : (s0 > s1 ? 0 : 1));
     const winners = winnerTeam == null
-      ? []
+      ? (s0 === s1 && s0 > 0 ? state.players.map((p) => p.name) : [])
       : state.players.filter((p) => p.team === winnerTeam).map((p) => p.name);
     const record = {
       id: state.id,
@@ -47025,7 +47077,7 @@ window.SocialUI = (function () {
           score: state.scores[team],
           team: team,
           place: winnerTeam == null ? 1 : (team === winnerTeam ? 1 : 2),
-          isWinner: winnerTeam != null && team === winnerTeam
+          isWinner: winnerTeam == null ? (s0 === s1 && s0 > 0) : team === winnerTeam
         };
         if (p.userId) row.userId = p.userId;
         if (p.isSelf) row.isSelf = true;
@@ -61933,6 +61985,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
       const calls = Math.max(0, Number(p.nertzCalls) || 0);
       const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
+          <span class="nz-nertz-count-lbl">Nertz</span>
           <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
           <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
           <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
@@ -61944,8 +61997,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         <div class="nz-info">
           <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
+          ${counter}
         </div>
-        ${counter}
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
     }).join('');
@@ -74029,6 +74082,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         ? winnerText.split(',').map((s) => s.trim()).filter(Boolean)
         : outRows.filter((r) => r.isWinner).map((r) => r.name);
     }
+    const winnersTiedFinal = gk === 'euchre' ? winnerNames.length > 2 : winnerNames.length > 1;
 
     return {
       gameKey: gk,
@@ -74048,6 +74102,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       categories,
       totals: outRows.map((r) => r.score),
       winnerNames,
+      winnersTied: winnersTiedFinal,
       winner: winnerText || winnerNames.join(', '),
       edited: rec.meta && rec.meta.edited ? clone(rec.meta.edited) : null,
       extra,
@@ -75812,7 +75867,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function winnerBanner(model) {
     if (!model.winnerNames || !model.winnerNames.length) return `<div class="v26-hist-winner v26-hist-winner-none">No winner recorded</div>`;
-    const label = model.gameKey === 'spoons' ? 'Last one standing' : model.winnerNames.length > 1 ? 'Winners (tied)' : 'Winner';
+    const tied = model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1;
+    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (model.winnerNames.length > 1 ? 'Winners' : 'Winner');
     return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
   }
   // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
@@ -90940,6 +90996,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.style.top = vp.offsetTop + 'px';
     sheet.style.height = Math.max(240, vp.height) + 'px';
     sheet.style.bottom = 'auto';
+    const active = doc.activeElement;
+    if (active && sheet.contains(active) && typeof active.scrollIntoView === 'function') {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
+    const done = sheet.querySelector('.v117-team-done');
+    if (done && typeof done.scrollIntoView === 'function' && active && sheet.contains(active)) {
+      try { done.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
   }
 
   function ensureSheet() {
@@ -90954,6 +91018,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.setAttribute('aria-label', 'Edit teams');
     doc.body.appendChild(sheet);
     sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    sheet.addEventListener('focusin', () => { placeSheet(); });
     return sheet;
   }
 
@@ -90993,10 +91058,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const teams = getTeams(game);
     const errId = 'v117-team-error';
     let html = '<div class="v117-team-card">' +
-      '<div class="v117-team-head"><h3>Edit teams</h3>' +
-      '<button type="button" class="v117-team-close" data-act="close" aria-label="Close">Close</button></div>' +
-      '<p class="v117-team-note">Move a player, swap two players, or rename a team. Scores stay with the team.</p>' +
-      '<p class="v117-team-error" id="' + errId + '" hidden></p>';
+      '<div class="v117-team-head"><h3>Edit teams</h3></div>' +
+      '<p class="v117-team-error" id="' + errId + '" hidden></p>' +
+      '<div class="v117-team-scroll">';
     teams.forEach((tm) => {
       html += '<section class="v117-team-block" data-team="' + tm.index + '">';
       if (tm.rename) {
@@ -91022,7 +91086,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       });
       html += '</ul></section>';
     });
-    html += '<button type="button" class="v117-team-done" data-act="close">Done</button></div>';
+    html += '</div><button type="button" class="v117-team-done" data-act="close">Done</button></div>';
     sheet.innerHTML = html;
     sheet.hidden = false;
     placeSheet();

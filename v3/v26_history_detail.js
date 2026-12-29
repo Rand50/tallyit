@@ -491,7 +491,8 @@
   }
   function winnerBanner(model) {
     if (!model.winnerNames || !model.winnerNames.length) return `<div class="v26-hist-winner v26-hist-winner-none">No winner recorded</div>`;
-    const label = model.gameKey === 'spoons' ? 'Last one standing' : model.winnerNames.length > 1 ? 'Winners (tied)' : 'Winner';
+    const tied = model.winnersTied != null ? !!model.winnersTied : model.winnerNames.length > 1;
+    const label = model.gameKey === 'spoons' ? 'Last one standing' : tied ? 'Winners (tied)' : (model.winnerNames.length > 1 ? 'Winners' : 'Winner');
     return `<div class="v26-hist-winner" data-winner="${esc(model.winner)}">${IC.crown}<div><div class="v26-hist-winner-k">${label}</div><div class="v26-hist-winner-v">${esc(model.winner)}</div></div></div>`;
   }
   // v38 (Aeon's End only): the mages win or lose together against the nemesis. Reads meta.result + meta.aeonsend; the record shape is unchanged.
