@@ -435,6 +435,38 @@ body.theme-nertz .nz-score {
   min-width: 44px;
   text-align: right;
 }
+body.theme-nertz .nz-nertz-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 3px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.08);
+  border: 1px solid rgba(176, 136, 55, 0.45);
+}
+body.theme-nertz .nz-nertz-count-val {
+  min-width: 1.1em;
+  text-align: center;
+  font: 700 0.78rem/1 var(--nz-serif);
+  color: #5a3d0c;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-nertz .nz-nertz-plus,
+body.theme-nertz .nz-nertz-minus {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #9c7224;
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  color: #091426;
+  font: 700 0.68rem/1 var(--nz-serif);
+}
+body.theme-nertz .nz-nertz-minus {
+  background: #f4ead0;
+  color: #5a3d0c;
+}
 
 /* ---- Round Scoring Panel ---- */
 body.theme-nertz .nz-scorer {

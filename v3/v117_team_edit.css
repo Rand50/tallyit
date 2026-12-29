@@ -1,0 +1,98 @@
+/* TallyIt v117 Edit teams sheet. Shared overlay; does not restyle game boards.
+   Positioned from window.visualViewport so the iOS keyboard cannot cover inputs. */
+.v117-team-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--v117-vv-top, 0px);
+  height: var(--v117-vv-height, var(--tt-vv-height, 100vh));
+  z-index: 120;
+  background: rgba(8, 10, 14, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.v117-team-sheet[hidden] { display: none !important; }
+.v117-team-card {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 8px;
+  background: #f7f1e6;
+  color: #1c1915;
+  border: 1px solid #c4b49a;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+.v117-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.v117-team-head h3 {
+  margin: 0;
+  font: 700 1.05rem/1.2 Georgia, serif;
+}
+.v117-team-close,
+.v117-team-done,
+.v117-team-acts button,
+.v117-setup-edit-teams {
+  font: 600 0.82rem/1.2 system-ui, sans-serif;
+  border-radius: 8px;
+  border: 1px solid #b9a88a;
+  background: #fffaf1;
+  color: #1c1915;
+  padding: 6px 10px;
+}
+.v117-team-note { margin: 0 0 8px; font-size: 0.88rem; color: #5c5348; }
+.v117-team-error {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8e4e0;
+  color: #8a1f1f;
+  font-size: 0.88rem;
+}
+.v117-team-block {
+  border: 1px solid #ddd0ba;
+  border-radius: 10px;
+  padding: 8px;
+  margin: 0 0 8px;
+  background: #fffdf8;
+}
+.v117-team-block h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.v117-team-rename { display: block; font-size: 0.82rem; margin-bottom: 6px; }
+.v117-team-name {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #c4b49a;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.v117-team-players { list-style: none; margin: 0; padding: 0; }
+.v117-team-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid #eee4d4;
+}
+.v117-team-player.is-picked { background: #f3ead7; }
+.v117-team-acts { display: flex; flex-wrap: wrap; gap: 4px; }
+.v117-team-done { width: 100%; margin-top: 6px; }
+.v117-setup-edit-teams {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+}
+.v117-setup-edit-teams[hidden] { display: none !important; }

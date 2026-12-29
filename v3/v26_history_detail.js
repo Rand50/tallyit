@@ -536,7 +536,7 @@
           : `<span class="v26-hist-score">${esc(p.score)}</span>`;
         return `<li class="v26-hist-st${p.isWinner ? ' is-winner' : ''}" data-player="${p.index}" data-place="${p.place}">
           <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${tied[p.place] > 1 ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
-          <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
+          <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === 'nertz' && p.nertzCalls ? `<span class="v26-hist-members">Nertz ×${esc(p.nertzCalls)}</span>` : ''}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
           <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${tied[p.place] > 1 ? ' (tie)' : ''}</span></span>
         </li>`;
       }).join('')}</ol>

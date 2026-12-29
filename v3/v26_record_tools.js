@@ -996,6 +996,7 @@
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
+      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
       return o;
     });
     const placeMap = {};

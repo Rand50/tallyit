@@ -296,5 +296,14 @@
   }
 
   global.BackgammonUI = { render: render };
-  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+  function setTeams(teams) {
+    (teams || []).forEach(function (tm, ti) {
+      var side = ti === 1 ? 'obsidian' : 'ivory';
+      (tm.players || []).forEach(function (p) {
+        sideOf[String(p.name || '').toLowerCase()] = side;
+      });
+    });
+    renderSetup();
+  }
+  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; }, setTeams: setTeams };
 })(typeof window !== 'undefined' ? window : globalThis);

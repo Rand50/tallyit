@@ -27,7 +27,8 @@
       scores: state.scores.slice(),
       hand: state.hand,
       winnerTeam: state.winnerTeam,
-      historyLen: state.history.length
+      historyLen: state.history.length,
+      players: clone(state.players)
     };
   }
   function applyScores(state) {
@@ -111,6 +112,7 @@
     next.winnerTeam = prev.winnerTeam;
     next.history = next.history.slice(0, prev.historyLen);
     next.over = next.winnerTeam != null;
+    if (Array.isArray(prev.players) && prev.players.length) next.players = clone(prev.players);
     applyScores(next);
     return ok(next);
   }
@@ -133,7 +135,7 @@
       winner: winners.join(', '),
       winnerNames: winners,
       players: state.players.map((p, i) => {
-        const team = i < 2 ? 0 : 1;
+        const team = (p.team === 0 || p.team === 1) ? p.team : (i < 2 ? 0 : 1);
         const row = {
           name: p.name,
           score: state.scores[team],

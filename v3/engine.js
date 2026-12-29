@@ -1602,7 +1602,7 @@
     if (isNertz()) {
       nzCloseSheet(); nzPopIdx = -1;
       finished = NZL().nzPrepareFinish(currentGame);
-      ['nzSel', 'nzDone', 'nzRoster', 'nertzLogOpen', 'soloRoster'].forEach((k) => delete finished[k]);
+      ['nzSel', 'nzDone', 'nzRoster', 'nertzLogOpen', 'soloRoster', 'nertzSideUndo', 'nertzManualCallIdx', 'v117TeamUndo'].forEach((k) => delete finished[k]);
     } else if (isRk()) {
       rkCalcOpen = false; rkCalcExpr = '';
       finished = RKL().rkPrepareFinish(currentGame);
@@ -2607,6 +2607,19 @@
     N.nzNormalize(g);
     // Started from a Social Group with 4+ people → auto-pair partners into teams (Solo is one tap away).
     if (setupGroup && chosen.length >= 4) N.nzSetMode(g, 'teams', { groupMembers: g.nzRoster });
+    const pendingTeams = global.TallyItV117NertzSetup;
+    if (pendingTeams && pendingTeams.mode === 'teams' && Array.isArray(pendingTeams.teams) && pendingTeams.teams.length >= 2) {
+      N.nzSetMode(g, 'teams', { force: true, groupMembers: g.nzRoster });
+      pendingTeams.teams.forEach((tm, i) => {
+        if (!g.players[i]) N.nzAddTeam(g, tm.name, tm.players);
+        else {
+          if (tm.name) N.nzRenameTeam(g, i, tm.name);
+          g.players[i].partners = (tm.players || []).map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+        }
+      });
+      N.nzNormalize(g);
+      global.TallyItV117NertzSetup = null;
+    }
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
@@ -2654,6 +2667,12 @@
       const tags = `${pending ? `<span class="nz-round-tag${r.net < 0 ? ' neg' : ''}">${signed(r.net || 0)}</span>` : ''}${r.calledNertz ? '<span class="nz-nertz-badge" aria-label="Got Nertz this round">♠ NERTZ</span>' : ''}`;
       const partnerTxt = teams ? `<span class="nz-partners">${(p.partners || []).length ? esc(p.partners.map((pt) => pt.name).join(' & ')) : 'No partners yet — tap + Manage Teams'}</span>` : '';
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
+      const calls = Math.max(0, Number(p.nertzCalls) || 0);
+      const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
+          <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
+          <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
+          <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
+        </div>`;
       return `<div class="nz-row${sel ? ' selected' : ''}${isLead ? ' leader' : ''}${r.calledNertz ? ' is-nertz-caller' : ''}${g.nzDone.includes(i) ? ' done' : ''}${nzPopIdx === i ? ' picker-open' : ''}" data-idx="${i}" data-name="${esc(p.name)}" role="option" aria-selected="${sel}" tabindex="0"
           onclick="nzUiSelect(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nzUiSelect(${i})}">
         <button type="button" class="nz-deck-btn" data-deck="${c.key}" aria-haspopup="menu" aria-expanded="${nzPopIdx === i}" aria-label="${esc(p.name)} deck back: ${esc(c.label)}. Tap to pick" onclick="nzUiToggleDeckPop(${i}, event)">${nzDeckSvg}<span class="nz-deck-caret" aria-hidden="true">▾</span></button>
@@ -2662,6 +2681,7 @@
           <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
         </div>
+        ${counter}
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
     }).join('');
@@ -2786,6 +2806,17 @@
     if (r) nzConfirmLockUntil = Date.now() + 500;
     return r;
   }
+  function nzUiBumpNertzCall(idx, delta, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!isNertz()) return null;
+    const r = NZL().nzBumpNertzCall(currentGame, idx, delta);
+    nzCommit(true);
+    return r;
+  }
+  function nzHasSideUndo(g) {
+    const N = NZL();
+    return !!(N && N.nzHasSideUndo && N.nzHasSideUndo(g || currentGame));
+  }
   function nzUndo() {
     if (!isNertz()) return null;
     const g = currentGame, N = NZL();
@@ -2808,6 +2839,11 @@
       N.nzClearDraft(g);
       nzCommit(true);
       return { ok: true, step: 'draft' };
+    }
+    if (nzHasSideUndo(g)) {
+      const side = N.nzUndoSideAction(g);
+      nzCommit(true);
+      return side;
     }
     const r = N.nzUndoLastRound(g);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
@@ -6555,7 +6591,7 @@
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame), () => nzUndo() != null);
+    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => nzUndo() != null);
     reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
     reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
@@ -6694,7 +6730,7 @@
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo, nzUiBumpNertzCall,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
@@ -6713,6 +6749,7 @@
       continueAfterTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
+  global.TallyItV117Refresh = function () { try { persistActive(); renderActive(); } catch (_) {} };
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
     global.TallyAuthGuard.bind(function (view) { showView(view); });

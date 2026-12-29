@@ -176,9 +176,9 @@ t('markup keeps friend search input outside the player list so reorder can prese
   assert.ok(searchAt > previewAt, 'friend search stays below the seating preview');
 });
 
-t('cache version is v116-setup-nav-2026-12-26', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v116-setup-nav-2026-12-26'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v116-setup-nav-2026-12-26'/m);
+t('cache version is v117-nertz-counter-team-edit-2026-12-28', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v117-nertz-counter-team-edit-2026-12-28'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v117-nertz-counter-team-edit-2026-12-28'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

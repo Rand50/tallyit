@@ -217,8 +217,82 @@
       }));
     }
 
+    if (!Array.isArray(game.nertzSideUndo)) game.nertzSideUndo = [];
+    if (game.nertzManualCallIdx != null) {
+      const mi = Number(game.nertzManualCallIdx);
+      game.nertzManualCallIdx = Number.isInteger(mi) && mi >= 0 && mi < game.players.length ? mi : null;
+    } else {
+      game.nertzManualCallIdx = null;
+    }
+
     ensureDraft(game);
     return game;
+  }
+
+  function nzHasSideUndo(game) {
+    return !!(game && Array.isArray(game.nertzSideUndo) && game.nertzSideUndo.length);
+  }
+
+  function nzPushSideUndo(game, entry) {
+    if (!game) return;
+    if (!Array.isArray(game.nertzSideUndo)) game.nertzSideUndo = [];
+    game.nertzSideUndo.push(entry);
+    if (game.nertzSideUndo.length > 80) game.nertzSideUndo = game.nertzSideUndo.slice(-80);
+  }
+
+  /**
+   * Manual Nertz-call adjust. `delta` is typically +1 or -1.
+   * A +1 during the current round marks that competitor so a later
+   * Got Nertz confirm does not count the same call twice.
+   */
+  function nzBumpNertzCall(game, idx, delta) {
+    if (!game || !Array.isArray(game.players) || !game.players[idx]) {
+      return { ok: false, error: 'Pick a player or team.' };
+    }
+    const step = Math.trunc(Number(delta) || 0);
+    if (!step) return { ok: false, error: 'Nothing to change.' };
+    const prev = Math.max(0, Number(game.players[idx].nertzCalls) || 0);
+    const next = Math.max(0, prev + step);
+    if (next === prev) return { ok: true, nertzCalls: prev, unchanged: true };
+    nzPushSideUndo(game, {
+      kind: 'call',
+      idx: idx,
+      prevCalls: game.players.map((p) => Math.max(0, Number(p.nertzCalls) || 0)),
+      prevManual: game.nertzManualCallIdx == null ? null : game.nertzManualCallIdx
+    });
+    game.players[idx].nertzCalls = next;
+    if (step > 0) game.nertzManualCallIdx = idx;
+    return { ok: true, nertzCalls: next };
+  }
+
+  function nzUndoSideAction(game) {
+    if (!nzHasSideUndo(game)) return null;
+    const last = game.nertzSideUndo.pop();
+    if (!last) return null;
+    if (last.kind === 'call' && Array.isArray(last.prevCalls)) {
+      game.players.forEach((p, i) => {
+        if (last.prevCalls[i] !== undefined) p.nertzCalls = Math.max(0, Number(last.prevCalls[i]) || 0);
+      });
+      game.nertzManualCallIdx = last.prevManual == null ? null : last.prevManual;
+      return last;
+    }
+    if (last.kind === 'teams' && last.snapshot) {
+      const snap = last.snapshot;
+      if (Array.isArray(snap.players)) game.players = JSON.parse(JSON.stringify(snap.players));
+      if (snap.nertzMode) game.nertzMode = snap.nertzMode;
+      if (snap.nzRoster) game.nzRoster = JSON.parse(JSON.stringify(snap.nzRoster));
+      nzNormalize(game);
+      return last;
+    }
+    return last;
+  }
+
+  function nzSnapshotTeams(game) {
+    return {
+      players: JSON.parse(JSON.stringify(game.players || [])),
+      nertzMode: game.nertzMode,
+      nzRoster: Array.isArray(game.nzRoster) ? JSON.parse(JSON.stringify(game.nzRoster)) : null
+    };
   }
 
   // ---------------- Mode Toggle: Solo <-> Teams ----------------
@@ -332,6 +406,8 @@
     game.winner = null;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzManualCallIdx = null;
+    game.nertzSideUndo = [];
     nzNormalize(game, options);
     return { ok: true, changed: true, mode: nextMode };
   }
@@ -572,12 +648,14 @@
     const deltas = summary.rows.map((r) => r.delta);
     const callerIdx = summary.callerIdx;
 
+    const skipCallerInc = callerIdx != null && game.nertzManualCallIdx === callerIdx;
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx) {
+      if (idx === callerIdx && !skipCallerInc) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
+    game.nertzManualCallIdx = null;
 
     const round = {
       ts: new Date().toISOString(),
@@ -644,6 +722,8 @@
     });
     game.rounds = [];
     game.winner = null;
+    game.nertzManualCallIdx = null;
+    game.nertzSideUndo = [];
     nzClearDraft(game);
   }
 
@@ -817,6 +897,11 @@
     nzPickColor,
     nzSetTarget,
     nzToggleNertzCaller,
+    nzBumpNertzCall,
+    nzHasSideUndo,
+    nzUndoSideAction,
+    nzPushSideUndo,
+    nzSnapshotTeams,
     nzSetDraftDelta,
     nzStepDraftDelta,
     nzClearDraft,

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v116-setup-nav-2026-12-26">
+<meta name="score-tracker-build" content="v117-nertz-counter-team-edit-2026-12-28">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt — Score Tracker</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -4688,6 +4688,38 @@ body.theme-nertz .nz-score {
   flex-shrink: 0;
   min-width: 44px;
   text-align: right;
+}
+body.theme-nertz .nz-nertz-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+  padding: 2px 3px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.08);
+  border: 1px solid rgba(176, 136, 55, 0.45);
+}
+body.theme-nertz .nz-nertz-count-val {
+  min-width: 1.1em;
+  text-align: center;
+  font: 700 0.78rem/1 var(--nz-serif);
+  color: #5a3d0c;
+  font-variant-numeric: tabular-nums;
+}
+body.theme-nertz .nz-nertz-plus,
+body.theme-nertz .nz-nertz-minus {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid #9c7224;
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  color: #091426;
+  font: 700 0.68rem/1 var(--nz-serif);
+}
+body.theme-nertz .nz-nertz-minus {
+  background: #f4ead0;
+  color: #5a3d0c;
 }
 
 
@@ -31025,9 +31057,110 @@ body.v20-tab-play .home-resume-cta {
 }
 
 </style>
+<style id="v117-team-edit-css">
+/* TallyIt v117 Edit teams sheet. Shared overlay; does not restyle game boards.
+   Positioned from window.visualViewport so the iOS keyboard cannot cover inputs. */
+.v117-team-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--v117-vv-top, 0px);
+  height: var(--v117-vv-height, var(--tt-vv-height, 100vh));
+  z-index: 120;
+  background: rgba(8, 10, 14, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12px;
+  overflow: auto;
+  box-sizing: border-box;
+}
+.v117-team-sheet[hidden] { display: none !important; }
+.v117-team-card {
+  width: 100%;
+  max-width: 440px;
+  margin-top: 8px;
+  background: #f7f1e6;
+  color: #1c1915;
+  border: 1px solid #c4b49a;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+}
+.v117-team-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.v117-team-head h3 {
+  margin: 0;
+  font: 700 1.05rem/1.2 Georgia, serif;
+}
+.v117-team-close,
+.v117-team-done,
+.v117-team-acts button,
+.v117-setup-edit-teams {
+  font: 600 0.82rem/1.2 system-ui, sans-serif;
+  border-radius: 8px;
+  border: 1px solid #b9a88a;
+  background: #fffaf1;
+  color: #1c1915;
+  padding: 6px 10px;
+}
+.v117-team-note { margin: 0 0 8px; font-size: 0.88rem; color: #5c5348; }
+.v117-team-error {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8e4e0;
+  color: #8a1f1f;
+  font-size: 0.88rem;
+}
+.v117-team-block {
+  border: 1px solid #ddd0ba;
+  border-radius: 10px;
+  padding: 8px;
+  margin: 0 0 8px;
+  background: #fffdf8;
+}
+.v117-team-block h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.v117-team-rename { display: block; font-size: 0.82rem; margin-bottom: 6px; }
+.v117-team-name {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #c4b49a;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.v117-team-players { list-style: none; margin: 0; padding: 0; }
+.v117-team-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 0;
+  border-top: 1px solid #eee4d4;
+}
+.v117-team-player.is-picked { background: #f3ead7; }
+.v117-team-acts { display: flex; flex-wrap: wrap; gap: 4px; }
+.v117-team-done { width: 100%; margin-top: 6px; }
+.v117-setup-edit-teams {
+  display: block;
+  width: calc(100% - 24px);
+  margin: 8px 12px 12px;
+}
+.v117-setup-edit-teams[hidden] { display: none !important; }
+
+</style>
 </head>
 <body>
-<!-- Build: v116-setup-nav-2026-12-26 -->
+<!-- Build: v117-nertz-counter-team-edit-2026-12-28 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31156,7 +31289,7 @@ body.v20-tab-play .home-resume-cta {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v116-setup-nav-2026-12-26</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v117-nertz-counter-team-edit-2026-12-28</div>
         </div>
       </div>
     </div>
@@ -38887,8 +39020,82 @@ window.SocialUI = (function () {
       }));
     }
 
+    if (!Array.isArray(game.nertzSideUndo)) game.nertzSideUndo = [];
+    if (game.nertzManualCallIdx != null) {
+      const mi = Number(game.nertzManualCallIdx);
+      game.nertzManualCallIdx = Number.isInteger(mi) && mi >= 0 && mi < game.players.length ? mi : null;
+    } else {
+      game.nertzManualCallIdx = null;
+    }
+
     ensureDraft(game);
     return game;
+  }
+
+  function nzHasSideUndo(game) {
+    return !!(game && Array.isArray(game.nertzSideUndo) && game.nertzSideUndo.length);
+  }
+
+  function nzPushSideUndo(game, entry) {
+    if (!game) return;
+    if (!Array.isArray(game.nertzSideUndo)) game.nertzSideUndo = [];
+    game.nertzSideUndo.push(entry);
+    if (game.nertzSideUndo.length > 80) game.nertzSideUndo = game.nertzSideUndo.slice(-80);
+  }
+
+  /**
+   * Manual Nertz-call adjust. `delta` is typically +1 or -1.
+   * A +1 during the current round marks that competitor so a later
+   * Got Nertz confirm does not count the same call twice.
+   */
+  function nzBumpNertzCall(game, idx, delta) {
+    if (!game || !Array.isArray(game.players) || !game.players[idx]) {
+      return { ok: false, error: 'Pick a player or team.' };
+    }
+    const step = Math.trunc(Number(delta) || 0);
+    if (!step) return { ok: false, error: 'Nothing to change.' };
+    const prev = Math.max(0, Number(game.players[idx].nertzCalls) || 0);
+    const next = Math.max(0, prev + step);
+    if (next === prev) return { ok: true, nertzCalls: prev, unchanged: true };
+    nzPushSideUndo(game, {
+      kind: 'call',
+      idx: idx,
+      prevCalls: game.players.map((p) => Math.max(0, Number(p.nertzCalls) || 0)),
+      prevManual: game.nertzManualCallIdx == null ? null : game.nertzManualCallIdx
+    });
+    game.players[idx].nertzCalls = next;
+    if (step > 0) game.nertzManualCallIdx = idx;
+    return { ok: true, nertzCalls: next };
+  }
+
+  function nzUndoSideAction(game) {
+    if (!nzHasSideUndo(game)) return null;
+    const last = game.nertzSideUndo.pop();
+    if (!last) return null;
+    if (last.kind === 'call' && Array.isArray(last.prevCalls)) {
+      game.players.forEach((p, i) => {
+        if (last.prevCalls[i] !== undefined) p.nertzCalls = Math.max(0, Number(last.prevCalls[i]) || 0);
+      });
+      game.nertzManualCallIdx = last.prevManual == null ? null : last.prevManual;
+      return last;
+    }
+    if (last.kind === 'teams' && last.snapshot) {
+      const snap = last.snapshot;
+      if (Array.isArray(snap.players)) game.players = JSON.parse(JSON.stringify(snap.players));
+      if (snap.nertzMode) game.nertzMode = snap.nertzMode;
+      if (snap.nzRoster) game.nzRoster = JSON.parse(JSON.stringify(snap.nzRoster));
+      nzNormalize(game);
+      return last;
+    }
+    return last;
+  }
+
+  function nzSnapshotTeams(game) {
+    return {
+      players: JSON.parse(JSON.stringify(game.players || [])),
+      nertzMode: game.nertzMode,
+      nzRoster: Array.isArray(game.nzRoster) ? JSON.parse(JSON.stringify(game.nzRoster)) : null
+    };
   }
 
   // ---------------- Mode Toggle: Solo <-> Teams ----------------
@@ -39002,6 +39209,8 @@ window.SocialUI = (function () {
     game.winner = null;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzManualCallIdx = null;
+    game.nertzSideUndo = [];
     nzNormalize(game, options);
     return { ok: true, changed: true, mode: nextMode };
   }
@@ -39242,12 +39451,14 @@ window.SocialUI = (function () {
     const deltas = summary.rows.map((r) => r.delta);
     const callerIdx = summary.callerIdx;
 
+    const skipCallerInc = callerIdx != null && game.nertzManualCallIdx === callerIdx;
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx) {
+      if (idx === callerIdx && !skipCallerInc) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
+    game.nertzManualCallIdx = null;
 
     const round = {
       ts: new Date().toISOString(),
@@ -39314,6 +39525,8 @@ window.SocialUI = (function () {
     });
     game.rounds = [];
     game.winner = null;
+    game.nertzManualCallIdx = null;
+    game.nertzSideUndo = [];
     nzClearDraft(game);
   }
 
@@ -39487,6 +39700,11 @@ window.SocialUI = (function () {
     nzPickColor,
     nzSetTarget,
     nzToggleNertzCaller,
+    nzBumpNertzCall,
+    nzHasSideUndo,
+    nzUndoSideAction,
+    nzPushSideUndo,
+    nzSnapshotTeams,
     nzSetDraftDelta,
     nzStepDraftDelta,
     nzClearDraft,
@@ -45006,7 +45224,16 @@ window.SocialUI = (function () {
   }
 
   global.BackgammonUI = { render: render };
-  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+  function setTeams(teams) {
+    (teams || []).forEach(function (tm, ti) {
+      var side = ti === 1 ? 'obsidian' : 'ivory';
+      (tm.players || []).forEach(function (p) {
+        sideOf[String(p.name || '').toLowerCase()] = side;
+      });
+    });
+    renderSetup();
+  }
+  global.BackgammonSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; }, setTeams: setTeams };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -45794,7 +46021,16 @@ window.SocialUI = (function () {
   }
 
   global.TicketToRideUI = { render: render };
-  global.TicketToRideSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; } };
+  function setTeams(teams) {
+    (teams || []).forEach(function (tm, ti) {
+      (tm.players || []).forEach(function (p) {
+        teamOf[String(p.name || '').toLowerCase()] = ti;
+      });
+    });
+    if (teams && teams.length) teamCount = teams.length;
+    renderSetup();
+  }
+  global.TicketToRideSetup = { pending: pending, render: renderSetup, mode: function () { return setupMode; }, setTeams: setTeams };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
@@ -46675,7 +46911,8 @@ window.SocialUI = (function () {
       scores: state.scores.slice(),
       hand: state.hand,
       winnerTeam: state.winnerTeam,
-      historyLen: state.history.length
+      historyLen: state.history.length,
+      players: clone(state.players)
     };
   }
   function applyScores(state) {
@@ -46759,6 +46996,7 @@ window.SocialUI = (function () {
     next.winnerTeam = prev.winnerTeam;
     next.history = next.history.slice(0, prev.historyLen);
     next.over = next.winnerTeam != null;
+    if (Array.isArray(prev.players) && prev.players.length) next.players = clone(prev.players);
     applyScores(next);
     return ok(next);
   }
@@ -46781,7 +47019,7 @@ window.SocialUI = (function () {
       winner: winners.join(', '),
       winnerNames: winners,
       players: state.players.map((p, i) => {
-        const team = i < 2 ? 0 : 1;
+        const team = (p.team === 0 || p.team === 1) ? p.team : (i < 2 ? 0 : 1);
         const row = {
           name: p.name,
           score: state.scores[team],
@@ -46967,8 +47205,9 @@ window.SocialUI = (function () {
     var names = setupPlayers();
     var pair = doc.createElement('p');
     pair.className = 'eu-setup-pairs';
-    var t1 = names.length >= 2 ? names[0] + ' & ' + names[1] : 'Team 1';
-    var t2 = names.length >= 4 ? names[2] + ' & ' + names[3] : 'Team 2';
+    var shown = orderedSides(names.map(function (n) { return { name: n }; })).map(function (p) { return p.name || p; });
+    var t1 = shown.length >= 2 ? shown[0] + ' & ' + shown[1] : 'Team 1';
+    var t2 = shown.length >= 4 ? shown[2] + ' & ' + shown[3] : 'Team 2';
     pair.textContent = t1 + '  vs  ' + t2;
     box.appendChild(pair);
 
@@ -47008,10 +47247,36 @@ window.SocialUI = (function () {
   }
 
   global.EuchreUI = { render: render };
+  var setupTeams = null;
+  function setTeams(teams) {
+    setupTeams = Array.isArray(teams) ? teams : null;
+    renderSetup();
+  }
+  function orderedSides(chosen) {
+    var list = Array.isArray(chosen) ? chosen.slice() : [];
+    if (!setupTeams || setupTeams.length !== 2) return list;
+    var byName = {};
+    list.forEach(function (p) { byName[String((p && p.name) || p || '').toLowerCase()] = p; });
+    var ordered = [];
+    setupTeams.forEach(function (tm) {
+      (tm.players || []).forEach(function (p) {
+        var hit = byName[String(p.name || '').toLowerCase()];
+        if (hit) ordered.push(hit);
+      });
+    });
+    return ordered.length === list.length ? ordered : list;
+  }
+
   global.EuchreSetup = {
-    pending: pending,
+    pending: function (chosen) {
+      var base = pending(chosen);
+      if (!base.ok) return base;
+      base.sides = orderedSides(chosen);
+      return base;
+    },
     render: renderSetup,
-    target: function () { return setupTarget; }
+    target: function () { return setupTarget; },
+    setTeams: setTeams
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -60601,7 +60866,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (isNertz()) {
       nzCloseSheet(); nzPopIdx = -1;
       finished = NZL().nzPrepareFinish(currentGame);
-      ['nzSel', 'nzDone', 'nzRoster', 'nertzLogOpen', 'soloRoster'].forEach((k) => delete finished[k]);
+      ['nzSel', 'nzDone', 'nzRoster', 'nertzLogOpen', 'soloRoster', 'nertzSideUndo', 'nertzManualCallIdx', 'v117TeamUndo'].forEach((k) => delete finished[k]);
     } else if (isRk()) {
       rkCalcOpen = false; rkCalcExpr = '';
       finished = RKL().rkPrepareFinish(currentGame);
@@ -61606,6 +61871,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     N.nzNormalize(g);
     // Started from a Social Group with 4+ people → auto-pair partners into teams (Solo is one tap away).
     if (setupGroup && chosen.length >= 4) N.nzSetMode(g, 'teams', { groupMembers: g.nzRoster });
+    const pendingTeams = global.TallyItV117NertzSetup;
+    if (pendingTeams && pendingTeams.mode === 'teams' && Array.isArray(pendingTeams.teams) && pendingTeams.teams.length >= 2) {
+      N.nzSetMode(g, 'teams', { force: true, groupMembers: g.nzRoster });
+      pendingTeams.teams.forEach((tm, i) => {
+        if (!g.players[i]) N.nzAddTeam(g, tm.name, tm.players);
+        else {
+          if (tm.name) N.nzRenameTeam(g, i, tm.name);
+          g.players[i].partners = (tm.players || []).map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+        }
+      });
+      N.nzNormalize(g);
+      global.TallyItV117NertzSetup = null;
+    }
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
@@ -61653,6 +61931,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const tags = `${pending ? `<span class="nz-round-tag${r.net < 0 ? ' neg' : ''}">${signed(r.net || 0)}</span>` : ''}${r.calledNertz ? '<span class="nz-nertz-badge" aria-label="Got Nertz this round">♠ NERTZ</span>' : ''}`;
       const partnerTxt = teams ? `<span class="nz-partners">${(p.partners || []).length ? esc(p.partners.map((pt) => pt.name).join(' & ')) : 'No partners yet — tap + Manage Teams'}</span>` : '';
       const partners = tags || partnerTxt ? `<div class="nz-sub-line">${tags}${partnerTxt}</div>` : '';
+      const calls = Math.max(0, Number(p.nertzCalls) || 0);
+      const counter = `<div class="nz-nertz-count" onclick="event.stopPropagation()">
+          <button type="button" class="nz-nertz-minus" aria-label="Subtract a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, -1, event)">−</button>
+          <span class="nz-nertz-count-val" aria-label="${esc(p.name)} Nertz calls">${calls}</span>
+          <button type="button" class="nz-nertz-plus" aria-label="Add a Nertz call for ${esc(p.name)}" onclick="nzUiBumpNertzCall(${i}, 1, event)">+1</button>
+        </div>`;
       return `<div class="nz-row${sel ? ' selected' : ''}${isLead ? ' leader' : ''}${r.calledNertz ? ' is-nertz-caller' : ''}${g.nzDone.includes(i) ? ' done' : ''}${nzPopIdx === i ? ' picker-open' : ''}" data-idx="${i}" data-name="${esc(p.name)}" role="option" aria-selected="${sel}" tabindex="0"
           onclick="nzUiSelect(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nzUiSelect(${i})}">
         <button type="button" class="nz-deck-btn" data-deck="${c.key}" aria-haspopup="menu" aria-expanded="${nzPopIdx === i}" aria-label="${esc(p.name)} deck back: ${esc(c.label)}. Tap to pick" onclick="nzUiToggleDeckPop(${i}, event)">${nzDeckSvg}<span class="nz-deck-caret" aria-hidden="true">▾</span></button>
@@ -61661,6 +61945,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           <div class="nz-name-row"><span class="nz-name">${esc(p.name)}</span>${isLead ? '<span class="nz-crown" aria-label="Leader">♛</span>' : ''}</div>
           ${partners}
         </div>
+        ${counter}
         <div class="nz-score${p.score < 0 ? ' neg' : ''}">${p.score}</div>
       </div>`;
     }).join('');
@@ -61785,6 +62070,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (r) nzConfirmLockUntil = Date.now() + 500;
     return r;
   }
+  function nzUiBumpNertzCall(idx, delta, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    if (!isNertz()) return null;
+    const r = NZL().nzBumpNertzCall(currentGame, idx, delta);
+    nzCommit(true);
+    return r;
+  }
+  function nzHasSideUndo(g) {
+    const N = NZL();
+    return !!(N && N.nzHasSideUndo && N.nzHasSideUndo(g || currentGame));
+  }
   function nzUndo() {
     if (!isNertz()) return null;
     const g = currentGame, N = NZL();
@@ -61807,6 +62103,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       N.nzClearDraft(g);
       nzCommit(true);
       return { ok: true, step: 'draft' };
+    }
+    if (nzHasSideUndo(g)) {
+      const side = N.nzUndoSideAction(g);
+      nzCommit(true);
+      return side;
     }
     const r = N.nzUndoLastRound(g);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
@@ -65554,7 +65855,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame), () => nzUndo() != null);
+    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => nzUndo() != null);
     reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
     reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
@@ -65693,7 +65994,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     selectCatanPlayer, catanStep, catanAction, resetCatanScores,
     f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
-    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
+    nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo, nzUiBumpNertzCall,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
     nzUiRemoveTeam, nzUiRenameTeam, nzUiAddPartner, nzUiRemovePartner, nzUiMovePartner,
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
@@ -65712,6 +66013,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       continueAfterTarget }
   });
   global.TallyItFtuUi = { cancelPausedPrompt: closePausedGamePrompt };
+  global.TallyItV117Refresh = function () { try { persistActive(); renderActive(); } catch (_) {} };
 
   if (global.TallyAuthGuard && typeof global.TallyAuthGuard.bind === 'function') {
     global.TallyAuthGuard.bind(function (view) { showView(view); });
@@ -73709,6 +74011,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
+      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
       return o;
     });
     const placeMap = {};
@@ -75554,7 +75857,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           : `<span class="v26-hist-score">${esc(p.score)}</span>`;
         return `<li class="v26-hist-st${p.isWinner ? ' is-winner' : ''}" data-player="${p.index}" data-place="${p.place}">
           <span class="v26-hist-place" aria-label="${ordinal(p.place)} place${tied[p.place] > 1 ? ', tied' : ''}">${p.isWinner ? IC.crown : esc(p.place)}</span>
-          <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
+          <span class="v26-hist-st-name">${playerLabel(p)}${model.gameKey === 'nertz' && p.nertzCalls ? `<span class="v26-hist-members">Nertz ×${esc(p.nertzCalls)}</span>` : ''}${model.gameKey === '7wonders' && p.wonder ? `<span class="v26-hist-members">${esc(p.wonder)}</span>` : ''}</span>
           <span class="v26-hist-st-right">${right}<span class="v26-hist-ord">${ordinal(p.place)}${tied[p.place] > 1 ? ' (tie)' : ''}</span></span>
         </li>`;
       }).join('')}</ol>
@@ -84042,6 +84345,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       } else {
         seats.push({
           index: idx, memberIndex: -1, team: false,
+          teamNo: p.team === 0 || p.team === 1 ? p.team : (p.teamNo === 0 || p.teamNo === 1 ? p.teamNo : null),
           name: nameOf(p),
           userId: userIdOf(p),
           score: Number(p.score) || 0,
@@ -84133,6 +84437,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (a === b) return true;
     if (coop) return true;
     if (a.team && b.team && a.index === b.index) return true;
+    if (a.teamNo != null && b.teamNo != null && Number(a.teamNo) === Number(b.teamNo)) return true;
     return false;
   }
 
@@ -87586,7 +87891,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           '<button type="button" class="tt-ex-btn tt-ex-btn-quiet" data-ex="timer-reset">Reset</button>' +
         '</div>' +
       '</div>';
-    if (tools.length) {
+    const teamApi = global.TallyItV117Teams;
+    const canEditTeams = !!(teamApi && typeof teamApi.supportsTeamEdit === 'function' && g && teamApi.supportsTeamEdit(g));
+    if (tools.length || canEditTeams) {
       html += '<div class="tt-ex-sec tt-ex-tools">' +
         '<div class="tt-ex-kicker">Game Tools · ' + gameDisplayName(type) + '</div>';
       tools.forEach((tool) => {
@@ -87595,6 +87902,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           (tool.hint ? '<span class="tt-ex-tool-hint">' + tool.hint + '</span>' : '') +
           '</button>';
       });
+      if (canEditTeams) {
+        html += '<button type="button" class="tt-ex-tool" data-ex="tool" data-tool="edit-teams">' +
+          '<span class="tt-ex-tool-lbl">Edit teams</span>' +
+          '<span class="tt-ex-tool-hint">Move, swap, or rename</span>' +
+          '</button>';
+      }
       html += '</div>';
     }
     menu.innerHTML = html;
@@ -87660,6 +87973,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (id === 'catan-board') {
         close();
         if (global.TallyItV27CatanBoard && typeof TallyItV27CatanBoard.open === 'function') TallyItV27CatanBoard.open('tracker');
+      }
+      if (id === 'edit-teams') {
+        close();
+        if (global.TallyItV117Teams && typeof TallyItV117Teams.open === 'function') TallyItV117Teams.open(current());
       }
     }
   }
@@ -90231,6 +90548,686 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();
   global.addEventListener('load', wrapLog);
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="v117-team-edit">
+/* TallyIt v117 — edit teams in Setup and during a team game.
+   Pure helpers export for Node tests; the browser UI is window.TallyItV117Teams. */
+(function (global) {
+  'use strict';
+
+  const TEAM_GAMES = [
+    { id: 'euchre', name: 'Euchre', always: true },
+    { id: 'nertz', name: 'Nertz', always: false },
+    { id: 'tickettoride', name: 'Ticket to Ride', always: false },
+    { id: 'backgammon', name: 'Backgammon', always: false }
+  ];
+
+  function clone(o) { return o == null ? o : JSON.parse(JSON.stringify(o)); }
+  function lc(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+  function nameOf(p) { return typeof p === 'string' ? p : String((p && (p.name || p.display_name)) || ''); }
+  function fail(game, error) { return { ok: false, game: game, error: error }; }
+  function ok(game) { return { ok: true, game: game, error: null }; }
+
+  function listTeamGames() { return TEAM_GAMES.map((g) => Object.assign({}, g)); }
+
+  function gameType(game) {
+    return String((game && (game.type || game.gameKey || game.id)) || '').toLowerCase();
+  }
+
+  function nested(game) {
+    const t = gameType(game);
+    if (t === 'euchre') return game.eu || game;
+    if (t === 'tickettoride') return game.ttr || game;
+    if (t === 'backgammon') return game.bg || game;
+    return game;
+  }
+
+  function supportsTeamEdit(game) {
+    if (!game) return false;
+    const t = gameType(game);
+    if (t === 'euchre') return true;
+    if (t === 'nertz') return game.nertzMode === 'teams' || (game.setupTeams === true);
+    if (t === 'tickettoride') {
+      const st = game.ttr || game;
+      return st.mode === 'teams' || game.setupTeams === true;
+    }
+    if (t === 'backgammon') {
+      const st = game.bg || game;
+      return st.mode === 'teams' || game.setupTeams === true;
+    }
+    return false;
+  }
+
+  function memberList(team) {
+    if (!team) return [];
+    if (Array.isArray(team.partners) && team.partners.length) return team.partners;
+    if (Array.isArray(team.members) && team.members.length) return team.members;
+    if (Array.isArray(team.players)) return team.players;
+    return [];
+  }
+
+  function getTeams(game) {
+    if (!game) return [];
+    const t = gameType(game);
+    if (t === 'euchre') {
+      const st = nested(game);
+      const players = Array.isArray(st.players) ? st.players : [];
+      return [0, 1].map((team) => ({
+        index: team,
+        name: 'Team ' + (team + 1),
+        rename: false,
+        players: players.filter((p, i) => (p.team === 0 || p.team === 1 ? p.team : (i < 2 ? 0 : 1)) === team)
+          .map((p) => ({ name: nameOf(p), userId: p.userId || null, isSelf: !!p.isSelf }))
+      }));
+    }
+    if (t === 'nertz') {
+      return (game.players || []).map((p, i) => ({
+        index: i,
+        name: p.name || ('Team ' + (i + 1)),
+        rename: true,
+        score: Number(p.score) || 0,
+        players: memberList(p).map((m) => ({ name: nameOf(m), userId: m.userId || null, isSelf: !!m.isSelf }))
+      }));
+    }
+    const st = nested(game);
+    return (st.players || []).map((p, i) => ({
+      index: i,
+      name: p.name || ('Team ' + (i + 1)),
+      rename: true,
+      score: Number(p.score) || 0,
+      players: memberList(p).map((m) => ({ name: nameOf(m), userId: m.userId || null, isSelf: !!m.isSelf }))
+    }));
+  }
+
+  function findMember(teams, spec) {
+    const want = lc(spec && (spec.name || spec.player));
+    const teamHint = spec && (spec.teamIndex != null ? spec.teamIndex : spec.team);
+    for (let ti = 0; ti < teams.length; ti++) {
+      if (teamHint != null && Number(teamHint) !== ti) continue;
+      const players = teams[ti].players || [];
+      for (let pi = 0; pi < players.length; pi++) {
+        if (lc(players[pi].name) === want) return { teamIndex: ti, playerIndex: pi, player: players[pi] };
+      }
+    }
+    if (teamHint != null) {
+      for (let ti = 0; ti < teams.length; ti++) {
+        const players = teams[ti].players || [];
+        for (let pi = 0; pi < players.length; pi++) {
+          if (lc(players[pi].name) === want) return { teamIndex: ti, playerIndex: pi, player: players[pi] };
+        }
+      }
+    }
+    return null;
+  }
+
+  function euchreTeamOf(p, i) {
+    if (p && (p.team === 0 || p.team === 1)) return p.team;
+    return i < 2 ? 0 : 1;
+  }
+
+  function reorderEuchre(players) {
+    const t0 = [];
+    const t1 = [];
+    players.forEach((p, i) => {
+      const row = Object.assign({}, p, { team: euchreTeamOf(p, i) });
+      (row.team === 1 ? t1 : t0).push(row);
+    });
+    return t0.concat(t1).map((p, i) => Object.assign({}, p, { team: i < 2 ? 0 : 1 }));
+  }
+
+  function validateTeams(game, teams) {
+    const t = gameType(game);
+    if (t === 'euchre') {
+      if (teams.length !== 2) return 'Euchre needs exactly 2 teams of 2.';
+      if (teams.some((tm) => (tm.players || []).length !== 2)) return 'Euchre is exactly 2 teams of 2. Each partnership needs two players.';
+      const names = teams.flatMap((tm) => tm.players.map((p) => lc(p.name)));
+      if (names.length !== 4) return 'Euchre needs exactly 4 players.';
+      if (new Set(names).size !== 4) return 'Each Euchre player can only sit on one team.';
+      return null;
+    }
+    if (t === 'nertz') {
+      if (teams.length < 2) return 'Nertz teams need at least 2 teams.';
+      if (teams.some((tm) => !(tm.players || []).length)) return 'Each Nertz team needs at least one partner. A team cannot be empty.';
+      return null;
+    }
+    if (t === 'tickettoride') {
+      if (teams.length < 2 || teams.length > 3) return 'Ticket to Ride teams need 2 or 3 teams.';
+      if (teams.some((tm) => !(tm.players || []).length)) return 'Each Ticket to Ride team needs at least one player. A team cannot be empty.';
+      return null;
+    }
+    if (t === 'backgammon') {
+      if (teams.length !== 2) return 'Backgammon teams need Ivory and Obsidian.';
+      if (teams.some((tm) => !(tm.players || []).length)) return 'Each Backgammon side needs at least one player. A team cannot be empty.';
+      const n = teams.reduce((a, tm) => a + tm.players.length, 0);
+      if (n < 3) return 'Team play needs a teammate on at least one side.';
+      return null;
+    }
+    return 'This game does not use teams.';
+  }
+
+  function snapshotForUndo(game) {
+    const t = gameType(game);
+    if (t === 'euchre') {
+      const st = nested(game);
+      return { type: 'euchre', eu: clone(st), players: clone(game.players || st.players) };
+    }
+    if (t === 'nertz') {
+      return {
+        type: 'nertz',
+        players: clone(game.players),
+        nertzMode: game.nertzMode,
+        nzRoster: clone(game.nzRoster || null)
+      };
+    }
+    if (t === 'tickettoride') return { type: 'tickettoride', ttr: clone(nested(game)), players: clone(game.players || nested(game).players) };
+    if (t === 'backgammon') return { type: 'backgammon', bg: clone(nested(game)), players: clone(game.players || nested(game).players) };
+    return clone(game);
+  }
+
+  function restoreSnapshot(game, snap) {
+    const next = clone(game);
+    if (!snap) return next;
+    if (snap.type === 'euchre') {
+      next.eu = clone(snap.eu);
+      next.players = clone(snap.players || (snap.eu && snap.eu.players) || []);
+    } else if (snap.type === 'nertz') {
+      next.players = clone(snap.players);
+      next.nertzMode = snap.nertzMode;
+      if (snap.nzRoster) next.nzRoster = clone(snap.nzRoster);
+    } else if (snap.type === 'tickettoride') {
+      next.ttr = clone(snap.ttr);
+      next.players = clone(snap.players || (snap.ttr && snap.ttr.players) || []);
+    } else if (snap.type === 'backgammon') {
+      next.bg = clone(snap.bg);
+      next.players = clone(snap.players || (snap.bg && snap.bg.players) || []);
+    }
+    return next;
+  }
+
+  function pushUndo(game, snap) {
+    const next = game;
+    const t = gameType(next);
+    if (t === 'euchre' && next.eu) {
+      next.eu.undoStack = Array.isArray(next.eu.undoStack) ? next.eu.undoStack : [];
+      next.eu.undoStack.push({
+        scores: next.eu.scores.slice(),
+        hand: next.eu.hand,
+        winnerTeam: next.eu.winnerTeam,
+        historyLen: (next.eu.history || []).length,
+        players: clone(snap.eu ? snap.eu.players : next.eu.players)
+      });
+    } else if (t === 'tickettoride' && next.ttr) {
+      const shot = clone(snap.ttr || next.ttr);
+      delete shot.undoStack;
+      next.ttr.undoStack = (next.ttr.undoStack || []).concat([shot]);
+    } else if (t === 'backgammon' && next.bg) {
+      const shot = clone(snap.bg || next.bg);
+      delete shot.undoStack;
+      next.bg.undoStack = (next.bg.undoStack || []).concat([shot]);
+    } else if (t === 'nertz') {
+      next.nertzSideUndo = Array.isArray(next.nertzSideUndo) ? next.nertzSideUndo : [];
+      next.nertzSideUndo.push({ kind: 'teams', snapshot: { players: snap.players, nertzMode: snap.nertzMode, nzRoster: snap.nzRoster } });
+    }
+    next.v117TeamUndo = Array.isArray(next.v117TeamUndo) ? next.v117TeamUndo : [];
+    next.v117TeamUndo.push(snap);
+    return next;
+  }
+
+  function applyEuchrePlayers(game, players) {
+    const ordered = reorderEuchre(players);
+    if (ordered.length !== 4) return fail(game, 'Euchre is exactly 2 teams of 2.');
+    const t0 = ordered.filter((p) => p.team === 0);
+    const t1 = ordered.filter((p) => p.team === 1);
+    if (t0.length !== 2 || t1.length !== 2) return fail(game, 'Euchre is exactly 2 teams of 2. Each partnership needs two players.');
+    const next = clone(game);
+    const scores = (next.eu && next.eu.scores) ? next.eu.scores.slice() : [0, 0];
+    ordered.forEach((p) => { p.score = scores[p.team] || 0; });
+    if (next.eu) next.eu.players = ordered.map((p) => Object.assign({}, p));
+    next.players = ordered.map((p) => Object.assign({}, p));
+    return ok(next);
+  }
+
+  function writeMembers(game, teams) {
+    const err = validateTeams(game, teams);
+    if (err) return fail(game, err);
+    const t = gameType(game);
+    const next = clone(game);
+    if (t === 'euchre') {
+      const flat = [];
+      teams.forEach((tm, ti) => {
+        tm.players.forEach((p) => flat.push(Object.assign({}, p, { team: ti })));
+      });
+      return applyEuchrePlayers(next, flat);
+    }
+    if (t === 'nertz') {
+      teams.forEach((tm, i) => {
+        if (!next.players[i]) return;
+        next.players[i].name = tm.name || next.players[i].name;
+        next.players[i].partners = tm.players.map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+      });
+      next.nzRoster = next.players.flatMap((p) => p.partners || []);
+      return ok(next);
+    }
+    const key = t === 'tickettoride' ? 'ttr' : 'bg';
+    const st = next[key] || next;
+    teams.forEach((tm, i) => {
+      if (!st.players[i]) return;
+      st.players[i].name = tm.name || st.players[i].name;
+      st.players[i].members = tm.players.map((p) => ({ name: p.name, userId: p.userId || null, isSelf: !!p.isSelf }));
+    });
+    if (next[key]) next[key] = st;
+    next.players = (st.players || []).map((p) => Object.assign({}, p));
+    return ok(next);
+  }
+
+  function movePlayer(game, fromSpec, toTeamIndex) {
+    if (!supportsTeamEdit(game) && gameType(game) !== 'euchre') return fail(game, 'This game does not use teams.');
+    const teams = getTeams(game);
+    const found = findMember(teams, fromSpec || {});
+    if (!found) return fail(game, 'Pick a player to move.');
+    const dest = Number(toTeamIndex);
+    if (!Number.isInteger(dest) || dest < 0 || dest >= teams.length) return fail(game, 'Pick a team to move to.');
+    if (found.teamIndex === dest) return fail(game, 'That player is already on this team.');
+    const nextTeams = clone(teams);
+    const [moved] = nextTeams[found.teamIndex].players.splice(found.playerIndex, 1);
+    nextTeams[dest].players.push(moved);
+    const snap = snapshotForUndo(game);
+    const written = writeMembers(game, nextTeams);
+    if (!written.ok) return written;
+    pushUndo(written.game, snap);
+    return written;
+  }
+
+  function swapPlayers(game, aSpec, bSpec) {
+    if (!supportsTeamEdit(game) && gameType(game) !== 'euchre') return fail(game, 'This game does not use teams.');
+    const teams = getTeams(game);
+    const a = findMember(teams, typeof aSpec === 'string' ? { name: aSpec } : (aSpec || {}));
+    const b = findMember(teams, typeof bSpec === 'string' ? { name: bSpec } : (bSpec || {}));
+    if (!a || !b) return fail(game, 'Pick two players to swap.');
+    if (a.teamIndex === b.teamIndex && a.playerIndex === b.playerIndex) return fail(game, 'Pick two different players.');
+    const nextTeams = clone(teams);
+    const tmp = nextTeams[a.teamIndex].players[a.playerIndex];
+    nextTeams[a.teamIndex].players[a.playerIndex] = nextTeams[b.teamIndex].players[b.playerIndex];
+    nextTeams[b.teamIndex].players[b.playerIndex] = tmp;
+    const snap = snapshotForUndo(game);
+    const written = writeMembers(game, nextTeams);
+    if (!written.ok) return written;
+    pushUndo(written.game, snap);
+    return written;
+  }
+
+  function renameTeam(game, teamIndex, newName) {
+    const teams = getTeams(game);
+    const idx = Number(teamIndex);
+    if (!teams[idx]) return fail(game, 'Pick a team to rename.');
+    if (gameType(game) === 'euchre') return fail(game, 'Euchre partnerships are named by their players.');
+    const clean = String(newName == null ? '' : newName).trim();
+    if (!clean) return fail(game, 'Team name cannot be empty.');
+    const nextTeams = clone(teams);
+    nextTeams[idx].name = clean;
+    const snap = snapshotForUndo(game);
+    const written = writeMembers(game, nextTeams);
+    if (!written.ok) return written;
+    pushUndo(written.game, snap);
+    return written;
+  }
+
+  function canUndoTeamEdit(game) {
+    if (!game) return false;
+    if (Array.isArray(game.v117TeamUndo) && game.v117TeamUndo.length) return true;
+    const t = gameType(game);
+    if (t === 'nertz' && Array.isArray(game.nertzSideUndo) && game.nertzSideUndo.some((e) => e && e.kind === 'teams')) return true;
+    if (t === 'euchre' && game.eu && Array.isArray(game.eu.undoStack) && game.eu.undoStack.length) return true;
+    if (t === 'tickettoride' && game.ttr && Array.isArray(game.ttr.undoStack) && game.ttr.undoStack.length) return true;
+    if (t === 'backgammon' && game.bg && Array.isArray(game.bg.undoStack) && game.bg.undoStack.length) return true;
+    return false;
+  }
+
+  function undoTeamEdit(game) {
+    if (!game) return fail(game, 'Nothing to undo.');
+    if (Array.isArray(game.v117TeamUndo) && game.v117TeamUndo.length) {
+      const snap = game.v117TeamUndo[game.v117TeamUndo.length - 1];
+      const next = restoreSnapshot(game, snap);
+      next.v117TeamUndo = game.v117TeamUndo.slice(0, -1);
+      if (next.eu && Array.isArray(game.eu && game.eu.undoStack)) next.eu.undoStack = game.eu.undoStack.slice(0, -1);
+      if (next.ttr && Array.isArray(game.ttr && game.ttr.undoStack)) next.ttr.undoStack = game.ttr.undoStack.slice(0, -1);
+      if (next.bg && Array.isArray(game.bg && game.bg.undoStack)) next.bg.undoStack = game.bg.undoStack.slice(0, -1);
+      if (Array.isArray(game.nertzSideUndo)) next.nertzSideUndo = game.nertzSideUndo.slice(0, -1);
+      return ok(next);
+    }
+    return fail(game, 'Nothing to undo.');
+  }
+
+  const PURE = {
+    TEAM_GAMES, listTeamGames, supportsTeamEdit, getTeams, movePlayer, swapPlayers, renameTeam,
+    validateTeams, canUndoTeamEdit, undoTeamEdit, snapshotForUndo
+  };
+
+  if (typeof module !== 'undefined' && module.exports) module.exports = PURE;
+
+  const doc = global.document;
+  if (!doc || !doc.createElement) {
+    global.TallyItV117Teams = PURE;
+    return;
+  }
+
+  function byId(id) { return doc.getElementById(id); }
+  function engine() { return global.ScoreTracker || null; }
+  function state() { const e = engine(); return e && e.getState ? e.getState() : null; }
+  function current() { const s = state(); return s && s.currentGame ? s.currentGame : null; }
+
+  let sheet = null;
+  let setupOpen = false;
+  let draftGame = null;
+  let swapPick = null;
+  let setupDraft = null;
+
+  function viewportBox() {
+    const vv = global.visualViewport;
+    const height = vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0);
+    const offsetTop = vv ? Math.round(vv.offsetTop) : 0;
+    const width = vv ? Math.round(vv.width) : Math.round(global.innerWidth || 0);
+    return { height: height, offsetTop: offsetTop, width: width };
+  }
+
+  function placeSheet() {
+    if (!sheet || sheet.hidden) return;
+    const vp = viewportBox();
+    sheet.style.setProperty('--v117-vv-top', vp.offsetTop + 'px');
+    sheet.style.setProperty('--v117-vv-height', Math.max(240, vp.height) + 'px');
+    sheet.style.top = vp.offsetTop + 'px';
+    sheet.style.height = Math.max(240, vp.height) + 'px';
+    sheet.style.bottom = 'auto';
+  }
+
+  function ensureSheet() {
+    sheet = byId('v117-team-sheet');
+    if (sheet) return sheet;
+    sheet = doc.createElement('div');
+    sheet.id = 'v117-team-sheet';
+    sheet.className = 'v117-team-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', 'Edit teams');
+    doc.body.appendChild(sheet);
+    sheet.addEventListener('click', (e) => { if (e.target === sheet) close(); });
+    return sheet;
+  }
+
+  function liveGame() {
+    if (setupOpen) return setupDraft;
+    return draftGame || current();
+  }
+
+  function setLive(next) {
+    if (setupOpen) setupDraft = next;
+    else draftGame = next;
+  }
+
+  function applyToEngine(next) {
+    const g = current();
+    if (!g || !next) return;
+    if (g.type === 'euchre' && next.eu && global.EuchreEngineSync) global.EuchreEngineSync(next.eu);
+    else if (g.type === 'tickettoride' && next.ttr && global.TicketToRideEngineSync) global.TicketToRideEngineSync(next.ttr);
+    else if (g.type === 'backgammon' && next.bg && global.BackgammonEngineSync) global.BackgammonEngineSync(next.bg);
+    else {
+      Object.keys(next).forEach((k) => { g[k] = next[k]; });
+      if (engine() && engine().persistActive) engine().persistActive();
+      try { if (typeof global.TallyItV117Refresh === 'function') global.TallyItV117Refresh(); } catch (_) {}
+    }
+  }
+
+  function workingCopy(game) {
+    const g = clone(game);
+    if (g.type === 'euchre' && !g.eu && g.players) g.eu = g;
+    return g;
+  }
+
+  function renderSheet() {
+    ensureSheet();
+    const game = liveGame();
+    if (!game) return;
+    const teams = getTeams(game);
+    const errId = 'v117-team-error';
+    let html = '<div class="v117-team-card">' +
+      '<div class="v117-team-head"><h3>Edit teams</h3>' +
+      '<button type="button" class="v117-team-close" data-act="close" aria-label="Close">Close</button></div>' +
+      '<p class="v117-team-note">Move a player, swap two players, or rename a team. Scores stay with the team.</p>' +
+      '<p class="v117-team-error" id="' + errId + '" hidden></p>';
+    teams.forEach((tm) => {
+      html += '<section class="v117-team-block" data-team="' + tm.index + '">';
+      if (tm.rename) {
+        html += '<label class="v117-team-rename">Team name <input class="v117-team-name" data-rename="' + tm.index + '" maxlength="40" value="' +
+          String(tm.name || '').replace(/"/g, '&quot;') + '"></label>';
+      } else {
+        html += '<h4>' + String(tm.name || ('Team ' + (tm.index + 1))) + '</h4>';
+      }
+      html += '<ul class="v117-team-players">';
+      (tm.players || []).forEach((p) => {
+        const picked = swapPick && lc(swapPick.name) === lc(p.name) && Number(swapPick.team) === tm.index;
+        html += '<li class="v117-team-player' + (picked ? ' is-picked' : '') + '">' +
+          '<span>' + String(p.name || '') + '</span>' +
+          '<span class="v117-team-acts">';
+        teams.forEach((other) => {
+          if (other.index === tm.index) return;
+          html += '<button type="button" data-act="move" data-player="' + String(p.name).replace(/"/g, '&quot;') +
+            '" data-from="' + tm.index + '" data-to="' + other.index + '">Move to ' + String(other.name || ('Team ' + (other.index + 1))) + '</button>';
+        });
+        html += '<button type="button" data-act="swap" data-player="' + String(p.name).replace(/"/g, '&quot;') +
+          '" data-from="' + tm.index + '">' + (picked ? 'Picked' : 'Swap') + '</button>';
+        html += '</span></li>';
+      });
+      html += '</ul></section>';
+    });
+    html += '<button type="button" class="v117-team-done" data-act="close">Done</button></div>';
+    sheet.innerHTML = html;
+    sheet.hidden = false;
+    placeSheet();
+  }
+
+  function showError(msg) {
+    const el = byId('v117-team-error');
+    if (!el) return;
+    if (!msg) { el.hidden = true; el.textContent = ''; return; }
+    el.hidden = false;
+    el.textContent = msg;
+  }
+
+  function commitResult(result) {
+    if (!result || !result.ok) {
+      showError((result && result.error) || 'That team change is not allowed.');
+      return false;
+    }
+    setLive(result.game);
+    if (!setupOpen) applyToEngine(result.game);
+    else applySetupDraft(result.game);
+    swapPick = null;
+    renderSheet();
+    return true;
+  }
+
+  function applySetupDraft(game) {
+    const t = gameType(game);
+    if (t === 'euchre' && global.EuchreSetup && typeof EuchreSetup.setTeams === 'function') {
+      EuchreSetup.setTeams(getTeams(game));
+    }
+    if (t === 'nertz') {
+      global.TallyItV117NertzSetup = { teams: getTeams(game), mode: 'teams' };
+    }
+    if (t === 'tickettoride' && global.TicketToRideSetup && typeof TicketToRideSetup.setTeams === 'function') {
+      TicketToRideSetup.setTeams(getTeams(game));
+    }
+    if (t === 'backgammon' && global.BackgammonSetup && typeof BackgammonSetup.setTeams === 'function') {
+      BackgammonSetup.setTeams(getTeams(game));
+    }
+  }
+
+  function onSheetClick(e) {
+    const btn = e.target.closest && e.target.closest('[data-act]');
+    if (!btn) return;
+    const act = btn.getAttribute('data-act');
+    if (act === 'close') { close(); return; }
+    const game = liveGame();
+    if (!game) return;
+    if (act === 'move') {
+      commitResult(movePlayer(workingCopy(game), {
+        name: btn.getAttribute('data-player'),
+        teamIndex: Number(btn.getAttribute('data-from'))
+      }, Number(btn.getAttribute('data-to'))));
+      return;
+    }
+    if (act === 'swap') {
+      const pick = { name: btn.getAttribute('data-player'), team: Number(btn.getAttribute('data-from')) };
+      if (!swapPick) { swapPick = pick; renderSheet(); return; }
+      if (lc(swapPick.name) === lc(pick.name) && swapPick.team === pick.team) { swapPick = null; renderSheet(); return; }
+      commitResult(swapPlayers(workingCopy(game), swapPick, pick));
+    }
+  }
+
+  function onSheetChange(e) {
+    const input = e.target;
+    if (!input || !input.getAttribute || input.getAttribute('data-rename') == null) return;
+    const game = liveGame();
+    if (!game) return;
+    commitResult(renameTeam(workingCopy(game), Number(input.getAttribute('data-rename')), input.value));
+  }
+
+  function open(game) {
+    setupOpen = false;
+    draftGame = workingCopy(game || current());
+    swapPick = null;
+    ensureSheet();
+    sheet.removeEventListener('click', onSheetClick);
+    sheet.addEventListener('click', onSheetClick);
+    sheet.removeEventListener('change', onSheetChange);
+    sheet.addEventListener('change', onSheetChange);
+    renderSheet();
+  }
+
+  function close() {
+    if (sheet) { sheet.hidden = true; sheet.innerHTML = ''; }
+    draftGame = null;
+    setupOpen = false;
+    swapPick = null;
+  }
+
+  function setupPlayersFromChips() {
+    const names = [];
+    doc.querySelectorAll('#player-chips .player-chip').forEach((c) => {
+      const t = (c.textContent || '').replace(/You/g, '').replace(/×/g, '').trim();
+      if (t) names.push(t);
+    });
+    return names;
+  }
+
+  function buildSetupGame(gameId) {
+    const names = setupPlayersFromChips();
+    if (gameId === 'euchre') {
+      if (names.length !== 4) return { ok: false, error: 'Euchre needs exactly 4 players — two partnerships of two.' };
+      const EU = global.EuchreLogic;
+      const started = EU && EU.createGame ? EU.createGame(names) : null;
+      if (!started || !started.ok) return { ok: false, error: (started && started.error) || 'Could not open Euchre teams.' };
+      return { ok: true, game: { type: 'euchre', eu: started.state, players: started.state.players.slice(), setupTeams: true } };
+    }
+    if (gameId === 'nertz') {
+      const NZ = global.NertzLogic;
+      if (!NZ) return { ok: false, error: 'Nertz is not ready.' };
+      const g = { type: 'nertz', nertzMode: 'solo', players: names.map((name) => ({ name })), setupTeams: true };
+      NZ.nzNormalize(g);
+      NZ.nzSetMode(g, 'teams', { force: true });
+      return { ok: true, game: g };
+    }
+    if (gameId === 'tickettoride') {
+      const TTR = global.TallyItTicketToRide;
+      const pending = global.TicketToRideSetup && TicketToRideSetup.pending ? TicketToRideSetup.pending(names.map((name) => ({ name: name }))) : null;
+      if (!pending || pending.mode !== 'teams') return { ok: false, error: 'Switch Ticket to Ride to Teams first.' };
+      const started = TTR.createGame(pending.sides, { mode: 'teams' });
+      if (!started.ok) return started;
+      return { ok: true, game: { type: 'tickettoride', ttr: started.state, setupTeams: true } };
+    }
+    if (gameId === 'backgammon') {
+      const BG = global.TallyItBackgammon;
+      const pending = global.BackgammonSetup && BackgammonSetup.pending ? BackgammonSetup.pending(names.map((name) => ({ name: name }))) : null;
+      if (!pending || pending.mode !== 'teams') return { ok: false, error: 'Switch Backgammon to Teams first.' };
+      const started = BG.createGame(pending.sides, { mode: 'teams' });
+      if (!started.ok) return started;
+      return { ok: true, game: { type: 'backgammon', bg: started.state, setupTeams: true } };
+    }
+    return { ok: false, error: 'This game does not use teams.' };
+  }
+
+  function openSetup(gameId) {
+    const built = buildSetupGame(gameId);
+    if (!built.ok) {
+      if (typeof global.alert === 'function') global.alert(built.error);
+      return false;
+    }
+    setupOpen = true;
+    setupDraft = built.game;
+    swapPick = null;
+    ensureSheet();
+    sheet.addEventListener('click', onSheetClick);
+    sheet.addEventListener('change', onSheetChange);
+    renderSheet();
+    return true;
+  }
+
+  function currentSetupGameId() {
+    const scr = byId('setup-screen');
+    if (!scr) return '';
+    const cls = Array.from(scr.classList || []);
+    const hit = cls.find((c) => c.indexOf('setup-theme-') === 0);
+    return hit ? hit.replace('setup-theme-', '') : '';
+  }
+
+  function ensureSetupButton() {
+    const host = byId('setup-players-section');
+    if (!host) return;
+    let btn = byId('v117-setup-edit-teams');
+    const gid = currentSetupGameId();
+    const show = gid === 'euchre' || gid === 'nertz' ||
+      (gid === 'tickettoride' && global.TicketToRideSetup && TicketToRideSetup.mode && TicketToRideSetup.mode() === 'teams') ||
+      (gid === 'backgammon' && global.BackgammonSetup && BackgammonSetup.mode && BackgammonSetup.mode() === 'teams');
+    if (!show) { if (btn) btn.hidden = true; return; }
+    if (!btn) {
+      btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.id = 'v117-setup-edit-teams';
+      btn.className = 'v117-setup-edit-teams';
+      btn.textContent = 'Edit teams';
+      btn.addEventListener('click', () => openSetup(currentSetupGameId()));
+      host.parentNode.insertBefore(btn, host.nextSibling);
+    }
+    btn.hidden = false;
+  }
+
+  function onViewport() { placeSheet(); }
+
+  function init() {
+    ensureSheet();
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', onViewport);
+      global.visualViewport.addEventListener('scroll', onViewport);
+    }
+    global.addEventListener('resize', onViewport);
+    const scr = byId('setup-screen');
+    if (scr) {
+      const mo = new MutationObserver(() => ensureSetupButton());
+      mo.observe(scr, { attributes: true, attributeFilter: ['class'] });
+      const chips = byId('player-chips');
+      if (chips) mo.observe(chips, { childList: true, subtree: true });
+    }
+    ensureSetupButton();
+    global.setInterval(ensureSetupButton, 800);
+  }
+
+  const api = Object.assign({}, PURE, { open: open, close: close, openSetup: openSetup, render: renderSheet });
+  global.TallyItV117Teams = api;
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
+  else init();
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
