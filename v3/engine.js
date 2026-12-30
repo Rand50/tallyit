@@ -4331,7 +4331,7 @@
     const best = g.rounds.length ? (rules.lowWins ? Math.min(...scores) : Math.max(...scores)) : null;
     const step = (i, k, dir, lbl) => `<button type="button" class="oh-step-btn" aria-label="${lbl}" onclick="OhHellUI.step(${i},'${k}',${dir})"${over ? ' disabled' : ''}>${dir < 0 ? '&minus;' : '+'}</button>`;
     const rows = byId('oh-player-rows');
-    if (rows) rows.innerHTML = g.players.map((p, i) => {
+    if (rows) rows.innerHTML = '<div class="oh-col-heads" aria-hidden="true"><span>Bid</span><span>Won</span></div>' + g.players.map((p, i) => {
       const e = g.ohDraft[i], exact = complete && e.tricksWon === e.bid, isDealer = i === dealer && !over;
       const viol = isDealer && lv.violation;
       const pts = exact ? rules.exactBonus + e.tricksWon : rules.missPointsPerTrick * e.tricksWon;

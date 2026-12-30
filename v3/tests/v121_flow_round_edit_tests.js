@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const BUILD = 'v121-flow-round-edit-2026-12-29';
+const BUILD = 'v122-spacing-2026-12-29';
 
 const OH = require('../ohhell_scoring.js');
 const HT = require('../hearts_scoring.js');

@@ -91,7 +91,7 @@ async function clearOfDock(P, selector) {
         const el = document.getElementById('tt-build-stamp');
         return { meta: m ? m.getAttribute('content') : '', stamp: el ? el.textContent : '' };
       });
-      check(vp.n + ' build stamp', stamp.meta === 'v121-flow-round-edit-2026-12-29', stamp);
+      check(vp.n + ' build stamp', stamp.meta === 'v122-spacing-2026-12-29', stamp);
 
       await startGame(P, 'nertz', ['Ann', 'Bo']);
       await scrollBottom(P);
@@ -180,7 +180,7 @@ async function clearOfDock(P, selector) {
       await P.click('#btn-header-menu');
       await L.sleep(200);
       const menuStamp = await P.evaluate(() => (document.getElementById('tt-build-stamp') || {}).textContent || '');
-      check(vp.n + ' Account menu shows v114 stamp', /v121-flow-round-edit-2026-12-29/.test(menuStamp), menuStamp);
+      check(vp.n + ' Account menu shows v114 stamp', /v122-spacing-2026-12-29/.test(menuStamp), menuStamp);
       if (vp.n === '390') await P.screenshot({ path: path.join(OUT, 'v114-account-stamp-390.png'), fullPage: false });
 
       await ctx.close();

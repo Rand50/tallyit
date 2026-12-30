@@ -36,6 +36,13 @@ const check = (n, c, x) => {
   await P.reload({ waitUntil: 'networkidle' });
   await P.evaluate(() => window.__fireAuth('SIGNED_IN', { access_token: 'x', user: { id: 'user-dev-1', email: 'rand@example.com' } }));
   await L.sleep(900);
+  await P.evaluate(() => {
+    const later = document.querySelector('#tt-install-tip [data-tt-install-later]');
+    if (later) later.click();
+    const tip = document.getElementById('tt-install-tip');
+    if (tip) tip.hidden = true;
+  });
+  await L.sleep(120);
 
   await P.evaluate(() => window.showView && window.showView('history'));
   await L.sleep(400);
@@ -52,7 +59,7 @@ const check = (n, c, x) => {
   });
   check('History Matches | Stats | Rivals renders', hist.labels.join('|') === 'Matches|Stats|Rivals', hist);
   check('History has zero horizontal overflow', hist.overflow <= 0, hist);
-  check('combined build stamp is live', hist.build === 'v121-flow-round-edit-2026-12-29', hist);
+  check('combined build stamp is live', hist.build === 'v122-spacing-2026-12-29', hist);
   await P.click('[data-ps-mode="stats"]');
   await L.sleep(200);
   const stats = await P.evaluate(() => /Personal Bests|win streak|Stats/i.test(document.getElementById('view-history').innerText));
@@ -103,16 +110,21 @@ const check = (n, c, x) => {
     };
   });
   check('Catan scoring started without floating Dice', catan.type === 'catan' && !catan.diceVisible && catan.extras, catan);
+  const catanDice = await P.evaluate(() => {
+    const btn = document.getElementById('btn-dice');
+    const r = btn && btn.getBoundingClientRect();
+    return { visible: !!(btn && !btn.hidden && r && r.height > 2 && getComputedStyle(btn).display !== 'none') };
+  });
+  check('Catan header holds the Dice button', catanDice.visible, catanDice);
   await P.click('#btn-extras');
   await L.sleep(200);
   const catanExtras = await P.evaluate(() => {
     const menu = document.getElementById('tt-extras-menu');
     return {
-      dice: !!(menu && /Dice Roller/.test(menu.textContent || '')),
       board: !!(menu && menu.querySelector('[data-tool="catan-board"]'))
     };
   });
-  check('Catan Extras holds Dice Roller and Board', catanExtras.dice && catanExtras.board, catanExtras);
+  check('Catan Extras holds Board', catanExtras.board, catanExtras);
   await P.keyboard.press('Escape');
   await L.sleep(120);
 

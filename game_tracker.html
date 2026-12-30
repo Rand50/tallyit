@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v121-flow-round-edit-2026-12-29">
+<meta name="score-tracker-build" content="v122-spacing-2026-12-29">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -8710,6 +8710,8 @@ body.theme-ohhell .oh-meta-val {
   color: var(--oh-ink);
   white-space: nowrap;
 }
+
+body.theme-ohhell .oh-col-heads { display: none; }
 
 
 body.theme-ohhell .oh-status-bar {
@@ -31983,9 +31985,384 @@ body.theme-hearts .ht-controls {
 }
 
 </style>
+<style id="v122-spacing-css">
+/* v122 spacing: keep Score Round / Record Hand / Confirm / Pass-Swap / Catan
+   actions above the dock at 402x874, and as close as possible at 375x667.
+   Flip 7, Spoons, and Backgammon use the same phone-only clearance.
+   iPad Nertz Confirm and desktop Catan Reset Scores also clear the dock.
+   Other iPad/desktop layouts stay on the v121 rules. Art stays; tap targets
+   stay 44px; text sizes stay the same. */
+
+@media (max-width: 699px) {
+  /* Overlay header already reserves the cluster. These shells were adding
+     --tt-sat-c a second time, which opened the empty band under the buttons. */
+  body.theme-ohhell.tt-extras-header-overlay #oh-shell,
+  body.theme-hearts.tt-extras-header-overlay #ht-shell,
+  body.theme-qwirkle.tt-extras-header-overlay #qw-shell {
+    padding-top: 2px;
+  }
+  body.theme-catan #catan-board {
+    /* 402 needs ~42px so the header card clears the overlay buttons; 375 only needs a few px. */
+    padding-top: max(4px, calc(var(--tt-sat-c) - var(--tt-sat) + 4px));
+  }
+
+  /* ----- Oh Hell ----- */
+  body.theme-ohhell #oh-shell { padding-left: 8px; padding-right: 8px; padding-bottom: 8px; }
+  body.theme-ohhell .oh-ledger-frame { padding: 6px; }
+  body.theme-ohhell .oh-corner-pips { top: 40px; width: 26px; height: 30px; }
+  body.theme-ohhell .oh-header { padding: 0 20px 0; }
+  body.theme-ohhell .oh-round-row { margin: 0; }
+  body.theme-ohhell .oh-ornament-rule { display: flex; margin: 0 auto; }
+  body.theme-ohhell .oh-title { line-height: 1; }
+  body.theme-ohhell .oh-player-rows { gap: 3px; margin-bottom: 4px; }
+  body.theme-ohhell .oh-meta-grid { gap: 6px; margin-bottom: 4px; }
+  body.theme-ohhell .oh-meta-box { padding: 4px 6px; min-height: 44px; }
+  body.theme-ohhell .oh-status-bar { margin-bottom: 2px; padding: 2px 8px; }
+  body.theme-ohhell .oh-header { padding-top: 0; padding-bottom: 0; }
+  body.theme-ohhell .oh-meta-grid { margin-bottom: 2px; }
+  body.theme-ohhell .oh-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 5px;
+    row-gap: 1px;
+    padding: 3px 4px;
+  }
+  body.theme-ohhell .oh-row-left { display: contents; }
+  body.theme-ohhell .oh-row-head { grid-column: 1; grid-row: 1; }
+  body.theme-ohhell .oh-controls {
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 4px;
+  }
+  body.theme-ohhell .oh-row-right {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    padding-left: 5px;
+  }
+  body.theme-ohhell .oh-stepper-group {
+    display: grid;
+    grid-template-columns: 44px 44px 44px;
+    grid-template-rows: auto 44px;
+    justify-items: center;
+    align-items: center;
+    padding: 0;
+    gap: 0;
+    flex: 0 0 auto;
+  }
+  body.theme-ohhell .oh-stepper-lbl {
+    display: block;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    padding: 0;
+    text-align: center;
+  }
+  body.theme-ohhell .oh-step-btn,
+  body.theme-ohhell .oh-step-val { grid-row: 2; }
+  body.theme-ohhell .oh-pts-box { min-width: 52px; width: 52px; padding: 4px 4px; }
+  body.theme-ohhell .oh-pts-num { line-height: 1; }
+  body.theme-ohhell .oh-pts-lbl { padding: 0 2px; }
+  body.theme-ohhell .oh-specials {
+    grid-template-columns: 44px 1fr;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  body.theme-ohhell .oh-player-rows { margin-bottom: 4px; }
+  body.theme-ohhell .oh-cta-wrap { margin-top: 6px; }
+  body.theme-ohhell .oh-card-emblem,
+  body.theme-ohhell .oh-card-emblem svg { width: 44px; }
+  body.theme-ohhell .oh-special-stack { display: flex; flex-direction: column; gap: 6px; }
+  body.theme-ohhell .oh-special-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--oh-line);
+    background: var(--oh-card);
+  }
+  body.theme-ohhell .oh-special-row .oh-special-card {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  body.theme-ohhell .oh-special-row:has(.oh-special-card.is-warning) {
+    border-color: var(--oh-warn);
+    background: var(--oh-warn-soft);
+  }
+  body.theme-ohhell .oh-bonus-card { padding: 4px 8px; min-height: 44px; }
+  body.theme-ohhell .oh-sp-title { white-space: nowrap; }
+  body.theme-ohhell .oh-sp-sub { display: block; }
+  body.theme-ohhell .oh-cta-btn { min-height: 44px; }
+  body.theme-ohhell .oh-history-drawer { margin-top: 6px; }
+  body.theme-ohhell .oh-history-summary { padding: 6px 10px; }
+
+  /* ----- Hearts ----- */
+  body.theme-hearts #ht-shell { padding-left: 8px; padding-right: 8px; padding-bottom: 8px; }
+  body.theme-hearts .ht-ledger-frame { padding: 6px; }
+  body.theme-hearts .ht-corner-pips { top: 40px; width: 26px; height: 30px; }
+  body.theme-hearts .ht-header { padding: 0 20px 0; }
+  body.theme-hearts .ht-hand-row { margin: 0; }
+  body.theme-hearts .ht-title { line-height: 1; }
+  body.theme-hearts .ht-ornament-rule { margin: 0 auto; }
+  body.theme-hearts .ht-meta-grid { gap: 6px; margin-bottom: 4px; }
+  body.theme-hearts .ht-meta-box { padding: 4px 6px; }
+  body.theme-hearts .ht-meta-val { line-height: 1; }
+  body.theme-hearts .ht-status-bar { margin-bottom: 4px; padding: 4px 8px; }
+  body.theme-hearts .ht-player-rows { gap: 3px; margin-bottom: 4px; }
+  body.theme-hearts .ht-row {
+    column-gap: 6px;
+    row-gap: 1px;
+    padding: 2px 6px;
+  }
+  body.theme-hearts .ht-row-head { min-height: 0; }
+  body.theme-hearts .ht-controls { flex-wrap: nowrap; gap: 3px; }
+  body.theme-hearts .ht-chip-btn { padding: 0 6px; }
+  body.theme-hearts .ht-pts-box { min-width: 52px; width: auto; padding: 4px 6px; }
+  body.theme-hearts .ht-pts-num { line-height: 1; }
+  body.theme-hearts .ht-pts-lbl { padding: 0 2px; }
+  body.theme-hearts .ht-specials {
+    grid-template-columns: 44px 1fr;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  body.theme-hearts .ht-card-emblem,
+  body.theme-hearts .ht-card-emblem svg { width: 44px; }
+  body.theme-hearts .ht-special-stack { display: flex; flex-direction: column; gap: 6px; }
+  body.theme-hearts .ht-special-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 4px 8px;
+    border-radius: 9px;
+    border: 1px solid var(--ht-line);
+    background: var(--ht-card);
+  }
+  body.theme-hearts .ht-special-row .ht-special-card {
+    flex: 1;
+    min-width: 0;
+    padding: 2px 0;
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+  }
+  body.theme-hearts .ht-moon-card { padding: 4px 8px; min-height: 44px; }
+  body.theme-hearts .ht-sp-title { white-space: nowrap; }
+  body.theme-hearts .ht-sp-sub { display: block; }
+  body.theme-hearts .ht-cta-wrap { margin-top: 0; }
+  body.theme-hearts .ht-header { padding-bottom: 0; }
+  body.theme-hearts .ht-cta-btn { min-height: 44px; }
+  body.theme-hearts .ht-history-drawer { margin-top: 6px; }
+  body.theme-hearts .ht-history-summary { padding: 6px 10px; }
+
+  /* ----- Nertz ----- */
+  body.theme-nertz #view-active { padding-left: 8px; padding-right: 8px; padding-bottom: 0; }
+  body.theme-nertz .nz-frame { padding: 8px 10px 10px; }
+  body.theme-nertz .nz-head { padding: 0; }
+  body.theme-nertz .nz-sub-row { margin: 0; }
+  body.theme-nertz .nz-fan-wrap { height: 38px; margin: 0 auto 2px; overflow: visible; }
+  body.theme-nertz .nz-fan-svg { width: 164px; height: 37px; }
+  body.theme-nertz .nz-title-row { margin-top: 2px; gap: 8px; }
+  body.theme-nertz .nz-rule { margin: 2px auto; }
+  body.theme-nertz .nz-mode-bar { margin: 4px 0 10px; }
+  body.theme-nertz .nz-roster {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0 0 6px;
+  }
+  body.theme-nertz .nz-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 54px;
+    padding: 4px 12px 4px 5px;
+  }
+  body.theme-nertz .nz-name { max-width: none; }
+  body.theme-nertz .nz-deck-btn { flex-basis: 44px; width: 44px; height: 44px; }
+  body.theme-nertz .nz-deck-svg { width: 36px; height: 36px; }
+  body.theme-nertz .nz-scorer { padding: 6px 8px 8px; }
+  body.theme-nertz .nz-scorer-head { margin-bottom: 4px; }
+  body.theme-nertz .nz-delta-wrap { padding: 4px 6px; }
+  body.theme-nertz .nz-quick-row { margin-top: 4px; gap: 4px; }
+  body.theme-nertz .nz-got-nertz { margin-top: 4px; height: 44px; }
+  body.theme-nertz .nz-net-input { height: 44px; }
+  body.theme-nertz .nz-preview-wrap {
+    text-align: center;
+    margin-top: 6px;
+    padding: 6px 10px 8px;
+  }
+  body.theme-nertz .nz-preview-label,
+  body.theme-nertz .nz-preview-val { display: inline; }
+  body.theme-nertz .nz-preview-val { margin: 0 0 0 8px; }
+  body.theme-nertz .nz-confirm { height: 44px; margin-top: 14px; }
+  body.theme-nertz .nz-progress { margin: 0 0 4px; }
+
+  /* ----- Qwirkle ----- */
+  body.theme-qwirkle #qw-shell { padding-left: 10px; padding-right: 10px; padding-bottom: 4px; }
+  body.theme-qwirkle .qw-header { margin-bottom: 0; }
+  body.theme-qwirkle #qw-shell { padding-top: 0; }
+  body.theme-qwirkle .qw-title { line-height: 1; }
+  body.theme-qwirkle .qw-turn-row { margin-top: 2px; }
+  body.theme-qwirkle .qw-tile-strip { gap: 4px; margin-bottom: 2px; }
+  body.theme-qwirkle .qw-player-cards { gap: 4px; margin-bottom: 2px; }
+  body.theme-qwirkle .qw-pcard { padding: 1px 4px 1px; gap: 0; min-height: 0; }
+  body.theme-qwirkle .qw-ptotal { margin-top: 2px; overflow: hidden; }
+  body.theme-qwirkle .qw-header { margin-bottom: 0; }
+  body.theme-qwirkle .qw-tile-strip { margin-bottom: 0; }
+  body.theme-qwirkle .qw-ptile { width: 28px; height: 28px; }
+  body.theme-qwirkle .qw-points-panel { padding: 2px 6px 2px; }
+  body.theme-qwirkle .qw-panel-head { margin-bottom: 0; }
+  body.theme-qwirkle .qw-turn-total { margin-bottom: 2px; padding: 2px 6px 2px 10px; }
+  body.theme-qwirkle .qw-chip-grid { gap: 4px; margin-bottom: 2px; }
+  body.theme-qwirkle .qw-chip { aspect-ratio: auto; min-height: 44px; height: 44px; }
+  body.theme-qwirkle .qw-custom-row { margin-bottom: 4px; }
+  body.theme-qwirkle .qw-bonus { min-height: 44px; }
+  body.theme-qwirkle .qw-cta-wrap { margin-top: 0; padding: 0; }
+  body.theme-qwirkle .qw-cta-btn { min-height: 44px; }
+  body.theme-qwirkle .qw-custom-input,
+  body.theme-qwirkle .qw-custom-add { height: 44px; }
+  body.theme-qwirkle .qw-history-drawer { margin-top: 2px; }
+  body.theme-qwirkle .qw-cta-btn { min-height: 44px; height: 44px; }
+
+  /* ----- Catan ----- */
+  body.theme-catan #catan-board .cg-frame { margin: 0 0 3px; padding: 2px; }
+  body.theme-catan #catan-board .cg-header-card { padding: 1px 8px 1px; }
+  body.theme-catan #catan-board .cg-divider { margin: 0 auto; }
+  body.theme-catan #catan-board .cg-ribbon { height: 18px; margin: 0 -2px 0; }
+  body.theme-catan #catan-board .cg-leader-card { padding: 0 6px; }
+  body.theme-catan #catan-board #leaderboard {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 6px;
+  }
+  body.theme-catan #catan-board .cg-row {
+    min-height: 44px;
+    padding: 0 2px;
+    grid-template-columns: 32px minmax(78px, 1fr) auto 34px;
+    column-gap: 3px;
+  }
+  body.theme-catan #catan-board .cg-shield { width: 30px; height: 32px; }
+  body.theme-catan #catan-board .cg-stars svg { width: 13px; height: 13px; }
+  body.theme-catan #catan-board .cg-vp { min-width: 32px; }
+  body.theme-catan #catan-board .cg-adjust-card { padding: 0 6px 0; }
+  body.theme-catan #catan-board .cg-adjust-row { margin: 0; }
+  body.theme-catan #catan-board .cg-adj-val { line-height: 1; }
+  body.theme-catan #catan-board .cg-actions { padding: 1px 2px 0; }
+  body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 2px; }
+  body.theme-catan #catan-board .cg-footer { padding: 3px; }
+
+  /* Overlay header already reserved --tt-sat-c on #view-active. These three
+     shells added it again, which pushed the scoring controls under the dock. */
+  body.theme-flip7.tt-extras-header-overlay .f7-top {
+    padding-top: .35rem;
+    padding-bottom: .3rem;
+  }
+  body.theme-flip7 .f7-sub { margin: .1rem .15rem .25rem; }
+  body.theme-flip7 .f7-board.scoring { gap: .28rem; }
+  body.theme-flip7 .f7-drawer { margin-top: .35rem; gap: .35rem; }
+  body.theme-flip7 .f7-preview { padding: .4rem .7rem; }
+  body.theme-flip7 .f7-pv-cards { margin-top: .25rem; min-height: 28px; }
+  body.theme-flip7 .f7-pad { padding: 8px; }
+  body.theme-flip7 .f7-pad-head { margin-bottom: 6px; }
+  body.theme-flip7 .f7-grid { gap: 6px; }
+  body.theme-flip7 .f7-key { height: 44px; }
+  body.theme-flip7 .f7-key.mod { height: 44px; }
+
+  body.theme-spoons.tt-extras-header-overlay .sp-topbar { padding-top: 8px; }
+  body.theme-spoons .sp-head { padding: 0 0 6px; }
+  body.theme-spoons .sp-tray { margin: 0 0 6px; }
+  body.theme-spoons .sp-tray-inner { min-height: 0; padding: 8px 10px 6px; }
+  body.theme-spoons .sp-tableau { height: clamp(112px, 32vw, 148px); }
+  body.theme-spoons .sp-pcard { width: clamp(56px, 16vw, 74px); }
+  body.theme-spoons .sp-fan-spoon { height: clamp(84px, 24vw, 118px); }
+  body.theme-spoons .sp-row { min-height: 44px; padding: 2px 6px; }
+  body.theme-spoons .sp-missed { min-height: 44px; }
+
+  body.theme-backgammon.tt-extras-header-overlay .bg-topbar {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  body.theme-backgammon .bg-board {
+    padding-top: clamp(44px, 12vw, 72px);
+    padding-bottom: 10px;
+  }
+  body.theme-backgammon .bg-plaques { gap: 8px; margin: 0 0 6px; }
+  body.theme-backgammon .bg-plaque { min-height: 72px; padding: 6px 6px 6px; }
+  body.theme-backgammon .bg-cube-wrap { gap: 4px; margin: 2px 0 4px; }
+  body.theme-backgammon .bg-cube-stage { width: 72px; height: 72px; }
+  body.theme-backgammon .bg-cube,
+  body.theme-backgammon .bg-cube-face { width: 68px; height: 68px; }
+  body.theme-backgammon .bg-cube-hint { width: 64px; height: 64px; }
+  body.theme-backgammon .bg-prompt { margin: 0 0 4px; }
+  body.theme-backgammon .bg-chips { gap: 4px; margin: 0 0 4px; }
+  body.theme-backgammon .bg-chip { min-height: 52px; }
+}
+
+/* iPad: lift Nertz Confirm · Next above the dock at scroll 0. */
+@media (min-width: 700px) and (max-width: 1024px) {
+  body.theme-nertz .nz-frame { padding: 8px 10px 10px; }
+  body.theme-nertz .nz-head { padding: 0 4px 4px; }
+  body.theme-nertz .nz-fan-wrap { height: 34px; margin: -2px auto 0; }
+  body.theme-nertz .nz-fan-svg { width: 168px; height: 36px; }
+  body.theme-nertz .nz-rule { margin: 4px auto 4px; }
+  body.theme-nertz .nz-mode-bar { margin: 4px 0 2px; }
+  body.theme-nertz .nz-roster {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin: 6px 0 8px;
+  }
+  body.theme-nertz .nz-row { padding: 5px 10px 5px 5px; }
+  body.theme-nertz .nz-scorer { padding: 8px 10px 10px; }
+  body.theme-nertz .nz-scorer-head { margin-bottom: 6px; }
+  body.theme-nertz .nz-delta-wrap { padding: 6px 8px 8px; }
+  body.theme-nertz .nz-quick-row { margin-top: 6px; }
+  body.theme-nertz .nz-got-nertz { margin-top: 6px; }
+  body.theme-nertz .nz-preview-wrap { margin-top: 6px; padding-top: 6px; }
+  body.theme-nertz .nz-preview-val { margin: 2px 0 6px; }
+  body.theme-nertz .nz-progress,
+  body.theme-nertz .nz-winner-banner { grid-column: 1 / -1; }
+}
+
+/* Desktop: lift Catan Reset Scores above the dock at scroll 0. */
+@media (min-width: 1200px) {
+  body.theme-catan #catan-board { padding-top: calc(4px + var(--tt-sat-c)); padding-bottom: 8px; }
+  body.theme-catan #catan-board .cg-frame { margin: 0 0 4px; padding: 3px; }
+  body.theme-catan #catan-board .cg-header-card { padding: 6px 10px 5px; }
+  body.theme-catan #catan-board .cg-divider { margin: 2px auto; }
+  body.theme-catan #catan-board .cg-ribbon { height: 24px; margin: 0 -2px 2px; }
+  body.theme-catan #catan-board .cg-adjust-card { padding: 3px 8px 2px; }
+  body.theme-catan #catan-board .cg-act { margin: 0 0 3px; }
+  body.theme-catan #catan-board .cg-footer { padding: 3px; }
+}
+
+/* 375-wide phones: keep Bid and Won side by side. POINTS stays on the name row
+   when the stepper pair and the score box cannot share one line. */
+@media (max-width: 390px) {
+  body.theme-ohhell .oh-row { row-gap: 5px; }
+  body.theme-ohhell .oh-controls {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  body.theme-ohhell .oh-row-right { grid-row: 1; }
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v121-flow-round-edit-2026-12-29 -->
+<!-- Build: v122-spacing-2026-12-29 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -32115,7 +32492,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v121-flow-round-edit-2026-12-29</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v122-spacing-2026-12-29</div>
         </div>
       </div>
     </div>
@@ -64861,7 +65238,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const best = g.rounds.length ? (rules.lowWins ? Math.min(...scores) : Math.max(...scores)) : null;
     const step = (i, k, dir, lbl) => `<button type="button" class="oh-step-btn" aria-label="${lbl}" onclick="OhHellUI.step(${i},'${k}',${dir})"${over ? ' disabled' : ''}>${dir < 0 ? '&minus;' : '+'}</button>`;
     const rows = byId('oh-player-rows');
-    if (rows) rows.innerHTML = g.players.map((p, i) => {
+    if (rows) rows.innerHTML = '<div class="oh-col-heads" aria-hidden="true"><span>Bid</span><span>Won</span></div>' + g.players.map((p, i) => {
       const e = g.ohDraft[i], exact = complete && e.tricksWon === e.bid, isDealer = i === dealer && !over;
       const viol = isDealer && lv.violation;
       const pts = exact ? rules.exactBonus + e.tricksWon : rules.missPointsPerTrick * e.tricksWon;

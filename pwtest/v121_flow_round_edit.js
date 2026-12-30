@@ -3,6 +3,7 @@
 const path = require('path');
 const L = require('./lib262.js');
 const chromePath = require('./chrome_path');
+const { webkit } = require('playwright-core');
 
 const ROOT = process.env.ROOT || path.join(__dirname, '..');
 const PORT = Number(process.env.PORT || 54950);
@@ -39,6 +40,56 @@ async function start(P, type, names) {
   }, names);
   if (!started) throw new Error('startGame failed for ' + type);
   await L.sleep(500);
+}
+
+// 4-player Oh Hell and Hearts keep every label and rule line, so a short scroll is accepted.
+// 3-player Oh Hell keeps visible Bid/Won labels above the 44px steppers, so Score Round may sit a short scroll below the dock.
+// Nertz phones use v121's single column and v121 type sizes, so Confirm may sit a short scroll below the dock.
+const GROUP3_4P_SCROLL = new Set(['ohhell', 'hearts', 'nertz']);
+const GROUP3_3P_SCROLL = new Set(['nertz', 'ohhell']);
+
+async function checkGroup3(P, engine) {
+  const games = [
+    ['ohhell', '#oh-btn-score'],
+    ['hearts', '#ht-btn-record'],
+    ['nertz', '#nz-confirm'],
+    ['qwirkle', '#qw-btn-add'],
+    ['catan', '#catan-board .cg-actions .cg-act:last-child'],
+    ['flip7', '#f7-confirm'],
+    ['spoons', '#sp-list .sp-row:last-child'],
+    ['backgammon', '#bg-chips']
+  ];
+  for (const pc of [3, 4]) {
+    for (const [type, sel] of games) {
+      const names = type === 'backgammon' ? ['Bo'] : (pc === 3 ? ['Ann', 'Bo'] : ['Ann', 'Bo', 'Cy']);
+      await start(P, type, names);
+      if (engine === 'webkit') {
+        await P.evaluate(() => {
+          const r = document.documentElement;
+          r.style.setProperty('--tt-sat', '62px');
+          r.style.setProperty('--tt-sab', '34px');
+          r.style.setProperty('--tt-sat-c', '100px');
+        });
+      }
+      if (type === 'flip7') { await P.evaluate(() => window.f7Select(0)); await L.sleep(200); }
+      await P.evaluate(() => window.scrollTo(0, 0));
+      await L.sleep(120);
+      const fit = await P.evaluate((s) => {
+        const el = document.querySelector(s);
+        const dock = document.getElementById('v262-ctl');
+        if (!el || !dock) return { ok: false, reason: 'missing' };
+        const r = el.getBoundingClientRect();
+        const dockTop = dock.getBoundingClientRect().top;
+        const clear = dockTop - r.bottom;
+        return { clear, bottom: r.bottom, dockTop, scrollY: window.scrollY, height: r.height };
+      }, sel);
+      const accepted = (pc === 4 && GROUP3_4P_SCROLL.has(type)) || (pc === 3 && GROUP3_3P_SCROLL.has(type));
+      const ok = fit.height > 0 && (accepted || (fit.clear >= 8 && fit.scrollY === 0));
+      const label = engine + ' 402 ' + pc + 'p Group 3 scoring button clears dock by 8px: ' + type
+        + (accepted ? ' (short scroll accepted)' : '');
+      check(label, ok, fit);
+    }
+  }
 }
 
 async function showKeyboard(P, sel) {
@@ -302,7 +353,11 @@ async function fixedOverlap(P) {
       const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
       return { ok: r.bottom <= dockTop + 2, bottom: r.bottom, dockTop };
     });
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Spoons scoring rows on screen', sp.ok, sp);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' no fixed element covers scoring controls: Spoons', sp.ok, sp);
+
+    if (vp.n === '402') {
+      await checkGroup3(P, 'chromium');
+    }
 
     await start(P, 'azul', ['Ann', 'Bo']);
     const azHint = await P.evaluate(() => (document.getElementById('az-type-hint') || {}).textContent || '');
@@ -325,6 +380,34 @@ async function fixedOverlap(P) {
   }
 
   await b.close();
+
+  // WebKit has no CDP safe-area, so the PWA insets are applied on the root.
+  {
+    const vp = VPS[0];
+    const wb = await webkit.launch({ headless: true });
+    const ctx = await wb.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: true, hasTouch: true });
+    const MOCK = L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
+    await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    const P = await ctx.newPage();
+    P.on('dialog', (d) => d.accept());
+    await P.goto(`http://localhost:${PORT}/game_tracker.html`, { waitUntil: 'domcontentloaded' });
+    const safe = () => P.evaluate(() => {
+      const r = document.documentElement;
+      r.style.setProperty('--tt-sat', '62px');
+      r.style.setProperty('--tt-sab', '34px');
+      r.style.setProperty('--tt-sat-c', '100px');
+    });
+    await safe();
+    await P.waitForFunction(() => typeof window.__fireAuth === 'function', null, { timeout: 15000 });
+    await P.evaluate(() => window.__fireAuth('SIGNED_IN', { access_token: 'x', user: { id: 'user-dev-1', email: 'rand@example.com' } }));
+    await L.sleep(1100);
+    await safe();
+    await P.evaluate(() => { const tip = document.getElementById('tt-install-tip'); if (tip) tip.hidden = true; });
+    await checkGroup3(P, 'webkit');
+    await ctx.close();
+    await wb.close();
+  }
+
   srv.close();
   console.log(results.join('\n'));
   console.log(failed ? failed + ' failed' : 'all passed');

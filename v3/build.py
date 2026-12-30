@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v121-flow-round-edit-2026-12-29'
+BUILD = 'v122-spacing-2026-12-29'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1866,6 +1866,18 @@ if 'id="v121-round-edit-css"' not in html:
 assert html.count('id="v121-round-edit"') == 1 and html.count('id="v121-round-edit-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v121 round edit ok', len(html))
+# ---- v122 phone spacing for Oh Hell, Hearts, Nertz, Qwirkle, Catan ----
+_v122_css = (V/'v122_spacing.css').read_text()
+assert not _emoji.search(_v122_css), 'emoji in v122 spacing'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v122_css, flags=re.S)): raise SystemExit('v122_spacing.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v122-spacing-css"' not in html:
+    _v122_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v122_css)
+    _v122_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v122_css_out)
+    html = html.replace('</head>', '<style id="v122-spacing-css">\n' + _v122_css_out + '\n</style>\n</head>', 1)
+assert html.count('id="v122-spacing-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v122 spacing ok', len(html))
 
 
 
