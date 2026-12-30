@@ -65,6 +65,11 @@ async function measure(P) {
       clipPx: Math.max(0, lr.bottom - br.bottom),
       dockClear: dockTop - lr.bottom,
       pageScrollY: window.scrollY,
+      scrollMax: document.documentElement.scrollHeight - innerHeight,
+      boardH: br.height,
+      ledgerTop: lr.top,
+      ledgerBottom: lr.bottom,
+      dockTop: dockTop,
       games: document.querySelectorAll('#bg-history li:not(.bg-ledger-empty)').length
     };
   });
@@ -100,13 +105,43 @@ async function runEngine(engine, launch, vp) {
 
   await startBackgammon(P);
   await safe();
+  if (vp.n === '390x844') {
+    await P.evaluate(() => window.scrollTo(0, 0));
+    await L.sleep(60);
+    const geo = await P.evaluate(() => {
+      const board = document.querySelector('.bg-board');
+      const ledger = document.querySelector('.bg-ledger');
+      const dock = document.getElementById('v262-ctl');
+      const br = board.getBoundingClientRect();
+      const lr = ledger.getBoundingClientRect();
+      return {
+        boardH: br.height,
+        boardTop: br.top,
+        ledgerBottom: lr.bottom,
+        dockTop: dock.getBoundingClientRect().top,
+        underDock: lr.bottom - dock.getBoundingClientRect().top,
+        scrollMax: document.documentElement.scrollHeight - innerHeight,
+        scrollY: window.scrollY,
+        inlineH: board.style.height || ''
+      };
+    });
+    check(engine + ' 390x844 scroll 0 matches v122 board geometry', geo.scrollY === 0 && !geo.inlineH && Math.abs(geo.boardH - 496) <= 1 && Math.abs(geo.boardTop - 204) <= 1 && Math.abs(geo.underDock - 6) <= 1.5 && geo.scrollMax <= 68, geo);
+  }
   const empty = await measure(P);
-  check(engine + ' ' + vp.n + ' empty Round History is inside the board and above the dock', empty.boardScrollTop === 0 && empty.ledgerInside && empty.dockClear >= 12, empty);
+  const emptyDockOk = vp.n === '375' ? empty.dockClear >= 8 : empty.dockClear >= 12;
+  check(engine + ' ' + vp.n + ' empty Round History is inside the board and above the dock', empty.boardScrollTop === 0 && empty.ledgerInside && emptyDockOk, empty);
+  if (vp.n === '375') {
+    check(engine + ' 375 empty board grows only to the panel, not the full aspect ratio', empty.boardH < 490 && empty.boardH >= 433 && empty.scrollMax < 110, empty);
+  }
 
   await recordGames(P, 3);
   await safe();
   const three = await measure(P);
-  check(engine + ' ' + vp.n + ' 3-game Round History is inside the board and above the dock', three.boardScrollTop === 0 && three.games >= 3 && three.ledgerInside && three.dockClear >= 12, three);
+  const threeDockOk = vp.n === '375' ? three.dockClear >= 8 : three.dockClear >= 12;
+  check(engine + ' ' + vp.n + ' 3-game Round History is inside the board and above the dock', three.boardScrollTop === 0 && three.games >= 3 && three.ledgerInside && threeDockOk, three);
+  if (vp.n === '375') {
+    check(engine + ' 375 3-game board grows only to the panel, not the full aspect ratio', three.boardH < 510 && three.boardH > 433 && three.scrollMax < 140, three);
+  }
 
   await ctx.close();
   await b.close();
@@ -116,6 +151,8 @@ async function runEngine(engine, launch, vp) {
   const srv = L.serve(ROOT, PORT);
   const vps = [
     { n: '375', w: 375, h: 667, s: 2, top: 20, bottom: 0 },
+    { n: '390x844', w: 390, h: 844, s: 3, top: 47, bottom: 34 },
+    { n: '375x812', w: 375, h: 812, s: 3, top: 44, bottom: 34 },
     { n: '402', w: 402, h: 874, s: 3, top: 62, bottom: 34 }
   ];
   for (const vp of vps) {
