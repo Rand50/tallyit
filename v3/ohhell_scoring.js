@@ -404,6 +404,69 @@
     return { ok: true, undone: last, ...status };
   }
 
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function snapshotEdit(state) {
+    return clone({
+      players: state.players,
+      rounds: state.rounds,
+      isGameOver: state.isGameOver,
+      winner: state.winner,
+      winnerNames: state.winnerNames,
+      currentRoundIndex: state.currentRoundIndex,
+      currentCards: state.currentCards,
+      currentDealerIndex: state.currentDealerIndex,
+      currentTrump: state.currentTrump
+    });
+  }
+
+  function restoreEdit(state, snap) {
+    state.players = clone(snap.players);
+    state.rounds = clone(snap.rounds);
+    recomputeCompletion(state);
+  }
+
+  function replayRounds(state, records) {
+    state.players.forEach((p) => { p.score = 0; p.exactHits = 0; });
+    state.rounds = [];
+    state.isGameOver = false;
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i] || {};
+      const entries = (rec.entries || []).map((e) => ({ bid: e.bid, tricksWon: e.tricksWon != null ? e.tricksWon : e.tricks }));
+      const res = scoreRound(state, entries, {
+        trump: rec.trump,
+        cardsDealt: rec.cardsDealt,
+        dealerIndex: rec.dealerIndex
+      });
+      if (!res.ok) return res;
+    }
+    return { ok: true };
+  }
+
+  function editRound(state, index, entries) {
+    initState(state);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.rounds.length) {
+      return { ok: false, error: 'No such round.' };
+    }
+    const snap = snapshotEdit(state);
+    const records = state.rounds.map((r, k) => (k === i ? { ...r, entries: entries } : r));
+    const res = replayRounds(state, records);
+    if (!res.ok) {
+      restoreEdit(state, snap);
+      return res;
+    }
+    state._v121EditUndo = snap;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false, error: 'Nothing to undo.' };
+    restoreEdit(state, state._v121EditUndo);
+    delete state._v121EditUndo;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
   const api = {
     DEFAULT_EXACT_BONUS,
     TRUMP_SUITS,
@@ -415,6 +478,8 @@
     initState,
     scoreRound,
     undoLastRound,
+    editRound,
+    undoRoundEdit,
     getStandings
   };
 

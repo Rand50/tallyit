@@ -456,6 +456,7 @@ body.theme-backgammon .bg-ledger-list li {
   flex: 1 0 64px;
   min-width: 64px;
   padding: 2px 6px 0;
+  cursor: pointer;
   border-left: 1px solid rgba(90, 50, 24, 0.28);
   font-family: var(--bg-serif);
   font-size: 12px;

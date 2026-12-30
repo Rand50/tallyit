@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v120-optional-fixes-2026-12-29">
+<meta name="score-tracker-build" content="v121-flow-round-edit-2026-12-29">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -6745,12 +6745,20 @@ body.theme-seven-wonders .sw-step-btn:active {
   background: rgba(158, 72, 34, 0.18);
 }
 
+body.theme-seven-wonders .sw-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(60, 40, 24, 0.72);
+}
 body.theme-seven-wonders .sw-num-input {
   width: clamp(44px, 13vw, 54px);
   height: 34px;
   border: none;
   border-left: 1px solid var(--sw-rule);
   border-right: 1px solid var(--sw-rule);
+  border-bottom: 1.5px dashed rgba(120, 72, 32, 0.55);
   background: transparent;
   color: var(--sw-ink);
   text-align: center;
@@ -7942,7 +7950,11 @@ body.theme-hearts .ht-step-btn:active {
 
 body.theme-hearts .ht-step-val {
   min-width: 32px;
+  min-height: 44px;
   padding: 0 3px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(154, 27, 34, 0.45);
+  background: transparent;
   text-align: center;
   font-family: var(--ht-serif);
   font-size: 0.88rem;
@@ -7952,6 +7964,17 @@ body.theme-hearts .ht-step-val {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  cursor: pointer;
+}
+body.theme-hearts #ht-player-rows button.ht-step-val {
+  min-width: 32px !important;
+}
+body.theme-hearts input.ht-step-val {
+  width: 52px;
+  border: 1.5px solid var(--ht-crimson);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 body.theme-hearts .ht-step-val svg {
@@ -8906,12 +8929,25 @@ body.theme-ohhell .oh-step-btn:active {
 }
 
 body.theme-ohhell .oh-step-val {
-  min-width: 18px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(17, 85, 57, 0.45);
+  background: transparent;
   text-align: center;
   font-family: var(--oh-serif);
   font-size: 0.92rem;
   font-weight: 700;
   color: var(--oh-emerald-deep);
+  cursor: pointer;
+}
+body.theme-ohhell input.oh-step-val {
+  width: 52px;
+  border: 1.5px solid var(--oh-emerald);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 
@@ -9831,6 +9867,7 @@ body.theme-spoons .sp-actions,
 body.theme-spoons .sp-history,
 body.theme-spoons .sp-finish { display: none; }
 body.theme-spoons .sp-history[hidden] { display: none; }
+body.theme-spoons .sp-row.is-out { cursor: pointer; }
 body.theme-spoons .sp-pill-btn,
 body.theme-spoons .sp-finish {
   min-height: 44px;
@@ -10315,6 +10352,7 @@ body.theme-backgammon .bg-ledger-list li {
   flex: 1 0 64px;
   min-width: 64px;
   padding: 2px 6px 0;
+  cursor: pointer;
   border-left: 1px solid rgba(90, 50, 24, 0.28);
   font-family: var(--bg-serif);
   font-size: 12px;
@@ -11336,6 +11374,13 @@ body.theme-terraformingmars .tm-tile[data-field="greeneries"] img,
 body.theme-terraformingmars .tm-tile[data-field="cardVP"] img {
   filter: brightness(1.18) saturate(1.16);
 }
+body.theme-terraformingmars .tm-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(240, 226, 204, 0.82);
+}
 body.theme-terraformingmars .tm-tile-score {
   min-width: 44px;
   min-height: 44px;
@@ -11354,6 +11399,7 @@ body.theme-terraformingmars .tm-tile-val {
   color: #ffffff;
   text-align: center;
   line-height: 44px;
+  border-bottom: 1.5px dashed rgba(240, 226, 204, 0.55);
 }
 body.theme-terraformingmars .tm-tile-lab {
   margin: 2px 0 0;
@@ -11722,6 +11768,16 @@ body.theme-euchre .eu-recent {
   font-weight: 600;
   text-align: center;
   line-height: 1.35;
+}
+body.theme-euchre .eu-recent-hand {
+  min-height: 44px;
+  margin: 0 4px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 body.theme-euchre .eu-recent[hidden],
 body.theme-euchre .eu-win[hidden],
@@ -13158,11 +13214,19 @@ body.theme-cascadia .ca-step {
   cursor: pointer;
   touch-action: manipulation;
 }
+body.theme-cascadia .ca-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(30, 51, 40, 0.72);
+}
 body.theme-cascadia .ca-val {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 4px 2px;
   border: 0;
+  border-bottom: 1.5px dashed rgba(40, 90, 80, 0.55);
   background: transparent;
   color: inherit;
   font-family: var(--ca-serif);
@@ -13736,11 +13800,19 @@ body.theme-azul .az-step {
   justify-content: center;
   cursor: pointer;
 }
+body.theme-azul .az-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(30, 40, 48, 0.72);
+}
 body.theme-azul .az-val {
   min-width: 44px;
   min-height: 44px;
-  padding: 0 4px;
+  padding: 0 4px 2px;
   border: 0;
+  border-bottom: 1.5px dashed rgba(59, 90, 120, 0.55);
   background: transparent;
   color: inherit;
   font-family: var(--az-serif);
@@ -16763,8 +16835,15 @@ body.theme-wyrmspan .wy-edit input {
   font-variant-numeric: tabular-nums;
   text-align: center;
 }
+body.theme-wyrmspan .wy-type-hint {
+  margin: 2px 4px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(42, 33, 24, 0.72);
+}
 body.theme-wyrmspan .wy-val {
-  border-bottom: 1px dashed rgba(42, 33, 24, 0.28);
+  border-bottom: 1.5px dashed rgba(42, 33, 24, 0.55);
   cursor: pointer;
 }
 body.theme-wyrmspan .wy-edit input {
@@ -31762,9 +31841,151 @@ body.theme-hearts .ht-controls {
 .v30-fd-card { cursor: default; }
 
 </style>
+<style id="v121-round-edit-css">
+/* v121 mid-game round edit sheet. Theme tokens come from data-game.
+   Positioned from window.visualViewport; never pinned under the keyboard. */
+#v121-round-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--v121-vv-top, 0px);
+  height: var(--v121-vv-height, var(--tt-vv-height, 100vh));
+  bottom: auto;
+  z-index: 130;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(8px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: rgba(8, 10, 14, 0.55);
+  font-family: var(--v121-font, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif);
+}
+#v121-round-sheet[hidden] { display: none !important; }
+#v121-round-sheet .v121-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--v121-surf, #151c2c);
+  color: var(--v121-ink, #f1f5f9);
+  border: 1px solid var(--v121-line, rgba(255, 255, 255, 0.12));
+  border-radius: 16px;
+  padding: 14px;
+  box-sizing: border-box;
+}
+#v121-round-sheet .v121-title {
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+#v121-round-sheet .v121-body {
+  overflow: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+#v121-round-sheet .v121-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(148px, auto);
+  gap: 8px;
+  align-items: center;
+  margin: 0 0 8px;
+}
+#v121-round-sheet .v121-name {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+#v121-round-sheet .v121-fields {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+#v121-round-sheet input[type="number"],
+#v121-round-sheet select {
+  width: 72px;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
+  background-color: var(--v121-field, #0c0d10);
+  color: var(--v121-ink, #f1f5f9);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  box-sizing: border-box;
+}
+#v121-round-sheet select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  min-width: 148px !important;
+  max-width: 100%;
+  padding: 0 32px 0 12px;
+  text-align: left;
+  background-color: var(--v121-field, #0c0d10);
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 16px) calc(50% - 2px), calc(100% - 11px) calc(50% - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--v121-ink, #f1f5f9);
+}
+#v121-round-sheet .v121-check {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#v121-round-sheet .v121-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+#v121-round-sheet .v121-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  border: 1.5px solid var(--v121-line, rgba(255, 255, 255, 0.18));
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  font-weight: 700;
+}
+#v121-round-sheet .v121-save {
+  background: var(--v121-acc, #22d3ee);
+  color: var(--v121-acc-ink, #082026);
+  border-color: transparent;
+}
+#v121-round-sheet .v121-err {
+  margin: 0 0 8px;
+  color: #fca5a5;
+  font-size: 14px;
+  font-weight: 600;
+}
+#v121-round-sheet[data-game="ohhell"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #3E4D44; --v121-field: #FCF9F3; --v121-acc: #115539; --v121-acc-ink: #FCF7EE; --v121-font: Georgia, serif; }
+#v121-round-sheet[data-game="hearts"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #4F4A44; --v121-field: #FCF9F3; --v121-acc: #9A1B22; --v121-acc-ink: #FFFFFF; --v121-font: Georgia, serif; }
+#v121-round-sheet[data-game="nertz"] { --v121-surf: #0c1d36; --v121-ink: #f5df9c; --v121-line: rgba(214, 179, 101, 0.62); --v121-field: #071222; --v121-acc: #e6c677; --v121-acc-ink: #0f1b2d; }
+#v121-round-sheet[data-game="rummikub"] { --v121-surf: #f4efe4; --v121-ink: #1b2a4a; --v121-line: #8aa0c2; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
+#v121-round-sheet[data-game="qwirkle"] { --v121-surf: #fffdf8; --v121-ink: #1b2a4a; --v121-line: #c9b48a; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
+#v121-round-sheet[data-game="spoons"] { --v121-surf: #2a1a12; --v121-ink: #f6ead4; --v121-line: #c48c54; --v121-field: #120c09; --v121-acc: #c48c54; --v121-acc-ink: #1a100c; }
+#v121-round-sheet[data-game="backgammon"] { --v121-surf: #3a2418; --v121-ink: #f6ead4; --v121-line: #c4a46a; --v121-field: #2a140e; --v121-acc: #c4a46a; --v121-acc-ink: #2a140e; }
+#v121-round-sheet[data-game="euchre"] { --v121-surf: #123524; --v121-ink: #f4efe4; --v121-line: #d4c48a; --v121-field: #0c2418; --v121-acc: #d4c48a; --v121-acc-ink: #123524; }
+
+.oh-history-item, .ht-history-item, .qw-history-item, .rk-history-row, .nz-hist-round, .bg-ledger li, .sp-h-row, .eu-recent-hand {
+  cursor: pointer;
+}
+.oh-step-val, .ht-step-val {
+  cursor: pointer;
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v120-optional-fixes-2026-12-29 -->
+<!-- Build: v121-flow-round-edit-2026-12-29 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -31894,7 +32115,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v120-optional-fixes-2026-12-29</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v121-flow-round-edit-2026-12-29</div>
         </div>
       </div>
     </div>
@@ -32811,6 +33032,7 @@ body.theme-hearts .ht-controls {
         <span id="sw-cat-step" class="sw-cat-step">1 / 7</span>
       </header>
 
+      <p class="sw-type-hint" id="sw-type-hint">Tap any number to type</p>
       <div id="sw-player-rows" class="sw-player-rows"></div>
     </section>
 
@@ -33664,8 +33886,9 @@ body.theme-hearts .ht-controls {
     <div class="tm-standings" id="tm-standings" role="tablist" aria-label="Players"></div>
   </div>
 
+  <p class="tm-type-hint" id="tm-type-hint">Tap any number to type</p>
   <section class="tm-board-frame" aria-label="Final scoring board">
-    <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Edit Terraform Rating">
+    <button type="button" class="tm-globe" id="tm-tr-globe" aria-label="Terraform Rating, tap to type">
       <img class="tm-globe-art" src="assets/terraformingmars/tm_tr_globe.webp" alt="" width="256" height="256" decoding="async" draggable="false" aria-hidden="true">
       <span class="tm-globe-kicker" aria-hidden="true">TR</span>
       <span class="tm-globe-val" id="tm-tr-val" aria-hidden="true">20</span>
@@ -33853,6 +34076,7 @@ body.theme-hearts .ht-controls {
     <p class="ca-game-name">Cascadia</p>
   </header>
   <div class="ca-standings" id="ca-standings" role="tablist" aria-label="Standings"></div>
+  <p class="ca-type-hint" id="ca-type-hint">Tap any number to type</p>
   <div class="ca-ledger">
     <section class="ca-section" aria-labelledby="ca-wildlife-h">
       <h2 class="ca-section-h" id="ca-wildlife-h">Wildlife</h2>
@@ -33881,6 +34105,7 @@ body.theme-hearts .ht-controls {
   </header>
   <div class="az-body">
   <div class="az-standings" id="az-standings" role="tablist" aria-label="Standings"></div>
+  <p class="az-type-hint" id="az-type-hint">Tap any number to type</p>
   <div class="az-ledger">
     <section class="az-section az-round" aria-labelledby="az-round-h">
       <div class="az-round-bar">
@@ -34156,6 +34381,7 @@ body.theme-hearts .ht-controls {
         <span class="wy-flourish wy-flourish-bl" aria-hidden="true"></span>
         <span class="wy-flourish wy-flourish-br" aria-hidden="true"></span>
         <h2 class="wy-pad-title" id="wy-pad-title">Scorepad</h2>
+        <p class="wy-type-hint" id="wy-type-hint">Tap any number to type</p>
         <p class="wy-hint" id="wy-obj-hint">Public objectives pay 4/1/0, 5/2/1, 6/3/2, then 7/4/3. Tied places share the higher payout.</p>
         <div class="wy-rows" id="wy-rows"></div>
         <div class="wy-total">
@@ -40103,6 +40329,64 @@ window.SocialUI = (function () {
     return round;
   }
 
+  function nzClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function editRound(game, index, entries) {
+    if (!game || !Array.isArray(game.rounds)) return { ok: false, error: 'No rounds.' };
+    nzNormalize(game);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= game.rounds.length) return { ok: false, error: 'No such round.' };
+    const snap = nzClone({ players: game.players, rounds: game.rounds, winner: game.winner });
+    const records = game.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const src = Array.isArray(entries) ? entries : (entries && entries.entries) || [];
+      const nextEntries = game.players.map((p, idx) => {
+        const e = src[idx] || {};
+        const delta = Number(e.delta != null ? e.delta : e.net) || 0;
+        return { idx, name: p.name, delta, net: delta, calledNertz: !!e.calledNertz };
+      });
+      const callerIdx = nextEntries.findIndex((e) => e.calledNertz);
+      return {
+        ...r,
+        deltas: nextEntries.map((e) => e.delta),
+        callerIdx: callerIdx >= 0 ? callerIdx : null,
+        detail: { ...(r.detail || {}), callerIdx: callerIdx >= 0 ? callerIdx : null, entries: nextEntries }
+      };
+    });
+    game.players.forEach((p) => { p.score = 0; p.nertzCalls = 0; });
+    game.rounds = [];
+    records.forEach((r) => {
+      const prev = game.players.map((p) => Number(p.score) || 0);
+      const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
+      const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
+      const callerIdx = r.callerIdx != null ? r.callerIdx : (r.detail && r.detail.callerIdx);
+      game.players.forEach((p, idx) => {
+        p.score = prev[idx] + deltas[idx];
+        if (idx === callerIdx) p.nertzCalls = prevNertzCalls[idx] + 1;
+      });
+      game.rounds.push({
+        ...r,
+        prev,
+        prevNertzCalls,
+        deltas,
+        callerIdx: callerIdx == null ? null : callerIdx
+      });
+    });
+    const lead = nzLeaders(game);
+    game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
+    game._v121EditUndo = snap;
+    return { ok: true };
+  }
+
+  function undoRoundEdit(game) {
+    if (!game || !game._v121EditUndo) return { ok: false };
+    game.players = nzClone(game._v121EditUndo.players);
+    game.rounds = nzClone(game._v121EditUndo.rounds);
+    game.winner = game._v121EditUndo.winner;
+    delete game._v121EditUndo;
+    return { ok: true };
+  }
+
   function nzUndoLastRound(game) {
     if (!game || !Array.isArray(game.rounds) || !game.rounds.length) return null;
     const last = game.rounds.pop();
@@ -40325,6 +40609,8 @@ window.SocialUI = (function () {
     nzGetDraftSummary,
     nzApplyRound,
     nzUndoLastRound,
+    editRound,
+    undoRoundEdit,
     nzResetScores,
     nzToggleLog,
     nzLeaders,
@@ -40778,6 +41064,44 @@ window.SocialUI = (function () {
     return round;
   }
 
+  function rkClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function editRound(game, index, entries) {
+    if (!game || !Array.isArray(game.rounds)) return { ok: false, error: 'No rounds.' };
+    rkNormalize(game);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= game.rounds.length) return { ok: false, error: 'No such round.' };
+    const snap = rkClone({ players: game.players, rounds: game.rounds });
+    const records = game.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const src = Array.isArray(entries) ? entries : (entries && entries.entries) || [];
+      const nextEntries = game.players.map((p, idx) => {
+        const e = src[idx] || {};
+        const delta = Number(e.delta) || 0;
+        return { idx, name: p.name, delta, jokers: Number(e.jokers) || 0 };
+      });
+      return { ...r, deltas: nextEntries.map((e) => e.delta), detail: { ...(r.detail || {}), entries: nextEntries } };
+    });
+    game.players.forEach((p) => { p.score = 0; });
+    game.rounds = [];
+    records.forEach((r) => {
+      const prev = game.players.map((p) => Number(p.score) || 0);
+      const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
+      game.players.forEach((p, idx) => { p.score = prev[idx] + deltas[idx]; });
+      game.rounds.push({ ...r, prev, deltas });
+    });
+    game._v121EditUndo = snap;
+    return { ok: true };
+  }
+
+  function undoRoundEdit(game) {
+    if (!game || !game._v121EditUndo) return { ok: false };
+    game.players = rkClone(game._v121EditUndo.players);
+    game.rounds = rkClone(game._v121EditUndo.rounds);
+    delete game._v121EditUndo;
+    return { ok: true };
+  }
+
   function rkUndoLastRound(game) {
     if (!game || !Array.isArray(game.rounds) || !game.rounds.length) return null;
     const last = game.rounds.pop();
@@ -40909,6 +41233,8 @@ window.SocialUI = (function () {
     rkGetDraftSummary,
     rkApplyRound,
     rkUndoLastRound,
+    editRound,
+    undoRoundEdit,
     rkResetScores,
     rkToggleLog,
     rkLeaders,
@@ -42541,6 +42867,68 @@ window.SocialUI = (function () {
     return { ok: true, undone: last, ...status };
   }
 
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function snapshotEdit(state) {
+    return clone({
+      players: state.players,
+      hands: state.hands,
+      rounds: state.rounds,
+      isGameOver: state.isGameOver,
+      winner: state.winner,
+      winnerNames: state.winnerNames,
+      nextPass: state.nextPass,
+      htKeepPlaying: state.htKeepPlaying
+    });
+  }
+
+  function restoreEdit(state, snap) {
+    state.players = clone(snap.players);
+    state.hands = clone(snap.hands);
+    state.rounds = clone(snap.rounds);
+    state.htKeepPlaying = snap.htKeepPlaying;
+    recomputeCompletion(state);
+  }
+
+  function replayHands(state, records) {
+    state.players.forEach((p) => { p.score = 0; p.moonShots = 0; p.queenHits = 0; });
+    state.hands = [];
+    state.rounds = [];
+    state.isGameOver = false;
+    state.htKeepPlaying = false;
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i] || {};
+      const res = scoreHand(state, rec.entries || [], { allowNon26: true, force: true });
+      if (!res.ok) return res;
+    }
+    return { ok: true };
+  }
+
+  function editRound(state, index, entries) {
+    initState(state);
+    const i = Math.trunc(Number(index));
+    const list = state.hands || [];
+    if (!Number.isFinite(i) || i < 0 || i >= list.length) {
+      return { ok: false, error: 'No such hand.' };
+    }
+    const snap = snapshotEdit(state);
+    const records = list.map((r, k) => (k === i ? { ...r, entries: entries } : r));
+    const res = replayHands(state, records);
+    if (!res.ok) {
+      restoreEdit(state, snap);
+      return res;
+    }
+    state._v121EditUndo = snap;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false, error: 'Nothing to undo.' };
+    restoreEdit(state, state._v121EditUndo);
+    delete state._v121EditUndo;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
   const api = {
     DEFAULT_TARGET,
     STANDARD_HAND_SUM,
@@ -42550,6 +42938,8 @@ window.SocialUI = (function () {
     validateHand,
     scoreHand,
     undoLastHand,
+    editRound,
+    undoRoundEdit,
     getStandings
   };
 
@@ -42969,6 +43359,69 @@ window.SocialUI = (function () {
     return { ok: true, undone: last, ...status };
   }
 
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function snapshotEdit(state) {
+    return clone({
+      players: state.players,
+      rounds: state.rounds,
+      isGameOver: state.isGameOver,
+      winner: state.winner,
+      winnerNames: state.winnerNames,
+      currentRoundIndex: state.currentRoundIndex,
+      currentCards: state.currentCards,
+      currentDealerIndex: state.currentDealerIndex,
+      currentTrump: state.currentTrump
+    });
+  }
+
+  function restoreEdit(state, snap) {
+    state.players = clone(snap.players);
+    state.rounds = clone(snap.rounds);
+    recomputeCompletion(state);
+  }
+
+  function replayRounds(state, records) {
+    state.players.forEach((p) => { p.score = 0; p.exactHits = 0; });
+    state.rounds = [];
+    state.isGameOver = false;
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i] || {};
+      const entries = (rec.entries || []).map((e) => ({ bid: e.bid, tricksWon: e.tricksWon != null ? e.tricksWon : e.tricks }));
+      const res = scoreRound(state, entries, {
+        trump: rec.trump,
+        cardsDealt: rec.cardsDealt,
+        dealerIndex: rec.dealerIndex
+      });
+      if (!res.ok) return res;
+    }
+    return { ok: true };
+  }
+
+  function editRound(state, index, entries) {
+    initState(state);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.rounds.length) {
+      return { ok: false, error: 'No such round.' };
+    }
+    const snap = snapshotEdit(state);
+    const records = state.rounds.map((r, k) => (k === i ? { ...r, entries: entries } : r));
+    const res = replayRounds(state, records);
+    if (!res.ok) {
+      restoreEdit(state, snap);
+      return res;
+    }
+    state._v121EditUndo = snap;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false, error: 'Nothing to undo.' };
+    restoreEdit(state, state._v121EditUndo);
+    delete state._v121EditUndo;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
   const api = {
     DEFAULT_EXACT_BONUS,
     TRUMP_SUITS,
@@ -42980,6 +43433,8 @@ window.SocialUI = (function () {
     initState,
     scoreRound,
     undoLastRound,
+    editRound,
+    undoRoundEdit,
     getStandings
   };
 
@@ -43273,6 +43728,57 @@ window.SocialUI = (function () {
     return { ok: true, undone, state };
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.history)) return { ok: false, error: 'No turns.' };
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.history.length) return { ok: false, error: 'No such turn.' };
+    const snap = clone(state);
+    const turns = state.history.map((h) => ({
+      playerIdx: h.playerIdx,
+      points: h.points,
+      qwirkles: h.qwirkles,
+      wentOut: !!h.wentOut,
+      note: h.note,
+      tilesDrawn: h.tilesDrawn
+    }));
+    const p = patch || {};
+    turns[i] = {
+      ...turns[i],
+      points: p.points != null ? p.points : turns[i].points,
+      qwirkles: p.qwirkles != null ? p.qwirkles : turns[i].qwirkles,
+      wentOut: p.wentOut != null ? !!p.wentOut : turns[i].wentOut
+    };
+    const fresh = initState({
+      players: snap.players.map((pl) => ({ name: pl.name, userId: pl.userId, isSelf: pl.isSelf })),
+      houseRules: snap.houseRules,
+      startingPlayer: snap.startingPlayer,
+      tilesInBag: snap.rules && snap.rules.trackBag ? (snap.history[0] && snap.history[0]._snapshot ? snap.history[0]._snapshot.tilesInBag : snap.tilesInBag) : snap.tilesInBag
+    });
+    for (let k = 0; k < turns.length; k++) {
+      const t = turns[k];
+      const res = t.points || t.qwirkles || t.wentOut
+        ? scoreTurn(fresh, t.playerIdx, t.points, { qwirkles: t.qwirkles, wentOut: t.wentOut, force: true, tilesDrawn: t.tilesDrawn, note: t.note })
+        : passTurn(fresh, t.playerIdx, { note: t.note });
+      if (!res || !res.ok) {
+        Object.keys(state).forEach((key) => { delete state[key]; });
+        Object.assign(state, snap);
+        return res || { ok: false, error: 'Could not replay that turn.' };
+      }
+    }
+    Object.keys(state).forEach((key) => { if (!(key in fresh) && key !== '_v121EditUndo') delete state[key]; });
+    Object.assign(state, fresh);
+    state._v121EditUndo = snap;
+    return { ok: true, state };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false };
+    const snap = state._v121EditUndo;
+    Object.keys(state).forEach((key) => { delete state[key]; });
+    Object.assign(state, snap);
+    return { ok: true, state };
+  }
+
   function getHistory(state) {
     return (state && state.history ? state.history : []).map((h) => {
       const c = { ...h };
@@ -43341,6 +43847,8 @@ window.SocialUI = (function () {
     passTurn,
     endGame,
     undoLastTurn,
+    editRound,
+    undoRoundEdit,
     getHistory,
     getStandings,
     getStats,
@@ -43458,6 +43966,25 @@ window.SocialUI = (function () {
     s.active = order.filter((n) => n === last.player || s.active.includes(n));
     s.round = last.round;
     return finalize(s);
+  }
+
+  function editRound(state, index, who) {
+    if (!state || !Array.isArray(state.eliminations)) throw new Error('No rounds');
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.eliminations.length) throw new Error('No such round');
+    const snap = clone(state);
+    const order = state.eliminations.map((e, k) => (k === i ? who : e.playerIndex));
+    let next = initState(state.players);
+    for (let k = 0; k < order.length; k++) {
+      next = eliminate(next, order[k]);
+    }
+    next._v121EditUndo = snap;
+    return next;
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) throw new Error('Nothing to undo');
+    return clone(state._v121EditUndo);
   }
 
   // Placement: active players share 1st while game runs (rank = 1 for all active);
@@ -43607,7 +44134,7 @@ window.SocialUI = (function () {
 
   const api = {
     GAME_KEY, MIN_PLAYERS,
-    initState, eliminate, undoLastElimination,
+    initState, eliminate, undoLastElimination, editRound, undoRoundEdit,
     getActivePlayers, isActive, canEliminate, canUndo,
     getStandings, getStats, getHistory, toGameRecord,
     // stateful UI contract
@@ -45168,8 +45695,11 @@ window.SocialUI = (function () {
     });
     out.forEach(function (p) {
       var row = el('div', 'sp-row is-out' + (lastOutId === p.id ? ' is-just-out' : ''));
-      row.setAttribute('role', 'listitem');
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
       row.dataset.id = p.id;
+      row.dataset.round = String(p.outRound);
+      row.setAttribute('aria-label', 'Edit round ' + p.outRound);
       row.appendChild(el('span', 'sp-out-label', p.name + ' — Out (Rd ' + p.outRound + ')'));
       list.appendChild(row);
     });
@@ -45185,6 +45715,10 @@ window.SocialUI = (function () {
       if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
       st.history.slice().reverse().forEach(function (h) {
         var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
+        li.dataset.round = String(h.round);
+        li.setAttribute('role', 'button');
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Edit round ' + h.round);
         li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
         var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
         li.appendChild(w); hl.appendChild(li);
@@ -45197,7 +45731,13 @@ window.SocialUI = (function () {
 
   function knockOut(id) {
     var A = api(); if (!A) return;
-    try { lastOutId = id; A.knockOut(id); showMsg(''); }
+    try {
+      lastOutId = id; A.knockOut(id); showMsg('');
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
+    }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
   function undo() {
@@ -45453,6 +45993,43 @@ window.SocialUI = (function () {
     return ok(next);
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.rounds)) return fail(state, 'No games recorded');
+    const i = Number(index);
+    if (i < 0 || i >= state.rounds.length) return fail(state, 'No such game');
+    const snap = clone(state);
+    const rounds = state.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const d = { ...(r.detail || {}), ...(patch || {}) };
+      if (patch && patch.winnerIndex != null) d.winnerIndex = Number(patch.winnerIndex);
+      if (patch && patch.winType) d.winType = String(patch.winType).toLowerCase();
+      return { ...r, detail: d, by: d.winnerIndex };
+    });
+    const next = clone(state);
+    next.players.forEach((p) => { p.score = 0; });
+    next.rounds = [];
+    next.cube = { value: 1, owner: null, offered: null, offeredBy: null };
+    next.crawford = { active: false, used: false };
+    next.over = false;
+    next.winner = null;
+    next.undoStack = state.undoStack || [];
+    for (let k = 0; k < rounds.length; k++) {
+      const d = rounds[k].detail || {};
+      const idx = d.winnerIndex != null ? d.winnerIndex : rounds[k].by;
+      const kind = d.winType || 'single';
+      const cube = d.cube != null ? d.cube : next.cube.value;
+      applyPoints(next, idx, kind, cube);
+    }
+    next.cube = clone(snap.cube);
+    next._v121EditUndo = snap;
+    return ok(next);
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return fail(state, 'Nothing to undo');
+    return ok(clone(state._v121EditUndo));
+  }
+
   function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
 
   function undo(state) {
@@ -45532,7 +46109,8 @@ window.SocialUI = (function () {
   const api = {
     GAME_KEY, WIN_MULT, MATCH_LENGTHS, MAX_CUBE,
     createGame, offerDouble, takeDouble, dropDouble, recordWin,
-    canOfferDouble, canUndo, undo, standings, finish, normalizeRules
+    canOfferDouble, canUndo, undo, standings, finish, normalizeRules,
+    editRound, undoRoundEdit
   };
   global.TallyItBackgammon = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -45625,6 +46203,10 @@ window.SocialUI = (function () {
     s.rounds.forEach(function (r, k) {
       var d = r.detail || {};
       var li = doc.createElement('li');
+      li.dataset.idx = String(k);
+      li.setAttribute('role', 'button');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('aria-label', 'Edit game ' + (k + 1));
       var num = doc.createElement('span'); num.className = 'bg-ledger-n';
       num.textContent = (k + 1) + '.';
       var who = doc.createElement('span'); who.className = 'bg-ledger-who';
@@ -45715,6 +46297,10 @@ window.SocialUI = (function () {
       if (selected < 0) { showMsg('Tap the player who won this game.'); return; }
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
     });
   }
 
@@ -47605,6 +48191,40 @@ window.SocialUI = (function () {
     return ok(next);
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.history)) return fail(state, 'No hands recorded.');
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= state.history.length) return fail(state, 'No such hand.');
+    const snap = clone(state);
+    const hands = state.history.map((h, k) => {
+      if (k !== i) return h;
+      const team = patch && patch.scoringTeam != null ? (patch.scoringTeam === 1 ? 1 : 0) : h.scoringTeam;
+      const pts = patch && patch.points != null ? int(patch.points) : h.points;
+      return { ...h, scoringTeam: team, points: POINTS.includes(pts) ? pts : h.points };
+    });
+    const next = clone(state);
+    next.scores = [0, 0];
+    next.history = [];
+    next.hand = 1;
+    next.winnerTeam = null;
+    next.over = false;
+    next.undoStack = state.undoStack || [];
+    hands.forEach((h) => {
+      next.scores[h.scoringTeam] += h.points;
+      next.history.push({ hand: next.hand, points: h.points, scoringTeam: h.scoringTeam, scores: next.scores.slice() });
+      next.hand += 1;
+    });
+    applyScores(next);
+    detectWinner(next);
+    next._v121EditUndo = snap;
+    return ok(next);
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return fail(state, 'Nothing to undo.');
+    return ok(clone(state._v121EditUndo));
+  }
+
   function canUndo(state) {
     return !!(state && Array.isArray(state.undoStack) && state.undoStack.length);
   }
@@ -47692,7 +48312,8 @@ window.SocialUI = (function () {
   const api = {
     GAME_KEY, TARGETS, POINTS,
     createGame, teamLabel, scoreHand,
-    canUndo, undo, finish, newGameSameCrew
+    canUndo, undo, finish, newGameSameCrew,
+    editRound, undoRoundEdit
   };
   global.EuchreLogic = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
@@ -47747,9 +48368,16 @@ window.SocialUI = (function () {
     var hands = (s.history || []).slice(-4).reverse();
     if (!hands.length) { el.hidden = true; el.textContent = ''; return; }
     el.hidden = false;
-    el.textContent = hands.map(function (h) {
-      return 'H' + h.hand + ' ' + A.teamLabel(s, h.scoringTeam) + ' +' + h.points;
-    }).join(' · ');
+    el.textContent = '';
+    hands.forEach(function (h) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'eu-recent-hand';
+      btn.dataset.hand = String(h.hand);
+      btn.setAttribute('aria-label', 'Edit hand ' + h.hand);
+      btn.textContent = 'H' + h.hand + ' ' + A.teamLabel(s, h.scoringTeam) + ' +' + h.points;
+      el.appendChild(btn);
+    });
   }
 
   function render() {
@@ -47797,6 +48425,10 @@ window.SocialUI = (function () {
       btn.addEventListener('click', function () {
         var s = state(); if (!s) return;
         apply(api().scoreHand(s, Number(btn.getAttribute('data-team')), Number(btn.getAttribute('data-points'))));
+        try {
+          const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+          if (st && st.currentGame) delete st.currentGame._v121EditPending;
+        } catch (_) {}
       });
     });
     var logBtn = $('eu-btn-log');
@@ -61203,6 +61835,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     if (v22o && g.id === 'rummikub' && v22o.scoringMode && RKL()) { currentGame.rkScoringMode = v22o.scoringMode === 'classic' ? 'classic' : 'points_up'; RKL().rkNormalize(currentGame); }
     scoringPlayer = null; padMode = 'simple'; f7 = null;
+    if (currentGame && currentGame.type === 'other') scoringPlayer = 0;
     currentGame.v20Recorded = true;
     if (SESS()) SESS().createSession(currentGame);
     rematchRoster = null;
@@ -61319,11 +61952,24 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     }
     currentGame.rounds.push({ ts: new Date().toISOString(), by: scoringPlayer, mode, prev, deltas: currentGame.players.map((p, i) => p.score - prev[i]), detail: detail || null });
     if (currentGame.type === 'other') customNoteRoundScore(scoredIdx);
-    scoringPlayer = null;
+    if (currentGame.type === 'other' && currentGame.players.length) {
+      scoringPlayer = ((scoredIdx == null ? 0 : scoredIdx) + 1) % currentGame.players.length;
+    } else {
+      scoringPlayer = null;
+    }
     persistActive();
     renderActive();
+    if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) {
+      openPad(scoringPlayer);
+      const pts = byId('simple-pts');
+      if (pts) { try { pts.focus(); pts.select(); } catch (_) {} }
+    }
+  }
+  function clearV121EditPending() {
+    if (currentGame) delete currentGame._v121EditPending;
   }
   function undoLastRound() {
+    if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return { ok: true, edit: true };
     if (isCarc()) return carcUndo();
     if (isNertz()) return nzUndo();
     if (isRk()) return rkUndo();
@@ -61706,7 +62352,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else renderGeneric();
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
     try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
@@ -62027,7 +62673,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
             <button type="button" class="f7-tog" id="f7-mode" onclick="f7SetMode('${cards ? 'num' : 'cards'}')">${cards ? '123' : 'CARDS'}</button>
             <button type="button" class="f7-tog bust${f7.bust ? ' on' : ''}" id="f7-bust" aria-pressed="${f7.bust}" onclick="f7Toggle('bust')">BUST</button>
           </div>
-          <button type="button" class="f7-ok" id="f7-confirm" aria-label="Confirm round score" onclick="f7Confirm()">${f7Check}</button>
+          <button type="button" class="f7-ok" id="f7-confirm" aria-label="Confirm round score" onclick="(window.f7ConfirmTap || f7Confirm)()">${f7Check}</button>
         </div>
         ${grid}
       </div>`;
@@ -62061,6 +62707,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function f7Close() { scoringPlayer = null; f7 = null; renderFlip7(); }
   function f7Snapshot() { return currentGame.players.map((p) => Number(p.flip7Count) || 0); }
+  let f7ConfirmLockUntil = 0;
+  function f7ConfirmTap() {
+    const now = Date.now();
+    if (now < f7ConfirmLockUntil) return null;
+    const r = f7Confirm();
+    if (r) f7ConfirmLockUntil = Date.now() + 500;
+    return r;
+  }
   function f7Confirm() {
     if (!isFlip7() || scoringPlayer === null || !f7) return null;
     if (scoringLockedByTarget()) return null;
@@ -62077,10 +62731,15 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     scoringPlayer = null; f7 = null;
     persistActive(); saveCache();
     renderFlip7();
+    const n = currentGame.players.length;
+    for (let s = 1; s <= n; s++) {
+      const k = (idx + s) % n;
+      if (!f7PlayerScoredThisRound(k)) { f7Select(k); break; }
+    }
     return detail;
   }
   function f7Undo() {
-    if (isFlip7() && scoringPlayer !== null && f7) { f7Close(); return { ok: true, pending: true }; }
+    if (isFlip7() && f7HasPendingInput()) { f7Close(); return { ok: true, pending: true }; }
     const r = undoLastRound();
     return r;
   }
@@ -62640,7 +63299,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
       const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round">Round ${k + 1}</div>` + entries.map((e) =>
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
         `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
@@ -62721,6 +63380,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (next >= 0) { g.nzSel = next; nzCommit(true); return { next }; }
     if (!N.nzGetDraftSummary(g).hasAnyInput) N.nzSetDraftDelta(g, sel, (g.nertzDraft[sel] || {}).delta || 0);
     const round = N.nzApplyRound(g);
+    clearV121EditPending();
     nzResetProgress(); nzCommit(true);
     return round;
   }
@@ -63218,7 +63878,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!g.rkLogOpen) return;
     list.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
       const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, delta: (r.deltas || [])[i] || 0, jokers: 0 }));
-      return `<div class="rk-history-row" data-round="${k + 1}"><strong>Round ${k + 1}</strong><span>${entries.map((e) =>
+      return `<div class="rk-history-row" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}"><strong>Round ${k + 1}</strong><span>${entries.map((e) =>
         `${esc(e.name)} <b>${rkMinus(signed(Number(e.delta) || 0))}</b>${e.jokers ? ` <span class="small">J×${e.jokers}</span>` : ''}`).join(' · ')}</span></div>`;
     }).join('') : '<p class="rk-history-empty">No rounds recorded yet.</p>';
   }
@@ -63296,6 +63956,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (next >= 0) { g.rkSel = next; rkCommit(true); return { next }; }
     if (!N.rkGetDraftSummary(g).hasAnyInput) N.rkSetDraftDelta(g, sel, ((g.rkDraft || {})[sel] || {}).delta || 0);
     const round = N.rkApplyRound(g);
+    clearV121EditPending();
     rkResetProgress(); rkCommit(true);
     return round;
   }
@@ -64039,7 +64700,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           <span class="ht-row-right"><span class="ht-pts-box"><span class="ht-pts-num">${scores[i]}</span><span class="ht-pts-lbl">Points</span></span></span>
         </button>
         <div class="ht-controls">
-            <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<span class="ht-step-val" data-hearts="${e.hearts}">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</span>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
+            <div class="ht-stepper">${step(i, -1, 'Fewer hearts for ' + esc(p.name))}<button type="button" class="ht-step-val" data-hearts="${e.hearts}" onclick="event.stopPropagation();HeartsUI.tapType(${i})" aria-label="Hearts ${e.hearts} for ${esc(p.name)}, tap to type">${V23_SVG.heart(HT_CRIMSON)}${e.hearts}</button>${step(i, 1, 'More hearts for ' + esc(p.name))}</div>
             <button type="button" class="ht-chip-btn ht-chip-qs${e.queenOfSpades ? ' active' : ''}" aria-pressed="${!!e.queenOfSpades}" onclick="event.stopPropagation();HeartsUI.toggleQueen(${i})">Q${V23_SVG.spade(e.queenOfSpades ? '#FFFFFF' : HT_INK).replace('<svg ', '<svg style="width:10px;height:10px" ')} +13</button>
             ${rules.jackOfDiamonds ? `<button type="button" class="ht-chip-btn ht-chip-jd${e.jackOfDiamonds ? ' active' : ''}" aria-pressed="${!!e.jackOfDiamonds}" onclick="event.stopPropagation();HeartsUI.toggleJack(${i})">J${V23_SVG.diamond(e.jackOfDiamonds ? '#FFFFFF' : HT_CRIMSON).replace('<svg ', '<svg style="width:10px;height:10px" ')} &minus;10</button>` : ''}
             <button type="button" class="ht-chip-btn ht-chip-moon${isMoon ? ' active' : ''}" aria-pressed="${isMoon}" aria-label="Shoot the Moon for ${esc(p.name)}" onclick="event.stopPropagation();HeartsUI.setMoon(${i})">${V23_SVG.moon(isMoon ? '#F8E6C2' : HT_INK).replace('<svg ', '<svg style="width:11px;height:11px" ')}</button>
@@ -64057,7 +64718,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const rb = byId('ht-btn-record'); if (rb) rb.disabled = !!g.isGameOver;
     set('ht-history-count', hands.length + (hands.length === 1 ? ' hand' : ' hands'));
     const hl = byId('ht-history-list');
-    if (hl) hl.innerHTML = hands.length ? hands.slice().reverse().map((h) => `<div class="ht-history-item" data-hand="${h.handNumber}"><span style="flex:0 0 auto;font-weight:700">Hand ${h.handNumber} &middot; ${esc(h.passLabel || '')}${h.shooterIdx >= 0 ? ' &middot; Moon' : ''}</span>
+    if (hl) hl.innerHTML = hands.length ? hands.slice().reverse().map((h) => `<div class="ht-history-item" data-hand="${h.handNumber}" role="button" tabindex="0" aria-label="Edit hand ${h.handNumber}"><span style="flex:0 0 auto;font-weight:700">Hand ${h.handNumber} &middot; ${esc(h.passLabel || '')}${h.shooterIdx >= 0 ? ' &middot; Moon' : ''}</span>
         <span style="min-width:0;text-align:right;overflow-wrap:anywhere">${g.players.map((p, i) => esc(p.name) + ' ' + signed((h.deltas || [])[i] || 0)).join(', ')}</span></div>`).join('')
       : '<div class="ht-history-empty">No hands recorded yet.</div>';
     if (!htForceArmed) htMsg('');
@@ -64070,6 +64731,25 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (!isHt() || !currentGame.players[i]) return; htEnsure();
       const e = currentGame.htDraft[i]; e.hearts = Math.max(0, Math.min(13, (e.hearts || 0) + (dir < 0 ? -1 : 1)));
       htSel = i; htCommit();
+    },
+    tapType(i) {
+      if (!isHt() || !currentGame.players[i]) return; htEnsure();
+      const btn = document.querySelector('#ht-player-rows .ht-row[data-player-idx="' + i + '"] .ht-step-val');
+      if (!btn) return;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.inputMode = 'numeric'; inp.className = 'ht-step-val';
+      inp.min = '0'; inp.max = '13';
+      inp.value = String(currentGame.htDraft[i].hearts || 0);
+      inp.setAttribute('aria-label', 'Hearts for ' + currentGame.players[i].name);
+      const commit = () => {
+        const n = Math.trunc(Number(inp.value));
+        if (Number.isFinite(n)) currentGame.htDraft[i].hearts = Math.max(0, Math.min(13, n));
+        htSel = i; htCommit();
+      };
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); commit(); } if (ev.key === 'Escape') { ev.preventDefault(); renderHearts(); } });
+      inp.addEventListener('blur', commit);
+      btn.replaceWith(inp);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
     },
     toggleQueen(i) {
       if (!isHt() || !currentGame.players[i]) return; htEnsure();
@@ -64106,6 +64786,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         else { htForceArmed = false; renderHearts(); htMsg(res.error || 'Could not record that hand.'); }
         return res;
       }
+      clearV121EditPending();
       g.htDraft = htDraftFresh(); g.htMoon = -1; htSel = -1; htForceArmed = false;
       persistActive(); renderHearts();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
@@ -64190,8 +64871,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
             <span class="oh-name-wrap"><span class="oh-player-name">${esc(p.name)}</span>${isDealer ? '<span class="oh-dealer-pill">Dealer</span>' : ''}</span>
             ${over || !complete ? (best !== null && scores[i] === best && over ? '<span class="oh-exact-pill">Winner</span>' : '') : exact ? `<span class="oh-exact-pill">Exact +${pts}</span>` : `<span class="oh-miss-pill">Miss${pts ? ' +' + pts : ''}</span>`}</div>
           <div class="oh-controls">
-            <div class="oh-stepper-group" data-kind="bid"><span class="oh-stepper-lbl">Bid</span>${step(i, 'bid', -1, 'Lower bid for ' + esc(p.name))}<span class="oh-step-val">${e.bid}</span>${step(i, 'bid', 1, 'Raise bid for ' + esc(p.name))}</div>
-            <div class="oh-stepper-group" data-kind="tricks"><span class="oh-stepper-lbl">Won</span>${step(i, 'tricksWon', -1, 'Fewer tricks for ' + esc(p.name))}<span class="oh-step-val">${e.tricksWon}</span>${step(i, 'tricksWon', 1, 'More tricks for ' + esc(p.name))}</div>
+            <div class="oh-stepper-group" data-kind="bid"><span class="oh-stepper-lbl">Bid</span>${step(i, 'bid', -1, 'Lower bid for ' + esc(p.name))}<button type="button" class="oh-step-val" onclick="OhHellUI.tapType(${i},'bid')" aria-label="Bid ${e.bid} for ${esc(p.name)}, tap to type">${e.bid}</button>${step(i, 'bid', 1, 'Raise bid for ' + esc(p.name))}</div>
+            <div class="oh-stepper-group" data-kind="tricks"><span class="oh-stepper-lbl">Won</span>${step(i, 'tricksWon', -1, 'Fewer tricks for ' + esc(p.name))}<button type="button" class="oh-step-val" onclick="OhHellUI.tapType(${i},'tricksWon')" aria-label="Tricks ${e.tricksWon} for ${esc(p.name)}, tap to type">${e.tricksWon}</button>${step(i, 'tricksWon', 1, 'More tricks for ' + esc(p.name))}</div>
           </div>
         </div>
         <div class="oh-row-right"><div class="oh-pts-box"><span class="oh-pts-num">${scores[i]}</span><span class="oh-pts-lbl">Points</span></div></div>
@@ -64206,7 +64887,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const btn = byId('oh-btn-score'); if (btn) btn.disabled = over;
     set('oh-history-count', g.rounds.length + (g.rounds.length === 1 ? ' round' : ' rounds'));
     const hl = byId('oh-history-list');
-    if (hl) hl.innerHTML = g.rounds.length ? g.rounds.slice().reverse().map((r) => `<div class="oh-history-item" data-round="${r.roundNumber}"><span style="flex:0 0 auto;font-weight:700">R${r.roundNumber} &middot; ${r.cardsDealt} card${r.cardsDealt === 1 ? '' : 's'}</span>
+    if (hl) hl.innerHTML = g.rounds.length ? g.rounds.slice().reverse().map((r) => `<div class="oh-history-item" data-round="${r.roundNumber}" role="button" tabindex="0" aria-label="Edit round ${r.roundNumber}"><span style="flex:0 0 auto;font-weight:700">R${r.roundNumber} &middot; ${r.cardsDealt} card${r.cardsDealt === 1 ? '' : 's'}</span>
         <span style="min-width:0;text-align:right;overflow-wrap:anywhere">${g.players.map((p, i) => { const e = (r.entries || [])[i] || {}; return esc(p.name) + ' ' + (e.bid ?? '-') + '/' + (e.tricksWon ?? '-') + ' ' + signed((r.deltas || [])[i] || 0); }).join(', ')}</span></div>`).join('')
       : '<div class="oh-history-empty">No rounds recorded yet.</div>';
     ohMsg(ohForceMsg);
@@ -64219,6 +64900,26 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const cards = currentGame.currentCards || 1, e = currentGame.ohDraft[i], k = key === 'bid' ? 'bid' : 'tricksWon';
       e[k] = Math.max(0, Math.min(cards, (Number(e[k]) || 0) + (dir < 0 ? -1 : 1)));
       ohCommit();
+    },
+    tapType(i, key) {
+      if (!isOh() || !currentGame.players[i] || currentGame.isGameOver) return;
+      ohEnsure();
+      const cards = currentGame.currentCards || 1, k = key === 'bid' ? 'bid' : 'tricksWon';
+      const btn = document.querySelector('#oh-player-rows .oh-row[data-player-idx="' + i + '"] .oh-stepper-group[data-kind="' + (k === 'bid' ? 'bid' : 'tricks') + '"] .oh-step-val');
+      if (!btn) return;
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.inputMode = 'numeric'; inp.className = 'oh-step-val';
+      inp.value = String(currentGame.ohDraft[i][k] || 0);
+      inp.setAttribute('aria-label', (k === 'bid' ? 'Bid' : 'Tricks') + ' for ' + currentGame.players[i].name);
+      const commit = () => {
+        const n = Math.trunc(Number(inp.value));
+        if (Number.isFinite(n)) currentGame.ohDraft[i][k] = Math.max(0, Math.min(cards, n));
+        ohCommit();
+      };
+      inp.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); commit(); } if (ev.key === 'Escape') { ev.preventDefault(); renderOhHell(); } });
+      inp.addEventListener('blur', commit);
+      btn.replaceWith(inp);
+      setTimeout(() => { inp.focus(); inp.select(); }, 0);
     },
     cycleTrump() {
       if (!isOh() || currentGame.isGameOver) return null; ohEnsure();
@@ -64238,6 +64939,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const g = currentGame, tr = ohTrumpNow();
       const res = OHL().scoreRound(g, g.ohDraft.map((e) => ({ bid: e.bid, tricksWon: e.tricksWon })), { trump: tr.key });
       if (!res.ok) { ohForceMsg = res.error || 'Could not score that round.'; renderOhHell(); return res; }
+      clearV121EditPending();
       ohForceMsg = ''; ohEnsure(); persistActive(); renderOhHell();
       if (res.isGameOver && typeof global.openEndGameModal === 'function') global.openEndGameModal();
       return res;
@@ -64327,7 +65029,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const hist = QWL().getHistory(q);
     set('qw-history-count', hist.length + (hist.length === 1 ? ' turn' : ' turns'));
     const hl = byId('qw-history-list');
-    if (hl) hl.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<div class="qw-history-item" data-turn="${h.turn}">
+    if (hl) hl.innerHTML = hist.length ? hist.slice().reverse().map((h) => `<div class="qw-history-item" data-turn="${h.turn}" role="button" tabindex="0" aria-label="Edit turn ${h.turn}">
         <span class="qw-h-turn">T${h.turn}</span> <strong class="qw-h-name">${esc(h.playerName)}</strong>
         <span class="qw-h-pts">${h.total > 0 ? '+' + h.total : (h.note ? esc(h.note) : '0')}</span>
         ${h.qwirkles ? `<span class="qw-h-tag">${h.qwirkles > 1 ? h.qwirkles + ' Qwirkles' : 'Qwirkle'}</span>` : ''}${h.wentOut ? '<span class="qw-h-tag">Went Out</span>' : ''}
@@ -64348,7 +65050,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     addPoints(n) {
       if (!isQw()) return; const q = qwEnsure(); if (q.isGameOver) return;
       const v = Math.max(0, Math.trunc(Number(n) || 0)); const d = currentGame.qwDraft;
+      const single = !d.points && !d.qwirkles && !d.wentOut;
       d.points = Math.min(999, d.points + v); d.picked = v; qwMarkDraftDirty(); qwMsg = ''; persistActive(); renderQwirkle();
+      if (single) QwirkleUI.addTurn();
     },
     addCustom() {
       if (!isQw()) return; const inp = byId('qw-custom-input'); const v = inp ? Number(inp.value) : NaN;
@@ -64375,6 +65079,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       // Went Out always ends the game here: the bag counter is a manual aid, so a table that says it is out wins the +6
       else res = L.scoreTurn(q, d.idx, d.points, { qwirkles: d.qwirkles, wentOut: d.wentOut, force: true });
       if (!res || !res.ok) { qwMsg = (res && res.error) || 'Could not add that turn.'; renderQwirkle(); return res || null; }
+      clearV121EditPending();
       if (d.wentOut && q.tilesInBag) q.tilesInBag = 0;
       currentGame.qwDraft = qwFreshDraft(q.currentPlayerIndex); currentGame.qwDraftDirty = false; qwMsg = '';
       qwClearCustomInput();
@@ -66511,17 +67216,22 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     reg('catan', () => currentGame.rounds.length > 0, () => undoLastRound() != null);
     reg('flip7', () => currentGame.rounds.length > 0 || f7HasPendingInput(), () => f7Undo() != null);
     reg('carcassonne', () => carcCanUndo() === true, () => { const r = carcUndo(); return !!(r && r.ok); });
-    reg('nertz', () => currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => nzUndo() != null);
-    reg('rummikub', () => currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => rkUndo() != null);
+    reg('nertz', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || nzHasRoundProgress(currentGame) || nzHasSideUndo(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return nzUndo() != null; });
+    reg('rummikub', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || rkHasRoundProgress(currentGame), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return rkUndo() != null; });
     reg('7wonders', () => !!(currentGame.undoStack && currentGame.undoStack.length), () => { const r = swUndoAction(); return !!(r && r.ok); });
-    reg('hearts', () => !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { const r = HeartsUI.undoHand(); return !!(r && r.ok); });
-    reg('ohhell', () => currentGame.rounds.length > 0 || ohHasPending(), () => { const r = OhHellUI.undoRound(); return !!(r && r.ok); });
-    reg('qwirkle', () => !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => QwirkleUI.undoTurn() != null);
+    reg('hearts', () => !!(currentGame && currentGame._v121EditPending) || !!((currentGame.hands || currentGame.rounds || []).length) || heartsHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = HeartsUI.undoHand(); return !!(r && r.ok); });
+    reg('ohhell', () => !!(currentGame && currentGame._v121EditPending) || currentGame.rounds.length > 0 || ohHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; const r = OhHellUI.undoRound(); return !!(r && r.ok); });
+    reg('qwirkle', () => !!(currentGame && currentGame._v121EditPending) || !!(((currentGame.qw && currentGame.qw.history) || []).length) || qwHasPending(), () => { if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true; return QwirkleUI.undoTurn() != null; });
     reg('spoons', () => {
+      if (currentGame && currentGame._v121EditPending) return true;
       const st = SPL() && SPL().getState();
       return !!(st && st.canUndo);
-    }, () => !!(global.SpoonsUI && global.SpoonsUI.undo() === true));
-    reg('backgammon', () => !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+    }, () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
+      return !!(global.SpoonsUI && global.SpoonsUI.undo() === true);
+    });
+    reg('backgammon', () => !!(currentGame && currentGame._v121EditPending) || !!(BGL() && currentGame && currentGame.bg && BGL().canUndo(currentGame.bg)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!BGL() || !currentGame || !currentGame.bg) return false;
       const r = BGL().undo(currentGame.bg);
       if (!r || !r.ok) return false;
@@ -66542,7 +67252,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       tmApply(r.state);
       return true;
     });
-    reg('euchre', () => !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+    reg('euchre', () => !!(currentGame && currentGame._v121EditPending) || !!(EUL() && currentGame && currentGame.eu && EUL().canUndo(currentGame.eu)), () => {
+      if (currentGame && currentGame._v121EditPending && global.TallyItRoundEdit && TallyItRoundEdit.undoEdit()) return true;
       if (!EUL() || !currentGame || !currentGame.eu) return false;
       const r = EUL().undo(currentGame.eu);
       if (!r || !r.ok) return false;
@@ -66648,7 +67359,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     pauseGame, resumeGame, v21BackToGames, v21DiscardSession, v21DiscardMostRecent, v21RenderActiveGames, v21RefreshSetupMeta: v21UpdateSetupMeta,
     openPad, setPadMode, closePad, flipToggle, updateGenericPreview, commitSimplePoints, commitGenericDetailed,
     selectCatanPlayer, catanStep, catanAction, catanUpgradeCity, resetCatanScores,
-    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
+    f7Select, f7Toggle, f7SetMode, f7Num, f7Close, f7Confirm, f7ConfirmTap, f7Undo, f7ToggleSort, f7OpenSheet, f7CloseSheet, f7SetTarget, f7AddPlayer, f7ResetScores, f7ConfirmReset,
     ccInput, ccKey, ccCycleColor, ccToggleColorPicker, ccPickColor, ccCloseColorPicker, ccShowAdd, ccHideAdd, ccAddPlayer, ccReset, carcUndo, carcCanUndo,
     nzSetMode: nzUiSetMode, nzStepNet, nzSetSign, nzSyncPreview, nzToggleGotNertz, nzConfirmRound, nzConfirmTap, nzUndo,
     nzToggleHistory, nzOpenSheet, nzCloseSheet, nzUiSelect, nzUiToggleDeckPop, nzUiPickDeck, nzUiSaveTarget, nzUiAddPlayer, nzUiRemovePlayer, nzUiAddTeam,
@@ -66656,7 +67367,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     rkSelect, rkSetMode, rkSetSign, rkOnDeltaInput, rkStep, rkApplyJoker, rkConfirmRound, rkConfirmTap, rkUndo, rkToggleHistory, rkAddPlayer, rkCycleColor, rkFinishGame,
     rkToggleCalc, rkCalcKey, rkCalcApply,
     swSelectCategory, swStepCategory, swStep, swSetVal, swSci, swSciOverride, swBeginEdit, swToggleExpansionsDrawer, swToggleExpansion, swUndo: swUndoAction, swFinishGame, renderSevenWonders,
-    undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
+    undoLastRound, undoLastAction: undoLastRound, customSetScore, customAddPlayer, endGame, deleteGame, deleteHistoryEntry, HeartsUI, OhHellUI, renderHearts, renderOhHell, renderActive, QwirkleUI, renderQwirkle, renderSpoons, v24HandlePendingClaim,
     openDiceModal, closeDiceModal, rollVirtualDice, logPhysicalRoll, pickPhysicalFace, undoPhysicalFace, undoDiceRoll, resetDiceRolls, renderDiceUI, toggleEventDie, pickEventFace, selectDiceRoll, stepDiceRoll, toggleDicePrevList, setCustomDieType, setLiarsDiceCount,
     onAuthSignedIn: onAuthReady, removeSelf, addSelf, removeSetupFriend, toggleSetupFriend, addSetupFriendsBatch, setupFriendSearchContext, moveSetupPlayer, includeFriendInNextGame, applyGroupPreset, clearSetupGroup,
     startGameWithGroup, applyRematchSetup, saveDisplayName, applyDisplayName, sendFriendRequest, respondFriendRequest, removeFriend, openCreateGroup, toggleGroupModalFriend,
@@ -92349,6 +93060,355 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   global.TallyItV118 = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="v121-round-edit">
+/* v121: tap a past round during play to edit it. window.TallyItRoundEdit */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var sheet = null;
+  var draft = null;
+
+  function engine() { return global.ScoreTracker || null; }
+  function state() { var e = engine(); return e && e.getState ? e.getState() : null; }
+  function game() { var s = state(); return s && s.currentGame ? s.currentGame : null; }
+  function persist() { var e = engine(); if (e && e.persistActive) e.persistActive(); }
+  function rerender() {
+    try { if (typeof global.renderHearts === 'function' && game() && game().type === 'hearts') global.renderHearts(); } catch (_) {}
+    try { if (typeof global.renderOhHell === 'function' && game() && game().type === 'ohhell') global.renderOhHell(); } catch (_) {}
+    try { if (typeof global.renderQwirkle === 'function' && game() && game().type === 'qwirkle') global.renderQwirkle(); } catch (_) {}
+    try { if (global.SpoonsUI && global.SpoonsUI.render) global.SpoonsUI.render(); } catch (_) {}
+    try {
+      var ev = doc.createEvent('Event');
+      ev.initEvent('tally:undo-change', true, true);
+      doc.dispatchEvent(ev);
+    } catch (_) {}
+    try {
+      if (global.TallyDockUndo && global.TallyDockUndo.notify) global.TallyDockUndo.notify();
+    } catch (_) {}
+    try {
+      if (typeof global.showView === 'function') {
+        var st = state();
+        if (st && st.currentView === 'active' && typeof global.ScoreTracker !== 'undefined') {
+          /* engine renderActive is not exported; click a harmless path */
+        }
+      }
+    } catch (_) {}
+    persist();
+    try {
+      if (game() && game().type === 'nertz' && typeof global.nzToggleHistory === 'function') {
+        var open = game().nertzLogOpen;
+        if (open && typeof global.nzUiSelect === 'function') global.nzUiSelect(game().nzSel || 0);
+      }
+    } catch (_) {}
+    try { if (global.TallyItV117Refresh) global.TallyItV117Refresh(); } catch (_) {}
+    try { if (typeof global.renderActive === 'function') global.renderActive(); } catch (_) {}
+  }
+
+  function viewportBox() {
+    var vv = global.visualViewport;
+    return {
+      height: vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0),
+      offsetTop: vv ? Math.round(vv.offsetTop) : 0
+    };
+  }
+
+  function placeSheet() {
+    if (!sheet || sheet.hidden) return;
+    var vp = viewportBox();
+    sheet.style.setProperty('--v121-vv-top', vp.offsetTop + 'px');
+    sheet.style.setProperty('--v121-vv-height', Math.max(240, vp.height) + 'px');
+    sheet.style.top = vp.offsetTop + 'px';
+    sheet.style.height = Math.max(240, vp.height) + 'px';
+    sheet.style.bottom = 'auto';
+    var active = doc.activeElement;
+    if (active && sheet.contains(active) && typeof active.scrollIntoView === 'function') {
+      try { active.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
+    var save = sheet.querySelector('.v121-save');
+    if (save && active && sheet.contains(active) && typeof save.scrollIntoView === 'function') {
+      try { save.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch (_) {}
+    }
+  }
+
+  function ensureSheet() {
+    sheet = doc.getElementById('v121-round-sheet');
+    if (sheet) return sheet;
+    sheet = doc.createElement('div');
+    sheet.id = 'v121-round-sheet';
+    sheet.hidden = true;
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-modal', 'true');
+    sheet.setAttribute('aria-label', 'Edit round');
+    doc.body.appendChild(sheet);
+    return sheet;
+  }
+
+  function close() {
+    if (!sheet) return;
+    sheet.hidden = true;
+    sheet.innerHTML = '';
+    draft = null;
+    doc.documentElement.classList.remove('tt-sheet-open');
+  }
+
+  function num(id) {
+    var el = doc.getElementById(id);
+    return el ? Number(el.value) : 0;
+  }
+  function checked(id) {
+    var el = doc.getElementById(id);
+    return !!(el && el.checked);
+  }
+
+  function fieldsHtml(g, index) {
+    var type = g.type;
+    if (type === 'ohhell') {
+      var r = g.rounds[index];
+      return g.players.map(function (p, i) {
+        var e = (r.entries || [])[i] || {};
+        return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
+          '<input type="number" inputmode="numeric" id="v121-oh-bid-' + i + '" value="' + (e.bid || 0) + '" aria-label="Bid for ' + esc(p.name) + '">' +
+          '<input type="number" inputmode="numeric" id="v121-oh-tricks-' + i + '" value="' + (e.tricksWon || 0) + '" aria-label="Tricks for ' + esc(p.name) + '">' +
+          '</span></div>';
+      }).join('');
+    }
+    if (type === 'hearts') {
+      var h = (g.hands || g.rounds)[index];
+      return g.players.map(function (p, i) {
+        var e = (h.entries || [])[i] || {};
+        return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
+          '<input type="number" inputmode="numeric" id="v121-ht-hearts-' + i + '" min="0" max="13" value="' + (e.hearts || 0) + '" aria-label="Hearts for ' + esc(p.name) + '">' +
+          '<label class="v121-check"><input type="checkbox" id="v121-ht-qs-' + i + '"' + (e.queenOfSpades ? ' checked' : '') + '> Q</label>' +
+          '<label class="v121-check"><input type="checkbox" id="v121-ht-moon-' + i + '"' + ((h.shooterIdx === i) || e.shotMoon ? ' checked' : '') + '> Moon</label>' +
+          '</span></div>';
+      }).join('');
+    }
+    if (type === 'nertz' || type === 'rummikub') {
+      var rr = g.rounds[index];
+      var entries = (rr.detail && rr.detail.entries) || g.players.map(function (p, i) { return { name: p.name, delta: (rr.deltas || [])[i] || 0 }; });
+      return g.players.map(function (p, i) {
+        var e = entries[i] || {};
+        var extra = type === 'nertz'
+          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (e.calledNertz ? ' checked' : '') + '> Nertz</label>'
+          : '';
+        return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
+          '<input type="number" inputmode="numeric" id="v121-delta-' + i + '" value="' + (Number(e.delta != null ? e.delta : e.net) || 0) + '" aria-label="Round score for ' + esc(p.name) + '">' +
+          extra + '</span></div>';
+      }).join('');
+    }
+    if (type === 'qwirkle') {
+      var t = ((g.qw && g.qw.history) || [])[index] || {};
+      return '<div class="v121-row"><span class="v121-name">' + esc(t.playerName || '') + '</span><span class="v121-fields">' +
+        '<input type="number" inputmode="numeric" id="v121-qw-pts" value="' + (t.points || 0) + '" aria-label="Turn points">' +
+        '<input type="number" inputmode="numeric" id="v121-qw-qw" min="0" max="3" value="' + (t.qwirkles || 0) + '" aria-label="Qwirkles">' +
+        '<label class="v121-check"><input type="checkbox" id="v121-qw-out"' + (t.wentOut ? ' checked' : '') + '> Out</label>' +
+        '</span></div>';
+    }
+    if (type === 'backgammon') {
+      var bg = (g.bg && g.bg.rounds) || g.rounds || [];
+      var d = (bg[index] && bg[index].detail) || {};
+      var players = (g.bg && g.bg.players) || g.players;
+      return '<div class="v121-row"><span class="v121-name">Winner</span><span class="v121-fields"><select id="v121-bg-who">' +
+        players.map(function (p, i) { return '<option value="' + i + '"' + ((d.winnerIndex === i) ? ' selected' : '') + '>' + esc(p.name) + '</option>'; }).join('') +
+        '</select></span></div>' +
+        '<div class="v121-row"><span class="v121-name">Result</span><span class="v121-fields"><select id="v121-bg-kind">' +
+        ['single', 'gammon', 'backgammon'].map(function (k) { return '<option value="' + k + '"' + ((d.winType === k) ? ' selected' : '') + '>' + k + '</option>'; }).join('') +
+        '</select></span></div>';
+    }
+    if (type === 'euchre') {
+      var eu = g.eu || g;
+      var hand = (eu.history || [])[index] || {};
+      return '<div class="v121-row"><span class="v121-name">Scoring team</span><span class="v121-fields"><select id="v121-eu-team">' +
+        '<option value="0"' + (hand.scoringTeam === 0 ? ' selected' : '') + '>Team 1</option>' +
+        '<option value="1"' + (hand.scoringTeam === 1 ? ' selected' : '') + '>Team 2</option>' +
+        '</select></span></div>' +
+        '<div class="v121-row"><span class="v121-name">Points</span><span class="v121-fields"><select id="v121-eu-pts">' +
+        [1, 2, 4].map(function (n) { return '<option value="' + n + '"' + (hand.points === n ? ' selected' : '') + '>+' + n + '</option>'; }).join('') +
+        '</select></span></div>';
+    }
+    if (type === 'spoons') {
+      var st = (global.TallyItSpoons && global.TallyItSpoons.getRawState && global.TallyItSpoons.getRawState()) || g.spoons || {};
+      var elim = (st.eliminations || [])[index] || {};
+      return '<div class="v121-row"><span class="v121-name">Went out</span><span class="v121-fields"><select id="v121-sp-who">' +
+        (st.players || g.players || []).map(function (p, i) {
+          return '<option value="' + i + '"' + (elim.playerIndex === i ? ' selected' : '') + '>' + esc(p.name) + '</option>';
+        }).join('') + '</select></span></div>';
+    }
+    return '<p class="v121-err">This game has no editable round fields.</p>';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function applySave() {
+    var g = game();
+    if (!g || !draft) return;
+    var i = draft.index;
+    var res = { ok: false, error: 'Could not save that edit.' };
+    try {
+      if (g.type === 'ohhell') {
+        var entries = g.players.map(function (_, k) { return { bid: num('v121-oh-bid-' + k), tricksWon: num('v121-oh-tricks-' + k) }; });
+        res = global.TallyItOhHell.editRound(g, i, entries);
+      } else if (g.type === 'hearts') {
+        var hEntries = g.players.map(function (_, k) {
+          return { hearts: num('v121-ht-hearts-' + k), queenOfSpades: checked('v121-ht-qs-' + k), shotMoon: checked('v121-ht-moon-' + k) };
+        });
+        res = global.TallyItHearts.editRound(g, i, hEntries);
+      } else if (g.type === 'nertz') {
+        var nz = g.players.map(function (_, k) { return { delta: num('v121-delta-' + k), calledNertz: checked('v121-nz-nertz-' + k) }; });
+        res = global.NertzLogic.editRound(g, i, nz);
+      } else if (g.type === 'rummikub') {
+        var rk = g.players.map(function (_, k) { return { delta: num('v121-delta-' + k) }; });
+        res = global.RummikubLogic.editRound(g, i, rk);
+      } else if (g.type === 'qwirkle') {
+        res = global.TallyItQwirkle.editRound(g.qw, i, { points: num('v121-qw-pts'), qwirkles: num('v121-qw-qw'), wentOut: checked('v121-qw-out') });
+        if (res && res.ok !== false && typeof global.renderQwirkle === 'function') {
+          g.qw = res.state || g.qw;
+        }
+      } else if (g.type === 'backgammon') {
+        var bgRes = global.TallyItBackgammon.editRound(g.bg, i, { winnerIndex: num('v121-bg-who'), winType: doc.getElementById('v121-bg-kind').value });
+        res = bgRes;
+        if (bgRes && bgRes.ok) g.bg = bgRes.state;
+      } else if (g.type === 'euchre') {
+        var euRes = global.EuchreLogic.editRound(g.eu, i, { scoringTeam: num('v121-eu-team'), points: num('v121-eu-pts') });
+        res = euRes;
+        if (euRes && euRes.ok) g.eu = euRes.state;
+      } else if (g.type === 'spoons') {
+        var next = global.TallyItSpoons.editRound(global.TallyItSpoons.getRawState(), i, num('v121-sp-who'));
+        if (!next) res = { ok: false, error: 'Could not save that edit.' };
+        else {
+          global.TallyItSpoons.restore(next);
+          res = { ok: true };
+        }
+      }
+    } catch (e) {
+      res = { ok: false, error: (e && e.message) || 'Could not save that edit.' };
+    }
+    if (!res || res.ok === false) {
+      var err = sheet.querySelector('.v121-err');
+      if (err) { err.hidden = false; err.textContent = (res && res.error) || 'Could not save that edit.'; }
+      return;
+    }
+    g._v121EditPending = true;
+    close();
+    rerender();
+    var crossed = !!(g.isGameOver || (g.bg && g.bg.over) || (g.eu && g.eu.over) || (g.qw && g.qw.isGameOver) || (g.spoons && g.spoons.isGameOver));
+    try {
+      if (g.type === 'spoons' && global.TallyItSpoons && global.TallyItSpoons.getState) {
+        crossed = crossed || !!(global.TallyItSpoons.getState() || {}).isGameOver;
+      }
+    } catch (_) {}
+    if (crossed && typeof global.openEndGameModal === 'function') {
+      try { global.openEndGameModal(); } catch (_) {}
+    } else if (!crossed) {
+      try {
+        var modal = doc.getElementById('v21-end-game-modal');
+        if (modal && !modal.hidden && typeof global.closeEndGameModal === 'function') global.closeEndGameModal();
+      } catch (_) {}
+    }
+  }
+
+  function open(index) {
+    var g = game();
+    if (!g) return;
+    draft = { index: index };
+    ensureSheet();
+    sheet.hidden = false;
+    sheet.setAttribute('data-game', g.type === 'other' ? 'custom' : g.type);
+    sheet.setAttribute('data-tt-kb-lift', '1');
+    doc.documentElement.classList.add('tt-sheet-open');
+    var label = g.type === 'hearts' || g.type === 'euchre' ? 'hand' : (g.type === 'qwirkle' ? 'turn' : 'round');
+    sheet.innerHTML = '<div class="v121-card">' +
+      '<h2 class="v121-title">Edit ' + label + ' ' + (index + 1) + '</h2>' +
+      '<p class="v121-err" hidden></p>' +
+      '<div class="v121-body">' + fieldsHtml(g, index) + '</div>' +
+      '<div class="v121-actions">' +
+      '<button type="button" class="v121-cancel">Cancel</button>' +
+      '<button type="button" class="v121-save">Save</button>' +
+      '</div></div>';
+    sheet.querySelector('.v121-cancel').addEventListener('click', close);
+    sheet.querySelector('.v121-save').addEventListener('click', applySave);
+    placeSheet();
+    var first = sheet.querySelector('input, select');
+    if (first) try { first.focus(); } catch (_) {}
+  }
+
+  function undoEdit() {
+    var g = game();
+    if (!g || !g._v121EditPending) return false;
+    var ok = false;
+    try {
+      if (g.type === 'ohhell') ok = global.TallyItOhHell.undoRoundEdit(g).ok;
+      else if (g.type === 'hearts') ok = global.TallyItHearts.undoRoundEdit(g).ok;
+      else if (g.type === 'nertz') ok = global.NertzLogic.undoRoundEdit(g).ok;
+      else if (g.type === 'rummikub') ok = global.RummikubLogic.undoRoundEdit(g).ok;
+      else if (g.type === 'qwirkle') {
+        var qr = global.TallyItQwirkle.undoRoundEdit(g.qw);
+        ok = !!(qr && qr.ok !== false);
+        if (ok) g.qw = qr.state || g.qw;
+      } else if (g.type === 'backgammon') {
+        var br = global.TallyItBackgammon.undoRoundEdit(g.bg);
+        ok = !!(br && br.ok);
+        if (ok) g.bg = br.state;
+      } else if (g.type === 'euchre') {
+        var er = global.EuchreLogic.undoRoundEdit(g.eu);
+        ok = !!(er && er.ok);
+        if (ok) g.eu = er.state;
+      } else if (g.type === 'spoons') {
+        var raw = global.TallyItSpoons.getRawState();
+        if (raw && raw._v121EditUndo) { global.TallyItSpoons.restore(global.TallyItSpoons.undoRoundEdit(raw)); ok = true; }
+      }
+    } catch (_) { ok = false; }
+    if (ok) {
+      delete g._v121EditPending;
+      rerender();
+    }
+    return ok;
+  }
+
+  function bindHistory() {
+    if (!doc || doc._v121HistBound) return;
+    doc._v121HistBound = true;
+    doc.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      var g = game();
+      if (!g) return;
+      var item = t.closest('.oh-history-item, .ht-history-item, .qw-history-item, .rk-history-row, .nz-hist-round, #bg-history li, .sp-h-row, .sp-row.is-out, .eu-recent-hand');
+      if (!item) return;
+      if (item.classList.contains('bg-ledger-empty') || item.classList.contains('sp-h-empty')) return;
+      var index = -1;
+      if (item.dataset.round) index = Number(item.dataset.round) - 1;
+      else if (item.dataset.hand) index = Number(item.dataset.hand) - 1;
+      else if (item.dataset.turn) index = Number(item.dataset.turn) - 1;
+      else if (item.dataset.idx != null && item.dataset.idx !== '') index = Number(item.dataset.idx);
+      else if (item.parentNode && item.parentNode.id === 'bg-history') index = Array.prototype.indexOf.call(item.parentNode.children, item);
+      if (index >= 0) {
+        ev.preventDefault();
+        open(index);
+      }
+    });
+  }
+
+  function onViewport() { placeSheet(); }
+
+  if (doc) {
+    if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', bindHistory);
+    else bindHistory();
+  }
+  if (global.visualViewport) {
+    global.visualViewport.addEventListener('resize', onViewport);
+    global.visualViewport.addEventListener('scroll', onViewport);
+  }
+  global.addEventListener('resize', onViewport);
+
+  global.TallyItRoundEdit = { open: open, close: close, undoEdit: undoEdit, placeSheet: placeSheet };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>

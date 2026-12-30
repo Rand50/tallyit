@@ -159,8 +159,11 @@
     });
     out.forEach(function (p) {
       var row = el('div', 'sp-row is-out' + (lastOutId === p.id ? ' is-just-out' : ''));
-      row.setAttribute('role', 'listitem');
+      row.setAttribute('role', 'button');
+      row.setAttribute('tabindex', '0');
       row.dataset.id = p.id;
+      row.dataset.round = String(p.outRound);
+      row.setAttribute('aria-label', 'Edit round ' + p.outRound);
       row.appendChild(el('span', 'sp-out-label', p.name + ' — Out (Rd ' + p.outRound + ')'));
       list.appendChild(row);
     });
@@ -176,6 +179,10 @@
       if (!st.history.length) hl.appendChild(el('li', 'sp-h-empty', 'No one is out yet.'));
       st.history.slice().reverse().forEach(function (h) {
         var who = byId[h.outPlayerId], li = el('li', 'sp-h-row');
+        li.dataset.round = String(h.round);
+        li.setAttribute('role', 'button');
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Edit round ' + h.round);
         li.appendChild(el('span', 'sp-h-round', 'Round ' + h.round));
         var w = el('span', 'sp-h-who'); w.appendChild(el('b', null, who ? who.name : '?')); w.appendChild(doc.createTextNode(' went out'));
         li.appendChild(w); hl.appendChild(li);
@@ -188,7 +195,13 @@
 
   function knockOut(id) {
     var A = api(); if (!A) return;
-    try { lastOutId = id; A.knockOut(id); showMsg(''); }
+    try {
+      lastOutId = id; A.knockOut(id); showMsg('');
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
+    }
     catch (e) { lastOutId = null; showMsg(e && e.message ? e.message : 'Could not knock that player out.'); }
   }
   function undo() {

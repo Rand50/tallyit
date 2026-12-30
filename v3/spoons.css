@@ -344,6 +344,7 @@ body.theme-spoons .sp-actions,
 body.theme-spoons .sp-history,
 body.theme-spoons .sp-finish { display: none; }
 body.theme-spoons .sp-history[hidden] { display: none; }
+body.theme-spoons .sp-row.is-out { cursor: pointer; }
 body.theme-spoons .sp-pill-btn,
 body.theme-spoons .sp-finish {
   min-height: 44px;

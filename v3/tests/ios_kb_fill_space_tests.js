@@ -21,10 +21,10 @@ function mediaBlock(css) {
   return css.slice(start);
 }
 
-t('cache version is v120-optional-fixes-2026-12-29', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
-  assert.match(read('game_tracker.html'), /content="v120-optional-fixes-2026-12-29"/);
+t('cache version is v121-flow-round-edit-2026-12-29', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v121-flow-round-edit-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v121-flow-round-edit-2026-12-29'/m);
+  assert.match(read('game_tracker.html'), /content="v121-flow-round-edit-2026-12-29"/);
 });
 
 t('phone keyboard-open CSS lets #view-active fill the viewport instead of --tt-gt-view-max', () => {

@@ -45,9 +45,16 @@
     var hands = (s.history || []).slice(-4).reverse();
     if (!hands.length) { el.hidden = true; el.textContent = ''; return; }
     el.hidden = false;
-    el.textContent = hands.map(function (h) {
-      return 'H' + h.hand + ' ' + A.teamLabel(s, h.scoringTeam) + ' +' + h.points;
-    }).join(' · ');
+    el.textContent = '';
+    hands.forEach(function (h) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'eu-recent-hand';
+      btn.dataset.hand = String(h.hand);
+      btn.setAttribute('aria-label', 'Edit hand ' + h.hand);
+      btn.textContent = 'H' + h.hand + ' ' + A.teamLabel(s, h.scoringTeam) + ' +' + h.points;
+      el.appendChild(btn);
+    });
   }
 
   function render() {
@@ -95,6 +102,10 @@
       btn.addEventListener('click', function () {
         var s = state(); if (!s) return;
         apply(api().scoreHand(s, Number(btn.getAttribute('data-team')), Number(btn.getAttribute('data-points'))));
+        try {
+          const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+          if (st && st.currentGame) delete st.currentGame._v121EditPending;
+        } catch (_) {}
       });
     });
     var logBtn = $('eu-btn-log');

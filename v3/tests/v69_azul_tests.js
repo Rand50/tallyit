@@ -258,10 +258,10 @@ t('tracker markup, icons, safe-area, and cache stay scoped to Azul', () => {
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="az-shell"|__AZ_MARKUP__/);
   assert.match(read('sw.js'), /azul\.svg|azul-box-art/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v121-flow-round-edit-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v121-flow-round-edit-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v121-flow-round-edit-2026-12-29'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v121-flow-round-edit-2026-12-29'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

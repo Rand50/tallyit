@@ -684,6 +684,64 @@
     return round;
   }
 
+  function nzClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function editRound(game, index, entries) {
+    if (!game || !Array.isArray(game.rounds)) return { ok: false, error: 'No rounds.' };
+    nzNormalize(game);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= game.rounds.length) return { ok: false, error: 'No such round.' };
+    const snap = nzClone({ players: game.players, rounds: game.rounds, winner: game.winner });
+    const records = game.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const src = Array.isArray(entries) ? entries : (entries && entries.entries) || [];
+      const nextEntries = game.players.map((p, idx) => {
+        const e = src[idx] || {};
+        const delta = Number(e.delta != null ? e.delta : e.net) || 0;
+        return { idx, name: p.name, delta, net: delta, calledNertz: !!e.calledNertz };
+      });
+      const callerIdx = nextEntries.findIndex((e) => e.calledNertz);
+      return {
+        ...r,
+        deltas: nextEntries.map((e) => e.delta),
+        callerIdx: callerIdx >= 0 ? callerIdx : null,
+        detail: { ...(r.detail || {}), callerIdx: callerIdx >= 0 ? callerIdx : null, entries: nextEntries }
+      };
+    });
+    game.players.forEach((p) => { p.score = 0; p.nertzCalls = 0; });
+    game.rounds = [];
+    records.forEach((r) => {
+      const prev = game.players.map((p) => Number(p.score) || 0);
+      const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
+      const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
+      const callerIdx = r.callerIdx != null ? r.callerIdx : (r.detail && r.detail.callerIdx);
+      game.players.forEach((p, idx) => {
+        p.score = prev[idx] + deltas[idx];
+        if (idx === callerIdx) p.nertzCalls = prevNertzCalls[idx] + 1;
+      });
+      game.rounds.push({
+        ...r,
+        prev,
+        prevNertzCalls,
+        deltas,
+        callerIdx: callerIdx == null ? null : callerIdx
+      });
+    });
+    const lead = nzLeaders(game);
+    game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
+    game._v121EditUndo = snap;
+    return { ok: true };
+  }
+
+  function undoRoundEdit(game) {
+    if (!game || !game._v121EditUndo) return { ok: false };
+    game.players = nzClone(game._v121EditUndo.players);
+    game.rounds = nzClone(game._v121EditUndo.rounds);
+    game.winner = game._v121EditUndo.winner;
+    delete game._v121EditUndo;
+    return { ok: true };
+  }
+
   function nzUndoLastRound(game) {
     if (!game || !Array.isArray(game.rounds) || !game.rounds.length) return null;
     const last = game.rounds.pop();
@@ -906,6 +964,8 @@
     nzGetDraftSummary,
     nzApplyRound,
     nzUndoLastRound,
+    editRound,
+    undoRoundEdit,
     nzResetScores,
     nzToggleLog,
     nzLeaders,

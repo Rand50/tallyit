@@ -396,6 +396,68 @@
     return { ok: true, undone: last, ...status };
   }
 
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function snapshotEdit(state) {
+    return clone({
+      players: state.players,
+      hands: state.hands,
+      rounds: state.rounds,
+      isGameOver: state.isGameOver,
+      winner: state.winner,
+      winnerNames: state.winnerNames,
+      nextPass: state.nextPass,
+      htKeepPlaying: state.htKeepPlaying
+    });
+  }
+
+  function restoreEdit(state, snap) {
+    state.players = clone(snap.players);
+    state.hands = clone(snap.hands);
+    state.rounds = clone(snap.rounds);
+    state.htKeepPlaying = snap.htKeepPlaying;
+    recomputeCompletion(state);
+  }
+
+  function replayHands(state, records) {
+    state.players.forEach((p) => { p.score = 0; p.moonShots = 0; p.queenHits = 0; });
+    state.hands = [];
+    state.rounds = [];
+    state.isGameOver = false;
+    state.htKeepPlaying = false;
+    for (let i = 0; i < records.length; i++) {
+      const rec = records[i] || {};
+      const res = scoreHand(state, rec.entries || [], { allowNon26: true, force: true });
+      if (!res.ok) return res;
+    }
+    return { ok: true };
+  }
+
+  function editRound(state, index, entries) {
+    initState(state);
+    const i = Math.trunc(Number(index));
+    const list = state.hands || [];
+    if (!Number.isFinite(i) || i < 0 || i >= list.length) {
+      return { ok: false, error: 'No such hand.' };
+    }
+    const snap = snapshotEdit(state);
+    const records = list.map((r, k) => (k === i ? { ...r, entries: entries } : r));
+    const res = replayHands(state, records);
+    if (!res.ok) {
+      restoreEdit(state, snap);
+      return res;
+    }
+    state._v121EditUndo = snap;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return { ok: false, error: 'Nothing to undo.' };
+    restoreEdit(state, state._v121EditUndo);
+    delete state._v121EditUndo;
+    return { ok: true, ...recomputeCompletion(state) };
+  }
+
   const api = {
     DEFAULT_TARGET,
     STANDARD_HAND_SUM,
@@ -405,6 +467,8 @@
     validateHand,
     scoreHand,
     undoLastHand,
+    editRound,
+    undoRoundEdit,
     getStandings
   };
 

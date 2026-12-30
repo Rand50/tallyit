@@ -519,7 +519,11 @@ body.theme-hearts .ht-step-btn:active {
 
 body.theme-hearts .ht-step-val {
   min-width: 32px;
+  min-height: 44px;
   padding: 0 3px;
+  border: 0;
+  border-bottom: 1.5px dashed rgba(154, 27, 34, 0.45);
+  background: transparent;
   text-align: center;
   font-family: var(--ht-serif);
   font-size: 0.88rem;
@@ -529,6 +533,17 @@ body.theme-hearts .ht-step-val {
   align-items: center;
   justify-content: center;
   gap: 2px;
+  cursor: pointer;
+}
+body.theme-hearts #ht-player-rows button.ht-step-val {
+  min-width: 32px !important;
+}
+body.theme-hearts input.ht-step-val {
+  width: 52px;
+  border: 1.5px solid var(--ht-crimson);
+  border-radius: 8px;
+  background: #fff;
+  font-size: 16px;
 }
 
 body.theme-hearts .ht-step-val svg {

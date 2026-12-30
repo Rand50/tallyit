@@ -83,6 +83,10 @@
     s.rounds.forEach(function (r, k) {
       var d = r.detail || {};
       var li = doc.createElement('li');
+      li.dataset.idx = String(k);
+      li.setAttribute('role', 'button');
+      li.setAttribute('tabindex', '0');
+      li.setAttribute('aria-label', 'Edit game ' + (k + 1));
       var num = doc.createElement('span'); num.className = 'bg-ledger-n';
       num.textContent = (k + 1) + '.';
       var who = doc.createElement('span'); who.className = 'bg-ledger-who';
@@ -173,6 +177,10 @@
       if (selected < 0) { showMsg('Tap the player who won this game.'); return; }
       showMsg('');
       apply(A.recordWin(s, selected, btn.getAttribute('data-win')));
+      try {
+        const st = global.ScoreTracker && ScoreTracker.getState && ScoreTracker.getState();
+        if (st && st.currentGame) delete st.currentGame._v121EditPending;
+      } catch (_) {}
     });
   }
 

@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v120-optional-fixes-2026-12-29'
+BUILD = 'v121-flow-round-edit-2026-12-29'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1852,6 +1852,20 @@ if 'id="v118-look-a11y-css"' not in html:
 assert html.count('id="v118-look-a11y"') == 1 and html.count('id="v118-look-a11y-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v118 look a11y ok', len(html))
+# ---- v121 mid-game round edit + flow ----
+_v121_css = (V/'v121_round_edit.css').read_text()
+_v121_js = (V/'v121_round_edit.js').read_text()
+assert 'TallyItRoundEdit' in _v121_js and 'visualViewport' in _v121_js
+assert not _emoji.search(_v121_css) and not _emoji.search(_v121_js), 'emoji in v121 round edit'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v121_css, flags=re.S)): raise SystemExit('v121_round_edit.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v121-round-edit-css"' not in html:
+    html = html.replace('</head>', '<style id="v121-round-edit-css">\n' + _v121_css + '\n</style>\n</head>', 1)
+    _bi = html.rindex('</body>')
+    html = html[:_bi] + '<script id="v121-round-edit">\n' + _v121_js + '\n</script>\n' + html[_bi:]
+assert html.count('id="v121-round-edit"') == 1 and html.count('id="v121-round-edit-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v121 round edit ok', len(html))
 
 
 

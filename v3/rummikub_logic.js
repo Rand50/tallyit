@@ -432,6 +432,44 @@
     return round;
   }
 
+  function rkClone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  function editRound(game, index, entries) {
+    if (!game || !Array.isArray(game.rounds)) return { ok: false, error: 'No rounds.' };
+    rkNormalize(game);
+    const i = Math.trunc(Number(index));
+    if (!Number.isFinite(i) || i < 0 || i >= game.rounds.length) return { ok: false, error: 'No such round.' };
+    const snap = rkClone({ players: game.players, rounds: game.rounds });
+    const records = game.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const src = Array.isArray(entries) ? entries : (entries && entries.entries) || [];
+      const nextEntries = game.players.map((p, idx) => {
+        const e = src[idx] || {};
+        const delta = Number(e.delta) || 0;
+        return { idx, name: p.name, delta, jokers: Number(e.jokers) || 0 };
+      });
+      return { ...r, deltas: nextEntries.map((e) => e.delta), detail: { ...(r.detail || {}), entries: nextEntries } };
+    });
+    game.players.forEach((p) => { p.score = 0; });
+    game.rounds = [];
+    records.forEach((r) => {
+      const prev = game.players.map((p) => Number(p.score) || 0);
+      const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
+      game.players.forEach((p, idx) => { p.score = prev[idx] + deltas[idx]; });
+      game.rounds.push({ ...r, prev, deltas });
+    });
+    game._v121EditUndo = snap;
+    return { ok: true };
+  }
+
+  function undoRoundEdit(game) {
+    if (!game || !game._v121EditUndo) return { ok: false };
+    game.players = rkClone(game._v121EditUndo.players);
+    game.rounds = rkClone(game._v121EditUndo.rounds);
+    delete game._v121EditUndo;
+    return { ok: true };
+  }
+
   function rkUndoLastRound(game) {
     if (!game || !Array.isArray(game.rounds) || !game.rounds.length) return null;
     const last = game.rounds.pop();
@@ -563,6 +601,8 @@
     rkGetDraftSummary,
     rkApplyRound,
     rkUndoLastRound,
+    editRound,
+    undoRoundEdit,
     rkResetScores,
     rkToggleLog,
     rkLeaders,

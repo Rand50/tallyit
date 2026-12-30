@@ -16,10 +16,10 @@ function t(name, fn) { pending.push([name, fn]); }
 const UX = require('../core_ux.js');
 const AU = require('../auto_update.js');
 
-t('BUILD, CACHE_NAME, and the built page stamp are v120-optional-fixes-2026-12-29', () => {
-  assert.match(read('v3/build.py'), /^BUILD = 'v120-optional-fixes-2026-12-29'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v120-optional-fixes-2026-12-29'/);
-  assert.match(read('game_tracker.html'), /content="v120-optional-fixes-2026-12-29"/);
+t('BUILD, CACHE_NAME, and the built page stamp are v121-flow-round-edit-2026-12-29', () => {
+  assert.match(read('v3/build.py'), /^BUILD = 'v121-flow-round-edit-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v121-flow-round-edit-2026-12-29'/);
+  assert.match(read('game_tracker.html'), /content="v121-flow-round-edit-2026-12-29"/);
 });
 
 t('× removes a guest from this setup only and keeps the saved recent name', () => {

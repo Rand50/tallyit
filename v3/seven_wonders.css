@@ -721,12 +721,20 @@ body.theme-seven-wonders .sw-step-btn:active {
   background: rgba(158, 72, 34, 0.18);
 }
 
+body.theme-seven-wonders .sw-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(60, 40, 24, 0.72);
+}
 body.theme-seven-wonders .sw-num-input {
   width: clamp(44px, 13vw, 54px);
   height: 34px;
   border: none;
   border-left: 1px solid var(--sw-rule);
   border-right: 1px solid var(--sw-rule);
+  border-bottom: 1.5px dashed rgba(120, 72, 32, 0.55);
   background: transparent;
   color: var(--sw-ink);
   text-align: center;

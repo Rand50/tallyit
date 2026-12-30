@@ -229,6 +229,43 @@
     return ok(next);
   }
 
+  function editRound(state, index, patch) {
+    if (!state || !Array.isArray(state.rounds)) return fail(state, 'No games recorded');
+    const i = Number(index);
+    if (i < 0 || i >= state.rounds.length) return fail(state, 'No such game');
+    const snap = clone(state);
+    const rounds = state.rounds.map((r, k) => {
+      if (k !== i) return r;
+      const d = { ...(r.detail || {}), ...(patch || {}) };
+      if (patch && patch.winnerIndex != null) d.winnerIndex = Number(patch.winnerIndex);
+      if (patch && patch.winType) d.winType = String(patch.winType).toLowerCase();
+      return { ...r, detail: d, by: d.winnerIndex };
+    });
+    const next = clone(state);
+    next.players.forEach((p) => { p.score = 0; });
+    next.rounds = [];
+    next.cube = { value: 1, owner: null, offered: null, offeredBy: null };
+    next.crawford = { active: false, used: false };
+    next.over = false;
+    next.winner = null;
+    next.undoStack = state.undoStack || [];
+    for (let k = 0; k < rounds.length; k++) {
+      const d = rounds[k].detail || {};
+      const idx = d.winnerIndex != null ? d.winnerIndex : rounds[k].by;
+      const kind = d.winType || 'single';
+      const cube = d.cube != null ? d.cube : next.cube.value;
+      applyPoints(next, idx, kind, cube);
+    }
+    next.cube = clone(snap.cube);
+    next._v121EditUndo = snap;
+    return ok(next);
+  }
+
+  function undoRoundEdit(state) {
+    if (!state || !state._v121EditUndo) return fail(state, 'Nothing to undo');
+    return ok(clone(state._v121EditUndo));
+  }
+
   function canUndo(state) { return !!(state && Array.isArray(state.undoStack) && state.undoStack.length); }
 
   function undo(state) {
@@ -308,7 +345,8 @@
   const api = {
     GAME_KEY, WIN_MULT, MATCH_LENGTHS, MAX_CUBE,
     createGame, offerDouble, takeDouble, dropDouble, recordWin,
-    canOfferDouble, canUndo, undo, standings, finish, normalizeRules
+    canOfferDouble, canUndo, undo, standings, finish, normalizeRules,
+    editRound, undoRoundEdit
   };
   global.TallyItBackgammon = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -426,6 +426,13 @@ body.theme-terraformingmars .tm-tile[data-field="greeneries"] img,
 body.theme-terraformingmars .tm-tile[data-field="cardVP"] img {
   filter: brightness(1.18) saturate(1.16);
 }
+body.theme-terraformingmars .tm-type-hint {
+  margin: 2px 8px 8px;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: rgba(240, 226, 204, 0.82);
+}
 body.theme-terraformingmars .tm-tile-score {
   min-width: 44px;
   min-height: 44px;
@@ -444,6 +451,7 @@ body.theme-terraformingmars .tm-tile-val {
   color: #ffffff;
   text-align: center;
   line-height: 44px;
+  border-bottom: 1.5px dashed rgba(240, 226, 204, 0.55);
 }
 body.theme-terraformingmars .tm-tile-lab {
   margin: 2px 0 0;
