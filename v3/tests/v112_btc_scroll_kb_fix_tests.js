@@ -17,7 +17,7 @@ function t(name, fn) {
   catch (e) { fail++; console.log('FAIL', name, '-', e && e.stack ? e.stack.split('\n').slice(0, 4).join(' | ') : e.message); }
 }
 
-const BUILD = 'v122-spacing-2026-12-29';
+const BUILD = 'v123-history-fixes-2026-12-30';
 
 t('BUILD, CACHE_NAME, and the built page stamp are ' + BUILD, () => {
   assert.match(read('v3/build.py'), new RegExp("^BUILD = '" + BUILD + "'", 'm'));

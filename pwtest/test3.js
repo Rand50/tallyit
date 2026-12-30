@@ -1166,7 +1166,7 @@ const CATALOG_N = CATALOG.length;
     await H.click('#nz-mode-teams'); await H.waitForTimeout(250);
     const nzT = await H.evaluate(() => { const g = window.ScoreTracker.getState().currentGame; return { mode: g.nertzMode, n: g.players.length }; });
     await H.click('#nav-new'); hp = await shellProbe();
-    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && (hp.meta === `Nertz · ${nzT.n} players` || hp.meta.startsWith(`Nertz · ${nzT.n} players ·`)), { nzT, meta: hp.meta });
+    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && (hp.meta === `Nertz · ${nzT.n} teams` || hp.meta.startsWith(`Nertz · ${nzT.n} teams ·`)), { nzT, meta: hp.meta });
     await H.evaluate(() => { window.discardGame(); /* v21: other games may still be open in In Progress; discard them all */ let k = 0; while (window.ScoreTracker.listOpenGames().length && k++ < 50) window.discardGame(); }); await H.waitForTimeout(150); hp = await shellProbe();
     check('v14 Resume banner hidden again once no game is active', !hp.resumeVisible, hp);
         check('v14: zero uncaught errors / console errors on Home flows', hErr.length === 0, hErr);
@@ -2642,7 +2642,7 @@ const CATALOG_N = CATALOG.length;
     await P.fill('#v27-hl-q', 'alex'); await w(350); const hAlex = await hc();
     await P.fill('#v27-hl-q', 'zzqq'); await w(350); const hNone = await hc();
     const noneTxt = await P.evaluate(() => { const n = document.querySelector('#history-list .v27-hl-empty'); return n ? n.textContent : ''; });
-    check('v27 History search filters by player and game (sam=1, "oh hell"=1, alex=2, none=0 + note)', h0 === 2 && hSam === 1 && hOh === 1 && hAlex === 2 && hNone === 0 && /No games match/.test(noneTxt), { h0, hSam, hOh, hAlex, hNone, noneTxt });
+    check('v27 History search filters by player and game (sam=1, "oh hell"=1, alex=1, none=0 + note)', h0 === 2 && hSam === 1 && hOh === 1 && hAlex === 1 && hNone === 0 && /No games match/.test(noneTxt), { h0, hSam, hOh, hAlex, hNone, noneTxt });
     await P.fill('#v27-hl-q', ''); await w(350);
     check('v27 History search clear restores the full list', (await hc()) === 2 && (await P.inputValue('#v27-hl-q')) === '' && !(await P.evaluate(() => !!document.querySelector('#history-list .v27-hl-empty'))) && (await ovf(P)) <= 0);
 

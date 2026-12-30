@@ -2067,7 +2067,35 @@
     setHidden(byId('f7-finish'), !anyWon || scoringPlayer !== null);
     byId('f7-board').classList.toggle('scoring', scoringPlayer !== null);
     setHidden(byId('f7-hint'), scoringPlayer !== null);
+    f7PlaceChrome(scoringPlayer !== null);
     renderF7Drawer();
+  }
+  function f7PhoneScoringChrome() {
+    try { return !!(window.matchMedia && window.matchMedia('(max-width: 699px)').matches); } catch (_) { return false; }
+  }
+  function f7PlaceChrome(scoring) {
+    const shell = byId('flip7-board');
+    const top = shell && shell.querySelector('.f7-top');
+    const topR = shell && shell.querySelector('.f7-top-r');
+    const sub = shell && shell.querySelector('.f7-sub');
+    const target = byId('f7-target');
+    const add = byId('f7-add-player');
+    const sort = byId('f7-sort');
+    if (!shell || !top || !topR || !sub || !target || !add || !sort) return;
+    const compact = !!(scoring && f7PhoneScoringChrome());
+    shell.classList.toggle('f7-score-compact', compact);
+    if (compact) {
+      if (target.parentNode !== sub) sub.insertBefore(target, sort);
+      if (add.parentNode !== sub) sub.appendChild(add);
+    } else {
+      if (target.parentNode !== topR) topR.appendChild(target);
+      if (add.parentNode !== topR) topR.appendChild(add);
+    }
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', () => {
+      try { if (isFlip7()) f7PlaceChrome(scoringPlayer !== null); } catch (_) {}
+    });
   }
   function f7PlayerScoredThisRound(idx) {
     if (!isFlip7() || !currentGame) return false;
@@ -5637,8 +5665,11 @@
 
   function historyRenderSig() {
     const entries = historyEntries();
+    const v27 = global.TallyItV27HistoryList;
+    const v27f = (v27 && typeof v27.getFilters === 'function') ? v27.getFilters() : null;
     return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
       filter: historyFilter,
+      v27: v27f,
       n: entries.length,
       ids: entries.map((g) => [g && g.id, g && g.endTime, g && g.winner, (g && g.players || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
     });
