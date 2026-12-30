@@ -73,6 +73,22 @@ t('Group 3 fold check covers the five games plus Flip 7, Spoons, and Backgammon'
   for (const g of ['ohhell', 'hearts', 'nertz', 'qwirkle', 'catan', 'flip7', 'spoons', 'backgammon']) {
     assert.match(src, new RegExp(g));
   }
+  assert.match(src, /for \(const pc of \[3, 4\]\)/);
+  assert.match(src, /clear >= 8/);
+  assert.match(src, /webkit/);
+  assert.match(src, /GROUP3_4P_SCROLL/);
+  assert.match(src, /4p scroll accepted/);
+});
+
+t('phone spacing keeps Bid/Won, rule copy, and the Nertz fan visible', () => {
+  const css = read('v3/v122_spacing.css');
+  assert.doesNotMatch(css, /oh-stepper-lbl\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(css, /oh-sp-sub\s*\{\s*display:\s*none/);
+  assert.doesNotMatch(css, /ht-sp-sub\s*\{\s*display:\s*none/);
+  assert.match(css, /oh-col-heads/);
+  assert.match(css, /nz-fan-svg \{ width: 164px; height: 37px; \}/);
+  assert.match(read('pwtest/test3.js'), /Nertz Teams mode counts teams/);
+  assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} teams/);
 });
 
 console.log(fail ? `\n${fail} failed, ${pass} passed` : `\n${pass} passed`);

@@ -301,6 +301,8 @@ body.theme-ohhell .oh-meta-val {
   white-space: nowrap;
 }
 
+body.theme-ohhell .oh-col-heads { display: none; }
+
 /* Live Bids / Tricks Tally Strip */
 body.theme-ohhell .oh-status-bar {
   display: flex;
