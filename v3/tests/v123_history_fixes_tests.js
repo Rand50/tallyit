@@ -77,11 +77,27 @@ t('Flip 7 phone scoring moves 200 PTS beside the date and keeps Confirm', () => 
   assert.match(read('game_tracker.html'), /id="v123-history-fixes-css"/);
 });
 
-t('Backgammon phone shell adds Round History dock clearance', () => {
+t('Backgammon short phones let the board grow and keep a modest dock gap', () => {
   const css = read('v3/v123_history_fixes.css');
-  assert.match(css, /theme-backgammon #bg-shell/);
-  assert.match(css, /padding-bottom:\s*72px/);
-  assert.match(css, /padding-bottom:\s*88px/);
+  assert.match(css, /@media \(max-width: 390px\)/);
+  assert.match(css, /theme-backgammon \.bg-board \{\s*max-height:\s*none/);
+  assert.match(css, /theme-backgammon #bg-shell \{\s*padding-bottom:\s*0;\s*margin-bottom:\s*-28px/);
+  assert.doesNotMatch(css, /padding-bottom:\s*72px/);
+  assert.doesNotMatch(css, /padding-bottom:\s*88px/);
+  const pw = read('pwtest/v123_bg_history_clear.js');
+  assert.match(pw, /window\.scrollTo/);
+  assert.match(pw, /board\.scrollTop = 0/);
+  assert.match(pw, /ledgerInside/);
+  assert.match(pw, /recordGames\(P, 3\)/);
+});
+
+t('History player filter restores the caret instead of jumping to the end', () => {
+  const src = read('v3/v27_history_list.js');
+  assert.match(src, /selectionStart/);
+  assert.match(src, /selectionEnd/);
+  assert.match(src, /playerSel/);
+  assert.doesNotMatch(src, /el\.id === 'v27-hl-player'\) \{ const v = el\.value\.length; el\.setSelectionRange\(v, v\); \}/);
+  assert.match(read('pwtest/v123_history_player_caret.js'), /mxyia/);
 });
 
 t('Hearts 3p WebKit fold check uses a 7px floor and accepted scrolls are capped', () => {

@@ -58,14 +58,16 @@
     gap: 5px;
   }
 
-  /* Round History must scroll fully above the dock on short phones. */
-  body.theme-backgammon #bg-shell {
-    padding-bottom: 72px;
-  }
 }
 
+/* Short phones: the 433px board cap clips Round History. Let the board grow
+   with its aspect ratio so the panel stays inside, then leave a modest dock gap. */
 @media (max-width: 390px) {
+  body.theme-backgammon .bg-board {
+    max-height: none;
+  }
   body.theme-backgammon #bg-shell {
-    padding-bottom: 88px;
+    padding-bottom: 0;
+    margin-bottom: -28px;
   }
 }
