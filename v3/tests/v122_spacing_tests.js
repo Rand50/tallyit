@@ -89,6 +89,8 @@ t('phone spacing keeps Bid/Won, rule copy, and the Nertz fan visible', () => {
   assert.match(css, /nz-fan-svg \{ width: 164px; height: 37px; \}/);
   assert.match(read('pwtest/test3.js'), /Nertz Teams mode counts teams/);
   assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} teams/);
+  assert.doesNotMatch(read('pwtest/test3.js'), /Nertz Teams mode shows the Play card meta/);
+  assert.match(read('v3/v102_play_editorial.js'), /nertzMode === 'teams'/);
 });
 
 console.log(fail ? `\n${fail} failed, ${pass} passed` : `\n${pass} passed`);

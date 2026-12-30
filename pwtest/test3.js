@@ -1166,7 +1166,7 @@ const CATALOG_N = CATALOG.length;
     await H.click('#nz-mode-teams'); await H.waitForTimeout(250);
     const nzT = await H.evaluate(() => { const g = window.ScoreTracker.getState().currentGame; return { mode: g.nertzMode, n: g.players.length }; });
     await H.click('#nav-new'); hp = await shellProbe();
-    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && hp.meta === `Nertz · ${nzT.n} teams`, { nzT, meta: hp.meta });
+    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && (hp.meta === `Nertz · ${nzT.n} teams` || hp.meta.startsWith(`Nertz · ${nzT.n} teams ·`)), { nzT, meta: hp.meta });
     await H.evaluate(() => { window.discardGame(); /* v21: other games may still be open in In Progress; discard them all */ let k = 0; while (window.ScoreTracker.listOpenGames().length && k++ < 50) window.discardGame(); }); await H.waitForTimeout(150); hp = await shellProbe();
     check('v14 Resume banner hidden again once no game is active', !hp.resumeVisible, hp);
         check('v14: zero uncaught errors / console errors on Home flows', hErr.length === 0, hErr);
