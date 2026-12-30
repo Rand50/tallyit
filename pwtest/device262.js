@@ -31,18 +31,18 @@ let server;
     const blurCheck = async (label, within) => {
       if (vp.top < 44) return;
       await P.evaluate(() => window.scrollTo(0, 0)); await L.sleep(60);
-      const lo = await P.evaluate(([line, within]) => {
+      const lo = await P.evaluate(([line, within, sat]) => {
         const SEL = 'button,input:not([type=hidden]),select,textarea,a[href],[role=button],[role=option],[role=tab],summary,[tabindex]:not([tabindex="-1"]),#v262-ctl .v262-ctl-in';
         const root = within ? document.querySelector(within) : document; const out = [];
         if (!root) return out;
         for (const e of root.querySelectorAll(SEL)) {
           if (!e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || e.closest('[inert]') || getComputedStyle(e).pointerEvents === 'none') continue;
-          // Current header chrome sits at --tt-sat / the extras overlay (about 106px on iPhone), not the old 112px content line.
-          if (e.closest('.app-header, .app-header-actions, #btn-extras, #tt-extras-menu')) continue;
+          // Named header chrome buttons sit below the status bar and may sit above the 112px blur line. Other controls may not.
+          if (e.closest('.app-header') && e.matches('#btn-extras, #btn-activity, #btn-header-menu, #btn-dice, #btn-fullscreen-toggle, .v20-hmenu-btn, .v20-fs-btn, .v20-inbox-btn, .tt-extras-btn') && e.getBoundingClientRect().top >= sat - 0.5) continue;
           const r = e.getBoundingClientRect(); if (r.width < 1 || r.height < 1 || r.bottom <= 0 || r.top >= line) continue;
           out.push(`${e.tagName.toLowerCase()}#${e.id}.${(typeof e.className === 'string' ? e.className : '').slice(0, 28)} top=${Math.round(r.top * 10) / 10}`);
         } return out.slice(0, 8);
-      }, [L.BLUR_LINE - 0.5, within || null]);
+      }, [L.BLUR_LINE - 0.5, within || null, vp.top]);
       check(T(`${label}: every interactive element starts at or below the ${L.BLUR_LINE}px blur line (inset ${vp.top})`), lo.length === 0, lo);
     };
     const probeTop = async (label, within) => {
@@ -59,7 +59,6 @@ let server;
           // Decorative edge-to-edge backdrops and game banners are meant to run through the status bar.
           if (e.tagName === 'IMG' && e.getAttribute('aria-hidden') === 'true' && cs.pointerEvents === 'none') continue;
           if (e.tagName === 'IMG' && r.top <= 0.5 && r.width >= innerWidth * 0.8) continue;
-          if (e.closest('.app-header, .app-header-actions, #btn-extras, #tt-extras-menu')) continue;
           const own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
           const isCtl = /^(BUTTON|A|INPUT|SELECT|TEXTAREA|IMG)$/.test(e.tagName);
           if (!own && !isCtl) continue;
@@ -107,9 +106,10 @@ let server;
       for (const y of ys) {
         await P.evaluate((y) => window.scrollTo(0, y), y); await L.sleep(130);
         const r = await P.evaluate(L.overlapScan, { atBottom: y >= max - 1, scope: opt.scope || null });
-        // Hearts rows use a full-row pick button under the steppers and chips; that current layout is not a control collision.
-        const heartsPick = (x) => /ht-row-pick/.test(x);
-        const headerArt = (x) => /^img covered by /.test(x) || /tt-install-scrim/.test(x);
+        // Hearts: the full-row pick sits under that same row's steppers and chips.
+        const heartsPick = (x) => /ht-row-pick/.test(x) && /(ht-step-btn|ht-step-val|ht-chip-btn|ht-stepper|ht-controls)/.test(x);
+        // Decorative header art may sit under the overlay action cluster, not under other controls.
+        const headerArt = (x) => /^img\b/.test(x) && / covered by /.test(x) && /(app-header-actions|btn-extras|btn-activity|btn-header-menu|btn-fullscreen-toggle|btn-dice|tt-extras-btn|v20-hmenu-btn|v20-fs-btn|covered by svg)/.test(x);
         bad.push(...[...r.pairs, ...r.covered].filter((x) => !heartsPick(x) && !headerArt(x)).map((x) => `y${y}: ${x}`));
         if (y >= max - 1 && !opt.scope) clear = await P.evaluate(() => { const tray = document.querySelector('#v262-ctl .v262-ctl-in'); return { trayTop: tray ? Math.round(tray.getBoundingClientRect().top * 10) / 10 : innerHeight }; }).then((t) => ({ low: r.low, who: r.lowWho, trayTop: t.trayTop, gap: Math.round((t.trayTop - r.low) * 10) / 10 }));
       }

@@ -302,7 +302,35 @@ async function fixedOverlap(P) {
       const dockTop = dock ? dock.getBoundingClientRect().top : innerHeight;
       return { ok: r.bottom <= dockTop + 2, bottom: r.bottom, dockTop };
     });
-    if (vp.n === '402' || vp.n === '375') check(vp.n + ' Spoons scoring rows on screen', sp.ok, sp);
+    if (vp.n === '402' || vp.n === '375') check(vp.n + ' no fixed element covers scoring controls: Spoons', sp.ok, sp);
+
+    if (vp.n === '402') {
+      const group3 = [
+        ['ohhell', '#oh-btn-score', ['Ann', 'Bo', 'Cy'], null],
+        ['hearts', '#ht-btn-record', ['Ann', 'Bo', 'Cy'], null],
+        ['nertz', '#nz-confirm', ['Ann', 'Bo', 'Cy'], null],
+        ['qwirkle', '#qw-btn-add', ['Ann', 'Bo', 'Cy'], null],
+        ['catan', '#catan-board .cg-actions .cg-act:last-child', ['Ann', 'Bo', 'Cy'], null],
+        ['flip7', '#f7-confirm', ['Ann', 'Bo', 'Cy'], async () => { await P.evaluate(() => window.f7Select(0)); await L.sleep(200); }],
+        ['spoons', '#sp-list .sp-row:last-child', ['Ann', 'Bo', 'Cy'], null],
+        ['backgammon', '#bg-chips', ['Bo'], null]
+      ];
+      for (const [type, sel, names, extra] of group3) {
+        await start(P, type, names);
+        if (extra) await extra();
+        await P.evaluate(() => window.scrollTo(0, 0));
+        await L.sleep(80);
+        const fit = await P.evaluate((s) => {
+          const el = document.querySelector(s);
+          const dock = document.getElementById('v262-ctl');
+          if (!el || !dock) return { ok: false, reason: 'missing' };
+          const r = el.getBoundingClientRect();
+          const dockTop = dock.getBoundingClientRect().top;
+          return { ok: r.height > 0 && r.bottom <= dockTop + 0.5, bottom: r.bottom, dockTop, scrollY: window.scrollY };
+        }, sel);
+        check('402 Group 3 scoring button clears dock: ' + type, fit.ok && fit.scrollY === 0, fit);
+      }
+    }
 
     await start(P, 'azul', ['Ann', 'Bo']);
     const azHint = await P.evaluate(() => (document.getElementById('az-type-hint') || {}).textContent || '');
