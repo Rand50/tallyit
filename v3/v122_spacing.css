@@ -1,5 +1,6 @@
 /* v122 spacing: keep Score Round / Record Hand / Confirm / Pass-Swap / Catan
    actions above the dock at 402x874, and as close as possible at 375x667.
+   Flip 7, Spoons, and Backgammon use the same phone-only clearance.
    iPad Nertz Confirm and desktop Catan Reset Scores also clear the dock.
    Other iPad/desktop layouts stay on the v121 rules. Art stays; tap targets
    stay 44px; text sizes stay the same. */
@@ -210,6 +211,52 @@
   body.theme-catan #catan-board .cg-actions { padding: 1px 2px 0; }
   body.theme-catan #catan-board .cg-act { height: 44px; margin: 0 0 2px; }
   body.theme-catan #catan-board .cg-footer { padding: 3px; }
+
+  /* Overlay header already reserved --tt-sat-c on #view-active. These three
+     shells added it again, which pushed the scoring controls under the dock. */
+  body.theme-flip7.tt-extras-header-overlay .f7-top {
+    padding-top: .35rem;
+    padding-bottom: .3rem;
+  }
+  body.theme-flip7 .f7-sub { margin: .1rem .15rem .25rem; }
+  body.theme-flip7 .f7-board.scoring { gap: .28rem; }
+  body.theme-flip7 .f7-drawer { margin-top: .35rem; gap: .35rem; }
+  body.theme-flip7 .f7-preview { padding: .4rem .7rem; }
+  body.theme-flip7 .f7-pv-cards { margin-top: .25rem; min-height: 28px; }
+  body.theme-flip7 .f7-pad { padding: 8px; }
+  body.theme-flip7 .f7-pad-head { margin-bottom: 6px; }
+  body.theme-flip7 .f7-grid { gap: 6px; }
+  body.theme-flip7 .f7-key { height: 44px; }
+  body.theme-flip7 .f7-key.mod { height: 44px; }
+
+  body.theme-spoons.tt-extras-header-overlay .sp-topbar { padding-top: 8px; }
+  body.theme-spoons .sp-head { padding: 0 0 6px; }
+  body.theme-spoons .sp-tray { margin: 0 0 6px; }
+  body.theme-spoons .sp-tray-inner { min-height: 0; padding: 8px 10px 6px; }
+  body.theme-spoons .sp-tableau { height: clamp(112px, 32vw, 148px); }
+  body.theme-spoons .sp-pcard { width: clamp(56px, 16vw, 74px); }
+  body.theme-spoons .sp-fan-spoon { height: clamp(84px, 24vw, 118px); }
+  body.theme-spoons .sp-row { min-height: 44px; padding: 2px 6px; }
+  body.theme-spoons .sp-missed { min-height: 44px; }
+
+  body.theme-backgammon.tt-extras-header-overlay .bg-topbar {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  body.theme-backgammon .bg-board {
+    padding-top: clamp(44px, 12vw, 72px);
+    padding-bottom: 10px;
+  }
+  body.theme-backgammon .bg-plaques { gap: 8px; margin: 0 0 6px; }
+  body.theme-backgammon .bg-plaque { min-height: 72px; padding: 6px 6px 6px; }
+  body.theme-backgammon .bg-cube-wrap { gap: 4px; margin: 2px 0 4px; }
+  body.theme-backgammon .bg-cube-stage { width: 72px; height: 72px; }
+  body.theme-backgammon .bg-cube,
+  body.theme-backgammon .bg-cube-face { width: 68px; height: 68px; }
+  body.theme-backgammon .bg-cube-hint { width: 64px; height: 64px; }
+  body.theme-backgammon .bg-prompt { margin: 0 0 4px; }
+  body.theme-backgammon .bg-chips { gap: 4px; margin: 0 0 4px; }
+  body.theme-backgammon .bg-chip { min-height: 52px; }
 }
 
 /* iPad: lift Nertz Confirm · Next above the dock at scroll 0. */

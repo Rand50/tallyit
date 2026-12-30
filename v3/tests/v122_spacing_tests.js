@@ -32,6 +32,9 @@ t('v122 spacing CSS is injected and stays phone-only', () => {
   assert.match(css, /theme-nertz/);
   assert.match(css, /theme-qwirkle/);
   assert.match(css, /theme-catan/);
+  assert.match(css, /theme-flip7/);
+  assert.match(css, /theme-spoons/);
+  assert.match(css, /theme-backgammon/);
 });
 
 t('scoring CTAs stay in normal flow and decorative art stays', () => {
@@ -44,6 +47,9 @@ t('scoring CTAs stay in normal flow and decorative art stays', () => {
   assert.doesNotMatch(read('v3/v122_spacing.css'), /nz-fan-wrap[\s\S]{0,40}display:\s*none/);
   assert.doesNotMatch(read('v3/v122_spacing.css'), /qw-tile-strip[\s\S]{0,40}display:\s*none/);
   assert.doesNotMatch(read('v3/v122_spacing.css'), /oh-card-emblem[\s\S]{0,40}display:\s*none/);
+  assert.doesNotMatch(read('v3/v122_spacing.css'), /sp-fan[\s\S]{0,40}display:\s*none/);
+  assert.doesNotMatch(read('v3/v122_spacing.css'), /bg-board-art[\s\S]{0,40}display:\s*none/);
+  assert.doesNotMatch(read('v3/v122_spacing.css'), /f7-rank[\s\S]{0,40}display:\s*none/);
 });
 
 t('device262 exemptions stay narrow', () => {
