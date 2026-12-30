@@ -238,8 +238,6 @@
     const key = (sess && sess.gameKey) || snap.type || '';
     const name = (sess && sess.gameName) || snap.gameName || '';
     const n = ((snap.players || []).length) || 0;
-    const teams = (key === 'nertz' || snap.type === 'nertz') && snap.nertzMode === 'teams';
-    const unit = teams ? (n === 1 ? ' team' : ' teams') : (n === 1 ? ' player' : ' players');
     const when = relTime(sess && sess.updatedAt);
     if (meta && name) {
       meta.innerHTML = '';
@@ -248,7 +246,7 @@
       strong.textContent = name;
       const quiet = doc.createElement('span');
       quiet.className = 'v102-resume-meta';
-      quiet.textContent = (n ? ' · ' + n + unit : '') + (when ? ' · ' + when : '');
+      quiet.textContent = (n ? ' · ' + n + (n === 1 ? ' player' : ' players') : '') + (when ? ' · ' + when : '');
       meta.appendChild(strong);
       meta.appendChild(quiet);
     }

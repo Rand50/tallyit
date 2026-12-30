@@ -43,7 +43,10 @@ async function start(P, type, names) {
 }
 
 // 4-player Oh Hell and Hearts keep every label and rule line, so a short scroll is accepted.
-const GROUP3_4P_SCROLL = new Set(['ohhell', 'hearts']);
+// 3-player Oh Hell keeps visible Bid/Won labels above the 44px steppers, so Score Round may sit a short scroll below the dock.
+// Nertz phones use v121's single column and v121 type sizes, so Confirm may sit a short scroll below the dock.
+const GROUP3_4P_SCROLL = new Set(['ohhell', 'hearts', 'nertz']);
+const GROUP3_3P_SCROLL = new Set(['nertz', 'ohhell']);
 
 async function checkGroup3(P, engine) {
   const games = [
@@ -80,10 +83,10 @@ async function checkGroup3(P, engine) {
         const clear = dockTop - r.bottom;
         return { clear, bottom: r.bottom, dockTop, scrollY: window.scrollY, height: r.height };
       }, sel);
-      const accepted = pc === 4 && GROUP3_4P_SCROLL.has(type);
+      const accepted = (pc === 4 && GROUP3_4P_SCROLL.has(type)) || (pc === 3 && GROUP3_3P_SCROLL.has(type));
       const ok = fit.height > 0 && (accepted || (fit.clear >= 8 && fit.scrollY === 0));
       const label = engine + ' 402 ' + pc + 'p Group 3 scoring button clears dock by 8px: ' + type
-        + (accepted ? ' (4p scroll accepted)' : '');
+        + (accepted ? ' (short scroll accepted)' : '');
       check(label, ok, fit);
     }
   }

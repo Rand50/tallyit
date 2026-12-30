@@ -77,7 +77,8 @@ t('Group 3 fold check covers the five games plus Flip 7, Spoons, and Backgammon'
   assert.match(src, /clear >= 8/);
   assert.match(src, /webkit/);
   assert.match(src, /GROUP3_4P_SCROLL/);
-  assert.match(src, /4p scroll accepted/);
+  assert.match(src, /short scroll accepted/);
+  assert.match(src, /GROUP3_3P_SCROLL/);
 });
 
 t('phone spacing keeps Bid/Won, rule copy, and the Nertz fan visible', () => {
@@ -85,12 +86,12 @@ t('phone spacing keeps Bid/Won, rule copy, and the Nertz fan visible', () => {
   assert.doesNotMatch(css, /oh-stepper-lbl\s*\{\s*display:\s*none/);
   assert.doesNotMatch(css, /oh-sp-sub\s*\{\s*display:\s*none/);
   assert.doesNotMatch(css, /ht-sp-sub\s*\{\s*display:\s*none/);
-  assert.match(css, /oh-col-heads/);
+  assert.doesNotMatch(css, /font-size\s*:/);
+  assert.doesNotMatch(css, /oh-stepper-lbl[\s\S]{0,80}clip:\s*rect/);
   assert.match(css, /nz-fan-svg \{ width: 164px; height: 37px; \}/);
-  assert.match(read('pwtest/test3.js'), /Nertz Teams mode counts teams/);
-  assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} teams/);
-  assert.doesNotMatch(read('pwtest/test3.js'), /Nertz Teams mode shows the Play card meta/);
-  assert.match(read('v3/v102_play_editorial.js'), /nertzMode === 'teams'/);
+  assert.match(css, /nz-roster \{\s*display: flex;/);
+  assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} players/);
+  assert.doesNotMatch(read('v3/v102_play_editorial.js'), /nertzMode === 'teams'/);
 });
 
 console.log(fail ? `\n${fail} failed, ${pass} passed` : `\n${pass} passed`);
