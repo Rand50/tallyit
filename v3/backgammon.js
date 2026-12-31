@@ -150,6 +150,26 @@
     over.hidden = !s.over;
     if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish the game from the dock.';
     renderHistory(s);
+    fitBoardToHistory();
+    if (global.requestAnimationFrame) global.requestAnimationFrame(function () { fitBoardToHistory(); });
+    global.setTimeout(fitBoardToHistory, 0);
+  }
+  function fitBoardToHistory() {
+    var board = doc.querySelector('.bg-board');
+    var ledger = board && board.querySelector('.bg-ledger');
+    if (!board || !ledger || !board.getClientRects().length) return;
+    board.style.removeProperty('height');
+    board.style.removeProperty('max-height');
+    ledger.style.removeProperty('margin-top');
+    var base = board.clientHeight;
+    var topBefore = ledger.getBoundingClientRect().top;
+    var overflow = Math.max(board.scrollHeight - base, ledger.getBoundingClientRect().bottom - board.getBoundingClientRect().bottom);
+    if (overflow > 0.5) {
+      board.style.maxHeight = 'none';
+      board.style.height = Math.ceil(base + overflow + 10) + 'px';
+      var shift = ledger.getBoundingClientRect().top - topBefore;
+      if (shift > 0.5) ledger.style.marginTop = Math.max(0, (parseFloat(global.getComputedStyle(ledger).marginTop) || 0) - shift) + 'px';
+    }
   }
 
   function bind() {
@@ -310,7 +330,8 @@
     else watchSetup();
   }
 
-  global.BackgammonUI = { render: render };
+  if (doc) global.addEventListener('resize', function () { fitBoardToHistory(); });
+  global.BackgammonUI = { render: render, fitBoardToHistory: fitBoardToHistory };
   function setTeams(teams) {
     (teams || []).forEach(function (tm, ti) {
       var side = ti === 1 ? 'obsidian' : 'ivory';

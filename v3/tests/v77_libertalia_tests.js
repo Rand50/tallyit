@@ -198,8 +198,8 @@ t('markup, safe-area, original header, and cache stay scoped to Libertalia', () 
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="lb-shell"|__LB_MARKUP__/);
   assert.match(read('sw.js'), /libertalia-header-a/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v122-spacing-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v122-spacing-2026-12-29'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v123-history-fixes-2026-12-30'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v123-history-fixes-2026-12-30'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

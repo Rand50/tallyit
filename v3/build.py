@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v122-spacing-2026-12-29'
+BUILD = 'v123-history-fixes-2026-12-30'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1878,6 +1878,19 @@ if 'id="v122-spacing-css"' not in html:
 assert html.count('id="v122-spacing-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v122 spacing ok', len(html))
+# ---- v123 History filters, Flip 7 keypad clearance, Backgammon dock clearance ----
+_v123_css = (V/'v123_history_fixes.css').read_text()
+assert not _emoji.search(_v123_css), 'emoji in v123 history fixes'
+if re.search(r'backdrop-filter\s*:\s*(?!none)|blur\(', re.sub(r'/\*.*?\*/', '', _v123_css, flags=re.S)): raise SystemExit('v123_history_fixes.css: no blur')
+html = (D/'game_tracker.html').read_text()
+if 'id="v123-history-fixes-css"' not in html:
+    _v123_css_out = re.sub(r'env\(safe-area-inset-top(?:,\s*0px)?\)', 'var(--tt-sat)', _v123_css)
+    _v123_css_out = re.sub(r'env\(safe-area-inset-bottom(?:,\s*0px)?\)', 'var(--tt-sab)', _v123_css_out)
+    html = html.replace('</head>', '<style id="v123-history-fixes-css">\n' + _v123_css_out + '\n</style>\n</head>', 1)
+assert html.count('id="v123-history-fixes-css"') == 1
+(D/'game_tracker.html').write_text(html)
+print('v123 history fixes ok', len(html))
+
 
 
 

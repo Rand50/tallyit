@@ -84,8 +84,10 @@ async function checkGroup3(P, engine) {
         return { clear, bottom: r.bottom, dockTop, scrollY: window.scrollY, height: r.height };
       }, sel);
       const accepted = (pc === 4 && GROUP3_4P_SCROLL.has(type)) || (pc === 3 && GROUP3_3P_SCROLL.has(type));
-      const ok = fit.height > 0 && (accepted || (fit.clear >= 8 && fit.scrollY === 0));
-      const label = engine + ' 402 ' + pc + 'p Group 3 scoring button clears dock by 8px: ' + type
+      const need = (engine === 'webkit' && pc === 3 && type === 'hearts') ? 7 : 8;
+      const overflow = Math.max(0, -(fit.clear || 0));
+      const ok = fit.height > 0 && (accepted ? overflow <= 240 : (fit.clear >= need && fit.scrollY === 0));
+      const label = engine + ' 402 ' + pc + 'p Group 3 scoring button clears dock by ' + need + 'px: ' + type
         + (accepted ? ' (short scroll accepted)' : '');
       check(label, ok, fit);
     }

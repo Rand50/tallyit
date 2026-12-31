@@ -1,0 +1,61 @@
+/* v123: Flip 7 phone scoring chrome and Backgammon Round History clearance.
+   Idle Flip 7 stays on the v122 layout. Tap targets stay 44px. No font-size changes. */
+
+@media (max-width: 699px) {
+  /* While a Flip 7 round is open, 200 PTS and Add player sit on the date row
+     so the keypad can rise. The empty top row collapses. */
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-top {
+    display: none;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-sub {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0 .1rem .15rem;
+    min-height: 44px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-date {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.05;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-target,
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-add-player,
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-sort {
+    flex: 0 0 auto;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-sort {
+    margin-left: auto;
+    padding: .3rem .15rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-board.scoring {
+    gap: .16rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-board.scoring .f7-row {
+    min-height: 44px;
+    padding: .22rem .7rem .36rem .45rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-drawer {
+    margin-top: .16rem;
+    gap: .16rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-preview {
+    padding: .22rem .6rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pv-cards {
+    margin-top: .12rem;
+    min-height: 22px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pad {
+    padding: 5px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pad-head {
+    margin-bottom: 4px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-grid {
+    gap: 5px;
+  }
+
+}
