@@ -41,53 +41,35 @@
       var sr = save.getBoundingClientRect();
       var dr = dock.getBoundingClientRect();
       var delta = sr.bottom - (dr.top - 16);
-      if (delta > 0.5) {
+      if (Math.abs(delta) > 0.5) {
         try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) + delta)); } catch (_) {}
       }
-      if (word) {
-        var sat = inset();
-        var wr = word.getBoundingClientRect();
-        if (wr.top < sat) {
-          sr = save.getBoundingClientRect();
-          dr = dock.getBoundingClientRect();
-          var up = sat - wr.top;
-          var room = (dr.top - 16) - sr.bottom;
-          if (room >= up) {
-            try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
-          }
-        }
-      }
-      var head = $('sj-hist-head');
-      if (head && !head.hidden) {
-        sr = save.getBoundingClientRect();
-        dr = dock.getBoundingClientRect();
-        var hr = head.getBoundingClientRect();
-        if (hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5) {
-          var showHead = hr.bottom - (dr.top - 8);
-          var hideHead = dr.top - hr.top + 1;
-          var headRoom = (dr.top - 16) - sr.bottom;
-          if (showHead > 0 && headRoom >= showHead) {
-            try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - showHead)); } catch (_) {}
-          } else if (hideHead > 0) {
-            try { global.scrollTo(0, (global.scrollY || 0) + hideHead); } catch (_) {}
-          }
-        }
-      }
-      var histRow = doc.querySelector('.sj-hist-row');
-      if (!histRow) return;
+      if (!word) return;
+      var sat = inset();
+      var wr = word.getBoundingClientRect();
+      if (wr.top >= sat) return;
       sr = save.getBoundingClientRect();
       dr = dock.getBoundingClientRect();
-      var rr = histRow.getBoundingClientRect();
-      if (!(rr.top < dr.top - 0.5 && rr.bottom > dr.top + 0.5)) return;
-      var down = rr.bottom - (dr.top - 8);
-      if (down > 0 && sr.top - down >= 0) {
-        try { global.scrollTo(0, (global.scrollY || 0) + down); } catch (_) {}
-        return;
+      var up = sat - wr.top;
+      var room = (dr.top - 16) - sr.bottom;
+      if (room >= up) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
       }
-      var upHide = rr.top < dr.top ? (dr.top - rr.top) : 0;
-      var clear = dr.top - sr.bottom;
-      if (upHide > 0 && clear - upHide >= 16) {
-        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - upHide)); } catch (_) {}
+      var head = $('sj-hist-head');
+      if (!head || head.hidden) return;
+      sr = save.getBoundingClientRect();
+      dr = dock.getBoundingClientRect();
+      var hr = head.getBoundingClientRect();
+      var cut = hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5;
+      if (!cut) return;
+      var show = hr.bottom - (dr.top - 8);
+      var hide = dr.top - hr.top + 1;
+      sr = save.getBoundingClientRect();
+      room = (dr.top - 16) - sr.bottom;
+      if (show > 0 && room >= show) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - show)); } catch (_) {}
+      } else if (hide > 0) {
+        try { global.scrollTo(0, (global.scrollY || 0) + hide); } catch (_) {}
       }
     };
     if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });

@@ -1,6 +1,8 @@
 const { chromium, serve, open, sleep } = require('./lib262.js');
+const { webkit } = require('playwright-core');
 const fs = require('fs');
 const path = require('path');
+const MOCK = fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
 
 const ROOT = path.join(__dirname, '..');
 const PORT = 54442;
@@ -61,6 +63,59 @@ async function startSkyjo(P) {
   await addPlayers(P, ['Maya', 'Jules', 'Priya']);
   await P.click('#v21-sticky-cta button, button:has-text("Start Scoring")');
   await sleep(600);
+}
+
+async function applySafeArea(P, vp) {
+  await P.evaluate((v) => {
+    const r = document.documentElement;
+    r.style.setProperty('--tt-sat', (v.top || 0) + 'px');
+    r.style.setProperty('--tt-sab', (v.bottom || 0) + 'px');
+    r.style.setProperty('--tt-sat-c', (v.top || 0) > 30 ? '100px' : ((v.top || 0) + 'px'));
+  }, vp);
+}
+
+async function openWebkit(browser, vp, port) {
+  const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
+  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  const P = await ctx.newPage();
+  const errs = [];
+  P.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
+  P.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
+  P.on('dialog', (d) => d.accept());
+  await P.goto(`http://localhost:${port}/game_tracker.html`, { waitUntil: 'domcontentloaded' });
+  await applySafeArea(P, vp);
+  await P.waitForFunction(() => typeof window.__fireAuth === 'function');
+  await P.evaluate(() => window.__fireAuth('SIGNED_IN', { access_token: 'x', user: { id: 'user-dev-1', email: 'rand@example.com' } }));
+  await sleep(1200);
+  await applySafeArea(P, vp);
+  return { ctx, P, errs };
+}
+
+async function measureLanding(P) {
+  return P.evaluate(() => {
+    const save = document.getElementById('sj-save');
+    const dock = document.querySelector('#v262-ctl .v262-ctl-in');
+    const out = document.querySelector('.sj-out');
+    const rows = [...document.querySelectorAll('.sj-row')];
+    const sr = save.getBoundingClientRect();
+    const dr = dock.getBoundingClientRect();
+    const hit = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2);
+    const fullyVisible = (el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top >= -0.5 && r.bottom <= dr.top + 0.5;
+    };
+    const lastTwo = rows.slice(-2);
+    return {
+      players: rows.length,
+      clear: Math.round(dr.top - sr.bottom),
+      hittable: !!(hit && (hit === save || save.contains(hit))),
+      scrollY: Math.round(window.scrollY || 0),
+      outVisible: fullyVisible(out),
+      lastTwoVisible: lastTwo.length === 2 && lastTwo.every(fullyVisible),
+      visibleRows: rows.filter(fullyVisible).length,
+    };
+  });
 }
 
 async function enterRound(P, totals, wentOut) {
@@ -229,6 +284,58 @@ async function mockLive(P) {
   });
   if (missed.length) throw new Error('clearance failed ' + JSON.stringify(missed));
   fs.writeFileSync(path.join(OUT, 'skyjo_r7_clearance.json'), JSON.stringify(clearance, null, 2));
+
+  const landing = [];
+  const engines = [
+    { name: 'chromium', launch: () => chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/local/bin/google-chrome', args: ['--no-sandbox'] }), openPage: (browser, vp) => open(browser, vp, PORT) },
+    { name: 'webkit', launch: () => webkit.launch({ headless: true }), openPage: (browser, vp) => openWebkit(browser, vp, PORT) },
+  ];
+  const phoneVps = VPS.filter((v) => v.n === '375' || v.n === '402');
+  for (const engine of engines) {
+    const browser2 = await engine.launch();
+    for (const vp of phoneVps) {
+      for (let n = 2; n <= 8; n++) {
+        const landFrom = async (fromBottom) => {
+          const { ctx, P } = await engine.openPage(browser2, vp);
+          await revealTile(P);
+          await P.click('#game-grid .game-card[data-game="skyjo"]');
+          await sleep(400);
+          await addPlayers(P, NAMES.slice(0, n - 1));
+          await P.click('#v21-sticky-cta button');
+          await sleep(700);
+          if (engine.name === 'webkit') await applySafeArea(P, vp);
+          const totals = Array.from({ length: n }, (_, i) => 5 + i);
+          await enterRound(P, totals, 0);
+          if (fromBottom) {
+            await P.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          } else {
+            await P.evaluate(() => window.scrollTo(0, 0));
+          }
+          await sleep(150);
+          await P.click('#sj-save');
+          await sleep(500);
+          if (engine.name === 'webkit') await applySafeArea(P, vp);
+          const landed = await measureLanding(P);
+          if (engine.name === 'webkit' && !fromBottom && ((vp.n === '375' && (n === 5 || n === 8)) || (vp.n === '402' && n === 8))) {
+            await P.screenshot({ path: path.join(OUT, `skyjo_r8_landed_${n}p_${vp.n}.png`) });
+          }
+          await ctx.close();
+          return landed;
+        };
+        const fromTop = await landFrom(false);
+        const fromBottom = await landFrom(true);
+        landing.push({ engine: engine.name, vp: vp.n, players: n, fromTop, fromBottom });
+      }
+    }
+    await browser2.close();
+  }
+  const landingMissed = landing.filter((r) => {
+    const bad = (m) => !m || m.clear < 16 || !m.hittable || !m.outVisible || !m.lastTwoVisible;
+    const mismatch = Math.abs(r.fromTop.scrollY - r.fromBottom.scrollY) > 2 || Math.abs(r.fromTop.clear - r.fromBottom.clear) > 2;
+    return bad(r.fromTop) || bad(r.fromBottom) || mismatch;
+  });
+  fs.writeFileSync(path.join(OUT, 'skyjo_r8_landing.json'), JSON.stringify(landing, null, 2));
+  if (landingMissed.length) throw new Error('landing failed ' + JSON.stringify(landingMissed));
   for (const vp of VPS) {
     const { ctx, P, errs } = await open(browser, vp, PORT);
     await revealTile(P);
