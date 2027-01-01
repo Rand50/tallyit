@@ -6,7 +6,7 @@
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',

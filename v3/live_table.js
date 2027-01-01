@@ -64,7 +64,7 @@
     flip7: 1, '7wonders': 1, carcassonne: 1, catan: 1, ohhell: 1, hearts: 1, nertz: 1, rummikub: 1,
     qwirkle: 1, spoons: 1, aeonsend: 1, backgammon: 1, tickettoride: 1, terraformingmars: 1, euchre: 1,
     wingspan: 1, harmonies: 1, cascadia: 1, azul: 1, yahtzee: 1, liarsdice: 1, betweentwocities: 1,
-    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, other: 1
+    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, skyjo: 1, other: 1
   };
 
   function themeKey(raw) {

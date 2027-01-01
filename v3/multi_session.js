@@ -60,6 +60,7 @@
     wyrmspan:    'Wyrmspan',
     viticulture: 'Viticulture',
     libertalia:  'Libertalia',
+    skyjo:       'Skyjo',
     other:       'Custom'
   };
 

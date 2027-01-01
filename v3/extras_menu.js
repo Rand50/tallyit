@@ -12,13 +12,13 @@
     terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies',
     cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice",
     betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles',
-    wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
+    wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom', custom: 'Custom'
   };
 
   const GAME_IDS = [
     'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
     'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
-    'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+    'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'
   ];
 
   const GAME_EXTRAS = {

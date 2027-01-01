@@ -32,7 +32,7 @@
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }
@@ -493,6 +493,7 @@
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
+    skyjo: { banner: '#7ec4ef', wave: '#3e9fdc', ink: '#12324a', muted: '#1b4a6b', accent: '#fffdf8', score: '#1e6fa8', scrim: '#12324a', motif: 'cards' },
     other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 

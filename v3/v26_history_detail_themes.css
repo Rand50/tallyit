@@ -232,3 +232,5 @@ body.theme-libertalia .v26-hist-foot .v26-hist-btn-ghost { color: #fffaf0; borde
 body.theme-libertalia .v26-hist-del { background: transparent; color: #8f241c; width: auto; }
 body.theme-libertalia .v26-hist-body .v26-hist-foot { background: transparent; color: #3a2a16; border-top-color: rgba(58, 42, 22, 0.18); }
 body.theme-libertalia .v26-hist-body .v26-hist-owner { border-top-color: rgba(58, 42, 22, 0.18); }
+
+body.theme-skyjo .v26-hist-sheet { --v27-del: #a3262e; --v27-dice: #1b4a6b; --v27-link: #1e6fa8; }

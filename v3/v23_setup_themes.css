@@ -1474,3 +1474,31 @@
   --st-font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
+
+#setup-screen.setup-theme-skyjo {
+  --st-bg: #8FCDF3;
+  --st-bg-image: linear-gradient(180deg, #3E9FDC 0%, #7EC4EF 36%, #C5E7F8 100%);
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #8FCDF3;
+  background-image: linear-gradient(180deg, #3E9FDC 0%, #7EC4EF 36%, #C5E7F8 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(27, 74, 107, 0.28);
+  --st-surface: #E7F4FC;
+  --st-surface-border: rgba(27, 74, 107, 0.2);
+  --st-text: #12324A;
+  --st-muted: #1B4A6B;
+  --st-accent: #1E6FA8;
+  --st-accent-soft: rgba(30, 111, 168, 0.14);
+  --st-accent-border: rgba(30, 111, 168, 0.4);
+  --st-cta-bg: #1E6FA8;
+  --st-cta-text: #F4FBFF;
+  --st-cta-shadow: none;
+  --st-sticky-bg: #C5E7F8;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #12324A;
+  --st-input-placeholder: #1B4A6B;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #12324A;
+  --st-font-display: "Nunito", "Trebuchet MS", sans-serif;
+  --st-font-body: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+}

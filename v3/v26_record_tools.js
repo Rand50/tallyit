@@ -46,6 +46,7 @@
     wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
     viticulture: { name: 'Viticulture', low: false, unit: null },
     libertalia:  { name: 'Libertalia',  low: false, unit: null },
+    skyjo:       { name: 'Skyjo',       low: true,  unit: 'Round' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -64,7 +65,8 @@
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
     betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
     wyrmspan: 'wyrmspan', viticulture: 'viticulture', 'viticulture essential edition': 'viticulture',
-    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia' };
+    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia',
+    skyjo: 'skyjo' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -691,6 +693,11 @@
       const pts = d.points != null ? ' · ' + d.points + ' pts' : '';
       const who = d.winner ? ' (' + d.winner + ')' : '';
       return 'Game ' + (k + 1) + who + ' · ' + kind + cube + pts;
+    }
+    if (gk === 'skyjo') {
+      const who = r.detail && typeof r.detail.wentOut === 'number' && names[r.detail.wentOut] ? names[r.detail.wentOut] : '';
+      const x2 = r.detail && r.detail.doubled ? ' · x2' : '';
+      return 'Round ' + (k + 1) + (who ? ' (' + who + ' went out' + x2 + ')' : '');
     }
     if (gk === 'hearts') return 'Hand ' + (r.handNumber || k + 1) + (r.passLabel ? ' (' + r.passLabel + ')' : '');
     if (gk === 'ohhell') return 'Round ' + (r.roundNumber || k + 1) + (r.cardsDealt ? ' (' + r.cardsDealt + ' cards' + (r.trump ? ', ' + r.trump : '') + ')' : '');

@@ -307,6 +307,11 @@ body.lt-guest-on {
   background-color: #3aa9a6;
   background-image: none;
 }
+.lt-guest[data-game="skyjo"] .lt-guest-art {
+  height: calc(128px + var(--tt-sat, 0px));
+  background-color: #6BB8EA;
+  background-size: contain;
+}
 .lt-guest-wrap {
   width: min(100%, 680px);
   margin: 0 auto;
@@ -768,4 +773,12 @@ body.lt-guest-on {
   --lt-head: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif;
   --lt-body: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   --lt-art: none;
+}
+
+.lt-sheet[data-game="skyjo"], .lt-guest[data-game="skyjo"], body.lt-guest-on[data-game="skyjo"] {
+  --lt-page: #8FCDF3; --lt-surf: #FFFDF8; --lt-field: #F4FBFF; --lt-ink: #12324A; --lt-page-ink: #12324A; --lt-muted: #1B4A6B;
+  --lt-line: #1B4A6B; --lt-acc: #1E6FA8; --lt-acc-ink: #F4FBFF; --lt-score: #12324A; --lt-lead: #1E6FA8;
+  --lt-chip: #E7F4FC; --lt-track: #D3EAF7; --lt-bar: #1E6FA8; --lt-flash: #FFE58A;
+  --lt-head: "Nunito", "Trebuchet MS", sans-serif; --lt-body: "Nunito", "Trebuchet MS", sans-serif;
+  --lt-art: url("assets/skyjo/skyjo-sky-header.svg");
 }

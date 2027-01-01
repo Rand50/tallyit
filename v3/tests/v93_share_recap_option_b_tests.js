@@ -131,9 +131,9 @@ t('every catalog game has an original recap theme with banner colors and a motif
     'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub',
     'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars',
     'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice',
-    'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+    'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'
   ];
-  assert.strictEqual(keys.length, 27);
+  assert.strictEqual(keys.length, 28);
   keys.forEach((gk) => {
     const theme = R.themeOf(gk);
     assert.ok(theme, gk);

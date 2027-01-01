@@ -1,0 +1,47 @@
+<div id="sj-shell" hidden>
+  <div class="sj-sky" aria-hidden="true">
+    <img class="sj-sky-art" src="assets/skyjo/skyjo-sky-header.svg" alt="">
+  </div>
+  <div class="sj-col">
+    <header class="sj-head">
+      <h1 class="sj-wordmark">Skyjo</h1>
+      <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span id="sj-end-label">First to 100</span></p>
+    </header>
+    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
+    <div id="sj-players" class="sj-players" role="list"></div>
+    <div class="sj-out">
+      <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
+      <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+    </div>
+    <p class="sj-msg" id="sj-msg" hidden></p>
+    <button type="button" class="sj-save" id="sj-save">Save round</button>
+    <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
+    <div id="sj-hist" class="sj-hist"></div>
+  </div>
+  <div id="sj-type-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-type-title">
+    <div class="sj-sheet-card">
+      <h2 id="sj-type-title">Card total</h2>
+      <p class="sj-hint">Tap to type. Use minus for a negative total.</p>
+      <div class="sj-type-row">
+        <button type="button" class="sj-minus" id="sj-type-minus" aria-pressed="false" aria-label="Make this total negative">−</button>
+        <input id="sj-type-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Card total">
+      </div>
+      <div class="sj-sheet-actions">
+        <button type="button" class="sj-ghost" id="sj-type-cancel">Cancel</button>
+        <button type="button" class="sj-save" id="sj-type-save">Save total</button>
+      </div>
+    </div>
+  </div>
+  <div id="sj-edit-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-edit-title">
+    <div class="sj-sheet-card">
+      <h2 id="sj-edit-title">Edit round</h2>
+      <div id="sj-edit-fields"></div>
+      <p class="sj-out-lbl">Who went out first?</p>
+      <div id="sj-edit-out" class="sj-out-row"></div>
+      <div class="sj-sheet-actions">
+        <button type="button" class="sj-ghost" id="sj-edit-cancel">Cancel</button>
+        <button type="button" class="sj-save" id="sj-edit-save">Save round</button>
+      </div>
+    </div>
+  </div>
+</div>

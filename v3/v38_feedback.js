@@ -49,6 +49,7 @@
     wyrmspan: ['Wyrmspan', '#FBF6EC', '#2A2118', '#6A5840', 'rgba(42,33,24,.18)', '#F3E6CC', '#8A5A12', '#FFF8EA', SERIF],
     viticulture: ['Viticulture', '#FBF6EA', '#3A2414', '#6A4A30', 'rgba(90,48,28,.22)', '#F3E6CC', '#7A1F2B', '#FFF8EA', SERIF],
     libertalia: ['Libertalia', '#F6E7C4', '#3A2A16', '#6B5330', 'rgba(58,42,22,.2)', '#EFE0B8', '#8A6414', '#FFFAF0', SERIF],
+    skyjo: ['Skyjo', '#FFFDF8', '#12324A', '#1B4A6B', 'rgba(27,74,107,.22)', '#E7F4FC', '#1E6FA8', '#F4FBFF', SYS],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
