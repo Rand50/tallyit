@@ -126,13 +126,72 @@ async function mockLive(P) {
   const server = serve(ROOT, PORT);
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/local/bin/google-chrome', args: ['--no-sandbox'] });
   const report = [];
+  const clearance = [];
+  const NAMES = ['Maya', 'Jules', 'Priya', 'Owen', 'Leah', 'Noor', 'Sam'];
+  for (const vp of VPS.filter((v) => v.n === '375' || v.n === '402')) {
+    for (let n = 2; n <= 8; n++) {
+      const { ctx, P } = await open(browser, vp, PORT);
+      await revealTile(P);
+      await P.click('#game-grid .game-card[data-game="skyjo"]');
+      await sleep(400);
+      await addPlayers(P, NAMES.slice(0, n - 1));
+      await P.click('#v21-sticky-cta button');
+      await sleep(700);
+      await P.evaluate(() => window.scrollTo(0, 0));
+      await sleep(150);
+      const row = await P.evaluate(() => {
+        const save = document.getElementById('sj-save');
+        const dock = document.querySelector('#v262-ctl .v262-ctl-in');
+        const word = document.querySelector('.sj-wordmark');
+        const taps = [...document.querySelectorAll('.sj-score, .sj-minus, .sj-out-btn, .sj-save, .sj-row')];
+        const short = taps.filter((el) => {
+          const r = el.getBoundingClientRect();
+          if (r.width < 1 || r.height < 1) return false;
+          const needsWidth = el.classList.contains('sj-score') || el.classList.contains('sj-minus') || el.classList.contains('sj-out-btn') || el.classList.contains('sj-save');
+          return r.height < 43.5 || (needsWidth && r.width < 43.5);
+        }).map((el) => el.className);
+        return {
+          players: document.querySelectorAll('.sj-row').length,
+          clear: save && dock ? Math.round(dock.getBoundingClientRect().top - save.getBoundingClientRect().bottom) : null,
+          wordTop: word ? Math.round(word.getBoundingClientRect().top) : null,
+          wordBottom: word ? Math.round(word.getBoundingClientRect().bottom) : null,
+          shortTaps: short,
+        };
+      });
+      row.vp = vp.n;
+      row.clearsDock = row.clear != null && row.clear >= 8;
+      clearance.push(row);
+      if ([2, 4, 6, 8].includes(n)) {
+        await P.screenshot({ path: path.join(OUT, `skyjo_r4_score_${n}p_${vp.n}.png`) });
+      }
+      if (n === 4 || n === 8) {
+        const totals = Array.from({ length: n }, (_, i) => 5 + i);
+        await enterRound(P, totals, 0);
+        await P.click('#sj-save');
+        await sleep(400);
+        const landed = await P.evaluate(() => {
+          const word = document.querySelector('.sj-wordmark');
+          const r = word.getBoundingClientRect();
+          return { wordTop: Math.round(r.top), wordBottom: Math.round(r.bottom), scrollY: Math.round(window.scrollY || 0), onScreen: r.top >= 0 && r.bottom > 0 && r.top < window.innerHeight };
+        });
+        row.landed = landed;
+        if (n === 4) await P.screenshot({ path: path.join(OUT, `skyjo_r4_landed_${vp.n}.png`) });
+        if (!landed.onScreen) throw new Error(vp.n + ' ' + n + 'p wordmark left the screen after Save');
+      }
+      await ctx.close();
+    }
+  }
+  const need = clearance.filter((r) => (r.vp === '402' && r.players <= 6) || (r.vp === '375' && r.players <= 4));
+  const missed = need.filter((r) => !r.clearsDock || (r.shortTaps && r.shortTaps.length));
+  if (missed.length) throw new Error('clearance failed ' + JSON.stringify(missed));
+  fs.writeFileSync(path.join(OUT, 'skyjo_r4_clearance.json'), JSON.stringify(clearance, null, 2));
   for (const vp of VPS) {
     const { ctx, P, errs } = await open(browser, vp, PORT);
     await revealTile(P);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_play_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_play_${vp.n}.png`) });
     await P.click('#game-grid .game-card[data-game="skyjo"]');
     await sleep(400);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_setup_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_setup_${vp.n}.png`) });
     const setupCover = await P.evaluate(() => {
       const field = document.getElementById('new-player-name');
       const cta = document.getElementById('v21-sticky-cta');
@@ -197,12 +256,12 @@ async function mockLive(P) {
       });
       return { word: word.textContent, wordBottom: wr.bottom, metaTop: mr.top, motifBottom: mot.bottom, hits };
     });
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_score_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_score_${vp.n}.png`) });
     await P.click('#sj-save');
     await sleep(300);
     await P.click('.sj-hist-row');
     await sleep(300);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_edit_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_edit_${vp.n}.png`) });
     const editInk = await P.evaluate(() => {
       const input = document.querySelector('.sj-edit-field input');
       if (!input) return null;
@@ -213,7 +272,7 @@ async function mockLive(P) {
     await sleep(200);
     await P.click('#v262-log');
     await sleep(400);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_finish_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_finish_${vp.n}.png`) });
     const finishBtn = await P.evaluate(() => {
       const btn = document.querySelector('#v21-end-game-modal .v21-sheet-btn.is-primary, #btn-v21-end-save');
       if (!btn) return null;
@@ -257,7 +316,7 @@ async function mockLive(P) {
     await sleep(400);
     await P.evaluate(() => window.TallyLogSheet && TallyLogSheet.logGame());
     await sleep(800);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_recap_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_recap_${vp.n}.png`) });
     await P.evaluate(() => {
       const recap = document.querySelector('#v58-recap-sheet [data-v58="done"], #v58-recap-sheet [data-v58="close"], #v58-recap-sheet .v58-recap-x');
       if (recap) recap.click();
@@ -267,11 +326,11 @@ async function mockLive(P) {
     await sleep(300);
     await P.evaluate(() => window.showView && showView('history'));
     await sleep(500);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_history_list_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_history_list_${vp.n}.png`) });
     const card = await P.$('#history-list .v27-hl-card, #history-list .history-item, #history-list button, #history-list [data-hid]');
     if (card) await card.click();
     await sleep(500);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_history_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_history_${vp.n}.png`) });
     await P.evaluate(() => {
       const sheet = document.getElementById('v26-hist-sheet');
       if (!sheet) return;
@@ -281,7 +340,7 @@ async function mockLive(P) {
       if (scroller) scroller.scrollTop = Math.min(scroller.scrollHeight, (hit ? hit.offsetTop : 420));
     });
     await sleep(250);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_history_rounds_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_history_rounds_${vp.n}.png`) });
     await ctx.close();
   }
 
@@ -300,7 +359,7 @@ async function mockLive(P) {
     const live = await P.$('[data-ex="live-table"], button:has-text("Live Table")');
     if (live) await live.click();
     await sleep(700);
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_live_host_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_live_host_${vp.n}.png`) });
     await ctx.close();
   }
 
@@ -338,12 +397,12 @@ async function mockLive(P) {
     });
     await sleep(900);
     const liveHero = await P.evaluate(() => (document.getElementById('lt-guest-hero') || {}).textContent || '');
-    await P.screenshot({ path: path.join(OUT, `skyjo_r3_live_viewer_${vp.n}.png`) });
+    await P.screenshot({ path: path.join(OUT, `skyjo_r4_live_viewer_${vp.n}.png`) });
     if (liveHero !== 'SKYJO') throw new Error(vp.n + ' live hero ' + liveHero);
     await ctx.close();
   }
 
-  fs.writeFileSync(path.join(OUT, 'skyjo_r3_qa_metrics.json'), JSON.stringify(report, null, 2));
+  fs.writeFileSync(path.join(OUT, 'skyjo_r4_qa_metrics.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify(report, null, 2));
   await browser.close();
   server.close();

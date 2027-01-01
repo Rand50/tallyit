@@ -26,6 +26,21 @@
     render();
     return true;
   }
+  function keepWordmark() {
+    if ((global.innerWidth || 0) >= 700) return;
+    var word = doc.querySelector('.sj-wordmark');
+    if (!word) return;
+    var run = function () {
+      var r = word.getBoundingClientRect();
+      if (r.top >= 0 && r.bottom > 0) return;
+      var next = Math.max(0, (global.scrollY || 0) + r.top);
+      try { global.scrollTo(0, next); } catch (_) {}
+    };
+    if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });
+    else run();
+    global.setTimeout(run, 60);
+    global.setTimeout(run, 180);
+  }
   function showMsg(text) {
     var m = $('sj-msg'); if (!m) return;
     if (!text) { m.hidden = true; m.textContent = ''; return; }
@@ -244,7 +259,7 @@
     $('sj-save').dataset.bound = '1';
     $('sj-save').addEventListener('click', function () {
       var A = api(); var s = sjState(); if (!A || !s) return;
-      apply(A.commitRound(s));
+      if (apply(A.commitRound(s))) keepWordmark();
     });
     $('sj-type-cancel').addEventListener('click', function () { closeSheet('sj-type-sheet'); });
     $('sj-type-save').addEventListener('click', saveType);

@@ -132,6 +132,7 @@ const ASSETS = [
   './assets/games/skyjo.jpg',
   './assets/skyjo/skyjo-box-art.jpg',
   './assets/skyjo/skyjo-sky-header.svg',
+  './assets/skyjo/skyjo-sky-header-phone.svg',
   './assets/skyjo/skyjo-live-sky.svg',
   './assets/skyjo/skyjo-balloons.svg',
   './assets/skyjo/skyjo-setup-thumb.svg',
