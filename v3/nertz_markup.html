@@ -87,12 +87,8 @@
       </div>
 
       <div id="nz-delta-wrap" class="nz-delta-wrap">
-        <!-- Prominent - / + sign toggle + large tabular score input -->
+        <!-- Large tabular score input; type a leading minus or use the quick steppers for negatives -->
         <div class="nz-delta-row">
-          <div class="nz-sign-toggle" role="group" aria-label="Add or subtract points">
-            <button type="button" class="nz-sign-btn is-minus" id="nz-sign-minus" aria-pressed="false" aria-label="Subtract points" onclick="nzSetSign && nzSetSign(-1)">−</button>
-            <button type="button" class="nz-sign-btn is-plus active" id="nz-sign-plus" aria-pressed="true" aria-label="Add points" onclick="nzSetSign && nzSetSign(1)">+</button>
-          </div>
           <input type="text" inputmode="numeric" pattern="-?[0-9]*" class="nz-net-input" id="nz-net-input" value="" placeholder="0" aria-label="Round points to add or subtract" oninput="nzSyncPreview && nzSyncPreview()" onfocus="this.select()">
         </div>
 

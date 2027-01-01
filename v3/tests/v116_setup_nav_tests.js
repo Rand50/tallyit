@@ -9,7 +9,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v125-nertz-2026-12-31';
+const BUILD = 'v126-nertz-signtoggle-2027-01-01';
 const V116 = require('../v116_setup_nav.js');
 const HR = require('../house_rules.js');
 const UX = require('../core_ux.js');

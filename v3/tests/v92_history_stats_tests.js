@@ -264,9 +264,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v125-nertz-2026-12-31', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v125-nertz-2026-12-31'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v125-nertz-2026-12-31'/m);
+t('BUILD and CACHE_NAME are v126-nertz-signtoggle-2027-01-01', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v126-nertz-signtoggle-2027-01-01'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v126-nertz-signtoggle-2027-01-01'/m);
 });
 
 if (fail) {
