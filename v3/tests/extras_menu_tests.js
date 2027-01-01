@@ -91,7 +91,7 @@ t('per-game extras registry exposes Scan Castle only for Between Two Castles', (
 const ALL_GAMES = [
   'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
   'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
-  'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+  'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'
 ];
 
 const EXPECTED = {
@@ -99,7 +99,7 @@ const EXPECTED = {
   betweentwocastles: { tools: ['scan-castle'] }
 };
 
-t('all 28 games expose Timer and Game Tools, with Dice Roller and Roll Counter removed from Extras', () => {
+t('all 29 games expose Timer and Game Tools, with Dice Roller and Roll Counter removed from Extras', () => {
   assert.deepStrictEqual(X.listGameIds().slice().sort(), ALL_GAMES.slice().sort());
   assert.strictEqual(ALL_GAMES.length, X.listGameIds().length);
   ALL_GAMES.forEach((id) => {

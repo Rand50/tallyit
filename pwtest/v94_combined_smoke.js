@@ -59,7 +59,7 @@ const check = (n, c, x) => {
   });
   check('History Matches | Stats | Rivals renders', hist.labels.join('|') === 'Matches|Stats|Rivals', hist);
   check('History has zero horizontal overflow', hist.overflow <= 0, hist);
-  check('combined build stamp is live', hist.build === 'v123-history-fixes-2026-12-30', hist);
+  check('combined build stamp is live', hist.build === 'v124-skyjo-2026-12-31', hist);
   await P.click('[data-ps-mode="stats"]');
   await L.sleep(200);
   const stats = await P.evaluate(() => /Personal Bests|win streak|Stats/i.test(document.getElementById('view-history').innerText));

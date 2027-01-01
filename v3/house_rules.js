@@ -120,6 +120,7 @@
       viticulture: 'viticulture',
       'viticulture essential edition': 'viticulture',
       libertalia: 'libertalia',
+      skyjo: 'skyjo',
       'winds of galecrest': 'libertalia',
       'libertalia winds of galecrest': 'libertalia'
     };
@@ -480,6 +481,20 @@
         defaultValue: true,
         hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
+    skyjo: [
+      {
+        key: 'endScore', label: 'End score', type: 'number',
+        defaultValue: 100, min: 25, max: 200, step: 25, unit: 'pts',
+        hint: 'The game ends when any player reaches this total. Lowest score wins.',
+        diff: (v, d) => `Game ends at ${v} points (instead of ${d}).`
+      },
+      {
+        key: 'doubling', label: 'Double a missed close', type: 'boolean',
+        defaultValue: true,
+        hint: 'If the player who went out has a positive total that is not strictly the lowest, that round total doubles.',
+        diff: (v) => v ? 'A missed close doubles.' : 'A missed close does not double.'
       }
     ],
     libertalia: [],

@@ -349,7 +349,7 @@ async function runEngine(engine) {
   const THEME_GAMES = [
     'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
     'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
-    'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+    'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'
   ];
   await page.evaluate(() => window.TallyItV26History && TallyItV26History.open('hs-v99-1'));
   await sleep(350);
@@ -395,7 +395,7 @@ async function runEngine(engine) {
     }, { gameType: type, themeClass: THEME_CLASS[type] || '' });
     if (row.missing || row.ratio < 4.5) contrastFails.push(row);
   }
-  check(tag + ' History Delete prompt contrast is >= 4.5:1 on all 27 game themes', contrastFails.length === 0, contrastFails);
+  check(tag + ' History Delete prompt contrast is >= 4.5:1 on all 28 game themes', contrastFails.length === 0, contrastFails);
   await page.evaluate(() => { const c = document.querySelector('#v26-hist-sheet [data-act="delete-cancel"]'); if (c) c.click(); window.TallyItV26History && TallyItV26History.close(); });
   await sleep(80);
 

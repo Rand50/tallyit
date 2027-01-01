@@ -264,9 +264,9 @@ t('History segmented control source is Matches | Stats | Rivals', () => {
   assert.match(css, /grid-template-columns:\s*repeat\(3/);
 });
 
-t('BUILD and CACHE_NAME are v123-history-fixes-2026-12-30', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v123-history-fixes-2026-12-30'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v123-history-fixes-2026-12-30'/m);
+t('BUILD and CACHE_NAME are v124-skyjo-2026-12-31', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v124-skyjo-2026-12-31'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v124-skyjo-2026-12-31'/m);
 });
 
 if (fail) {

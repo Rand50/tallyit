@@ -51,6 +51,7 @@
     wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
     viticulture: { id: 'viticulture', name: 'Viticulture', low: false },
     libertalia:  { id: 'libertalia',  name: 'Libertalia',  low: false },
+    skyjo:       { id: 'skyjo',       name: 'Skyjo',       low: true  },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 

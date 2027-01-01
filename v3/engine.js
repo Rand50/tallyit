@@ -66,6 +66,8 @@
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
+    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/skyjo/skyjo-setup-thumb.svg', setupImg: 'assets/skyjo/skyjo-setup-thumb.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+      versions: ['Standard (to 100)', 'Short (to 50)'], target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -142,6 +144,8 @@
   const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
   const LBL = () => global.LibertaliaLogic || null;
   const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
+  const SJL = () => global.SkyjoLogic || null;
+  const isSj = () => !!(currentGame && currentGame.type === 'skyjo' && SJL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -416,7 +420,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia', 'theme-skyjo'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -482,6 +486,8 @@
     document.body.classList.toggle('theme-viticulture', vton);
     const lbon = currentView === 'active' && isLb();
     document.body.classList.toggle('theme-libertalia', lbon);
+    const sjon = currentView === 'active' && isSj();
+    document.body.classList.toggle('theme-skyjo', sjon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -754,7 +760,7 @@
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -762,7 +768,7 @@
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.setupImg || (g.id === 'libertalia' || g.id === 'skyjo' ? (g.art || g.img) : g.img)) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {
@@ -1280,6 +1286,7 @@
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
+    if (g.id === 'skyjo') sjStartGame();
     if (g.id === 'other') {
       currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
       const customName = ((byId('setup-custom-name') || {}).value || '').trim();
@@ -1576,6 +1583,12 @@
       const bestHigh = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
     }
+    if (game.type === 'skyjo') {
+      const scores = (game.players || []).map((p) => Number(p.score) || 0);
+      if (!scores.length) return '';
+      const best = Math.min.apply(null, scores);
+      return game.players.filter((p) => (Number(p.score) || 0) === best).map((p) => p.name).join(', ');
+    }
     if (game.type === 'libertalia') {
       if (game.lb && LBL()) {
         return LBL().standings(game.lb).filter((r) => r.isWinner).map((r) => r.name).join(', ');
@@ -1655,6 +1668,7 @@
       if (isWy()) wyPrepareFinish(finished);
       if (isVt()) vtPrepareFinish(finished);
       if (isLb()) lbPrepareFinish(finished);
+      if (isSj()) sjPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1822,7 +1836,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else if (isSj()) renderSkyjo(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
     try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
@@ -5483,6 +5497,60 @@
     if (!currentGame.lb && LBL()) lbStartGame();
     if (global.LibertaliaUI) global.LibertaliaUI.render();
   }
+  global.SkyjoEngineSync = sjApply;
+  function sjApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.sj = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = { ...prev, name: p.name, score: p.score };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.lowWins = true;
+    currentGame.target = next.endScore;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function sjStartGame() {
+    const L = SJL(); if (!L || !currentGame) return;
+    const hr = currentGame.houseRules || {};
+    const started = L.createGame(currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Standard (to 100)',
+      endScore: Number(hr.endScore) || Number(currentGame.target) || 100,
+      doubling: hr.doubling !== false
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Skyjo.'); return; }
+    sjApply(started.state);
+  }
+  function renderSkyjo() {
+    if (!currentGame) return;
+    if (!currentGame.sj && SJL()) sjStartGame();
+    if (global.SkyjoUI) global.SkyjoUI.render();
+  }
+  function sjPrepareFinish(finished) {
+    const L = SJL(); if (!L || !currentGame || !currentGame.sj) return finished;
+    const rec = L.finish(currentGame.sj);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.lowWins = true;
+      finished.endScore = rec.record.endScore;
+      finished.doubling = rec.record.doubling;
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+    }
+    delete finished.sj;
+    return finished;
+  }
+
   function lbPrepareFinish(finished) {
     const L = LBL(); if (!L || !currentGame || !currentGame.lb) return finished;
     const rec = L.finish(currentGame.lb);
@@ -6829,6 +6897,13 @@
       const r = VTL().undo(currentGame.vt);
       if (!r || !r.ok) return false;
       vtApply(r.state);
+      return true;
+    });
+    reg('skyjo', () => !!(SJL() && currentGame && currentGame.sj && SJL().canUndo(currentGame.sj)), () => {
+      if (!SJL() || !currentGame || !currentGame.sj) return false;
+      const r = SJL().undo(currentGame.sj);
+      if (!r || !r.ok) return false;
+      sjApply(r.state);
       return true;
     });
     reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {
