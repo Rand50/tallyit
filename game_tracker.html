@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v124-skyjo-2026-12-31">
+<meta name="score-tracker-build" content="v125-nertz-2026-12-31">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -32920,7 +32920,7 @@ body.theme-hearts .ht-controls {
 </style>
 </head>
 <body>
-<!-- Build: v124-skyjo-2026-12-31 -->
+<!-- Build: v125-nertz-2026-12-31 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -33050,7 +33050,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v124-skyjo-2026-12-31</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v125-nertz-2026-12-31</div>
         </div>
       </div>
     </div>
@@ -40648,8 +40648,10 @@ window.SocialUI = (function () {
    - Partners / Teams mode (unlimited teams, each with 2+ editable partners;
      auto-pairs Social Group members when started from a group)
    - Pure round-by-round signed delta scoring (+14, -6, 0) — no Lake / Nertz split
-   - Per-round Nertz caller highlight (`nertzDraftCallerIdx` + `nzToggleNertzCaller`)
-     tracking `calledNertz` per round and running `nertzCalls` count
+   - Per-round Nertz caller highlight (`nertzDraftCallerIdxs` + `nzToggleNertzCaller`)
+     tracking `calledNertz` per round and running `nertzCalls` count.
+     Multiple players or teams may be marked in one round; a legacy scalar
+     `nertzDraftCallerIdx` / `callerIdx` still loads as a one-item list.
    - Running totals (can go negative), Undo Last Round, expandable round log
    - 8 parlor deck-back colors per player/team, editable Target Score (100)
    - Leader & target-reached winner banner state
@@ -40752,15 +40754,76 @@ window.SocialUI = (function () {
     return { delta: 0, touched: false };
   }
 
+  function uniqueIdxs(raw, len) {
+    const out = [];
+    const add = (v) => {
+      const n = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(n) || n < 0 || n >= len) return;
+      if (!out.includes(n)) out.push(n);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    out.sort((a, b) => a - b);
+    return out;
+  }
+
+  function nzRoundCallerIdxs(round, len) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return uniqueIdxs(round.callerIdxs, len);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return uniqueIdxs(detail.callerIdxs, len);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => {
+      if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i);
+    });
+    if (fromEntries.length) return uniqueIdxs(fromEntries, len);
+    if (round.callerIdx != null && round.callerIdx !== '') return uniqueIdxs(round.callerIdx, len);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return uniqueIdxs(detail.callerIdx, len);
+    return [];
+  }
+
+  function writeRoundCallers(round, idxs, len) {
+    const callerIdxs = uniqueIdxs(idxs, len);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (Array.isArray(round.detail.entries)) {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+
   function normalizeCallerIdx(game) {
     const len = Array.isArray(game.players) ? game.players.length : 0;
-    const raw = game.nertzDraftCallerIdx;
-    if (Number.isInteger(raw) && raw >= 0 && raw < len) {
-      game.nertzDraftCallerIdx = raw;
-    } else {
-      game.nertzDraftCallerIdx = null;
-    }
+    let idxs = [];
+    if (Array.isArray(game.nertzDraftCallerIdxs)) idxs = uniqueIdxs(game.nertzDraftCallerIdxs, len);
+    else idxs = uniqueIdxs(game.nertzDraftCallerIdx, len);
+    game.nertzDraftCallerIdxs = idxs;
+    game.nertzDraftCallerIdx = idxs.length ? idxs[idxs.length - 1] : null;
+    if (idxs.length === 1) game.nertzDraftCallerIdx = idxs[0];
     return game.nertzDraftCallerIdx;
+  }
+
+  function draftCallerIdxs(game) {
+    normalizeCallerIdx(game);
+    return (game.nertzDraftCallerIdxs || []).slice();
+  }
+
+  function setDraftCallers(game, idxs) {
+    const len = Array.isArray(game.players) ? game.players.length : 0;
+    game.nertzDraftCallerIdxs = uniqueIdxs(idxs, len);
+    game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs.length
+      ? game.nertzDraftCallerIdxs[game.nertzDraftCallerIdxs.length - 1]
+      : null;
+    if (game.nertzDraftCallerIdxs.length === 1) game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs[0];
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   function ensureDraft(game) {
@@ -40865,6 +40928,11 @@ window.SocialUI = (function () {
     }
 
     ensureDraft(game);
+    const nPlayers = game.players.length;
+    game.rounds.forEach((r) => {
+      if (!r || typeof r !== 'object') return;
+      writeRoundCallers(r, nzRoundCallerIdxs(r, nPlayers), nPlayers);
+    });
     return game;
   }
 
@@ -41045,6 +41113,7 @@ window.SocialUI = (function () {
     game.winner = null;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     game.nertzManualCallIdx = null;
     game.nertzSideUndo = [];
     nzNormalize(game, options);
@@ -41080,6 +41149,7 @@ window.SocialUI = (function () {
     game.players.splice(idx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -41108,6 +41178,7 @@ window.SocialUI = (function () {
     game.players.splice(teamIdx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -41200,18 +41271,21 @@ window.SocialUI = (function () {
 
   // ---------------- Round Scoring Draft, Nertz Caller & Apply ----------------
   /**
-   * Toggles which player/team called Nertz this round (at most one per round;
-   * tapping the same idx clears it back to null).
+   * Toggles whether this player/team is marked as having gotten Nertz this round.
+   * Any number of competitors may be marked, including none. Tapping the same
+   * idx again clears only that mark.
    */
   function nzToggleNertzCaller(game, idx) {
     if (!game || !Array.isArray(game.players)) return null;
     ensureDraft(game);
     if (!Number.isInteger(idx) || idx < 0 || idx >= game.players.length) {
-      game.nertzDraftCallerIdx = null;
+      setDraftCallers(game, []);
       return null;
     }
-    game.nertzDraftCallerIdx = game.nertzDraftCallerIdx === idx ? null : idx;
-    return game.nertzDraftCallerIdx;
+    const cur = draftCallerIdxs(game);
+    const next = cur.includes(idx) ? cur.filter((i) => i !== idx) : cur.concat([idx]);
+    setDraftCallers(game, next);
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   /**
@@ -41228,7 +41302,7 @@ window.SocialUI = (function () {
       delta: d.delta,
       net: d.delta,
       touched: d.touched,
-      calledNertz: game.nertzDraftCallerIdx === idx,
+      calledNertz: draftCallerIdxs(game).includes(idx),
       projectedTotal: (Number(p.score) || 0) + d.delta
     };
   }
@@ -41247,22 +41321,24 @@ window.SocialUI = (function () {
     if (!game) return;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
   }
 
   function nzGetDraftSummary(game) {
     if (!game || !Array.isArray(game.players)) {
-      return { rows: [], hasAnyInput: false, callerIdx: null };
+      return { rows: [], hasAnyInput: false, callerIdx: null, callerIdxs: [] };
     }
     ensureDraft(game);
+    const callerIdxs = draftCallerIdxs(game);
     const callerIdx = game.nertzDraftCallerIdx;
-    let hasAnyInput = callerIdx !== null;
+    let hasAnyInput = callerIdxs.length > 0;
 
     const rows = game.players.map((p, idx) => {
       const d = game.nertzDraft[idx] || emptyDraftEntry();
       if (d.touched) hasAnyInput = true;
       const delta = d.delta;
-      const calledNertz = callerIdx === idx;
+      const calledNertz = callerIdxs.includes(idx);
       return {
         idx,
         name: p.name,
@@ -41274,7 +41350,7 @@ window.SocialUI = (function () {
       };
     });
 
-    return { rows, hasAnyInput, callerIdx };
+    return { rows, hasAnyInput, callerIdx, callerIdxs };
   }
 
   function nzApplyRound(game) {
@@ -41285,11 +41361,12 @@ window.SocialUI = (function () {
     const prev = game.players.map((p) => Number(p.score) || 0);
     const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
     const deltas = summary.rows.map((r) => r.delta);
-    const callerIdx = summary.callerIdx;
+    const callerIdxs = Array.isArray(summary.callerIdxs) ? summary.callerIdxs.slice() : [];
+    const callerIdx = callerIdxs.length ? callerIdxs[0] : null;
 
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx) {
+      if (callerIdxs.includes(idx)) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
@@ -41300,9 +41377,11 @@ window.SocialUI = (function () {
       deltas,
       prevNertzCalls,
       callerIdx,
+      callerIdxs: callerIdxs.slice(),
       detail: {
         nertzMode: game.nertzMode,
         callerIdx,
+        callerIdxs: callerIdxs.slice(),
         entries: summary.rows.map((r) => ({
           idx: r.idx,
           name: r.name,
@@ -41339,13 +41418,14 @@ window.SocialUI = (function () {
         const delta = Number(e.delta != null ? e.delta : e.net) || 0;
         return { idx, name: p.name, delta, net: delta, calledNertz: !!e.calledNertz };
       });
-      const callerIdx = nextEntries.findIndex((e) => e.calledNertz);
-      return {
+      const callerIdxs = nextEntries.filter((e) => e.calledNertz).map((e) => e.idx);
+      const next = {
         ...r,
         deltas: nextEntries.map((e) => e.delta),
-        callerIdx: callerIdx >= 0 ? callerIdx : null,
-        detail: { ...(r.detail || {}), callerIdx: callerIdx >= 0 ? callerIdx : null, entries: nextEntries }
+        detail: { ...(r.detail || {}), entries: nextEntries }
       };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      return next;
     });
     game.players.forEach((p) => { p.score = 0; p.nertzCalls = 0; });
     game.rounds = [];
@@ -41353,18 +41433,19 @@ window.SocialUI = (function () {
       const prev = game.players.map((p) => Number(p.score) || 0);
       const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
       const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
-      const callerIdx = r.callerIdx != null ? r.callerIdx : (r.detail && r.detail.callerIdx);
+      const callerIdxs = nzRoundCallerIdxs(r, game.players.length);
       game.players.forEach((p, idx) => {
         p.score = prev[idx] + deltas[idx];
-        if (idx === callerIdx) p.nertzCalls = prevNertzCalls[idx] + 1;
+        if (callerIdxs.includes(idx)) p.nertzCalls = prevNertzCalls[idx] + 1;
       });
-      game.rounds.push({
+      const next = {
         ...r,
         prev,
         prevNertzCalls,
-        deltas,
-        callerIdx: callerIdx == null ? null : callerIdx
-      });
+        deltas
+      };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      game.rounds.push(next);
     });
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -41397,12 +41478,7 @@ window.SocialUI = (function () {
     });
 
     // Restore the undone round's Nertz caller highlight cleanly
-    const restoredCaller = last.callerIdx !== undefined
-      ? last.callerIdx
-      : (last.detail && last.detail.callerIdx !== undefined ? last.detail.callerIdx : null);
-    game.nertzDraftCallerIdx = Number.isInteger(restoredCaller) && game.players[restoredCaller]
-      ? restoredCaller
-      : null;
+    setDraftCallers(game, nzRoundCallerIdxs(last, game.players.length));
 
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -41459,6 +41535,7 @@ window.SocialUI = (function () {
     const finished = JSON.parse(JSON.stringify(game));
     delete finished.nertzDraft;
     delete finished.nertzDraftCallerIdx;
+    delete finished.nertzDraftCallerIdxs;
     finished.endTime = new Date().toISOString();
 
     const scores = (finished.players || []).map((p) => Number(p.score) || 0);
@@ -41592,6 +41669,8 @@ window.SocialUI = (function () {
     nzPickColor,
     nzSetTarget,
     nzToggleNertzCaller,
+    nzRoundCallerIdxs,
+    nzDraftCallerIdxs: draftCallerIdxs,
     nzBumpNertzCall,
     nzHasSideUndo,
     nzUndoSideAction,
@@ -64898,7 +64977,83 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
-  function nzCommit(full) { persistActive(); if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); } }
+  function nzPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function nzCaptureView() {
+    const sheet = byId('nz-sheet');
+    const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+    const teamSheet = byId('v117-team-sheet');
+    const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+    const active = document.activeElement;
+    const cap = {
+      y: nzPageScrollY(),
+      html: document.documentElement.scrollTop || 0,
+      body: document.body.scrollTop || 0,
+      sheet: card ? card.scrollTop : 0,
+      teamSheet: teamScroll ? teamScroll.scrollTop : (teamSheet ? teamSheet.scrollTop : 0),
+      vvTop: global.visualViewport ? global.visualViewport.offsetTop : 0,
+      focus: null
+    };
+    if (active && active !== document.body && (active.closest('#nz-sheet') || active.closest('#nz-shell') || active.closest('#v117-team-sheet'))) {
+      const teamHost = active.closest('[data-team]');
+      cap.focus = {
+        id: active.id || '',
+        team: teamHost ? teamHost.getAttribute('data-team') : '',
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        cls: typeof active.className === 'string' ? active.className : '',
+        tag: active.tagName,
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+  function nzRestoreFocus(focus) {
+    if (!focus) return;
+    let el = focus.id ? byId(focus.id) : null;
+    if (!el && focus.rename != null && focus.rename !== '') {
+      el = document.querySelector('#v117-team-sheet [data-rename="' + focus.rename + '"], #nz-sheet [data-team="' + focus.team + '"] .nz-team-name');
+    }
+    if (!el && focus.team !== '' && focus.cls) {
+      const host = document.querySelector('#nz-sheet [data-team="' + focus.team + '"], #v117-team-sheet [data-team="' + focus.team + '"]');
+      if (host) {
+        const cls = focus.cls.split(/\s+/).filter(Boolean)[0];
+        el = (cls && host.querySelector('.' + cls)) || host.querySelector('input');
+      }
+    }
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
+    if (focus.start != null && typeof el.setSelectionRange === 'function') {
+      try { el.setSelectionRange(focus.start, focus.end == null ? focus.start : focus.end); } catch (_) {}
+    }
+  }
+  function nzRestoreView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      document.documentElement.scrollTop = cap.y;
+      document.body.scrollTop = cap.body || cap.y;
+      const sheet = byId('nz-sheet');
+      const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+      if (card) card.scrollTop = cap.sheet;
+      const teamSheet = byId('v117-team-sheet');
+      const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+      if (teamScroll) teamScroll.scrollTop = cap.teamSheet;
+      else if (teamSheet) teamSheet.scrollTop = cap.teamSheet;
+      nzRestoreFocus(cap.focus);
+    };
+    apply();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+  }
+  function nzCommit(full) {
+    const cap = full && isNertz() ? nzCaptureView() : null;
+    persistActive();
+    if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); }
+    if (cap) nzRestoreView(cap);
+  }
   function nzResetProgress() { currentGame.nzDone = []; currentGame.nzSel = 0; }
   function nzSpliceRounds(idx) {
     (currentGame.rounds || []).forEach((r) => ['prev', 'deltas', 'prevNertzCalls'].forEach((k) => { if (Array.isArray(r[k])) r[k].splice(idx, 1); }));
@@ -64971,7 +65126,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const sign = nzSignOf(input.value, d.delta);
     [['minus', sign < 0], ['plus', sign > 0]].forEach(([k, on]) => { const b = byId('nz-sign-' + k); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     input.classList.toggle('is-neg', sign < 0);
-    const caller = g.nertzDraftCallerIdx === g.nzSel;
+    const callerIdxs = (N.nzDraftCallerIdxs ? N.nzDraftCallerIdxs(g) : null) || (Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]));
+    const caller = callerIdxs.includes(g.nzSel);
     const gb = byId('nz-got-nertz-btn'); gb.classList.toggle('is-active', caller); gb.setAttribute('aria-pressed', String(caller));
     const pv = byId('nz-preview'); pv.textContent = signed(d.delta || 0); pv.classList.toggle('is-neg', d.delta < 0);
     const remaining = g.players.filter((_, i) => i !== g.nzSel && !g.nzDone.includes(i)).length;
@@ -64979,13 +65135,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (lbl) lbl.textContent = remaining ? 'CONFIRM · NEXT' : 'CONFIRM ROUND';
   }
   function nzRenderDrawer() {
-    const g = currentGame, el = byId('nz-history-drawer');
+    const g = currentGame, N = NZL(), el = byId('nz-history-drawer');
     setHidden(el, !g.nertzLogOpen);
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
-      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
-        `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
+      const callers = (N.nzRoundCallerIdxs ? N.nzRoundCallerIdxs(r, g.players.length) : []) || [];
+      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0, idx: i }));
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e, i) => {
+        const marked = !!(e.calledNertz || callers.includes(Number.isInteger(e.idx) ? e.idx : i));
+        return `<div class="nz-hist-row${marked ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${marked ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`;
+      }).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
 
@@ -65090,7 +65249,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (d.touched && !(g.nzDone || []).includes(sel)) {
         if (!g.nertzDraft) g.nertzDraft = {};
         g.nertzDraft[sel] = { delta: 0, touched: false };
-        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        if (Array.isArray(g.nertzDraftCallerIdxs)) g.nertzDraftCallerIdxs = g.nertzDraftCallerIdxs.filter((i) => i !== sel);
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = (g.nertzDraftCallerIdxs && g.nertzDraftCallerIdxs.length) ? g.nertzDraftCallerIdxs[g.nertzDraftCallerIdxs.length - 1] : null;
         nzCommit(true);
         return { ok: true, step: 'draft' };
       }
@@ -65110,8 +65270,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return side;
     }
     const r = N.nzUndoLastRound(g);
+    const callerIdxs = Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs.slice() : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    N.nzClearDraft(g);
+    g.nertzDraftCallerIdxs = callerIdxs;
+    g.nertzDraftCallerIdx = caller;
+    nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -65175,8 +65339,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         </div>`).join('')
         + '<button type="button" class="nz-sheet-btn wide" id="nz-add-team" onclick="nzUiAddTeam()">+ Add Team</button><button type="button" class="nz-sheet-btn wide primary" onclick="nzCloseSheet()">Done</button>';
     }
+    const cap = nzCaptureView();
     s.innerHTML = `<div class="nz-sheet-card">${body}</div>`;
     setHidden(s, false);
+    nzRestoreView(cap);
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;
@@ -76561,6 +76727,75 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return null;
     });
   }
+  function nertzIdxList(raw, n) {
+    const out = [];
+    const add = (v) => {
+      const i = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(i) || i < 0 || i >= n || out.includes(i)) return;
+      out.push(i);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    return out.sort((a, b) => a - b);
+  }
+  function nertzRoundCallers(round, n) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return nertzIdxList(round.callerIdxs, n);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return nertzIdxList(detail.callerIdxs, n);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => { if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i); });
+    if (fromEntries.length) return nertzIdxList(fromEntries, n);
+    if (round.callerIdx != null && round.callerIdx !== '') return nertzIdxList(round.callerIdx, n);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return nertzIdxList(detail.callerIdx, n);
+    return [];
+  }
+  function nertzRoundHasCallerMeta(round) {
+    if (!round || typeof round !== 'object') return false;
+    if (Array.isArray(round.callerIdxs) || round.callerIdx != null) return true;
+    const d = round.detail;
+    if (!d || typeof d !== 'object') return false;
+    if (Array.isArray(d.callerIdxs) || d.callerIdx != null) return true;
+    return Array.isArray(d.entries) && d.entries.some((e) => e && Object.prototype.hasOwnProperty.call(e, 'calledNertz'));
+  }
+  function writeNertzRoundCallers(round, idxs, n) {
+    const callerIdxs = nertzIdxList(idxs, n);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (!Array.isArray(round.detail.entries)) {
+      round.detail.entries = Array.from({ length: n }, (_, i) => ({
+        idx: i, delta: num((round.deltas || [])[i]), net: num((round.deltas || [])[i]), calledNertz: callerIdxs.includes(i)
+      }));
+    } else {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+  function nertzCallsFromRounds(rec) {
+    const n = (rec.players || []).length;
+    if (!n || !Array.isArray(rec.rounds) || !rec.rounds.length) return null;
+    if (!rec.rounds.some(nertzRoundHasCallerMeta)) return null;
+    const counts = Array(n).fill(0);
+    rec.rounds.forEach((r) => { nertzRoundCallers(r, n).forEach((i) => { counts[i] += 1; }); });
+    return counts;
+  }
+  function recountNertzCalls(rec) {
+    const counts = nertzCallsFromRounds(rec);
+    if (!counts) return false;
+    const n = rec.players.length;
+    rec.rounds.forEach((r) => { writeNertzRoundCallers(r, nertzRoundCallers(r, n), n); });
+    rec.players.forEach((p, i) => { p.nertzCalls = counts[i]; });
+    if (Array.isArray(rec.teams)) rec.teams.forEach((t, i) => { if (t) t.nertzCalls = counts[i] || 0; });
+    return true;
+  }
   function usableRounds(rec, gk) {
     if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
@@ -77095,7 +77330,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
-      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'nertz') {
+        const fromRounds = nertzCallsFromRounds(rec);
+        o.nertzCalls = fromRounds ? fromRounds[i] : Math.max(0, num(p.nertzCalls));
+      }
       if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
@@ -77465,6 +77703,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
             if ([...lockedIdx].some((i) => JSON.stringify((r.entries || [])[i]) !== JSON.stringify((cur.entries || [])[i]))) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
             cur.entries = clone(r.entries); cur.edited = true; changes.push('entries:' + r.index);
           }
+          if (gk === 'nertz' && (r.nertz || r.callerIdxs || r.calledNertz)) {
+            const flags = Array.isArray(r.nertz) ? r.nertz
+              : Array.isArray(r.calledNertz) ? r.calledNertz
+              : null;
+            const idxs = flags
+              ? flags.map((on, i) => (on ? i : -1)).filter((i) => i >= 0)
+              : nertzIdxList(r.callerIdxs, n);
+            if (flags && flags.length !== n) { errors.push('Round ' + (r.index + 1) + ' needs ' + n + ' Nertz marks'); return; }
+            writeNertzRoundCallers(cur, idxs, n);
+            cur.edited = true; changes.push('nertz:' + r.index);
+          }
         });
         rec.rounds = rec.rounds.filter((r) => !r._delete);
         (edits.addRounds || []).forEach((a) => {
@@ -77741,6 +77990,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     } else if (usableRounds(rec, gk)) {
       rec.rounds = rebuildRounds(rec.rounds, n);
       scores = sumRounds(rec.rounds, n);
+      if (gk === 'nertz') recountNertzCalls(rec);
       if (gk === 'catan' && (edits.categories || []).length) {
         // breakdown edits: rounds kept as history, final VP follows the breakdown via a correction round
         const target = rec.players.map((p) => catanScore(p.breakdown));
@@ -79253,7 +79503,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const draft = { mode: model.mode, names: model.players.map((p) => p.name), gone, locked: model.players.map((p, i) => gone[i] || !!p.userId || !!(p.members && p.members.some((m) => m.userId))),
       scores: model.players.map((p) => p.score), rounds: [], del: {}, add: [], cats: {}, order: [] };
     if (model.mode === 'rounds') {
-      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r) }));
+      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r), nertz: model.gameKey === 'nertz' ? nertzFlags(model, rec, r) : null }));
     }
     if (model.categories) model.categories.forEach((c) => { if (!c.tiebreakOnly || c.key === 'coins') draft.cats[c.key] = c.values.slice(); });
     if (model.gameKey === '7wonders') {
@@ -79288,6 +79538,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (model.gameKey === 'ohhell' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ bid: num(e.bid), tricksWon: num(e.tricksWon) }));
     if (model.gameKey === 'hearts' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ hearts: num(e.hearts), queenOfSpades: !!e.queenOfSpades, jackOfDiamonds: !!e.jackOfDiamonds }));
     return null;
+  }
+  function nertzFlags(model, rec, r) {
+    const n = model.players.length;
+    const flags = Array(n).fill(false);
+    const raw = (rec.rounds || [])[r.index] || {};
+    const detail = (r && r.detail) || raw.detail || {};
+    const mark = (i) => { if (i >= 0 && i < n) flags[i] = true; };
+    if (Array.isArray(raw.callerIdxs)) raw.callerIdxs.forEach(mark);
+    else if (Array.isArray(detail.callerIdxs)) detail.callerIdxs.forEach(mark);
+    else {
+      (detail.entries || []).forEach((e, i) => { if (e && e.calledNertz) mark(Number.isInteger(e.idx) ? e.idx : i); });
+      if (!flags.some(Boolean)) {
+        const one = raw.callerIdx != null ? raw.callerIdx : detail.callerIdx;
+        if (one != null && one !== '') mark(Number(one));
+      }
+    }
+    return flags;
   }
   const numIn = (attrs, v, label) => `<input class="v26-hist-in" type="number" inputmode="numeric" step="1" ${attrs} value="${esc(v)}" aria-label="${esc(label)}" enterkeyhint="next">`;
   function nameCell(i) {
@@ -79328,6 +79595,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           return gk === 'ohhell'
             ? `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Bid</span>${numIn(`data-k="bid" data-r="${r.index}" data-i="${i}" min="0"`, e.bid, D.names[i] + ' bid, ' + r.label)}</label><label class="v26-hist-mini"><span>Took</span>${numIn(`data-k="took" data-r="${r.index}" data-i="${i}" min="0"`, e.tricksWon, D.names[i] + ' tricks, ' + r.label)}</label></td>`
             : `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Hearts</span>${numIn(`data-k="hearts" data-r="${r.index}" data-i="${i}" min="0" max="13"`, e.hearts, D.names[i] + ' hearts, ' + r.label)}</label><label class="v26-hist-chk"><input type="checkbox" data-k="queen" data-r="${r.index}" data-i="${i}"${e.queenOfSpades ? ' checked' : ''}><span>Queen</span></label></td>`;
+        }
+        if (gk === 'nertz') {
+          const on = !!(r.nertz && r.nertz[i]);
+          return `<td class="v26-hist-ecell">${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}<label class="v26-hist-chk"><input type="checkbox" data-k="nertz" data-r="${r.index}" data-i="${i}"${on ? ' checked' : ''}><span>Nertz</span></label></td>`;
         }
         return `<td>${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}</td>`;
       }).join('')}${D.add.map((a, k) => `<td>${D.gone[i] ? lockVal(0, D.names[i] + ', new round') : numIn(`data-k="adddelta" data-a="${k}" data-i="${i}"`, a[i], D.names[i] + ', new round')}</td>`).join('')}</tr>`).join('');
@@ -79378,7 +79649,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         const orig = model.rounds.find((x) => x.index === r.index);
         if (D.del[r.index]) { rounds.push({ index: r.index, delete: true }); return; }
         if (r.entries) { const o = entriesFor(model, S.data.record, orig); if (JSON.stringify(o) !== JSON.stringify(r.entries)) rounds.push({ index: r.index, entries: r.entries }); return; }
-        if (r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]))) rounds.push({ index: r.index, deltas: r.deltas.map(num) });
+        const deltaChanged = r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]));
+        const nertzChanged = gk === 'nertz' && Array.isArray(r.nertz) && JSON.stringify(r.nertz) !== JSON.stringify(nertzFlags(model, S.data.record, orig));
+        if (deltaChanged || nertzChanged) {
+          const edit = { index: r.index };
+          if (deltaChanged) edit.deltas = r.deltas.map(num);
+          if (nertzChanged) edit.nertz = r.nertz.map(Boolean);
+          rounds.push(edit);
+        }
       });
       // card games: a deleted hand with entry edits elsewhere still needs every remaining hand replayed
       if (rounds.length) edits.rounds = rounds;
@@ -79553,6 +79831,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (D.order) D.order = D.order.map((nm) => (nm === old ? v : nm));
     }
     else if (k === 'delta' && r) r.deltas[i] = v;
+    else if (k === 'nertz' && r) { r.nertz = Array.isArray(r.nertz) ? r.nertz : D.names.map(() => false); r.nertz[i] = !!v; }
     else if (k === 'adddelta') D.add[Number(el.getAttribute('data-a'))][i] = v;
     else if (k === 'bid' && r) r.entries[i].bid = num(v);
     else if (k === 'took' && r) r.entries[i].tricksWon = num(v);
@@ -94609,10 +94888,57 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return g;
   }
 
+  function teamPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || doc.documentElement.scrollTop || 0;
+  }
+
+  function captureTeamView() {
+    const active = doc.activeElement;
+    const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+    const cap = {
+      y: teamPageScrollY(),
+      sheet: scroller ? scroller.scrollTop : (sheet ? sheet.scrollTop : 0),
+      focus: null
+    };
+    if (active && sheet && sheet.contains(active)) {
+      cap.focus = {
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+
+  function restoreTeamView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      if (doc.documentElement) doc.documentElement.scrollTop = cap.y;
+      if (doc.body) doc.body.scrollTop = cap.y;
+      const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+      if (scroller) scroller.scrollTop = cap.sheet;
+      if (cap.focus && cap.focus.rename != null && cap.focus.rename !== '') {
+        const input = sheet && sheet.querySelector('[data-rename="' + cap.focus.rename + '"]');
+        if (input && input.focus) {
+          try { input.focus({ preventScroll: true }); } catch (_) { try { input.focus(); } catch (__) {} }
+          if (cap.focus.start != null && input.setSelectionRange) {
+            try { input.setSelectionRange(cap.focus.start, cap.focus.end == null ? cap.focus.start : cap.focus.end); } catch (_) {}
+          }
+        }
+      }
+    };
+    apply();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(apply);
+  }
+
   function renderSheet() {
     ensureSheet();
     const game = liveGame();
     if (!game) return;
+    const cap = captureTeamView();
     const teams = getTeams(game);
     const errId = 'v117-team-error';
     let html = '<div class="v117-team-card">' +
@@ -94648,6 +94974,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.innerHTML = html;
     sheet.hidden = false;
     placeSheet();
+    restoreTeamView(cap);
   }
 
   function showError(msg) {
@@ -94663,11 +94990,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       showError((result && result.error) || 'That team change is not allowed.');
       return false;
     }
+    const cap = captureTeamView();
     setLive(result.game);
     if (!setupOpen) applyToEngine(result.game);
     else applySetupDraft(result.game);
     swapPick = null;
     renderSheet();
+    restoreTeamView(cap);
     return true;
   }
 
@@ -95034,10 +95363,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (type === 'nertz' || type === 'rummikub') {
       var rr = g.rounds[index];
       var entries = (rr.detail && rr.detail.entries) || g.players.map(function (p, i) { return { name: p.name, delta: (rr.deltas || [])[i] || 0 }; });
+      var nzCallers = [];
+      if (type === 'nertz') {
+        if (global.NertzLogic && typeof global.NertzLogic.nzRoundCallerIdxs === 'function') nzCallers = global.NertzLogic.nzRoundCallerIdxs(rr, g.players.length) || [];
+        else if (Array.isArray(rr.callerIdxs)) nzCallers = rr.callerIdxs;
+        else if (rr.detail && Array.isArray(rr.detail.callerIdxs)) nzCallers = rr.detail.callerIdxs;
+        else if (rr.callerIdx != null) nzCallers = [rr.callerIdx];
+        else if (rr.detail && rr.detail.callerIdx != null) nzCallers = [rr.detail.callerIdx];
+      }
       return g.players.map(function (p, i) {
         var e = entries[i] || {};
+        var marked = !!(e.calledNertz || nzCallers.indexOf(i) >= 0);
         var extra = type === 'nertz'
-          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (e.calledNertz ? ' checked' : '') + '> Nertz</label>'
+          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (marked ? ' checked' : '') + '> Nertz</label>'
           : '';
         return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
           '<input type="number" inputmode="numeric" id="v121-delta-' + i + '" value="' + (Number(e.delta != null ? e.delta : e.net) || 0) + '" aria-label="Round score for ' + esc(p.name) + '">' +

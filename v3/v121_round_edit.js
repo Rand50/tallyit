@@ -123,10 +123,19 @@
     if (type === 'nertz' || type === 'rummikub') {
       var rr = g.rounds[index];
       var entries = (rr.detail && rr.detail.entries) || g.players.map(function (p, i) { return { name: p.name, delta: (rr.deltas || [])[i] || 0 }; });
+      var nzCallers = [];
+      if (type === 'nertz') {
+        if (global.NertzLogic && typeof global.NertzLogic.nzRoundCallerIdxs === 'function') nzCallers = global.NertzLogic.nzRoundCallerIdxs(rr, g.players.length) || [];
+        else if (Array.isArray(rr.callerIdxs)) nzCallers = rr.callerIdxs;
+        else if (rr.detail && Array.isArray(rr.detail.callerIdxs)) nzCallers = rr.detail.callerIdxs;
+        else if (rr.callerIdx != null) nzCallers = [rr.callerIdx];
+        else if (rr.detail && rr.detail.callerIdx != null) nzCallers = [rr.detail.callerIdx];
+      }
       return g.players.map(function (p, i) {
         var e = entries[i] || {};
+        var marked = !!(e.calledNertz || nzCallers.indexOf(i) >= 0);
         var extra = type === 'nertz'
-          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (e.calledNertz ? ' checked' : '') + '> Nertz</label>'
+          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (marked ? ' checked' : '') + '> Nertz</label>'
           : '';
         return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
           '<input type="number" inputmode="numeric" id="v121-delta-' + i + '" value="' + (Number(e.delta != null ? e.delta : e.net) || 0) + '" aria-label="Round score for ' + esc(p.name) + '">' +

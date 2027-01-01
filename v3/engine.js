@@ -2725,7 +2725,83 @@
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
-  function nzCommit(full) { persistActive(); if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); } }
+  function nzPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function nzCaptureView() {
+    const sheet = byId('nz-sheet');
+    const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+    const teamSheet = byId('v117-team-sheet');
+    const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+    const active = document.activeElement;
+    const cap = {
+      y: nzPageScrollY(),
+      html: document.documentElement.scrollTop || 0,
+      body: document.body.scrollTop || 0,
+      sheet: card ? card.scrollTop : 0,
+      teamSheet: teamScroll ? teamScroll.scrollTop : (teamSheet ? teamSheet.scrollTop : 0),
+      vvTop: global.visualViewport ? global.visualViewport.offsetTop : 0,
+      focus: null
+    };
+    if (active && active !== document.body && (active.closest('#nz-sheet') || active.closest('#nz-shell') || active.closest('#v117-team-sheet'))) {
+      const teamHost = active.closest('[data-team]');
+      cap.focus = {
+        id: active.id || '',
+        team: teamHost ? teamHost.getAttribute('data-team') : '',
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        cls: typeof active.className === 'string' ? active.className : '',
+        tag: active.tagName,
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+  function nzRestoreFocus(focus) {
+    if (!focus) return;
+    let el = focus.id ? byId(focus.id) : null;
+    if (!el && focus.rename != null && focus.rename !== '') {
+      el = document.querySelector('#v117-team-sheet [data-rename="' + focus.rename + '"], #nz-sheet [data-team="' + focus.team + '"] .nz-team-name');
+    }
+    if (!el && focus.team !== '' && focus.cls) {
+      const host = document.querySelector('#nz-sheet [data-team="' + focus.team + '"], #v117-team-sheet [data-team="' + focus.team + '"]');
+      if (host) {
+        const cls = focus.cls.split(/\s+/).filter(Boolean)[0];
+        el = (cls && host.querySelector('.' + cls)) || host.querySelector('input');
+      }
+    }
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
+    if (focus.start != null && typeof el.setSelectionRange === 'function') {
+      try { el.setSelectionRange(focus.start, focus.end == null ? focus.start : focus.end); } catch (_) {}
+    }
+  }
+  function nzRestoreView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      document.documentElement.scrollTop = cap.y;
+      document.body.scrollTop = cap.body || cap.y;
+      const sheet = byId('nz-sheet');
+      const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+      if (card) card.scrollTop = cap.sheet;
+      const teamSheet = byId('v117-team-sheet');
+      const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+      if (teamScroll) teamScroll.scrollTop = cap.teamSheet;
+      else if (teamSheet) teamSheet.scrollTop = cap.teamSheet;
+      nzRestoreFocus(cap.focus);
+    };
+    apply();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+  }
+  function nzCommit(full) {
+    const cap = full && isNertz() ? nzCaptureView() : null;
+    persistActive();
+    if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); }
+    if (cap) nzRestoreView(cap);
+  }
   function nzResetProgress() { currentGame.nzDone = []; currentGame.nzSel = 0; }
   function nzSpliceRounds(idx) {
     (currentGame.rounds || []).forEach((r) => ['prev', 'deltas', 'prevNertzCalls'].forEach((k) => { if (Array.isArray(r[k])) r[k].splice(idx, 1); }));
@@ -2798,7 +2874,8 @@
     const sign = nzSignOf(input.value, d.delta);
     [['minus', sign < 0], ['plus', sign > 0]].forEach(([k, on]) => { const b = byId('nz-sign-' + k); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     input.classList.toggle('is-neg', sign < 0);
-    const caller = g.nertzDraftCallerIdx === g.nzSel;
+    const callerIdxs = (N.nzDraftCallerIdxs ? N.nzDraftCallerIdxs(g) : null) || (Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]));
+    const caller = callerIdxs.includes(g.nzSel);
     const gb = byId('nz-got-nertz-btn'); gb.classList.toggle('is-active', caller); gb.setAttribute('aria-pressed', String(caller));
     const pv = byId('nz-preview'); pv.textContent = signed(d.delta || 0); pv.classList.toggle('is-neg', d.delta < 0);
     const remaining = g.players.filter((_, i) => i !== g.nzSel && !g.nzDone.includes(i)).length;
@@ -2806,13 +2883,16 @@
     if (lbl) lbl.textContent = remaining ? 'CONFIRM · NEXT' : 'CONFIRM ROUND';
   }
   function nzRenderDrawer() {
-    const g = currentGame, el = byId('nz-history-drawer');
+    const g = currentGame, N = NZL(), el = byId('nz-history-drawer');
     setHidden(el, !g.nertzLogOpen);
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
-      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
-        `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
+      const callers = (N.nzRoundCallerIdxs ? N.nzRoundCallerIdxs(r, g.players.length) : []) || [];
+      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0, idx: i }));
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e, i) => {
+        const marked = !!(e.calledNertz || callers.includes(Number.isInteger(e.idx) ? e.idx : i));
+        return `<div class="nz-hist-row${marked ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${marked ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`;
+      }).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
 
@@ -2917,7 +2997,8 @@
       if (d.touched && !(g.nzDone || []).includes(sel)) {
         if (!g.nertzDraft) g.nertzDraft = {};
         g.nertzDraft[sel] = { delta: 0, touched: false };
-        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        if (Array.isArray(g.nertzDraftCallerIdxs)) g.nertzDraftCallerIdxs = g.nertzDraftCallerIdxs.filter((i) => i !== sel);
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = (g.nertzDraftCallerIdxs && g.nertzDraftCallerIdxs.length) ? g.nertzDraftCallerIdxs[g.nertzDraftCallerIdxs.length - 1] : null;
         nzCommit(true);
         return { ok: true, step: 'draft' };
       }
@@ -2937,8 +3018,12 @@
       return side;
     }
     const r = N.nzUndoLastRound(g);
+    const callerIdxs = Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs.slice() : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    N.nzClearDraft(g);
+    g.nertzDraftCallerIdxs = callerIdxs;
+    g.nertzDraftCallerIdx = caller;
+    nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -3002,8 +3087,10 @@
         </div>`).join('')
         + '<button type="button" class="nz-sheet-btn wide" id="nz-add-team" onclick="nzUiAddTeam()">+ Add Team</button><button type="button" class="nz-sheet-btn wide primary" onclick="nzCloseSheet()">Done</button>';
     }
+    const cap = nzCaptureView();
     s.innerHTML = `<div class="nz-sheet-card">${body}</div>`;
     setHidden(s, false);
+    nzRestoreView(cap);
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;

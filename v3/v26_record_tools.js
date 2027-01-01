@@ -474,6 +474,75 @@
       return null;
     });
   }
+  function nertzIdxList(raw, n) {
+    const out = [];
+    const add = (v) => {
+      const i = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(i) || i < 0 || i >= n || out.includes(i)) return;
+      out.push(i);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    return out.sort((a, b) => a - b);
+  }
+  function nertzRoundCallers(round, n) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return nertzIdxList(round.callerIdxs, n);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return nertzIdxList(detail.callerIdxs, n);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => { if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i); });
+    if (fromEntries.length) return nertzIdxList(fromEntries, n);
+    if (round.callerIdx != null && round.callerIdx !== '') return nertzIdxList(round.callerIdx, n);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return nertzIdxList(detail.callerIdx, n);
+    return [];
+  }
+  function nertzRoundHasCallerMeta(round) {
+    if (!round || typeof round !== 'object') return false;
+    if (Array.isArray(round.callerIdxs) || round.callerIdx != null) return true;
+    const d = round.detail;
+    if (!d || typeof d !== 'object') return false;
+    if (Array.isArray(d.callerIdxs) || d.callerIdx != null) return true;
+    return Array.isArray(d.entries) && d.entries.some((e) => e && Object.prototype.hasOwnProperty.call(e, 'calledNertz'));
+  }
+  function writeNertzRoundCallers(round, idxs, n) {
+    const callerIdxs = nertzIdxList(idxs, n);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (!Array.isArray(round.detail.entries)) {
+      round.detail.entries = Array.from({ length: n }, (_, i) => ({
+        idx: i, delta: num((round.deltas || [])[i]), net: num((round.deltas || [])[i]), calledNertz: callerIdxs.includes(i)
+      }));
+    } else {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+  function nertzCallsFromRounds(rec) {
+    const n = (rec.players || []).length;
+    if (!n || !Array.isArray(rec.rounds) || !rec.rounds.length) return null;
+    if (!rec.rounds.some(nertzRoundHasCallerMeta)) return null;
+    const counts = Array(n).fill(0);
+    rec.rounds.forEach((r) => { nertzRoundCallers(r, n).forEach((i) => { counts[i] += 1; }); });
+    return counts;
+  }
+  function recountNertzCalls(rec) {
+    const counts = nertzCallsFromRounds(rec);
+    if (!counts) return false;
+    const n = rec.players.length;
+    rec.rounds.forEach((r) => { writeNertzRoundCallers(r, nertzRoundCallers(r, n), n); });
+    rec.players.forEach((p, i) => { p.nertzCalls = counts[i]; });
+    if (Array.isArray(rec.teams)) rec.teams.forEach((t, i) => { if (t) t.nertzCalls = counts[i] || 0; });
+    return true;
+  }
   function usableRounds(rec, gk) {
     if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
@@ -1008,7 +1077,10 @@
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
-      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'nertz') {
+        const fromRounds = nertzCallsFromRounds(rec);
+        o.nertzCalls = fromRounds ? fromRounds[i] : Math.max(0, num(p.nertzCalls));
+      }
       if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
@@ -1378,6 +1450,17 @@
             if ([...lockedIdx].some((i) => JSON.stringify((r.entries || [])[i]) !== JSON.stringify((cur.entries || [])[i]))) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
             cur.entries = clone(r.entries); cur.edited = true; changes.push('entries:' + r.index);
           }
+          if (gk === 'nertz' && (r.nertz || r.callerIdxs || r.calledNertz)) {
+            const flags = Array.isArray(r.nertz) ? r.nertz
+              : Array.isArray(r.calledNertz) ? r.calledNertz
+              : null;
+            const idxs = flags
+              ? flags.map((on, i) => (on ? i : -1)).filter((i) => i >= 0)
+              : nertzIdxList(r.callerIdxs, n);
+            if (flags && flags.length !== n) { errors.push('Round ' + (r.index + 1) + ' needs ' + n + ' Nertz marks'); return; }
+            writeNertzRoundCallers(cur, idxs, n);
+            cur.edited = true; changes.push('nertz:' + r.index);
+          }
         });
         rec.rounds = rec.rounds.filter((r) => !r._delete);
         (edits.addRounds || []).forEach((a) => {
@@ -1654,6 +1737,7 @@
     } else if (usableRounds(rec, gk)) {
       rec.rounds = rebuildRounds(rec.rounds, n);
       scores = sumRounds(rec.rounds, n);
+      if (gk === 'nertz') recountNertzCalls(rec);
       if (gk === 'catan' && (edits.categories || []).length) {
         // breakdown edits: rounds kept as history, final VP follows the breakdown via a correction round
         const target = rec.players.map((p) => catanScore(p.breakdown));

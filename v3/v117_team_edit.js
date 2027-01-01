@@ -441,10 +441,57 @@
     return g;
   }
 
+  function teamPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || doc.documentElement.scrollTop || 0;
+  }
+
+  function captureTeamView() {
+    const active = doc.activeElement;
+    const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+    const cap = {
+      y: teamPageScrollY(),
+      sheet: scroller ? scroller.scrollTop : (sheet ? sheet.scrollTop : 0),
+      focus: null
+    };
+    if (active && sheet && sheet.contains(active)) {
+      cap.focus = {
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+
+  function restoreTeamView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      if (doc.documentElement) doc.documentElement.scrollTop = cap.y;
+      if (doc.body) doc.body.scrollTop = cap.y;
+      const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+      if (scroller) scroller.scrollTop = cap.sheet;
+      if (cap.focus && cap.focus.rename != null && cap.focus.rename !== '') {
+        const input = sheet && sheet.querySelector('[data-rename="' + cap.focus.rename + '"]');
+        if (input && input.focus) {
+          try { input.focus({ preventScroll: true }); } catch (_) { try { input.focus(); } catch (__) {} }
+          if (cap.focus.start != null && input.setSelectionRange) {
+            try { input.setSelectionRange(cap.focus.start, cap.focus.end == null ? cap.focus.start : cap.focus.end); } catch (_) {}
+          }
+        }
+      }
+    };
+    apply();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(apply);
+  }
+
   function renderSheet() {
     ensureSheet();
     const game = liveGame();
     if (!game) return;
+    const cap = captureTeamView();
     const teams = getTeams(game);
     const errId = 'v117-team-error';
     let html = '<div class="v117-team-card">' +
@@ -480,6 +527,7 @@
     sheet.innerHTML = html;
     sheet.hidden = false;
     placeSheet();
+    restoreTeamView(cap);
   }
 
   function showError(msg) {
@@ -495,11 +543,13 @@
       showError((result && result.error) || 'That team change is not allowed.');
       return false;
     }
+    const cap = captureTeamView();
     setLive(result.game);
     if (!setupOpen) applyToEngine(result.game);
     else applySetupDraft(result.game);
     swapPick = null;
     renderSheet();
+    restoreTeamView(cap);
     return true;
   }
 

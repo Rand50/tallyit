@@ -845,7 +845,7 @@
     const draft = { mode: model.mode, names: model.players.map((p) => p.name), gone, locked: model.players.map((p, i) => gone[i] || !!p.userId || !!(p.members && p.members.some((m) => m.userId))),
       scores: model.players.map((p) => p.score), rounds: [], del: {}, add: [], cats: {}, order: [] };
     if (model.mode === 'rounds') {
-      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r) }));
+      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r), nertz: model.gameKey === 'nertz' ? nertzFlags(model, rec, r) : null }));
     }
     if (model.categories) model.categories.forEach((c) => { if (!c.tiebreakOnly || c.key === 'coins') draft.cats[c.key] = c.values.slice(); });
     if (model.gameKey === '7wonders') {
@@ -880,6 +880,23 @@
     if (model.gameKey === 'ohhell' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ bid: num(e.bid), tricksWon: num(e.tricksWon) }));
     if (model.gameKey === 'hearts' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ hearts: num(e.hearts), queenOfSpades: !!e.queenOfSpades, jackOfDiamonds: !!e.jackOfDiamonds }));
     return null;
+  }
+  function nertzFlags(model, rec, r) {
+    const n = model.players.length;
+    const flags = Array(n).fill(false);
+    const raw = (rec.rounds || [])[r.index] || {};
+    const detail = (r && r.detail) || raw.detail || {};
+    const mark = (i) => { if (i >= 0 && i < n) flags[i] = true; };
+    if (Array.isArray(raw.callerIdxs)) raw.callerIdxs.forEach(mark);
+    else if (Array.isArray(detail.callerIdxs)) detail.callerIdxs.forEach(mark);
+    else {
+      (detail.entries || []).forEach((e, i) => { if (e && e.calledNertz) mark(Number.isInteger(e.idx) ? e.idx : i); });
+      if (!flags.some(Boolean)) {
+        const one = raw.callerIdx != null ? raw.callerIdx : detail.callerIdx;
+        if (one != null && one !== '') mark(Number(one));
+      }
+    }
+    return flags;
   }
   const numIn = (attrs, v, label) => `<input class="v26-hist-in" type="number" inputmode="numeric" step="1" ${attrs} value="${esc(v)}" aria-label="${esc(label)}" enterkeyhint="next">`;
   function nameCell(i) {
@@ -920,6 +937,10 @@
           return gk === 'ohhell'
             ? `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Bid</span>${numIn(`data-k="bid" data-r="${r.index}" data-i="${i}" min="0"`, e.bid, D.names[i] + ' bid, ' + r.label)}</label><label class="v26-hist-mini"><span>Took</span>${numIn(`data-k="took" data-r="${r.index}" data-i="${i}" min="0"`, e.tricksWon, D.names[i] + ' tricks, ' + r.label)}</label></td>`
             : `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Hearts</span>${numIn(`data-k="hearts" data-r="${r.index}" data-i="${i}" min="0" max="13"`, e.hearts, D.names[i] + ' hearts, ' + r.label)}</label><label class="v26-hist-chk"><input type="checkbox" data-k="queen" data-r="${r.index}" data-i="${i}"${e.queenOfSpades ? ' checked' : ''}><span>Queen</span></label></td>`;
+        }
+        if (gk === 'nertz') {
+          const on = !!(r.nertz && r.nertz[i]);
+          return `<td class="v26-hist-ecell">${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}<label class="v26-hist-chk"><input type="checkbox" data-k="nertz" data-r="${r.index}" data-i="${i}"${on ? ' checked' : ''}><span>Nertz</span></label></td>`;
         }
         return `<td>${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}</td>`;
       }).join('')}${D.add.map((a, k) => `<td>${D.gone[i] ? lockVal(0, D.names[i] + ', new round') : numIn(`data-k="adddelta" data-a="${k}" data-i="${i}"`, a[i], D.names[i] + ', new round')}</td>`).join('')}</tr>`).join('');
@@ -970,7 +991,14 @@
         const orig = model.rounds.find((x) => x.index === r.index);
         if (D.del[r.index]) { rounds.push({ index: r.index, delete: true }); return; }
         if (r.entries) { const o = entriesFor(model, S.data.record, orig); if (JSON.stringify(o) !== JSON.stringify(r.entries)) rounds.push({ index: r.index, entries: r.entries }); return; }
-        if (r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]))) rounds.push({ index: r.index, deltas: r.deltas.map(num) });
+        const deltaChanged = r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]));
+        const nertzChanged = gk === 'nertz' && Array.isArray(r.nertz) && JSON.stringify(r.nertz) !== JSON.stringify(nertzFlags(model, S.data.record, orig));
+        if (deltaChanged || nertzChanged) {
+          const edit = { index: r.index };
+          if (deltaChanged) edit.deltas = r.deltas.map(num);
+          if (nertzChanged) edit.nertz = r.nertz.map(Boolean);
+          rounds.push(edit);
+        }
       });
       // card games: a deleted hand with entry edits elsewhere still needs every remaining hand replayed
       if (rounds.length) edits.rounds = rounds;
@@ -1145,6 +1173,7 @@
       if (D.order) D.order = D.order.map((nm) => (nm === old ? v : nm));
     }
     else if (k === 'delta' && r) r.deltas[i] = v;
+    else if (k === 'nertz' && r) { r.nertz = Array.isArray(r.nertz) ? r.nertz : D.names.map(() => false); r.nertz[i] = !!v; }
     else if (k === 'adddelta') D.add[Number(el.getAttribute('data-a'))][i] = v;
     else if (k === 'bid' && r) r.entries[i].bid = num(v);
     else if (k === 'took' && r) r.entries[i].tricksWon = num(v);
