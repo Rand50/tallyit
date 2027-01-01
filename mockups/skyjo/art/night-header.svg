@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 240" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#071226"/>
+      <stop offset="1" stop-color="#132844"/>
+    </linearGradient>
+  </defs>
+  <rect width="402" height="240" fill="url(#night)"/>
+  <g fill="#E8F0FF">
+    <circle cx="28" cy="28" r="1.2"/>
+    <circle cx="74" cy="18" r="1"/>
+    <circle cx="118" cy="36" r="1.4"/>
+    <circle cx="166" cy="16" r="1"/>
+    <circle cx="214" cy="30" r="1.3"/>
+    <circle cx="268" cy="14" r="1"/>
+    <circle cx="312" cy="34" r="1.2"/>
+    <circle cx="368" cy="22" r="1.1"/>
+    <circle cx="46" cy="62" r="1"/>
+    <circle cx="390" cy="58" r="1.3"/>
+    <circle cx="18" cy="96" r="1"/>
+    <circle cx="200" cy="88" r="1"/>
+  </g>
+  <g transform="translate(22 128) rotate(-8)">
+    <rect width="44" height="58" rx="8" fill="#1E4E8C" stroke="#9BB6D9" stroke-width="1.6"/>
+    <text x="22" y="38" text-anchor="middle" font-family="Oxanium, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#F4F8FF">-2</text>
+  </g>
+  <g transform="translate(90 148) rotate(6)">
+    <rect width="44" height="58" rx="8" fill="#B9DDF3" stroke="#D7ECF8" stroke-width="1.6"/>
+    <text x="22" y="38" text-anchor="middle" font-family="Oxanium, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#102038">0</text>
+  </g>
+  <g transform="translate(168 122) rotate(-3)">
+    <rect width="44" height="58" rx="8" fill="#3E9A4A" stroke="#B7E0BC" stroke-width="1.6"/>
+    <text x="22" y="38" text-anchor="middle" font-family="Oxanium, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#F4FFF6">2</text>
+  </g>
+  <g transform="translate(246 146) rotate(9)">
+    <rect width="44" height="58" rx="8" fill="#E2B325" stroke="#F3E2A0" stroke-width="1.6"/>
+    <text x="22" y="38" text-anchor="middle" font-family="Oxanium, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#1A1608">8</text>
+  </g>
+  <g transform="translate(324 126) rotate(-7)">
+    <rect width="44" height="58" rx="8" fill="#C93A32" stroke="#F0B2AD" stroke-width="1.6"/>
+    <text x="22" y="38" text-anchor="middle" font-family="Oxanium, Trebuchet MS, sans-serif" font-size="20" font-weight="700" fill="#FFF6F4">10</text>
+  </g>
+</svg>

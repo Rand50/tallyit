@@ -1,0 +1,114 @@
+/* Direction A: Sky-high playful */
+@import url("https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&display=swap");
+
+body.theme-skyjo-a {
+  --hdr-ink: #12324A;
+  --v262-surf: #FFFDF8;
+  --v262-fg: #12324A;
+  --v262-frame: #1B4A6B;
+  --v262-acc: #1E6FA8;
+  --v262-acc-ink: #F4FBFF;
+  --v262-acc-frame: #1B4A6B;
+  --v262-danger: #A3262E;
+  --tt-nav-bg: #E7F4FC;
+  --tt-nav-fg: #12324A;
+  --tt-nav-line: #8FBFDC;
+  --tt-nav-dot: #C93A32;
+  --tt-nav-font: "Nunito", "Trebuchet MS", sans-serif;
+  background: #8FCDF3;
+  color: #12324A;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+}
+.theme-a-art {
+  background-color: #4EAAE4;
+  background-image: url("art/sky-bleed.svg");
+}
+.theme-a-art::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 40px;
+  background: linear-gradient(transparent, #8FCDF3);
+}
+.theme-a-art .balloon {
+  position: absolute;
+  width: 36px;
+  animation: a-bob 2.4s ease-out 1;
+}
+@keyframes a-bob {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
+}
+body.theme-skyjo-a .sj-shell { position: relative; z-index: 1; }
+body.theme-skyjo-a .sj-wordmark { color: #12324A; letter-spacing: 0.08em; }
+body.theme-skyjo-a .sj-meta { color: #12324A; }
+body.theme-skyjo-a .sj-target { border-color: #1B4A6B; background: #FFFDF8; color: #12324A; }
+body.theme-skyjo-a .sj-hint { color: #12324A; }
+body.theme-skyjo-a .sj-row {
+  background: #FFFDF8;
+  border: 2px solid #1B4A6B;
+}
+body.theme-skyjo-a .sj-row.is-lead {
+  background: #FFE58A;
+  border-color: #12324A;
+}
+body.theme-skyjo-a .sj-note { color: #8A2A22; }
+body.theme-skyjo-a .sj-score,
+body.theme-skyjo-a .sj-minus {
+  background: #F4FBFF;
+  border: 2px solid #1B4A6B;
+  color: #12324A;
+}
+body.theme-skyjo-a .sj-minus[aria-pressed="true"] {
+  background: #1E4E8C;
+  color: #F4FBFF;
+}
+body.theme-skyjo-a .sj-total { color: #1E6FA8; }
+body.theme-skyjo-a .sj-row.is-lead .sj-total { color: #12324A; }
+body.theme-skyjo-a .sj-out-lbl { color: #12324A; }
+body.theme-skyjo-a .sj-out-btn {
+  background: #FFFDF8;
+  border: 2px solid #1B4A6B;
+  color: #12324A;
+}
+body.theme-skyjo-a .sj-out-btn[aria-pressed="true"] {
+  background: #1E6FA8;
+  color: #F4FBFF;
+}
+body.theme-skyjo-a .sj-save {
+  background: #1E6FA8;
+  color: #F4FBFF;
+  border: 2px solid #12324A;
+}
+body.theme-skyjo-a .sj-hist-head { color: #12324A; }
+body.theme-skyjo-a .sj-hist-row {
+  background: #FFFDF8;
+  border: 1.5px solid #1B4A6B;
+  color: #12324A;
+}
+
+body.theme-skyjo-a.lt-page,
+.lt-guest[data-game="skyjo-a"] {
+  --lt-page: #8FCDF3;
+  --lt-surf: #FFFDF8;
+  --lt-ink: #12324A;
+  --lt-page-ink: #12324A;
+  --lt-muted: #1B4A6B;
+  --lt-line: #1B4A6B;
+  --lt-acc: #1E6FA8;
+  --lt-acc-ink: #F4FBFF;
+  --lt-score: #12324A;
+  --lt-lead: #1E6FA8;
+  --lt-chip: #E7F4FC;
+  --lt-track: #D3EAF7;
+  --lt-bar: #1E6FA8;
+  --lt-live: #1F6B3A;
+  --lt-head: "Nunito", "Trebuchet MS", sans-serif;
+  --lt-body: "Nunito", "Trebuchet MS", sans-serif;
+}
+.lt-guest[data-game="skyjo-a"] .lt-guest-art {
+  background-color: #4EAAE4;
+  background-image: url("art/sky-header.svg");
+  background-size: cover;
+  background-position: center 30%;
+}

@@ -1,0 +1,116 @@
+/* Direction C: Night sky arcade. Crisp tiles, no neon bloom. */
+@import url("https://fonts.googleapis.com/css2?family=Oxanium:wght@600;700;800&display=swap");
+
+body.theme-skyjo-c {
+  --hdr-ink: #F4F0E6;
+  --v262-surf: #132844;
+  --v262-fg: #F4F0E6;
+  --v262-frame: #7FA0C8;
+  --v262-acc: #E2B325;
+  --v262-acc-ink: #1A1608;
+  --v262-acc-frame: #E2B325;
+  --v262-danger: #F0A39C;
+  --tt-nav-bg: #0B1A33;
+  --tt-nav-fg: #F4F0E6;
+  --tt-nav-line: #3A5578;
+  --tt-nav-dot: #E2B325;
+  --tt-nav-font: "Oxanium", "Trebuchet MS", sans-serif;
+  background: #0B1A33;
+  color: #F4F0E6;
+  font-family: "Oxanium", "Trebuchet MS", sans-serif;
+}
+.theme-c-art {
+  background-color: #071226;
+  background-image: url("art/night-bleed.svg");
+}
+.theme-c-art::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 36px;
+  background: linear-gradient(transparent, #0B1A33);
+}
+body.theme-skyjo-c .sj-shell { position: relative; z-index: 1; }
+body.theme-skyjo-c .sj-wordmark { color: #F4F0E6; letter-spacing: 0.12em; }
+body.theme-skyjo-c .sj-meta { color: #F4F0E6; }
+body.theme-skyjo-c .sj-target {
+  border-color: #7FA0C8;
+  background: #132844;
+  color: #F4F0E6;
+}
+body.theme-skyjo-c .sj-hint { color: #D5E2F2; }
+body.theme-skyjo-c .sj-row {
+  background: #132844;
+  border: 2px solid #3A5578;
+}
+body.theme-skyjo-c .sj-row.is-lead {
+  background: #1C3A28;
+  border-color: #E2B325;
+}
+body.theme-skyjo-c .sj-note { color: #F0C36A; }
+body.theme-skyjo-c .sj-score,
+body.theme-skyjo-c .sj-minus {
+  background: #0B1A33;
+  border: 2px solid #7FA0C8;
+  color: #F4F0E6;
+}
+body.theme-skyjo-c .sj-minus[aria-pressed="true"] {
+  background: #1E4E8C;
+  color: #F4F8FF;
+  border-color: #9BB6D9;
+}
+body.theme-skyjo-c .sj-total { color: #F4F0E6; }
+body.theme-skyjo-c .sj-row.is-lead .sj-total { color: #E2B325; }
+body.theme-skyjo-c .sj-out-lbl { color: #F4F0E6; }
+body.theme-skyjo-c .sj-out-btn {
+  background: #132844;
+  border: 2px solid #7FA0C8;
+  color: #F4F0E6;
+}
+body.theme-skyjo-c .sj-out-btn[aria-pressed="true"] {
+  background: #E2B325;
+  color: #1A1608;
+  border-color: #E2B325;
+}
+body.theme-skyjo-c .sj-save {
+  background: #E2B325;
+  color: #1A1608;
+  border: 2px solid #E2B325;
+}
+body.theme-skyjo-c .sj-hist-head { color: #F4F0E6; }
+body.theme-skyjo-c .sj-hist-row {
+  background: #132844;
+  border: 1.5px solid #3A5578;
+  color: #F4F0E6;
+}
+.tile-in { animation: c-in 240ms ease-out 1; }
+@keyframes c-in {
+  from { transform: translateY(6px); opacity: 0.4; }
+  to { transform: none; opacity: 1; }
+}
+
+body.theme-skyjo-c.lt-page,
+.lt-guest[data-game="skyjo-c"] {
+  --lt-page: #0B1A33;
+  --lt-surf: #132844;
+  --lt-ink: #F4F0E6;
+  --lt-page-ink: #F4F0E6;
+  --lt-muted: #C5D4E8;
+  --lt-line: #7FA0C8;
+  --lt-acc: #E2B325;
+  --lt-acc-ink: #1A1608;
+  --lt-score: #F4F0E6;
+  --lt-lead: #E2B325;
+  --lt-chip: #0B1A33;
+  --lt-track: #0B1A33;
+  --lt-bar: #7FA0C8;
+  --lt-live: #7DCEA0;
+  --lt-head: "Oxanium", "Trebuchet MS", sans-serif;
+  --lt-body: "Oxanium", "Trebuchet MS", sans-serif;
+}
+.lt-guest[data-game="skyjo-c"] .lt-guest-art {
+  background-color: #071226;
+  background-image: url("art/night-header.svg");
+  background-size: cover;
+  background-position: center 35%;
+}

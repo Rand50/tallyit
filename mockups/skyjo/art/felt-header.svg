@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 220" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <pattern id="felt" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#EFE6D4"/>
+      <circle cx="1.5" cy="2" r="0.6" fill="#E2D6BE"/>
+      <circle cx="5.5" cy="6" r="0.5" fill="#E6DCC8"/>
+    </pattern>
+  </defs>
+  <rect width="402" height="220" fill="url(#felt)"/>
+  <rect x="0" y="0" width="402" height="10" fill="#C4A574"/>
+  <rect x="0" y="10" width="402" height="3" fill="#8C6A3A"/>
+  <g transform="translate(22 118) rotate(-12)">
+    <circle cx="28" cy="28" r="26" fill="#1E4E8C" stroke="#2A241C" stroke-width="2"/>
+    <circle cx="28" cy="28" r="18" fill="none" stroke="#F4EFE4" stroke-width="1.4" opacity=".55"/>
+    <text x="28" y="34" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#F7F1E4">-1</text>
+  </g>
+  <g transform="translate(92 142) rotate(8)">
+    <circle cx="26" cy="26" r="24" fill="#B9DDF3" stroke="#2A241C" stroke-width="2"/>
+    <circle cx="26" cy="26" r="16" fill="none" stroke="#2A241C" stroke-width="1.2" opacity=".25"/>
+    <text x="26" y="32" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#2A241C">0</text>
+  </g>
+  <g transform="translate(168 112) rotate(-4)">
+    <circle cx="28" cy="28" r="26" fill="#3E9A4A" stroke="#2A241C" stroke-width="2"/>
+    <circle cx="28" cy="28" r="18" fill="none" stroke="#F4EFE4" stroke-width="1.4" opacity=".5"/>
+    <text x="28" y="34" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#F7F1E4">4</text>
+  </g>
+  <g transform="translate(248 140) rotate(14)">
+    <circle cx="26" cy="26" r="24" fill="#E2B325" stroke="#2A241C" stroke-width="2"/>
+    <circle cx="26" cy="26" r="16" fill="none" stroke="#2A241C" stroke-width="1.2" opacity=".28"/>
+    <text x="26" y="32" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#2A241C">6</text>
+  </g>
+  <g transform="translate(322 116) rotate(-9)">
+    <circle cx="28" cy="28" r="26" fill="#C93A32" stroke="#2A241C" stroke-width="2"/>
+    <circle cx="28" cy="28" r="18" fill="none" stroke="#F4EFE4" stroke-width="1.4" opacity=".5"/>
+    <text x="28" y="34" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="18" font-weight="700" fill="#FFF6F4">12</text>
+  </g>
+</svg>

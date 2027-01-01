@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 240" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4EAAE4"/>
+      <stop offset="0.5" stop-color="#86C8F1"/>
+      <stop offset="1" stop-color="#C5E7F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="402" height="240" fill="url(#sky)"/>
+  <ellipse cx="58" cy="42" rx="48" ry="18" fill="#F4FBFF"/>
+  <ellipse cx="90" cy="36" rx="30" ry="16" fill="#F4FBFF"/>
+  <ellipse cx="330" cy="34" rx="54" ry="18" fill="#F7FCFF"/>
+  <ellipse cx="360" cy="42" rx="28" ry="14" fill="#F7FCFF"/>
+  <ellipse cx="200" cy="58" rx="36" ry="12" fill="#EAF6FD" opacity=".9"/>
+  <!-- original number-card balloons -->
+  <g transform="translate(22 128)">
+    <path d="M18 52 C18 68 22 78 22 96" fill="none" stroke="#1B4A6B" stroke-width="1.4"/>
+    <rect x="2" y="4" width="32" height="46" rx="6" fill="#1E4E8C" stroke="#12324A" stroke-width="1.6"/>
+    <text x="18" y="34" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="18" font-weight="800" fill="#F4FBFF">-2</text>
+  </g>
+  <g transform="translate(86 146)">
+    <path d="M18 52 C18 66 16 76 16 94" fill="none" stroke="#1B4A6B" stroke-width="1.4"/>
+    <rect x="2" y="4" width="32" height="46" rx="6" fill="#B9DDF3" stroke="#12324A" stroke-width="1.6"/>
+    <text x="18" y="34" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="18" font-weight="800" fill="#12324A">0</text>
+  </g>
+  <g transform="translate(168 132)">
+    <path d="M18 52 C18 68 20 80 20 98" fill="none" stroke="#1B4A6B" stroke-width="1.4"/>
+    <rect x="2" y="4" width="32" height="46" rx="6" fill="#3E9A4A" stroke="#12324A" stroke-width="1.6"/>
+    <text x="18" y="34" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="18" font-weight="800" fill="#F4FBFF">3</text>
+  </g>
+  <g transform="translate(248 148)">
+    <path d="M18 52 C18 66 22 76 22 94" fill="none" stroke="#1B4A6B" stroke-width="1.4"/>
+    <rect x="2" y="4" width="32" height="46" rx="6" fill="#E2B325" stroke="#12324A" stroke-width="1.6"/>
+    <text x="18" y="34" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="18" font-weight="800" fill="#12324A">7</text>
+  </g>
+  <g transform="translate(328 126)">
+    <path d="M18 52 C18 68 16 78 16 96" fill="none" stroke="#1B4A6B" stroke-width="1.4"/>
+    <rect x="2" y="4" width="32" height="46" rx="6" fill="#C93A32" stroke="#12324A" stroke-width="1.6"/>
+    <text x="18" y="34" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="18" font-weight="800" fill="#FFF6F4">11</text>
+  </g>
+</svg>

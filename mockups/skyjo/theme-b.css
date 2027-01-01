@@ -1,0 +1,119 @@
+/* Direction B: Confetti card table */
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Source+Sans+3:wght@600;700;800&display=swap");
+
+body.theme-skyjo-b {
+  --hdr-ink: #2A241C;
+  --v262-surf: #F7F1E4;
+  --v262-fg: #2A241C;
+  --v262-frame: #8C6A3A;
+  --v262-acc: #2F6B45;
+  --v262-acc-ink: #F7F1E4;
+  --v262-acc-frame: #2A241C;
+  --v262-danger: #9A2A24;
+  --tt-nav-bg: #F7F1E4;
+  --tt-nav-fg: #2A241C;
+  --tt-nav-line: #C4A574;
+  --tt-nav-dot: #C93A32;
+  --tt-nav-font: "Source Sans 3", "Segoe UI", sans-serif;
+  background: #EFE6D4;
+  color: #2A241C;
+  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+}
+.theme-b-art {
+  background-color: #EFE6D4;
+  background-image: url("art/felt-bleed.svg");
+}
+.theme-b-art::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 28px;
+  background: linear-gradient(transparent, #EFE6D4);
+}
+body.theme-skyjo-b .sj-shell { position: relative; z-index: 1; }
+body.theme-skyjo-b .sj-wordmark {
+  font-family: "Fraunces", Georgia, serif;
+  color: #2A241C;
+  letter-spacing: 0.02em;
+}
+body.theme-skyjo-b .sj-meta { color: #2A241C; }
+body.theme-skyjo-b .sj-target {
+  border-color: #8C6A3A;
+  background: #F7F1E4;
+  color: #2A241C;
+}
+body.theme-skyjo-b .sj-hint { color: #3D3428; }
+body.theme-skyjo-b .sj-row {
+  background: #F7F1E4;
+  border: 2px solid #8C6A3A;
+}
+body.theme-skyjo-b .sj-row.is-lead {
+  background: #E4F0D8;
+  border-color: #2F6B45;
+}
+body.theme-skyjo-b .sj-note { color: #9A2A24; }
+body.theme-skyjo-b .sj-score,
+body.theme-skyjo-b .sj-minus {
+  background: #FFFDF8;
+  border: 2px solid #2A241C;
+  color: #2A241C;
+}
+body.theme-skyjo-b .sj-minus[aria-pressed="true"] {
+  background: #1E4E8C;
+  color: #F7F1E4;
+  border-color: #1E4E8C;
+}
+body.theme-skyjo-b .sj-total { color: #2A241C; }
+body.theme-skyjo-b .sj-out-lbl { color: #2A241C; }
+body.theme-skyjo-b .sj-out-btn {
+  background: #FFFDF8;
+  border: 2px solid #8C6A3A;
+  color: #2A241C;
+}
+body.theme-skyjo-b .sj-out-btn[aria-pressed="true"] {
+  background: #2F6B45;
+  color: #F7F1E4;
+  border-color: #2A241C;
+}
+body.theme-skyjo-b .sj-save {
+  background: #2F6B45;
+  color: #F7F1E4;
+  border: 2px solid #2A241C;
+}
+body.theme-skyjo-b .sj-hist-head { color: #2A241C; }
+body.theme-skyjo-b .sj-hist-row {
+  background: #F7F1E4;
+  border: 1.5px solid #8C6A3A;
+  color: #2A241C;
+}
+.chip-drop { animation: b-drop 280ms ease-out 1; }
+@keyframes b-drop {
+  from { transform: translateY(-8px); }
+  to { transform: none; }
+}
+
+body.theme-skyjo-b.lt-page,
+.lt-guest[data-game="skyjo-b"] {
+  --lt-page: #EFE6D4;
+  --lt-surf: #F7F1E4;
+  --lt-ink: #2A241C;
+  --lt-page-ink: #2A241C;
+  --lt-muted: #5A4C38;
+  --lt-line: #8C6A3A;
+  --lt-acc: #2F6B45;
+  --lt-acc-ink: #F7F1E4;
+  --lt-score: #2A241C;
+  --lt-lead: #2F6B45;
+  --lt-chip: #EFE6D4;
+  --lt-track: #E2D6BE;
+  --lt-bar: #2F6B45;
+  --lt-live: #1F6B3A;
+  --lt-head: "Fraunces", Georgia, serif;
+  --lt-body: "Source Sans 3", "Segoe UI", sans-serif;
+}
+.lt-guest[data-game="skyjo-b"] .lt-guest-art {
+  background-color: #EFE6D4;
+  background-image: url("art/felt-header.svg");
+  background-size: cover;
+  background-position: center 40%;
+}

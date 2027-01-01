@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 402 160" preserveAspectRatio="xMidYMin slice">
+  <defs>
+    <pattern id="felt" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#EFE6D4"/>
+      <circle cx="1.5" cy="2" r="0.6" fill="#E2D6BE"/>
+      <circle cx="5.5" cy="6" r="0.5" fill="#E6DCC8"/>
+    </pattern>
+  </defs>
+  <rect width="402" height="160" fill="url(#felt)"/>
+  <rect x="0" y="0" width="402" height="10" fill="#C4A574"/>
+  <rect x="0" y="10" width="402" height="3" fill="#8C6A3A"/>
+</svg>
