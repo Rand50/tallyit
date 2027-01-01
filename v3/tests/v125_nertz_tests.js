@@ -269,5 +269,24 @@ t('Nertz UI toggles Got Nertz per selected competitor and past-round sheet stays
   assert.match(eng, /scrollTop|scrollY/);
 });
 
+t('past-round Nertz sheet pre-checks current marks and uses themed pill toggles', () => {
+  const js = read('v3/v121_round_edit.js');
+  const css = read('v3/v121_round_edit.css');
+  assert.match(js, /aria-pressed/);
+  assert.match(js, /v121-nz-pill/);
+  assert.match(js, /nzRoundCallerIdxs|calledNertz/);
+  assert.match(css, /data-game="nertz"[\s\S]*Cinzel|Cinzel[\s\S]*data-game="nertz"/);
+  assert.match(css, /v121-nz-pill/);
+  assert.match(css, /min-height:\s*44px/);
+  assert.match(css, /::-webkit-inner-spin-button/);
+  assert.match(css, /appearance:\s*textfield|-moz-appearance:\s*textfield/);
+});
+
+t('Got Nertz active label uses dark ink on gold and does not fade through gold-on-gold', () => {
+  const css = read('v3/nertz.css');
+  assert.match(css, /nz-got-nertz\.is-active[\s\S]{0,180}color:\s*#071222/);
+  assert.doesNotMatch(css, /nz-got-nertz[\s\S]{0,220}transition:[^;]*color/);
+});
+
 console.log(fail ? fail + ' FAILED' : 'ALL PASSED', '(' + pass + ' passed)');
 process.exit(fail ? 1 : 0);

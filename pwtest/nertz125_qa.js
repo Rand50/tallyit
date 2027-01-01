@@ -74,6 +74,15 @@ async function openPage(browser, vp, engine) {
     isMobile: vp.m,
     hasTouch: vp.m
   });
+  if (vp.m) {
+    await ctx.addInitScript(() => {
+      const mm = window.matchMedia.bind(window);
+      window.matchMedia = (q) => /display-mode:\s*standalone/.test(q)
+        ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, onchange: null, dispatchEvent: () => false }
+        : mm(q);
+      try { Object.defineProperty(Navigator.prototype, 'standalone', { get: () => true, configurable: true }); } catch (_) {}
+    });
+  }
   const MOCK = L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
   await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   const P = await ctx.newPage();
@@ -85,12 +94,11 @@ async function openPage(browser, vp, engine) {
     await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: { top: vp.top || 0, bottom: vp.bottom || 0, left: 0, right: 0 } });
   }
   await P.goto('http://localhost:' + PORT + '/game_tracker.html', { waitUntil: 'domcontentloaded' });
-  if (engine !== 'chromium') {
-    await P.evaluate((inset) => {
-      document.documentElement.style.setProperty('--tt-sat', inset.top + 'px');
-      document.documentElement.style.setProperty('--tt-sab', inset.bottom + 'px');
-    }, { top: vp.top || 0, bottom: vp.bottom || 0 });
-  }
+  await P.evaluate((inset) => {
+    document.documentElement.style.setProperty('--tt-sat', inset.top + 'px');
+    document.documentElement.style.setProperty('--tt-sab', inset.bottom + 'px');
+    document.documentElement.style.setProperty('--tt-sat-c', (inset.top > 30 ? 100 : inset.top) + 'px');
+  }, { top: vp.top || 0, bottom: vp.bottom || 0 });
   await P.waitForFunction(() => typeof window.__fireAuth === 'function');
   await P.evaluate(() => window.__fireAuth('SIGNED_IN', { access_token: 'x', user: { id: 'user-dev-1', email: 'rand@example.com' } }));
   await L.sleep(1100);
@@ -107,6 +115,9 @@ async function runViewport(browser, engine, vp) {
   await L.sleep(300);
   const mode = await P.evaluate(() => window.ScoreTracker.getState().currentGame.nertzMode);
   check(tag + ' switched to Teams', mode === 'teams', mode);
+  await P.evaluate(() => window.scrollTo(0, 0));
+  await L.sleep(80);
+  await shot(P, 'nertz125_r2_header_' + tag + '.png');
   const teamCount = await P.evaluate(() => window.ScoreTracker.getState().currentGame.players.length);
   await enterScore(P, 0, 12, true);
   await P.click('#nz-roster .nz-row[data-idx="1"]');
@@ -114,10 +125,18 @@ async function runViewport(browser, engine, vp) {
   await P.fill('#nz-net-input', '7');
   await P.evaluate(() => window.nzSyncPreview && nzSyncPreview());
   if ((await P.getAttribute('#nz-got-nertz-btn', 'aria-pressed')) !== 'true') await P.click('#nz-got-nertz-btn');
-  await L.sleep(80);
+  await L.sleep(220);
   const pendingMarks = await P.evaluate(() => [...document.querySelectorAll('#nz-roster .nz-row.is-nertz-caller')].length);
+  const got = await P.evaluate(() => {
+    const btn = document.getElementById('nz-got-nertz-btn');
+    const cs = getComputedStyle(btn);
+    return { pressed: btn.getAttribute('aria-pressed'), color: cs.color, active: btn.classList.contains('is-active') };
+  });
   check(tag + ' round entry shows two teams marked Nertz', pendingMarks >= 2, pendingMarks);
-  if (vp.n === '402' || vp.n === 'desk') await shot(P, 'nertz125_round_two_teams_' + tag + '.png');
+  check(tag + ' active Got Nertz label is dark on gold', got.pressed === 'true' && /rgb\(7,\s*18,\s*34\)/.test(got.color), got);
+  await P.evaluate(() => window.scrollTo(0, 0));
+  await L.sleep(80);
+  await shot(P, 'nertz125_r2_round_two_teams_' + tag + '.png');
   await P.evaluate(() => (window.nzConfirmTap || window.nzConfirmRound)());
   await L.sleep(520);
   for (let i = 2; i < teamCount; i++) await enterScore(P, i, 3, false);
@@ -145,10 +164,16 @@ async function runViewport(browser, engine, vp) {
     return !!(sheet && !sheet.hidden);
   });
   check(tag + ' past-round edit sheet opens', sheetOpen);
+  const pre = await P.evaluate(() => [0, 1, 2].map((i) => {
+    const el = document.getElementById('v121-nz-nertz-' + i);
+    return el ? (el.getAttribute('aria-pressed') || String(!!el.checked)) : null;
+  }));
+  check(tag + ' edit sheet opens with Team 1 and Team 2 Nertz pre-checked', pre[0] === 'true' && pre[1] === 'true', pre);
+  await shot(P, 'nertz125_r2_past_round_edit_' + tag + '.png');
   await P.click('#v121-nz-nertz-0');
   await P.click('#v121-nz-nertz-1');
   await L.sleep(80);
-  if (vp.n === '402' || vp.n === 'desk') await shot(P, 'nertz125_past_round_edit_' + tag + '.png');
+  await shot(P, 'nertz125_r2_past_round_edit_toggled_' + tag + '.png');
   await P.click('#v121-round-sheet .v121-save');
   await L.sleep(300);
   const afterEdit = await P.evaluate(() => {
@@ -167,7 +192,7 @@ async function runViewport(browser, engine, vp) {
   await P.evaluate(() => window.scrollTo(0, 180));
   await L.sleep(80);
   const beforeOpen = await P.evaluate(() => window.scrollY);
-  if (vp.n === '402') await shot(P, 'nertz125_team_scroll_before_' + tag + '.png');
+  await shot(P, 'nertz125_r2_team_scroll_before_' + tag + '.png');
   await P.click('#nz-manage-teams');
   await L.sleep(200);
   const before = await P.evaluate(() => ({
@@ -186,10 +211,8 @@ async function runViewport(browser, engine, vp) {
     sheetOpen: !document.getElementById('nz-sheet').hidden
   }));
   check(tag + ' Manage Teams rename kept scrollY', Math.abs(after.y - before.y) <= 2 && after.name === 'Aces' && after.sheetOpen, { before, after });
-  if (vp.n === '402') {
-    await shot(P, 'nertz125_team_scroll_after_' + tag + '.png');
-    L.fs.writeFileSync(path.join(OUT, 'nertz125_team_edit_scroll_' + tag + '.json'), JSON.stringify({ before, after }, null, 2));
-  }
+  await shot(P, 'nertz125_r2_team_scroll_after_' + tag + '.png');
+  L.fs.writeFileSync(path.join(OUT, 'nertz125_r2_team_edit_scroll_' + tag + '.json'), JSON.stringify({ before, after }, null, 2));
 
   // Keyboard-open visualViewport path
   await P.evaluate(() => {
@@ -270,7 +293,19 @@ async function runViewport(browser, engine, vp) {
     };
   });
   check(tag + ' History detail shows Nertz counts', hist.open && /Nertz/.test(hist.text), hist);
-  if (vp.n === '402' || vp.n === 'desk') await shot(P, 'nertz125_history_detail_' + tag + '.png');
+  await shot(P, 'nertz125_r2_history_detail_' + tag + '.png');
+  await P.evaluate(() => {
+    const edit = document.querySelector('#v26-hist-sheet [data-act="edit"]');
+    if (edit) edit.click();
+  });
+  await L.sleep(400);
+  const histEdit = await P.evaluate(() => {
+    const sheet = document.getElementById('v26-hist-sheet');
+    const boxes = [...document.querySelectorAll('#v26-hist-sheet input[data-k="nertz"]')].map((el) => el.checked);
+    return { open: !!(sheet && !sheet.hidden), boxes, text: (sheet && sheet.textContent) || '' };
+  });
+  check(tag + ' History edit shows Nertz marks', histEdit.open && histEdit.boxes.filter(Boolean).length >= 2, histEdit);
+  await shot(P, 'nertz125_r2_history_edit_' + tag + '.png');
   await P.evaluate(() => {
     if (window.TallyItV26History && TallyItV26History.close) TallyItV26History.close();
     const sheet = document.getElementById('v26-hist-sheet');
@@ -295,7 +330,7 @@ async function runViewport(browser, engine, vp) {
     return { scores: g.players.map((p) => p.score), calls: g.players.map((p) => p.nertzCalls), n: g.players.length, rounds: (g.rounds || []).length };
   });
   check(tag + ' individual round allows two Nertz marks', soloRound.rounds === 1 && soloRound.calls.filter((c) => c === 1).length === 2 && soloRound.scores[0] === 9, soloRound);
-  if (vp.n === '402' || vp.n === '375') await shot(P, 'nertz125_individual_' + tag + '.png');
+  await shot(P, 'nertz125_r2_individual_' + tag + '.png');
 
   await startNertz(P, ['Ann', 'Bo', 'Cy', 'Di']);
   let four = await P.evaluate(() => window.ScoreTracker.getState().currentGame && window.ScoreTracker.getState().currentGame.players.length);

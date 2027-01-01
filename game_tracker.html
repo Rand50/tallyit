@@ -4850,7 +4850,7 @@ body.theme-nertz .nz-got-nertz {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  transition: background 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
 }
 body.theme-nertz .nz-got-nertz:active { transform: scale(0.98); }
 body.theme-nertz .nz-got-nertz.is-active {
@@ -32464,7 +32464,69 @@ body.theme-hearts .ht-controls {
 }
 #v121-round-sheet[data-game="ohhell"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #3E4D44; --v121-field: #FCF9F3; --v121-acc: #115539; --v121-acc-ink: #FCF7EE; --v121-font: Georgia, serif; }
 #v121-round-sheet[data-game="hearts"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #4F4A44; --v121-field: #FCF9F3; --v121-acc: #9A1B22; --v121-acc-ink: #FFFFFF; --v121-font: Georgia, serif; }
-#v121-round-sheet[data-game="nertz"] { --v121-surf: #0c1d36; --v121-ink: #f5df9c; --v121-line: rgba(214, 179, 101, 0.62); --v121-field: #071222; --v121-acc: #e6c677; --v121-acc-ink: #0f1b2d; }
+#v121-round-sheet[data-game="nertz"] {
+  --v121-surf: #0c1d36;
+  --v121-ink: #f5df9c;
+  --v121-line: rgba(214, 179, 101, 0.62);
+  --v121-field: #071222;
+  --v121-acc: #e6c677;
+  --v121-acc-ink: #0f1b2d;
+  --v121-font: 'Cinzel', 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+#v121-round-sheet[data-game="nertz"] .v121-card {
+  background: linear-gradient(180deg, rgba(10, 24, 46, 0.98) 0%, rgba(6, 15, 30, 0.98) 100%);
+  border: 1.5px solid rgba(214, 179, 101, 0.62);
+  box-shadow: inset 0 0 0 3px rgba(7, 18, 34, 0.95), inset 0 0 0 4px rgba(214, 179, 101, 0.22);
+}
+#v121-round-sheet[data-game="nertz"] .v121-title {
+  font-family: 'Cinzel', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5df9c;
+}
+#v121-round-sheet[data-game="nertz"] .v121-name {
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  color: #faf3e1;
+}
+#v121-round-sheet[data-game="nertz"] input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  color: #f5df9c;
+}
+#v121-round-sheet[data-game="nertz"] input[type="number"]::-webkit-inner-spin-button,
+#v121-round-sheet[data-game="nertz"] input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#v121-round-sheet[data-game="nertz"] .v121-nz-pill {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 179, 101, 0.55);
+  background: rgba(214, 179, 101, 0.08);
+  color: #e6c677;
+  font: 700 0.72rem/1 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+#v121-round-sheet[data-game="nertz"] .v121-nz-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  border-color: #9c7224;
+  color: #091426;
+}
+#v121-round-sheet[data-game="nertz"] .v121-actions button {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+#v121-round-sheet[data-game="nertz"] .v121-save {
+  background: linear-gradient(180deg, #f5dc8d 0%, #cfa042 100%);
+  color: #071222;
+}
 #v121-round-sheet[data-game="rummikub"] { --v121-surf: #f4efe4; --v121-ink: #1b2a4a; --v121-line: #8aa0c2; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
 #v121-round-sheet[data-game="qwirkle"] { --v121-surf: #fffdf8; --v121-ink: #1b2a4a; --v121-line: #c9b48a; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
 #v121-round-sheet[data-game="spoons"] { --v121-surf: #2a1a12; --v121-ink: #f6ead4; --v121-line: #c48c54; --v121-field: #120c09; --v121-acc: #c48c54; --v121-acc-ink: #1a100c; }
@@ -95334,7 +95396,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function checked(id) {
     var el = doc.getElementById(id);
-    return !!(el && el.checked);
+    if (!el) return false;
+    if (el.getAttribute && el.getAttribute('aria-pressed') != null) return el.getAttribute('aria-pressed') === 'true';
+    return !!el.checked;
   }
 
   function fieldsHtml(g, index) {
@@ -95375,7 +95439,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         var e = entries[i] || {};
         var marked = !!(e.calledNertz || nzCallers.indexOf(i) >= 0);
         var extra = type === 'nertz'
-          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (marked ? ' checked' : '') + '> Nertz</label>'
+          ? '<button type="button" class="v121-nz-pill" id="v121-nz-nertz-' + i + '" aria-pressed="' + (marked ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' got Nertz">NERTZ</button>'
           : '';
         return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
           '<input type="number" inputmode="numeric" id="v121-delta-' + i + '" value="' + (Number(e.delta != null ? e.delta : e.net) || 0) + '" aria-label="Round score for ' + esc(p.name) + '">' +
@@ -95517,6 +95581,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       '</div></div>';
     sheet.querySelector('.v121-cancel').addEventListener('click', close);
     sheet.querySelector('.v121-save').addEventListener('click', applySave);
+    sheet.querySelectorAll('.v121-nz-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      });
+    });
     placeSheet();
     var first = sheet.querySelector('input, select');
     if (first) try { first.focus(); } catch (_) {}
