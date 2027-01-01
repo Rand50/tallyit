@@ -149,9 +149,9 @@ t('engine wires search sync and batch add without changing chip 1-tap ids', () =
   assert.match(engine, /setup-friend-picks/);
 });
 
-t('cache version is v122-spacing-2026-12-29', () => {
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v122-spacing-2026-12-29'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v122-spacing-2026-12-29'/m);
+t('cache version is v125-nertz-2026-12-31', () => {
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v125-nertz-2026-12-31'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v125-nertz-2026-12-31'/m);
 });
 
 function makeClassList() {

@@ -59,3 +59,5 @@ body.theme-betweentwocities .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6
 body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; --v27-link: #C88A2E; }
 body.theme-viticulture .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a4a30; --v27-link: #7a1f2b; }
 body.theme-libertalia .v26-hist-sheet { --v27-del: #8f241c; --v27-dice: #6b5330; --v27-link: #8a6414; }
+
+.v27-hl-card[data-game="skyjo"] { --v27-cs: #fffdf8; --v27-cs2: #e7f4fc; --v27-ct: #12324a; --v27-cm: #1b4a6b; --v27-cb: rgba(27, 74, 107, 0.22); --v27-cw: #1e6fa8; --v27-cwi: #f4fbff; --v27-ch: "Nunito", "Trebuchet MS", sans-serif; }

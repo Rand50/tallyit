@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 
 <!-- ===================== NEUTRAL (GAME-AGNOSTIC) THEME ===================== -->
 <style id="auto-update-css">
@@ -444,6 +444,11 @@ __VT_CSS__
 __LB_CSS__
 </style>
 
+<!-- ===================== SKYJO (Sky-high playful; strictly scoped to body.theme-skyjo) ===================== -->
+<style id="skyjo-theme">
+__SJ_CSS__
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 __V24_LINK_CSS__
@@ -844,6 +849,8 @@ __WY_MARKUP__
 __VT_MARKUP__
     <!-- Libertalia Golden-Hour Ocean: only visible with body.theme-libertalia -->
 __LB_MARKUP__
+    <!-- Skyjo Sky-high playful: only visible with body.theme-skyjo -->
+__SJ_MARKUP__
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -1239,6 +1246,13 @@ __LB_LOGIC__
 </script>
 <script id="libertalia-ui">
 __LB_JS__
+</script>
+<!-- Skyjo scoring (window.SkyjoLogic) + UI (window.SkyjoUI) -->
+<script id="skyjo-logic">
+__SJ_LOGIC__
+</script>
+<script id="skyjo-ui">
+__SJ_JS__
 </script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">

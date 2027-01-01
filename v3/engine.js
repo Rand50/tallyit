@@ -66,6 +66,8 @@
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
+    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/skyjo/skyjo-setup-thumb.svg', setupImg: 'assets/skyjo/skyjo-setup-thumb.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+      versions: ['Standard (to 100)', 'Short (to 50)'], target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -142,6 +144,8 @@
   const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
   const LBL = () => global.LibertaliaLogic || null;
   const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
+  const SJL = () => global.SkyjoLogic || null;
+  const isSj = () => !!(currentGame && currentGame.type === 'skyjo' && SJL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -416,7 +420,7 @@
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia', 'theme-skyjo'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -482,6 +486,8 @@
     document.body.classList.toggle('theme-viticulture', vton);
     const lbon = currentView === 'active' && isLb();
     document.body.classList.toggle('theme-libertalia', lbon);
+    const sjon = currentView === 'active' && isSj();
+    document.body.classList.toggle('theme-skyjo', sjon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -754,7 +760,7 @@
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -762,7 +768,7 @@
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.setupImg || (g.id === 'libertalia' || g.id === 'skyjo' ? (g.art || g.img) : g.img)) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {
@@ -1280,6 +1286,7 @@
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
+    if (g.id === 'skyjo') sjStartGame();
     if (g.id === 'other') {
       currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
       const customName = ((byId('setup-custom-name') || {}).value || '').trim();
@@ -1576,6 +1583,12 @@
       const bestHigh = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
     }
+    if (game.type === 'skyjo') {
+      const scores = (game.players || []).map((p) => Number(p.score) || 0);
+      if (!scores.length) return '';
+      const best = Math.min.apply(null, scores);
+      return game.players.filter((p) => (Number(p.score) || 0) === best).map((p) => p.name).join(', ');
+    }
     if (game.type === 'libertalia') {
       if (game.lb && LBL()) {
         return LBL().standings(game.lb).filter((r) => r.isWinner).map((r) => r.name).join(', ');
@@ -1655,6 +1668,7 @@
       if (isWy()) wyPrepareFinish(finished);
       if (isVt()) vtPrepareFinish(finished);
       if (isLb()) lbPrepareFinish(finished);
+      if (isSj()) sjPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -1822,7 +1836,7 @@
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else if (isSj()) renderSkyjo(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
     try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
@@ -2067,7 +2081,35 @@
     setHidden(byId('f7-finish'), !anyWon || scoringPlayer !== null);
     byId('f7-board').classList.toggle('scoring', scoringPlayer !== null);
     setHidden(byId('f7-hint'), scoringPlayer !== null);
+    f7PlaceChrome(scoringPlayer !== null);
     renderF7Drawer();
+  }
+  function f7PhoneScoringChrome() {
+    try { return !!(window.matchMedia && window.matchMedia('(max-width: 699px)').matches); } catch (_) { return false; }
+  }
+  function f7PlaceChrome(scoring) {
+    const shell = byId('flip7-board');
+    const top = shell && shell.querySelector('.f7-top');
+    const topR = shell && shell.querySelector('.f7-top-r');
+    const sub = shell && shell.querySelector('.f7-sub');
+    const target = byId('f7-target');
+    const add = byId('f7-add-player');
+    const sort = byId('f7-sort');
+    if (!shell || !top || !topR || !sub || !target || !add || !sort) return;
+    const compact = !!(scoring && f7PhoneScoringChrome());
+    shell.classList.toggle('f7-score-compact', compact);
+    if (compact) {
+      if (target.parentNode !== sub) sub.insertBefore(target, sort);
+      if (add.parentNode !== sub) sub.appendChild(add);
+    } else {
+      if (target.parentNode !== topR) topR.appendChild(target);
+      if (add.parentNode !== topR) topR.appendChild(add);
+    }
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', () => {
+      try { if (isFlip7()) f7PlaceChrome(scoringPlayer !== null); } catch (_) {}
+    });
   }
   function f7PlayerScoredThisRound(idx) {
     if (!isFlip7() || !currentGame) return false;
@@ -2683,7 +2725,83 @@
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
-  function nzCommit(full) { persistActive(); if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); } }
+  function nzPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function nzCaptureView() {
+    const sheet = byId('nz-sheet');
+    const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+    const teamSheet = byId('v117-team-sheet');
+    const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+    const active = document.activeElement;
+    const cap = {
+      y: nzPageScrollY(),
+      html: document.documentElement.scrollTop || 0,
+      body: document.body.scrollTop || 0,
+      sheet: card ? card.scrollTop : 0,
+      teamSheet: teamScroll ? teamScroll.scrollTop : (teamSheet ? teamSheet.scrollTop : 0),
+      vvTop: global.visualViewport ? global.visualViewport.offsetTop : 0,
+      focus: null
+    };
+    if (active && active !== document.body && (active.closest('#nz-sheet') || active.closest('#nz-shell') || active.closest('#v117-team-sheet'))) {
+      const teamHost = active.closest('[data-team]');
+      cap.focus = {
+        id: active.id || '',
+        team: teamHost ? teamHost.getAttribute('data-team') : '',
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        cls: typeof active.className === 'string' ? active.className : '',
+        tag: active.tagName,
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+  function nzRestoreFocus(focus) {
+    if (!focus) return;
+    let el = focus.id ? byId(focus.id) : null;
+    if (!el && focus.rename != null && focus.rename !== '') {
+      el = document.querySelector('#v117-team-sheet [data-rename="' + focus.rename + '"], #nz-sheet [data-team="' + focus.team + '"] .nz-team-name');
+    }
+    if (!el && focus.team !== '' && focus.cls) {
+      const host = document.querySelector('#nz-sheet [data-team="' + focus.team + '"], #v117-team-sheet [data-team="' + focus.team + '"]');
+      if (host) {
+        const cls = focus.cls.split(/\s+/).filter(Boolean)[0];
+        el = (cls && host.querySelector('.' + cls)) || host.querySelector('input');
+      }
+    }
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
+    if (focus.start != null && typeof el.setSelectionRange === 'function') {
+      try { el.setSelectionRange(focus.start, focus.end == null ? focus.start : focus.end); } catch (_) {}
+    }
+  }
+  function nzRestoreView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      document.documentElement.scrollTop = cap.y;
+      document.body.scrollTop = cap.body || cap.y;
+      const sheet = byId('nz-sheet');
+      const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+      if (card) card.scrollTop = cap.sheet;
+      const teamSheet = byId('v117-team-sheet');
+      const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+      if (teamScroll) teamScroll.scrollTop = cap.teamSheet;
+      else if (teamSheet) teamSheet.scrollTop = cap.teamSheet;
+      nzRestoreFocus(cap.focus);
+    };
+    apply();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+  }
+  function nzCommit(full) {
+    const cap = full && isNertz() ? nzCaptureView() : null;
+    persistActive();
+    if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); }
+    if (cap) nzRestoreView(cap);
+  }
   function nzResetProgress() { currentGame.nzDone = []; currentGame.nzSel = 0; }
   function nzSpliceRounds(idx) {
     (currentGame.rounds || []).forEach((r) => ['prev', 'deltas', 'prevNertzCalls'].forEach((k) => { if (Array.isArray(r[k])) r[k].splice(idx, 1); }));
@@ -2756,7 +2874,8 @@
     const sign = nzSignOf(input.value, d.delta);
     [['minus', sign < 0], ['plus', sign > 0]].forEach(([k, on]) => { const b = byId('nz-sign-' + k); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     input.classList.toggle('is-neg', sign < 0);
-    const caller = g.nertzDraftCallerIdx === g.nzSel;
+    const callerIdxs = (N.nzDraftCallerIdxs ? N.nzDraftCallerIdxs(g) : null) || (Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]));
+    const caller = callerIdxs.includes(g.nzSel);
     const gb = byId('nz-got-nertz-btn'); gb.classList.toggle('is-active', caller); gb.setAttribute('aria-pressed', String(caller));
     const pv = byId('nz-preview'); pv.textContent = signed(d.delta || 0); pv.classList.toggle('is-neg', d.delta < 0);
     const remaining = g.players.filter((_, i) => i !== g.nzSel && !g.nzDone.includes(i)).length;
@@ -2764,13 +2883,16 @@
     if (lbl) lbl.textContent = remaining ? 'CONFIRM · NEXT' : 'CONFIRM ROUND';
   }
   function nzRenderDrawer() {
-    const g = currentGame, el = byId('nz-history-drawer');
+    const g = currentGame, N = NZL(), el = byId('nz-history-drawer');
     setHidden(el, !g.nertzLogOpen);
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
-      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
-        `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
+      const callers = (N.nzRoundCallerIdxs ? N.nzRoundCallerIdxs(r, g.players.length) : []) || [];
+      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0, idx: i }));
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e, i) => {
+        const marked = !!(e.calledNertz || callers.includes(Number.isInteger(e.idx) ? e.idx : i));
+        return `<div class="nz-hist-row${marked ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${marked ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`;
+      }).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
 
@@ -2875,7 +2997,8 @@
       if (d.touched && !(g.nzDone || []).includes(sel)) {
         if (!g.nertzDraft) g.nertzDraft = {};
         g.nertzDraft[sel] = { delta: 0, touched: false };
-        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        if (Array.isArray(g.nertzDraftCallerIdxs)) g.nertzDraftCallerIdxs = g.nertzDraftCallerIdxs.filter((i) => i !== sel);
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = (g.nertzDraftCallerIdxs && g.nertzDraftCallerIdxs.length) ? g.nertzDraftCallerIdxs[g.nertzDraftCallerIdxs.length - 1] : null;
         nzCommit(true);
         return { ok: true, step: 'draft' };
       }
@@ -2895,8 +3018,12 @@
       return side;
     }
     const r = N.nzUndoLastRound(g);
+    const callerIdxs = Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs.slice() : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    N.nzClearDraft(g);
+    g.nertzDraftCallerIdxs = callerIdxs;
+    g.nertzDraftCallerIdx = caller;
+    nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -2960,8 +3087,10 @@
         </div>`).join('')
         + '<button type="button" class="nz-sheet-btn wide" id="nz-add-team" onclick="nzUiAddTeam()">+ Add Team</button><button type="button" class="nz-sheet-btn wide primary" onclick="nzCloseSheet()">Done</button>';
     }
+    const cap = nzCaptureView();
     s.innerHTML = `<div class="nz-sheet-card">${body}</div>`;
     setHidden(s, false);
+    nzRestoreView(cap);
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;
@@ -5455,6 +5584,60 @@
     if (!currentGame.lb && LBL()) lbStartGame();
     if (global.LibertaliaUI) global.LibertaliaUI.render();
   }
+  global.SkyjoEngineSync = sjApply;
+  function sjApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.sj = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = { ...prev, name: p.name, score: p.score };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.lowWins = true;
+    currentGame.target = next.endScore;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function sjStartGame() {
+    const L = SJL(); if (!L || !currentGame) return;
+    const hr = currentGame.houseRules || {};
+    const started = L.createGame(currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Standard (to 100)',
+      endScore: Number(hr.endScore) || Number(currentGame.target) || 100,
+      doubling: hr.doubling !== false
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Skyjo.'); return; }
+    sjApply(started.state);
+  }
+  function renderSkyjo() {
+    if (!currentGame) return;
+    if (!currentGame.sj && SJL()) sjStartGame();
+    if (global.SkyjoUI) global.SkyjoUI.render();
+  }
+  function sjPrepareFinish(finished) {
+    const L = SJL(); if (!L || !currentGame || !currentGame.sj) return finished;
+    const rec = L.finish(currentGame.sj);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.lowWins = true;
+      finished.endScore = rec.record.endScore;
+      finished.doubling = rec.record.doubling;
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+    }
+    delete finished.sj;
+    return finished;
+  }
+
   function lbPrepareFinish(finished) {
     const L = LBL(); if (!L || !currentGame || !currentGame.lb) return finished;
     const rec = L.finish(currentGame.lb);
@@ -5637,8 +5820,11 @@
 
   function historyRenderSig() {
     const entries = historyEntries();
+    const v27 = global.TallyItV27HistoryList;
+    const v27f = (v27 && typeof v27.getFilters === 'function') ? v27.getFilters() : null;
     return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
       filter: historyFilter,
+      v27: v27f,
       n: entries.length,
       ids: entries.map((g) => [g && g.id, g && g.endTime, g && g.winner, (g && g.players || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
     });
@@ -6798,6 +6984,13 @@
       const r = VTL().undo(currentGame.vt);
       if (!r || !r.ok) return false;
       vtApply(r.state);
+      return true;
+    });
+    reg('skyjo', () => !!(SJL() && currentGame && currentGame.sj && SJL().canUndo(currentGame.sj)), () => {
+      if (!SJL() || !currentGame || !currentGame.sj) return false;
+      const r = SJL().undo(currentGame.sj);
+      if (!r || !r.ok) return false;
+      sjApply(r.state);
       return true;
     });
     reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {

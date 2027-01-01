@@ -9,7 +9,7 @@
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -25,7 +25,7 @@
     azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
     betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
     wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
-    libertalia: 'assets/games/libertalia.jpg', other: 'assets/games/custom.svg'
+    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/skyjo/skyjo-setup-thumb.svg', other: 'assets/games/custom.svg'
   };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }

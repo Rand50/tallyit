@@ -103,7 +103,7 @@ const landHomeThenResume = async (pg, label, expectMeta) => {
 };
 const paperOrNavy = (bg) => bg === 'rgb(246, 242, 234)' || bg === 'rgb(12, 13, 16)';
 const neutral = (t) => !t.catan && !t.flip7 && !t.carc && (t.tinted || (paperOrNavy(t.bodyBg) && t.bodyBgImg === 'none')) && t.medievalFonts === 0 && t.parchmentVisible === 0 && !t.catanBoardVisible;
-const CATALOG = ['7 Wonders', "Aeon's End", 'Azul', 'Backgammon', 'Between Two Castles', 'Between Two Cities', 'Carcassonne', 'Cascadia', 'Catan', 'Custom', 'Euchre', 'Flip 7', 'Harmonies', 'Hearts', "Liar's Dice", 'Libertalia', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Spoons', 'Terraforming Mars', 'Ticket to Ride', 'Viticulture', 'Wingspan', 'Wyrmspan', 'Yahtzee'];
+const CATALOG = ['7 Wonders', "Aeon's End", 'Azul', 'Backgammon', 'Between Two Castles', 'Between Two Cities', 'Carcassonne', 'Cascadia', 'Catan', 'Custom', 'Euchre', 'Flip 7', 'Harmonies', 'Hearts', "Liar's Dice", 'Libertalia', 'Nertz', 'Oh Hell', 'Qwirkle', 'Rummikub', 'Skyjo', 'Spoons', 'Terraforming Mars', 'Ticket to Ride', 'Viticulture', 'Wingspan', 'Wyrmspan', 'Yahtzee'];
 const CATALOG_N = CATALOG.length;
 
 (async () => {
@@ -161,10 +161,10 @@ const CATALOG_N = CATALOG.length;
   await dismissInstall(page);
   await page.click('#nav-new');
   const cards = await page.$$eval('#game-grid .game-card .overlay', (e) => e.map((x) => x.textContent.trim()));
-  check('choose game shows all 27 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(CATALOG), cards);
+  check('choose game shows all 28 games, A-Z (v26)', JSON.stringify(cards) === JSON.stringify(CATALOG), cards);
   await page.waitForFunction(() => [...document.querySelectorAll('#game-grid .game-art')].every((i) => i.complete));
   const art = await page.$$eval('#game-grid .game-card', (e) => e.map((x) => { const i = x.querySelector('img.game-art'); return i && i.complete && i.naturalWidth > 0 && ['cover','contain'].includes(getComputedStyle(i).objectFit) ? 1 : 0; }).join(''));
-  check('box art loaded on all 27 game tiles', art === '1'.repeat(CATALOG_N), art);
+  check('box art loaded on all 28 game tiles', art === '1'.repeat(CATALOG_N), art);
   await toSetup(page);
   for (const n of ['Rand', 'Alex', 'Sam']) { await toSetup(page); await page.fill('#new-player-name', n); await page.press('#new-player-name', 'Enter'); }
   const seated = await page.evaluate(() => [...document.querySelectorAll('#player-chips .player-chip, #player-chips .seat-row')].map((c) => c.textContent.replace(/\s+/g, ' ').trim()));
@@ -919,7 +919,7 @@ const CATALOG_N = CATALOG.length;
   check('v12 choose game: Flip 7 uses assets/games/flip7.svg, loaded, cover-fit (no contain blur backdrop)', nzCard('flip7').src === 'assets/games/flip7.svg' && nzCard('flip7').ok && nzCard('flip7').fit === 'cover' && !nzCard('flip7').bg, nzCard('flip7'));
   { const fs = require('fs'); const svg = fs.readFileSync(path.join(ROOT, 'assets/games/flip7.svg'), 'utf8');
     check('v13 Flip 7 tile: official full-bleed cover art (420x520 SVG wrapping a base64 JPEG data URI, no hand-drawn vectors)', /width="420" height="520"/.test(svg) && /href="data:image\/jpeg;base64,/.test(svg) && !/<path|<text|<rect/.test(svg) && svg.length > 50000, svg.length); }
-  check('v11 choose game: zero broken images on all 27 tiles', tiles.length === 27 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
+  check('v11 choose game: zero broken images on all 28 tiles', tiles.length === 28 && tiles.every((t) => t.ok), tiles.filter((t) => !t.ok));
   check('v11 choose game: neutral shell (no theme-nertz)', !(await nzThemeOn()) && neutral(await theme(N)));
   await N.evaluate(() => document.getElementById('game-grid').scrollIntoView({ block: 'start' })); await settle(N);
   await N.screenshot({ path: path.join(__dirname, 'v13-choose-game.png') });
@@ -1123,7 +1123,7 @@ const CATALOG_N = CATALOG.length;
     check('v14: Play shell uses the current paper background', hp.bodyBg === 'rgb(246, 242, 234)' || hp.bodyBg === 'rgb(12, 13, 16)', hp.bodyBg);
     // v24.2: Home (and its quick-pick pills) is gone; Play's game grid is the landing page
     const noHome = await H.evaluate(() => ({ home: !!document.getElementById('view-home'), navHome: !!document.getElementById('nav-home'), pills: document.querySelectorAll('.home-quick-chip').length, tiles: document.querySelectorAll('#game-grid .game-card').length }));
-    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 27 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 27, noHome);
+    check('v24.2: no #view-home, no #nav-home, no quick-pick pills; Play shows all 28 game tiles', !noHome.home && !noHome.navHome && noHome.pills === 0 && noHome.tiles === 28, noHome);
     let pillOk = '';
     for (const id of ['catan', 'carcassonne', 'flip7', 'nertz', 'hearts']) {
       await H.click(`#game-grid .game-card[data-game="${id}"]`); await H.waitForTimeout(120);
@@ -1166,7 +1166,7 @@ const CATALOG_N = CATALOG.length;
     await H.click('#nz-mode-teams'); await H.waitForTimeout(250);
     const nzT = await H.evaluate(() => { const g = window.ScoreTracker.getState().currentGame; return { mode: g.nertzMode, n: g.players.length }; });
     await H.click('#nav-new'); hp = await shellProbe();
-    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && (hp.meta === `Nertz · ${nzT.n} players` || hp.meta.startsWith(`Nertz · ${nzT.n} players ·`)), { nzT, meta: hp.meta });
+    check('v14 Resume banner in Nertz Teams mode counts teams', nzT.mode === 'teams' && (hp.meta === `Nertz · ${nzT.n} teams` || hp.meta.startsWith(`Nertz · ${nzT.n} teams ·`)), { nzT, meta: hp.meta });
     await H.evaluate(() => { window.discardGame(); /* v21: other games may still be open in In Progress; discard them all */ let k = 0; while (window.ScoreTracker.listOpenGames().length && k++ < 50) window.discardGame(); }); await H.waitForTimeout(150); hp = await shellProbe();
     check('v14 Resume banner hidden again once no game is active', !hp.resumeVisible, hp);
         check('v14: zero uncaught errors / console errors on Home flows', hErr.length === 0, hErr);
@@ -2299,7 +2299,7 @@ const CATALOG_N = CATALOG.length;
     await P.click('#nav-new'); await w();
     const ch = await P.evaluate(() => ({ step: window.ScoreTracker.getSetup().step, header: document.querySelectorAll('.v21-stepper, .v21-step').length, cues: document.querySelectorAll('#game-grid .game-card .v21-tile-cue').length,
       sub: document.querySelector('.v21-choose-sub') ? document.querySelector('.v21-choose-sub').textContent.trim() : '', players: getComputedStyle(document.getElementById('v21-setup-step')).display }));
-    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 27 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 27 && ch.sub === '' && ch.players === 'none', ch);
+    check('v24.2 Choose Game: no Game/Setup/Score stepper and no "Tap any game" hint, chevron cue on all 28 tiles, setup hidden', ch.step === 'choose' && ch.header === 0 && ch.cues === 28 && ch.sub === '' && ch.players === 'none', ch);
     for (const n of ['Ann', 'Ben', 'Cy']) { await pick('flip7'); await P.fill('#new-player-name', n); await P.press('#new-player-name', 'Enter'); }
     await P.click('#btn-v21-change-game'); await w();
     check('v21 Change Game returns to the tile grid (step choose)', (await P.evaluate(() => window.ScoreTracker.getSetup().step)) === 'choose' && await vis('#game-grid'));
@@ -2538,7 +2538,7 @@ const CATALOG_N = CATALOG.length;
     check('v22 Request a Game submits via TallyItV22Backend (signed in: requester id captured, local fallback works)', sub.ok && sub.row && sub.row.requester_id === 'user-test-123', sub);
     await P.evaluate(() => window.closeRequestGameModal()); await w(100);
     await P.click('#btn-v22-game-search-clear'); await w(100);
-    check('v22 Game Search clear restores all 27 games, hides empty state + clear button', (await gridVis(P)).length === 27 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
+    check('v22 Game Search clear restores all 28 games, hides empty state + clear button', (await gridVis(P)).length === 28 && !(await visS(P, '#v22-game-search-empty')) && !(await visS(P, '#btn-v22-game-search-clear')) && (await P.inputValue('#v22-game-search')) === '');
 
     // ---- v23 themed Setup for all 9 games
     const T9 = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'other'];
@@ -2642,7 +2642,7 @@ const CATALOG_N = CATALOG.length;
     await P.fill('#v27-hl-q', 'alex'); await w(350); const hAlex = await hc();
     await P.fill('#v27-hl-q', 'zzqq'); await w(350); const hNone = await hc();
     const noneTxt = await P.evaluate(() => { const n = document.querySelector('#history-list .v27-hl-empty'); return n ? n.textContent : ''; });
-    check('v27 History search filters by player and game (sam=1, "oh hell"=1, alex=2, none=0 + note)', h0 === 2 && hSam === 1 && hOh === 1 && hAlex === 2 && hNone === 0 && /No games match/.test(noneTxt), { h0, hSam, hOh, hAlex, hNone, noneTxt });
+    check('v27 History search filters by player and game (sam=1, "oh hell"=1, alex=1, none=0 + note)', h0 === 2 && hSam === 1 && hOh === 1 && hAlex === 1 && hNone === 0 && /No games match/.test(noneTxt), { h0, hSam, hOh, hAlex, hNone, noneTxt });
     await P.fill('#v27-hl-q', ''); await w(350);
     check('v27 History search clear restores the full list', (await hc()) === 2 && (await P.inputValue('#v27-hl-q')) === '' && !(await P.evaluate(() => !!document.querySelector('#history-list .v27-hl-empty'))) && (await ovf(P)) <= 0);
 

@@ -87,6 +87,7 @@
     'winds of galecrest': 'libertalia',
     'libertalia winds of galecrest': 'libertalia',
     'libertalia: winds of galecrest': 'libertalia',
+    skyjo: 'skyjo',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -939,8 +940,31 @@
     ],
 
     // -----------------------------------------------------------------------
-    // 9n. LIBERTALIA
+    // 9n. SKYJO
     // -----------------------------------------------------------------------
+    skyjo: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard (to 100)',
+        name: 'Standard',
+        tagline: 'Lowest total wins. The game ends at 100.',
+        isDefault: true,
+        aliases: ['Standard (to 100)', 'Skyjo', 'Standard'],
+        differences: ['2-8 players.', 'Enter each card total after a round.', 'A missed close doubles when the total is positive.'],
+        scoringOverrides: { targetScore: 100, playersMin: 2, playersMax: 8, lowWins: true, houseRules: { endScore: 100, doubling: true }, notes: 'Lowest score wins.' }
+      },
+      {
+        key: 'short',
+        versionLabel: 'Short (to 50)',
+        name: 'Short game',
+        tagline: 'Same scoring, ends at 50.',
+        isDefault: false,
+        aliases: ['Short (to 50)', 'Short'],
+        differences: ['Game ends at 50 instead of 100.'],
+        scoringOverrides: { targetScore: 50, playersMin: 2, playersMax: 8, lowWins: true, houseRules: { endScore: 50, doubling: true }, notes: 'Ends at 50.' }
+      }
+    ],
+
     libertalia: [
       {
         key: 'winds',

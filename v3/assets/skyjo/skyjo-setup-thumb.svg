@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Skyjo sky">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F93D4"/>
+      <stop offset="1" stop-color="#B7E0F6"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" fill="url(#sky)"/>
+  <circle cx="28" cy="26" r="10" fill="#F0C94A"/>
+  <ellipse cx="78" cy="24" rx="28" ry="10" fill="#F7FCFF"/>
+  <ellipse cx="98" cy="20" rx="16" ry="8" fill="#F7FCFF"/>
+  <ellipse cx="36" cy="40" rx="22" ry="8" fill="#E7F5FD"/>
+  <g transform="translate(10 52)">
+    <rect x="0" y="0" width="18" height="26" rx="3" fill="#1E4E8C" stroke="#12324A" stroke-width="1.4"/>
+    <text x="9" y="17" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="9" font-weight="800" fill="#F4FBFF">-2</text>
+  </g>
+  <g transform="translate(32 58)">
+    <rect x="0" y="0" width="18" height="26" rx="3" fill="#B9DDF3" stroke="#12324A" stroke-width="1.4"/>
+    <text x="9" y="17" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="10" font-weight="800" fill="#12324A">0</text>
+  </g>
+  <g transform="translate(54 50)">
+    <rect x="0" y="0" width="18" height="26" rx="3" fill="#3E9A4A" stroke="#12324A" stroke-width="1.4"/>
+    <text x="9" y="17" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="10" font-weight="800" fill="#F4FBFF">3</text>
+  </g>
+  <g transform="translate(76 58)">
+    <rect x="0" y="0" width="18" height="26" rx="3" fill="#E2B325" stroke="#12324A" stroke-width="1.4"/>
+    <text x="9" y="17" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="10" font-weight="800" fill="#12324A">7</text>
+  </g>
+  <g transform="translate(98 52)">
+    <rect x="0" y="0" width="18" height="26" rx="3" fill="#C93A32" stroke="#12324A" stroke-width="1.4"/>
+    <text x="9" y="17" text-anchor="middle" font-family="Nunito, Trebuchet MS, sans-serif" font-size="9" font-weight="800" fill="#FFF6F4">11</text>
+  </g>
+  <path d="M19 78 C19 92 22 102 22 112" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+  <path d="M41 84 C41 96 38 104 38 114" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+  <path d="M63 76 C63 92 66 102 66 114" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+  <path d="M85 84 C85 96 82 106 82 116" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+  <path d="M107 78 C107 92 110 102 110 114" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+</svg>

@@ -362,7 +362,11 @@
     const groups = groupsList(), grp = activeGroup(groups);
     const names = new Map(); entries().forEach((g) => playerNames(g).forEach((n) => { const k = lc(n); if (k && !names.has(k)) names.set(k, n); }));
     const radio = (name, val, label, on) => `<label class="v27-hl-opt"><input class="v27-hl-radio" type="radio" name="${name}" value="${esc(val)}"${on ? ' checked' : ''}><span>${esc(label)}</span></label>`;
-    const focusId = doc.activeElement && sheet.contains(doc.activeElement) ? doc.activeElement.id || (doc.activeElement.name + ':' + doc.activeElement.value) : '';
+    const active = doc.activeElement && sheet.contains(doc.activeElement) ? doc.activeElement : null;
+    const focusId = active ? active.id || (active.name + ':' + active.value) : '';
+    const playerSel = active && active.id === 'v27-hl-player' && typeof active.selectionStart === 'number'
+      ? { start: active.selectionStart, end: active.selectionEnd }
+      : null;
     sheet.innerHTML = `<div class="v27-hl-sheet-in">
       <div class="v27-hl-grab" aria-hidden="true"></div>
       <div class="v27-hl-sheet-bar"><h2 id="v27-hl-sheet-t" class="v27-hl-sheet-t" tabindex="-1">Filters</h2>
@@ -387,7 +391,7 @@
       </div></div>`;
     if (focusId) {
       const el = focusId.includes(':') ? sheet.querySelector(`input[name="${focusId.split(':')[0]}"][value="${focusId.split(':').slice(1).join(':')}"]`) : sheet.querySelector('#' + focusId);
-      if (el) { try { el.focus({ preventScroll: true }); if (el.id === 'v27-hl-player') { const v = el.value.length; el.setSelectionRange(v, v); } } catch (_) {} }
+      if (el) { try { el.focus({ preventScroll: true }); if (el.id === 'v27-hl-player') { const start = playerSel ? playerSel.start : el.value.length; const end = playerSel ? playerSel.end : start; el.setSelectionRange(start, end); } } catch (_) {} }
     }
     position();
   }

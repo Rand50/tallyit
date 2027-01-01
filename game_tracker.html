@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v122-spacing-2026-12-29">
+<meta name="score-tracker-build" content="v125-nertz-2026-12-31">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Cinzel:wght@600;700;800&family=Marcellus&family=EB+Garamond:wght@500;600;700;800&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Figtree:wght@400;500;600&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 
 <!-- ===================== NEUTRAL (GAME-AGNOSTIC) THEME ===================== -->
 <style id="auto-update-css">
@@ -320,7 +320,7 @@ body.theme-catan .app-header { display: none; }
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
 }
-body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia) {
+body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo) {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font);
@@ -424,11 +424,11 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
 #sync-status[data-state="error"]::before {
   background: var(--accent-brass);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .view {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .view {
   max-width: 760px;
   padding: 1rem 1.15rem 1.25rem;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .card {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .card {
   background: var(--surface);
   border-radius: var(--radius);
   padding: 1.15rem;
@@ -436,7 +436,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   border: 1px solid var(--border);
   box-shadow: none;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .btn {
   background: var(--surface2);
   color: var(--text);
   border: 1px solid var(--border);
@@ -447,13 +447,13 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   cursor: pointer;
   transition: transform .08s ease, background .15s ease, border-color .15s ease, opacity .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn:active:not(:disabled) { transform: scale(0.985); }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .btn:active:not(:disabled) { transform: scale(0.985); }
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .btn.primary {
   background: var(--accent);
   color: var(--accent-ink);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .btn.primary:hover:not(:disabled) {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .btn.primary:hover:not(:disabled) {
   background: #ffffff;
 }
 #view-home {
@@ -713,7 +713,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   color: var(--muted);
   line-height: 1.45;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav {
   position: fixed;
   bottom: 0;
   left: 0;
@@ -727,7 +727,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.42rem 0.25rem calc(0.45rem + var(--tt-sab));
   font-family: var(--font);
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav button {
   position: relative;
   background: none;
   border: none;
@@ -744,7 +744,7 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   padding: 0.24rem 0.35rem;
   transition: color .15s ease;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav button .icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -752,16 +752,16 @@ body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nert
   height: 22px;
   line-height: 1;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button .icon svg {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav button .icon svg {
   width: 20px;
   height: 20px;
   display: block;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav button.active {
   color: var(--text);
   font-weight: 600;
 }
-:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia)) .bottom-nav button.active::before {
+:where(body:not(.theme-catan):not(.theme-flip7):not(.theme-carcassonne):not(.theme-nertz):not(.theme-rummikub):not(.theme-seven-wonders):not(.theme-hearts):not(.theme-ohhell):not(.theme-qwirkle):not(.theme-spoons):not(.theme-backgammon):not(.theme-tickettoride):not(.theme-terraformingmars):not(.theme-euchre):not(.theme-wingspan):not(.theme-harmonies):not(.theme-cascadia):not(.theme-azul):not(.theme-yahtzee):not(.theme-liars-dice):not(.theme-betweentwocities):not(.theme-betweentwocastles):not(.theme-wyrmspan):not(.theme-viticulture):not(.theme-libertalia):not(.theme-skyjo)) .bottom-nav button.active::before {
   content: "";
   position: absolute;
   top: -0.42rem;
@@ -4850,7 +4850,7 @@ body.theme-nertz .nz-got-nertz {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  transition: background 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
 }
 body.theme-nertz .nz-got-nertz:active { transform: scale(0.98); }
 body.theme-nertz .nz-got-nertz.is-active {
@@ -18160,6 +18160,423 @@ body.theme-libertalia #gf-hist-players { display: none; }
 
 </style>
 
+<!-- ===================== SKYJO (Sky-high playful; strictly scoped to body.theme-skyjo) ===================== -->
+<style id="skyjo-theme">
+
+body.theme-skyjo {
+  --sj-ink: #12324A;
+  --sj-sky: #7EC4EF;
+  --sj-card: #FFFDF8;
+  --sj-line: #1B4A6B;
+  --sj-acc: #1E6FA8;
+  --sj-lead: #FFE58A;
+  --sj-danger: #8A2A22;
+  --ls-surf: #FFFDF8;
+  --ls-ink: #12324A;
+  --ls-muted: #1B4A6B;
+  --ls-line: rgba(27, 74, 107, 0.22);
+  --ls-field: #F4FBFF;
+  --ls-acc: #1E6FA8;
+  --ls-acc-ink: #F4FBFF;
+  --ls-head-font: "Nunito", "Trebuchet MS", sans-serif;
+  --ls-body-font: "Nunito", "Trebuchet MS", sans-serif;
+  background: #8FCDF3;
+  color: var(--sj-ink);
+  font-family: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+  min-height: 100svh;
+  overflow-x: hidden;
+}
+body.theme-skyjo #generic-board { display: none; }
+body.theme-skyjo .app-header {
+  display: flex !important;
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 6;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: calc(12px + var(--tt-sat-c, var(--tt-sat, 0px))) 12px 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  pointer-events: none;
+  justify-content: flex-end;
+}
+body.theme-skyjo .app-header .app-brand { display: none; }
+body.theme-skyjo .app-header .app-header-actions { pointer-events: auto; }
+body.theme-skyjo .app-header .tt-extras-btn,
+body.theme-skyjo .app-header #btn-activity,
+body.theme-skyjo .app-header #btn-header-menu,
+body.theme-skyjo .app-header #btn-fullscreen-toggle,
+body.theme-skyjo .app-header #btn-dice,
+body.theme-skyjo .app-header .v20-hmenu-btn,
+body.theme-skyjo .app-header .v20-fs-btn {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #12324A !important;
+}
+body.theme-skyjo .app-header .tt-extras-btn::before,
+body.theme-skyjo .app-header #btn-activity::before,
+body.theme-skyjo .app-header #btn-header-menu::before,
+body.theme-skyjo .app-header #btn-fullscreen-toggle::before,
+body.theme-skyjo .app-header #btn-dice::before,
+body.theme-skyjo .app-header .v20-hmenu-btn::before,
+body.theme-skyjo .app-header .v20-fs-btn::before {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+body.theme-skyjo #sj-shell { display: block; }
+body.theme-skyjo #sj-shell[hidden] { display: none !important; }
+body.theme-skyjo.tt-extras-header-overlay #view-active.view.active,
+body.theme-skyjo #view-active.view.active {
+  max-width: none !important;
+  padding: 0 0 calc(var(--v262-dock-h, 78px) + var(--tt-nav-h, 64px) + var(--tt-sab, 0px)) !important;
+}
+body.theme-skyjo #sj-shell {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+body.theme-skyjo .sj-sky {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  width: 100%;
+  height: calc(220px + var(--tt-sat, 0px));
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #8FCDF3;
+}
+body.theme-skyjo .sj-sky-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  animation: sj-rise 700ms ease-out 1;
+}
+body.theme-skyjo .sj-sky-art-phone { display: none; }
+body.theme-skyjo .sj-sky::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(143, 205, 243, 0), #8FCDF3);
+}
+@keyframes sj-rise {
+  from { transform: translateY(10px); }
+  to { transform: none; }
+}
+body.theme-skyjo .sj-col {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--tt-col, 560px);
+  margin: 0 auto;
+  padding: calc(4px + var(--tt-sat-c, 0px)) 16px 12px;
+  box-sizing: border-box;
+}
+body.theme-skyjo .sj-head { min-height: 44px; }
+body.theme-skyjo .sj-wordmark {
+  margin: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 176px;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--sj-ink);
+}
+body.theme-skyjo .sj-motif {
+  display: flex;
+  align-items: flex-end;
+  min-height: 52px;
+  margin: 10px 0 2px;
+}
+body.theme-skyjo .sj-motif img { display: block; height: 52px; width: auto; }
+body.theme-skyjo .sj-meta {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+body.theme-skyjo .sj-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sj-line);
+  background: #FFFDF8;
+  color: var(--sj-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+body.theme-skyjo .sj-hint { margin: 8px 0 6px; font-size: 14px; font-weight: 700; }
+body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 6px; }
+body.theme-skyjo .sj-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px 0 10px;
+  background: var(--sj-card);
+  border: 2px solid var(--sj-line);
+  border-radius: 12px;
+}
+body.theme-skyjo .sj-row.is-lead { background: var(--sj-lead); }
+body.theme-skyjo .sj-name { display: block; font-size: 16px; font-weight: 800; }
+body.theme-skyjo .sj-note { display: block; margin-top: 1px; font-size: 12px; font-weight: 800; color: var(--sj-danger); }
+body.theme-skyjo .sj-score,
+body.theme-skyjo .sj-minus,
+body.theme-skyjo .sj-out-btn,
+body.theme-skyjo .sj-save,
+body.theme-skyjo .sj-ghost,
+body.theme-skyjo .sj-hist-row {
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 12px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+body.theme-skyjo .sj-score,
+body.theme-skyjo .sj-minus {
+  background: #F4FBFF;
+  border: 2px solid var(--sj-line);
+  color: var(--sj-ink);
+  font-size: 20px;
+  font-weight: 800;
+  height: 44px;
+}
+body.theme-skyjo .sj-score { min-width: 64px; }
+body.theme-skyjo .sj-minus[aria-pressed="true"] { background: #1E4E8C; color: #F4FBFF; }
+body.theme-skyjo .sj-total {
+  min-width: 44px;
+  text-align: right;
+  font-size: 22px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--sj-acc);
+}
+body.theme-skyjo .sj-row.is-lead .sj-total { color: var(--sj-ink); }
+body.theme-skyjo .sj-out { margin: 8px 0 6px; }
+body.theme-skyjo .sj-out-lbl { margin: 0 0 6px; font-size: 14px; font-weight: 800; }
+body.theme-skyjo .sj-out-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+body.theme-skyjo .sj-out-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--sj-card);
+  border: 2px solid var(--sj-line);
+  color: var(--sj-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+body.theme-skyjo .sj-out-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.theme-skyjo .sj-out-btn[aria-pressed="true"] { background: var(--sj-acc); color: #F4FBFF; }
+body.theme-skyjo .sj-save {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin: 4px 0 10px;
+  background: var(--sj-acc);
+  color: #F4FBFF;
+  border: 2px solid var(--sj-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+body.theme-skyjo .sj-ghost {
+  background: var(--sj-card);
+  border: 2px solid var(--sj-line);
+  color: var(--sj-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+body.theme-skyjo .sj-msg { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: var(--sj-danger); }
+body.theme-skyjo .sj-hist-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 800;
+}
+body.theme-skyjo .sj-hist { display: flex; flex-direction: column; gap: 4px; }
+body.theme-skyjo .sj-hist-row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  width: 100%;
+  padding: 6px 10px;
+  text-align: left;
+  background: var(--sj-card);
+  border: 1.5px solid var(--sj-line);
+  color: var(--sj-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+body.theme-skyjo .sj-sheet {
+  position: fixed;
+  left: 0; right: 0;
+  top: var(--sj-vv-top, 0px);
+  height: var(--sj-vv-height, 100%);
+  z-index: 130;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(8px + var(--tt-sat-c, 0px)) 12px 12px;
+  background: rgba(18, 50, 74, 0.46);
+  box-sizing: border-box;
+  overflow: auto;
+}
+body.theme-skyjo .sj-sheet[hidden] { display: none !important; }
+body.theme-skyjo .sj-sheet-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--sj-card);
+  color: var(--sj-ink);
+  border: 2px solid var(--sj-line);
+  border-radius: 16px;
+  padding: 14px;
+}
+body.theme-skyjo .sj-sheet-card h2 { margin: 0 0 8px; font-size: 18px; }
+body.theme-skyjo .sj-type-row { display: flex; gap: 8px; margin: 8px 0 12px; }
+body.theme-skyjo .sj-type-row input,
+body.theme-skyjo .sj-edit-field input {
+  min-height: 44px;
+  border: 2px solid var(--sj-line);
+  border-radius: 12px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: #12324A !important;
+  background: #F4FBFF !important;
+  -webkit-text-fill-color: #12324A;
+  color-scheme: light;
+}
+body.theme-skyjo .sj-type-row input { flex: 1; padding: 0 12px; }
+body.theme-skyjo .sj-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.theme-skyjo .sj-edit-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 88px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
+}
+body.theme-skyjo #v262-ctl {
+  --v262-surf: #FFFDF8;
+  --v262-fg: #12324A;
+  --v262-frame: #1B4A6B;
+  --v262-acc: #1E6FA8;
+  --v262-acc-ink: #F4FBFF;
+  --v262-acc-frame: #1B4A6B;
+  --v262-danger: #A3262E;
+}
+body.theme-skyjo .bottom-nav {
+  --tt-nav-bg: #E7F4FC;
+  --tt-nav-fg: #12324A;
+  --tt-nav-line: #8FBFDC;
+  --tt-nav-dot: #C93A32;
+  --tt-nav-font: "Nunito", "Trebuchet MS", sans-serif;
+}
+body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF; }
+body.theme-skyjo .v21-sheet-btn.is-primary,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary {
+  background: #1E6FA8;
+  color: #F4FBFF;
+  border: 0;
+  box-shadow: none;
+}
+body.theme-skyjo .v21-sheet-btn.is-primary .v21-sheet-btn-desc,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc {
+  color: #F4FBFF;
+}
+
+@media (min-width: 700px) {
+  body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(8px + var(--tt-sat-c, 0px)) 24px 16px; }
+  body.theme-skyjo .sj-wordmark { font-size: 36px; padding-right: 188px; }
+  body.theme-skyjo .sj-sky { height: calc(240px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 20px;
+    align-items: start;
+  }
+  body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 8px; }
+  body.theme-skyjo .sj-side { padding-top: 28px; }
+}
+@media (max-width: 699px) {
+  body.theme-skyjo .app-header,
+  body.theme-skyjo.tt-extras-scoring .app-header,
+  body.theme-skyjo.tt-extras-header-overlay .app-header {
+    padding-top: var(--tt-sat, 0px) !important;
+  }
+  body.theme-skyjo .sj-col { padding-left: 12px; padding-right: 12px; }
+  body.theme-skyjo .sj-col { padding-top: var(--tt-sat, 0px); }
+  body.theme-skyjo .sj-sky { height: calc(128px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-sky-art { display: none; }
+  body.theme-skyjo .sj-sky-art-phone {
+    display: block;
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+  body.theme-skyjo .sj-row { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+  body.theme-skyjo .sj-meta { flex-wrap: nowrap; font-size: 14px; }
+  body.theme-skyjo .sj-players { gap: 0; }
+  body.theme-skyjo .sj-hint { margin: 0; }
+  body.theme-skyjo .sj-out { margin: 0; }
+  body.theme-skyjo .sj-out-lbl { margin-bottom: 2px; }
+  body.theme-skyjo .sj-head { min-height: 44px; }
+  body.theme-skyjo .sj-wordmark { font-size: 26px; min-height: 44px; padding-right: 168px; }
+  body.theme-skyjo .sj-motif { min-height: 36px; margin: 0; }
+  body.theme-skyjo .sj-motif img { height: 36px; }
+  body.theme-skyjo .sj-meta { margin-top: 0; }
+  body.theme-skyjo .sj-save { height: 44px; margin: 2px 0 0; }
+  body.theme-skyjo .sj-side { margin-top: 4px; }
+  body.theme-skyjo .sj-hist-head { margin: 0 0 2px; }
+  body.theme-skyjo .sj-hist { gap: 2px; }
+  body.theme-skyjo .sj-hist-row { min-height: 44px; padding: 4px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.theme-skyjo .sj-sky-art,
+  body.theme-skyjo .sj-sky-art-phone { animation: none; }
+}
+
+</style>
+
 <!-- ===================== v24 LINK PLAYERS + CLAIM (neutral obsidian/brass; .v24-* only) ===================== -->
 <style id="v24-link-players">
 
@@ -22492,6 +22909,38 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-font-body: "Avenir Next", "Figtree", "Segoe UI", Roboto, sans-serif;
 }
 
+#setup-screen.setup-theme-skyjo {
+  --st-bg: #8FCDF3;
+  --st-bg-image: linear-gradient(180deg, #3E9FDC 0%, #7EC4EF 36%, #C5E7F8 100%);
+  min-height: calc(100svh - var(--tt-nav-h, 64px) - var(--tt-sab, 0px));
+  background-color: #8FCDF3;
+  background-image: linear-gradient(180deg, #3E9FDC 0%, #7EC4EF 36%, #C5E7F8 100%);
+  --st-card: #FFFDF8;
+  --st-card-border: rgba(27, 74, 107, 0.28);
+  --st-surface: #E7F4FC;
+  --st-surface-border: rgba(27, 74, 107, 0.2);
+  --st-text: #12324A;
+  --st-muted: #1B4A6B;
+  --st-accent: #1E6FA8;
+  --st-accent-soft: rgba(30, 111, 168, 0.14);
+  --st-accent-border: rgba(30, 111, 168, 0.4);
+  --st-cta-bg: #1E6FA8;
+  --st-cta-text: #F4FBFF;
+  --st-cta-shadow: none;
+  --st-sticky-bg: #C5E7F8;
+  --st-input-bg: #FFFDF8;
+  --st-input-text: #12324A;
+  --st-input-placeholder: #1B4A6B;
+  --st-chip-bg: #FFFDF8;
+  --st-chip-text: #12324A;
+  --st-font-display: "Nunito", "Trebuchet MS", sans-serif;
+  --st-font-body: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+#setup-screen.setup-theme-skyjo .v23-hero-art {
+  object-fit: cover;
+  object-position: center;
+}
+
 </style>
 <style id="v25-admin-drilldown-css">
 
@@ -23485,6 +23934,8 @@ body.theme-libertalia .v26-hist-del { background: transparent; color: #8f241c; w
 body.theme-libertalia .v26-hist-body .v26-hist-foot { background: transparent; color: #3a2a16; border-top-color: rgba(58, 42, 22, 0.18); }
 body.theme-libertalia .v26-hist-body .v26-hist-owner { border-top-color: rgba(58, 42, 22, 0.18); }
 
+body.theme-skyjo .v26-hist-sheet { --v27-del: #a3262e; --v27-dice: #1b4a6b; --v27-link: #1e6fa8; }
+
 </style>
 <style id="v25-transitions-css">
 
@@ -24000,6 +24451,8 @@ body.theme-wyrmspan .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6A5840; -
 body.theme-viticulture .v26-hist-sheet { --v27-del: #8a3030; --v27-dice: #6a4a30; --v27-link: #7a1f2b; }
 body.theme-libertalia .v26-hist-sheet { --v27-del: #8f241c; --v27-dice: #6b5330; --v27-link: #8a6414; }
 
+.v27-hl-card[data-game="skyjo"] { --v27-cs: #fffdf8; --v27-cs2: #e7f4fc; --v27-ct: #12324a; --v27-cm: #1b4a6b; --v27-cb: rgba(27, 74, 107, 0.22); --v27-cw: #1e6fa8; --v27-cwi: #f4fbff; --v27-ch: "Nunito", "Trebuchet MS", sans-serif; }
+
 </style>
 <style id="v27-catan-board-css">
 
@@ -24199,6 +24652,7 @@ body.theme-spoons .bottom-nav { --tt-nav-bg: #120b08; --tt-nav-fg: #e8d8c0; --tt
 #setup-screen.setup-theme-nertz { --st-sticky-bg: rgb(7, 18, 34); }
 #setup-screen.setup-theme-hearts, #setup-screen.setup-theme-ohhell { --st-sticky-bg: rgb(245, 240, 230); }
 #setup-screen.setup-theme-other { --st-sticky-bg: rgb(12, 13, 16); }
+#setup-screen.setup-theme-skyjo { --st-sticky-bg: #C5E7F8; }
 #setup-screen.setup-theme-qwirkle { --st-sticky-bg: rgb(251, 247, 238); }
 #setup-screen.setup-theme-spoons { --st-sticky-bg: rgb(20, 12, 9); }
 #setup-screen.setup-theme-backgammon { --st-sticky-bg: rgb(42, 24, 16); }
@@ -27426,6 +27880,29 @@ body.lt-guest-on {
   background-color: #3aa9a6;
   background-image: none;
 }
+.lt-guest[data-game="skyjo"] .lt-guest-art {
+  height: calc(188px + var(--tt-sat, 0px));
+  background-color: #8FCDF3;
+  background-size: cover;
+  background-position: center top;
+}
+.lt-guest[data-game="skyjo"] .lt-guest-art::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(143, 205, 243, 0), #8FCDF3);
+  pointer-events: none;
+}
+.lt-guest[data-game="skyjo"] { position: relative; }
+.lt-guest[data-game="skyjo"] .lt-guest-art { position: relative; }
+.lt-guest[data-game="skyjo"] #lt-guest-hero {
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
 .lt-guest-wrap {
   width: min(100%, 680px);
   margin: 0 auto;
@@ -27887,6 +28364,23 @@ body.lt-guest-on {
   --lt-head: "Fraunces", "Palatino Linotype", Palatino, Georgia, serif;
   --lt-body: "Figtree", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
   --lt-art: none;
+}
+
+.lt-sheet[data-game="skyjo"].lt-has-art .lt-sheet-card {
+  padding-top: 128px;
+}
+.lt-sheet[data-game="skyjo"].lt-has-art .lt-sheet-card::before {
+  height: 116px;
+  background-color: #7EC4EF;
+  background-size: cover;
+  background-position: center top;
+}
+.lt-sheet[data-game="skyjo"], .lt-guest[data-game="skyjo"], body.lt-guest-on[data-game="skyjo"] {
+  --lt-page: #8FCDF3; --lt-surf: #FFFDF8; --lt-field: #F4FBFF; --lt-ink: #12324A; --lt-page-ink: #12324A; --lt-muted: #1B4A6B;
+  --lt-line: #1B4A6B; --lt-acc: #1E6FA8; --lt-acc-ink: #F4FBFF; --lt-score: #12324A; --lt-lead: #1E6FA8;
+  --lt-chip: #E7F4FC; --lt-track: #D3EAF7; --lt-bar: #1E6FA8; --lt-flash: #FFE58A;
+  --lt-head: "Nunito", "Trebuchet MS", sans-serif; --lt-body: "Nunito", "Trebuchet MS", sans-serif;
+  --lt-art: url("assets/skyjo/skyjo-live-sky.svg");
 }
 
 </style>
@@ -31970,7 +32464,69 @@ body.theme-hearts .ht-controls {
 }
 #v121-round-sheet[data-game="ohhell"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #3E4D44; --v121-field: #FCF9F3; --v121-acc: #115539; --v121-acc-ink: #FCF7EE; --v121-font: Georgia, serif; }
 #v121-round-sheet[data-game="hearts"] { --v121-surf: #FAF7F0; --v121-ink: #1F1C18; --v121-line: #4F4A44; --v121-field: #FCF9F3; --v121-acc: #9A1B22; --v121-acc-ink: #FFFFFF; --v121-font: Georgia, serif; }
-#v121-round-sheet[data-game="nertz"] { --v121-surf: #0c1d36; --v121-ink: #f5df9c; --v121-line: rgba(214, 179, 101, 0.62); --v121-field: #071222; --v121-acc: #e6c677; --v121-acc-ink: #0f1b2d; }
+#v121-round-sheet[data-game="nertz"] {
+  --v121-surf: #0c1d36;
+  --v121-ink: #f5df9c;
+  --v121-line: rgba(214, 179, 101, 0.62);
+  --v121-field: #071222;
+  --v121-acc: #e6c677;
+  --v121-acc-ink: #0f1b2d;
+  --v121-font: 'Cinzel', 'EB Garamond', Georgia, 'Times New Roman', serif;
+}
+#v121-round-sheet[data-game="nertz"] .v121-card {
+  background: linear-gradient(180deg, rgba(10, 24, 46, 0.98) 0%, rgba(6, 15, 30, 0.98) 100%);
+  border: 1.5px solid rgba(214, 179, 101, 0.62);
+  box-shadow: inset 0 0 0 3px rgba(7, 18, 34, 0.95), inset 0 0 0 4px rgba(214, 179, 101, 0.22);
+}
+#v121-round-sheet[data-game="nertz"] .v121-title {
+  font-family: 'Cinzel', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f5df9c;
+}
+#v121-round-sheet[data-game="nertz"] .v121-name {
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  color: #faf3e1;
+}
+#v121-round-sheet[data-game="nertz"] input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  color: #f5df9c;
+}
+#v121-round-sheet[data-game="nertz"] input[type="number"]::-webkit-inner-spin-button,
+#v121-round-sheet[data-game="nertz"] input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+#v121-round-sheet[data-game="nertz"] .v121-nz-pill {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(214, 179, 101, 0.55);
+  background: rgba(214, 179, 101, 0.08);
+  color: #e6c677;
+  font: 700 0.72rem/1 'Cinzel', Georgia, serif;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+#v121-round-sheet[data-game="nertz"] .v121-nz-pill[aria-pressed="true"] {
+  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
+  border-color: #9c7224;
+  color: #091426;
+}
+#v121-round-sheet[data-game="nertz"] .v121-actions button {
+  font-family: 'Cinzel', Georgia, serif;
+  letter-spacing: 0.04em;
+}
+#v121-round-sheet[data-game="nertz"] .v121-save {
+  background: linear-gradient(180deg, #f5dc8d 0%, #cfa042 100%);
+  color: #071222;
+}
 #v121-round-sheet[data-game="rummikub"] { --v121-surf: #f4efe4; --v121-ink: #1b2a4a; --v121-line: #8aa0c2; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
 #v121-round-sheet[data-game="qwirkle"] { --v121-surf: #fffdf8; --v121-ink: #1b2a4a; --v121-line: #c9b48a; --v121-field: #fff; --v121-acc: #1d4e89; --v121-acc-ink: #fff; }
 #v121-round-sheet[data-game="spoons"] { --v121-surf: #2a1a12; --v121-ink: #f6ead4; --v121-line: #c48c54; --v121-field: #120c09; --v121-acc: #c48c54; --v121-acc-ink: #1a100c; }
@@ -32360,9 +32916,73 @@ body.theme-hearts .ht-controls {
 }
 
 </style>
+<style id="v123-history-fixes-css">
+/* v123: Flip 7 phone scoring chrome and Backgammon Round History clearance.
+   Idle Flip 7 stays on the v122 layout. Tap targets stay 44px. No font-size changes. */
+
+@media (max-width: 699px) {
+  /* While a Flip 7 round is open, 200 PTS and Add player sit on the date row
+     so the keypad can rise. The empty top row collapses. */
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-top {
+    display: none;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-sub {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    margin: 0 .1rem .15rem;
+    min-height: 44px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-date {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: normal;
+    line-height: 1.05;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-target,
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-add-player,
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-sort {
+    flex: 0 0 auto;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact #f7-sort {
+    margin-left: auto;
+    padding: .3rem .15rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-board.scoring {
+    gap: .16rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-board.scoring .f7-row {
+    min-height: 44px;
+    padding: .22rem .7rem .36rem .45rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-drawer {
+    margin-top: .16rem;
+    gap: .16rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-preview {
+    padding: .22rem .6rem;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pv-cards {
+    margin-top: .12rem;
+    min-height: 22px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pad {
+    padding: 5px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-pad-head {
+    margin-bottom: 4px;
+  }
+  body.theme-flip7 #flip7-board.f7-score-compact .f7-grid {
+    gap: 5px;
+  }
+
+}
+
+</style>
 </head>
 <body>
-<!-- Build: v122-spacing-2026-12-29 -->
+<!-- Build: v125-nertz-2026-12-31 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -32492,7 +33112,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v122-spacing-2026-12-29</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v125-nertz-2026-12-31</div>
         </div>
       </div>
     </div>
@@ -34877,6 +35497,64 @@ body.theme-hearts .ht-controls {
   </div>
   <p class="lb-msg" id="lb-msg" hidden></p>
 </div>
+    <!-- Skyjo Sky-high playful: only visible with body.theme-skyjo -->
+<div id="sj-shell" hidden>
+  <div class="sj-sky" aria-hidden="true">
+    <img class="sj-sky-art" src="assets/skyjo/skyjo-sky-header.svg" alt="">
+    <img class="sj-sky-art sj-sky-art-phone" src="assets/skyjo/skyjo-sky-header-phone.svg" alt="">
+  </div>
+  <div class="sj-col">
+    <header class="sj-head">
+      <h1 class="sj-wordmark">SKYJO</h1>
+    </header>
+    <div class="sj-motif" aria-hidden="true">
+      <img src="assets/skyjo/skyjo-balloons.svg" alt="" height="52">
+    </div>
+    <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span class="sj-target" id="sj-end-label">First to 100</span></p>
+    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
+    <div class="sj-wide">
+      <section class="sj-main">
+        <div id="sj-players" class="sj-players" role="list"></div>
+        <div class="sj-out">
+          <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
+          <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+        </div>
+        <p class="sj-msg" id="sj-msg" hidden></p>
+        <button type="button" class="sj-save" id="sj-save">Save round</button>
+      </section>
+      <aside class="sj-side">
+        <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
+        <div id="sj-hist" class="sj-hist"></div>
+      </aside>
+    </div>
+  </div>
+  <div id="sj-type-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-type-title">
+    <div class="sj-sheet-card">
+      <h2 id="sj-type-title">Card total</h2>
+      <p class="sj-hint">Tap to type. Use minus for a negative total.</p>
+      <div class="sj-type-row">
+        <button type="button" class="sj-minus" id="sj-type-minus" aria-pressed="false" aria-label="Make this total negative">−</button>
+        <input id="sj-type-input" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" aria-label="Card total">
+      </div>
+      <div class="sj-sheet-actions">
+        <button type="button" class="sj-ghost" id="sj-type-cancel">Cancel</button>
+        <button type="button" class="sj-save" id="sj-type-save">Save total</button>
+      </div>
+    </div>
+  </div>
+  <div id="sj-edit-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-edit-title">
+    <div class="sj-sheet-card">
+      <h2 id="sj-edit-title">Edit round</h2>
+      <div id="sj-edit-fields"></div>
+      <p class="sj-out-lbl">Who went out first?</p>
+      <div id="sj-edit-out" class="sj-out-row"></div>
+      <div class="sj-sheet-actions">
+        <button type="button" class="sj-ghost" id="sj-edit-cancel">Cancel</button>
+        <button type="button" class="sj-save" id="sj-edit-save">Save round</button>
+      </div>
+    </div>
+  </div>
+</div>
 
     <!-- Catan board: only visible with body.theme-catan (layout from the approved rendering) -->
     <div id="catan-board">
@@ -36417,6 +37095,7 @@ body.theme-hearts .ht-controls {
     wyrmspan:    { id: 'wyrmspan',    name: 'Wyrmspan',     low: false },
     viticulture: { id: 'viticulture', name: 'Viticulture', low: false },
     libertalia:  { id: 'libertalia',  name: 'Libertalia',  low: false },
+    skyjo:       { id: 'skyjo',       name: 'Skyjo',       low: true  },
     other:       { id: 'other',       name: 'Custom',       low: false }
   };
 
@@ -40031,8 +40710,10 @@ window.SocialUI = (function () {
    - Partners / Teams mode (unlimited teams, each with 2+ editable partners;
      auto-pairs Social Group members when started from a group)
    - Pure round-by-round signed delta scoring (+14, -6, 0) — no Lake / Nertz split
-   - Per-round Nertz caller highlight (`nertzDraftCallerIdx` + `nzToggleNertzCaller`)
-     tracking `calledNertz` per round and running `nertzCalls` count
+   - Per-round Nertz caller highlight (`nertzDraftCallerIdxs` + `nzToggleNertzCaller`)
+     tracking `calledNertz` per round and running `nertzCalls` count.
+     Multiple players or teams may be marked in one round; a legacy scalar
+     `nertzDraftCallerIdx` / `callerIdx` still loads as a one-item list.
    - Running totals (can go negative), Undo Last Round, expandable round log
    - 8 parlor deck-back colors per player/team, editable Target Score (100)
    - Leader & target-reached winner banner state
@@ -40135,15 +40816,76 @@ window.SocialUI = (function () {
     return { delta: 0, touched: false };
   }
 
+  function uniqueIdxs(raw, len) {
+    const out = [];
+    const add = (v) => {
+      const n = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(n) || n < 0 || n >= len) return;
+      if (!out.includes(n)) out.push(n);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    out.sort((a, b) => a - b);
+    return out;
+  }
+
+  function nzRoundCallerIdxs(round, len) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return uniqueIdxs(round.callerIdxs, len);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return uniqueIdxs(detail.callerIdxs, len);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => {
+      if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i);
+    });
+    if (fromEntries.length) return uniqueIdxs(fromEntries, len);
+    if (round.callerIdx != null && round.callerIdx !== '') return uniqueIdxs(round.callerIdx, len);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return uniqueIdxs(detail.callerIdx, len);
+    return [];
+  }
+
+  function writeRoundCallers(round, idxs, len) {
+    const callerIdxs = uniqueIdxs(idxs, len);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (Array.isArray(round.detail.entries)) {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+
   function normalizeCallerIdx(game) {
     const len = Array.isArray(game.players) ? game.players.length : 0;
-    const raw = game.nertzDraftCallerIdx;
-    if (Number.isInteger(raw) && raw >= 0 && raw < len) {
-      game.nertzDraftCallerIdx = raw;
-    } else {
-      game.nertzDraftCallerIdx = null;
-    }
+    let idxs = [];
+    if (Array.isArray(game.nertzDraftCallerIdxs)) idxs = uniqueIdxs(game.nertzDraftCallerIdxs, len);
+    else idxs = uniqueIdxs(game.nertzDraftCallerIdx, len);
+    game.nertzDraftCallerIdxs = idxs;
+    game.nertzDraftCallerIdx = idxs.length ? idxs[idxs.length - 1] : null;
+    if (idxs.length === 1) game.nertzDraftCallerIdx = idxs[0];
     return game.nertzDraftCallerIdx;
+  }
+
+  function draftCallerIdxs(game) {
+    normalizeCallerIdx(game);
+    return (game.nertzDraftCallerIdxs || []).slice();
+  }
+
+  function setDraftCallers(game, idxs) {
+    const len = Array.isArray(game.players) ? game.players.length : 0;
+    game.nertzDraftCallerIdxs = uniqueIdxs(idxs, len);
+    game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs.length
+      ? game.nertzDraftCallerIdxs[game.nertzDraftCallerIdxs.length - 1]
+      : null;
+    if (game.nertzDraftCallerIdxs.length === 1) game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs[0];
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   function ensureDraft(game) {
@@ -40248,6 +40990,11 @@ window.SocialUI = (function () {
     }
 
     ensureDraft(game);
+    const nPlayers = game.players.length;
+    game.rounds.forEach((r) => {
+      if (!r || typeof r !== 'object') return;
+      writeRoundCallers(r, nzRoundCallerIdxs(r, nPlayers), nPlayers);
+    });
     return game;
   }
 
@@ -40428,6 +41175,7 @@ window.SocialUI = (function () {
     game.winner = null;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     game.nertzManualCallIdx = null;
     game.nertzSideUndo = [];
     nzNormalize(game, options);
@@ -40463,6 +41211,7 @@ window.SocialUI = (function () {
     game.players.splice(idx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -40491,6 +41240,7 @@ window.SocialUI = (function () {
     game.players.splice(teamIdx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -40583,18 +41333,21 @@ window.SocialUI = (function () {
 
   // ---------------- Round Scoring Draft, Nertz Caller & Apply ----------------
   /**
-   * Toggles which player/team called Nertz this round (at most one per round;
-   * tapping the same idx clears it back to null).
+   * Toggles whether this player/team is marked as having gotten Nertz this round.
+   * Any number of competitors may be marked, including none. Tapping the same
+   * idx again clears only that mark.
    */
   function nzToggleNertzCaller(game, idx) {
     if (!game || !Array.isArray(game.players)) return null;
     ensureDraft(game);
     if (!Number.isInteger(idx) || idx < 0 || idx >= game.players.length) {
-      game.nertzDraftCallerIdx = null;
+      setDraftCallers(game, []);
       return null;
     }
-    game.nertzDraftCallerIdx = game.nertzDraftCallerIdx === idx ? null : idx;
-    return game.nertzDraftCallerIdx;
+    const cur = draftCallerIdxs(game);
+    const next = cur.includes(idx) ? cur.filter((i) => i !== idx) : cur.concat([idx]);
+    setDraftCallers(game, next);
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   /**
@@ -40611,7 +41364,7 @@ window.SocialUI = (function () {
       delta: d.delta,
       net: d.delta,
       touched: d.touched,
-      calledNertz: game.nertzDraftCallerIdx === idx,
+      calledNertz: draftCallerIdxs(game).includes(idx),
       projectedTotal: (Number(p.score) || 0) + d.delta
     };
   }
@@ -40630,22 +41383,24 @@ window.SocialUI = (function () {
     if (!game) return;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
   }
 
   function nzGetDraftSummary(game) {
     if (!game || !Array.isArray(game.players)) {
-      return { rows: [], hasAnyInput: false, callerIdx: null };
+      return { rows: [], hasAnyInput: false, callerIdx: null, callerIdxs: [] };
     }
     ensureDraft(game);
+    const callerIdxs = draftCallerIdxs(game);
     const callerIdx = game.nertzDraftCallerIdx;
-    let hasAnyInput = callerIdx !== null;
+    let hasAnyInput = callerIdxs.length > 0;
 
     const rows = game.players.map((p, idx) => {
       const d = game.nertzDraft[idx] || emptyDraftEntry();
       if (d.touched) hasAnyInput = true;
       const delta = d.delta;
-      const calledNertz = callerIdx === idx;
+      const calledNertz = callerIdxs.includes(idx);
       return {
         idx,
         name: p.name,
@@ -40657,7 +41412,7 @@ window.SocialUI = (function () {
       };
     });
 
-    return { rows, hasAnyInput, callerIdx };
+    return { rows, hasAnyInput, callerIdx, callerIdxs };
   }
 
   function nzApplyRound(game) {
@@ -40668,11 +41423,12 @@ window.SocialUI = (function () {
     const prev = game.players.map((p) => Number(p.score) || 0);
     const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
     const deltas = summary.rows.map((r) => r.delta);
-    const callerIdx = summary.callerIdx;
+    const callerIdxs = Array.isArray(summary.callerIdxs) ? summary.callerIdxs.slice() : [];
+    const callerIdx = callerIdxs.length ? callerIdxs[0] : null;
 
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx) {
+      if (callerIdxs.includes(idx)) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
@@ -40683,9 +41439,11 @@ window.SocialUI = (function () {
       deltas,
       prevNertzCalls,
       callerIdx,
+      callerIdxs: callerIdxs.slice(),
       detail: {
         nertzMode: game.nertzMode,
         callerIdx,
+        callerIdxs: callerIdxs.slice(),
         entries: summary.rows.map((r) => ({
           idx: r.idx,
           name: r.name,
@@ -40722,13 +41480,14 @@ window.SocialUI = (function () {
         const delta = Number(e.delta != null ? e.delta : e.net) || 0;
         return { idx, name: p.name, delta, net: delta, calledNertz: !!e.calledNertz };
       });
-      const callerIdx = nextEntries.findIndex((e) => e.calledNertz);
-      return {
+      const callerIdxs = nextEntries.filter((e) => e.calledNertz).map((e) => e.idx);
+      const next = {
         ...r,
         deltas: nextEntries.map((e) => e.delta),
-        callerIdx: callerIdx >= 0 ? callerIdx : null,
-        detail: { ...(r.detail || {}), callerIdx: callerIdx >= 0 ? callerIdx : null, entries: nextEntries }
+        detail: { ...(r.detail || {}), entries: nextEntries }
       };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      return next;
     });
     game.players.forEach((p) => { p.score = 0; p.nertzCalls = 0; });
     game.rounds = [];
@@ -40736,18 +41495,19 @@ window.SocialUI = (function () {
       const prev = game.players.map((p) => Number(p.score) || 0);
       const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
       const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
-      const callerIdx = r.callerIdx != null ? r.callerIdx : (r.detail && r.detail.callerIdx);
+      const callerIdxs = nzRoundCallerIdxs(r, game.players.length);
       game.players.forEach((p, idx) => {
         p.score = prev[idx] + deltas[idx];
-        if (idx === callerIdx) p.nertzCalls = prevNertzCalls[idx] + 1;
+        if (callerIdxs.includes(idx)) p.nertzCalls = prevNertzCalls[idx] + 1;
       });
-      game.rounds.push({
+      const next = {
         ...r,
         prev,
         prevNertzCalls,
-        deltas,
-        callerIdx: callerIdx == null ? null : callerIdx
-      });
+        deltas
+      };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      game.rounds.push(next);
     });
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -40780,12 +41540,7 @@ window.SocialUI = (function () {
     });
 
     // Restore the undone round's Nertz caller highlight cleanly
-    const restoredCaller = last.callerIdx !== undefined
-      ? last.callerIdx
-      : (last.detail && last.detail.callerIdx !== undefined ? last.detail.callerIdx : null);
-    game.nertzDraftCallerIdx = Number.isInteger(restoredCaller) && game.players[restoredCaller]
-      ? restoredCaller
-      : null;
+    setDraftCallers(game, nzRoundCallerIdxs(last, game.players.length));
 
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -40842,6 +41597,7 @@ window.SocialUI = (function () {
     const finished = JSON.parse(JSON.stringify(game));
     delete finished.nertzDraft;
     delete finished.nertzDraftCallerIdx;
+    delete finished.nertzDraftCallerIdxs;
     finished.endTime = new Date().toISOString();
 
     const scores = (finished.players || []).map((p) => Number(p.score) || 0);
@@ -40975,6 +41731,8 @@ window.SocialUI = (function () {
     nzPickColor,
     nzSetTarget,
     nzToggleNertzCaller,
+    nzRoundCallerIdxs,
+    nzDraftCallerIdxs: draftCallerIdxs,
     nzBumpNertzCall,
     nzHasSideUndo,
     nzUndoSideAction,
@@ -46647,6 +47405,26 @@ window.SocialUI = (function () {
     over.hidden = !s.over;
     if (s.over) over.textContent = (s.winner || 'Match') + ' wins the match. Finish the game from the dock.';
     renderHistory(s);
+    fitBoardToHistory();
+    if (global.requestAnimationFrame) global.requestAnimationFrame(function () { fitBoardToHistory(); });
+    global.setTimeout(fitBoardToHistory, 0);
+  }
+  function fitBoardToHistory() {
+    var board = doc.querySelector('.bg-board');
+    var ledger = board && board.querySelector('.bg-ledger');
+    if (!board || !ledger || !board.getClientRects().length) return;
+    board.style.removeProperty('height');
+    board.style.removeProperty('max-height');
+    ledger.style.removeProperty('margin-top');
+    var base = board.clientHeight;
+    var topBefore = ledger.getBoundingClientRect().top;
+    var overflow = Math.max(board.scrollHeight - base, ledger.getBoundingClientRect().bottom - board.getBoundingClientRect().bottom);
+    if (overflow > 0.5) {
+      board.style.maxHeight = 'none';
+      board.style.height = Math.ceil(base + overflow + 10) + 'px';
+      var shift = ledger.getBoundingClientRect().top - topBefore;
+      if (shift > 0.5) ledger.style.marginTop = Math.max(0, (parseFloat(global.getComputedStyle(ledger).marginTop) || 0) - shift) + 'px';
+    }
   }
 
   function bind() {
@@ -46807,7 +47585,8 @@ window.SocialUI = (function () {
     else watchSetup();
   }
 
-  global.BackgammonUI = { render: render };
+  if (doc) global.addEventListener('resize', function () { fitBoardToHistory(); });
+  global.BackgammonUI = { render: render, fitBoardToHistory: fitBoardToHistory };
   function setTeams(teams) {
     (teams || []).forEach(function (tm, ti) {
       var side = ti === 1 ? 'obsidian' : 'ivory';
@@ -56875,6 +57654,631 @@ window.SocialUI = (function () {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
+<!-- Skyjo scoring (window.SkyjoLogic) + UI (window.SkyjoUI) -->
+<script id="skyjo-logic">
+/* TallyIt — Skyjo scoring (window.SkyjoLogic + module.exports).
+   Pure functions: every mutator returns { ok, state, error } and leaves the input untouched.
+   2-8 players. Each round is a card total per player; negatives are allowed.
+   The player who went out doubles when their total is positive and not strictly the lowest.
+   Lowest cumulative score wins. The game ends when anyone reaches the end score. */
+(function (global) {
+  'use strict';
+
+  const GAME_KEY = 'skyjo';
+  const MIN_PLAYERS = 2;
+  const MAX_PLAYERS = 8;
+  const DEFAULT_END = 100;
+  const MIN_TOTAL = -48;
+  const MAX_TOTAL = 180;
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function fail(state, error) { return { ok: false, state: state, error: error }; }
+  function ok(state) { return { ok: true, state: state, error: null }; }
+  function nameOf(p) { return typeof p === 'string' ? String(p).trim() : String((p && (p.name || p.display_name)) || '').trim(); }
+  function int(v) {
+    if (v == null || v === '') return null;
+    const n = Math.trunc(Number(v));
+    return Number.isFinite(n) ? n : null;
+  }
+  function clampTotal(v) {
+    const n = int(v);
+    if (n == null) return null;
+    return Math.max(MIN_TOTAL, Math.min(MAX_TOTAL, n));
+  }
+  function snapshot(state) {
+    const s = clone(state);
+    delete s.undoStack;
+    return s;
+  }
+  function pushUndo(state) {
+    const next = clone(state);
+    next.undoStack = (state.undoStack || []).concat([snapshot(state)]);
+    if (next.undoStack.length > 80) next.undoStack = next.undoStack.slice(-80);
+    return next;
+  }
+
+  function emptyDraft(n) {
+    return { totals: Array(n).fill(null), wentOut: null };
+  }
+
+  function createGame(players, opts) {
+    const list = (players || []).map((p, i) => {
+      const name = nameOf(p) || ('Player ' + (i + 1));
+      const row = { name: name, score: 0 };
+      if (p && typeof p === 'object') {
+        if (p.userId || p.user_id) row.userId = p.userId || p.user_id;
+        if (p.isSelf) row.isSelf = true;
+      }
+      return row;
+    });
+    if (list.length < MIN_PLAYERS || list.length > MAX_PLAYERS) {
+      return { ok: false, state: null, error: 'Skyjo needs 2 to 8 players.' };
+    }
+    const o = opts || {};
+    const endScore = Math.max(10, Math.min(300, int(o.endScore) || DEFAULT_END));
+    const doubling = o.doubling !== false;
+    const state = {
+      type: GAME_KEY,
+      id: o.id || null,
+      startTime: o.startTime || null,
+      version: o.version || 'Standard (to 100)',
+      lowWins: true,
+      endScore: endScore,
+      doubling: doubling,
+      players: list,
+      rounds: [],
+      draft: emptyDraft(list.length),
+      undoStack: [],
+      editUndo: null,
+      winner: null,
+      houseRules: { endScore: endScore, doubling: doubling }
+    };
+    return ok(state);
+  }
+
+  function setDraftTotal(state, idx, value) {
+    if (!state || !state.players || idx < 0 || idx >= state.players.length) return fail(state, 'Pick a player.');
+    const n = clampTotal(value);
+    if (n == null) return fail(state, 'Enter a card total.');
+    const next = clone(state);
+    next.draft = next.draft || emptyDraft(next.players.length);
+    next.draft.totals[idx] = n;
+    return ok(next);
+  }
+
+  function setWentOut(state, idx) {
+    if (!state || !state.players || idx < 0 || idx >= state.players.length) return fail(state, 'Mark who went out first.');
+    const next = clone(state);
+    next.draft = next.draft || emptyDraft(next.players.length);
+    next.draft.wentOut = idx;
+    return ok(next);
+  }
+
+  function scoreRound(totals, wentOut, doubling) {
+    const raw = totals.map((n) => Number(n) || 0);
+    const applied = raw.slice();
+    let doubled = false;
+    if (doubling !== false && wentOut != null && wentOut >= 0 && wentOut < raw.length) {
+      const mine = raw[wentOut];
+      const lowest = Math.min.apply(null, raw);
+      const strictlyLowest = raw.every((n, i) => i === wentOut || n > mine);
+      if (mine > 0 && !strictlyLowest) {
+        applied[wentOut] = mine * 2;
+        doubled = true;
+      }
+      void lowest;
+    }
+    return { raw: raw, applied: applied, doubled: doubled, wentOut: wentOut };
+  }
+
+  function previewRound(state) {
+    const draft = (state && state.draft) || emptyDraft((state && state.players && state.players.length) || 0);
+    const totals = (draft.totals || []).map((n) => (n == null ? 0 : n));
+    const ready = (draft.totals || []).every((n) => n != null) && draft.wentOut != null;
+    const scored = scoreRound(totals, draft.wentOut, state && state.doubling);
+    return {
+      ready: ready,
+      raw: scored.raw,
+      applied: scored.applied,
+      doubled: scored.doubled,
+      wentOut: draft.wentOut
+    };
+  }
+
+  function applyScores(state) {
+    const next = clone(state);
+    next.players.forEach((p) => { p.score = 0; });
+    (next.rounds || []).forEach((r) => {
+      (r.deltas || []).forEach((d, i) => {
+        if (next.players[i]) next.players[i].score += Number(d) || 0;
+      });
+    });
+    return next;
+  }
+
+  function commitRound(state) {
+    const preview = previewRound(state);
+    if (!preview.ready) return fail(state, 'Enter every card total and mark who went out first.');
+    let next = pushUndo(state);
+    const prev = next.players.map((p) => Number(p.score) || 0);
+    next.rounds = (next.rounds || []).concat([{
+      ts: new Date().toISOString(),
+      by: preview.wentOut,
+      mode: 'skyjo',
+      prev: prev,
+      deltas: preview.applied.slice(),
+      detail: {
+        totals: preview.raw.slice(),
+        wentOut: preview.wentOut,
+        doubled: preview.doubled,
+        applied: preview.applied.slice()
+      }
+    }]);
+    next.draft = emptyDraft(next.players.length);
+    next = applyScores(next);
+    next.winner = isGameOver(next) ? winnerNames(next).join(', ') : null;
+    return ok(next);
+  }
+
+  function canUndo(state) {
+    return !!(state && ((state.undoStack && state.undoStack.length) || state.editUndo));
+  }
+
+  function undo(state) {
+    if (!canUndo(state)) return fail(state, 'Nothing to undo.');
+    if (state.editUndo) {
+      const restored = clone(state.editUndo);
+      restored.undoStack = state.undoStack || [];
+      restored.editUndo = null;
+      return ok(restored);
+    }
+    const stack = state.undoStack.slice();
+    const prev = stack.pop();
+    prev.undoStack = stack;
+    prev.editUndo = null;
+    return ok(prev);
+  }
+
+  function editRound(state, index, patch) {
+    if (!state || !state.rounds || index < 0 || index >= state.rounds.length) return fail(state, 'That round is not in this game.');
+    const totals = (patch && patch.totals) || [];
+    if (totals.length !== state.players.length || totals.some((n) => clampTotal(n) == null)) {
+      return fail(state, 'Enter every card total.');
+    }
+    const wentOut = int(patch && patch.wentOut);
+    if (wentOut == null || wentOut < 0 || wentOut >= state.players.length) return fail(state, 'Mark who went out first.');
+    const next = clone(state);
+    next.editUndo = snapshot(state);
+    const scored = scoreRound(totals.map(clampTotal), wentOut, next.doubling);
+    next.rounds[index] = {
+      ...next.rounds[index],
+      by: wentOut,
+      deltas: scored.applied.slice(),
+      detail: {
+        totals: scored.raw.slice(),
+        wentOut: wentOut,
+        doubled: scored.doubled,
+        applied: scored.applied.slice()
+      }
+    };
+    for (let i = 0; i < next.rounds.length; i++) {
+      const prev = i === 0 ? next.players.map(() => 0) : next.rounds[i - 1].running;
+      next.rounds[i].prev = prev.slice();
+      next.rounds[i].running = prev.map((s, pi) => s + (Number(next.rounds[i].deltas[pi]) || 0));
+    }
+    const rebuilt = applyScores(next);
+    rebuilt.draft = emptyDraft(rebuilt.players.length);
+    rebuilt.winner = isGameOver(rebuilt) ? winnerNames(rebuilt).join(', ') : null;
+    return ok(rebuilt);
+  }
+
+  function isGameOver(state) {
+    if (!state || !state.players) return false;
+    const end = Number(state.endScore) || DEFAULT_END;
+    return state.players.some((p) => (Number(p.score) || 0) >= end);
+  }
+
+  function standings(state) {
+    const rows = ((state && state.players) || []).map((p, i) => ({
+      index: i,
+      name: p.name,
+      score: Number(p.score) || 0,
+      userId: p.userId || null
+    }));
+    rows.sort((a, b) => a.score - b.score || a.index - b.index);
+    let place = 1;
+    rows.forEach((r, k) => {
+      if (k > 0 && r.score !== rows[k - 1].score) place = k + 1;
+      r.place = place;
+      r.isWinner = false;
+    });
+    if (rows.length) {
+      const best = rows[0].score;
+      rows.forEach((r) => { r.isWinner = r.score === best; });
+    }
+    return rows;
+  }
+
+  function winnerNames(state) {
+    return standings(state).filter((r) => r.isWinner).map((r) => r.name);
+  }
+
+  function toHistoryRecord(state) {
+    const rows = standings(state);
+    const byIndex = {};
+    rows.forEach((r) => { byIndex[r.index] = r; });
+    return {
+      type: GAME_KEY,
+      id: state.id || null,
+      startTime: state.startTime || null,
+      version: state.version || 'Standard (to 100)',
+      lowWins: true,
+      endScore: state.endScore,
+      doubling: state.doubling,
+      houseRules: { endScore: state.endScore, doubling: state.doubling },
+      players: state.players.map((p, i) => ({
+        name: p.name,
+        score: Number(p.score) || 0,
+        userId: p.userId || null,
+        isWinner: !!(byIndex[i] && byIndex[i].isWinner),
+        place: byIndex[i] ? byIndex[i].place : null
+      })),
+      rounds: clone(state.rounds || []),
+      winner: winnerNames(state).join(', '),
+      winnerNames: winnerNames(state)
+    };
+  }
+
+  function finish(state) {
+    if (!state || !state.players) return { ok: false, record: null, error: 'No Skyjo game to finish.' };
+    const rec = toHistoryRecord(state);
+    rec.endTime = new Date().toISOString();
+    return { ok: true, record: rec, error: null };
+  }
+
+  const api = {
+    GAME_KEY, MIN_PLAYERS, MAX_PLAYERS, DEFAULT_END,
+    createGame, setDraftTotal, setWentOut, previewRound, commitRound,
+    canUndo, undo, editRound, isGameOver, standings, finish, toHistoryRecord, scoreRound
+  };
+
+  global.SkyjoLogic = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script id="skyjo-ui">
+/* Skyjo UI (window.SkyjoUI). Reads window.SkyjoLogic. */
+(function (global) {
+  'use strict';
+  var doc = global.document;
+  var typeIdx = -1;
+  var editIdx = -1;
+  var editWent = null;
+
+  function api() { return global.SkyjoLogic || null; }
+  function eng() { return global.ScoreTracker || null; }
+  function $(id) { return doc.getElementById(id); }
+  function game() {
+    var st = eng() && eng().getState && eng().getState();
+    return st && st.currentGame && st.currentGame.type === 'skyjo' ? st.currentGame : null;
+  }
+  function sjState() {
+    var g = game();
+    return g && g.sj ? g.sj : null;
+  }
+  function apply(result) {
+    if (!result || !result.ok) {
+      showMsg((result && result.error) || 'That Skyjo score is not legal.');
+      return false;
+    }
+    if (global.SkyjoEngineSync) global.SkyjoEngineSync(result.state);
+    render();
+    return true;
+  }
+  function landAfterSave() {
+    if ((global.innerWidth || 0) >= 700) return;
+    var save = $('sj-save');
+    var dock = doc.querySelector('#v262-ctl .v262-ctl-in');
+    var word = doc.querySelector('.sj-wordmark');
+    if (!save || !dock) return;
+    var inset = function () {
+      var n = 0;
+      try { n = parseFloat(global.getComputedStyle(doc.documentElement).getPropertyValue('--tt-sat')); } catch (_) {}
+      return isFinite(n) ? n : 0;
+    };
+    var run = function () {
+      var sr = save.getBoundingClientRect();
+      var dr = dock.getBoundingClientRect();
+      var delta = sr.bottom - (dr.top - 16);
+      if (Math.abs(delta) > 0.5) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) + delta)); } catch (_) {}
+      }
+      if (!word) return;
+      var sat = inset();
+      var wr = word.getBoundingClientRect();
+      if (wr.top >= sat) return;
+      sr = save.getBoundingClientRect();
+      dr = dock.getBoundingClientRect();
+      var up = sat - wr.top;
+      var room = (dr.top - 16) - sr.bottom;
+      if (room >= up) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
+      }
+      var head = $('sj-hist-head');
+      if (!head || head.hidden) return;
+      sr = save.getBoundingClientRect();
+      dr = dock.getBoundingClientRect();
+      var hr = head.getBoundingClientRect();
+      var cut = hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5;
+      if (!cut) return;
+      var show = hr.bottom - (dr.top - 8);
+      var hide = dr.top - hr.top + 1;
+      sr = save.getBoundingClientRect();
+      room = (dr.top - 16) - sr.bottom;
+      if (show > 0 && room >= show) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - show)); } catch (_) {}
+      } else if (hide > 0) {
+        try { global.scrollTo(0, (global.scrollY || 0) + hide); } catch (_) {}
+      }
+    };
+    if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });
+    else run();
+    global.setTimeout(run, 60);
+    global.setTimeout(run, 180);
+  }
+  function showMsg(text) {
+    var m = $('sj-msg'); if (!m) return;
+    if (!text) { m.hidden = true; m.textContent = ''; return; }
+    m.hidden = false; m.textContent = text;
+  }
+  function viewportBox() {
+    var vv = global.visualViewport;
+    return {
+      height: vv ? Math.round(vv.height) : Math.round(global.innerHeight || 0),
+      offsetTop: vv ? Math.round(vv.offsetTop) : 0
+    };
+  }
+  function placeSheet(sheet) {
+    if (!sheet || sheet.hidden) return;
+    var vp = viewportBox();
+    sheet.style.setProperty('--sj-vv-top', vp.offsetTop + 'px');
+    sheet.style.setProperty('--sj-vv-height', Math.max(240, vp.height) + 'px');
+  }
+  function openSheet(id) {
+    var sheet = $(id); if (!sheet) return;
+    sheet.hidden = false;
+    doc.documentElement.classList.add('tt-sheet-open');
+    placeSheet(sheet);
+  }
+  function closeSheet(id) {
+    var sheet = $(id); if (!sheet) return;
+    sheet.hidden = true;
+    if (($('sj-type-sheet') && $('sj-type-sheet').hidden) && ($('sj-edit-sheet') && $('sj-edit-sheet').hidden)) {
+      doc.documentElement.classList.remove('tt-sheet-open');
+    }
+  }
+
+  function render() {
+    var shell = $('sj-shell');
+    var s = sjState();
+    var A = api();
+    if (!shell) return;
+    shell.hidden = !s;
+    if (!s || !A) return;
+    var preview = A.previewRound(s);
+    var roundsSaved = (s.rounds || []).length;
+    var low = null;
+    if (roundsSaved > 0) {
+      s.players.forEach(function (p) {
+        var n = Number(p.score) || 0;
+        if (low == null || n < low) low = n;
+      });
+    }
+    $('sj-round-label').textContent = 'Round ' + (roundsSaved + 1);
+    $('sj-end-label').textContent = 'First to ' + (s.endScore || 100);
+    var list = $('sj-players');
+    list.textContent = '';
+    s.players.forEach(function (p, i) {
+      var row = doc.createElement('div');
+      var tied = low != null && (Number(p.score) || 0) === low;
+      row.className = 'sj-row' + (tied ? ' is-lead' : '');
+      row.setAttribute('role', 'listitem');
+      var who = doc.createElement('div');
+      var name = doc.createElement('span');
+      name.className = 'sj-name';
+      name.textContent = p.name;
+      who.appendChild(name);
+      if (preview.wentOut === i && preview.doubled) {
+        var note = doc.createElement('span');
+        note.className = 'sj-note';
+        note.textContent = 'Went out · ' + preview.raw[i] + ' × 2 = ' + preview.applied[i];
+        who.appendChild(note);
+      } else if (preview.wentOut === i) {
+        var note2 = doc.createElement('span');
+        note2.className = 'sj-note';
+        note2.textContent = 'Went out';
+        who.appendChild(note2);
+      }
+      var score = doc.createElement('button');
+      score.type = 'button';
+      score.className = 'sj-score';
+      var val = s.draft && s.draft.totals ? s.draft.totals[i] : null;
+      score.textContent = val == null ? '—' : String(val);
+      score.setAttribute('aria-label', p.name + ' card total, tap to type');
+      score.addEventListener('click', function () { openType(i); });
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'sj-minus';
+      minus.textContent = '−';
+      minus.setAttribute('aria-pressed', val != null && val < 0 ? 'true' : 'false');
+      minus.setAttribute('aria-label', 'Make ' + p.name + ' total negative');
+      minus.addEventListener('click', function () {
+        var cur = sjState(); if (!cur) return;
+        var now = cur.draft.totals[i];
+        if (now == null) now = 0;
+        apply(A.setDraftTotal(cur, i, -now));
+      });
+      var total = doc.createElement('span');
+      total.className = 'sj-total';
+      total.textContent = String(p.score || 0);
+      row.appendChild(who); row.appendChild(score); row.appendChild(minus); row.appendChild(total);
+      list.appendChild(row);
+    });
+    var out = $('sj-out-row');
+    out.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sj-out-btn';
+      btn.setAttribute('aria-label', p.name);
+      btn.title = p.name;
+      var outName = doc.createElement('span');
+      outName.className = 'sj-out-name';
+      outName.textContent = p.name;
+      btn.appendChild(outName);
+      btn.setAttribute('aria-pressed', s.draft && s.draft.wentOut === i ? 'true' : 'false');
+      btn.addEventListener('click', function () { apply(A.setWentOut(sjState(), i)); });
+      out.appendChild(btn);
+    });
+    var hist = $('sj-hist');
+    var histHead = $('sj-hist-head');
+    var hasRounds = !!(s.rounds && s.rounds.length);
+    if (histHead) histHead.hidden = !hasRounds;
+    hist.hidden = !hasRounds;
+    hist.textContent = '';
+    (s.rounds || []).forEach(function (r, idx) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sj-hist-row';
+      var bits = (r.detail && r.detail.totals ? r.detail.totals : r.deltas).map(function (n, i) {
+        return s.players[i].name + ' ' + n;
+      }).join(' · ');
+      btn.innerHTML = '<strong>R' + (idx + 1) + '</strong><span></span>';
+      btn.querySelector('span').textContent = bits;
+      btn.addEventListener('click', function () { openEdit(idx); });
+      hist.appendChild(btn);
+    });
+  }
+
+  function openType(i) {
+    var s = sjState(); if (!s) return;
+    typeIdx = i;
+    $('sj-type-title').textContent = s.players[i].name + ' card total';
+    var val = s.draft.totals[i];
+    $('sj-type-input').value = val == null ? '' : String(Math.abs(val));
+    $('sj-type-minus').setAttribute('aria-pressed', val != null && val < 0 ? 'true' : 'false');
+    openSheet('sj-type-sheet');
+    $('sj-type-input').focus();
+  }
+  function saveType() {
+    var A = api(); var s = sjState(); if (!A || !s || typeIdx < 0) return;
+    var raw = String($('sj-type-input').value || '').replace(/[^\d]/g, '');
+    var n = raw === '' ? 0 : parseInt(raw, 10);
+    if ($('sj-type-minus').getAttribute('aria-pressed') === 'true') n = -n;
+    if (apply(A.setDraftTotal(s, typeIdx, n))) closeSheet('sj-type-sheet');
+  }
+  function openEdit(idx) {
+    var s = sjState(); if (!s || !s.rounds[idx]) return;
+    editIdx = idx;
+    var r = s.rounds[idx];
+    var totals = (r.detail && r.detail.totals) || r.deltas;
+    editWent = r.detail && r.detail.wentOut != null ? r.detail.wentOut : r.by;
+    $('sj-edit-title').textContent = 'Edit round ' + (idx + 1);
+    var box = $('sj-edit-fields');
+    box.textContent = '';
+    s.players.forEach(function (p, i) {
+      var row = doc.createElement('div');
+      row.className = 'sj-edit-field';
+      var name = doc.createElement('span');
+      name.textContent = p.name;
+      var minus = doc.createElement('button');
+      minus.type = 'button';
+      minus.className = 'sj-minus';
+      minus.textContent = '−';
+      minus.setAttribute('aria-label', 'Make ' + p.name + ' total negative');
+      var input = doc.createElement('input');
+      input.type = 'text';
+      input.inputMode = 'numeric';
+      input.setAttribute('data-idx', String(i));
+      input.setAttribute('aria-label', p.name + ' card total');
+      var n = Number(totals[i]);
+      input.value = Number.isFinite(n) ? String(Math.abs(n)) : '';
+      minus.setAttribute('aria-pressed', n < 0 ? 'true' : 'false');
+      minus.addEventListener('click', function () {
+        var on = minus.getAttribute('aria-pressed') === 'true';
+        minus.setAttribute('aria-pressed', on ? 'false' : 'true');
+      });
+      row.appendChild(name);
+      row.appendChild(minus);
+      row.appendChild(input);
+      box.appendChild(row);
+    });
+    var out = $('sj-edit-out');
+    out.textContent = '';
+    s.players.forEach(function (p, i) {
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sj-out-btn';
+      btn.setAttribute('aria-label', p.name);
+      btn.title = p.name;
+      var editName = doc.createElement('span');
+      editName.className = 'sj-out-name';
+      editName.textContent = p.name;
+      btn.appendChild(editName);
+      btn.setAttribute('aria-pressed', editWent === i ? 'true' : 'false');
+      btn.addEventListener('click', function () {
+        editWent = i;
+        Array.prototype.forEach.call(out.querySelectorAll('button'), function (b, bi) {
+          b.setAttribute('aria-pressed', bi === i ? 'true' : 'false');
+        });
+      });
+      out.appendChild(btn);
+    });
+    openSheet('sj-edit-sheet');
+  }
+  function saveEdit() {
+    var A = api(); var s = sjState(); if (!A || !s || editIdx < 0) return;
+    var fields = $('sj-edit-fields').querySelectorAll('.sj-edit-field');
+    var totals = [];
+    for (var i = 0; i < fields.length; i++) {
+      var raw = String(fields[i].querySelector('input').value || '').replace(/[^\d]/g, '');
+      var n = raw === '' ? 0 : parseInt(raw, 10);
+      if (fields[i].querySelector('.sj-minus').getAttribute('aria-pressed') === 'true') n = -n;
+      totals.push(n);
+    }
+    if (apply(A.editRound(s, editIdx, { totals: totals, wentOut: editWent }))) closeSheet('sj-edit-sheet');
+  }
+
+  function bind() {
+    if (!$('sj-save') || $('sj-save').dataset.bound) return;
+    $('sj-save').dataset.bound = '1';
+    $('sj-save').addEventListener('click', function () {
+      var A = api(); var s = sjState(); if (!A || !s) return;
+      if (apply(A.commitRound(s))) landAfterSave();
+    });
+    $('sj-type-cancel').addEventListener('click', function () { closeSheet('sj-type-sheet'); });
+    $('sj-type-save').addEventListener('click', saveType);
+    $('sj-type-minus').addEventListener('click', function () {
+      var on = $('sj-type-minus').getAttribute('aria-pressed') === 'true';
+      $('sj-type-minus').setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+    $('sj-edit-cancel').addEventListener('click', function () { closeSheet('sj-edit-sheet'); });
+    $('sj-edit-save').addEventListener('click', saveEdit);
+    if (global.visualViewport) {
+      global.visualViewport.addEventListener('resize', function () {
+        placeSheet($('sj-type-sheet')); placeSheet($('sj-edit-sheet'));
+      });
+      global.visualViewport.addEventListener('scroll', function () {
+        placeSheet($('sj-type-sheet')); placeSheet($('sj-edit-sheet'));
+      });
+    }
+  }
+
+  global.SkyjoUI = { render: function () { bind(); render(); } };
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
 <!-- v24 local/guest-history linking + leaderboard recompute (window.TallyItPlayerLink) -->
 <script id="player-linking">
 /*
@@ -59079,6 +60483,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan:    'Wyrmspan',
     viticulture: 'Viticulture',
     libertalia:  'Libertalia',
+    skyjo:       'Skyjo',
     other:       'Custom'
   };
 
@@ -60184,6 +61589,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan: { min: 1, max: 5 },
     viticulture: { min: 1, max: 6 },
     libertalia: { min: 1, max: 6 },
+    skyjo: { min: 2, max: 8 },
     other: { min: 1 }
   };
 
@@ -60214,6 +61620,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     spoons: ['spoons'],
     viticulture: ['viticulture'],
     libertalia: ['libertalia'],
+    skyjo: ['skyjo'],
     other: ['custom']
   };
 
@@ -60973,6 +62380,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
+    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/skyjo/skyjo-setup-thumb.svg', setupImg: 'assets/skyjo/skyjo-setup-thumb.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+      versions: ['Standard (to 100)', 'Short (to 50)'], target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
   ];
@@ -61049,6 +62458,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   const isVt = () => !!(currentGame && currentGame.type === 'viticulture' && VTL());
   const LBL = () => global.LibertaliaLogic || null;
   const isLb = () => !!(currentGame && currentGame.type === 'libertalia' && LBL());
+  const SJL = () => global.SkyjoLogic || null;
+  const isSj = () => !!(currentGame && currentGame.type === 'skyjo' && SJL());
   let htSel = -1, htForceArmed = false, ohForceMsg = '';
   const deselected = new Set();
   let scoringPlayer = null, padMode = 'simple';
@@ -61323,7 +62734,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   function onAuthSignedOut() {
     currentUser = null; initializedUserId = null; players = []; history = []; currentGame = null; pendingSync = false;
     scoringPlayer = null; currentView = 'new'; closeDiceModal();
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia', 'theme-skyjo'); f7 = null; swExpOpen = false; rkCalcOpen = false; rkCalcExpr = ''; nzSheetKind = null; nzPopIdx = -1;
     if (typeof unsubFriendships === 'function') { unsubFriendships(); unsubFriendships = null; }
     if (typeof unsubMyGames === 'function') { unsubMyGames(); unsubMyGames = null; }
     lastFriendsError = null;
@@ -61389,6 +62800,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     document.body.classList.toggle('theme-viticulture', vton);
     const lbon = currentView === 'active' && isLb();
     document.body.classList.toggle('theme-libertalia', lbon);
+    const sjon = currentView === 'active' && isSj();
+    document.body.classList.toggle('theme-skyjo', sjon);
     if (!qwon) qwMsg = '';
     if (!hton) { htSel = -1; htForceArmed = false; }
     if (!ohon) ohForceMsg = '';
@@ -61661,7 +63074,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     try { if (setup && global.TallyItCoreUx && TallyItCoreUx.renderSetupExtras) TallyItCoreUx.renderSetupExtras(); } catch (_) {}
   }
   // v23: game-themed Setup screen (#setup-screen.setup-theme-<gameKey>) only while on the Setup step
-  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
+  const V23_THEMES = ['catan', '7wonders', 'flip7', 'carcassonne', 'rummikub', 'nertz', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
   function v23ApplySetupTheme(on) {
     const scr = byId('setup-screen'); if (!scr) return;
     [...scr.classList].filter((c) => c.indexOf('setup-theme-') === 0).forEach((c) => scr.classList.remove(c));
@@ -61669,7 +63082,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.setupImg || (g.id === 'libertalia' || g.id === 'skyjo' ? (g.art || g.img) : g.img)) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {
@@ -62187,6 +63600,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (g.id === 'wyrmspan') wyStartGame();
     if (g.id === 'viticulture') vtStartGame();
     if (g.id === 'libertalia') lbStartGame();
+    if (g.id === 'skyjo') sjStartGame();
     if (g.id === 'other') {
       currentGame.diceConfig = { count: 1, sides: 6, label: 'd6' }; currentGame.customRound = 1; currentGame.customRoundBy = [];
       const customName = ((byId('setup-custom-name') || {}).value || '').trim();
@@ -62483,6 +63897,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const bestHigh = Math.max(...top.map((r) => r.higher));
       return top.filter((r) => r.higher === bestHigh).map((r) => r.name).join(', ');
     }
+    if (game.type === 'skyjo') {
+      const scores = (game.players || []).map((p) => Number(p.score) || 0);
+      if (!scores.length) return '';
+      const best = Math.min.apply(null, scores);
+      return game.players.filter((p) => (Number(p.score) || 0) === best).map((p) => p.name).join(', ');
+    }
     if (game.type === 'libertalia') {
       if (game.lb && LBL()) {
         return LBL().standings(game.lb).filter((r) => r.isWinner).map((r) => r.name).join(', ');
@@ -62562,6 +63982,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (isWy()) wyPrepareFinish(finished);
       if (isVt()) vtPrepareFinish(finished);
       if (isLb()) lbPrepareFinish(finished);
+      if (isSj()) sjPrepareFinish(finished);
       if (isAe()) {
         const rec = AEL().finish(currentGame);
         if (rec && rec.record) finished = rec.record;
@@ -62729,7 +64150,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return;
     }
     byId('generic-board').classList.remove('is-empty');
-    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
+    if (isCatan()) renderCatan(); else if (isFlip7()) renderFlip7(); else if (isCarc()) renderCarc(); else if (isNertz()) renderNertz(); else if (isRk()) renderRummikub(); else if (isSw()) renderSevenWonders(); else if (isHt()) renderHearts(); else if (isOh()) renderOhHell(); else if (isQw()) renderQwirkle(); else if (isSp()) renderSpoons(); else if (isBg()) renderBackgammon(); else if (isTtr()) renderTicketToRide(); else if (isTm()) renderTerraformingMars(); else if (isEu()) renderEuchre(); else if (isWs()) renderWingspan(); else if (isHm()) renderHarmonies(); else if (isCa()) renderCascadia(); else if (isAz()) renderAzul(); else if (isYz()) renderYahtzee(); else if (isLd()) renderLiarsDice(); else if (isB2c()) renderBetweenTwoCities(); else if (isBtc()) renderBetweenTwoCastles(); else if (isWy()) renderWyrmspan(); else if (isVt()) renderViticulture(); else if (isLb()) renderLibertalia(); else if (isSj()) renderSkyjo(); else { renderGeneric(); if (currentGame && currentGame.type === 'other' && scoringPlayer !== null) openPad(scoringPlayer); }
     try { if (global.TallyItV114 && typeof TallyItV114.syncWinBanner === 'function') TallyItV114.syncWinBanner(); } catch (_) {}
     dockNotify();
   }
@@ -62974,7 +64395,35 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     setHidden(byId('f7-finish'), !anyWon || scoringPlayer !== null);
     byId('f7-board').classList.toggle('scoring', scoringPlayer !== null);
     setHidden(byId('f7-hint'), scoringPlayer !== null);
+    f7PlaceChrome(scoringPlayer !== null);
     renderF7Drawer();
+  }
+  function f7PhoneScoringChrome() {
+    try { return !!(window.matchMedia && window.matchMedia('(max-width: 699px)').matches); } catch (_) { return false; }
+  }
+  function f7PlaceChrome(scoring) {
+    const shell = byId('flip7-board');
+    const top = shell && shell.querySelector('.f7-top');
+    const topR = shell && shell.querySelector('.f7-top-r');
+    const sub = shell && shell.querySelector('.f7-sub');
+    const target = byId('f7-target');
+    const add = byId('f7-add-player');
+    const sort = byId('f7-sort');
+    if (!shell || !top || !topR || !sub || !target || !add || !sort) return;
+    const compact = !!(scoring && f7PhoneScoringChrome());
+    shell.classList.toggle('f7-score-compact', compact);
+    if (compact) {
+      if (target.parentNode !== sub) sub.insertBefore(target, sort);
+      if (add.parentNode !== sub) sub.appendChild(add);
+    } else {
+      if (target.parentNode !== topR) topR.appendChild(target);
+      if (add.parentNode !== topR) topR.appendChild(add);
+    }
+  }
+  if (typeof window !== 'undefined' && window.addEventListener) {
+    window.addEventListener('resize', () => {
+      try { if (isFlip7()) f7PlaceChrome(scoringPlayer !== null); } catch (_) {}
+    });
   }
   function f7PlayerScoredThisRound(idx) {
     if (!isFlip7() || !currentGame) return false;
@@ -63590,7 +65039,83 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     g.nzSel = 0; g.nzDone = [];
   }
   let nzSkipSheet = false;
-  function nzCommit(full) { persistActive(); if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); } }
+  function nzPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
+  }
+  function nzCaptureView() {
+    const sheet = byId('nz-sheet');
+    const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+    const teamSheet = byId('v117-team-sheet');
+    const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+    const active = document.activeElement;
+    const cap = {
+      y: nzPageScrollY(),
+      html: document.documentElement.scrollTop || 0,
+      body: document.body.scrollTop || 0,
+      sheet: card ? card.scrollTop : 0,
+      teamSheet: teamScroll ? teamScroll.scrollTop : (teamSheet ? teamSheet.scrollTop : 0),
+      vvTop: global.visualViewport ? global.visualViewport.offsetTop : 0,
+      focus: null
+    };
+    if (active && active !== document.body && (active.closest('#nz-sheet') || active.closest('#nz-shell') || active.closest('#v117-team-sheet'))) {
+      const teamHost = active.closest('[data-team]');
+      cap.focus = {
+        id: active.id || '',
+        team: teamHost ? teamHost.getAttribute('data-team') : '',
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        cls: typeof active.className === 'string' ? active.className : '',
+        tag: active.tagName,
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+  function nzRestoreFocus(focus) {
+    if (!focus) return;
+    let el = focus.id ? byId(focus.id) : null;
+    if (!el && focus.rename != null && focus.rename !== '') {
+      el = document.querySelector('#v117-team-sheet [data-rename="' + focus.rename + '"], #nz-sheet [data-team="' + focus.team + '"] .nz-team-name');
+    }
+    if (!el && focus.team !== '' && focus.cls) {
+      const host = document.querySelector('#nz-sheet [data-team="' + focus.team + '"], #v117-team-sheet [data-team="' + focus.team + '"]');
+      if (host) {
+        const cls = focus.cls.split(/\s+/).filter(Boolean)[0];
+        el = (cls && host.querySelector('.' + cls)) || host.querySelector('input');
+      }
+    }
+    if (!el || typeof el.focus !== 'function') return;
+    try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
+    if (focus.start != null && typeof el.setSelectionRange === 'function') {
+      try { el.setSelectionRange(focus.start, focus.end == null ? focus.start : focus.end); } catch (_) {}
+    }
+  }
+  function nzRestoreView(cap) {
+    if (!cap) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      document.documentElement.scrollTop = cap.y;
+      document.body.scrollTop = cap.body || cap.y;
+      const sheet = byId('nz-sheet');
+      const card = sheet && (sheet.querySelector('.nz-sheet-card') || sheet);
+      if (card) card.scrollTop = cap.sheet;
+      const teamSheet = byId('v117-team-sheet');
+      const teamScroll = teamSheet && teamSheet.querySelector('.v117-team-scroll');
+      if (teamScroll) teamScroll.scrollTop = cap.teamSheet;
+      else if (teamSheet) teamSheet.scrollTop = cap.teamSheet;
+      nzRestoreFocus(cap.focus);
+    };
+    apply();
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(apply);
+  }
+  function nzCommit(full) {
+    const cap = full && isNertz() ? nzCaptureView() : null;
+    persistActive();
+    if (full) renderNertz(); else { nzRenderRoster(); nzRenderScorer(true); }
+    if (cap) nzRestoreView(cap);
+  }
   function nzResetProgress() { currentGame.nzDone = []; currentGame.nzSel = 0; }
   function nzSpliceRounds(idx) {
     (currentGame.rounds || []).forEach((r) => ['prev', 'deltas', 'prevNertzCalls'].forEach((k) => { if (Array.isArray(r[k])) r[k].splice(idx, 1); }));
@@ -63663,7 +65188,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const sign = nzSignOf(input.value, d.delta);
     [['minus', sign < 0], ['plus', sign > 0]].forEach(([k, on]) => { const b = byId('nz-sign-' + k); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     input.classList.toggle('is-neg', sign < 0);
-    const caller = g.nertzDraftCallerIdx === g.nzSel;
+    const callerIdxs = (N.nzDraftCallerIdxs ? N.nzDraftCallerIdxs(g) : null) || (Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]));
+    const caller = callerIdxs.includes(g.nzSel);
     const gb = byId('nz-got-nertz-btn'); gb.classList.toggle('is-active', caller); gb.setAttribute('aria-pressed', String(caller));
     const pv = byId('nz-preview'); pv.textContent = signed(d.delta || 0); pv.classList.toggle('is-neg', d.delta < 0);
     const remaining = g.players.filter((_, i) => i !== g.nzSel && !g.nzDone.includes(i)).length;
@@ -63671,13 +65197,16 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (lbl) lbl.textContent = remaining ? 'CONFIRM · NEXT' : 'CONFIRM ROUND';
   }
   function nzRenderDrawer() {
-    const g = currentGame, el = byId('nz-history-drawer');
+    const g = currentGame, N = NZL(), el = byId('nz-history-drawer');
     setHidden(el, !g.nertzLogOpen);
     if (!g.nertzLogOpen) return;
     el.innerHTML = g.rounds.length ? g.rounds.map((r, k) => ({ r, k })).reverse().map(({ r, k }) => {
-      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0 }));
-      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e) =>
-        `<div class="nz-hist-row${e.calledNertz ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${e.calledNertz ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`).join('');
+      const callers = (N.nzRoundCallerIdxs ? N.nzRoundCallerIdxs(r, g.players.length) : []) || [];
+      const entries = (r.detail && r.detail.entries) || g.players.map((p, i) => ({ name: p.name, net: (r.deltas || [])[i] || 0, idx: i }));
+      return `<div class="nz-hist-round" data-round="${k + 1}" role="button" tabindex="0" aria-label="Edit round ${k + 1}">Round ${k + 1}</div>` + entries.map((e, i) => {
+        const marked = !!(e.calledNertz || callers.includes(Number.isInteger(e.idx) ? e.idx : i));
+        return `<div class="nz-hist-row${marked ? ' is-nertz-caller' : ''}"><span>${esc(e.name)}${marked ? ' <span class="nz-nertz-badge">♠ NERTZ</span>' : ''}</span><span class="${e.net < 0 ? 'neg' : ''}">${signed(Number(e.net ?? e.delta) || 0)}</span></div>`;
+      }).join('');
     }).join('') : '<div class="nz-hist-empty">No rounds yet.</div>';
   }
 
@@ -63782,7 +65311,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (d.touched && !(g.nzDone || []).includes(sel)) {
         if (!g.nertzDraft) g.nertzDraft = {};
         g.nertzDraft[sel] = { delta: 0, touched: false };
-        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = null;
+        if (Array.isArray(g.nertzDraftCallerIdxs)) g.nertzDraftCallerIdxs = g.nertzDraftCallerIdxs.filter((i) => i !== sel);
+        if (g.nertzDraftCallerIdx === sel) g.nertzDraftCallerIdx = (g.nertzDraftCallerIdxs && g.nertzDraftCallerIdxs.length) ? g.nertzDraftCallerIdxs[g.nertzDraftCallerIdxs.length - 1] : null;
         nzCommit(true);
         return { ok: true, step: 'draft' };
       }
@@ -63802,8 +65332,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return side;
     }
     const r = N.nzUndoLastRound(g);
+    const callerIdxs = Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs.slice() : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]);
     const caller = g.nertzDraftCallerIdx; // undo restores the undone round's Nertz caller highlight
-    N.nzClearDraft(g); g.nertzDraftCallerIdx = caller; nzResetProgress(); nzCommit(true); return r;
+    N.nzClearDraft(g);
+    g.nertzDraftCallerIdxs = callerIdxs;
+    g.nertzDraftCallerIdx = caller;
+    nzResetProgress(); nzCommit(true); return r;
   }
   function nzToggleHistory() { if (!isNertz()) return false; NZL().nzToggleLog(currentGame); nzCommit(true); return currentGame.nertzLogOpen; }
   function nzUiToggleDeckPop(idx, e) {
@@ -63867,8 +65401,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         </div>`).join('')
         + '<button type="button" class="nz-sheet-btn wide" id="nz-add-team" onclick="nzUiAddTeam()">+ Add Team</button><button type="button" class="nz-sheet-btn wide primary" onclick="nzCloseSheet()">Done</button>';
     }
+    const cap = nzCaptureView();
     s.innerHTML = `<div class="nz-sheet-card">${body}</div>`;
     setHidden(s, false);
+    nzRestoreView(cap);
   }
   function nzUiSaveTarget(v) {
     if (!isNertz()) return null;
@@ -66362,6 +67898,60 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (!currentGame.lb && LBL()) lbStartGame();
     if (global.LibertaliaUI) global.LibertaliaUI.render();
   }
+  global.SkyjoEngineSync = sjApply;
+  function sjApply(next) {
+    if (!currentGame || !next) return;
+    currentGame.sj = next;
+    currentGame.players = next.players.map((p, i) => {
+      const prev = currentGame.players[i] || {};
+      const row = { ...prev, name: p.name, score: p.score };
+      row.userId = p.userId || prev.userId;
+      if (p.isSelf) row.isSelf = true;
+      return row;
+    });
+    currentGame.rounds = (next.rounds || []).slice();
+    currentGame.winner = next.winner;
+    currentGame.lowWins = true;
+    currentGame.target = next.endScore;
+    persistActive();
+    try { renderActive(); } catch (_) {}
+  }
+  function sjStartGame() {
+    const L = SJL(); if (!L || !currentGame) return;
+    const hr = currentGame.houseRules || {};
+    const started = L.createGame(currentGame.players, {
+      id: currentGame.id,
+      startTime: currentGame.startTime,
+      version: currentGame.version || 'Standard (to 100)',
+      endScore: Number(hr.endScore) || Number(currentGame.target) || 100,
+      doubling: hr.doubling !== false
+    });
+    if (!started.ok) { alert(started.error || 'Could not start Skyjo.'); return; }
+    sjApply(started.state);
+  }
+  function renderSkyjo() {
+    if (!currentGame) return;
+    if (!currentGame.sj && SJL()) sjStartGame();
+    if (global.SkyjoUI) global.SkyjoUI.render();
+  }
+  function sjPrepareFinish(finished) {
+    const L = SJL(); if (!L || !currentGame || !currentGame.sj) return finished;
+    const rec = L.finish(currentGame.sj);
+    if (rec && rec.ok && rec.record) {
+      finished.players = rec.record.players;
+      finished.rounds = rec.record.rounds;
+      finished.winner = rec.record.winner;
+      finished.winnerNames = rec.record.winnerNames;
+      finished.lowWins = true;
+      finished.endScore = rec.record.endScore;
+      finished.doubling = rec.record.doubling;
+      finished.houseRules = rec.record.houseRules;
+      finished.version = rec.record.version;
+    }
+    delete finished.sj;
+    return finished;
+  }
+
   function lbPrepareFinish(finished) {
     const L = LBL(); if (!L || !currentGame || !currentGame.lb) return finished;
     const rec = L.finish(currentGame.lb);
@@ -66544,8 +68134,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 
   function historyRenderSig() {
     const entries = historyEntries();
+    const v27 = global.TallyItV27HistoryList;
+    const v27f = (v27 && typeof v27.getFilters === 'function') ? v27.getFilters() : null;
     return ((V116() && V116().fingerprint) ? V116().fingerprint : JSON.stringify)({
       filter: historyFilter,
+      v27: v27f,
       n: entries.length,
       ids: entries.map((g) => [g && g.id, g && g.endTime, g && g.winner, (g && g.players || []).map((p) => (p && p.name) + ':' + (p && p.score)).join(',')].join('|'))
     });
@@ -67707,6 +69300,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       vtApply(r.state);
       return true;
     });
+    reg('skyjo', () => !!(SJL() && currentGame && currentGame.sj && SJL().canUndo(currentGame.sj)), () => {
+      if (!SJL() || !currentGame || !currentGame.sj) return false;
+      const r = SJL().undo(currentGame.sj);
+      if (!r || !r.ok) return false;
+      sjApply(r.state);
+      return true;
+    });
     reg('libertalia', () => !!(LBL() && currentGame && currentGame.lb && LBL().canUndo(currentGame.lb)), () => {
       if (!LBL() || !currentGame || !currentGame.lb) return false;
       const r = LBL().undo(currentGame.lb);
@@ -68596,6 +70196,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     'winds of galecrest': 'libertalia',
     'libertalia winds of galecrest': 'libertalia',
     'libertalia: winds of galecrest': 'libertalia',
+    skyjo: 'skyjo',
     'phase10': 'phase10',
     'phase_10': 'phase10',
     'phase-10': 'phase10',
@@ -69448,8 +71049,31 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ],
 
     // -----------------------------------------------------------------------
-    // 9n. LIBERTALIA
+    // 9n. SKYJO
     // -----------------------------------------------------------------------
+    skyjo: [
+      {
+        key: 'standard',
+        versionLabel: 'Standard (to 100)',
+        name: 'Standard',
+        tagline: 'Lowest total wins. The game ends at 100.',
+        isDefault: true,
+        aliases: ['Standard (to 100)', 'Skyjo', 'Standard'],
+        differences: ['2-8 players.', 'Enter each card total after a round.', 'A missed close doubles when the total is positive.'],
+        scoringOverrides: { targetScore: 100, playersMin: 2, playersMax: 8, lowWins: true, houseRules: { endScore: 100, doubling: true }, notes: 'Lowest score wins.' }
+      },
+      {
+        key: 'short',
+        versionLabel: 'Short (to 50)',
+        name: 'Short game',
+        tagline: 'Same scoring, ends at 50.',
+        isDefault: false,
+        aliases: ['Short (to 50)', 'Short'],
+        differences: ['Game ends at 50 instead of 100.'],
+        scoringOverrides: { targetScore: 50, playersMin: 2, playersMax: 8, lowWins: true, houseRules: { endScore: 50, doubling: true }, notes: 'Ends at 50.' }
+      }
+    ],
+
     libertalia: [
       {
         key: 'winds',
@@ -70617,6 +72241,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       viticulture: 'viticulture',
       'viticulture essential edition': 'viticulture',
       libertalia: 'libertalia',
+      skyjo: 'skyjo',
       'winds of galecrest': 'libertalia',
       'libertalia winds of galecrest': 'libertalia'
     };
@@ -70977,6 +72602,20 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         defaultValue: true,
         hint: 'Essential Edition includes Ballrooms, Activity, and Grand Foyers. Turn off for the original base rooms only.',
         diff: (v) => v ? 'All 15 Essential Edition rows are scored.' : 'Ballrooms, Activity, and Grand Foyers stay off the pad.'
+      }
+    ],
+    skyjo: [
+      {
+        key: 'endScore', label: 'End score', type: 'number',
+        defaultValue: 100, min: 25, max: 200, step: 25, unit: 'pts',
+        hint: 'The game ends when any player reaches this total. Lowest score wins.',
+        diff: (v, d) => `Game ends at ${v} points (instead of ${d}).`
+      },
+      {
+        key: 'doubling', label: 'Double a missed close', type: 'boolean',
+        defaultValue: true,
+        hint: 'If the player who went out has a positive total that is not strictly the lowest, that round total doubles.',
+        diff: (v) => v ? 'A missed close doubles.' : 'A missed close does not double.'
       }
     ],
     libertalia: [],
@@ -73923,7 +75562,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     } catch (_) {}
   }
   function showSignedOutUI() {
-    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia');
+    document.body.classList.remove('theme-catan', 'theme-flip7', 'theme-carcassonne', 'theme-nertz', 'theme-rummikub', 'theme-seven-wonders', 'theme-hearts', 'theme-ohhell', 'theme-qwirkle', 'theme-spoons', 'theme-aeonsend', 'theme-backgammon', 'theme-tickettoride', 'theme-terraformingmars', 'theme-euchre', 'theme-wingspan', 'theme-harmonies', 'theme-cascadia', 'theme-azul', 'theme-yahtzee', 'theme-liars-dice', 'theme-betweentwocities', 'theme-betweentwocastles', 'theme-wyrmspan', 'theme-viticulture', 'theme-libertalia', 'theme-skyjo');
     const pendingSave = document.getElementById('login-view');
     if (liveJoinActive() && !(pendingSave && pendingSave.dataset.ltSave === '1')) {
       showLiveJoinGuest();
@@ -74722,6 +76361,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan:    { name: 'Wyrmspan',    low: false, unit: null },
     viticulture: { name: 'Viticulture', low: false, unit: null },
     libertalia:  { name: 'Libertalia',  low: false, unit: null },
+    skyjo:       { name: 'Skyjo',       low: true,  unit: 'Round' },
     other:       { name: 'Custom',      low: false, unit: 'Round' }
   };
   const ALIASES = { seven_wonders: '7wonders', 'seven-wonders': '7wonders', '7_wonders': '7wonders', flip_7: 'flip7', 'flip-7': 'flip7',
@@ -74740,7 +76380,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     betweentwocities: 'betweentwocities', 'between-two-cities': 'betweentwocities', between_two_cities: 'betweentwocities', 'between two cities': 'betweentwocities',
     betweentwocastles: 'betweentwocastles', 'between-two-castles': 'betweentwocastles', between_two_castles: 'betweentwocastles', 'between two castles': 'betweentwocastles',
     wyrmspan: 'wyrmspan', viticulture: 'viticulture', 'viticulture essential edition': 'viticulture',
-    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia' };
+    libertalia: 'libertalia', 'winds of galecrest': 'libertalia', 'libertalia winds of galecrest': 'libertalia',
+    skyjo: 'skyjo' };
   const CATAN_CATS = [
     { key: 'settlements', label: 'Settlements', vp: 1 }, { key: 'cities', label: 'Cities', vp: 2 },
     { key: 'longestRoad', label: 'Longest Road', vp: 2 }, { key: 'largestArmy', label: 'Largest Army', vp: 2 },
@@ -75148,6 +76789,75 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       return null;
     });
   }
+  function nertzIdxList(raw, n) {
+    const out = [];
+    const add = (v) => {
+      const i = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(i) || i < 0 || i >= n || out.includes(i)) return;
+      out.push(i);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    return out.sort((a, b) => a - b);
+  }
+  function nertzRoundCallers(round, n) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return nertzIdxList(round.callerIdxs, n);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return nertzIdxList(detail.callerIdxs, n);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => { if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i); });
+    if (fromEntries.length) return nertzIdxList(fromEntries, n);
+    if (round.callerIdx != null && round.callerIdx !== '') return nertzIdxList(round.callerIdx, n);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return nertzIdxList(detail.callerIdx, n);
+    return [];
+  }
+  function nertzRoundHasCallerMeta(round) {
+    if (!round || typeof round !== 'object') return false;
+    if (Array.isArray(round.callerIdxs) || round.callerIdx != null) return true;
+    const d = round.detail;
+    if (!d || typeof d !== 'object') return false;
+    if (Array.isArray(d.callerIdxs) || d.callerIdx != null) return true;
+    return Array.isArray(d.entries) && d.entries.some((e) => e && Object.prototype.hasOwnProperty.call(e, 'calledNertz'));
+  }
+  function writeNertzRoundCallers(round, idxs, n) {
+    const callerIdxs = nertzIdxList(idxs, n);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (!Array.isArray(round.detail.entries)) {
+      round.detail.entries = Array.from({ length: n }, (_, i) => ({
+        idx: i, delta: num((round.deltas || [])[i]), net: num((round.deltas || [])[i]), calledNertz: callerIdxs.includes(i)
+      }));
+    } else {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+  function nertzCallsFromRounds(rec) {
+    const n = (rec.players || []).length;
+    if (!n || !Array.isArray(rec.rounds) || !rec.rounds.length) return null;
+    if (!rec.rounds.some(nertzRoundHasCallerMeta)) return null;
+    const counts = Array(n).fill(0);
+    rec.rounds.forEach((r) => { nertzRoundCallers(r, n).forEach((i) => { counts[i] += 1; }); });
+    return counts;
+  }
+  function recountNertzCalls(rec) {
+    const counts = nertzCallsFromRounds(rec);
+    if (!counts) return false;
+    const n = rec.players.length;
+    rec.rounds.forEach((r) => { writeNertzRoundCallers(r, nertzRoundCallers(r, n), n); });
+    rec.players.forEach((p, i) => { p.nertzCalls = counts[i]; });
+    if (Array.isArray(rec.teams)) rec.teams.forEach((t, i) => { if (t) t.nertzCalls = counts[i] || 0; });
+    return true;
+  }
   function usableRounds(rec, gk) {
     if (gk === 'spoons' || gk === '7wonders' || gk === 'aeonsend' || gk === 'terraformingmars' || gk === 'wingspan' || gk === 'harmonies' || gk === 'cascadia' || gk === 'azul' || gk === 'yahtzee' || gk === 'liarsdice' || gk === 'betweentwocities' || gk === 'betweentwocastles' || gk === 'wyrmspan' || gk === 'viticulture' || gk === 'libertalia') return false;
     const rs = normalizeRounds(rec);
@@ -75367,6 +77077,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       const pts = d.points != null ? ' · ' + d.points + ' pts' : '';
       const who = d.winner ? ' (' + d.winner + ')' : '';
       return 'Game ' + (k + 1) + who + ' · ' + kind + cube + pts;
+    }
+    if (gk === 'skyjo') {
+      const who = r.detail && typeof r.detail.wentOut === 'number' && names[r.detail.wentOut] ? names[r.detail.wentOut] : '';
+      const x2 = r.detail && r.detail.doubled ? ' · x2' : '';
+      return 'Round ' + (k + 1) + (who ? ' (' + who + ' went out' + x2 + ')' : '');
     }
     if (gk === 'hearts') return 'Hand ' + (r.handNumber || k + 1) + (r.passLabel ? ' (' + r.passLabel + ')' : '');
     if (gk === 'ohhell') return 'Round ' + (r.roundNumber || k + 1) + (r.cardsDealt ? ' (' + r.cardsDealt + ' cards' + (r.trump ? ', ' + r.trump : '') + ')' : '');
@@ -75677,7 +77392,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (gk === '7wonders') { o.coins = extra.coins[i]; if (p.wonder) o.wonder = p.wonder; }
       if (gk === 'terraformingmars') { o.mc = extra.mc[i]; o.tr = num(p.tr); }
       if (gk === 'catan' && p.breakdown) o.breakdown = { ...p.breakdown };
-      if (gk === 'nertz') o.nertzCalls = Math.max(0, num(p.nertzCalls));
+      if (gk === 'nertz') {
+        const fromRounds = nertzCallsFromRounds(rec);
+        o.nertzCalls = fromRounds ? fromRounds[i] : Math.max(0, num(p.nertzCalls));
+      }
       if (gk === 'euchre' && (p.team === 0 || p.team === 1)) o.team = p.team;
       return o;
     });
@@ -76047,6 +77765,17 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
             if ([...lockedIdx].some((i) => JSON.stringify((r.entries || [])[i]) !== JSON.stringify((cur.entries || [])[i]))) { errorCode = errorCode || 'seat_deleted'; errors.push('A deleted player\'s score, result, and seat cannot be edited.'); return; }
             cur.entries = clone(r.entries); cur.edited = true; changes.push('entries:' + r.index);
           }
+          if (gk === 'nertz' && (r.nertz || r.callerIdxs || r.calledNertz)) {
+            const flags = Array.isArray(r.nertz) ? r.nertz
+              : Array.isArray(r.calledNertz) ? r.calledNertz
+              : null;
+            const idxs = flags
+              ? flags.map((on, i) => (on ? i : -1)).filter((i) => i >= 0)
+              : nertzIdxList(r.callerIdxs, n);
+            if (flags && flags.length !== n) { errors.push('Round ' + (r.index + 1) + ' needs ' + n + ' Nertz marks'); return; }
+            writeNertzRoundCallers(cur, idxs, n);
+            cur.edited = true; changes.push('nertz:' + r.index);
+          }
         });
         rec.rounds = rec.rounds.filter((r) => !r._delete);
         (edits.addRounds || []).forEach((a) => {
@@ -76323,6 +78052,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     } else if (usableRounds(rec, gk)) {
       rec.rounds = rebuildRounds(rec.rounds, n);
       scores = sumRounds(rec.rounds, n);
+      if (gk === 'nertz') recountNertzCalls(rec);
       if (gk === 'catan' && (edits.categories || []).length) {
         // breakdown edits: rounds kept as history, final VP follows the breakdown via a correction round
         const target = rec.players.map((p) => catanScore(p.breakdown));
@@ -77835,7 +79565,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const draft = { mode: model.mode, names: model.players.map((p) => p.name), gone, locked: model.players.map((p, i) => gone[i] || !!p.userId || !!(p.members && p.members.some((m) => m.userId))),
       scores: model.players.map((p) => p.score), rounds: [], del: {}, add: [], cats: {}, order: [] };
     if (model.mode === 'rounds') {
-      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r) }));
+      draft.rounds = model.rounds.map((r) => ({ index: r.index, label: r.label, deltas: r.deltas.slice(), entries: entriesFor(model, rec, r), nertz: model.gameKey === 'nertz' ? nertzFlags(model, rec, r) : null }));
     }
     if (model.categories) model.categories.forEach((c) => { if (!c.tiebreakOnly || c.key === 'coins') draft.cats[c.key] = c.values.slice(); });
     if (model.gameKey === '7wonders') {
@@ -77870,6 +79600,23 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (model.gameKey === 'ohhell' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ bid: num(e.bid), tricksWon: num(e.tricksWon) }));
     if (model.gameKey === 'hearts' && Array.isArray(raw.entries)) return raw.entries.map((e) => ({ hearts: num(e.hearts), queenOfSpades: !!e.queenOfSpades, jackOfDiamonds: !!e.jackOfDiamonds }));
     return null;
+  }
+  function nertzFlags(model, rec, r) {
+    const n = model.players.length;
+    const flags = Array(n).fill(false);
+    const raw = (rec.rounds || [])[r.index] || {};
+    const detail = (r && r.detail) || raw.detail || {};
+    const mark = (i) => { if (i >= 0 && i < n) flags[i] = true; };
+    if (Array.isArray(raw.callerIdxs)) raw.callerIdxs.forEach(mark);
+    else if (Array.isArray(detail.callerIdxs)) detail.callerIdxs.forEach(mark);
+    else {
+      (detail.entries || []).forEach((e, i) => { if (e && e.calledNertz) mark(Number.isInteger(e.idx) ? e.idx : i); });
+      if (!flags.some(Boolean)) {
+        const one = raw.callerIdx != null ? raw.callerIdx : detail.callerIdx;
+        if (one != null && one !== '') mark(Number(one));
+      }
+    }
+    return flags;
   }
   const numIn = (attrs, v, label) => `<input class="v26-hist-in" type="number" inputmode="numeric" step="1" ${attrs} value="${esc(v)}" aria-label="${esc(label)}" enterkeyhint="next">`;
   function nameCell(i) {
@@ -77910,6 +79657,10 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
           return gk === 'ohhell'
             ? `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Bid</span>${numIn(`data-k="bid" data-r="${r.index}" data-i="${i}" min="0"`, e.bid, D.names[i] + ' bid, ' + r.label)}</label><label class="v26-hist-mini"><span>Took</span>${numIn(`data-k="took" data-r="${r.index}" data-i="${i}" min="0"`, e.tricksWon, D.names[i] + ' tricks, ' + r.label)}</label></td>`
             : `<td class="v26-hist-ecell"><label class="v26-hist-mini"><span>Hearts</span>${numIn(`data-k="hearts" data-r="${r.index}" data-i="${i}" min="0" max="13"`, e.hearts, D.names[i] + ' hearts, ' + r.label)}</label><label class="v26-hist-chk"><input type="checkbox" data-k="queen" data-r="${r.index}" data-i="${i}"${e.queenOfSpades ? ' checked' : ''}><span>Queen</span></label></td>`;
+        }
+        if (gk === 'nertz') {
+          const on = !!(r.nertz && r.nertz[i]);
+          return `<td class="v26-hist-ecell">${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}<label class="v26-hist-chk"><input type="checkbox" data-k="nertz" data-r="${r.index}" data-i="${i}"${on ? ' checked' : ''}><span>Nertz</span></label></td>`;
         }
         return `<td>${numIn(`data-k="delta" data-r="${r.index}" data-i="${i}"`, r.deltas[i], D.names[i] + ', ' + r.label)}</td>`;
       }).join('')}${D.add.map((a, k) => `<td>${D.gone[i] ? lockVal(0, D.names[i] + ', new round') : numIn(`data-k="adddelta" data-a="${k}" data-i="${i}"`, a[i], D.names[i] + ', new round')}</td>`).join('')}</tr>`).join('');
@@ -77960,7 +79711,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
         const orig = model.rounds.find((x) => x.index === r.index);
         if (D.del[r.index]) { rounds.push({ index: r.index, delete: true }); return; }
         if (r.entries) { const o = entriesFor(model, S.data.record, orig); if (JSON.stringify(o) !== JSON.stringify(r.entries)) rounds.push({ index: r.index, entries: r.entries }); return; }
-        if (r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]))) rounds.push({ index: r.index, deltas: r.deltas.map(num) });
+        const deltaChanged = r.deltas.some((v, i) => num(v) !== num(orig.deltas[i]));
+        const nertzChanged = gk === 'nertz' && Array.isArray(r.nertz) && JSON.stringify(r.nertz) !== JSON.stringify(nertzFlags(model, S.data.record, orig));
+        if (deltaChanged || nertzChanged) {
+          const edit = { index: r.index };
+          if (deltaChanged) edit.deltas = r.deltas.map(num);
+          if (nertzChanged) edit.nertz = r.nertz.map(Boolean);
+          rounds.push(edit);
+        }
       });
       // card games: a deleted hand with entry edits elsewhere still needs every remaining hand replayed
       if (rounds.length) edits.rounds = rounds;
@@ -78135,6 +79893,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       if (D.order) D.order = D.order.map((nm) => (nm === old ? v : nm));
     }
     else if (k === 'delta' && r) r.deltas[i] = v;
+    else if (k === 'nertz' && r) { r.nertz = Array.isArray(r.nertz) ? r.nertz : D.names.map(() => false); r.nertz[i] = !!v; }
     else if (k === 'adddelta') D.add[Number(el.getAttribute('data-a'))][i] = v;
     else if (k === 'bid' && r) r.entries[i].bid = num(v);
     else if (k === 'took' && r) r.entries[i].tricksWon = num(v);
@@ -79520,7 +81279,11 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const groups = groupsList(), grp = activeGroup(groups);
     const names = new Map(); entries().forEach((g) => playerNames(g).forEach((n) => { const k = lc(n); if (k && !names.has(k)) names.set(k, n); }));
     const radio = (name, val, label, on) => `<label class="v27-hl-opt"><input class="v27-hl-radio" type="radio" name="${name}" value="${esc(val)}"${on ? ' checked' : ''}><span>${esc(label)}</span></label>`;
-    const focusId = doc.activeElement && sheet.contains(doc.activeElement) ? doc.activeElement.id || (doc.activeElement.name + ':' + doc.activeElement.value) : '';
+    const active = doc.activeElement && sheet.contains(doc.activeElement) ? doc.activeElement : null;
+    const focusId = active ? active.id || (active.name + ':' + active.value) : '';
+    const playerSel = active && active.id === 'v27-hl-player' && typeof active.selectionStart === 'number'
+      ? { start: active.selectionStart, end: active.selectionEnd }
+      : null;
     sheet.innerHTML = `<div class="v27-hl-sheet-in">
       <div class="v27-hl-grab" aria-hidden="true"></div>
       <div class="v27-hl-sheet-bar"><h2 id="v27-hl-sheet-t" class="v27-hl-sheet-t" tabindex="-1">Filters</h2>
@@ -79545,7 +81308,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       </div></div>`;
     if (focusId) {
       const el = focusId.includes(':') ? sheet.querySelector(`input[name="${focusId.split(':')[0]}"][value="${focusId.split(':').slice(1).join(':')}"]`) : sheet.querySelector('#' + focusId);
-      if (el) { try { el.focus({ preventScroll: true }); if (el.id === 'v27-hl-player') { const v = el.value.length; el.setSelectionRange(v, v); } } catch (_) {} }
+      if (el) { try { el.focus({ preventScroll: true }); if (el.id === 'v27-hl-player') { const start = playerSel ? playerSel.start : el.value.length; const end = playerSel ? playerSel.end : start; el.setSelectionRange(start, end); } } catch (_) {} }
     }
     position();
   }
@@ -83249,6 +85012,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan: ['Wyrmspan', '#FBF6EC', '#2A2118', '#6A5840', 'rgba(42,33,24,.18)', '#F3E6CC', '#8A5A12', '#FFF8EA', SERIF],
     viticulture: ['Viticulture', '#FBF6EA', '#3A2414', '#6A4A30', 'rgba(90,48,28,.22)', '#F3E6CC', '#7A1F2B', '#FFF8EA', SERIF],
     libertalia: ['Libertalia', '#F6E7C4', '#3A2A16', '#6B5330', 'rgba(58,42,22,.2)', '#EFE0B8', '#8A6414', '#FFFAF0', SERIF],
+    skyjo: ['Skyjo', '#FFFDF8', '#12324A', '#1B4A6B', 'rgba(27,74,107,.22)', '#E7F4FC', '#1E6FA8', '#F4FBFF', SYS],
     other: ['Custom game', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS]
   };
   const APP = ['TallyIt', '#14161b', '#f4f1ea', '#a3a9b3', 'rgba(255,255,255,.16)', '#0c0d10', '#d4a853', '#1a1405', SYS];
@@ -85998,7 +87762,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 'Flip 7', '7wonders': '7 Wonders', carcassonne: 'Carcassonne', catan: 'Catan',
     ohhell: 'Oh Hell', hearts: 'Hearts', nertz: 'Nertz', rummikub: 'Rummikub', qwirkle: 'Qwirkle',
     spoons: 'Spoons', aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom'
+    terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom'
   };
   const LOW_DEFAULT = { hearts: true, rummikub: true };
   const COOP_TYPES = { aeonsend: true };
@@ -86014,7 +87778,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
     betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
     wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
-    libertalia: 'assets/games/libertalia.jpg', other: 'assets/games/custom.svg'
+    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/skyjo/skyjo-setup-thumb.svg', other: 'assets/games/custom.svg'
   };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
@@ -87039,7 +88803,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
 (function (global) {
   'use strict';
 
-  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
+  const PLAYABLE = ['catan', 'flip7', 'carcassonne', 'nertz', 'rummikub', '7wonders', 'hearts', 'ohhell', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
   const NAMES = {
     catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
     '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
@@ -87818,7 +89582,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }
@@ -88279,6 +90043,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
+    skyjo: { banner: '#7ec4ef', wave: '#3e9fdc', ink: '#12324a', muted: '#1b4a6b', accent: '#fffdf8', score: '#1e6fa8', scrim: '#12324a', motif: 'sky' },
     other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 
@@ -88494,7 +90259,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ctx.save();
     const ink = '#152238', acc = theme.accent;
     const cx = 540, cy = 390;
-    if (motif === 'cards') {
+    if (motif === 'sky') {
+      ctx.fillStyle = '#f7fcff';
+      [[210, 250, 120, 36], [300, 228, 70, 28], [820, 236, 140, 38], [910, 214, 78, 30], [540, 268, 96, 26]].forEach((c) => {
+        ctx.beginPath();
+        ctx.ellipse(c[0], c[1], c[2], c[3], 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = '#f0c94a';
+      ctx.beginPath();
+      ctx.arc(150, 300, 28, 0, Math.PI * 2);
+      ctx.fill();
+      const balloons = [
+        { x: 250, y: 300, n: '-2', fill: '#1e4e8c', num: '#f4fbff' },
+        { x: 390, y: 322, n: '0', fill: '#b9ddf3', num: '#12324a' },
+        { x: 530, y: 292, n: '3', fill: '#3e9a4a', num: '#f4fbff' },
+        { x: 670, y: 324, n: '7', fill: '#e2b325', num: '#12324a' },
+        { x: 810, y: 304, n: '11', fill: '#c93a32', num: '#fff6f4' }
+      ];
+      balloons.forEach((c) => {
+        ctx.strokeStyle = '#1b4a6b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(c.x + 36, c.y + 92);
+        ctx.quadraticCurveTo(c.x + 44, c.y + 128, c.x + 36, c.y + 158);
+        ctx.stroke();
+        roundRect(ctx, c.x, c.y, 72, 96, 12);
+        ctx.fillStyle = c.fill;
+        ctx.fill();
+        ctx.strokeStyle = '#12324a';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 36px ' + FONT;
+        ctx.fillText(c.n, c.x + 36 - ctx.measureText(c.n).width / 2, c.y + 60);
+      });
+    } else if (motif === 'cards') {
       const cards = [
         { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
         { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
@@ -88897,7 +90697,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ctx.fillStyle = theme.ink;
     ctx.font = '800 80px ' + FONT;
     const title = String(r.gameName || 'Game').toUpperCase();
-    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    if (r.gameKey === 'skyjo') {
+      ctx.save();
+      ctx.letterSpacing = '0.06em';
+      ctx.fillText(title, 56, 100);
+      ctx.restore();
+    } else {
+      fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    }
     ctx.font = '600 28px ' + FONT;
     ctx.fillStyle = theme.muted;
     const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');
@@ -89588,13 +91395,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies',
     cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice",
     betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles',
-    wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom', custom: 'Custom'
+    wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom', custom: 'Custom'
   };
 
   const GAME_IDS = [
     'flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons',
     'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia',
-    'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'other'
+    'azul', 'yahtzee', 'liarsdice', 'betweentwocities', 'betweentwocastles', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'
   ];
 
   const GAME_EXTRAS = {
@@ -90431,7 +92238,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     flip7: 1, '7wonders': 1, carcassonne: 1, catan: 1, ohhell: 1, hearts: 1, nertz: 1, rummikub: 1,
     qwirkle: 1, spoons: 1, aeonsend: 1, backgammon: 1, tickettoride: 1, terraformingmars: 1, euchre: 1,
     wingspan: 1, harmonies: 1, cascadia: 1, azul: 1, yahtzee: 1, liarsdice: 1, betweentwocities: 1,
-    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, other: 1
+    betweentwocastles: 1, wyrmspan: 1, viticulture: 1, libertalia: 1, skyjo: 1, other: 1
   };
 
   function themeKey(raw) {
@@ -91045,7 +92852,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const watch = byId('lt-guest-watch');
     const gameName = snap.gameTitle || 'Game';
     if (kicker) kicker.textContent = 'Live Table · ' + gameName;
-    if (hero) hero.textContent = ended ? 'Final Scores' : 'Live Scores';
+    if (hero) hero.textContent = gameId === 'skyjo' ? 'SKYJO' : (ended ? 'Final Scores' : 'Live Scores');
     if (pill) {
       pill.textContent = ended ? 'FINAL' : 'LIVE';
       pill.classList.toggle('is-live', !ended);
@@ -91497,6 +93304,8 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const key = (sess && sess.gameKey) || snap.type || '';
     const name = (sess && sess.gameName) || snap.gameName || '';
     const n = ((snap.players || []).length) || 0;
+    const teams = (key === 'nertz' || snap.type === 'nertz') && snap.nertzMode === 'teams';
+    const unit = teams ? (n === 1 ? 'team' : 'teams') : (n === 1 ? 'player' : 'players');
     const when = relTime(sess && sess.updatedAt);
     if (meta && name) {
       meta.innerHTML = '';
@@ -91505,7 +93314,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       strong.textContent = name;
       const quiet = doc.createElement('span');
       quiet.className = 'v102-resume-meta';
-      quiet.textContent = (n ? ' · ' + n + (n === 1 ? ' player' : ' players') : '') + (when ? ' · ' + when : '');
+      quiet.textContent = (n ? ' · ' + n + ' ' + unit : '') + (when ? ' · ' + when : '');
       meta.appendChild(strong);
       meta.appendChild(quiet);
     }
@@ -93141,10 +94950,63 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return g;
   }
 
+  function teamPageScrollY() {
+    const vv = global.visualViewport;
+    if (vv && Number.isFinite(vv.pageTop)) return vv.pageTop;
+    return global.scrollY || doc.documentElement.scrollTop || 0;
+  }
+
+  function nertzTeamEditor() {
+    const game = liveGame();
+    return !!(game && gameType(game) === 'nertz');
+  }
+
+  function captureTeamView() {
+    if (!nertzTeamEditor()) return null;
+    const active = doc.activeElement;
+    const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+    const cap = {
+      y: teamPageScrollY(),
+      sheet: scroller ? scroller.scrollTop : (sheet ? sheet.scrollTop : 0),
+      focus: null
+    };
+    if (active && sheet && sheet.contains(active)) {
+      cap.focus = {
+        rename: active.getAttribute && active.getAttribute('data-rename'),
+        start: typeof active.selectionStart === 'number' ? active.selectionStart : null,
+        end: typeof active.selectionEnd === 'number' ? active.selectionEnd : null
+      };
+    }
+    return cap;
+  }
+
+  function restoreTeamView(cap) {
+    if (!cap || !nertzTeamEditor()) return;
+    const apply = () => {
+      try { global.scrollTo(0, cap.y); } catch (_) {}
+      if (doc.documentElement) doc.documentElement.scrollTop = cap.y;
+      if (doc.body) doc.body.scrollTop = cap.y;
+      const scroller = sheet && sheet.querySelector('.v117-team-scroll');
+      if (scroller) scroller.scrollTop = cap.sheet;
+      if (cap.focus && cap.focus.rename != null && cap.focus.rename !== '') {
+        const input = sheet && sheet.querySelector('[data-rename="' + cap.focus.rename + '"]');
+        if (input && input.focus) {
+          try { input.focus({ preventScroll: true }); } catch (_) { try { input.focus(); } catch (__) {} }
+          if (cap.focus.start != null && input.setSelectionRange) {
+            try { input.setSelectionRange(cap.focus.start, cap.focus.end == null ? cap.focus.start : cap.focus.end); } catch (_) {}
+          }
+        }
+      }
+    };
+    apply();
+    if (typeof global.requestAnimationFrame === 'function') global.requestAnimationFrame(apply);
+  }
+
   function renderSheet() {
     ensureSheet();
     const game = liveGame();
     if (!game) return;
+    const cap = captureTeamView();
     const teams = getTeams(game);
     const errId = 'v117-team-error';
     let html = '<div class="v117-team-card">' +
@@ -93180,6 +95042,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     sheet.innerHTML = html;
     sheet.hidden = false;
     placeSheet();
+    restoreTeamView(cap);
   }
 
   function showError(msg) {
@@ -93195,11 +95058,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       showError((result && result.error) || 'That team change is not allowed.');
       return false;
     }
+    const cap = captureTeamView();
     setLive(result.game);
     if (!setupOpen) applyToEngine(result.game);
     else applySetupDraft(result.game);
     swapPick = null;
     renderSheet();
+    restoreTeamView(cap);
     return true;
   }
 
@@ -93537,7 +95402,9 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
   function checked(id) {
     var el = doc.getElementById(id);
-    return !!(el && el.checked);
+    if (!el) return false;
+    if (el.getAttribute && el.getAttribute('aria-pressed') != null) return el.getAttribute('aria-pressed') === 'true';
+    return !!el.checked;
   }
 
   function fieldsHtml(g, index) {
@@ -93566,10 +95433,19 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     if (type === 'nertz' || type === 'rummikub') {
       var rr = g.rounds[index];
       var entries = (rr.detail && rr.detail.entries) || g.players.map(function (p, i) { return { name: p.name, delta: (rr.deltas || [])[i] || 0 }; });
+      var nzCallers = [];
+      if (type === 'nertz') {
+        if (global.NertzLogic && typeof global.NertzLogic.nzRoundCallerIdxs === 'function') nzCallers = global.NertzLogic.nzRoundCallerIdxs(rr, g.players.length) || [];
+        else if (Array.isArray(rr.callerIdxs)) nzCallers = rr.callerIdxs;
+        else if (rr.detail && Array.isArray(rr.detail.callerIdxs)) nzCallers = rr.detail.callerIdxs;
+        else if (rr.callerIdx != null) nzCallers = [rr.callerIdx];
+        else if (rr.detail && rr.detail.callerIdx != null) nzCallers = [rr.detail.callerIdx];
+      }
       return g.players.map(function (p, i) {
         var e = entries[i] || {};
+        var marked = !!(e.calledNertz || nzCallers.indexOf(i) >= 0);
         var extra = type === 'nertz'
-          ? '<label class="v121-check"><input type="checkbox" id="v121-nz-nertz-' + i + '"' + (e.calledNertz ? ' checked' : '') + '> Nertz</label>'
+          ? '<button type="button" class="v121-nz-pill" id="v121-nz-nertz-' + i + '" aria-pressed="' + (marked ? 'true' : 'false') + '" aria-label="' + esc(p.name) + ' got Nertz">NERTZ</button>'
           : '';
         return '<div class="v121-row"><span class="v121-name">' + esc(p.name) + '</span><span class="v121-fields">' +
           '<input type="number" inputmode="numeric" id="v121-delta-' + i + '" value="' + (Number(e.delta != null ? e.delta : e.net) || 0) + '" aria-label="Round score for ' + esc(p.name) + '">' +
@@ -93711,6 +95587,12 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       '</div></div>';
     sheet.querySelector('.v121-cancel').addEventListener('click', close);
     sheet.querySelector('.v121-save').addEventListener('click', applySave);
+    sheet.querySelectorAll('.v121-nz-pill').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var on = btn.getAttribute('aria-pressed') === 'true';
+        btn.setAttribute('aria-pressed', on ? 'false' : 'true');
+      });
+    });
     placeSheet();
     var first = sheet.querySelector('input, select');
     if (first) try { first.focus(); } catch (_) {}

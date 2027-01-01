@@ -40,6 +40,7 @@
     wyrmspan: { min: 1, max: 5 },
     viticulture: { min: 1, max: 6 },
     libertalia: { min: 1, max: 6 },
+    skyjo: { min: 2, max: 8 },
     other: { min: 1 }
   };
 
@@ -70,6 +71,7 @@
     spoons: ['spoons'],
     viticulture: ['viticulture'],
     libertalia: ['libertalia'],
+    skyjo: ['skyjo'],
     other: ['custom']
   };
 

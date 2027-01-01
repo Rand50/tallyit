@@ -594,7 +594,7 @@ body.theme-nertz .nz-got-nertz {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  transition: background 0.14s, color 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
+  transition: background 0.14s, border-color 0.14s, box-shadow 0.14s, transform 0.08s;
 }
 body.theme-nertz .nz-got-nertz:active { transform: scale(0.98); }
 body.theme-nertz .nz-got-nertz.is-active {

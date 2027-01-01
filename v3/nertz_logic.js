@@ -9,8 +9,10 @@
    - Partners / Teams mode (unlimited teams, each with 2+ editable partners;
      auto-pairs Social Group members when started from a group)
    - Pure round-by-round signed delta scoring (+14, -6, 0) — no Lake / Nertz split
-   - Per-round Nertz caller highlight (`nertzDraftCallerIdx` + `nzToggleNertzCaller`)
-     tracking `calledNertz` per round and running `nertzCalls` count
+   - Per-round Nertz caller highlight (`nertzDraftCallerIdxs` + `nzToggleNertzCaller`)
+     tracking `calledNertz` per round and running `nertzCalls` count.
+     Multiple players or teams may be marked in one round; a legacy scalar
+     `nertzDraftCallerIdx` / `callerIdx` still loads as a one-item list.
    - Running totals (can go negative), Undo Last Round, expandable round log
    - 8 parlor deck-back colors per player/team, editable Target Score (100)
    - Leader & target-reached winner banner state
@@ -113,15 +115,76 @@
     return { delta: 0, touched: false };
   }
 
+  function uniqueIdxs(raw, len) {
+    const out = [];
+    const add = (v) => {
+      const n = typeof v === 'number' ? v : parseInt(String(v), 10);
+      if (!Number.isInteger(n) || n < 0 || n >= len) return;
+      if (!out.includes(n)) out.push(n);
+    };
+    if (Array.isArray(raw)) raw.forEach(add);
+    else if (raw != null && raw !== '') add(raw);
+    out.sort((a, b) => a - b);
+    return out;
+  }
+
+  function nzRoundCallerIdxs(round, len) {
+    if (!round || typeof round !== 'object') return [];
+    if (Array.isArray(round.callerIdxs)) return uniqueIdxs(round.callerIdxs, len);
+    const detail = round.detail && typeof round.detail === 'object' ? round.detail : null;
+    if (detail && Array.isArray(detail.callerIdxs)) return uniqueIdxs(detail.callerIdxs, len);
+    const entries = detail && Array.isArray(detail.entries) ? detail.entries : [];
+    const fromEntries = [];
+    entries.forEach((e, i) => {
+      if (e && e.calledNertz) fromEntries.push(Number.isInteger(e.idx) ? e.idx : i);
+    });
+    if (fromEntries.length) return uniqueIdxs(fromEntries, len);
+    if (round.callerIdx != null && round.callerIdx !== '') return uniqueIdxs(round.callerIdx, len);
+    if (detail && detail.callerIdx != null && detail.callerIdx !== '') return uniqueIdxs(detail.callerIdx, len);
+    return [];
+  }
+
+  function writeRoundCallers(round, idxs, len) {
+    const callerIdxs = uniqueIdxs(idxs, len);
+    round.callerIdxs = callerIdxs.slice();
+    round.callerIdx = callerIdxs.length ? callerIdxs[0] : null;
+    round.detail = round.detail && typeof round.detail === 'object' ? round.detail : {};
+    round.detail.callerIdxs = callerIdxs.slice();
+    round.detail.callerIdx = round.callerIdx;
+    if (Array.isArray(round.detail.entries)) {
+      round.detail.entries.forEach((e, i) => {
+        if (!e || typeof e !== 'object') return;
+        const idx = Number.isInteger(e.idx) ? e.idx : i;
+        e.calledNertz = callerIdxs.includes(idx);
+      });
+    }
+    return callerIdxs;
+  }
+
   function normalizeCallerIdx(game) {
     const len = Array.isArray(game.players) ? game.players.length : 0;
-    const raw = game.nertzDraftCallerIdx;
-    if (Number.isInteger(raw) && raw >= 0 && raw < len) {
-      game.nertzDraftCallerIdx = raw;
-    } else {
-      game.nertzDraftCallerIdx = null;
-    }
+    let idxs = [];
+    if (Array.isArray(game.nertzDraftCallerIdxs)) idxs = uniqueIdxs(game.nertzDraftCallerIdxs, len);
+    else idxs = uniqueIdxs(game.nertzDraftCallerIdx, len);
+    game.nertzDraftCallerIdxs = idxs;
+    game.nertzDraftCallerIdx = idxs.length ? idxs[idxs.length - 1] : null;
+    if (idxs.length === 1) game.nertzDraftCallerIdx = idxs[0];
     return game.nertzDraftCallerIdx;
+  }
+
+  function draftCallerIdxs(game) {
+    normalizeCallerIdx(game);
+    return (game.nertzDraftCallerIdxs || []).slice();
+  }
+
+  function setDraftCallers(game, idxs) {
+    const len = Array.isArray(game.players) ? game.players.length : 0;
+    game.nertzDraftCallerIdxs = uniqueIdxs(idxs, len);
+    game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs.length
+      ? game.nertzDraftCallerIdxs[game.nertzDraftCallerIdxs.length - 1]
+      : null;
+    if (game.nertzDraftCallerIdxs.length === 1) game.nertzDraftCallerIdx = game.nertzDraftCallerIdxs[0];
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   function ensureDraft(game) {
@@ -226,6 +289,11 @@
     }
 
     ensureDraft(game);
+    const nPlayers = game.players.length;
+    game.rounds.forEach((r) => {
+      if (!r || typeof r !== 'object') return;
+      writeRoundCallers(r, nzRoundCallerIdxs(r, nPlayers), nPlayers);
+    });
     return game;
   }
 
@@ -406,6 +474,7 @@
     game.winner = null;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     game.nertzManualCallIdx = null;
     game.nertzSideUndo = [];
     nzNormalize(game, options);
@@ -441,6 +510,7 @@
     game.players.splice(idx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -469,6 +539,7 @@
     game.players.splice(teamIdx, 1);
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
     return true;
   }
@@ -561,18 +632,21 @@
 
   // ---------------- Round Scoring Draft, Nertz Caller & Apply ----------------
   /**
-   * Toggles which player/team called Nertz this round (at most one per round;
-   * tapping the same idx clears it back to null).
+   * Toggles whether this player/team is marked as having gotten Nertz this round.
+   * Any number of competitors may be marked, including none. Tapping the same
+   * idx again clears only that mark.
    */
   function nzToggleNertzCaller(game, idx) {
     if (!game || !Array.isArray(game.players)) return null;
     ensureDraft(game);
     if (!Number.isInteger(idx) || idx < 0 || idx >= game.players.length) {
-      game.nertzDraftCallerIdx = null;
+      setDraftCallers(game, []);
       return null;
     }
-    game.nertzDraftCallerIdx = game.nertzDraftCallerIdx === idx ? null : idx;
-    return game.nertzDraftCallerIdx;
+    const cur = draftCallerIdxs(game);
+    const next = cur.includes(idx) ? cur.filter((i) => i !== idx) : cur.concat([idx]);
+    setDraftCallers(game, next);
+    return game.nertzDraftCallerIdxs.slice();
   }
 
   /**
@@ -589,7 +663,7 @@
       delta: d.delta,
       net: d.delta,
       touched: d.touched,
-      calledNertz: game.nertzDraftCallerIdx === idx,
+      calledNertz: draftCallerIdxs(game).includes(idx),
       projectedTotal: (Number(p.score) || 0) + d.delta
     };
   }
@@ -608,22 +682,24 @@
     if (!game) return;
     game.nertzDraft = {};
     game.nertzDraftCallerIdx = null;
+    game.nertzDraftCallerIdxs = [];
     ensureDraft(game);
   }
 
   function nzGetDraftSummary(game) {
     if (!game || !Array.isArray(game.players)) {
-      return { rows: [], hasAnyInput: false, callerIdx: null };
+      return { rows: [], hasAnyInput: false, callerIdx: null, callerIdxs: [] };
     }
     ensureDraft(game);
+    const callerIdxs = draftCallerIdxs(game);
     const callerIdx = game.nertzDraftCallerIdx;
-    let hasAnyInput = callerIdx !== null;
+    let hasAnyInput = callerIdxs.length > 0;
 
     const rows = game.players.map((p, idx) => {
       const d = game.nertzDraft[idx] || emptyDraftEntry();
       if (d.touched) hasAnyInput = true;
       const delta = d.delta;
-      const calledNertz = callerIdx === idx;
+      const calledNertz = callerIdxs.includes(idx);
       return {
         idx,
         name: p.name,
@@ -635,7 +711,7 @@
       };
     });
 
-    return { rows, hasAnyInput, callerIdx };
+    return { rows, hasAnyInput, callerIdx, callerIdxs };
   }
 
   function nzApplyRound(game) {
@@ -646,11 +722,12 @@
     const prev = game.players.map((p) => Number(p.score) || 0);
     const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
     const deltas = summary.rows.map((r) => r.delta);
-    const callerIdx = summary.callerIdx;
+    const callerIdxs = Array.isArray(summary.callerIdxs) ? summary.callerIdxs.slice() : [];
+    const callerIdx = callerIdxs.length ? callerIdxs[0] : null;
 
     game.players.forEach((p, idx) => {
       p.score = prev[idx] + deltas[idx]; // Running totals CAN be negative!
-      if (idx === callerIdx) {
+      if (callerIdxs.includes(idx)) {
         p.nertzCalls = prevNertzCalls[idx] + 1;
       }
     });
@@ -661,9 +738,11 @@
       deltas,
       prevNertzCalls,
       callerIdx,
+      callerIdxs: callerIdxs.slice(),
       detail: {
         nertzMode: game.nertzMode,
         callerIdx,
+        callerIdxs: callerIdxs.slice(),
         entries: summary.rows.map((r) => ({
           idx: r.idx,
           name: r.name,
@@ -700,13 +779,14 @@
         const delta = Number(e.delta != null ? e.delta : e.net) || 0;
         return { idx, name: p.name, delta, net: delta, calledNertz: !!e.calledNertz };
       });
-      const callerIdx = nextEntries.findIndex((e) => e.calledNertz);
-      return {
+      const callerIdxs = nextEntries.filter((e) => e.calledNertz).map((e) => e.idx);
+      const next = {
         ...r,
         deltas: nextEntries.map((e) => e.delta),
-        callerIdx: callerIdx >= 0 ? callerIdx : null,
-        detail: { ...(r.detail || {}), callerIdx: callerIdx >= 0 ? callerIdx : null, entries: nextEntries }
+        detail: { ...(r.detail || {}), entries: nextEntries }
       };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      return next;
     });
     game.players.forEach((p) => { p.score = 0; p.nertzCalls = 0; });
     game.rounds = [];
@@ -714,18 +794,19 @@
       const prev = game.players.map((p) => Number(p.score) || 0);
       const prevNertzCalls = game.players.map((p) => Number(p.nertzCalls) || 0);
       const deltas = game.players.map((_, idx) => Number((r.deltas || [])[idx]) || 0);
-      const callerIdx = r.callerIdx != null ? r.callerIdx : (r.detail && r.detail.callerIdx);
+      const callerIdxs = nzRoundCallerIdxs(r, game.players.length);
       game.players.forEach((p, idx) => {
         p.score = prev[idx] + deltas[idx];
-        if (idx === callerIdx) p.nertzCalls = prevNertzCalls[idx] + 1;
+        if (callerIdxs.includes(idx)) p.nertzCalls = prevNertzCalls[idx] + 1;
       });
-      game.rounds.push({
+      const next = {
         ...r,
         prev,
         prevNertzCalls,
-        deltas,
-        callerIdx: callerIdx == null ? null : callerIdx
-      });
+        deltas
+      };
+      writeRoundCallers(next, callerIdxs, game.players.length);
+      game.rounds.push(next);
     });
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -758,12 +839,7 @@
     });
 
     // Restore the undone round's Nertz caller highlight cleanly
-    const restoredCaller = last.callerIdx !== undefined
-      ? last.callerIdx
-      : (last.detail && last.detail.callerIdx !== undefined ? last.detail.callerIdx : null);
-    game.nertzDraftCallerIdx = Number.isInteger(restoredCaller) && game.players[restoredCaller]
-      ? restoredCaller
-      : null;
+    setDraftCallers(game, nzRoundCallerIdxs(last, game.players.length));
 
     const lead = nzLeaders(game);
     game.winner = lead.reachedTarget ? lead.winners.map((w) => w.name).join(', ') : null;
@@ -820,6 +896,7 @@
     const finished = JSON.parse(JSON.stringify(game));
     delete finished.nertzDraft;
     delete finished.nertzDraftCallerIdx;
+    delete finished.nertzDraftCallerIdxs;
     finished.endTime = new Date().toISOString();
 
     const scores = (finished.players || []).map((p) => Number(p.score) || 0);
@@ -953,6 +1030,8 @@
     nzPickColor,
     nzSetTarget,
     nzToggleNertzCaller,
+    nzRoundCallerIdxs,
+    nzDraftCallerIdxs: draftCallerIdxs,
     nzBumpNertzCall,
     nzHasSideUndo,
     nzUndoSideAction,

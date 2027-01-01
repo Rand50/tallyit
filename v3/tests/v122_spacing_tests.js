@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const BUILD = 'v122-spacing-2026-12-29';
+const BUILD = 'v125-nertz-2026-12-31';
 
 let pass = 0, fail = 0;
 function t(name, fn) {
@@ -74,7 +74,8 @@ t('Group 3 fold check covers the five games plus Flip 7, Spoons, and Backgammon'
     assert.match(src, new RegExp(g));
   }
   assert.match(src, /for \(const pc of \[3, 4\]\)/);
-  assert.match(src, /clear >= 8/);
+  assert.match(src, /fit\.clear >= need/);
+  assert.match(src, /\? 7 : 8/);
   assert.match(src, /webkit/);
   assert.match(src, /GROUP3_4P_SCROLL/);
   assert.match(src, /short scroll accepted/);
@@ -90,8 +91,8 @@ t('phone spacing keeps Bid/Won, rule copy, and the Nertz fan visible', () => {
   assert.doesNotMatch(css, /oh-stepper-lbl[\s\S]{0,80}clip:\s*rect/);
   assert.match(css, /nz-fan-svg \{ width: 164px; height: 37px; \}/);
   assert.match(css, /nz-roster \{\s*display: flex;/);
-  assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} players/);
-  assert.doesNotMatch(read('v3/v102_play_editorial.js'), /nertzMode === 'teams'/);
+  assert.match(read('pwtest/test3.js'), /Nertz · \$\{nzT\.n\} teams/);
+  assert.match(read('v3/v102_play_editorial.js'), /nertzMode === 'teams'/);
 });
 
 console.log(fail ? `\n${fail} failed, ${pass} passed` : `\n${pass} passed`);

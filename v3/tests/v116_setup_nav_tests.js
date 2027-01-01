@@ -9,7 +9,7 @@ const vm = require('vm');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v122-spacing-2026-12-29';
+const BUILD = 'v125-nertz-2026-12-31';
 const V116 = require('../v116_setup_nav.js');
 const HR = require('../house_rules.js');
 const UX = require('../core_ux.js');
@@ -53,8 +53,8 @@ t('#19 player-count copy is not duplicated in the Setup card alert', () => {
 });
 
 t('#19 every catalog game has a true min/max and Setup blocks Start until it is met', () => {
-  const ids = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'other'];
-  assert.strictEqual(ids.length, 27);
+  const ids = ['flip7', '7wonders', 'carcassonne', 'catan', 'ohhell', 'hearts', 'nertz', 'rummikub', 'qwirkle', 'spoons', 'aeonsend', 'backgammon', 'tickettoride', 'terraformingmars', 'euchre', 'wingspan', 'harmonies', 'cascadia', 'azul', 'yahtzee', 'liarsdice', 'betweentwocastles', 'betweentwocities', 'wyrmspan', 'viticulture', 'libertalia', 'skyjo', 'other'];
+  assert.strictEqual(ids.length, 28);
   ids.forEach((id) => {
     const lim = V116.playerLimits({ id: id });
     assert.ok(lim.min >= 1, id + ' min');

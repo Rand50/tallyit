@@ -32,7 +32,7 @@
       catan: 'Catan', flip7: 'Flip 7', carcassonne: 'Carcassonne', nertz: 'Nertz', rummikub: 'Rummikub',
       '7wonders': '7 Wonders', hearts: 'Hearts', ohhell: 'Oh Hell', qwirkle: 'Qwirkle', spoons: 'Spoons',
       aeonsend: "Aeon's End", backgammon: 'Backgammon', tickettoride: 'Ticket to Ride',
-      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', other: 'Custom game'
+      terraformingmars: 'Terraforming Mars', euchre: 'Euchre', wingspan: 'Wingspan', harmonies: 'Harmonies', cascadia: 'Cascadia', azul: 'Azul', yahtzee: 'Yahtzee', liarsdice: "Liar's Dice", betweentwocities: 'Between Two Cities', betweentwocastles: 'Between Two Castles', wyrmspan: 'Wyrmspan', viticulture: 'Viticulture', libertalia: 'Libertalia', skyjo: 'Skyjo', other: 'Custom game'
     };
     return names[gk] || 'Game';
   }
@@ -493,6 +493,7 @@
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
+    skyjo: { banner: '#7ec4ef', wave: '#3e9fdc', ink: '#12324a', muted: '#1b4a6b', accent: '#fffdf8', score: '#1e6fa8', scrim: '#12324a', motif: 'sky' },
     other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 
@@ -708,7 +709,42 @@
     ctx.save();
     const ink = '#152238', acc = theme.accent;
     const cx = 540, cy = 390;
-    if (motif === 'cards') {
+    if (motif === 'sky') {
+      ctx.fillStyle = '#f7fcff';
+      [[210, 250, 120, 36], [300, 228, 70, 28], [820, 236, 140, 38], [910, 214, 78, 30], [540, 268, 96, 26]].forEach((c) => {
+        ctx.beginPath();
+        ctx.ellipse(c[0], c[1], c[2], c[3], 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = '#f0c94a';
+      ctx.beginPath();
+      ctx.arc(150, 300, 28, 0, Math.PI * 2);
+      ctx.fill();
+      const balloons = [
+        { x: 250, y: 300, n: '-2', fill: '#1e4e8c', num: '#f4fbff' },
+        { x: 390, y: 322, n: '0', fill: '#b9ddf3', num: '#12324a' },
+        { x: 530, y: 292, n: '3', fill: '#3e9a4a', num: '#f4fbff' },
+        { x: 670, y: 324, n: '7', fill: '#e2b325', num: '#12324a' },
+        { x: 810, y: 304, n: '11', fill: '#c93a32', num: '#fff6f4' }
+      ];
+      balloons.forEach((c) => {
+        ctx.strokeStyle = '#1b4a6b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(c.x + 36, c.y + 92);
+        ctx.quadraticCurveTo(c.x + 44, c.y + 128, c.x + 36, c.y + 158);
+        ctx.stroke();
+        roundRect(ctx, c.x, c.y, 72, 96, 12);
+        ctx.fillStyle = c.fill;
+        ctx.fill();
+        ctx.strokeStyle = '#12324a';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 36px ' + FONT;
+        ctx.fillText(c.n, c.x + 36 - ctx.measureText(c.n).width / 2, c.y + 60);
+      });
+    } else if (motif === 'cards') {
       const cards = [
         { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
         { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
@@ -1111,7 +1147,14 @@
     ctx.fillStyle = theme.ink;
     ctx.font = '800 80px ' + FONT;
     const title = String(r.gameName || 'Game').toUpperCase();
-    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    if (r.gameKey === 'skyjo') {
+      ctx.save();
+      ctx.letterSpacing = '0.06em';
+      ctx.fillText(title, 56, 100);
+      ctx.restore();
+    } else {
+      fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    }
     ctx.font = '600 28px ' + FONT;
     ctx.fillStyle = theme.muted;
     const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');

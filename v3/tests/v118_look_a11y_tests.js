@@ -8,7 +8,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v122-spacing-2026-12-29';
+const BUILD = 'v125-nertz-2026-12-31';
 const V118 = require('../v118_look_a11y.js');
 
 let pass = 0, fail = 0;

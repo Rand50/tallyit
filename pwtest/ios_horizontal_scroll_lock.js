@@ -1,4 +1,4 @@
-// iPhone horizontal scroll lock: Play, Setup, Friends, History, Live Table, all 27 games.
+// iPhone horizontal scroll lock: Play, Setup, Friends, History, Live Table, all 28 games.
 // ROOT=<repo> PORT=<port> node ios_horizontal_scroll_lock.js
 'use strict';
 const { chromium, webkit } = require('playwright-core');
