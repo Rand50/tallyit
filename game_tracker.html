@@ -18262,21 +18262,25 @@ body.theme-skyjo .sj-col {
   box-sizing: border-box;
 }
 body.theme-skyjo .sj-head { min-height: 44px; }
-body.theme-skyjo .sj-wordmark { padding-right: 148px; }
 body.theme-skyjo .sj-wordmark {
   margin: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 176px;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
   font-size: 28px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
   color: var(--sj-ink);
-  padding-right: 148px;
 }
 body.theme-skyjo .sj-meta {
   display: flex;
   flex-wrap: nowrap;
   gap: 6px 10px;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
 }
@@ -18452,8 +18456,12 @@ body.theme-skyjo .bottom-nav {
 body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF; }
 
 @media (min-width: 700px) {
+  body.theme-skyjo .app-header,
+  body.theme-skyjo.tt-extras-scoring .app-header {
+    padding-top: calc(168px + var(--tt-sat, 0px)) !important;
+  }
   body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(168px + var(--tt-sat, 0px)) 24px 16px; }
-  body.theme-skyjo .sj-wordmark { font-size: 36px; }
+  body.theme-skyjo .sj-wordmark { font-size: 36px; padding-right: 188px; }
   body.theme-skyjo .sj-sky { height: calc(220px + var(--tt-sat, 0px)); }
   body.theme-skyjo .sj-players {
     display: grid;
@@ -18470,9 +18478,9 @@ body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF
   body.theme-skyjo .sj-players { gap: 4px; }
   body.theme-skyjo .sj-hint { margin: 4px 0 4px; }
   body.theme-skyjo .sj-out { margin: 4px 0 4px; }
-  body.theme-skyjo .sj-head { min-height: 36px; }
-  body.theme-skyjo .sj-wordmark { font-size: 26px; }
-  body.theme-skyjo .sj-meta { margin-top: 4px; }
+  body.theme-skyjo .sj-head { min-height: 44px; }
+  body.theme-skyjo .sj-wordmark { font-size: 26px; min-height: 44px; padding-right: 168px; }
+  body.theme-skyjo .sj-meta { margin-top: 6px; }
   body.theme-skyjo .sj-save { height: 44px; margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -22839,6 +22847,10 @@ html.v21-sheet-open, html.v21-sheet-open body { overscroll-behavior: contain; }
   --st-chip-text: #12324A;
   --st-font-display: "Nunito", "Trebuchet MS", sans-serif;
   --st-font-body: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+#setup-screen.setup-theme-skyjo .v23-hero-art {
+  object-fit: cover;
+  object-position: center;
 }
 
 </style>
@@ -35315,7 +35327,7 @@ body.theme-hearts .ht-controls {
   </div>
   <div class="sj-col">
     <header class="sj-head">
-      <h1 class="sj-wordmark">Skyjo</h1>
+      <h1 class="sj-wordmark">SKYJO</h1>
       <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span id="sj-end-label">First to 100</span></p>
     </header>
     <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
@@ -62033,7 +62045,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
-    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/games/skyjo.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/skyjo/skyjo-setup-thumb.svg', setupImg: 'assets/skyjo/skyjo-setup-thumb.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['Standard (to 100)', 'Short (to 50)'], target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -62735,7 +62747,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.setupImg || (g.id === 'libertalia' || g.id === 'skyjo' ? (g.art || g.img) : g.img)) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {
@@ -87231,7 +87243,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
     betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
     wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
-    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/games/skyjo.svg', other: 'assets/games/custom.svg'
+    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/skyjo/skyjo-setup-thumb.svg', other: 'assets/games/custom.svg'
   };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }

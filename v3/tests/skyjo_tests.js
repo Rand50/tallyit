@@ -169,6 +169,21 @@ t('play tile wrapper keeps a 420x520 viewBox', () => {
   assert.match(svg, /width="420" height="420"/);
 });
 
+t('box art stays on the Play tile; setup and history use original sky art', () => {
+  const fs = require('fs');
+  const path = require('path');
+  const read = (rel) => fs.readFileSync(path.join(__dirname, '../..', rel), 'utf8');
+  const engine = read('v3/engine.js');
+  assert.match(engine, /id: 'skyjo'[\s\S]*img: 'assets\/games\/skyjo\.svg'/);
+  assert.match(engine, /setupImg: 'assets\/skyjo\/skyjo-setup-thumb\.svg'/);
+  assert.match(engine, /art: 'assets\/skyjo\/skyjo-setup-thumb\.svg'/);
+  assert.match(read('v3/player_stats.js'), /skyjo: 'assets\/skyjo\/skyjo-setup-thumb\.svg'/);
+  assert.ok(fs.existsSync(path.join(__dirname, '../assets/skyjo/skyjo-setup-thumb.svg')));
+  const thumb = fs.readFileSync(path.join(__dirname, '../assets/skyjo/skyjo-setup-thumb.svg'), 'utf8');
+  assert.ok(!/SKYJO|Alexander|box-art|games\/skyjo/.test(thumb));
+  assert.match(read('sw.js'), /skyjo-setup-thumb\.svg/);
+});
+
 t('mutators leave the previous state untouched', () => {
   const g = game();
   const next = S.setDraftTotal(g, 0, 9).state;

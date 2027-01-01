@@ -66,7 +66,7 @@
       versions: ['Essential Edition'], target: () => 20, detailedLabel: 'VP' },
     { id: 'libertalia', name: 'Libertalia', img: 'assets/games/libertalia.jpg', art: 'assets/libertalia/libertalia-header-a.webp', setupImg: 'assets/libertalia/libertalia-header-a.webp', icon: 'LB', minPlayers: 1, maxPlayers: 6, defaultPlayers: 4,
       versions: ['Winds of Galecrest'], target: () => null, detailedLabel: 'Voyages' },
-    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/games/skyjo.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
+    { id: 'skyjo', name: 'Skyjo', img: 'assets/games/skyjo.svg', art: 'assets/skyjo/skyjo-setup-thumb.svg', setupImg: 'assets/skyjo/skyjo-setup-thumb.svg', icon: 'SJ', low: true, minPlayers: 2, maxPlayers: 8, defaultPlayers: 4,
       versions: ['Standard (to 100)', 'Short (to 50)'], target: (v) => (/50/.test(v || '') ? 50 : 100), detailedLabel: 'Round' },
     { id: 'other', name: 'Custom', img: 'assets/games/custom.svg', icon: '+',
       versions: ['Custom rules'], target: () => null, detailedLabel: null }
@@ -768,7 +768,7 @@
     const g = gameById(selectedGame), key = V23_THEMES.includes(g.id) ? g.id : 'other';
     scr.classList.add('setup-theme-' + key); scr.dataset.game = key;
     const art = byId('v23-hero-art');
-    if (art) { const src = (g.id === 'libertalia' ? (g.setupImg || g.art || g.img) : g.img) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
+    if (art) { const src = (g.setupImg || (g.id === 'libertalia' || g.id === 'skyjo' ? (g.art || g.img) : g.img)) || ''; if (art.getAttribute('src') !== src) art.setAttribute('src', src); art.hidden = !src; }
     const badge = byId('v23-hero-badge'); if (badge) badge.textContent = g.name + ' Table';
   }
   function v21ClearSetupAlerts(nextGame) {

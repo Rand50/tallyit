@@ -98,21 +98,25 @@ body.theme-skyjo .sj-col {
   box-sizing: border-box;
 }
 body.theme-skyjo .sj-head { min-height: 44px; }
-body.theme-skyjo .sj-wordmark { padding-right: 148px; }
 body.theme-skyjo .sj-wordmark {
   margin: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding-right: 176px;
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
   font-size: 28px;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   line-height: 1;
+  text-transform: uppercase;
   color: var(--sj-ink);
-  padding-right: 148px;
 }
 body.theme-skyjo .sj-meta {
   display: flex;
   flex-wrap: nowrap;
   gap: 6px 10px;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
 }
@@ -288,8 +292,12 @@ body.theme-skyjo .bottom-nav {
 body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF; }
 
 @media (min-width: 700px) {
+  body.theme-skyjo .app-header,
+  body.theme-skyjo.tt-extras-scoring .app-header {
+    padding-top: calc(168px + var(--tt-sat, 0px)) !important;
+  }
   body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(168px + var(--tt-sat, 0px)) 24px 16px; }
-  body.theme-skyjo .sj-wordmark { font-size: 36px; }
+  body.theme-skyjo .sj-wordmark { font-size: 36px; padding-right: 188px; }
   body.theme-skyjo .sj-sky { height: calc(220px + var(--tt-sat, 0px)); }
   body.theme-skyjo .sj-players {
     display: grid;
@@ -306,9 +314,9 @@ body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF
   body.theme-skyjo .sj-players { gap: 4px; }
   body.theme-skyjo .sj-hint { margin: 4px 0 4px; }
   body.theme-skyjo .sj-out { margin: 4px 0 4px; }
-  body.theme-skyjo .sj-head { min-height: 36px; }
-  body.theme-skyjo .sj-wordmark { font-size: 26px; }
-  body.theme-skyjo .sj-meta { margin-top: 4px; }
+  body.theme-skyjo .sj-head { min-height: 44px; }
+  body.theme-skyjo .sj-wordmark { font-size: 26px; min-height: 44px; padding-right: 168px; }
+  body.theme-skyjo .sj-meta { margin-top: 6px; }
   body.theme-skyjo .sj-save { height: 44px; margin-bottom: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {

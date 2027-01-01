@@ -1502,3 +1502,7 @@
   --st-font-display: "Nunito", "Trebuchet MS", sans-serif;
   --st-font-body: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
 }
+#setup-screen.setup-theme-skyjo .v23-hero-art {
+  object-fit: cover;
+  object-position: center;
+}

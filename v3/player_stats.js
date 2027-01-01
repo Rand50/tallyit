@@ -25,7 +25,7 @@
     azul: 'assets/games/azul.svg', yahtzee: 'assets/games/yahtzee.webp', liarsdice: 'assets/games/liars-dice.jpg',
     betweentwocities: 'assets/games/betweentwocities.jpg', betweentwocastles: 'assets/games/betweentwocastles.jpg',
     wyrmspan: 'assets/games/wyrmspan.jpg', viticulture: 'assets/games/viticulture.jpg',
-    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/games/skyjo.svg', other: 'assets/games/custom.svg'
+    libertalia: 'assets/games/libertalia.jpg', skyjo: 'assets/skyjo/skyjo-setup-thumb.svg', other: 'assets/games/custom.svg'
   };
 
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }

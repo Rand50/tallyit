@@ -132,6 +132,7 @@ const ASSETS = [
   './assets/games/skyjo.jpg',
   './assets/skyjo/skyjo-box-art.jpg',
   './assets/skyjo/skyjo-sky-header.svg',
+  './assets/skyjo/skyjo-setup-thumb.svg',
   './assets/libertalia/libertalia-box-art.jpg',
   './assets/libertalia/libertalia-header-a.jpg',
   './assets/libertalia/libertalia-header-a.webp',
