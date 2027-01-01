@@ -11,8 +11,8 @@
     </linearGradient>
   </defs>
   <rect width="402" height="210" fill="url(#sky)"/>
-  <circle cx="108" cy="80" r="13" fill="url(#sun)"/>
-  <circle cx="108" cy="80" r="17" fill="#FFF4B8" opacity=".28"/>
+  <circle cx="170" cy="32" r="13" fill="url(#sun)"/>
+  <circle cx="170" cy="32" r="17" fill="#FFF4B8" opacity=".28"/>
   <g fill="#F7FCFF">
     <ellipse cx="36" cy="72" rx="34" ry="12"/>
     <ellipse cx="58" cy="64" rx="20" ry="10"/>

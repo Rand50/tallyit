@@ -379,6 +379,12 @@ body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc {
   body.theme-skyjo .sj-motif img { height: 36px; }
   body.theme-skyjo .sj-meta { margin-top: 0; }
   body.theme-skyjo .sj-save { height: 44px; margin: 2px 0 0; }
+  body.theme-skyjo .sj-out-row { gap: 4px; grid-template-columns: repeat(auto-fit, minmax(56px, 1fr)); }
+  body.theme-skyjo .sj-out-btn { min-width: 44px; padding: 0 4px; }
+  body.theme-skyjo .sj-side { margin-top: 4px; }
+  body.theme-skyjo .sj-hist-head { margin: 0 0 2px; }
+  body.theme-skyjo .sj-hist { gap: 2px; }
+  body.theme-skyjo .sj-hist-row { min-height: 44px; padding: 4px 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   body.theme-skyjo .sj-sky-art,

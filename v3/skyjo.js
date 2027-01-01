@@ -26,15 +26,35 @@
     render();
     return true;
   }
-  function keepWordmark() {
+  function landAfterSave() {
     if ((global.innerWidth || 0) >= 700) return;
+    var save = $('sj-save');
+    var dock = doc.querySelector('#v262-ctl .v262-ctl-in');
     var word = doc.querySelector('.sj-wordmark');
-    if (!word) return;
+    if (!save || !dock) return;
+    var inset = function () {
+      var n = 0;
+      try { n = parseFloat(global.getComputedStyle(doc.documentElement).getPropertyValue('--tt-sat')); } catch (_) {}
+      return isFinite(n) ? n : 0;
+    };
     var run = function () {
-      var r = word.getBoundingClientRect();
-      if (r.top >= 0 && r.bottom > 0) return;
-      var next = Math.max(0, (global.scrollY || 0) + r.top);
-      try { global.scrollTo(0, next); } catch (_) {}
+      var sr = save.getBoundingClientRect();
+      var dr = dock.getBoundingClientRect();
+      var delta = sr.bottom - (dr.top - 16);
+      if (Math.abs(delta) > 0.5) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) + delta)); } catch (_) {}
+      }
+      if (!word) return;
+      var sat = inset();
+      var wr = word.getBoundingClientRect();
+      if (wr.top >= sat) return;
+      sr = save.getBoundingClientRect();
+      dr = dock.getBoundingClientRect();
+      var up = sat - wr.top;
+      var room = (dr.top - 16) - sr.bottom;
+      if (room >= up) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
+      }
     };
     if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });
     else run();
@@ -259,7 +279,7 @@
     $('sj-save').dataset.bound = '1';
     $('sj-save').addEventListener('click', function () {
       var A = api(); var s = sjState(); if (!A || !s) return;
-      if (apply(A.commitRound(s))) keepWordmark();
+      if (apply(A.commitRound(s))) landAfterSave();
     });
     $('sj-type-cancel').addEventListener('click', function () { closeSheet('sj-type-sheet'); });
     $('sj-type-save').addEventListener('click', saveType);
