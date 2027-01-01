@@ -84,7 +84,7 @@ let server;
     const T = (s) => `[${vp.n}] ${s}`;
     const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
     await ctx.addInitScript(STUB);
-    await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') }));
+    await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') }));
     const P = await ctx.newPage(); const errs = []; const dialogs = [];
     P.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); P.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     P.on('dialog', (d) => { dialogs.push(d.type() + ':' + d.message()); d.dismiss(); });
@@ -237,7 +237,7 @@ let server;
       // fresh page for gate 2 so the earlier sections' roster edits do not carry over
       const ctx9 = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
       await ctx9.addInitScript(STUB);
-      await ctx9.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') }));
+      await ctx9.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') }));
       const P = await ctx9.newPage(); const errs = []; const dialogs = [];
       P.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); P.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
       P.on('dialog', (d) => { dialogs.push(d.type() + ':' + d.message()); d.dismiss(); });
@@ -321,7 +321,7 @@ let server;
       {
         const ctxA = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
         await ctxA.addInitScript(() => { sessionStorage.setItem('__social_mode', 'migrated'); sessionStorage.setItem('__admin', '1'); });
-        await ctxA.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') + '\n' + L.fs.readFileSync(path.join(__dirname, 'mock-admin.js'), 'utf8') }));
+        await ctxA.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8') + '\n' + L.fs.readFileSync(path.join(__dirname, 'mock-admin.js'), 'utf8') }));
         await ctxA.route(/supabase\.co/, (r) => r.abort());
         const PA = await ctxA.newPage(); const errsA = [];
         PA.on('pageerror', (e) => errsA.push('pageerror: ' + e.message)); PA.on('console', (m) => { if (m.type() === 'error') errsA.push(m.text()); }); PA.on('dialog', (d) => { errsA.push('dialog:' + d.message()); d.dismiss(); });

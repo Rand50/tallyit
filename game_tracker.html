@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lezfdnqqfejqyxqwlcfg.supabase.co; connect-src 'self' https://lezfdnqqfejqyxqwlcfg.supabase.co wss://lezfdnqqfejqyxqwlcfg.supabase.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0c0d10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"> <!-- kept on purpose (v26.2.1): only black-translucent lets each game's background run under the status bar; iOS 26/27 then blurs the top ~112px, so every interactive element starts below that line (--tt-sat-c in v262_controls.css) -->
-<meta name="score-tracker-build" content="v126-nertz-signtoggle-2027-01-01">
+<meta name="score-tracker-build" content="v127-security-2027-01-01">
 <meta name="apple-mobile-web-app-title" content="TallyIt">
 <title>TallyIt</title>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
@@ -32949,7 +32951,7 @@ body.theme-hearts .ht-controls {
 </style>
 </head>
 <body>
-<!-- Build: v126-nertz-signtoggle-2027-01-01 -->
+<!-- Build: v127-security-2027-01-01 -->
 
 <!-- Login: starts hidden until getSession() resolves -->
 <section id="login-view" class="auth-hidden" hidden aria-label="Sign in to TallyIt">
@@ -33079,7 +33081,7 @@ body.theme-hearts .ht-controls {
             <span>Delete account</span><span class="ad-entry-note" hidden>Not available yet</span>
           </button>
           <div class="v20-hmenu-legal"><a href="privacy.html" role="menuitem">Privacy Policy</a><a href="terms.html" role="menuitem">Terms of Service</a></div>
-          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v126-nertz-signtoggle-2027-01-01</div>
+          <div id="tt-build-stamp" class="v20-hmenu-stamp" role="note" aria-label="App build">Build v127-security-2027-01-01</div>
         </div>
       </div>
     </div>
@@ -37001,7 +37003,7 @@ body.theme-hearts .ht-controls {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase-js-2.121.0.min.js"></script>
 
 <!-- Social layer: SocialScoring (players, payloads, leaderboards), SocialAPI (Supabase + local fallback), SocialUI (templates) -->
 <script id="social-scoring">

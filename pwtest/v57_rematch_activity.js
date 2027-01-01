@@ -73,7 +73,7 @@ async function overflow(P) {
 
 async function openRematch(browser, vp) {
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK_SOCIAL }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK_SOCIAL }));
   const P = await ctx.newPage();
   const errs = [];
   P.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
@@ -89,7 +89,7 @@ async function openRematch(browser, vp) {
 
 async function openActivity(browser, vp, seed) {
   const ctx = await browser.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK_FEED }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK_FEED }));
   await ctx.addInitScript(T.init, [seed.s, true, true]);
   await ctx.addInitScript((db) => {
     sessionStorage.setItem('__v40', 'on');

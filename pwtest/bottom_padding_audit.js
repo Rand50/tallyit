@@ -245,7 +245,7 @@ async function open(browser, vp, mock, url) {
     hasTouch: vp.m,
     serviceWorkers: 'block'
   });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: mock }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: mock }));
   const page = await ctx.newPage();
   const errs = [];
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
@@ -392,7 +392,7 @@ async function audit(page, vp, label) {
       const gctx = await eng.browser.newContext({
         viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m, serviceWorkers: 'block'
       });
-      await gctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: GUEST_MOCK }));
+      await gctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: GUEST_MOCK }));
       const gp = await gctx.newPage();
       const gerrs = [];
       gp.on('pageerror', (e) => gerrs.push(e.message));

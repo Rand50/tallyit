@@ -294,10 +294,10 @@ t('tracker markup, header art, safe-area, and cache stay scoped to Yahtzee', () 
   assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(css + ui + markup));
   assert.match(shell, /id="yz-shell"|__YZ_MARKUP__/);
   assert.match(read('sw.js'), /yahtzee/);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v126-nertz-signtoggle-2027-01-01'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v126-nertz-signtoggle-2027-01-01'/m);
-  assert.match(read('sw.js'), /const CACHE_NAME = 'v126-nertz-signtoggle-2027-01-01'/);
-  assert.match(read('v3/build.py'), /^BUILD = 'v126-nertz-signtoggle-2027-01-01'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v127-security-2027-01-01'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v127-security-2027-01-01'/m);
+  assert.match(read('sw.js'), /const CACHE_NAME = 'v127-security-2027-01-01'/);
+  assert.match(read('v3/build.py'), /^BUILD = 'v127-security-2027-01-01'/m);
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

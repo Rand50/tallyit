@@ -47,6 +47,10 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install browser harness for the CSP page-load test
+        working-directory: pwtest
+        run: npm ci
+
       - name: Run unit tests
         run: |
           set -euo pipefail

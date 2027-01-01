@@ -125,7 +125,7 @@ const CATALOG_N = CATALOG.length;
   const _newContext = browser.newContext.bind(browser);
   browser.newContext = async (...a) => { const c = await _newContext(...a); await c.addInitScript(TT_DLG_BRIDGE); return c; };
   const ctx = await browser.newContext({ viewport: { width: 430, height: 900 }, deviceScaleFactor: 2 });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push('pageerror: ' + e.message));
@@ -642,7 +642,7 @@ const CATALOG_N = CATALOG.length;
   const socErrors = [];
   async function socialPage(mode, seed) {
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const pg = await c.newPage();
     pg.on('pageerror', (e) => socErrors.push(mode + ' pageerror: ' + e.message));
     pg.on('console', (m) => { if (m.type() === 'error') socErrors.push(mode + ' console: ' + m.text()); });
@@ -1093,7 +1093,7 @@ const CATALOG_N = CATALOG.length;
   // =====================================================================
   {
     const cH = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await cH.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cH.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const H = await cH.newPage(); const hErr = [], hWarn = [];
     H.on('pageerror', (e) => hErr.push('pageerror: ' + e.message));
     H.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) hErr.push('console: ' + m.text()); if (m.type() === 'warning') hWarn.push(m.text()); });
@@ -1178,7 +1178,7 @@ const CATALOG_N = CATALOG.length;
   // =====================================================================
   {
     const cD = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await cD.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cD.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const D = await cD.newPage(); const dErr = [];
     D.on('pageerror', (e) => dErr.push('pageerror: ' + e.message));
     D.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) dErr.push('console: ' + m.text()); });
@@ -1362,7 +1362,7 @@ const CATALOG_N = CATALOG.length;
       group_members: [{ group_id: 'grp-rk', user_id: 'user-test-123', role: 'owner', joined_at: T1 }, { group_id: 'grp-rk', user_id: 'user-audrey', role: 'member', joined_at: T1 }, { group_id: 'grp-rk', user_id: 'user-scripps', role: 'member', joined_at: T1 }]
     };
     const cR = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await cR.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cR.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const R = await cR.newPage(); const rErr = [], promptQ = [], dialogs = [];
     R.on('pageerror', (e) => rErr.push('pageerror: ' + e.message));
     R.on('console', (m) => { if (m.type() === 'error') rErr.push('console: ' + m.text()); });
@@ -1580,7 +1580,7 @@ const CATALOG_N = CATALOG.length;
     };
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, permissions: ['clipboard-read', 'clipboard-write'] });
     await c.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: 'http://localhost:' + (process.env.PORT || 54333) });
-    await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const V = await c.newPage();
     V.on('pageerror', (e) => vErr.push('pageerror: ' + e.message));
     V.on('console', (m) => { if (m.type() === 'error') vErr.push('console: ' + m.text()); });
@@ -1772,7 +1772,7 @@ const CATALOG_N = CATALOG.length;
       group_members: [{ group_id: 'grp-sw', user_id: 'user-test-123', role: 'owner', joined_at: TW }, { group_id: 'grp-sw', user_id: 'user-audrey', role: 'member', joined_at: TW }, { group_id: 'grp-sw', user_id: 'user-scripps', role: 'member', joined_at: TW }]
     };
     const cW = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await cW.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cW.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const W = await cW.newPage(); const wErr = [], wDialogs = [];
     W.on('pageerror', (e) => wErr.push('pageerror: ' + e.message));
     W.on('console', (m) => { if (m.type() === 'error') wErr.push('console: ' + m.text()); });
@@ -2007,7 +2007,7 @@ const CATALOG_N = CATALOG.length;
   {
     const U20 = 'http://localhost:' + (process.env.PORT || 54333) + '/game_tracker.html';
     const mkCtx = async (opts) => { const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, ...(opts || {}) });
-      await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK })); return c; };
+      await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK })); return c; };
     const attach = (pg, errs) => { pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); }); pg.on('dialog', (d) => d.accept()); };
     const boot = async (pg, session, seed) => {
       await pg.goto(U20, { waitUntil: 'networkidle' });
@@ -2191,7 +2191,7 @@ const CATALOG_N = CATALOG.length;
     const U21 = 'http://localhost:' + (process.env.PORT || 54333) + '/game_tracker.html';
     const ADMIN21 = { access_token: 'x', user: { id: 'user-admin-rand', email: 'randw50@gmail.com' } };
     const mk = async (vw, extra, init) => { const c = await browser.newContext({ viewport: { width: vw, height: 844 }, deviceScaleFactor: 3, ...(extra || {}) });
-      await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+      await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
       if (init) await c.addInitScript(init); const pg = await c.newPage(); const errs = [];
       pg.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); }); pg.on('dialog', (d) => d.accept());
       await pg.goto(U21, { waitUntil: 'networkidle' }); await pg.evaluate(() => localStorage.clear()); await pg.reload({ waitUntil: 'networkidle' });
@@ -2277,7 +2277,7 @@ const CATALOG_N = CATALOG.length;
   {
     const U = 'http://localhost:' + (process.env.PORT || 54333) + '/game_tracker.html';
     const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const P = await c.newPage(); const errs = [], dialogs = [];
     P.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); P.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); });
     P.on('dialog', (d) => { dialogs.push(d.type() + ':' + d.message()); d.accept(); });
@@ -2462,7 +2462,7 @@ const CATALOG_N = CATALOG.length;
     const EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{1F000}-\u{1F2FF}]/u;
     const mk22 = async (seed) => {
       const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-      await c.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+      await c.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
       const P = await c.newPage(); const errs = [];
       P.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); P.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text()); }); P.on('dialog', (d) => d.accept());
       await P.goto(U, { waitUntil: 'networkidle' }); await P.evaluate(() => localStorage.clear());
@@ -3138,7 +3138,7 @@ const CATALOG_N = CATALOG.length;
 
     // ---- ?claim= deep link: captured at boot via the root redirect, stripped from the URL, survives sign-in, opens "Is this you?"
     const cC = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
-    await cC.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cC.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const C = await cC.newPage(); const eC = [];
     C.on('pageerror', (e) => eC.push('pageerror: ' + e.message)); C.on('console', (m) => { if (m.type() === 'error') eC.push('console: ' + m.text()); }); C.on('dialog', (d) => d.accept());
     const ROOTU = 'http://localhost:' + (process.env.PORT || 54333) + '/';
@@ -3173,7 +3173,7 @@ const CATALOG_N = CATALOG.length;
   // ==========================================================================
   {
     const cF = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
-    await cF.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await cF.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const F = await cF.newPage(); const eF = [];
     F.on('pageerror', (e) => eF.push('pageerror: ' + e.message)); F.on('console', (m) => { if (m.type() === 'error') eF.push(m.text()); }); F.on('dialog', (d) => d.accept());
     await F.goto('http://localhost:' + (process.env.PORT || 54333) + '/game_tracker.html', { waitUntil: 'networkidle' });

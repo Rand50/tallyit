@@ -23,7 +23,7 @@ const HIST = [
       localStorage.setItem('gst_cache', JSON.stringify({ userId: 'user-dev-1', players: ['Mia', 'Ann'], history: hist, pendingSync: false }));
     }, HIST);
     const MOCK = L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
-    await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const P = await ctx.newPage();
     await P.goto(`http://localhost:${PORT}/game_tracker.html`, { waitUntil: 'domcontentloaded' });
     await P.waitForFunction(() => typeof window.__fireAuth === 'function');

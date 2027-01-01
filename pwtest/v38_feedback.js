@@ -31,7 +31,7 @@ function kbStub() { // a real on-screen keyboard shrinks visualViewport and leav
 }
 async function open(b, vp, o = {}) {
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m, reducedMotion: o.reduced ? 'reduce' : 'no-preference' });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.addInitScript(({ v38, admin, seen }) => {
     if (sessionStorage.getItem('__v38_init')) return; sessionStorage.setItem('__v38_init', '1');
     if (v38) sessionStorage.setItem('__v38', 'on'); if (admin) { sessionStorage.setItem('__admin', '1'); sessionStorage.setItem('__social_mode', 'migrated'); }

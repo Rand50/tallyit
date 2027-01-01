@@ -2,7 +2,7 @@ import re, pathlib
 D = pathlib.Path(__file__).resolve().parent.parent
 V = D/'v3'
 auth = (D/'auth.html').read_text()
-BUILD = 'v126-nertz-signtoggle-2027-01-01'
+BUILD = 'v127-security-2027-01-01'
 catan_css = re.sub(r'/\*.*?\*/', '', (V/'catan.css').read_text(), flags=re.S)
 # every rule must be scoped to body.theme-catan (keyframes excepted)
 flip7_css = re.sub(r'/\*.*?\*/', '', (V/'flip7.css').read_text(), flags=re.S)
@@ -1102,10 +1102,10 @@ assert v25_markup.startswith('<div id="v25-admin-drill"') and v25_markup.count('
 v25_js = (V/'v25_admin_drilldown.js').read_text(); assert 'global.TallyItV25AdminDrilldown' in v25_js
 for _n, _t in [('markup', v25_markup), ('css', v25_css), ('js', v25_js), ('backend', v25_backend)]:
     assert not _emoji.search(_t), 'emoji in v25 ' + _n
-for _a in ['</head>', '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', '<!-- Auth -->']:
+for _a in ['</head>', '<script src="vendor/supabase-js-2.121.0.min.js"></script>', '<!-- Auth -->']:
     assert html.count(_a) == 1, 'v25 anchor missing: ' + _a
 html = html.replace('</head>', '<style id="v25-admin-drilldown-css">\n' + v25_css + '\n</style>\n</head>', 1) \
-           .replace('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', v25_markup + '\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>', 1) \
+           .replace('<script src="vendor/supabase-js-2.121.0.min.js"></script>', v25_markup + '\n<script src="vendor/supabase-js-2.121.0.min.js"></script>', 1) \
            .replace('<!-- Auth -->', '<script id="v25-admin-backend">\n' + v25_backend + '\n</script>\n<script id="v25-admin-drilldown">\n' + v25_js + '\n</script>\n<!-- Auth -->', 1)
 assert not re.search(r'__[A-Z_]+__', html)
 (D/'game_tracker.html').write_text(html)
@@ -1475,7 +1475,7 @@ for _part in re.findall(r'(?:^|})\s*([^{}@]+)\{', _ag_css_nc):
         _sel = _sel.strip()
         if _sel and not (_sel.startswith('#ag-keep') or _sel.startswith('#login-msg')): raise SystemExit('auth_gate.css unscoped: ' + _sel)
 html = (D/'game_tracker.html').read_text()
-_cdn = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>'
+_cdn = '<script src="vendor/supabase-js-2.121.0.min.js"></script>'
 assert html.count(_cdn) == 1 and 'global: { fetch: gatedFetch }' in html and 'async function runGate()' in html
 if 'id="auth-gate"' not in html:
     html = html.replace('</head>', '<style id="auth-gate-css">\n' + _ag_css + '\n</style>\n</head>', 1)
@@ -1946,6 +1946,34 @@ if 'id="v123-history-fixes-css"' not in html:
 assert html.count('id="v123-history-fixes-css"') == 1
 (D/'game_tracker.html').write_text(html)
 print('v123 history fixes ok', len(html))
+# ---- v127 security headers as meta (GitHub Pages cannot set response headers). Injected last so every served HTML
+# carries the same referrer policy and a CSP built from the sources the pages actually load. Meta CSP cannot enforce
+# frame-ancestors, and X-Frame-Options / HSTS do nothing as meta, so those are omitted. ----
+_SEC_REFERRER = '<meta name="referrer" content="strict-origin-when-cross-origin">'
+_SEC_CSP_PUBLIC = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+_SEC_CSP_APP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lezfdnqqfejqyxqwlcfg.supabase.co; connect-src 'self' https://lezfdnqqfejqyxqwlcfg.supabase.co wss://lezfdnqqfejqyxqwlcfg.supabase.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"
+def _inject_security_meta(path, csp):
+    html = path.read_text()
+    html = re.sub(r'\n?<meta name="referrer" content="strict-origin-when-cross-origin">', '', html)
+    html = re.sub(r'\n?<meta http-equiv="Content-Security-Policy" content="[^"]*">', '', html)
+    block = _SEC_REFERRER + '\n<meta http-equiv="Content-Security-Policy" content="' + csp + '">'
+    needle = '<meta charset="UTF-8">'
+    if needle in html:
+        assert html.count(needle) == 1, 'charset meta count in ' + path.name
+        html = html.replace(needle, needle + '\n' + block, 1)
+    elif '<head>' in html:
+        html = html.replace('<head>', '<head>\n' + block, 1)
+    else:
+        raise SystemExit('no injection point for security meta in ' + path.name)
+    path.write_text(html)
+    print('security meta ok', path.name)
+_inject_security_meta(D/'index.html', _SEC_CSP_PUBLIC)
+_inject_security_meta(D/'privacy.html', _SEC_CSP_PUBLIC)
+_inject_security_meta(D/'terms.html', _SEC_CSP_PUBLIC)
+_inject_security_meta(D/'game_tracker.html', _SEC_CSP_APP)
+_inject_security_meta(D/'auth.html', _SEC_CSP_APP)
+assert (D/'vendor/supabase-js-2.121.0.min.js').is_file(), 'missing vendored supabase-js'
+
 
 
 
