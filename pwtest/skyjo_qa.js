@@ -128,7 +128,7 @@ async function mockLive(P) {
   const report = [];
   const clearance = [];
   const NAMES = ['Randw50', 'Audrey', 'Christopher', 'Alexanderthegreat', 'Leah', 'Noor', 'Sam'];
-  for (const vp of VPS.filter((v) => v.n === '375' || v.n === '402')) {
+  for (const vp of VPS) {
     for (let n = 2; n <= 8; n++) {
       const { ctx, P } = await open(browser, vp, PORT);
       await revealTile(P);
@@ -188,8 +188,8 @@ async function mockLive(P) {
       if (n === 2) {
         await P.screenshot({ path: path.join(OUT, `skyjo_r6_header_${vp.n}.png`), clip: { x: 0, y: 0, width: vp.w, height: 220 } });
       }
-      if ([2, 4, 5, 6, 8].includes(n)) {
-        await P.screenshot({ path: path.join(OUT, `skyjo_r6_score_${n}p_${vp.n}.png`) });
+      if ([2, 4, 5, 6, 8].includes(n) || ((vp.n === 'ipad' || vp.n === 'desk') && n === 8)) {
+        await P.screenshot({ path: path.join(OUT, `skyjo_r7_score_${n}p_${vp.n}.png`) });
       }
       if ([5, 6, 8].includes(n)) {
         await P.evaluate(() => document.querySelector('.sj-out').scrollIntoView({ block: 'center' }));
@@ -214,18 +214,21 @@ async function mockLive(P) {
       await P.click('#sj-save');
       await sleep(450);
       row.landed = await measure();
-      if ([2, 4, 5, 6, 8].includes(n)) {
-        await P.screenshot({ path: path.join(OUT, `skyjo_r6_landed_${n}p_${vp.n}.png`) });
+      if ((vp.n === '375' && n === 5) || (vp.n === '402' && n === 8)) {
+        await P.screenshot({ path: path.join(OUT, `skyjo_r7_landed_${n}p_${vp.n}.png`) });
       }
       clearance.push(row);
       await ctx.close();
     }
   }
   const missed = clearance.filter((r) => {
-    return (r.clear >= 0 && !r.hittable) || !r.labelsFit || !r.landed || !r.landed.hittable || r.landed.clear < 16 || !r.landed.labelsFit || (r.shortTaps && r.shortTaps.length);
+    const phone = r.vp === '375' || r.vp === '402';
+    const labelsBad = !r.labelsFit || !r.landed || !r.landed.labelsFit;
+    if (!phone) return labelsBad;
+    return (r.clear >= 0 && !r.hittable) || labelsBad || !r.landed.hittable || r.landed.clear < 16 || (r.shortTaps && r.shortTaps.length);
   });
   if (missed.length) throw new Error('clearance failed ' + JSON.stringify(missed));
-  fs.writeFileSync(path.join(OUT, 'skyjo_r6_clearance.json'), JSON.stringify(clearance, null, 2));
+  fs.writeFileSync(path.join(OUT, 'skyjo_r7_clearance.json'), JSON.stringify(clearance, null, 2));
   for (const vp of VPS) {
     const { ctx, P, errs } = await open(browser, vp, PORT);
     await revealTile(P);

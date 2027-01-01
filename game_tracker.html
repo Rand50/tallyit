@@ -18372,13 +18372,35 @@ body.theme-skyjo .sj-total {
 body.theme-skyjo .sj-row.is-lead .sj-total { color: var(--sj-ink); }
 body.theme-skyjo .sj-out { margin: 8px 0 6px; }
 body.theme-skyjo .sj-out-lbl { margin: 0 0 6px; font-size: 14px; font-weight: 800; }
-body.theme-skyjo .sj-out-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; }
+body.theme-skyjo .sj-out-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
 body.theme-skyjo .sj-out-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  overflow: hidden;
   background: var(--sj-card);
   border: 2px solid var(--sj-line);
   color: var(--sj-ink);
   font-size: 14px;
   font-weight: 800;
+}
+body.theme-skyjo .sj-out-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 body.theme-skyjo .sj-out-btn[aria-pressed="true"] { background: var(--sj-acc); color: #F4FBFF; }
 body.theme-skyjo .sj-save {
@@ -18543,32 +18565,6 @@ body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc {
   body.theme-skyjo .sj-motif img { height: 36px; }
   body.theme-skyjo .sj-meta { margin-top: 0; }
   body.theme-skyjo .sj-save { height: 44px; margin: 2px 0 0; }
-  body.theme-skyjo .sj-out-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  body.theme-skyjo .sj-out-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: auto;
-    max-width: 100%;
-    min-width: 44px;
-    min-height: 44px;
-    height: 44px;
-    padding: 0 12px;
-    box-sizing: border-box;
-    overflow: hidden;
-    font-size: 14px;
-  }
-  body.theme-skyjo .sj-out-name {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
   body.theme-skyjo .sj-side { margin-top: 4px; }
   body.theme-skyjo .sj-hist-head { margin: 0 0 2px; }
   body.theme-skyjo .sj-hist { gap: 2px; }
@@ -57854,35 +57850,53 @@ window.SocialUI = (function () {
       var sr = save.getBoundingClientRect();
       var dr = dock.getBoundingClientRect();
       var delta = sr.bottom - (dr.top - 16);
-      if (Math.abs(delta) > 0.5) {
+      if (delta > 0.5) {
         try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) + delta)); } catch (_) {}
       }
-      if (!word) return;
-      var sat = inset();
-      var wr = word.getBoundingClientRect();
-      if (wr.top >= sat) return;
-      sr = save.getBoundingClientRect();
-      dr = dock.getBoundingClientRect();
-      var up = sat - wr.top;
-      var room = (dr.top - 16) - sr.bottom;
-      if (room >= up) {
-        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
+      if (word) {
+        var sat = inset();
+        var wr = word.getBoundingClientRect();
+        if (wr.top < sat) {
+          sr = save.getBoundingClientRect();
+          dr = dock.getBoundingClientRect();
+          var up = sat - wr.top;
+          var room = (dr.top - 16) - sr.bottom;
+          if (room >= up) {
+            try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
+          }
+        }
       }
       var head = $('sj-hist-head');
-      if (!head || head.hidden) return;
+      if (head && !head.hidden) {
+        sr = save.getBoundingClientRect();
+        dr = dock.getBoundingClientRect();
+        var hr = head.getBoundingClientRect();
+        if (hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5) {
+          var showHead = hr.bottom - (dr.top - 8);
+          var hideHead = dr.top - hr.top + 1;
+          var headRoom = (dr.top - 16) - sr.bottom;
+          if (showHead > 0 && headRoom >= showHead) {
+            try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - showHead)); } catch (_) {}
+          } else if (hideHead > 0) {
+            try { global.scrollTo(0, (global.scrollY || 0) + hideHead); } catch (_) {}
+          }
+        }
+      }
+      var histRow = doc.querySelector('.sj-hist-row');
+      if (!histRow) return;
       sr = save.getBoundingClientRect();
       dr = dock.getBoundingClientRect();
-      var hr = head.getBoundingClientRect();
-      var cut = hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5;
-      if (!cut) return;
-      var show = hr.bottom - (dr.top - 8);
-      var hide = dr.top - hr.top + 1;
-      sr = save.getBoundingClientRect();
-      room = (dr.top - 16) - sr.bottom;
-      if (show > 0 && room >= show) {
-        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - show)); } catch (_) {}
-      } else if (hide > 0) {
-        try { global.scrollTo(0, (global.scrollY || 0) + hide); } catch (_) {}
+      var rr = histRow.getBoundingClientRect();
+      if (!(rr.top < dr.top - 0.5 && rr.bottom > dr.top + 0.5)) return;
+      var down = rr.bottom - (dr.top - 8);
+      if (down > 0 && sr.top - down >= 0) {
+        try { global.scrollTo(0, (global.scrollY || 0) + down); } catch (_) {}
+        return;
+      }
+      var upHide = rr.top < dr.top ? (dr.top - rr.top) : 0;
+      var clear = dr.top - sr.bottom;
+      if (upHide > 0 && clear - upHide >= 16) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - upHide)); } catch (_) {}
       }
     };
     if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });
