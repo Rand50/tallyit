@@ -495,43 +495,10 @@ body.theme-nertz .nz-delta-wrap {
 body.theme-nertz .nz-delta-row {
   display: flex;
   align-items: center;
-  gap: 9px;
-}
-body.theme-nertz .nz-sign-toggle {
-  display: inline-grid;
-  grid-template-columns: 1fr 1fr;
-  padding: 3px;
-  border-radius: 11px;
-  background: rgba(7, 18, 34, 0.95);
-  border: 1px solid rgba(214, 179, 101, 0.44);
-  flex-shrink: 0;
-}
-body.theme-nertz .nz-sign-btn {
-  width: 44px;
-  height: 44px;
-  border: none;
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(230, 198, 119, 0.65);
-  font: 700 1.55rem/1 var(--nz-body);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.14s, color 0.14s, transform 0.08s;
-}
-body.theme-nertz .nz-sign-btn:active { transform: scale(0.94); }
-body.theme-nertz .nz-sign-btn.is-plus.active {
-  background: linear-gradient(180deg, #efd282 0%, #c89c42 100%);
-  color: #071222;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-body.theme-nertz .nz-sign-btn.is-minus.active {
-  background: linear-gradient(180deg, #d94141 0%, #9f1d22 100%);
-  color: #fff8ec;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 body.theme-nertz .nz-net-input {
   flex: 1;
+  width: 100%;
   min-width: 0;
   height: 52px;
   padding: 0 12px;

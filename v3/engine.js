@@ -2862,7 +2862,7 @@
     const progress = g.players.length > 1 ? `<div class="nz-progress" id="nz-progress">${done ? `${done} of ${g.players.length} entered this round` : 'Tap a ' + (teams ? 'team' : 'player') + ' card, enter their round, then Confirm'}</div>` : '';
     byId('nz-roster').innerHTML = banner + rows + progress;
   }
-  // Signed round entry: the input text is authoritative ("-12" / "14" / "-" while typing); the −/+ toggle mirrors it.
+  // Signed round entry: the input text is authoritative ("-12" / "14" / "-" while typing).
   const nzDeltaText = (v) => (v ? String(v) : '');
   function nzSignOf(text, delta) { return /^\s*-/.test(String(text || '')) || delta < 0 ? -1 : 1; }
   function nzRenderScorer(keepInputs) {
@@ -2872,7 +2872,6 @@
     const input = byId('nz-net-input');
     if (!keepInputs) input.value = nzDeltaText(d.delta);
     const sign = nzSignOf(input.value, d.delta);
-    [['minus', sign < 0], ['plus', sign > 0]].forEach(([k, on]) => { const b = byId('nz-sign-' + k); b.classList.toggle('active', on); b.setAttribute('aria-pressed', String(on)); });
     input.classList.toggle('is-neg', sign < 0);
     const callerIdxs = (N.nzDraftCallerIdxs ? N.nzDraftCallerIdxs(g) : null) || (Array.isArray(g.nertzDraftCallerIdxs) ? g.nertzDraftCallerIdxs : (g.nertzDraftCallerIdx == null ? [] : [g.nertzDraftCallerIdx]));
     const caller = callerIdxs.includes(g.nzSel);

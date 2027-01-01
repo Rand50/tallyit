@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..', '..');
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-const BUILD = 'v125-nertz-2026-12-31';
+const BUILD = 'v126-nertz-signtoggle-2027-01-01';
 
 const NZ = require('../nertz_logic.js');
 const RT = require('../v26_record_tools.js');
