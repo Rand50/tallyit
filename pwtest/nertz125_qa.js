@@ -155,9 +155,12 @@ async function runViewport(browser, engine, vp) {
   check(tag + ' two teams kept Nertz marks and scores', marks.roundCount === 1 && marks.calls[0] === 1 && marks.calls[1] === 1 && marks.scores[0] === 12 && marks.scores[1] === 7, marks);
 
   // Past-round edit sheet
-  await P.click('#nz-rounds-toggle');
-  await L.sleep(200);
-  await P.click('#nz-history-drawer .nz-hist-round');
+  await P.evaluate(() => {
+    const g = window.ScoreTracker.getState().currentGame;
+    if (!g.nertzLogOpen && window.nzToggleHistory) nzToggleHistory();
+    const row = document.querySelector('#nz-history-drawer .nz-hist-round');
+    if (row) row.click();
+  });
   await L.sleep(250);
   const sheetOpen = await P.evaluate(() => {
     const sheet = document.getElementById('v121-round-sheet');

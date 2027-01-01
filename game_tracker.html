@@ -94956,7 +94956,13 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     return global.scrollY || doc.documentElement.scrollTop || 0;
   }
 
+  function nertzTeamEditor() {
+    const game = liveGame();
+    return !!(game && gameType(game) === 'nertz');
+  }
+
   function captureTeamView() {
+    if (!nertzTeamEditor()) return null;
     const active = doc.activeElement;
     const scroller = sheet && sheet.querySelector('.v117-team-scroll');
     const cap = {
@@ -94975,7 +94981,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
   }
 
   function restoreTeamView(cap) {
-    if (!cap) return;
+    if (!cap || !nertzTeamEditor()) return;
     const apply = () => {
       try { global.scrollTo(0, cap.y); } catch (_) {}
       if (doc.documentElement) doc.documentElement.scrollTop = cap.y;

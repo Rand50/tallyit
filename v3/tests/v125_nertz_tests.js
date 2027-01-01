@@ -266,6 +266,7 @@ t('Nertz UI toggles Got Nertz per selected competitor and past-round sheet stays
   assert.match(eng, /nertzDraftCallerIdxs|calledNertz/);
   assert.match(sheet, /v121-nz-nertz-/);
   assert.match(read('v3/v117_team_edit.js'), /scrollTop|scrollY|visualViewport/);
+  assert.match(read('v3/v117_team_edit.js'), /gameType\(game\) === 'nertz'|nertzTeamEditor/);
   assert.match(eng, /scrollTop|scrollY/);
 });
 
