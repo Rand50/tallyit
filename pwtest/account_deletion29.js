@@ -45,7 +45,7 @@ function initMock() {
 }
 async function open(b, vp, cfg) {
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.addInitScript(initMock);
   const P = await ctx.newPage(); const errs = [];
   P.on('pageerror', (e) => errs.push('pageerror: ' + e.message)); P.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });

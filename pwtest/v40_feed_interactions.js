@@ -21,7 +21,7 @@ const contrast = (a, b) => { const A = lum(a), B = lum(b); return (Math.max(A, B
 async function open(b, { v40 = true, vp, pre } = {}) {
   const V = vp || { w: 402, h: 874, s: 3, m: true, top: 62, bottom: 34 };
   const ctx = await b.newContext({ viewport: { width: V.w, height: V.h }, deviceScaleFactor: V.s, isMobile: V.m, hasTouch: V.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.route('**/__v30photo/**', (r) => r.fulfill({ status: 200, contentType: 'image/jpeg', body: fs.readFileSync(PHOTO) }));
   await ctx.addInitScript(T.init, [T.feedSeed(), true, true]);
   await ctx.addInitScript((on) => { if (on) sessionStorage.setItem('__v40', 'on'); }, v40);

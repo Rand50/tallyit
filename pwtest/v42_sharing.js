@@ -20,7 +20,7 @@ const VPS = [
 
 async function open(b, vp, data) {
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.route('**/__v30photo/**', (r) => r.fulfill({ status: 200, contentType: 'image/jpeg', body: Buffer.from('/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=', 'base64') }));
   await ctx.addInitScript(T.init, [data || T.feedSeed(), true, true]);
   const P = await ctx.newPage(); const errs = [];

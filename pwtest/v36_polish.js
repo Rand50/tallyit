@@ -32,7 +32,7 @@ function initMock() {
 }
 async function open(b, vp, reduced) {
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: vp.m, hasTouch: vp.m, reducedMotion: reduced ? 'reduce' : 'no-preference' });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.addInitScript(T.init, [T.feedSeed(), true, true]);
   await ctx.addInitScript(({ hist, me }) => { localStorage.setItem('gst_cache', JSON.stringify({ userId: me, players: ['Rand', 'Audrey', 'Scripps'], history: hist, pendingSync: false, updatedAt: new Date().toISOString() })); }, { hist: HIST, me: T.ME });
   await ctx.addInitScript(initMock);

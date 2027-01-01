@@ -8,7 +8,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const REPO = path.join(ROOT, '..');
 const read = (rel) => fs.readFileSync(path.join(REPO, rel), 'utf8');
-const BUILD = 'v126-nertz-signtoggle-2027-01-01';
+const BUILD = 'v127-security-2027-01-01';
 
 const NZ = require('../nertz_logic.js');
 const EU = require('../euchre_logic.js');

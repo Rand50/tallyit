@@ -19,7 +19,7 @@ const { ME, DEE, gid } = T;
 async function open(b, { v30 = true, feed = true, signedIn = true, vp, data, pre } = {}) {
   const V = vp || { w: 402, h: 874, s: 3, m: true };
   const ctx = await b.newContext({ viewport: { width: V.w, height: V.h }, deviceScaleFactor: V.s, isMobile: V.m, hasTouch: V.m });
-  await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+  await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
   await ctx.route('**/__v30photo/**', (r) => r.fulfill({ status: 200, contentType: 'image/jpeg', body: fs.readFileSync(PHOTO) }));
   await ctx.addInitScript(T.init, [data || T.feedSeed(), v30, feed]);
   if (pre) await ctx.addInitScript(pre);

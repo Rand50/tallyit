@@ -1,12 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https://lezfdnqqfejqyxqwlcfg.supabase.co; connect-src 'self' https://lezfdnqqfejqyxqwlcfg.supabase.co wss://lezfdnqqfejqyxqwlcfg.supabase.co; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>TallyIt</title>
 <!-- =========================================================================
-     Score Tracker — Auth Module (self-contained HTML + CSS + Supabase JS)
+     Auth Module (self-contained HTML + CSS + Supabase JS)
      Drop-in snippet for game_tracker.html:
        1. Place the <style> block inside <head> (or before #login-view).
        2. Place #login-view before #app-shell inside <body>.
-       3. Place the Supabase CDN + auth <script> after #app-shell (or before
+       3. Place the self-hosted Supabase UMD + auth <script> after #app-shell (or before
           app scripts that define window.onAuthReady / window.onAuthSignedOut).
      ========================================================================= -->
-
+</head>
+<body>
 <style id="score-auth-styles">
   :root {
     --auth-wood-dark: #140d07;
@@ -270,7 +278,7 @@
   </div>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="vendor/supabase-js-2.121.0.min.js"></script>
 <script id="score-auth-script">
 (function () {
   const SUPABASE_URL = 'https://lezfdnqqfejqyxqwlcfg.supabase.co';
@@ -856,3 +864,5 @@
   }
 })();
 </script>
+</body>
+</html>

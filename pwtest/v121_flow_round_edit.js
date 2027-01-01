@@ -389,7 +389,7 @@ async function fixedOverlap(P) {
     const wb = await webkit.launch({ headless: true });
     const ctx = await wb.newContext({ viewport: { width: vp.w, height: vp.h }, deviceScaleFactor: vp.s, isMobile: true, hasTouch: true });
     const MOCK = L.fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
-    await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+    await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
     const P = await ctx.newPage();
     P.on('dialog', (d) => d.accept());
     await P.goto(`http://localhost:${PORT}/game_tracker.html`, { waitUntil: 'domcontentloaded' });

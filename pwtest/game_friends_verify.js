@@ -82,7 +82,7 @@ async function openHist(P) {
         hasTouch: vp.m
       });
       const MOCK = fs.readFileSync(path.join(__dirname, 'mock-social.js'), 'utf8');
-      await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+      await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
       await ctx.addInitScript(({ seed, rec, me }) => {
         sessionStorage.setItem('__social_mode', 'migrated');
         sessionStorage.setItem('__sdb', JSON.stringify({

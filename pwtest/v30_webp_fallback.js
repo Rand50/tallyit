@@ -35,7 +35,7 @@ function breakWebp(mode) {
     for (const [sz, mode] of (process.env.ONE ? [['phone402', 'null']] : [['phone402', 'null'], ['phone402', 'png'], ['desk', 'null']])) {
       const V = SIZES[sz]; const tag = `[${sz} webp->${mode}]`;
       const ctx = await b.newContext({ viewport: { width: V.w, height: V.h }, deviceScaleFactor: V.s, isMobile: V.m, hasTouch: V.m });
-      await ctx.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
+      await ctx.route('**/vendor/supabase-js-2.121.0.min.js', (r) => r.fulfill({ status: 200, contentType: 'application/javascript', body: MOCK }));
       let P = null; const served = [];
       await ctx.route('**/__v30photo/**', async (r) => {
         const p = decodeURIComponent(new URL(r.request().url()).pathname.replace(/^\/__v30photo\//, ''));
