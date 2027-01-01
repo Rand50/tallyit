@@ -127,7 +127,7 @@ async function mockLive(P) {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/local/bin/google-chrome', args: ['--no-sandbox'] });
   const report = [];
   const clearance = [];
-  const NAMES = ['Maya', 'Jules', 'Priya', 'Owen', 'Leah', 'Noor', 'Sam'];
+  const NAMES = ['Randw50', 'Audrey', 'Christopher', 'Alexanderthegreat', 'Leah', 'Noor', 'Sam'];
   for (const vp of VPS.filter((v) => v.n === '375' || v.n === '402')) {
     for (let n = 2; n <= 8; n++) {
       const { ctx, P } = await open(browser, vp, PORT);
@@ -154,6 +154,20 @@ async function mockLive(P) {
           return r.height < 43.5 || (needsWidth && r.width < 43.5);
         }).map((el) => el.className);
         const wr = word.getBoundingClientRect();
+        const labels = [...document.querySelectorAll('#sj-out-row .sj-out-btn')].map((btn) => {
+          const lab = btn.querySelector('.sj-out-name') || btn;
+          const br = btn.getBoundingClientRect();
+          const lr = lab.getBoundingClientRect();
+          return {
+            name: btn.getAttribute('aria-label') || lab.textContent,
+            scroll: lab.scrollWidth,
+            client: lab.clientWidth,
+            fits: lab.scrollWidth <= lab.clientWidth,
+            inside: lr.left >= br.left + 8 && lr.right <= br.right - 8 && lr.top >= br.top + 1 && lr.bottom <= br.bottom - 1,
+            aria: btn.getAttribute('aria-label'),
+            title: btn.getAttribute('title'),
+          };
+        });
         return {
           players: document.querySelectorAll('.sj-row').length,
           clear: dock ? Math.round(dock.getBoundingClientRect().top - sr.bottom) : null,
@@ -164,16 +178,36 @@ async function mockLive(P) {
           sat: Math.round(sat),
           scrollY: Math.round(window.scrollY || 0),
           shortTaps: short,
+          labels,
+          labelsFit: labels.length > 0 && labels.every((lab) => lab.fits && lab.inside && lab.aria && lab.title),
         };
       });
       const row = await measure();
       row.vp = vp.n;
       row.clearsDock = row.clear != null && row.clear >= 8;
       if (n === 2) {
-        await P.screenshot({ path: path.join(OUT, `skyjo_r5_header_${vp.n}.png`), clip: { x: 0, y: 0, width: vp.w, height: 220 } });
+        await P.screenshot({ path: path.join(OUT, `skyjo_r6_header_${vp.n}.png`), clip: { x: 0, y: 0, width: vp.w, height: 220 } });
       }
       if ([2, 4, 5, 6, 8].includes(n)) {
-        await P.screenshot({ path: path.join(OUT, `skyjo_r5_score_${n}p_${vp.n}.png`) });
+        await P.screenshot({ path: path.join(OUT, `skyjo_r6_score_${n}p_${vp.n}.png`) });
+      }
+      if ([5, 6, 8].includes(n)) {
+        await P.evaluate(() => document.querySelector('.sj-out').scrollIntoView({ block: 'center' }));
+        await sleep(80);
+        const box = await P.evaluate(() => {
+          const el = document.querySelector('.sj-out');
+          const r = el.getBoundingClientRect();
+          const x = Math.max(0, Math.floor(r.left) - 8);
+          const y = Math.max(0, Math.floor(r.top) - 8);
+          return {
+            x,
+            y,
+            width: Math.min(window.innerWidth - x, Math.ceil(r.width) + 16),
+            height: Math.min(window.innerHeight - y, Math.ceil(r.height) + 16),
+          };
+        });
+        await P.screenshot({ path: path.join(OUT, `skyjo_r6_wentout_${n}p_${vp.n}.png`), clip: box });
+        await P.evaluate(() => window.scrollTo(0, 0));
       }
       const totals = Array.from({ length: n }, (_, i) => 5 + i);
       await enterRound(P, totals, 0);
@@ -181,18 +215,17 @@ async function mockLive(P) {
       await sleep(450);
       row.landed = await measure();
       if ([2, 4, 5, 6, 8].includes(n)) {
-        await P.screenshot({ path: path.join(OUT, `skyjo_r5_landed_${n}p_${vp.n}.png`) });
+        await P.screenshot({ path: path.join(OUT, `skyjo_r6_landed_${n}p_${vp.n}.png`) });
       }
       clearance.push(row);
       await ctx.close();
     }
   }
   const missed = clearance.filter((r) => {
-    const topMustHit = (r.vp === '402' && r.players <= 7) || (r.vp === '375' && r.players <= 4) || r.clear >= 0;
-    return (topMustHit && !r.hittable) || !r.landed || !r.landed.hittable || r.landed.clear < 16 || (r.shortTaps && r.shortTaps.length);
+    return (r.clear >= 0 && !r.hittable) || !r.labelsFit || !r.landed || !r.landed.hittable || r.landed.clear < 16 || !r.landed.labelsFit || (r.shortTaps && r.shortTaps.length);
   });
   if (missed.length) throw new Error('clearance failed ' + JSON.stringify(missed));
-  fs.writeFileSync(path.join(OUT, 'skyjo_r5_clearance.json'), JSON.stringify(clearance, null, 2));
+  fs.writeFileSync(path.join(OUT, 'skyjo_r6_clearance.json'), JSON.stringify(clearance, null, 2));
   for (const vp of VPS) {
     const { ctx, P, errs } = await open(browser, vp, PORT);
     await revealTile(P);

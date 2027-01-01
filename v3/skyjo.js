@@ -55,6 +55,22 @@
       if (room >= up) {
         try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - up)); } catch (_) {}
       }
+      var head = $('sj-hist-head');
+      if (!head || head.hidden) return;
+      sr = save.getBoundingClientRect();
+      dr = dock.getBoundingClientRect();
+      var hr = head.getBoundingClientRect();
+      var cut = hr.top < dr.top - 0.5 && hr.bottom > dr.top + 0.5;
+      if (!cut) return;
+      var show = hr.bottom - (dr.top - 8);
+      var hide = dr.top - hr.top + 1;
+      sr = save.getBoundingClientRect();
+      room = (dr.top - 16) - sr.bottom;
+      if (show > 0 && room >= show) {
+        try { global.scrollTo(0, Math.max(0, (global.scrollY || 0) - show)); } catch (_) {}
+      } else if (hide > 0) {
+        try { global.scrollTo(0, (global.scrollY || 0) + hide); } catch (_) {}
+      }
     };
     if (global.requestAnimationFrame) global.requestAnimationFrame(function () { global.requestAnimationFrame(run); });
     else run();
@@ -165,7 +181,12 @@
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'sj-out-btn';
-      btn.textContent = p.name;
+      btn.setAttribute('aria-label', p.name);
+      btn.title = p.name;
+      var outName = doc.createElement('span');
+      outName.className = 'sj-out-name';
+      outName.textContent = p.name;
+      btn.appendChild(outName);
       btn.setAttribute('aria-pressed', s.draft && s.draft.wentOut === i ? 'true' : 'false');
       btn.addEventListener('click', function () { apply(A.setWentOut(sjState(), i)); });
       out.appendChild(btn);
@@ -249,7 +270,12 @@
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'sj-out-btn';
-      btn.textContent = p.name;
+      btn.setAttribute('aria-label', p.name);
+      btn.title = p.name;
+      var editName = doc.createElement('span');
+      editName.className = 'sj-out-name';
+      editName.textContent = p.name;
+      btn.appendChild(editName);
       btn.setAttribute('aria-pressed', editWent === i ? 'true' : 'false');
       btn.addEventListener('click', function () {
         editWent = i;
