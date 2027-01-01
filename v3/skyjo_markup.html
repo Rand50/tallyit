@@ -5,18 +5,27 @@
   <div class="sj-col">
     <header class="sj-head">
       <h1 class="sj-wordmark">SKYJO</h1>
-      <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span id="sj-end-label">First to 100</span></p>
     </header>
-    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
-    <div id="sj-players" class="sj-players" role="list"></div>
-    <div class="sj-out">
-      <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
-      <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+    <div class="sj-motif" aria-hidden="true">
+      <img src="assets/skyjo/skyjo-balloons.svg" alt="" height="52">
     </div>
-    <p class="sj-msg" id="sj-msg" hidden></p>
-    <button type="button" class="sj-save" id="sj-save">Save round</button>
-    <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
-    <div id="sj-hist" class="sj-hist"></div>
+    <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span class="sj-target" id="sj-end-label">First to 100</span></p>
+    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
+    <div class="sj-wide">
+      <section class="sj-main">
+        <div id="sj-players" class="sj-players" role="list"></div>
+        <div class="sj-out">
+          <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
+          <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+        </div>
+        <p class="sj-msg" id="sj-msg" hidden></p>
+        <button type="button" class="sj-save" id="sj-save">Save round</button>
+      </section>
+      <aside class="sj-side">
+        <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
+        <div id="sj-hist" class="sj-hist"></div>
+      </aside>
+    </div>
   </div>
   <div id="sj-type-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-type-title">
     <div class="sj-sheet-card">

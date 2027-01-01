@@ -678,7 +678,7 @@
     const watch = byId('lt-guest-watch');
     const gameName = snap.gameTitle || 'Game';
     if (kicker) kicker.textContent = 'Live Table · ' + gameName;
-    if (hero) hero.textContent = ended ? 'Final Scores' : 'Live Scores';
+    if (hero) hero.textContent = gameId === 'skyjo' ? 'SKYJO' : (ended ? 'Final Scores' : 'Live Scores');
     if (pill) {
       pill.textContent = ended ? 'FINAL' : 'LIVE';
       pill.classList.toggle('is-live', !ended);

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 52" aria-hidden="true">
+  <g transform="translate(4 2)">
+    <path d="M14 40 C14 46 16 50 16 52" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+    <rect x="2" y="2" width="24" height="36" rx="5" fill="#1E4E8C" stroke="#12324A" stroke-width="1.4"/>
+    <text x="14" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#F4FBFF">-2</text>
+  </g>
+  <g transform="translate(46 6)">
+    <path d="M14 40 C14 46 16 50 16 52" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+    <rect x="2" y="2" width="24" height="36" rx="5" fill="#B9DDF3" stroke="#12324A" stroke-width="1.4"/>
+    <text x="14" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#12324A">0</text>
+  </g>
+  <g transform="translate(88 0)">
+    <path d="M14 40 C14 46 16 50 16 52" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+    <rect x="2" y="2" width="24" height="36" rx="5" fill="#3E9A4A" stroke="#12324A" stroke-width="1.4"/>
+    <text x="14" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#F4FBFF">3</text>
+  </g>
+  <g transform="translate(130 6)">
+    <path d="M14 40 C14 46 16 50 16 52" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+    <rect x="2" y="2" width="24" height="36" rx="5" fill="#E2B325" stroke="#12324A" stroke-width="1.4"/>
+    <text x="14" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#12324A">7</text>
+  </g>
+  <g transform="translate(172 2)">
+    <path d="M14 40 C14 46 16 50 16 52" fill="none" stroke="#1B4A6B" stroke-width="1.2"/>
+    <rect x="2" y="2" width="24" height="36" rx="5" fill="#C93A32" stroke="#12324A" stroke-width="1.4"/>
+    <text x="14" y="26" text-anchor="middle" font-family="Nunito, sans-serif" font-size="13" font-weight="800" fill="#FFF6F4">11</text>
+  </g>
+</svg>

@@ -145,6 +145,7 @@ t('every catalog game has an original recap theme with banner colors and a motif
   assert.strictEqual(R.themeOf('flip7').motif, 'cards');
   assert.strictEqual(R.themeOf('catan').motif, 'hexes');
   assert.strictEqual(R.themeOf('betweentwocastles').motif, 'arches');
+  assert.strictEqual(R.themeOf('skyjo').motif, 'sky');
 });
 
 t('scoreUnit maps VP games and defaults the rest to POINTS', () => {

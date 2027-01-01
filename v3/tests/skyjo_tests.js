@@ -182,6 +182,15 @@ t('box art stays on the Play tile; setup and history use original sky art', () =
   const thumb = fs.readFileSync(path.join(__dirname, '../assets/skyjo/skyjo-setup-thumb.svg'), 'utf8');
   assert.ok(!/SKYJO|Alexander|box-art|games\/skyjo/.test(thumb));
   assert.match(read('sw.js'), /skyjo-setup-thumb\.svg/);
+  assert.match(read('v3/skyjo_markup.html'), /skyjo-balloons\.svg/);
+  assert.match(read('v3/skyjo.css'), /object-fit: cover/);
+  assert.match(read('v3/skyjo.css'), /\.sj-target/);
+  assert.match(read('v3/skyjo.css'), /grid-template-columns: minmax\(0, 1\.15fr\)/);
+  assert.match(read('v3/skyjo.js'), /roundsSaved > 0/);
+  assert.match(read('v3/share_recap.js'), /motif: 'sky'/);
+  assert.match(read('v3/live_table.js'), /gameId === 'skyjo' \? 'SKYJO'/);
+  assert.match(read('v3/skyjo.css'), /--ls-acc: #1E6FA8/);
+  assert.match(read('v3/skyjo.css'), /\.sj-edit-field input/);
 });
 
 t('mutators leave the previous state untouched', () => {

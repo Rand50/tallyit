@@ -1043,6 +1043,8 @@ for _name in ('skyjo.svg', 'skyjo.jpg'):
         (D/'assets/games'/_name).write_bytes(src.read_bytes())
 assert (V/'assets/skyjo/skyjo-box-art.jpg').is_file() and (V/'assets/skyjo/skyjo-box-art.jpg').stat().st_size > 20000, 'missing skyjo box art'
 assert (V/'assets/skyjo/skyjo-sky-header.svg').is_file()
+assert (V/'assets/skyjo/skyjo-live-sky.svg').is_file()
+assert (V/'assets/skyjo/skyjo-balloons.svg').is_file()
 assert (V/'assets/skyjo/skyjo-setup-thumb.svg').is_file()
 assert (V/'assets/games/skyjo.svg').is_file()
 assert "setupImg: 'assets/skyjo/skyjo-setup-thumb.svg'" in (V/'engine.js').read_text()

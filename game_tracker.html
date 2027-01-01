@@ -18171,6 +18171,15 @@ body.theme-skyjo {
   --sj-acc: #1E6FA8;
   --sj-lead: #FFE58A;
   --sj-danger: #8A2A22;
+  --ls-surf: #FFFDF8;
+  --ls-ink: #12324A;
+  --ls-muted: #1B4A6B;
+  --ls-line: rgba(27, 74, 107, 0.22);
+  --ls-field: #F4FBFF;
+  --ls-acc: #1E6FA8;
+  --ls-acc-ink: #F4FBFF;
+  --ls-head-font: "Nunito", "Trebuchet MS", sans-serif;
+  --ls-body-font: "Nunito", "Trebuchet MS", sans-serif;
   background: #8FCDF3;
   color: var(--sj-ink);
   font-family: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
@@ -18234,19 +18243,27 @@ body.theme-skyjo #sj-shell {
 body.theme-skyjo .sj-sky {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: calc(168px + var(--tt-sat, 0px));
+  width: 100%;
+  height: calc(220px + var(--tt-sat, 0px));
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(180deg, #2F93D4 0%, #7EC4EF 58%, #8FCDF3 100%);
+  background: #8FCDF3;
 }
 body.theme-skyjo .sj-sky-art {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center top;
   animation: sj-rise 700ms ease-out 1;
+}
+body.theme-skyjo .sj-sky::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(143, 205, 243, 0), #8FCDF3);
 }
 @keyframes sj-rise {
   from { transform: translateY(10px); }
@@ -18276,13 +18293,33 @@ body.theme-skyjo .sj-wordmark {
   text-transform: uppercase;
   color: var(--sj-ink);
 }
+body.theme-skyjo .sj-motif {
+  display: flex;
+  align-items: flex-end;
+  min-height: 52px;
+  margin: 10px 0 2px;
+}
+body.theme-skyjo .sj-motif img { display: block; height: 52px; width: auto; }
 body.theme-skyjo .sj-meta {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 6px 10px;
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
+}
+body.theme-skyjo .sj-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sj-line);
+  background: #FFFDF8;
+  color: var(--sj-ink);
+  font-size: 14px;
+  font-weight: 800;
 }
 body.theme-skyjo .sj-hint { margin: 8px 0 6px; font-size: 14px; font-weight: 700; }
 body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 6px; }
@@ -18410,25 +18447,7 @@ body.theme-skyjo .sj-sheet-card {
 }
 body.theme-skyjo .sj-sheet-card h2 { margin: 0 0 8px; font-size: 18px; }
 body.theme-skyjo .sj-type-row { display: flex; gap: 8px; margin: 8px 0 12px; }
-body.theme-skyjo .sj-type-row input {
-  flex: 1;
-  min-height: 44px;
-  border: 2px solid var(--sj-line);
-  border-radius: 12px;
-  padding: 0 12px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--sj-ink);
-  background: #F4FBFF;
-}
-body.theme-skyjo .sj-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-body.theme-skyjo .sj-edit-field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px 88px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 6px;
-}
+body.theme-skyjo .sj-type-row input,
 body.theme-skyjo .sj-edit-field input {
   min-height: 44px;
   border: 2px solid var(--sj-line);
@@ -18436,6 +18455,19 @@ body.theme-skyjo .sj-edit-field input {
   padding: 0 10px;
   font-size: 16px;
   font-weight: 800;
+  color: #12324A !important;
+  background: #F4FBFF !important;
+  -webkit-text-fill-color: #12324A;
+  color-scheme: light;
+}
+body.theme-skyjo .sj-type-row input { flex: 1; padding: 0 12px; }
+body.theme-skyjo .sj-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.theme-skyjo .sj-edit-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 88px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
 }
 body.theme-skyjo #v262-ctl {
   --v262-surf: #FFFDF8;
@@ -18454,25 +18486,35 @@ body.theme-skyjo .bottom-nav {
   --tt-nav-font: "Nunito", "Trebuchet MS", sans-serif;
 }
 body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF; }
+body.theme-skyjo .v21-sheet-btn.is-primary,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary {
+  background: #1E6FA8;
+  color: #F4FBFF;
+  border: 0;
+  box-shadow: none;
+}
+body.theme-skyjo .v21-sheet-btn.is-primary .v21-sheet-btn-desc,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc {
+  color: #F4FBFF;
+}
 
 @media (min-width: 700px) {
-  body.theme-skyjo .app-header,
-  body.theme-skyjo.tt-extras-scoring .app-header {
-    padding-top: calc(168px + var(--tt-sat, 0px)) !important;
-  }
-  body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(168px + var(--tt-sat, 0px)) 24px 16px; }
+  body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(8px + var(--tt-sat-c, 0px)) 24px 16px; }
   body.theme-skyjo .sj-wordmark { font-size: 36px; padding-right: 188px; }
-  body.theme-skyjo .sj-sky { height: calc(220px + var(--tt-sat, 0px)); }
-  body.theme-skyjo .sj-players {
+  body.theme-skyjo .sj-sky { height: calc(240px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-wide {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 20px;
+    align-items: start;
   }
+  body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 8px; }
+  body.theme-skyjo .sj-side { padding-top: 28px; }
 }
 @media (max-width: 699px) {
   body.theme-skyjo .sj-col { padding-left: 12px; padding-right: 12px; }
   body.theme-skyjo .sj-col { padding-top: calc(2px + var(--tt-sat-c, 0px)); }
-  body.theme-skyjo .sj-sky { height: calc(108px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-sky { height: calc(196px + var(--tt-sat, 0px)); }
   body.theme-skyjo .sj-row { min-height: 44px; padding-top: 0; padding-bottom: 0; }
   body.theme-skyjo .sj-meta { flex-wrap: nowrap; font-size: 14px; }
   body.theme-skyjo .sj-players { gap: 4px; }
@@ -18480,6 +18522,8 @@ body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF
   body.theme-skyjo .sj-out { margin: 4px 0 4px; }
   body.theme-skyjo .sj-head { min-height: 44px; }
   body.theme-skyjo .sj-wordmark { font-size: 26px; min-height: 44px; padding-right: 168px; }
+  body.theme-skyjo .sj-motif { min-height: 40px; margin: 8px 0 2px; }
+  body.theme-skyjo .sj-motif img { height: 40px; }
   body.theme-skyjo .sj-meta { margin-top: 6px; }
   body.theme-skyjo .sj-save { height: 44px; margin-bottom: 8px; }
 }
@@ -27793,9 +27837,27 @@ body.lt-guest-on {
   background-image: none;
 }
 .lt-guest[data-game="skyjo"] .lt-guest-art {
-  height: calc(128px + var(--tt-sat, 0px));
-  background-color: #6BB8EA;
-  background-size: contain;
+  height: calc(188px + var(--tt-sat, 0px));
+  background-color: #8FCDF3;
+  background-size: cover;
+  background-position: center top;
+}
+.lt-guest[data-game="skyjo"] .lt-guest-art::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(143, 205, 243, 0), #8FCDF3);
+  pointer-events: none;
+}
+.lt-guest[data-game="skyjo"] { position: relative; }
+.lt-guest[data-game="skyjo"] .lt-guest-art { position: relative; }
+.lt-guest[data-game="skyjo"] #lt-guest-hero {
+  font-family: "Nunito", "Trebuchet MS", sans-serif;
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1;
 }
 .lt-guest-wrap {
   width: min(100%, 680px);
@@ -28260,12 +28322,21 @@ body.lt-guest-on {
   --lt-art: none;
 }
 
+.lt-sheet[data-game="skyjo"].lt-has-art .lt-sheet-card {
+  padding-top: 128px;
+}
+.lt-sheet[data-game="skyjo"].lt-has-art .lt-sheet-card::before {
+  height: 116px;
+  background-color: #7EC4EF;
+  background-size: cover;
+  background-position: center top;
+}
 .lt-sheet[data-game="skyjo"], .lt-guest[data-game="skyjo"], body.lt-guest-on[data-game="skyjo"] {
   --lt-page: #8FCDF3; --lt-surf: #FFFDF8; --lt-field: #F4FBFF; --lt-ink: #12324A; --lt-page-ink: #12324A; --lt-muted: #1B4A6B;
   --lt-line: #1B4A6B; --lt-acc: #1E6FA8; --lt-acc-ink: #F4FBFF; --lt-score: #12324A; --lt-lead: #1E6FA8;
   --lt-chip: #E7F4FC; --lt-track: #D3EAF7; --lt-bar: #1E6FA8; --lt-flash: #FFE58A;
   --lt-head: "Nunito", "Trebuchet MS", sans-serif; --lt-body: "Nunito", "Trebuchet MS", sans-serif;
-  --lt-art: url("assets/skyjo/skyjo-sky-header.svg");
+  --lt-art: url("assets/skyjo/skyjo-live-sky.svg");
 }
 
 </style>
@@ -35328,18 +35399,27 @@ body.theme-hearts .ht-controls {
   <div class="sj-col">
     <header class="sj-head">
       <h1 class="sj-wordmark">SKYJO</h1>
-      <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span id="sj-end-label">First to 100</span></p>
     </header>
-    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
-    <div id="sj-players" class="sj-players" role="list"></div>
-    <div class="sj-out">
-      <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
-      <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+    <div class="sj-motif" aria-hidden="true">
+      <img src="assets/skyjo/skyjo-balloons.svg" alt="" height="52">
     </div>
-    <p class="sj-msg" id="sj-msg" hidden></p>
-    <button type="button" class="sj-save" id="sj-save">Save round</button>
-    <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
-    <div id="sj-hist" class="sj-hist"></div>
+    <p class="sj-meta"><span id="sj-round-label">Round 1</span><span>Lowest wins</span><span class="sj-target" id="sj-end-label">First to 100</span></p>
+    <p class="sj-hint" id="sj-hint">Tap a score to type this round’s card total</p>
+    <div class="sj-wide">
+      <section class="sj-main">
+        <div id="sj-players" class="sj-players" role="list"></div>
+        <div class="sj-out">
+          <p class="sj-out-lbl" id="sj-out-lbl">Who went out first?</p>
+          <div id="sj-out-row" class="sj-out-row" role="group" aria-labelledby="sj-out-lbl"></div>
+        </div>
+        <p class="sj-msg" id="sj-msg" hidden></p>
+        <button type="button" class="sj-save" id="sj-save">Save round</button>
+      </section>
+      <aside class="sj-side">
+        <div class="sj-hist-head" id="sj-hist-head"><span>Round history</span><span>Tap to edit</span></div>
+        <div id="sj-hist" class="sj-hist"></div>
+      </aside>
+    </div>
   </div>
   <div id="sj-type-sheet" class="sj-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sj-type-title">
     <div class="sj-sheet-card">
@@ -57750,14 +57830,22 @@ window.SocialUI = (function () {
     shell.hidden = !s;
     if (!s || !A) return;
     var preview = A.previewRound(s);
-    var lead = A.standings(s)[0];
-    $('sj-round-label').textContent = 'Round ' + ((s.rounds || []).length + 1);
+    var roundsSaved = (s.rounds || []).length;
+    var low = null;
+    if (roundsSaved > 0) {
+      s.players.forEach(function (p) {
+        var n = Number(p.score) || 0;
+        if (low == null || n < low) low = n;
+      });
+    }
+    $('sj-round-label').textContent = 'Round ' + (roundsSaved + 1);
     $('sj-end-label').textContent = 'First to ' + (s.endScore || 100);
     var list = $('sj-players');
     list.textContent = '';
     s.players.forEach(function (p, i) {
       var row = doc.createElement('div');
-      row.className = 'sj-row' + (lead && lead.index === i ? ' is-lead' : '');
+      var tied = low != null && (Number(p.score) || 0) === low;
+      row.className = 'sj-row' + (tied ? ' is-lead' : '');
       row.setAttribute('role', 'listitem');
       var who = doc.createElement('div');
       var name = doc.createElement('span');
@@ -89508,7 +89596,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     wyrmspan: { banner: '#d4a04a', wave: '#b07e2e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'wings' },
     viticulture: { banner: '#b43f51', wave: '#8a2e3c', ink: '#faf6ee', muted: '#f3ead8', accent: '#f5e6b8', score: '#f5b800', scrim: '#3a1820', motif: 'vines' },
     libertalia: { banner: '#d4a84a', wave: '#b0862e', ink: '#152238', muted: '#3a2a14', accent: '#f5e6b8', score: '#1d4ed8', scrim: '#3a2a14', motif: 'sails' },
-    skyjo: { banner: '#7ec4ef', wave: '#3e9fdc', ink: '#12324a', muted: '#1b4a6b', accent: '#fffdf8', score: '#1e6fa8', scrim: '#12324a', motif: 'cards' },
+    skyjo: { banner: '#7ec4ef', wave: '#3e9fdc', ink: '#12324a', muted: '#1b4a6b', accent: '#fffdf8', score: '#1e6fa8', scrim: '#12324a', motif: 'sky' },
     other: { banner: '#3d5a8a', wave: '#2a4068', ink: '#faf6ee', muted: '#d0d8e8', accent: '#f5b800', score: '#8a5a12', scrim: '#1a2744', motif: 'marks' }
   };
 
@@ -89724,7 +89812,42 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ctx.save();
     const ink = '#152238', acc = theme.accent;
     const cx = 540, cy = 390;
-    if (motif === 'cards') {
+    if (motif === 'sky') {
+      ctx.fillStyle = '#f7fcff';
+      [[210, 250, 120, 36], [300, 228, 70, 28], [820, 236, 140, 38], [910, 214, 78, 30], [540, 268, 96, 26]].forEach((c) => {
+        ctx.beginPath();
+        ctx.ellipse(c[0], c[1], c[2], c[3], 0, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.fillStyle = '#f0c94a';
+      ctx.beginPath();
+      ctx.arc(150, 300, 28, 0, Math.PI * 2);
+      ctx.fill();
+      const balloons = [
+        { x: 250, y: 300, n: '-2', fill: '#1e4e8c', num: '#f4fbff' },
+        { x: 390, y: 322, n: '0', fill: '#b9ddf3', num: '#12324a' },
+        { x: 530, y: 292, n: '3', fill: '#3e9a4a', num: '#f4fbff' },
+        { x: 670, y: 324, n: '7', fill: '#e2b325', num: '#12324a' },
+        { x: 810, y: 304, n: '11', fill: '#c93a32', num: '#fff6f4' }
+      ];
+      balloons.forEach((c) => {
+        ctx.strokeStyle = '#1b4a6b';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(c.x + 36, c.y + 92);
+        ctx.quadraticCurveTo(c.x + 44, c.y + 128, c.x + 36, c.y + 158);
+        ctx.stroke();
+        roundRect(ctx, c.x, c.y, 72, 96, 12);
+        ctx.fillStyle = c.fill;
+        ctx.fill();
+        ctx.strokeStyle = '#12324a';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.fillStyle = c.num;
+        ctx.font = '800 36px ' + FONT;
+        ctx.fillText(c.n, c.x + 36 - ctx.measureText(c.n).width / 2, c.y + 60);
+      });
+    } else if (motif === 'cards') {
       const cards = [
         { x: 86, y: 228, rot: -0.28, n: '3', fill: '#f97316', num: '#ffffff' },
         { x: 410, y: 188, rot: -0.02, n: '7', fill: '#faf7ef', num: '#1d4ed8' },
@@ -90127,7 +90250,14 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     ctx.fillStyle = theme.ink;
     ctx.font = '800 80px ' + FONT;
     const title = String(r.gameName || 'Game').toUpperCase();
-    fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    if (r.gameKey === 'skyjo') {
+      ctx.save();
+      ctx.letterSpacing = '0.06em';
+      ctx.fillText(title, 56, 100);
+      ctx.restore();
+    } else {
+      fillCondensed(ctx, fitCondensed(ctx, title, 760), 56, 100, 'left');
+    }
     ctx.font = '600 28px ' + FONT;
     ctx.fillStyle = theme.muted;
     const meta = [r.dateLabel, r.variation].filter(Boolean).join('  ·  ');
@@ -92275,7 +92405,7 @@ try { if (window.TallyItV24Backend) window.TallyItV24Backend.capturePendingClaim
     const watch = byId('lt-guest-watch');
     const gameName = snap.gameTitle || 'Game';
     if (kicker) kicker.textContent = 'Live Table · ' + gameName;
-    if (hero) hero.textContent = ended ? 'Final Scores' : 'Live Scores';
+    if (hero) hero.textContent = gameId === 'skyjo' ? 'SKYJO' : (ended ? 'Final Scores' : 'Live Scores');
     if (pill) {
       pill.textContent = ended ? 'FINAL' : 'LIVE';
       pill.classList.toggle('is-live', !ended);

@@ -7,6 +7,15 @@ body.theme-skyjo {
   --sj-acc: #1E6FA8;
   --sj-lead: #FFE58A;
   --sj-danger: #8A2A22;
+  --ls-surf: #FFFDF8;
+  --ls-ink: #12324A;
+  --ls-muted: #1B4A6B;
+  --ls-line: rgba(27, 74, 107, 0.22);
+  --ls-field: #F4FBFF;
+  --ls-acc: #1E6FA8;
+  --ls-acc-ink: #F4FBFF;
+  --ls-head-font: "Nunito", "Trebuchet MS", sans-serif;
+  --ls-body-font: "Nunito", "Trebuchet MS", sans-serif;
   background: #8FCDF3;
   color: var(--sj-ink);
   font-family: "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
@@ -70,19 +79,27 @@ body.theme-skyjo #sj-shell {
 body.theme-skyjo .sj-sky {
   position: absolute;
   top: 0; left: 0; right: 0;
-  height: calc(168px + var(--tt-sat, 0px));
+  width: 100%;
+  height: calc(220px + var(--tt-sat, 0px));
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
-  background: linear-gradient(180deg, #2F93D4 0%, #7EC4EF 58%, #8FCDF3 100%);
+  background: #8FCDF3;
 }
 body.theme-skyjo .sj-sky-art {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center top;
   animation: sj-rise 700ms ease-out 1;
+}
+body.theme-skyjo .sj-sky::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 72px;
+  background: linear-gradient(180deg, rgba(143, 205, 243, 0), #8FCDF3);
 }
 @keyframes sj-rise {
   from { transform: translateY(10px); }
@@ -112,13 +129,33 @@ body.theme-skyjo .sj-wordmark {
   text-transform: uppercase;
   color: var(--sj-ink);
 }
+body.theme-skyjo .sj-motif {
+  display: flex;
+  align-items: flex-end;
+  min-height: 52px;
+  margin: 10px 0 2px;
+}
+body.theme-skyjo .sj-motif img { display: block; height: 52px; width: auto; }
 body.theme-skyjo .sj-meta {
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
   gap: 6px 10px;
   margin: 8px 0 0;
   font-size: 14px;
   font-weight: 700;
+}
+body.theme-skyjo .sj-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 12px;
+  border: 1.5px solid var(--sj-line);
+  background: #FFFDF8;
+  color: var(--sj-ink);
+  font-size: 14px;
+  font-weight: 800;
 }
 body.theme-skyjo .sj-hint { margin: 8px 0 6px; font-size: 14px; font-weight: 700; }
 body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 6px; }
@@ -246,25 +283,7 @@ body.theme-skyjo .sj-sheet-card {
 }
 body.theme-skyjo .sj-sheet-card h2 { margin: 0 0 8px; font-size: 18px; }
 body.theme-skyjo .sj-type-row { display: flex; gap: 8px; margin: 8px 0 12px; }
-body.theme-skyjo .sj-type-row input {
-  flex: 1;
-  min-height: 44px;
-  border: 2px solid var(--sj-line);
-  border-radius: 12px;
-  padding: 0 12px;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--sj-ink);
-  background: #F4FBFF;
-}
-body.theme-skyjo .sj-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-body.theme-skyjo .sj-edit-field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 44px 88px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 6px;
-}
+body.theme-skyjo .sj-type-row input,
 body.theme-skyjo .sj-edit-field input {
   min-height: 44px;
   border: 2px solid var(--sj-line);
@@ -272,6 +291,19 @@ body.theme-skyjo .sj-edit-field input {
   padding: 0 10px;
   font-size: 16px;
   font-weight: 800;
+  color: #12324A !important;
+  background: #F4FBFF !important;
+  -webkit-text-fill-color: #12324A;
+  color-scheme: light;
+}
+body.theme-skyjo .sj-type-row input { flex: 1; padding: 0 12px; }
+body.theme-skyjo .sj-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+body.theme-skyjo .sj-edit-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px 88px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 6px;
 }
 body.theme-skyjo #v262-ctl {
   --v262-surf: #FFFDF8;
@@ -290,25 +322,35 @@ body.theme-skyjo .bottom-nav {
   --tt-nav-font: "Nunito", "Trebuchet MS", sans-serif;
 }
 body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF; }
+body.theme-skyjo .v21-sheet-btn.is-primary,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary {
+  background: #1E6FA8;
+  color: #F4FBFF;
+  border: 0;
+  box-shadow: none;
+}
+body.theme-skyjo .v21-sheet-btn.is-primary .v21-sheet-btn-desc,
+body.theme-skyjo .v30-ls .v21-sheet-btn.is-primary .v21-sheet-btn-desc {
+  color: #F4FBFF;
+}
 
 @media (min-width: 700px) {
-  body.theme-skyjo .app-header,
-  body.theme-skyjo.tt-extras-scoring .app-header {
-    padding-top: calc(168px + var(--tt-sat, 0px)) !important;
-  }
-  body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(168px + var(--tt-sat, 0px)) 24px 16px; }
+  body.theme-skyjo .sj-col { max-width: var(--tt-col, 1120px); padding: calc(8px + var(--tt-sat-c, 0px)) 24px 16px; }
   body.theme-skyjo .sj-wordmark { font-size: 36px; padding-right: 188px; }
-  body.theme-skyjo .sj-sky { height: calc(220px + var(--tt-sat, 0px)); }
-  body.theme-skyjo .sj-players {
+  body.theme-skyjo .sj-sky { height: calc(240px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-wide {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 20px;
+    align-items: start;
   }
+  body.theme-skyjo .sj-players { display: flex; flex-direction: column; gap: 8px; }
+  body.theme-skyjo .sj-side { padding-top: 28px; }
 }
 @media (max-width: 699px) {
   body.theme-skyjo .sj-col { padding-left: 12px; padding-right: 12px; }
   body.theme-skyjo .sj-col { padding-top: calc(2px + var(--tt-sat-c, 0px)); }
-  body.theme-skyjo .sj-sky { height: calc(108px + var(--tt-sat, 0px)); }
+  body.theme-skyjo .sj-sky { height: calc(196px + var(--tt-sat, 0px)); }
   body.theme-skyjo .sj-row { min-height: 44px; padding-top: 0; padding-bottom: 0; }
   body.theme-skyjo .sj-meta { flex-wrap: nowrap; font-size: 14px; }
   body.theme-skyjo .sj-players { gap: 4px; }
@@ -316,6 +358,8 @@ body.theme-skyjo .tt-dlg-card { --tt-dlg-acc: #1E6FA8; --tt-dlg-acc-ink: #F4FBFF
   body.theme-skyjo .sj-out { margin: 4px 0 4px; }
   body.theme-skyjo .sj-head { min-height: 44px; }
   body.theme-skyjo .sj-wordmark { font-size: 26px; min-height: 44px; padding-right: 168px; }
+  body.theme-skyjo .sj-motif { min-height: 40px; margin: 8px 0 2px; }
+  body.theme-skyjo .sj-motif img { height: 40px; }
   body.theme-skyjo .sj-meta { margin-top: 6px; }
   body.theme-skyjo .sj-save { height: 44px; margin-bottom: 8px; }
 }

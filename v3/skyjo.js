@@ -66,14 +66,22 @@
     shell.hidden = !s;
     if (!s || !A) return;
     var preview = A.previewRound(s);
-    var lead = A.standings(s)[0];
-    $('sj-round-label').textContent = 'Round ' + ((s.rounds || []).length + 1);
+    var roundsSaved = (s.rounds || []).length;
+    var low = null;
+    if (roundsSaved > 0) {
+      s.players.forEach(function (p) {
+        var n = Number(p.score) || 0;
+        if (low == null || n < low) low = n;
+      });
+    }
+    $('sj-round-label').textContent = 'Round ' + (roundsSaved + 1);
     $('sj-end-label').textContent = 'First to ' + (s.endScore || 100);
     var list = $('sj-players');
     list.textContent = '';
     s.players.forEach(function (p, i) {
       var row = doc.createElement('div');
-      row.className = 'sj-row' + (lead && lead.index === i ? ' is-lead' : '');
+      var tied = low != null && (Number(p.score) || 0) === low;
+      row.className = 'sj-row' + (tied ? ' is-lead' : '');
       row.setAttribute('role', 'listitem');
       var who = doc.createElement('div');
       var name = doc.createElement('span');
